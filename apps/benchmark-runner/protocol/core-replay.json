@@ -11,7 +11,7 @@
   "retryBaseMs": 1000,
   "retryCapMs": 60000,
   "inclusion": "Use the first subsequent modeled block with space after background usage and sufficient fee caps. At most one unmined publisher transaction. A transaction must reach RPC before the block timestamp, not merely before observation.",
-  "sender": "A canonical receipt releases the account nonce. Follow-up events on the same lane use the publisher's settled contiguous prefix. Reservations and admission capacity release on finality.",
+  "sender": "A canonical receipt releases the account nonce. A child is eligible after its parent's canonical mined success or within the same ordered batch. Reservations and admission capacity release on finality.",
   "producer": "Synthetic outbox commit and first submit are at offeredAtMs. Retry transient admission refusal with capped exponential delay, preserving the envelope. An unavailable ancestor keeps the suffix ineligible.",
   "observations": "The frozen fee trace is exogenous. Finality, admission and transport delays are modeled. Verification and application are assumed immediate after observed finality on this healthy model. Fault campaigns require their own observations.",
   "horizon": "Execute through 2520000ms inclusive. Block observations after the horizon are excluded. Keep pending and provisional costs and censored events. Warmup is observed separately from steady arrivals."

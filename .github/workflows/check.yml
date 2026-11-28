@@ -25,6 +25,7 @@ jobs:
       - run: pnpm test:infra
       - run: pnpm test:dev
       - run: pnpm test:inventory
+      - run: python3 -B -m unittest discover -s apps/benchmark-runner/analysis
       - run: pnpm test:unit
       - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
         run: pnpm test:integration

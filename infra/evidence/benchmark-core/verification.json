@@ -1,0 +1,96 @@
+{
+  "source": "SIMULATED_EXOGENOUS",
+  "runtimeCommit": "bf9e8dd0cd621e26fcd4be653513c5f49781d98b",
+  "analysisCommit": "9ce339dc3c25edde3b95b2e2fbcad5bfae5b7c6e",
+  "requirements": [
+    "REQ-BENCH-001",
+    "REQ-BENCH-002",
+    "REQ-BENCH-003",
+    "REQ-BENCH-004",
+    "REQ-BENCH-005"
+  ],
+  "tasks": [
+    "BB-061",
+    "BB-062",
+    "BB-065"
+  ],
+  "tests": [
+    "T-SCH-011",
+    "core-replay.test.mjs",
+    "test_paired.py"
+  ],
+  "profile": "Prague/Electra modeled, signed healthy workloads, default settings, medium exogenous fees, pseudorandom payloads",
+  "observedSeedRuns": 7,
+  "observedPolicyRuns": 56,
+  "replication": "clean clone, frozen offline install, separate generation and verify processes; every compressed journal and manifest reproduced; modeled cost and event lifecycle independently reconstructed",
+  "verifiedRuns": [
+    {
+      "directory": "W1-01/medium/1",
+      "seed": 1,
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "resultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+      "offered": 193,
+      "presets": 8
+    },
+    {
+      "directory": "W1-01/medium/1001",
+      "seed": 1001,
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "resultSha256": "e2aa3f55b05e28625ecceec6bc0a2db0e17da9dad2d16d2cc5689216495002ad",
+      "offered": 189,
+      "presets": 8
+    },
+    {
+      "directory": "W1-01/medium/1002",
+      "seed": 1002,
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "resultSha256": "e54b68580342fb971bc5e18dbb0a17608cf2d9e6c444990fae006870c68957aa",
+      "offered": 184,
+      "presets": 8
+    },
+    {
+      "directory": "W1-01/medium/1003",
+      "seed": 1003,
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "resultSha256": "f37ceef739aef461848a62b51dc8b86699694873e8eca1421f4147ec8e4b2c01",
+      "offered": 191,
+      "presets": 8
+    },
+    {
+      "directory": "W1-01/medium/1004",
+      "seed": 1004,
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "resultSha256": "aa75695b4a4599001914e80a2ea2c08d84cb949b05d890e824a1d1423dab7a58",
+      "offered": 181,
+      "presets": 8
+    },
+    {
+      "directory": "W1-01/medium/1005",
+      "seed": 1005,
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "resultSha256": "e5632e2f5f5cfecd01810db059a024b41a37ccb4b0cba2925f10470b0f3b25ef",
+      "offered": 200,
+      "presets": 8
+    },
+    {
+      "directory": "W4-5-100/medium/1",
+      "seed": 1,
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "resultSha256": "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160",
+      "offered": 9640,
+      "presets": 8
+    }
+  ],
+  "comparisonSha256": {
+    "W1-01/smoke.json": "df2a62603bff06f3455a90827f847bd6debe30fb5138deec61940d6b4a94d686",
+    "W1-01/training.json": "25eebdb996011c355f08592cff73ce484344de0b3c6bcd762be3a135e9fb2c8b",
+    "W4-5-100/smoke.json": "4906ecfe0aae32a160a4e642dbd83f1aac6f1a536367933d0aae445c9b01394f"
+  }
+}

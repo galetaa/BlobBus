@@ -1,0 +1,61 @@
+{
+  "environment": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+  "timeNote": "Точное время создания отдельных ранее сохранённых PNG отсутствует. В поле archiveCommit указан коммит с изображением. Время сетевого наблюдения доступно в приложенном прогоне.",
+  "captures": [
+    {
+      "id": "SC-018",
+      "path": "infra/evidence/dashboard/sc-018-reader-event.png",
+      "caption": "Тот же eventId в независимом reader после финализации и применения у consumer",
+      "sha256": "6a01ebeba35bd26ae30cd076c00d05439c340f230496002f226588908da8bfbc",
+      "pixelSize": [
+        1366,
+        1301
+      ],
+      "archiveCommit": "25668e464f1963d2d7bb58e0b8df432c9b4fd82b",
+      "role": "viewer",
+      "recordId": "0xfe2770b380f4f894484df846f019c9d6e4318de8ba2f6d72f9ed70c4adffbad0",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:21:34.737+00:00",
+      "run": "infra/evidence/dashboard/index.json"
+    },
+    {
+      "id": "SC-019",
+      "path": "coursework/evidence/local-finalized-ui/admission-receipt.png",
+      "caption": "Квитанция приёма. Для того же события сохранены отдельные наблюдения до финальности и после локального применения.",
+      "sha256": "5f8e4a2b7649e58205cd078b1c6f61ade75ec725939de70dfc21b56f4914ecd0",
+      "pixelSize": [
+        671,
+        533
+      ],
+      "archiveCommit": "34eb9721e69be3522a204e8e7b077adfcb1e31fb",
+      "role": "owner",
+      "recordId": "0xc61639176116afa2fc37e97f5d8b75bf353b51e36f54286269884df5431d8cbb",
+      "before": "coursework/evidence/local-finalized-ui/before-finality.json",
+      "run": "coursework/evidence/local-finalized-ui/application.json",
+      "captureMode": "element",
+      "capturedAt": null
+    },
+    {
+      "id": "SC-042",
+      "path": "coursework/screenshots/recovery/checkpoint-satisfied.png",
+      "caption": "Reader догнал подписанную позицию 10 после восстановления из архива. Проекция consumer для восстановленных 60 событий сверена с прямым чтением.",
+      "sha256": "425c1c28605bebb8100a4e9c7b60e46987590aee87157c6703f8bf5f28a4014a",
+      "pixelSize": [
+        1366,
+        1070
+      ],
+      "archiveCommit": "040e6e725594867c5ec3bc57a9abee33c1ee8466",
+      "role": "viewer",
+      "recordId": "0xdd2b0a264ff3d1cf46856d84c3e5f95c6cdb732bb9c7124c5cb89b78bb313595",
+      "run": "infra/evidence/a8-a9-checkpoints-electra.json",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": null
+    }
+  ]
+}

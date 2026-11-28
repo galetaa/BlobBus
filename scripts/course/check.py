@@ -88,6 +88,29 @@ def validate_screens():
             (viewport["width"], viewport["height"]),
             cloud["profile"],
         )
+    for manifest in sorted((COURSE / "screenshots/operator").glob("*/manifest.json")):
+        series = read(manifest)
+        for shot in series["captures"]:
+            bounds = shot["viewport"]
+            register(
+                shot["id"],
+                manifest.parent,
+                shot["file"],
+                shot["sha256"],
+                (bounds["width"], bounds["height"]),
+                series["environment"],
+            )
+    chain = read(EVIDENCE / "chain-screenshots.json")
+    for shot in chain["captures"]:
+        artifact(ROOT, shot["run"])
+        register(
+            shot["id"],
+            ROOT,
+            shot["path"],
+            shot["sha256"],
+            shot["pixelSize"],
+            chain["environment"],
+        )
     optional = [k for k, state in planned.items() if state.startswith("OPTIONAL")]
     return {
         "indexed": recorded,
@@ -233,7 +256,12 @@ if __name__ == "__main__":
         for gate, row in result["gates"].items():
             print(gate, row["status"], row.get("open", ""))
         shots = result["screenshots"]
-        print(
-            f"Проверены индексы {len(shots['indexed'])} снимков. Для остальных обязательных шагов нужны записи в реестре: {', '.join(shots['withoutIndexedCapture'])}."
-        )
+        if not shots["withoutIndexedCapture"]:
+            print(
+                f"Проверены индексы {len(shots['indexed'])} обязательных снимков. Условия каждого прогона приведены в реестре."
+            )
+        else:
+            print(
+                f"Проверены индексы {len(shots['indexed'])} снимков. Для остальных обязательных шагов нужны записи в реестре: {', '.join(shots['withoutIndexedCapture'])}."
+            )
     sys.exit(0 if result["submissionCandidate"] or args.integrity_only else 2)

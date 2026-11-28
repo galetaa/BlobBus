@@ -6,6 +6,8 @@ import {
 import { z } from 'zod'
 import { clientApiKey } from '@blobbus/config/api-key'
 import {
+  dlqFilters,
+  dlqPage,
   readerEvent,
   readerPublication,
   retrievalIssues,
@@ -244,6 +246,25 @@ export class ReaderEventClient {
       throw new ReaderEventFailure(503, 'READER_LANE_MISMATCH')
     for (const lane of result.data.items) this.checkLaneIdentity(lane)
     return result.data
+  }
+  async listDlq(
+    subscription: string,
+    limit?: number,
+    cursor?: string,
+    filters: Record<string, string | undefined> = {},
+  ) {
+    const id = z.uuid().parse(subscription).toLowerCase()
+    const params = this.pageParams(limit, cursor, dlqFilters.parse(filters))
+    const page = dlqPage.parse(
+      await this.read(
+        '/v1/subscriptions/' + id + '/dlq?' + params,
+        'SUBSCRIPTION_NOT_FOUND',
+        'page',
+      ),
+    )
+    if (page.items.some((item) => item.subscriptionId !== id))
+      throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    return page
   }
   async getLane(id: string) {
     const laneId = bytes32(id)

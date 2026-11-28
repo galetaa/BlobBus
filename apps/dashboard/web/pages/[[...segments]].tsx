@@ -3,6 +3,7 @@ import { PublisherBatch } from '../ui/publisher-batch'
 import { Attempts, AttemptDetail } from '../ui/attempts'
 import { SchedulerFlush } from '../ui/scheduler-flush'
 import { ActivePolicy } from '../ui/active-policy'
+import { DeliveryFailures } from '../ui/delivery-failures'
 import { LaneCatalogue } from '../ui/lane-catalogue'
 import { LaneDetail } from '../ui/lane'
 import { BenchmarkList, BenchmarkResult } from '../ui/benchmarks'
@@ -141,6 +142,10 @@ function Workspace({
   const inspect =
     s.scopes.includes('operations:read') &&
     ['owner', 'operator', 'viewer'].includes(s.role)
+  const deliveryPage = section === 'deliveries'
+  const readDeliveries =
+    s.scopes.includes('deliveries:read') &&
+    ['owner', 'operator', 'viewer'].includes(s.role)
   const eventPage = section === 'events' && s.scopes.includes('events:read')
   const policyPage =
     section === 'streams' && id === 'policy' && s.scopes.includes('config:read')
@@ -150,11 +155,17 @@ function Workspace({
   const dispatchPage = section === 'streams' && id === 'dispatch'
   const c = useRead(
       () =>
-        eventPage || policyPage || dispatchPage || attemptsPage
+        deliveryPage || eventPage || policyPage || dispatchPage || attemptsPage
           ? Promise.resolve(null)
           : call('jobs/catalog', catalog),
       s.userId +
-        String(eventPage || policyPage || dispatchPage || attemptsPage),
+        String(
+          deliveryPage ||
+            eventPage ||
+            policyPage ||
+            dispatchPage ||
+            attemptsPage,
+        ),
     ),
     [nav, setNav] = useState(false),
     [error, setError] = useState('')
@@ -172,6 +183,7 @@ function Workspace({
     ...(s.scopes.includes('events:read')
       ? [['events', 'События и восстановление']]
       : []),
+    ...(readDeliveries ? [['deliveries', 'Доставки и DLQ']] : []),
     ...(inspect ? [['events/attempts', 'Отправки']] : []),
     ...(s.role === 'owner'
       ? [
@@ -267,6 +279,15 @@ function Workspace({
             ) : (
               <ErrorBox message="Для просмотра отправок требуется право operations:read." />
             )
+          ) : deliveryPage ? (
+            readDeliveries ? (
+              <DeliveryFailures
+                key={s.userId + s.authRevision + (id ?? '')}
+                subscription={id}
+              />
+            ) : (
+              <ErrorBox message="Для просмотра требуется право deliveries:read." />
+            )
           ) : dispatchPage ? (
             canFlush ? (
               <SchedulerFlush s={s} />
@@ -303,7 +324,7 @@ function Workspace({
               <LaneDetail
                 key={s.userId + s.authRevision + mode}
                 id={mode}
-                showCursors={s.scopes.includes('deliveries:read')}
+                showCursors={readDeliveries}
               />
             ) : id === 'publication' && mode ? (
               <PublicationDetail
@@ -322,7 +343,10 @@ function Workspace({
                 }
               />
             ) : (
-              <EventSearch key={s.userId + s.authRevision} inspectAttempts={inspect} />
+              <EventSearch
+                key={s.userId + s.authRevision}
+                inspectAttempts={inspect}
+              />
             )
           ) : c.error ? (
             <>

@@ -11,7 +11,7 @@ type Page = {
 
 export function useEventPage<T extends Page>(
   id: string,
-  collection: 'events' | 'lanes' | 'signatures' | 'occurrences',
+  collection: 'events' | 'lanes' | 'signatures' | 'occurrences' | 'dlq',
   schema: z.ZodType<T>,
   initialFilters: Record<string, string> = {},
 ) {
@@ -43,9 +43,11 @@ export function useEventPage<T extends Page>(
         for (const [key, value] of Object.entries(selection))
           query.set(key, value)
       const checked = await call(
-        (collection === 'events' || collection === 'lanes'
-          ? collection
-          : 'events/' + id + '/' + collection) +
+        (collection === 'dlq'
+          ? 'subscriptions/' + encodeURIComponent(id) + '/dlq'
+          : collection === 'events' || collection === 'lanes'
+            ? collection
+            : 'events/' + id + '/' + collection) +
           '?' +
           query,
         schema,

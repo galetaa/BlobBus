@@ -2,9 +2,12 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { FastifyInstance } from 'fastify'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
+import { freezeDlqPage } from './dlq-page.js'
+import { authorizeSubscription } from './subscription-access.js'
 import { freezeLaneSearch } from './lane-search.js'
 import { eventReadScope, freezeEventSearch } from './event-search.js'
 import {
+  dlqFilters,
   evidenceFilters,
   eventSearchFilters,
   laneSearchFilters,
@@ -30,6 +33,7 @@ const occurrenceQuery = evidenceFilters.occurrences.extend(base)
 const eventQuery = eventSearchFilters.extend(base)
 const queries = {
   events: eventQuery,
+  dlq: dlqFilters.extend(base),
   lanes: laneSearchFilters.extend(base),
   signatures: signatureQuery,
   occurrences: occurrenceQuery,
@@ -37,6 +41,7 @@ const queries = {
 type Resource = keyof typeof queries
 const order = {
   events: 'firstSeenAt,ingestId',
+  dlq: 'deliveryId',
   lanes: 'laneId',
   signatures: 'checkedAt,id',
   occurrences: 'blockNumber,logIndex,recordIndex,publicationId',
@@ -223,6 +228,8 @@ async function createSnapshot(
     await freezeEventSearch(c, snap.id, ctx, scope.grants, filters)
   else if (resource === 'lanes' && scope)
     await freezeLaneSearch(c, snap.id, ctx, scope.grants, filters)
+  else if (resource === 'dlq' && filters.subscriptionId)
+    await freezeDlqPage(c, snap.id, ctx, filters.subscriptionId, filters)
   else if (event) await freezeRows(c, resource, snap.id, ctx, event, filters)
   else throw new Error('INVALID_REQUEST')
   if (performance.now() >= deadline) throw new Error('SNAPSHOT_BUILD_BUSY')
@@ -243,7 +250,6 @@ export function eventPageRoutes(
     'occurrences',
   ] as const) {
     const catalogue = resource === 'events' || resource === 'lanes'
-    const identity = catalogue ? catalogueIdentity[resource] : null
     api.get(
       catalogue ? '/v1/' + resource : '/v1/events/:id/' + resource,
       async (r) => {
@@ -293,81 +299,120 @@ export function eventPageRoutes(
               grant.error === 'SCOPE_DENIED' ? 'NOT_FOUND' : grant.error,
             )
         }
-        const deadline = performance.now() + 3000
-        for (let attempt = 0; ; attempt++) {
-          try {
-            return await inTransaction(db, async (c) => {
-              await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
-              await c.query("SET LOCAL statement_timeout='3000ms'")
-              const key: Buffer = (
-                await c.query('SELECT key_bytes FROM reader.api_cursor_key')
-              ).rows[0].key_bytes
-              const selection = {
-                principal: coarse.id,
-                scope,
-                ctx,
-                event,
-                resource,
-                limit,
-                requested,
-              }
-              const { snap, after } = cursor
-                ? await resumeSnapshot(c, key, cursor, selection)
-                : await createSnapshot(c, appId, deadline, selection)
-              const total =
-                (
-                  await c.query(
-                    'SELECT max(ordinal) AS last FROM reader.api_snapshot_rows WHERE snapshot_id=$1',
-                    [snap.id],
-                  )
-                ).rows[0].last ?? 0
-              const page = (
-                await c.query(
-                  identity
-                    ? `WITH page AS MATERIALIZED (SELECT metadata,ordinal FROM reader.api_snapshot_rows
+        return snapshotPage(db, appId, cursor, r.id, {
+          principal: coarse.id,
+          scope,
+          ctx,
+          event,
+          resource,
+          limit,
+          requested,
+        })
+      },
+    )
+  }
+  api.get('/v1/subscriptions/:id/dlq', async (r) => {
+    const subscriptionId = z
+      .strictObject({ id: z.uuid() })
+      .parse(r.params)
+      .id.toLowerCase()
+    const parsed = queries.dlq.safeParse(r.query)
+    if (!parsed.success) {
+      if (unsupportedReaderFilter(parsed.error))
+        throw new Error('UNSUPPORTED_FILTER')
+      throw parsed.error
+    }
+    const principal = await authorizeSubscription(
+      auth,
+      r.headers.authorization,
+      appId,
+      subscriptionId,
+      'read',
+    )
+    const { limit, cursor, ...filters } = parsed.data
+    return snapshotPage(db, appId, cursor, r.id, {
+      principal,
+      scope: null,
+      ctx,
+      event: null,
+      resource: 'dlq',
+      limit,
+      requested: { ...filters, subscriptionId },
+    })
+  })
+}
+
+async function snapshotPage(
+  db: Pool,
+  appId: string,
+  cursor: string | undefined,
+  requestId: string,
+  selection: Selection,
+) {
+  const { resource, ctx } = selection
+  const catalogue = resource === 'events' || resource === 'lanes'
+  const identity = catalogue ? catalogueIdentity[resource] : null
+  const deadline = performance.now() + 3000
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await inTransaction(db, async (c) => {
+        await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+        await c.query("SET LOCAL statement_timeout='3000ms'")
+        const key: Buffer = (
+          await c.query('SELECT key_bytes FROM reader.api_cursor_key')
+        ).rows[0].key_bytes
+        const { snap, after } = cursor
+          ? await resumeSnapshot(c, key, cursor, selection)
+          : await createSnapshot(c, appId, deadline, selection)
+        const total =
+          (
+            await c.query(
+              'SELECT max(ordinal) AS last FROM reader.api_snapshot_rows WHERE snapshot_id=$1',
+              [snap.id],
+            )
+          ).rows[0].last ?? 0
+        const page = (
+          await c.query(
+            identity
+              ? `WITH page AS MATERIALIZED (SELECT metadata,ordinal FROM reader.api_snapshot_rows
                          WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3)
                        SELECT i.metadata||p.metadata AS metadata,p.ordinal FROM page p JOIN reader.${identity.table} i
                          ON i.context_id=$4 AND i.${identity.column}=decode(substr(p.metadata->>'${identity.key}',3),'hex')
                        ORDER BY p.ordinal`
-                    : 'SELECT metadata,ordinal FROM reader.api_snapshot_rows WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3',
-                  catalogue
-                    ? [snap.id, after, snap.page_size, ctx]
-                    : [snap.id, after, snap.page_size],
-                )
-              ).rows
-              const last = page.at(-1)?.ordinal ?? 0
-              const hasMore = last < total
-              const token = [snap.id, last, snap.expires_at.getTime()].join('.')
-              if (!cursor && !hasMore)
-                await c.query('DELETE FROM reader.api_snapshots WHERE id=$1', [
-                  snap.id,
-                ])
-              return {
-                snapshot: {
-                  id: snap.id,
-                  createdAt: snap.created_at.toISOString(),
-                  expiresAt: snap.expires_at.toISOString(),
-                },
-                items: page.map((item) => item.metadata),
-                totalMatched: String(total),
-                hasMore,
-                ...(hasMore
-                  ? { nextCursor: token + '.' + mac(key, token) }
-                  : {}),
-                requestId: r.id,
-              }
-            })
-          } catch (error) {
-            const code = (error as { code?: string }).code
-            if (code === '40001' || code === '40P01') {
-              if (attempt < 4) continue
-              throw new Error('SNAPSHOT_BUILD_BUSY')
-            }
-            if (code === '57014') throw new Error('SNAPSHOT_BUILD_BUSY')
-            throw error
-          }
+              : 'SELECT metadata,ordinal FROM reader.api_snapshot_rows WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3',
+            catalogue
+              ? [snap.id, after, snap.page_size, ctx]
+              : [snap.id, after, snap.page_size],
+          )
+        ).rows
+        const last = page.at(-1)?.ordinal ?? 0
+        const hasMore = last < total
+        const token = [snap.id, last, snap.expires_at.getTime()].join('.')
+        if (!cursor && !hasMore)
+          await c.query('DELETE FROM reader.api_snapshots WHERE id=$1', [
+            snap.id,
+          ])
+        return {
+          snapshot: {
+            id: snap.id,
+            createdAt: snap.created_at.toISOString(),
+            expiresAt: snap.expires_at.toISOString(),
+          },
+          items: page.map((item) => item.metadata),
+          totalMatched: String(total),
+          hasMore,
+          ...(hasMore ? { nextCursor: token + '.' + mac(key, token) } : {}),
+          requestId,
         }
-      },
-    )
+      })
+    } catch (error) {
+      const code = (error as { code?: string }).code
+      if (code === '40001' || code === '40P01') {
+        if (attempt < 4) continue
+        throw new Error('SNAPSHOT_BUILD_BUSY')
+      }
+      if (code === '57014') throw new Error('SNAPSHOT_BUILD_BUSY')
+      throw error
+    }
   }
 }

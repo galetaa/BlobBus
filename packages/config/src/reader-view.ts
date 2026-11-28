@@ -165,6 +165,30 @@ function evidencePage<T extends z.ZodType>(item: T) {
         BigInt(page.totalMatched) >= BigInt(page.items.length),
     )
 }
+export const dlqFilters = eventSearchFilters.pick({
+  laneId: true,
+  eventId: true,
+  sequenceFrom: true,
+  sequenceTo: true,
+})
+export const dlqPage = evidencePage(
+  z.strictObject({
+    deliveryId: z.uuid(),
+    subscriptionId: z.uuid(),
+    eventId: hash,
+    laneId: hash,
+    sequence: uint64,
+    replayGeneration: z.number().int().nonnegative(),
+    totalAttempts: uint64,
+    openedAt: z.iso.datetime(),
+    reasonCode: z.enum([
+      'TRANSIENT_HANDLER_ERROR',
+      'LOCAL_STORAGE_ERROR',
+      'VALIDATION_FAILED',
+      'LEASE_EXPIRED',
+    ]),
+  }),
+)
 export const eventSearchPage = evidencePage(eventSummary)
 export const signaturePage = evidencePage(signatureEvidence)
 export const occurrencePage = evidencePage(occurrence)

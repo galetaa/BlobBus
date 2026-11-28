@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { claimHeads } from '../../reader/dist/delivery-claims.js'
+import { rejectDelivery } from '../../reader/dist/delivery-outcomes.js'
 import { Buffer } from 'node:buffer'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -202,6 +205,87 @@ export async function checkLane({
       .subscriptionCursors,
     checked.subscriptionCursors,
   )
+  const queueUrl = base + '/bff/v1/subscriptions/' + subs[0].id + '/dlq'
+  assert.equal((await view.request.get(queueUrl)).status(), 403)
+  assert.equal(
+    (
+      await owner.request.get(
+        base + '/bff/v1/subscriptions/' + subs[1].id + '/dlq',
+      )
+    ).status(),
+    403,
+  )
+  await owner.goto(base + '/events/lane/' + id)
+  await owner.getByRole('link', { name: 'Открыть DLQ подписки' }).click()
+  await owner.getByText('По выбранным условиям доставок в DLQ нет.').waitFor()
+  const dlqSub = (
+    await db.query(
+      "INSERT INTO reader.subscriptions(context_id,name) VALUES($1,'DLQ browser') RETURNING id",
+      [ctx],
+    )
+  ).rows[0].id
+  await admin.query(
+    "INSERT INTO control.delivery_grants VALUES($1,$2,$3,'deliveries:read')",
+    [keyId, hex(manifest.appId), dlqSub],
+  )
+  await owner
+    .getByRole('textbox', { name: 'Идентификатор подписки' })
+    .fill(dlqSub)
+  await owner.getByRole('button', { name: 'Открыть подписку' }).click()
+  await owner.waitForURL(base + '/deliveries/' + dlqSub)
+  await owner.getByText('По выбранным условиям доставок в DLQ нет.').waitFor()
+  let failed
+  for (let attempt = 1; attempt <= 10; attempt++) {
+    const [delivery] = await claimHeads(db, ctx, dlqSub, randomUUID(), 1)
+    assert.equal(delivery.eventId, known.id)
+    assert.equal(delivery.attemptNumber, attempt)
+    failed = await rejectDelivery(db, ctx, dlqSub, delivery.deliveryId, {
+      leaseToken: delivery.leaseToken,
+      reasonCode: 'LOCAL_STORAGE_ERROR',
+    })
+    if (attempt < 10)
+      await admin.query(
+        'UPDATE reader.deliveries SET next_attempt_at=clock_timestamp() WHERE id=$1',
+        [delivery.deliveryId],
+      )
+  }
+  assert.equal(failed.state, 'DLQ')
+  await owner.getByRole('button', { name: 'Обновить список' }).click()
+  await owner
+    .getByRole('heading', { name: 'Ошибка локального хранилища' })
+    .waitFor()
+  assert.equal(
+    (
+      await (
+        await owner.request.get(
+          base + '/bff/v1/subscriptions/' + dlqSub + '/dlq',
+        )
+      ).json()
+    ).items[0].totalAttempts,
+    '10',
+  )
+  if (evidence)
+    await owner.screenshot({ path: join(evidence, 'delivery-dlq.png'), fullPage: true })
+
+  const filterField = owner.getByRole('textbox', {
+    name: 'Фильтр по идентификатору потока',
+  })
+  await filterField.fill('0x' + 'ff'.repeat(32))
+  await owner.getByRole('button', { name: 'Обновить список' }).click()
+  await owner.getByText('По выбранным условиям доставок в DLQ нет.').waitFor()
+  await filterField.fill(id)
+  await owner.getByRole('button', { name: 'Обновить список' }).click()
+  await owner
+    .getByRole('heading', { name: 'Ошибка локального хранилища' })
+    .waitFor()
+  await admin.query(
+    'DELETE FROM control.delivery_grants WHERE principal_id=$1 AND subscription_id=$2',
+    [keyId, dlqSub],
+  )
+  await owner.getByRole('button', { name: 'Обновить список' }).click()
+  await owner
+    .getByRole('heading', { name: 'Ошибка локального хранилища' })
+    .waitFor({ state: 'hidden' })
   await view.goto(base + '/events/' + known.id)
   await view
     .getByRole('link', { name: 'Непрерывные позиции и конфликты lane' })

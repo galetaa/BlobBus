@@ -7,6 +7,7 @@ import {
 import { PolicyServiceFailure, type PublisherPolicyClient } from '@blobbus/sdk/publisher-policy'
 import { dashboardNotifications } from './notifications.js'
 import {
+  dlqFilters,
   evidenceFilters,
   eventSearchFilters,
   laneSearchFilters,
@@ -701,19 +702,41 @@ export function dashboardServer(
     return { client: reader, actor: u }
   }
   dashboardNotifications(api, auth, r => eventReader(r, false, false))
-  for (const resource of ['events', 'lanes', 'signatures', 'occurrences'] as const)
+  async function deliveryReader(r: FastifyRequest) {
+    const actor = await auth.session(token(r))
+    if (
+      !actor.scopes.includes('deliveries:read') ||
+      !actor.appIds.includes(auth.manifest.appId) ||
+      !['owner', 'operator', 'viewer'].includes(actor.role)
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
+    return { client: reader, actor }
+  }
+  for (const resource of [
+    'events',
+    'lanes',
+    'signatures',
+    'occurrences',
+    'dlq',
+  ] as const)
     api.get(
-      resource === 'events' || resource === 'lanes'
-        ? '/bff/v1/' + resource
-        : '/bff/v1/events/:id/' + resource,
+      resource === 'dlq'
+        ? '/bff/v1/subscriptions/:id/dlq'
+        : resource === 'events' || resource === 'lanes'
+          ? '/bff/v1/' + resource
+          : '/bff/v1/events/:id/' + resource,
       async (r) => {
-        const { client, actor } = await eventReader(r)
+        const { client, actor } =
+          resource === 'dlq' ? await deliveryReader(r) : await eventReader(r)
         const parsed = (
-          resource === 'events'
-            ? eventSearchFilters
-            : resource === 'lanes'
-              ? laneSearchFilters
-              : evidenceFilters[resource]
+          resource === 'dlq'
+            ? dlqFilters
+            : resource === 'events'
+              ? eventSearchFilters
+              : resource === 'lanes'
+                ? laneSearchFilters
+                : evidenceFilters[resource]
         )
           .extend({
             limit: z
@@ -747,17 +770,25 @@ export function dashboardServer(
             throw new AuthError(409, 'CURSOR_CONTEXT_MISMATCH')
         }
         const result =
-          resource === 'events'
-            ? await client.listEvents(limit, cursor, filters)
-            : resource === 'lanes'
-              ? await client.listLanes(limit, cursor, filters)
-              : await client.getEvidencePage(
-                  z.strictObject({ id: fields.shape.appId }).parse(r.params).id,
-                  resource,
-                  limit,
-                  cursor,
-                  filters,
-                )
+          resource === 'dlq'
+            ? await client.listDlq(
+                z.strictObject({ id: z.uuid() }).parse(r.params).id,
+                limit,
+                cursor,
+                filters,
+              )
+            : resource === 'events'
+              ? await client.listEvents(limit, cursor, filters)
+              : resource === 'lanes'
+                ? await client.listLanes(limit, cursor, filters)
+                : await client.getEvidencePage(
+                    z.strictObject({ id: fields.shape.appId }).parse(r.params)
+                      .id,
+                    resource,
+                    limit,
+                    cursor,
+                    filters,
+                  )
         return {
           ...result,
           ...(result.nextCursor

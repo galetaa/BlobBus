@@ -10,15 +10,14 @@ import { healthRoutes, type Unready } from '@blobbus/observability/health'
 import { checkpointReadRoute } from './checkpoint-read.js'
 import { eventPageRoutes } from './event-pages.js'
 import { readerEventRoutes } from './event-read.js'
-import { parseApiBearer } from '@blobbus/config/api-key'
-import { randomUUID, timingSafeEqual } from 'node:crypto'
+import { authorizeSubscription } from './subscription-access.js'
+import { randomUUID } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { performance } from 'node:perf_hooks'
 import Fastify from 'fastify'
 import { z } from 'zod'
 import type { Pool } from 'pg'
 import { parseExactJson } from '@blobbus/config'
-import { dbBytes } from '@blobbus/db/transaction'
 import { claimHeads, pollSchema } from './delivery-claims.js'
 import {
   acknowledge,
@@ -27,28 +26,6 @@ import {
   nackSchema,
 } from './delivery-outcomes.js'
 
-async function authorize(
-  pool: Pool,
-  bearer: string | undefined,
-  appId: string,
-  sub: string,
-) {
-  if (!bearer) throw new Error('AUTHENTICATION_REQUIRED')
-  const key = parseApiBearer(bearer)
-  if (!key) throw new Error('INVALID_API_KEY')
-  const { id, digest } = key
-  const {
-    rows: [row],
-  } = await pool.query(
-    `SELECT k.secret_digest,(SELECT count(*)=2 FROM control.delivery_grants g
-    WHERE g.principal_id=k.key_id AND g.app_id=$2 AND g.subscription_id=$3 AND g.action IN ('deliveries:consume','payload:read')) allowed
-    FROM control.active_intake_keys k WHERE k.key_id=$1`,
-    [id, dbBytes(appId), sub],
-  )
-  if (!timingSafeEqual(digest, row?.secret_digest ?? Buffer.alloc(32)) || !row)
-    throw new Error('INVALID_API_KEY')
-  if (!row.allowed) throw new Error('SCOPE_DENIED')
-}
 const statusCodes: Record<string, number> = {
   NOT_FOUND: 404,
   READER_CONTROL_UNAVAILABLE: 503,
@@ -155,7 +132,13 @@ export function deliveryServer(
     const spec = pollSchema.parse(req.body)
     const deadline = performance.now() + spec.waitMs
     for (;;) {
-      await authorize(auth, req.headers.authorization, appId, sub)
+      await authorizeSubscription(
+        auth,
+        req.headers.authorization,
+        appId,
+        sub,
+        'consume',
+      )
       const deliveries = await claimHeads(
         db,
         ctx,
@@ -176,7 +159,13 @@ export function deliveryServer(
   for (const action of ['ack', 'nack'] as const) {
     app.post(path + '/:deliveryId/' + action, async (req) => {
       const { subscriptionId: sub, deliveryId: id } = identity.parse(req.params)
-      await authorize(auth, req.headers.authorization, appId, sub)
+      await authorizeSubscription(
+        auth,
+        req.headers.authorization,
+        appId,
+        sub,
+        'consume',
+      )
       const outcome =
         action === 'ack'
           ? await acknowledge(db, ctx, sub, id, ackSchema.parse(req.body))

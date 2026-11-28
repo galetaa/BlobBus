@@ -167,6 +167,9 @@ export function LaneDetail({
                     <dt>Подписка</dt>
                     <dd>
                       <Copy value={c.subscriptionId} />
+                      <Link href={'/deliveries/' + c.subscriptionId}>
+                        Открыть DLQ подписки
+                      </Link>
                     </dd>
                   </div>
                   <div>

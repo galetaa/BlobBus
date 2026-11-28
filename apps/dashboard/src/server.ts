@@ -781,6 +781,19 @@ export function dashboardServer(
     const content = await client.getContent(params.id, q.signatureHash)
     return { ...content, requestId: r.id }
   })
+  api.get('/bff/v1/retrieval-issues', async (r, reply) => {
+    empty.parse(r.query)
+    const { client } = await eventReader(r)
+    reply.header('Cache-Control', 'no-store')
+    return { ...(await client.retrievalIssues()), requestId: r.id }
+  })
+  api.get('/bff/v1/publications/:id', async (r, reply) => {
+    empty.parse(r.query)
+    const { client } = await eventReader(r)
+    const { id } = z.strictObject({ id: z.uuid() }).parse(r.params)
+    reply.header('Cache-Control', 'no-store')
+    return { ...(await client.getPublication(id)), requestId: r.id }
+  })
   for (const resource of ['events', 'checkpoints', 'lanes'] as const)
     api.get('/bff/v1/' + resource + '/:id', async (r) => {
       empty.parse(r.query)

@@ -99,6 +99,9 @@ export function CheckpointDetail({ id }: { id: string }) {
                 Блок {o.blockNumber} · {o.chainState}
               </h3>
               <Copy value={o.transactionHash} />
+              <Link href={'/events/publication/' + o.publicationId}>
+                Свидетельство публикации
+              </Link>
             </article>
           ))}
           {cp.occurrencesTruncated && <p>Показаны последние 20 включений.</p>}

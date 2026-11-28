@@ -81,6 +81,8 @@ const messages: Record<string, string> = {
   SENDER_POLICY_UNAVAILABLE: 'Для приложения ещё не настроен счёт отправителя.',
   POLICY_INVALID: 'Параметры политики не соответствуют установке.',
   POLICY_NOT_FOUND: 'Версия политики недоступна.',
+  READER_PUBLICATION_NOT_FOUND: 'Публикация недоступна в этом приложении.',
+  READER_PUBLICATION_MISMATCH: 'Reader вернул несогласованные сведения о публикации.',
   READER_CONTENT_NOT_FOUND: 'Reader не нашёл выбранное свидетельство.',
   READER_CONTENT_MISMATCH: 'Проверка целостности содержимого не прошла.',
   STALE_DRY_RUN:

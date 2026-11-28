@@ -1,0 +1,51 @@
+{
+  "test": "T-CHAIN-011",
+  "source": "ISOLATED_GETH_DEV_IPC_POSTGRESQL",
+  "checkedAt": "2026-11-28T21:35:10.989Z",
+  "image": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a",
+  "chainId": "1337",
+  "registry": "0x3a220f351252089d385b29beca14e27f204c296a",
+  "eventId": "0xf21834b1369b7592e7324ed5054c1fbe2c770eb011b979b5796bab38302c0e3a",
+  "batchHash": "0x7637e5723eb634fb24240e9e2e6a7e30965c7fe62576b871a098b08a46b79366",
+  "from": "0x71562b71999873db5b286df957af199ec94617f7",
+  "relay": "0xdb7d6ab1f17c6b31909ae466702703daef9269cf",
+  "readerMethods": [
+    "eth_chainId",
+    "eth_getBlockByNumber",
+    "eth_getLogs",
+    "eth_getTransactionByHash",
+    "eth_getTransactionReceipt"
+  ],
+  "publications": [
+    {
+      "tx": "0x5a8da230bcd0ce876db8d71f17ab9ff733c416ca0b4ba7ae57e8f89a4cabe272",
+      "publisher": "0xdb7d6ab1f17c6b31909ae466702703daef9269cf",
+      "direct_call": false,
+      "state": "UNSUPPORTED",
+      "last_reason": "UNSUPPORTED_INTERNAL_CALL",
+      "availability": "UNKNOWN",
+      "structure_status": null,
+      "records": 0
+    },
+    {
+      "tx": "0x4317f65b6077b455ef37d5effc14ba5541e4c63cbaf28a1a7ac2ac514d6c0a53",
+      "publisher": "0xdb7d6ab1f17c6b31909ae466702703daef9269cf",
+      "direct_call": false,
+      "state": "UNSUPPORTED",
+      "last_reason": "UNSUPPORTED_INTERNAL_CALL",
+      "availability": "UNKNOWN",
+      "structure_status": null,
+      "records": 0
+    },
+    {
+      "tx": "0x4c478c67ae0697ea7b03f3f66369d730f83244476753d32ca41ffdedd6976161",
+      "publisher": "0x71562b71999873db5b286df957af199ec94617f7",
+      "direct_call": true,
+      "state": "DONE",
+      "last_reason": null,
+      "availability": "AVAILABLE",
+      "structure_status": "VALID",
+      "records": 1
+    }
+  ]
+}

@@ -31,6 +31,7 @@ export class RetrievalFailure extends Error {
   constructor(
     readonly code: string,
     readonly availability: 'UNAVAILABLE' | 'CORRUPT' = 'UNAVAILABLE',
+    readonly observedSha256?: string,
   ) {
     super(code)
   }
@@ -156,9 +157,13 @@ async function electraSidecar(
     )
   const sidecar = data.find((s) => s.index === BigInt(index))
   if (!sidecar) throw new RetrievalFailure('SIDECAR_UNAVAILABLE')
-  if (sidecar.kzg_commitment !== commitment)
-    throw new RetrievalFailure('COMMITMENT_MISMATCH', 'CORRUPT')
   const blob = hexToBytes(sidecar.blob)
+  if (sidecar.kzg_commitment !== commitment)
+    throw new RetrievalFailure(
+      'COMMITMENT_MISMATCH',
+      'CORRUPT',
+      sha256Hex(blob),
+    )
   try {
     verifyElectraBlob(
       blob,
@@ -167,7 +172,7 @@ async function electraSidecar(
       expectedHash,
     )
   } catch {
-    throw new RetrievalFailure('INVALID_BLOB_PROOF', 'CORRUPT')
+    throw new RetrievalFailure('INVALID_BLOB_PROOF', 'CORRUPT', sha256Hex(blob))
   }
   return {
     blob,
@@ -234,6 +239,7 @@ async function readBlob(
             ? new RetrievalFailure(
                 e.code,
                 e.code === 'ARCHIVE_CORRUPT' ? 'CORRUPT' : 'UNAVAILABLE',
+                e.observedSha256,
               )
             : new RetrievalFailure(
                 source.name === 'network'
@@ -244,7 +250,7 @@ async function readBlob(
         source: source.name,
         outcome: failed.availability,
         reason: failed.code,
-        sha256: e instanceof ArchiveError ? (e.observedSha256 ?? null) : null,
+        sha256: failed.observedSha256 ?? null,
       })
       if (failed.availability === 'CORRUPT') corrupt = failed
       else unavailable = failed
@@ -296,7 +302,11 @@ export async function retrievePublication(
     if (call.functionName !== 'publishCalldata') return invalid()
     bytes = hexToBytes(call.args[3])
     if (keccak256(bytes) !== meta.batchHash)
-      throw new RetrievalFailure('BATCH_HASH_MISMATCH', 'CORRUPT')
+      throw new RetrievalFailure(
+        'BATCH_HASH_MISMATCH',
+        'CORRUPT',
+        sha256Hex(bytes),
+      )
     if (call.args[2] !== meta.messageCount || bytes.length !== meta.byteLength)
       return invalid()
   } else {

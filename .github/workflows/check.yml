@@ -43,6 +43,7 @@ jobs:
       - name: Install Chromium for dashboard tests
         run: pnpm --filter @blobbus/dashboard exec playwright-core install --with-deps chromium
       - run: pnpm test:e2e
+      - run: pnpm --filter @blobbus/reader test:internal-call
       - run: pnpm test:contracts
       - run: pnpm protocol:vectors
       - name: Package contract ABI and compiled protocol

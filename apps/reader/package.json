@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b",
-    "test:integration": "pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/*.test.mjs"
+    "test:integration": "pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/*.test.mjs",
+    "test:internal-call": "pnpm --filter @blobbus/contracts build && pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/internal-call.integration.mjs"
   },
   "dependencies": {
     "@blobbus/archive": "workspace:*",

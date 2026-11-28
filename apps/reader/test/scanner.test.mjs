@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Buffer } from 'node:buffer'
+import { randomBytes, randomUUID, createHash } from 'node:crypto'
+import { formatApiKey } from '@blobbus/config/api-key'
 import { readFileSync } from 'node:fs'
 import { URL, fileURLToPath } from 'node:url'
 import pg from 'pg'
@@ -241,7 +243,65 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
   ])
   assert.equal((await scan.scan(2)).state, 'REWOUND')
   await scan.scan(2)
-  assert.equal((await verify()).state, 'PARTIALLY_VALID')
+  const key = randomUUID(),
+    secret = randomBytes(32)
+  await owner.query(
+    "INSERT INTO control.users(id,login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES($1::uuid,$1::uuid::text,$1::uuid::text,'reader','unused','{}','viewer','ACTIVE')",
+    [key],
+  )
+  await owner.query(
+    "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$1,'reader','local-demo')",
+    [key, createHash('sha256').update(secret).digest()],
+  )
+  await owner.query(
+    "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,$5)",
+    [
+      key,
+      Buffer.from(app.appId.slice(2), 'hex'),
+      Buffer.from(wire.producer.slice(2), 'hex'),
+      wire.producerEpoch,
+      wire.serviceClass,
+    ],
+  )
+  const headers = { authorization: 'Bearer ' + formatApiKey(key, secret) }
+  const read = async (publicationId) => {
+    const response = await health.inject({
+      url: '/v1/publications/' + publicationId,
+      headers,
+    })
+    assert.equal(response.statusCode, 200, response.body)
+    return response.json()
+  }
+  const {
+    rows: [{ id: newPublication }],
+  } = await db.query(
+    'SELECT id FROM reader.publications WHERE context_id=$1 AND tx_hash=$2',
+    [ctx, Buffer.from(hash(101).slice(2), 'hex')],
+  )
+  const pending = await read(newPublication)
+  assert.equal(pending.verificationPending, true)
+  assert(!Object.hasOwn(pending, 'batchStatus'))
+  const verified = await verify()
+  assert.equal(verified.state, 'PARTIALLY_VALID')
+  assert.equal(verified.publicationId, newPublication)
+  const evaluated = await read(newPublication)
+  assert.equal(evaluated.batchStatus, 'PARTIALLY_VALID')
+  assert.equal(evaluated.availability, 'AVAILABLE')
+  assert.equal(evaluated.chainState, 'INCLUDED')
+  assert.equal(evaluated.verificationPending, false)
+  assert.deepEqual(
+    evaluated.records.map((r) => [
+      r.recordIndex,
+      r.result,
+      r.authenticAuthorized,
+    ]),
+    [
+      [0, 'INVALID_SIGNATURE', false],
+      [1, 'INVALID_SCHEMA', true],
+      [2, 'VALID', true],
+    ],
+  )
+  assert.equal(evaluated.observations[0].sourceId, 'test-branch')
   const histories = await db.query(
     'SELECT b.canonical,count(*) n FROM reader.event_occurrences o JOIN reader.publications p ON p.id=o.publication_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash WHERE p.context_id=$1 GROUP BY b.canonical ORDER BY b.canonical',
     [ctx],

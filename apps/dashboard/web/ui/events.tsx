@@ -18,6 +18,7 @@ export function EventSearch({inspectAttempts}:{inspectAttempts:boolean}) {
       <Heading title="События и восстановление" />
       <nav className="toolbar" aria-label="Разделы восстановления">
         <Link href="/events/lanes">Каталог lane</Link>
+        <Link href="/events/publications">Архив и получение данных</Link>
         {inspectAttempts && <Link href="/events/attempts">Отправки</Link>}
       </nav>
       <EventCatalogue />
@@ -245,6 +246,9 @@ export function EventDetail({
               <Copy value={o.blockHash} />
               <h3>Транзакция</h3>
               <Copy value={o.transactionHash} />
+              <Link href={'/events/publication/' + o.publicationId}>
+                Свидетельство публикации
+              </Link>
             </article>
           ))}
           {(e.occurrencesTruncated || occurrences.page) && (

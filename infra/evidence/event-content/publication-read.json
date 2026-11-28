@@ -1,0 +1,394 @@
+{
+  "source": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM",
+  "valid": {
+    "publicationId": "71df6991-4e28-42df-8c17-5d775b860300",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "chainId": "31337",
+    "registry": "0x1111111111111111111111111111111111111111",
+    "transport": "CALLDATA",
+    "publisher": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "transactionHash": "0x0303030303030303030303030303030303030303030303030303030303030303",
+    "transactionIndex": "0",
+    "blockNumber": "42",
+    "blockHash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+    "logIndex": "6",
+    "observedAt": "2026-11-28T21:40:28.470Z",
+    "directCall": true,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "verificationPending": false,
+    "batchStatus": "VALID",
+    "records": [
+      {
+        "recordIndex": 0,
+        "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+        "laneId": "0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4",
+        "sequence": "1",
+        "result": "VALID",
+        "authenticAuthorized": true
+      }
+    ],
+    "observations": [],
+    "observationsTruncated": false,
+    "requestId": "f1f0a12b-282e-4796-a4c0-8f02c6d05f27"
+  },
+  "archiveRetry": {
+    "publicationId": "f86aad3e-09d7-4d39-9d96-5d75c031d7ad",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "chainId": "31337",
+    "registry": "0x1111111111111111111111111111111111111111",
+    "transport": "BLOB",
+    "publisher": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "transactionHash": "0xd7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7",
+    "transactionIndex": "0",
+    "blockNumber": "42",
+    "blockHash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+    "logIndex": "215",
+    "observedAt": "2026-11-28T21:41:34.413Z",
+    "directCall": true,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "verificationPending": false,
+    "verifiedAt": "2026-11-28T21:41:34.414Z",
+    "batchStatus": "PARTIALLY_VALID",
+    "announcedVersionedHash": "0x01f0c3b9c07ad928712c1aded381fce8b8d8c275c022727fe5f317297a2487e6",
+    "verifiedKzg": {
+      "versionedHash": "0x01f0c3b9c07ad928712c1aded381fce8b8d8c275c022727fe5f317297a2487e6",
+      "commitment": "0x383838383838383838383838383838383838383838383838383838383838383838383838383838383838383838383838",
+      "slot": "9007199254740993",
+      "blockBlobIndex": "0"
+    },
+    "archiveCopy": {
+      "state": "RETRY",
+      "attempts": "1",
+      "reason": "ARCHIVE_UNAVAILABLE"
+    },
+    "records": [],
+    "retrieval": {
+      "state": "DONE",
+      "generation": "22"
+    },
+    "observations": [],
+    "observationsTruncated": false,
+    "requestId": "3aa54e6f-e49f-437e-954f-40fcacf6ccee"
+  },
+  "scoped": {
+    "publicationId": "f86aad3e-09d7-4d39-9d96-5d75c031d7ad",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "chainId": "31337",
+    "registry": "0x1111111111111111111111111111111111111111",
+    "transport": "BLOB",
+    "publisher": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "transactionHash": "0xd7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7",
+    "transactionIndex": "0",
+    "blockNumber": "42",
+    "blockHash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+    "logIndex": "215",
+    "observedAt": "2026-11-28T21:41:34.413Z",
+    "directCall": true,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "verificationPending": false,
+    "verifiedAt": "2026-11-28T21:41:34.414Z",
+    "batchStatus": "PARTIALLY_VALID",
+    "announcedVersionedHash": "0x01f0c3b9c07ad928712c1aded381fce8b8d8c275c022727fe5f317297a2487e6",
+    "verifiedKzg": {
+      "versionedHash": "0x01f0c3b9c07ad928712c1aded381fce8b8d8c275c022727fe5f317297a2487e6",
+      "commitment": "0x383838383838383838383838383838383838383838383838383838383838383838383838383838383838383838383838",
+      "slot": "9007199254740993",
+      "blockBlobIndex": "0"
+    },
+    "archiveCopy": {
+      "state": "AVAILABLE",
+      "attempts": "2",
+      "objectSha256": "0202020202020202020202020202020202020202020202020202020202020202",
+      "verifiedAt": "2026-11-28T21:41:34.437Z"
+    },
+    "records": [
+      {
+        "recordIndex": 0,
+        "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+        "laneId": "0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4",
+        "sequence": "1",
+        "result": "VALID",
+        "authenticAuthorized": true
+      }
+    ],
+    "retrieval": {
+      "state": "DONE",
+      "generation": "22"
+    },
+    "observations": [],
+    "observationsTruncated": false,
+    "requestId": "a9f9528b-13a8-4a0e-bb7a-a669bd5e8a50"
+  },
+  "expanded": {
+    "publicationId": "f86aad3e-09d7-4d39-9d96-5d75c031d7ad",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "chainId": "31337",
+    "registry": "0x1111111111111111111111111111111111111111",
+    "transport": "BLOB",
+    "publisher": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "transactionHash": "0xd7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7",
+    "transactionIndex": "0",
+    "blockNumber": "42",
+    "blockHash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+    "logIndex": "215",
+    "observedAt": "2026-11-28T21:41:34.413Z",
+    "directCall": true,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "verificationPending": false,
+    "verifiedAt": "2026-11-28T21:41:34.414Z",
+    "batchStatus": "PARTIALLY_VALID",
+    "announcedVersionedHash": "0x01f0c3b9c07ad928712c1aded381fce8b8d8c275c022727fe5f317297a2487e6",
+    "verifiedKzg": {
+      "versionedHash": "0x01f0c3b9c07ad928712c1aded381fce8b8d8c275c022727fe5f317297a2487e6",
+      "commitment": "0x383838383838383838383838383838383838383838383838383838383838383838383838383838383838383838383838",
+      "slot": "9007199254740993",
+      "blockBlobIndex": "0"
+    },
+    "archiveCopy": {
+      "state": "AVAILABLE",
+      "attempts": "2",
+      "objectSha256": "0202020202020202020202020202020202020202020202020202020202020202",
+      "verifiedAt": "2026-11-28T21:41:34.437Z"
+    },
+    "records": [
+      {
+        "recordIndex": 0,
+        "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+        "laneId": "0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4",
+        "sequence": "1",
+        "result": "VALID",
+        "authenticAuthorized": true
+      },
+      {
+        "recordIndex": 1,
+        "eventId": "0xfcee8c9c2eb1d1081b565c8687db131a29b7a0c6bb365d0ea67715f1c6f9e76a",
+        "laneId": "0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4",
+        "sequence": "95",
+        "result": "INVALID_SCHEMA",
+        "authenticAuthorized": true
+      }
+    ],
+    "retrieval": {
+      "state": "DONE",
+      "generation": "22"
+    },
+    "observations": [],
+    "observationsTruncated": false,
+    "requestId": "76f3536d-1254-4eff-8dda-5f68d5ec881c"
+  },
+  "broken": {
+    "publicationId": "acfa7b11-a065-4d35-859e-19abca15d996",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "chainId": "31337",
+    "registry": "0x1111111111111111111111111111111111111111",
+    "transport": "BLOB",
+    "publisher": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "transactionHash": "0xd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3",
+    "transactionIndex": "0",
+    "blockNumber": "42",
+    "blockHash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+    "logIndex": "211",
+    "observedAt": "2026-11-28T21:41:34.407Z",
+    "directCall": true,
+    "chainState": "FINALIZED",
+    "availability": "CORRUPT",
+    "verificationPending": true,
+    "announcedVersionedHash": "0x01f0c3b9c07ad928712c1aded381fce8b8d8c275c022727fe5f317297a2487e6",
+    "records": [],
+    "retrieval": {
+      "state": "RETRY",
+      "generation": "22",
+      "reason": "ARCHIVE_CORRUPT",
+      "nextAttemptAt": "2026-11-28T21:41:34.408Z"
+    },
+    "observations": [
+      {
+        "generation": "22",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "21",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "20",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "19",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "18",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "17",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "16",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "15",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "14",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "13",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "12",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "11",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "10",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "9",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "8",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "7",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "6",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "5",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "4",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "generation": "3",
+        "sourceOrder": 0,
+        "source": "archive/s3",
+        "outcome": "CORRUPT",
+        "observedAt": "2026-11-28T21:41:34.463Z",
+        "reason": "ARCHIVE_CORRUPT",
+        "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+      }
+    ],
+    "observationsTruncated": true,
+    "requestId": "95707836-2621-4bf1-bb2b-b86c7133fda0"
+  },
+  "readingPreservedJob": true
+}

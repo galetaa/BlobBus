@@ -587,6 +587,50 @@ test(
             ) {
               assert.equal(detail.eventId, publication.eventId)
               assert.equal(occurrence.publisher, profile.publisherSender.payer)
+              const checked = await globalThis.fetch(
+                origin + '/bff/v1/publications/' + occurrence.publicationId,
+                { headers: { cookie } },
+              )
+              assert.equal(checked.status, 200)
+              const evidence = await checked.json()
+              assert.equal(evidence.transactionHash, occurrence.transactionHash)
+              assert.equal(evidence.blockHash, occurrence.blockHash)
+              assert.equal(evidence.availability, 'AVAILABLE')
+              assert.equal(evidence.batchStatus, 'VALID')
+              assert.equal(evidence.verificationPending, false)
+              assert.ok(
+                evidence.records.some(
+                  (record) =>
+                    record.eventId === publication.eventId &&
+                    record.result === 'VALID',
+                ),
+              )
+              assert.ok(
+                evidence.observations.some(
+                  (row) => row.outcome === 'AVAILABLE',
+                ),
+              )
+              if (occurrence.transport === 'BLOB') {
+                const commitment = Buffer.from(
+                  evidence.verifiedKzg.commitment.slice(2),
+                  'hex',
+                )
+                const versioned = createHash('sha256')
+                  .update(commitment)
+                  .digest()
+                versioned[0] = 1
+                assert.equal(
+                  '0x' + versioned.toString('hex'),
+                  evidence.announcedVersionedHash,
+                )
+                assert.equal(
+                  evidence.verifiedKzg.versionedHash,
+                  evidence.announcedVersionedHash,
+                )
+                assert.ok(evidence.verifiedKzg.blockBlobIndex !== undefined)
+                assert.ok(evidence.archiveCopy)
+              }
+              publication.readerEvidence = evidence
               publication.occurrence = occurrence
               break
             }

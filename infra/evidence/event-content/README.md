@@ -71,3 +71,20 @@ BB-036 связывает REQ-API-013 и REQ-UI-012 с проверкой T-API-
 BB_TEST_CONTENT_EVIDENCE="$(mktemp -d)" pnpm --filter @blobbus/dashboard test:event-content
 pnpm --filter @blobbus/publisher test:integration
 ```
+
+## Диагностика публикации
+
+| Требование и задача | Что проверяет сценарий | Доказательство |
+|---|---|---|
+| REQ-PROTO-013, BB-031/033, T-CHAIN-011 | Geth обработал один и тот же подписанный batch в конструкторе посредника, при вызове посредника и при прямой отправке в Registry. Все три receipt содержат лог Registry с одним batch hash. Reader сохранил два внутренних вызова с причиной UNSUPPORTED_INTERNAL_CALL. Прямая отправка дала одну проверенную запись. | [Три транзакции и методы RPC](internal-call-geth.json) · [Сценарий с изолированным Geth и PostgreSQL](../../../apps/reader/test/internal-call.integration.mjs) |
+| REQ-API-003/018, REQ-DATA-012, REQ-UI-003/004, BB-036/050, T-UI-001 | Chromium открыл публикацию по ссылке на конкретное включение. После выдачи разрешения на второй класс сервиса появились ID и ошибка схемы второй записи. Общий результат PARTIALLY_VALID был виден до и после изменения прав. | [Ответы BFF](publication-read.json) · [Сценарий браузера](../../../apps/dashboard/test/publication-read.mjs) |
+| REQ-UI-003, BB-032/050 | Из 22 сохранённых наблюдений о повреждённой архивной копии карточка показала последние 20. Для другого blob сбой записи в архив появился в списке проблем при доступных данных. После подтверждения копии список обновился. | [Карточка в окне 360 пикселей](publication-retrieval.png) · [Поля archiveRetry и scoped](publication-read.json) |
+| BB-032/033, глава 06 §5 | Тест создал KZG commitment и proof для подписанного события. Последовательно проверены отсутствие sidecar, несовпадение commitment, повреждённые байты, успешное извлечение и неверный хеш calldata. Для полученных байтов сверяется SHA-256. | [Тест источников](../../../apps/reader/test/source-digest.test.mjs) |
+
+Для сценария T-CHAIN-011 нужны Docker, PostgreSQL и закреплённый образ Geth из конфигурации M0. Тест запускает узел в режиме dev с отключённой сетью и временным Unix-сокетом. Браузерный сценарий начинает с синтетических записей в PostgreSQL. [Проверка реального восстановления из MinIO](../a8-archive.md)
+
+```sh
+pnpm --filter @blobbus/reader test:internal-call
+pnpm --filter @blobbus/reader test:integration
+BB_TEST_CONTENT_EVIDENCE="$(mktemp -d)" pnpm --filter @blobbus/dashboard test:event-content
+```

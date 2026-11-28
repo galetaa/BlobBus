@@ -239,7 +239,9 @@ export async function verifyNext(
             id: sourceId,
             outcome: bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
             reason: fail?.code ?? null,
-            sha256: bundle?.bytes ? sha256Hex(bundle.bytes) : null,
+            sha256: bundle?.bytes
+              ? sha256Hex(bundle.bytes)
+              : (fail?.observedSha256 ?? null),
           },
         ]
     for (const [order, observation] of attempts.entries()) {

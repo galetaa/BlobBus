@@ -1,3 +1,4 @@
+import { PublicationDetail, RetrievalIssues } from '../ui/publication-detail'
 import { PublisherBatch } from '../ui/publisher-batch'
 import { Attempts, AttemptDetail } from '../ui/attempts'
 import { SchedulerFlush } from '../ui/scheduler-flush'
@@ -294,13 +295,20 @@ function Workspace({
           ) : section === 'profile' ? (
             <Profile s={s} exit={exit} />
           ) : section === 'events' && s.scopes.includes('events:read') ? (
-            id === 'lanes' && !mode ? (
+            id === 'publications' && !mode ? (
+              <RetrievalIssues key={s.userId + s.authRevision} />
+            ) : id === 'lanes' && !mode ? (
               <LaneCatalogue key={s.userId + s.authRevision} />
             ) : id === 'lane' && mode ? (
               <LaneDetail
                 key={s.userId + s.authRevision + mode}
                 id={mode}
                 showCursors={s.scopes.includes('deliveries:read')}
+              />
+            ) : id === 'publication' && mode ? (
+              <PublicationDetail
+                key={s.userId + s.authRevision + mode}
+                id={mode}
               />
             ) : id === 'checkpoint' && mode ? (
               <CheckpointDetail id={mode} />

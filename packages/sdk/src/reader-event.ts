@@ -7,6 +7,8 @@ import { z } from 'zod'
 import { clientApiKey } from '@blobbus/config/api-key'
 import {
   readerEvent,
+  readerPublication,
+  retrievalIssues,
   readerCheckpoint,
   readerLane,
   laneSummary,
@@ -19,7 +21,7 @@ import {
   signaturePage,
   occurrencePage,
 } from '@blobbus/config/reader-view'
-import type { ApplicationManifest } from '@blobbus/config'
+import { sha256Hex, type ApplicationManifest } from '@blobbus/config'
 import {
   address,
   bytes32,
@@ -245,6 +247,57 @@ export class ReaderEventClient {
     if (view.laneId !== laneId)
       throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
     this.checkLaneIdentity(view)
+    return view
+  }
+  async retrievalIssues() {
+    const result = retrievalIssues.safeParse(
+      await this.read(
+        '/v1/control/retrieval-issues',
+        'READER_PUBLICATION_NOT_FOUND',
+      ),
+    )
+    if (!result.success)
+      throw new ReaderEventFailure(503, 'READER_PUBLICATION_MISMATCH')
+    const view = result.data
+    if (
+      view.appId !== this.manifest.appId ||
+      view.chainId !== String(this.manifest.domain.chainId) ||
+      view.registry !== this.manifest.domain.verifyingContract
+    )
+      throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    return view
+  }
+  async getPublication(id: string) {
+    const publicationId = z.uuid().parse(id).toLowerCase()
+    const parsed = readerPublication.safeParse(
+      await this.read(
+        '/v1/publications/' + publicationId,
+        'READER_PUBLICATION_NOT_FOUND',
+      ),
+    )
+    if (!parsed.success)
+      throw new ReaderEventFailure(503, 'READER_PUBLICATION_MISMATCH')
+    const view = parsed.data
+    if (
+      view.publicationId !== publicationId ||
+      view.appId !== this.manifest.appId ||
+      view.chainId !== String(this.manifest.domain.chainId) ||
+      view.registry !== this.manifest.domain.verifyingContract
+    )
+      throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    if (view.verifiedKzg) {
+      const commitment = Buffer.from(
+        view.verifiedKzg.commitment.slice(2),
+        'hex',
+      )
+      const versionedHash = '0x01' + sha256Hex(commitment).slice(2)
+      if (
+        view.transport !== 'BLOB' ||
+        versionedHash !== view.verifiedKzg.versionedHash ||
+        versionedHash !== view.announcedVersionedHash
+      )
+        throw new ReaderEventFailure(503, 'READER_PUBLICATION_MISMATCH')
+    }
     return view
   }
   async getCheckpoint(id: string) {

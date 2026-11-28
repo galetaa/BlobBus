@@ -312,6 +312,19 @@ test('Registry checkpoints use the deployed topic layout, bounded historical rec
   assert.equal(detail.verifiedThroughSequence, '1')
   assert.deepEqual(detail.reasonCodes, ['SIGNED_PREFIX_VERIFIED'])
   assert.equal(detail.occurrences[0].chainState, 'FINALIZED')
+  const pub = (
+    await api.inject({
+      url: '/v1/publications/' + detail.occurrences[0].publicationId,
+      headers,
+    })
+  ).json()
+  assert.equal(pub.checkpointId, one)
+  assert.equal(pub.checkpointAuthorization, 'AUTHORIZED')
+  assert.equal(pub.verificationPending, false)
+  assert.equal(pub.transport, 'CHECKPOINT')
+  assert.equal(pub.availability, 'AVAILABLE')
+  assert(!Object.hasOwn(pub, 'batchStatus'))
+
   assert(!JSON.stringify(detail).includes('signature'))
   await check(one, 'SATISFIED')
   tip = final = 5

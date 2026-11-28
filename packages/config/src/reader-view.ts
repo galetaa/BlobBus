@@ -325,3 +325,154 @@ export const laneSummary = readerLane
     ]),
   })
 export const laneSearchPage = evidencePage(laneSummary)
+
+export const retrievalReason = z.enum([
+  'UNSUPPORTED_INTERNAL_CALL',
+  'SOURCE_UNAVAILABLE',
+  'TRANSACTION_UNAVAILABLE',
+  'TX_BINDING_MISMATCH',
+  'SLOT_BINDING_MISMATCH',
+  'BEACON_BRANCH_UNAVAILABLE',
+  'SIDECAR_UNAVAILABLE',
+  'COMMITMENT_MISMATCH',
+  'INVALID_BLOB_PROOF',
+  'ARCHIVE_CORRUPT',
+  'ARCHIVE_UNAVAILABLE',
+  'ARCHIVE_MATERIAL_UNAVAILABLE',
+  'ARCHIVE_MISSING',
+  'CONSENSUS_UNAVAILABLE',
+  'NO_RETRIEVAL_SOURCES',
+  'BATCH_HASH_MISMATCH',
+  'BLOCK_BINDING_MISMATCH',
+  'INVALID_CHECKPOINT_CALL',
+  'INVALID_CHECKPOINT_BINDING',
+  'RETRIEVAL_ERROR',
+])
+const archiveState = z.enum(['PENDING', 'IN_PROGRESS', 'RETRY', 'AVAILABLE'])
+const sha256Digest = z.string().regex(/^[a-f0-9]{64}$/)
+export const readerPublication = z
+  .strictObject({
+    publicationId: z.uuid(),
+    appId: hash,
+    chainId: decimal.max(78),
+    registry: addr,
+    transport: z.enum(['CALLDATA', 'BLOB', 'CHECKPOINT']),
+    publisher: addr,
+    transactionHash: hash,
+    transactionIndex: uint64,
+    blockNumber: uint64,
+    blockHash: hash,
+    logIndex: uint64,
+    observedAt: z.iso.datetime(),
+    directCall: z.boolean(),
+    chainState: occurrence.shape.chainState,
+    availability: occurrence.shape.availability,
+    verificationPending: z.boolean(),
+    verifiedAt: z.iso.datetime().optional(),
+    batchStatus: z
+      .enum(['STRUCTURE_INVALID', 'VALID', 'PARTIALLY_VALID'])
+      .optional(),
+    batchHash: hash.optional(),
+    announcedVersionedHash: hash.optional(),
+    verifiedKzg: z
+      .strictObject({
+        versionedHash: hash,
+        commitment: z.string().regex(/^0x[0-9a-f]{96}$/),
+        slot: uint64.optional(),
+        blockBlobIndex: uint64.optional(),
+      })
+      .optional(),
+    archiveCopy: z
+      .strictObject({
+        state: archiveState,
+        attempts: uint64,
+        reason: retrievalReason.optional(),
+        objectSha256: sha256Digest.optional(),
+        verifiedAt: z.iso.datetime().optional(),
+      })
+      .optional(),
+    checkpointId: hash.optional(),
+    checkpointAuthorization: z.enum(['AUTHORIZED', 'UNAUTHORIZED']).optional(),
+    records: z
+      .array(
+        z.strictObject({
+          recordIndex: z.int().min(0).max(255),
+          eventId: hash,
+          laneId: hash,
+          sequence: uint64,
+          result: z.enum([
+            'VALID',
+            'INVALID_FIELDS',
+            'INVALID_SIGNATURE',
+            'INVALID_SCHEMA',
+            'PAYLOAD_TOO_LARGE',
+            'UNAUTHORIZED_PRODUCER',
+          ]),
+          authenticAuthorized: z.boolean(),
+        }),
+      )
+      .max(256),
+    retrieval: z
+      .strictObject({
+        state: z.enum([
+          'PENDING',
+          'IN_PROGRESS',
+          'DONE',
+          'RETRY',
+          'UNSUPPORTED',
+        ]),
+        generation: uint64,
+        reason: retrievalReason.optional(),
+        nextAttemptAt: z.iso.datetime().optional(),
+      })
+      .optional(),
+    observations: z
+      .array(
+        z.strictObject({
+          generation: uint64,
+          sourceOrder: z.int().min(0).max(16),
+          source: z.enum(['network', 'archive/s3', 'archive/secondary']),
+          sourceId: z
+            .string()
+            .regex(/^[A-Za-z0-9_.-]{1,96}$/)
+            .optional(),
+          outcome: z.enum(['AVAILABLE', 'UNAVAILABLE', 'CORRUPT']),
+          observedAt: z.iso.datetime(),
+          reason: retrievalReason.optional(),
+          sha256: sha256Digest.optional(),
+        }),
+      )
+      .max(20),
+    observationsTruncated: z.boolean(),
+    requestId: readerEvent.shape.requestId,
+  })
+  .refine((v) =>
+    v.transport === 'CHECKPOINT'
+      ? !v.batchStatus && !v.records.length
+      : v.verificationPending === (v.batchStatus === undefined),
+  )
+export const retrievalIssues = z.strictObject({
+  requestId: readerEvent.shape.requestId,
+  appId: hash,
+  chainId: decimal.max(78),
+  registry: addr,
+  hasMore: z.boolean(),
+  items: z
+    .array(
+      readerPublication
+        .pick({
+          publicationId: true,
+          transport: true,
+          blockNumber: true,
+          chainState: true,
+          availability: true,
+          directCall: true,
+          transactionHash: true,
+        })
+        .extend({
+          reason: retrievalReason.optional(),
+          archiveState: archiveState.optional(),
+        }),
+    )
+    .max(50),
+})

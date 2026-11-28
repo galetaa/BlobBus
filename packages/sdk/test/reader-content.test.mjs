@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { randomBytes, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
@@ -192,4 +192,77 @@ test('reader lane detail binds the portable key to the request and configured do
     status: 503,
     code: 'READER_LANE_MISMATCH',
   })
+})
+
+test('publication detail binds its KZG commitment, Registry announcement and selected log', async (t) => {
+  const publicationId = randomUUID(),
+    commitment = Buffer.alloc(48, 123)
+  const versionedHash =
+    '0x01' + createHash('sha256').update(commitment).digest('hex').slice(2)
+  const expected = {
+    publicationId,
+    appId: manifest.appId,
+    chainId: String(manifest.domain.chainId),
+    registry: manifest.domain.verifyingContract,
+    transport: 'BLOB',
+    publisher: envelope.producer,
+    transactionHash: '0x' + '1'.repeat(64),
+    transactionIndex: '0',
+    blockNumber: '42',
+    blockHash: '0x' + '2'.repeat(64),
+    logIndex: '0',
+    directCall: true,
+    observedAt: '2026-11-28T00:00:00.000Z',
+    chainState: 'INCLUDED',
+    availability: 'AVAILABLE',
+    verificationPending: false,
+    batchStatus: 'VALID',
+    announcedVersionedHash: versionedHash,
+    verifiedKzg: {
+      versionedHash,
+      commitment: '0x' + commitment.toString('hex'),
+    },
+    records: [],
+    observations: [],
+    observationsTruncated: false,
+    requestId: 'test',
+  }
+  let body = expected
+  const server = createServer((req, res) => {
+    assert.equal(req.url, '/v1/publications/' + publicationId)
+    res
+      .writeHead(200, { 'Content-Type': 'application/json' })
+      .end(JSON.stringify(body))
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => {
+    server.closeAllConnections()
+    return new Promise((resolve) => server.close(resolve))
+  })
+  const client = new ReaderEventClient(
+    'http://127.0.0.1:' + server.address().port,
+    formatApiKey(randomUUID(), randomBytes(32)),
+    manifest,
+  )
+  const read = () => client.getPublication(publicationId)
+  assert.deepEqual(await read(), expected)
+  for (const change of [
+    { announcedVersionedHash: expected.blockHash },
+    {
+      verifiedKzg: {
+        ...expected.verifiedKzg,
+        commitment: '0x' + '00'.repeat(48),
+      },
+    },
+    { transport: 'CALLDATA' },
+  ]) {
+    body = { ...expected, ...change }
+    await assert.rejects(read, {
+      status: 503,
+      code: 'READER_PUBLICATION_MISMATCH',
+    })
+  }
+  body = { ...expected, publicationId: randomUUID() }
+  await assert.rejects(read, { status: 503, code: 'READER_DOMAIN_MISMATCH' })
 })

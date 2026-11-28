@@ -1,3 +1,4 @@
+import { checkPublication } from './publication-read.mjs'
 // The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
 import test from 'node:test'
 import { checkNotifications } from './reader-notifications.mjs'
@@ -151,6 +152,16 @@ test('explicit evidence read, binary download, signed identity and intersected g
     db = new pg.Pool({ user: 'bb_test_reader' }),
     control = new pg.Pool({ user: 'bb_test_control' }),
     grants = new pg.Pool({ user: 'bb_test_intake_auth' })
+  let browser, bff, reader
+  // Close consumers of SSE before their services and PostgreSQL pools.
+  t.after(() => browser?.close())
+  for (const service of [() => bff, () => reader]) {
+    t.after(async () => {
+      const server = service()
+      server?.server.closeAllConnections()
+      await server?.close()
+    })
+  }
   t.after(() =>
     Promise.all([admin, owner, db, control, grants].map((p) => p.end())),
   )
@@ -261,7 +272,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
       ],
     )
   for (const action of ['events:read', 'payload:read']) await grant(action)
-  const reader = deliveryServer(db, grants, ctx, manifest.appId)
+  reader = deliveryServer(db, grants, ctx, manifest.appId)
   let reads = 0
   reader.addHook('onRequest', async (r, reply) => {
     if (r.headers['x-test-hold-sse'] === '1' && r.url.startsWith('/v1/notifications?')) {
@@ -274,7 +285,6 @@ test('explicit evidence read, binary download, signed identity and intersected g
     if (r.url.includes('/content')) reads++
   })
   const upstream = await reader.listen({ host: '127.0.0.1', port: 0 })
-  t.after(() => reader.close())
   const authHeader = { authorization: 'Bearer ' + formatApiKey(keyId, secret) }
   const firstPage = await globalThis.fetch(upstream + '/v1/events?limit=1&appId=' + manifest.appId, { headers: authHeader })
   assert.equal(firstPage.status, 200)
@@ -304,7 +314,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
   const port = probe.address().port
   await new Promise((done) => probe.close(done))
   const base = 'http://127.0.0.1:' + port
-  const bff = dashboardServer(
+  bff = dashboardServer(
     auth,
     new JobDraftClient('http://127.0.0.1:1', randomBytes(32).toString('hex')),
     base,
@@ -314,14 +324,12 @@ test('explicit evidence read, binary download, signed identity and intersected g
   )
   await mountWeb(bff, 'local-demo', 'Проверка свидетельств', true)
   await bff.listen({ host: '127.0.0.1', port })
-  t.after(() => bff.close())
-  const browser = await chromium.launch({
+  browser = await chromium.launch({
     headless: true,
     ...(process.env.BB_CHROMIUM_PATH
       ? { executablePath: process.env.BB_CHROMIUM_PATH }
       : {}),
   })
-  t.after(() => browser.close())
   async function login(name, password, id) {
     const page = await browser.newPage({
       viewport: { width: 360, height: 800 },
@@ -347,6 +355,26 @@ test('explicit evidence read, binary download, signed identity and intersected g
     assert.equal(await article.getByText('6', { exact: true }).count(), 1)
     assert.equal(await article.getByText('Финальность подтверждена reader').count(), state === 'FINALIZED' ? 1 : 0)
   }
+  const publicationId = meta.occurrences.find(
+    (o) => o.blockHash === finalized,
+  ).publicationId
+  const orphanPublicationId = meta.occurrences.find(
+    (o) => o.blockHash === orphan,
+  ).publicationId
+  await view
+    .locator('article')
+    .filter({ hasText: finalized })
+    .getByRole('link', { name: 'Свидетельство публикации' })
+    .click()
+  await view.getByRole('heading', { name: 'Публикация в сети' }).waitFor()
+  await view.getByText('Запись 0 · VALID').waitFor()
+  const validPublication = await (
+    await view.request.get(base + '/bff/v1/publications/' + publicationId)
+  ).json()
+  assert.equal(validPublication.availability, 'AVAILABLE')
+  assert.equal(validPublication.verificationPending, false)
+  assert.equal(validPublication.batchStatus, 'VALID')
+  await view.goBack()
   assert.equal(meta.schemaResult, 'VALID')
   assert.equal(meta.authorizationResult, 'AUTHORIZED')
   await view.getByText('Результаты проверки подписей (1)').click()
@@ -528,4 +556,26 @@ test('explicit evidence read, binary download, signed identity and intersected g
         2,
       ) + '\n',
     )
+  const publicationViewer = await login('metadata.viewer', viewerPass, known.id)
+  try {
+    await checkPublication({
+      db,
+      admin,
+      ctx,
+      base,
+      page: publicationViewer,
+      known,
+      finalized,
+      valid: validPublication,
+      orphanPublicationId,
+      envelope,
+      retain,
+      keyId,
+      upstream,
+      bearer: formatApiKey(keyId, secret),
+      evidence,
+    })
+  } finally {
+    await publicationViewer.close()
+  }
 })

@@ -1,3 +1,4 @@
+import { publicationReadRoute } from './publication-read.js'
 import { NotificationHub } from '@blobbus/db/notifications'
 import { notificationRoute } from '@blobbus/observability/notifications'
 import { laneReadRoute } from './lane-read.js'
@@ -174,6 +175,7 @@ export function deliveryServer(
   laneReadRoute(app, db, auth, ctx, appId)
   notificationRoute(app, new NotificationHub(db, auth, 'reader', ctx, appId))
   checkpointReadRoute(app, db, auth, ctx, appId)
+  publicationReadRoute(app, db, auth, ctx, appId)
   readerEventRoutes(app, db, auth, ctx, appId)
   eventPageRoutes(app, db, auth, ctx, appId)
   return app

@@ -1,5 +1,5 @@
 import { verifyAnalysis } from './benchmark-analysis.mjs'
-import { readFile, rename } from 'node:fs/promises'
+import { mkdir, readFile, rename, rm } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { createHash, randomUUID } from 'node:crypto'
 import { execFile } from 'node:child_process'
@@ -19,6 +19,7 @@ export async function verifyExecutions({
   review,
   manifest,
   restart,
+  owner,
 }) {
   const url = '/v1/control/benchmark-runs'
   const get = async (path) =>
@@ -217,6 +218,50 @@ export async function verifyExecutions({
         start.runId,
         'output',
       )
+      // A restored schema-018 terminal row has latency measurements, but no
+      // publication projection. Its first authenticated recovery is cached.
+      const legacyId = randomUUID(),
+        dir = join(process.env.BB_BENCHMARK_RUN_DIR, manifest.digest, legacyId)
+      const older = {
+        ...report,
+        policies: report.policies.map((policy) => {
+          const old = { ...policy }
+          delete old.publication
+          return old
+        }),
+      }
+      await owner.query(
+        `INSERT INTO control.benchmark_executions(id,app_id,stand_digest,actor_id,review_id,review_digest,lifecycle,started_at,finished_at,progress,outcome,report,report_digest,analysis)
+       SELECT $1,app_id,stand_digest,actor_id,review_id,review_digest,lifecycle,started_at,finished_at,progress,outcome,report,report_digest,$2 FROM control.benchmark_executions WHERE id=$3`,
+        [legacyId, older, start.runId],
+      )
+      const lookup = url + '/' + legacyId + '/analysis'
+      try {
+        assert.deepEqual((await get(lookup)).json(), older)
+        await mkdir(dir, { mode: 0o700 })
+        await rename(source, join(dir, 'output'))
+        try {
+          assert.deepEqual((await get(lookup)).json(), report)
+        } finally {
+          await rename(join(dir, 'output'), source)
+        }
+        assert.deepEqual((await get(lookup)).json(), report)
+        assert.equal(
+          (
+            await owner.query(
+              'SELECT run_id FROM control.benchmark_recovered_analysis WHERE run_id=$1',
+              [legacyId],
+            )
+          ).rowCount,
+          1,
+        )
+      } finally {
+        await owner.query(
+          'DELETE FROM control.benchmark_executions WHERE id=$1',
+          [legacyId],
+        )
+        await rm(dir, { recursive: true, force: true })
+      }
       await rename(source, source + '.offline')
       try {
         assert.deepEqual((await get(path + '/analysis')).json(), report)

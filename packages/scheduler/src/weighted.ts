@@ -36,6 +36,7 @@ export interface Service {
   producer: Address
   bytes: number
   source: 'DRR' | 'EDF'
+  selectionMode: 'EDF' | 'DRR_RESERVED' | 'DRR_REMAINDER'
 }
 export interface WeightedPlan {
   service: Service[]
@@ -196,6 +197,12 @@ export function* selectWeighted(
       producer: selected.producer,
       bytes: selected.marginalBytes,
       source: phase === 'urgent' ? 'EDF' : 'DRR',
+      selectionMode:
+        phase === 'urgent'
+          ? 'EDF'
+          : phase === 'reserve'
+            ? 'DRR_RESERVED'
+            : 'DRR_REMAINDER',
     })
     pending.delete(selected.laneId)
     bytes += selected.marginalBytes

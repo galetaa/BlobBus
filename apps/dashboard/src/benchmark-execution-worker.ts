@@ -1,3 +1,4 @@
+import { projectAnalysis } from '@blobbus/config/benchmark-analysis'
 import { analyzeArchived } from './benchmark-legacy-analysis.js'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -177,7 +178,15 @@ export function executionWorker(
           document,
           marker.resultSha256,
           out,
-        ).catch(() => null)
+        ).catch(() => {
+          // A finalized result already contains latency and cost denominators
+          // in newer releases, even when a journal volume is temporarily offline.
+          try {
+            return projectAnalysis(document, marker.resultSha256)
+          } catch {
+            return null
+          }
+        })
         if (
           row.sha !== r.reviewSha256 ||
           row.manifest_sha !== r.manifestSha256 ||

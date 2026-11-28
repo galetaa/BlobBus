@@ -273,11 +273,34 @@ test(
         JSON.stringify(imported) + '\n',
       )
     }
+    const publication = page.getByRole('region', {
+      name: 'Публикации и производители',
+    })
+    await publication
+      .getByLabel('Стадия публикации')
+      .selectOption('rpcAccepted')
+    await publication.getByText(/blob — 83, calldata/).waitFor()
+    await publication.getByLabel('Стадия публикации').selectOption('finalized')
+    await publication.getByText(/blob — 75, calldata/).waitFor()
+    await publication.getByText('Режим выбора и подписанный класс').click()
+    await publication
+      .getByText('Разбиение недоступно', { exact: true })
+      .first()
+      .waitFor()
+    await publication.getByText('Режим выбора и подписанный класс').click()
+    const physical = publication
+      .getByText('Payload в физическом объёме', { exact: true })
+      .locator('..')
+      .locator('dd')
+    await physical.waitFor()
     const amount = page.locator('.bench-values dd').first()
     const initial = await amount.innerText()
     await page
       .getByLabel('Политика', { exact: true })
       .selectOption('calldata_immediate_v1')
+    await publication
+      .getByText('На выбранной стадии нет blob-пакетов.')
+      .waitFor()
     assert.notEqual(await amount.innerText(), initial)
     await page.getByLabel('Интервал наблюдения').selectOption('warmup')
     assert.match(
@@ -399,6 +422,37 @@ test(
     assert.equal(measured.resultSha256, run.outcome.resultSha256)
     const b7 = measured.policies.find((p) => p.preset === 'blobbus_v1')
     await page.getByLabel('Измеряемый этап').selectOption('outboxToApplication')
+    const target =
+      b7.publication.producers.find((p) => p.drrBytes > 0) ??
+      b7.publication.producers[0]
+    await publication
+      .getByLabel('Производитель нагрузки')
+      .selectOption(target.producer)
+    const selectedBytes = publication
+      .getByText('Выбрано планировщиком, байт записей', { exact: true })
+      .locator('..')
+      .locator('dd')
+    assert.equal(
+      (await selectedBytes.innerText()).replace(/\s/g, ''),
+      String(target.selectedBytes),
+    )
+    const blob = b7.publication.finalized.BLOB
+    if (blob.batches) {
+      await publication
+        .getByText('Из чего состоит физический объём blob')
+        .click()
+      const b = publication
+        .getByText('Заполнение логического кадра нулями, байт', { exact: true })
+        .locator('..')
+        .locator('dd')
+      assert.equal(
+        (await b.innerText()).replace(/\s/g, ''),
+        String(
+          b7.publication.layout.abiCapacity * blob.batches - blob.encodedBytes,
+        ),
+      )
+    }
+    await publication.getByText('Режим выбора и подписанный класс').click()
     const latency = b7.steady.conditionalLatencyMs.outboxToApplication
     await page
       .getByText(
@@ -444,6 +498,9 @@ test(
       ),
     )
     if (dir) {
+      await publication.screenshot({
+        path: join(dir, 'publication-mobile.png'),
+      })
       await page
         .getByRole('region', { name: 'Измерения политики' })
         .screenshot({ path: join(dir, 'managed-analysis-mobile.png') })

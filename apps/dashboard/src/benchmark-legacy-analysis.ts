@@ -1,3 +1,4 @@
+import { observedEvent, PublicationLedger } from '../../benchmark-runner/dist/publication-ledger.js'
 // Pre-018 simulations retained finalized identities and event journals.
 // Recover the payload-byte denominator only from the matching signed-off files.
 import { createHash } from 'node:crypto'
@@ -39,14 +40,7 @@ const legacy = z
       .max(100),
   })
   .passthrough()
-const event = z.object({
-  kind: z.literal('EVENT'),
-  cohort: z.enum(['warmup', 'steady']),
-  id: z.string().regex(/^0x[a-f0-9]{64}$/),
-  finalized: z.number().int().nonnegative().nullable(),
-  payloadBytes: z.number().int().min(0).max(8192),
-})
-async function readDenominators(
+async function readJournal(
   path: string,
   ref: { sha256: string; lines: number },
   policy: z.infer<typeof legacy>['results'][number],
@@ -54,6 +48,7 @@ async function readDenominators(
   const hash = createHash('sha256'),
     totals = { warmup: 0, steady: 0 },
     ids = { warmup: new Set<string>(), steady: new Set<string>() }
+  const ledger = new PublicationLedger()
   const file = createReadStream(path),
     unzip = createGunzip()
   file.on('error', (e) => unzip.destroy(e))
@@ -70,9 +65,20 @@ async function readDenominators(
       for (const line of rows) {
         if (++lines > ref.lines || line.length > 1048576)
           throw Error('Invalid journal length')
-        // The runner emits "kind" first for every journal row.
-        if (!line.startsWith('{"kind":"EVENT",')) continue
-        const e = event.parse(JSON.parse(line))
+        // Journals from all supported releases serialize kind first. Decode
+        // only publication decisions, their receipts, and terminal event rows.
+        if (!line.startsWith('{"kind":"EVENT",')) {
+          if (
+            /^\{"kind":"(?:PREPARED|RPC_ACCEPTED|FINALIZED)",/.test(line) ||
+            /^\{"kind":"DECISION","at":[0-9]+,"action":"PUBLISH",/.test(line)
+          ) {
+            const row = JSON.parse(line)
+            ledger.observe(row.kind, row)
+          }
+          continue
+        }
+        const e = observedEvent.parse(JSON.parse(line))
+        ledger.event(e)
         if (e.finalized === null) continue
         if (
           ids[e.cohort].size >= policy[e.cohort].uniqueFinalized ||
@@ -95,7 +101,7 @@ async function readDenominators(
       )
         throw Error('Finalized set mismatch')
     }
-    return totals
+    return { totals, publication: ledger.finish() }
   } finally {
     file.destroy()
     unzip.destroy()
@@ -109,19 +115,22 @@ export async function analyzeArchived(
   const input = legacy.parse(raw)
   const results = []
   for (const p of input.results) {
-    if (
-      p.warmup.uniqueFinalizedPayloadBytes !== undefined &&
-      p.steady.uniqueFinalizedPayloadBytes !== undefined
-    ) {
-      results.push(p)
-      continue
-    }
     const file = (p.configuration?.journal ?? p.preset) + '.jsonl.gz'
     const ref = input.files.find((x) => x.file === file)
     if (!ref) throw Error('Missing policy journal')
-    const bytes = await readDenominators(join(dir, file), ref, p)
+    const { totals: bytes, publication } = await readJournal(
+      join(dir, file),
+      ref,
+      p,
+    )
+    for (const phase of ['warmup', 'steady'] as const) {
+      const existing = p[phase].uniqueFinalizedPayloadBytes
+      if (existing !== undefined && existing !== bytes[phase])
+        throw Error('Payload denominator mismatch')
+    }
     results.push({
       ...p,
+      publication,
       warmup: { ...p.warmup, uniqueFinalizedPayloadBytes: bytes.warmup },
       steady: { ...p.steady, uniqueFinalizedPayloadBytes: bytes.steady },
     })

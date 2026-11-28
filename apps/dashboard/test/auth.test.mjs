@@ -220,6 +220,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     { code: '23514' },
   )
   const completedRun = await verifyExecutions({
+    owner,
     restart: async () => {
       await api.close()
       api = dashboardServer(auth, client, publicOrigin, users)

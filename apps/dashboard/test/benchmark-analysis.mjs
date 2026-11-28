@@ -1,9 +1,11 @@
+import { verifyPublication } from '../../benchmark-runner/test-support/verify-publication.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 
 export async function verifyAnalysis(report, dir) {
+  await verifyPublication(report, dir)
   const stages = {
     outboxToAdmission: ['outboxCommitted', 'accepted'],
     outboxToRpc: ['outboxCommitted', 'rpc'],

@@ -51,6 +51,24 @@ test('normal reserve is in marginal whole records and urgent service earns and d
   assert.deepEqual(plan, run([normal, urgent]))
   const firstUrgent = plan.service.findIndex((s) => s.source === 'EDF')
   assert(firstUrgent > 0)
+  assert(
+    plan.service
+      .slice(0, firstUrgent)
+      .every((s) => s.selectionMode === 'DRR_RESERVED'),
+  )
+  assert(
+    plan.service
+      .filter((s) => s.source === 'EDF')
+      .every((s) => s.selectionMode === 'EDF'),
+  )
+  const ordinary = run([normal])
+  assert(ordinary.service.some((s) => s.selectionMode === 'DRR_REMAINDER'))
+  assert.equal(
+    ordinary.service
+      .filter((s) => s.selectionMode === 'DRR_RESERVED')
+      .reduce((n, s) => n + s.bytes, 0),
+    ordinary.reserveUsed,
+  )
   assert.equal(plan.reserveUsed, firstUrgent * normal.initial.marginalBytes)
   assert(
     plan.reserveUsed >= plan.reserveTarget &&

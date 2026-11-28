@@ -1,3 +1,4 @@
+import { PublicationPanel } from './benchmark-publication'
 import { useState } from 'react'
 import { benchmarkAnalysis } from '@blobbus/config/benchmark-analysis'
 import { call, useRead } from './api'
@@ -180,6 +181,7 @@ export function LatencyAnalysis({
       ) : (
         <p>Отказов не зарегистрировано.</p>
       )}
+      <PublicationPanel data={policy.publication} retry={read.refresh} />
     </section>
   )
 }

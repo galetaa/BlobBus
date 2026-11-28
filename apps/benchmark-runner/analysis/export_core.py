@@ -32,7 +32,7 @@ batchHash eventIds bytes head minimumDeadline costs service budget nonce transpo
 tipWei upperWei block blockHash gasUsed actualWei includedBlock finalityAnchor id parent serviceClass
 payloadBytes offered accepted rpc included finalized lastRefusal outboxCommitted firstSubmit verifiedAvailable
 consumerApplied rpcCensoredMs applicationCensoredMs retry calldata blob selected feasible estimatedWei
-source balance totalBudget finalizedDebits activeUpperReservations""".split()
+source selectionMode balance totalBudget finalizedDebits activeUpperReservations""".split()
 )
 TRACE_KINDS = set(
     "OFFER ACCEPTED REFUSAL DECISION PREPARED RPC_ACCEPTED INCLUDED FINALIZED EVENT STOPPING".split()

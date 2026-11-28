@@ -13,46 +13,56 @@ export async function readAnalysis(c: PoolClient, args: Buffer[], id: string) {
     rows: [row],
   } = await c.query(
     `
-    SELECT analysis,encode(result_digest,'hex') digest,false managed FROM control.benchmark_runs
-      WHERE app_id=$1 AND stand_digest=$2 AND id=$3
-    UNION ALL SELECT analysis,outcome->>'resultSha256',true FROM control.benchmark_executions
-      WHERE app_id=$1 AND stand_digest=$2 AND id=$3`,
+    SELECT coalesce(cache.analysis,src.analysis) analysis,src.digest,src.managed FROM (
+      SELECT id,analysis,encode(result_digest,'hex') digest,false managed FROM control.benchmark_runs
+        WHERE app_id=$1 AND stand_digest=$2 AND id=$3
+      UNION ALL SELECT id,analysis,outcome->>'resultSha256',true FROM control.benchmark_executions
+        WHERE app_id=$1 AND stand_digest=$2 AND id=$3
+    ) src LEFT JOIN control.benchmark_recovered_analysis cache
+      ON cache.run_id=src.id AND encode(cache.result_digest,'hex')=src.digest`,
     [...args, id],
   )
   if (!row) throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
   if (!row.digest) throw new AuthError(409, 'BENCHMARK_ANALYSIS_UNAVAILABLE')
+  let stored
+  if (row.analysis) {
+    const parsed = benchmarkAnalysis.safeParse(row.analysis)
+    if (!parsed.success || parsed.data.resultSha256 !== row.digest)
+      throw new AuthError(503, 'BENCHMARK_ANALYSIS_UNAVAILABLE')
+    stored = parsed.data
+    if (stored.policies.every((p) => p.publication)) return stored
+  }
+  let recovered
   try {
-    if (row.analysis) {
-      const report = benchmarkAnalysis.parse(row.analysis)
-      if (report.resultSha256 !== row.digest) throw Error('Invalid source')
-      return report
-    }
-    // Schema 017 and earlier kept only the compact report. Authenticate the
-    // original immutable file before projecting additional numeric fields.
-    if (!row.managed) return await referenceAnalysis(row.digest)
-    const path = join(
-      benchmarkDirectory(args[1]!.toString('hex')),
-      id,
-      'output',
-      'result.json',
-    )
-    const parts: Buffer[] = []
-    let size = 0
-    for await (const part of createReadStream(path)) {
-      const bytes = Buffer.from(part)
-      size += bytes.length
-      if (size > 2097152) throw Error('Result too large')
-      parts.push(bytes)
-    }
-    const raw = Buffer.concat(parts)
-    if (createHash('sha256').update(raw).digest('hex') !== row.digest)
-      throw Error('Invalid source')
-    return await analyzeArchived(
-      JSON.parse(raw.toString()),
-      row.digest,
-      dirname(path),
-    )
+    recovered = row.managed
+      ? await managedAnalysis(args[1]!.toString('hex'), id, row.digest)
+      : await referenceAnalysis(row.digest)
   } catch {
+    if (stored) return stored
     throw new AuthError(503, 'BENCHMARK_ANALYSIS_UNAVAILABLE')
   }
+  await c.query(
+    "INSERT INTO control.benchmark_recovered_analysis(run_id,result_digest,analysis) VALUES($1,decode($2,'hex'),$3) ON CONFLICT(run_id) DO NOTHING",
+    [id, row.digest, recovered],
+  )
+  return recovered
+}
+async function managedAnalysis(stand: string, id: string, digest: string) {
+  const path = join(benchmarkDirectory(stand), id, 'output', 'result.json')
+  const parts: Buffer[] = []
+  let size = 0
+  for await (const part of createReadStream(path)) {
+    const bytes = Buffer.from(part)
+    size += bytes.length
+    if (size > 2097152) throw Error('Result too large')
+    parts.push(bytes)
+  }
+  const raw = Buffer.concat(parts)
+  if (createHash('sha256').update(raw).digest('hex') !== digest)
+    throw Error('Invalid source')
+  return await analyzeArchived(
+    JSON.parse(raw.toString()),
+    digest,
+    dirname(path),
+  )
 }

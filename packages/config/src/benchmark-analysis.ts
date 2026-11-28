@@ -50,7 +50,72 @@ const phase = benchmarkPolicy.shape.steady.extend({
   }),
 })
 const journal = z.string().regex(/^[a-z0-9_.-]{1,100}$/)
+const transportTotals = z
+  .object({
+    batches: count,
+    records: count,
+    encodedBytes: count,
+    payloadBytes: count,
+    minEncodedBytes: time,
+    maxEncodedBytes: time,
+  })
+  .refine((t) => {
+    if (!t.batches)
+      return (
+        t.records === 0 &&
+        t.encodedBytes === 0 &&
+        t.payloadBytes === 0 &&
+        t.minEncodedBytes === null &&
+        t.maxEncodedBytes === null
+      )
+    return (
+      t.records >= t.batches &&
+      t.payloadBytes <= t.encodedBytes &&
+      t.minEncodedBytes !== null &&
+      t.maxEncodedBytes !== null &&
+      t.minEncodedBytes > 0 &&
+      t.minEncodedBytes <= t.maxEncodedBytes &&
+      t.minEncodedBytes * t.batches <= t.encodedBytes &&
+      t.encodedBytes <= t.maxEncodedBytes * t.batches
+    )
+  })
+const classBytes = z.object({ urgent: count, standard: count, bulk: count })
+const transportGroup = z.object({
+  BLOB: transportTotals,
+  CALLDATA: transportTotals,
+})
+export const publicationService = z.object({
+  layout: z.object({
+    abiCapacity: count.positive(),
+    physicalBytes: count.positive(),
+    frameBytes: count,
+    fieldPaddingBytes: count,
+  }),
+  rpcAccepted: transportGroup,
+  finalized: transportGroup,
+  producers: z
+    .array(
+      z.object({
+        producer: z.string().regex(/^0x[0-9a-f]{40}$/),
+        offered: count,
+        selected: count,
+        selectedBytes: count,
+        edfBytes: count,
+        drrBytes: count,
+        drrReservedBytes: count,
+        drrRemainderBytes: count,
+        drrUnclassifiedBytes: count,
+        selectedByClass: classBytes,
+        finalizedByClass: classBytes,
+        otherBytes: count,
+        finalized: count,
+        finalizedBytes: count,
+      }),
+    )
+    .max(4096),
+})
 const policy = benchmarkPolicy.extend({
+  publication: publicationService.optional(),
   warmup: phase,
   steady: phase,
   financialStatus: z.enum(['SETTLED', 'UNRESOLVED']),

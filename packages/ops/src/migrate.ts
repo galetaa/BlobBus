@@ -3,6 +3,9 @@ import {
   checkMigrationOwner,
 } from '@blobbus/db/local-migration'
 import { migrateStore } from '@blobbus/db/migrations'
+import { join } from 'node:path'
+import { existsSync } from 'node:fs'
+import { storage, verifyRoleFile } from './storage.ts'
 import { Failure, run, type Exit } from './profile.ts'
 
 function migrationError(error: unknown): { status: Exit; code: string } {
@@ -27,7 +30,13 @@ function migrationError(error: unknown): { status: Exit; code: string } {
 }
 
 await run('db:migrate', async ({ config }) => {
-  const path = process.env.BB_MIGRATION_DB_URL_FILE
+  const state = storage(config.profile)
+  const installationFile = join(state.credentials, 'migrator.url')
+  const path =
+    process.env.BB_MIGRATION_DB_URL_FILE ??
+    (existsSync(installationFile)
+      ? await verifyRoleFile(state, 'migrator')
+      : undefined)
   if (!path) throw new Failure(3, 'MIGRATION_CREDENTIAL_REQUIRED')
   let pool
   try {

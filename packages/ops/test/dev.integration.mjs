@@ -9,6 +9,7 @@ import { dirname, join, resolve } from 'node:path'
 import process from 'node:process'
 import { createInterface } from 'node:readline'
 import test from 'node:test'
+import { setTimeout as delay } from 'node:timers/promises'
 import pg from 'pg'
 import { Buffer } from 'node:buffer'
 import { formatApiKey } from '../../config/src/api-key.ts'
@@ -28,6 +29,10 @@ test(
     const profileFile =
       liveProfile || resolve(root, 'infra/profiles/local-demo.json')
     const profile = JSON.parse(await readFile(profileFile))
+    // Qualification only uses credentials created for this disposable installation.
+    delete profile.producerDelivery
+    const pipeline = process.env.BB_TEST_LOCAL_PIPELINE === '1'
+    if (pipeline) assert.ok(liveProfile)
     const directory = dirname(resolve(profileFile))
     if (liveProfile) {
       assert.equal(profile.chain.mode, 'local-electra')
@@ -43,6 +48,23 @@ test(
     for (const key of ['manifest', 'schemas'])
       profile.application[key] = resolve(directory, profile.application[key])
     profile.admissionPolicy = resolve(directory, profile.admissionPolicy)
+    const application = JSON.parse(await readFile(profile.application.manifest))
+    const lane = application.allowedProducerEpochs[0]
+    if (pipeline) {
+      assert.equal(application.chainId, '4311928')
+      assert.equal(lane.producer, '0x7e5f4552091a69125d5dfcb7b8c2659029395bdf')
+      profile.producerDelivery = {
+        producer: lane.producer,
+        signerKeyFile: join(base, 'fixture-signer.key'),
+        intakeCredentialFile: join(base, 'intake.key'),
+      }
+      // Public BB-1 test fixture key, usable only on this private test network.
+      await writeFile(
+        profile.producerDelivery.signerKeyFile,
+        '0x' + '1'.padStart(64, '0'),
+        { mode: 0o600 },
+      )
+    }
     const config = join(base, 'config.json')
     await writeFile(config, JSON.stringify(profile))
     const args = ['--', '--profile', 'local-demo', '--config', config, '--json']
@@ -99,13 +121,22 @@ test(
     }
     assert.equal((await cli('infra:up')).state, 'PASSED')
     assert.equal((await cli('db:migrate')).state, 'PASSED')
-    const application = JSON.parse(await readFile(profile.application.manifest))
     const owner = {
       login: 'local.owner',
       displayName: 'Владелец',
       appIds: [application.appId],
       scopes: ['jobs:read', 'jobs:write', 'events:read'],
       jobGrants: [],
+    }
+    if (pipeline) {
+      owner.scopes.push('jobs:publish')
+      owner.jobGrants.push({
+        appId: application.appId,
+        producer: lane.producer,
+        producerEpoch: lane.producerEpoch,
+        streamIds: [lane.streamId],
+        serviceClasses: [2],
+      })
     }
     const password = randomBytes(24).toString('hex')
     const account = join(base, 'owner.json'),
@@ -126,27 +157,36 @@ test(
       })
       await control.connect()
       try {
-        const id = randomUUID(),
-          key = randomBytes(32)
-        await control.query(
-          "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$3,'dev qualification','local-demo')",
-          [id, createHash('sha256').update(key).digest(), bootstrap.ownerId],
-        )
-        const lane = application.allowedProducerEpochs[0]
-        await control.query(
-          "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,$5)",
-          [
-            id,
-            Buffer.from(application.appId.slice(2), 'hex'),
-            Buffer.from(lane.producer.slice(2), 'hex'),
-            lane.producerEpoch,
-            lane.serviceClasses[0],
-          ],
-        )
         env.BB_READER_API_KEY_FILE = join(base, 'read.key')
-        await writeFile(env.BB_READER_API_KEY_FILE, formatApiKey(id, key), {
-          mode: 0o600,
-        })
+        const keys = [
+          ['events:read', lane.serviceClasses[0], env.BB_READER_API_KEY_FILE],
+        ]
+        if (pipeline)
+          keys.push([
+            'events:publish',
+            2,
+            profile.producerDelivery.intakeCredentialFile,
+          ])
+        for (const [action, serviceClass, file] of keys) {
+          const id = randomUUID(),
+            key = randomBytes(32)
+          await control.query(
+            "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$3,'dev qualification','local-demo')",
+            [id, createHash('sha256').update(key).digest(), bootstrap.ownerId],
+          )
+          await control.query(
+            'INSERT INTO control.principal_grants VALUES($1,$2,$3,$4,$5,$6)',
+            [
+              id,
+              Buffer.from(application.appId.slice(2), 'hex'),
+              action,
+              Buffer.from(lane.producer.slice(2), 'hex'),
+              lane.producerEpoch,
+              serviceClass,
+            ],
+          )
+          await writeFile(file, formatApiKey(id, key), { mode: 0o600 })
+        }
       } finally {
         await control.end()
       }
@@ -188,6 +228,7 @@ test(
                   'reader',
                   'reader-worker',
                   'demo-producer',
+                  ...(pipeline ? ['outbox-dispatch', 'event-signer'] : []),
                   'dashboard',
                 ]
               : ['demo-producer', 'dashboard'],
@@ -237,6 +278,68 @@ test(
     })
     assert.equal(response.status, 201)
     const receipt = await response.json()
+    const draftUrl = origin + '/bff/v1/jobs/drafts/' + receipt.draftId
+    let publication
+    async function admission(contextId, eventId) {
+      const db = new pg.Client({
+        connectionString: await readFile(
+          join(state.credentials, 'publisher.url'),
+          'utf8',
+        ),
+      })
+      await db.connect()
+      try {
+        const result = await db.query(
+          `SELECT q.state, q.accepted_at, q.deadline_at, q.policy_version, octet_length(s.signature) AS signature_bytes, s.crypto_result
+           FROM publisher.queue_items q JOIN publisher.event_signatures s USING (context_id,event_id)
+           WHERE q.context_id=$1 AND q.event_id=$2`,
+          [contextId, Buffer.from(eventId.slice(2), 'hex')],
+        )
+        assert.equal(result.rowCount, 1)
+        const [row] = result.rows
+        assert.equal(row.state, 'QUEUED')
+        assert.equal(row.signature_bytes, 65)
+        assert.equal(row.crypto_result, 'VALID')
+        assert.ok(row.policy_version > 0 && row.deadline_at >= row.accepted_at)
+        return row
+      } finally {
+        await db.end()
+      }
+    }
+    if (pipeline) {
+      const published = await globalThis.fetch(draftUrl + '/publish', {
+        method: 'POST',
+        headers: {
+          origin,
+          cookie,
+          'content-type': 'application/json',
+          'x-csrf-token': session.csrfToken,
+          'idempotency-key': randomUUID(),
+        },
+        body: JSON.stringify({
+          expectedRevision: receipt.revision,
+          reason: 'Проверка публикации',
+        }),
+      })
+      assert.equal(published.status, 202)
+      const { eventId } = await published.json()
+      assert.match(eventId, /^0x[0-9a-f]{64}$/)
+      let outboxState
+      const until = Date.now() + 20000
+      while (Date.now() < until) {
+        const read = await globalThis.fetch(draftUrl, { headers: { cookie } })
+        assert.equal(read.status, 200)
+        outboxState = (await read.json()).publicationStatus.outboxState
+        if (outboxState === 'ADMITTED') break
+        await delay(150)
+      }
+      assert.equal(outboxState, 'ADMITTED')
+      publication = {
+        eventId,
+        outboxState,
+        admission: await admission(before.publisherContextId, eventId),
+      }
+    }
     await stop()
     const after = await start(true)
     const restored = await globalThis.fetch(
@@ -244,7 +347,20 @@ test(
       { headers: { cookie } },
     )
     assert.equal(restored.status, 200)
-    assert.equal((await restored.json()).draft.title, draft.title)
+    const restoredBody = await restored.json()
+    assert.equal(restoredBody.draft.title, draft.title)
+    if (publication) {
+      assert.equal(restoredBody.draft.state, 'PUBLISHED')
+      assert.equal(restoredBody.draft.publishedEventId, publication.eventId)
+      assert.equal(
+        restoredBody.publicationStatus.outboxState,
+        publication.outboxState,
+      )
+      assert.deepEqual(
+        await admission(after.publisherContextId, publication.eventId),
+        publication.admission,
+      )
+    }
     if (liveProfile) {
       assert.equal(before.readerContextId, after.readerContextId)
       assert.equal(before.publisherContextId, after.publisherContextId)
@@ -289,6 +405,7 @@ test(
               contextIdsPreserved: true,
               ownerSessionPreserved: true,
               draftPreserved: true,
+              ...(publication && { publication }),
               readerReady: health.status,
               missingEventViaBff: unknown.status,
               configSha256: after.configSha256,

@@ -102,3 +102,21 @@ BB_ALLOW_LOCAL_HTTP=true pnpm dev -- --profile local-demo --json
 Сообщение `READY` содержит loopback-адреса publisher и reader, идентификаторы контекстов и проверенный хеш конфигурации. Для доступа к событиям из панели укажите файл scoped reader credential в `BB_READER_API_KEY_FILE`. При таком запуске BFF получает фактический адрес reader от launcher. Владелец сессии отдельно должен иметь `events:read` и право на приложение. Ограничение запросов intake в этом профиле составляет 100 запросов в секунду на principal.
 
 Для повтора на работающей приватной Electra задайте `BB_TEST_LOCAL_ELECTRA_PROFILE` с путём к JSON-профилю развёртывания и запустите `pnpm test:dev`. Проверка создаёт изолированные хранилища, запускает и перезапускает реальные процессы. Опциональный `BB_TEST_LOCAL_ELECTRA_RESULT` указывает на новый файл публичного протокола. В прогоне сеть имела chainId 4311928, после перезапуска reader дошёл до блока 8, запрос отсутствующего события через авторизованный BFF вернул 404. [Протокол запуска пяти процессов](../evidence/local-launch-electra.json)
+
+### Подпись и приём событий из JobDraft
+
+В частной Electra необязательная секция `producerDelivery` включает два отдельных процесса. `event-signer` сверяет публичный адрес с закреплённым manifest и подписывает сохранённый digest из SQLite. `outbox-dispatch` проверяет соединение с publisher и передаёт ему исходный подписанный envelope. Для записи в intake нужен credential с `events:publish` для соответствующих app, producer, epoch и serviceClass.
+
+```json
+{
+  "producerDelivery": {
+    "producer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "signerKeyFile": "secrets/local-demo-producer.key",
+    "intakeCredentialFile": "secrets/local-demo-intake.key"
+  }
+}
+```
+
+В примере указан публичный адрес синтетического GPU fixture. Пути отсчитываются от файла профиля. Храните ключ EOA и API credential в отдельных закрытых файлах за пределами Git. Пользователю панели нужны `jobs:publish` и подходящий `jobGrant`. После команды публикации карточка показывает состояние outbox. `ADMITTED` означает, что publisher подтвердил приём и записал событие в свою очередь. Транзакция Ethereum и её финализация имеют собственные состояния.
+
+Для проверки на отдельном частном deployment M0 с chainId 4311928 и GPU fixture укажите его профиль в `BB_TEST_LOCAL_ELECTRA_PROFILE` и запустите `BB_TEST_LOCAL_PIPELINE=1 pnpm test:dev`. Тест создаёт собственную установку, ключи доступа, владельца и черновик, публикует через BFF и перезапускает сервисы. Путь для нового файла с результатом задаётся переменной `BB_TEST_LOCAL_ELECTRA_RESULT`. [Сохранённый результат](../evidence/local-outbox-electra.json) содержит eventId, состояние очереди, результат проверки подписи и номер блока scanner.

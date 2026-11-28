@@ -35,6 +35,13 @@ export const profileSchema = z.strictObject({
   gatewayPort: z.number().int().min(1).max(65535),
   minimumFreeMiB: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   admissionPolicy: path,
+  producerDelivery: z
+    .strictObject({
+      producer: z.string().regex(/^0x[0-9a-f]{40}$/),
+      signerKeyFile: path,
+      intakeCredentialFile: path,
+    })
+    .optional(),
   application: z.strictObject({
     manifest: path,
     sha256: digest,
@@ -56,12 +63,22 @@ export const allowedModes: Record<
 export function jsonSchema() {
   return {
     ...z.toJSONSchema(profileSchema),
-    allOf: Object.entries(allowedModes).map(([profile, modes]) => ({
-      if: { properties: { profile: { const: profile } } },
-      then: {
-        properties: { chain: { properties: { mode: { enum: modes } } } },
+    allOf: [
+      {
+        if: { required: ['producerDelivery'] },
+        then: {
+          properties: {
+            chain: { properties: { mode: { const: 'local-electra' } } },
+          },
+        },
       },
-    })),
+      ...Object.entries(allowedModes).map(([profile, modes]) => ({
+        if: { properties: { profile: { const: profile } } },
+        then: {
+          properties: { chain: { properties: { mode: { enum: modes } } } },
+        },
+      })),
+    ],
   }
 }
 export type Exit = 0 | 2 | 3 | 4 | 5 | 6
@@ -106,6 +123,8 @@ export function loadProfile(
     const mode = config.chain.mode
     if (!allowedModes[profile].includes(mode))
       throw new Failure(2, 'CHAIN_PROFILE_MISMATCH')
+    if (config.producerDelivery && config.chain.mode !== 'local-electra')
+      throw new Failure(2, 'PRODUCER_DELIVERY_REQUIRES_PRIVATE_CHAIN')
     return { config, directory: dirname(file) }
   } catch (error) {
     if (error instanceof Failure) throw error

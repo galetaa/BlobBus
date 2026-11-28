@@ -163,24 +163,50 @@ async function launch(loaded: Loaded) {
     )
     if (chain && optional.BB_READER_API_KEY_FILE && !optional.BB_READER_ORIGIN)
       optional.BB_READER_ORIGIN = chain.readerOrigin
+    const producerArgs = [
+      '--db',
+      db,
+      '--manifest',
+      manifest,
+      '--sha256',
+      config.application.sha256,
+      '--schemas',
+      schemas,
+      '--pending-limit',
+      '64',
+    ]
     const jobOrigin = await services.http(
       'demo-producer',
       producer,
-      [
-        'serve',
-        '--db',
-        db,
-        '--manifest',
-        manifest,
-        '--sha256',
-        config.application.sha256,
-        '--schemas',
-        schemas,
-        '--pending-limit',
-        '64',
-      ],
+      ['serve', ...producerArgs],
       producerEnv,
     )
+    if (config.producerDelivery && chain) {
+      await services.worker(
+        'outbox-dispatch',
+        producer,
+        [
+          'dispatch-worker',
+          ...producerArgs,
+          '--publisher',
+          chain.publisherOrigin,
+          '--credential-file',
+          resolve(directory, config.producerDelivery.intakeCredentialFile),
+        ],
+        common,
+      )
+      await services.worker(
+        'event-signer',
+        producer,
+        [
+          'sign-worker',
+          ...producerArgs,
+          '--key-file',
+          resolve(directory, config.producerDelivery.signerKeyFile),
+        ],
+        { ...common, BB_EXPECTED_PRODUCER: config.producerDelivery.producer },
+      )
+    }
     await services.http('dashboard', dashboard, ['serve-ui'], {
       ...gateway,
       ...optional,

@@ -1,0 +1,35 @@
+{
+  "chainId": "4311928",
+  "genesisHash": "0xad57b3dba86fa50643754f5ca64a0475c7633eb33b08592cee40fc24b2da2735",
+  "registry": "0x2bc9675753edbed0f0f4976f7e84db2c75c32b9a",
+  "deploymentTx": "0x1ef0b2b0b33c484625970a8e1ecbb2e573f26a4e925370e26028711f0d021fcf",
+  "firstScanBlock": "2",
+  "scanBlock": "8",
+  "services": [
+    "publisher",
+    "reader",
+    "reader-worker",
+    "demo-producer",
+    "outbox-dispatch",
+    "event-signer",
+    "dashboard"
+  ],
+  "contextIdsPreserved": true,
+  "ownerSessionPreserved": true,
+  "draftPreserved": true,
+  "publication": {
+    "eventId": "0x8364c601436057187f437264a3379b7fb48692b1bd0285ad9696da67dabff91b",
+    "outboxState": "ADMITTED",
+    "admission": {
+      "state": "QUEUED",
+      "accepted_at": "2026-11-28T10:51:29.096Z",
+      "deadline_at": "2026-11-28T10:52:29.096Z",
+      "policy_version": 1,
+      "signature_bytes": 65,
+      "crypto_result": "VALID"
+    }
+  },
+  "readerReady": 200,
+  "missingEventViaBff": 404,
+  "configSha256": "f2984bd0a53de22db5279e0c17ce60c3c749d066d720807833dbc7c65c2f2f7f"
+}

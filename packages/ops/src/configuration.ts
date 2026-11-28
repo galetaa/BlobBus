@@ -77,8 +77,18 @@ export async function validateProfile({ config, directory }: Loaded) {
     firstScanBlock = sources.firstScanBlock
     deploymentSha256 = chain.sha256
   }
+  if (
+    config.producerDelivery &&
+    !manifest.lanes.some(
+      (lane) => lane.producer === config.producerDelivery?.producer,
+    )
+  )
+    throw new Failure(2, 'PRODUCER_NOT_IN_MANIFEST')
   const effective = {
     version: config.version,
+    ...(config.producerDelivery
+      ? { outboxProducer: config.producerDelivery.producer }
+      : {}),
     profile: config.profile,
     gatewayPort: config.gatewayPort,
     minimumFreeMiB: config.minimumFreeMiB,

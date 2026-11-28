@@ -33,6 +33,33 @@
       "minLength": 1,
       "maxLength": 4096
     },
+    "producerDelivery": {
+      "type": "object",
+      "properties": {
+        "producer": {
+          "type": "string",
+          "pattern": "^0x[0-9a-f]{40}$"
+        },
+        "signerKeyFile": {
+          "pattern": "^[^\\x00]+$",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "intakeCredentialFile": {
+          "pattern": "^[^\\x00]+$",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "producer",
+        "signerKeyFile",
+        "intakeCredentialFile"
+      ],
+      "additionalProperties": false
+    },
     "application": {
       "type": "object",
       "properties": {
@@ -131,6 +158,24 @@
   ],
   "additionalProperties": false,
   "allOf": [
+    {
+      "if": {
+        "required": [
+          "producerDelivery"
+        ]
+      },
+      "then": {
+        "properties": {
+          "chain": {
+            "properties": {
+              "mode": {
+                "const": "local-electra"
+              }
+            }
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

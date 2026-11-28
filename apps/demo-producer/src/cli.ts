@@ -1,3 +1,4 @@
+import { workerLifecycle } from '@blobbus/config/worker-lifecycle'
 import { ProducerCheckpoints } from './checkpoints.js'
 import { serveDrafts } from './draft-service.js'
 import { PublisherClient } from '@blobbus/sdk'
@@ -115,14 +116,25 @@ async function main() {
       )
       const account = privateKeyToAccount(key)
       const producer = address(account.address.toLowerCase())
-      for (;;) {
-        const id = await store.signPending(producer, (hash) =>
-          account.sign({ hash }),
-        )
-        if (id)
-          console.log(JSON.stringify({ eventId: id, state: 'READY_TO_SEND' }))
-        else if (action === 'sign-worker') await delay(1000)
-        else break
+      if (
+        process.env.BB_EXPECTED_PRODUCER &&
+        address(process.env.BB_EXPECTED_PRODUCER) !== producer
+      )
+        throw new Error('PRODUCER_KEY_MISMATCH')
+      const lifecycle = workerLifecycle()
+      try {
+        lifecycle.ready()
+        while (!lifecycle.stopping) {
+          const id = await store.signPending(producer, (hash) =>
+            account.sign({ hash }),
+          )
+          if (id)
+            console.log(JSON.stringify({ eventId: id, state: 'READY_TO_SEND' }))
+          else if (action === 'sign-worker') await delay(1000)
+          else break
+        }
+      } finally {
+        lifecycle.close()
       }
     } else if (
       (action === 'dispatch-pending' ||
@@ -142,11 +154,18 @@ async function main() {
         console.log(JSON.stringify(await client.getStatus(id)))
         return
       }
-      for (;;) {
-        const result = await dispatchNext(store, client)
-        if (result) console.log(JSON.stringify(result))
-        else if (action === 'dispatch-worker') await delay(1000)
-        else break
+      const lifecycle = workerLifecycle()
+      try {
+        if (process.env.BB_SUPERVISED === '1') await client.preflight()
+        lifecycle.ready()
+        while (!lifecycle.stopping) {
+          const result = await dispatchNext(store, client)
+          if (result) console.log(JSON.stringify(result))
+          else if (action === 'dispatch-worker') await delay(1000)
+          else break
+        }
+      } finally {
+        lifecycle.close()
       }
     } else throw new Error('INVALID_ARGUMENTS')
   } finally {

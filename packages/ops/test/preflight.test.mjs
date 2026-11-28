@@ -92,6 +92,14 @@ test('profile, duplicate fields, unknown fields and incompatible live modes fail
     return loadProfile(['--profile', profile, '--config', file], {})
   }
   assert.throws(() => load('ci'), /PROFILE_MISMATCH/)
+  config.producerDelivery = {
+    producer: '0x' + '1'.repeat(40),
+    signerKeyFile: 'sign.key',
+    intakeCredentialFile: 'intake.key',
+  }
+  await save()
+  assert.throws(() => load(), /PRODUCER_DELIVERY_REQUIRES_PRIVATE_CHAIN/)
+  delete config.producerDelivery
   for (const profile of ['course-demo', 'prod-like', 'testnet', 'local-full']) {
     config.profile = profile
     await save()

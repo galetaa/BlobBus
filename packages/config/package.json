@@ -39,6 +39,10 @@
     "./gateway": {
       "types": "./dist/gateway.d.ts",
       "import": "./dist/gateway.js"
+    },
+    "./worker-lifecycle": {
+      "types": "./dist/worker-lifecycle.d.ts",
+      "import": "./dist/worker-lifecycle.js"
     }
   },
   "scripts": {

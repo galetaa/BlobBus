@@ -141,7 +141,8 @@ test(
       scopes: ['jobs:read', 'jobs:write', 'events:read'],
       jobGrants: [],
     }
-    if (broadcast) owner.scopes.push('scheduler:operate', 'config:read')
+    if (broadcast)
+      owner.scopes.push('scheduler:operate', 'config:read', 'operations:read')
     if (pipeline) {
       owner.scopes.push('jobs:publish', 'events:publish')
       owner.jobGrants.push({
@@ -415,7 +416,7 @@ test(
       assert.equal(op.status, 'PENDING')
       flushId = op.operationId
     }
-    let moneyCheck
+    let moneyCheck, startObserved
     if (broadcast) {
       const fees = {
         maxFeePerGas: '5000000000',
@@ -435,14 +436,15 @@ test(
       }
       await writeFile(profile.publisherSender.feesFile, raw)
       if (consume && process.env.BB_TEST_LOCAL_STALE_BACKUP !== '1') {
-        const { bindTestSender, policyQualification } = await import(
-          './policy-qualification.mjs'
-        )
-        await bindTestSender(
+        const { bindTestSender, policyQualification, startWithObserver } =
+          await import('./policy-qualification.mjs')
+        const accountId = await bindTestSender(
           state,
           before.publisherContextId,
           profile.publisherSender,
         )
+        startObserved = () =>
+          startWithObserver(state, accountId, () => start(true))
         moneyCheck = policyQualification(
           origin,
           cookie,
@@ -483,7 +485,10 @@ test(
         )
       }
     }
-    let after = await start(true)
+    let after = await (startObserved ? startObserved() : start(true))
+    if (moneyCheck)
+      publication.attemptReconciliation =
+        await moneyCheck.observeSubmission(flushId)
     const restored = await globalThis.fetch(
       origin + '/bff/v1/jobs/drafts/' + receipt.draftId,
       { headers: { cookie } },
@@ -637,6 +642,26 @@ test(
       }
       await stop()
       after = await start(true)
+      if (moneyCheck) {
+        const recorded = publication.attemptReconciliation
+        assert.deepEqual(
+          await moneyCheck.reconciliation(recorded.operation.operationId),
+          recorded.operation,
+        )
+        recorded.afterRestart = await moneyCheck.attempt(
+          recorded.selected.attemptId,
+        )
+        assert.equal(
+          recorded.afterRestart.txHash,
+          publication.occurrence.transactionHash,
+        )
+        assert.equal(recorded.afterRestart.receipt.finalized, true)
+        assert.equal(recorded.afterRestart.reservedWei, '0')
+        assert.equal(
+          recorded.afterRestart.finalizedWei,
+          publication.settlement.finalizedWei,
+        )
+      }
       if (moneyCheck)
         assert.deepEqual(
           await moneyCheck.budget(),

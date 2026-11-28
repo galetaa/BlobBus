@@ -282,3 +282,183 @@ export const flushOperation = z.discriminatedUnion('status', [
     result: flushResult,
   }),
 ])
+
+const txHash = z.string().regex(/^0x[0-9a-f]{64}$/)
+const attemptState = z.enum([
+  'PREPARED',
+  'SIGNED',
+  'SUBMITTING',
+  'SUBMITTED',
+  'UNKNOWN',
+  'INCLUDED',
+  'REVERTED',
+  'FINALIZED',
+  'REPLACED',
+  'CANCELLED',
+])
+export const attemptSummary = z.strictObject({
+  attemptId: z.uuid(),
+  familyId: z.uuid(),
+  payer: z.string().regex(/^0x[0-9a-f]{40}$/),
+  nonce: wei,
+  generation: z.number().int().nonnegative(),
+  state: attemptState,
+  txHash: txHash.nullable(),
+  revision: policyRevision,
+  transport: z.enum(['BLOB', 'CALLDATA']),
+})
+export const recoveryAttempts = z.strictObject({
+  appId: activePolicyView.shape.appId,
+  items: z.array(attemptSummary).max(50),
+  hasMore: z.boolean(),
+})
+export const attemptView = attemptSummary.extend({
+  appId: activePolicyView.shape.appId,
+  chainId: wei,
+  registry: runtimeDetails.shape.registry,
+  reasonCodes: z.array(
+    z.enum([
+      'AWAITING_CANONICAL_RECEIPT',
+      'OUTCOME_UNKNOWN',
+      'UNEXPECTED_NONCE_CONSUMED',
+      'FINALIZED_HISTORY_CONFLICT',
+      'ACCOUNT_HALTED',
+    ]),
+  ),
+  resolution: z.enum([
+    'OPEN',
+    'MINED_SUCCESS',
+    'MINED_REVERT',
+    'FINAL_SUCCESS',
+    'FINAL_REVERT',
+    'CANCELLED',
+  ]),
+  batchId: z.uuid().nullable(),
+  lastOperationId: z.uuid().nullable(),
+  nextNonce: wei,
+  gasLimit: wei,
+  maxFeePerGas: wei,
+  maxPriorityFeePerGas: wei,
+  maxFeePerBlobGas: wei,
+  hashes: z.array(
+    z.strictObject({ generation: z.number().int().nonnegative(), txHash }),
+  ),
+  reservedWei: wei,
+  finalizedWei: wei,
+  receipt: z
+    .strictObject({
+      blockHash: txHash,
+      blockNumber: wei,
+      success: z.boolean(),
+      finalized: z.boolean(),
+      actualWei: wei,
+    })
+    .nullable(),
+})
+const reconciliationReceipt = runtimeReceipt
+  .omit({ target: true, action: true })
+  .extend({
+    action: z.literal('reconcile'),
+    attemptId: z.uuid(),
+  })
+export const reconcileFailure = z.enum([
+  'FINALIZED_HISTORY_CONFLICT',
+  'DEPLOYMENT_MISMATCH',
+  'DOMAIN_MISMATCH',
+  'SENDER_CONFIGURATION_MISMATCH',
+  'SOURCE_UNAVAILABLE',
+  'RPC_CONTRADICTION',
+  'RECEIPT_UNAVAILABLE',
+  'FINALITY_SOURCE_MISMATCH',
+  'HEAD_CHANGED',
+])
+export const reconcileOperation = z.discriminatedUnion('status', [
+  reconciliationReceipt.extend({ status: z.literal('PENDING') }),
+  reconciliationReceipt.extend({
+    status: z.literal('FAILED'),
+    finishedAt: z.iso.datetime(),
+    error: reconcileFailure,
+  }),
+  reconciliationReceipt.extend({
+    status: z.literal('SUCCEEDED'),
+    finishedAt: z.iso.datetime(),
+    result: z.strictObject({
+      state: attemptState,
+      familyState: z.enum([
+        ...attemptState.options,
+        'MINED_SUCCESS',
+        'MINED_REVERT',
+        'FINAL_SUCCESS',
+        'FINAL_REVERT',
+        'UNEXPECTED_NONCE_CONSUMED',
+      ]),
+      txHash,
+      revision: policyRevision,
+    }),
+  }),
+])
+
+export const publisherBatchMembers = z
+  .array(
+    z.strictObject({
+      recordIndex: z.number().int().min(0).max(255),
+      recordResult: z
+        .enum([
+          'VALID',
+          'INVALID_SIGNATURE',
+          'UNAUTHORIZED_PRODUCER',
+          'INVALID_FIELDS',
+          'PAYLOAD_TOO_LARGE',
+          'INVALID_SCHEMA',
+        ])
+        .optional(),
+      eventId: txHash,
+      laneId: txHash,
+      sequence: wei,
+      serviceClass: z.number().int().min(0).max(255),
+      selectionClass: z.enum(['FIFO', 'EDF', 'DRR']),
+      attributionBytes: positive,
+      marginalBytes: positive,
+    }),
+  )
+  .min(1)
+  .max(256)
+export const publisherBatch = z
+  .strictObject({
+    appId: activePolicyView.shape.appId,
+    batchId: z.uuid(),
+    batchHash: txHash,
+    transport: attemptSummary.shape.transport,
+    byteLength: z.number().int().min(1).max(126972),
+    messageCount: z.number().int().min(1).max(256),
+    policyVersion: positive,
+    createdAt: z.iso.datetime(),
+    verificationSource: z.literal('PUBLISHER_RETAINED_BATCH'),
+    availability: z.enum(['AVAILABLE', 'CORRUPT']),
+    verificationPending: z.boolean(),
+    batchStatus: z
+      .enum(['VALID', 'PARTIALLY_VALID', 'STRUCTURE_INVALID'])
+      .optional(),
+    members: publisherBatchMembers,
+  })
+  .refine(
+    (b) =>
+      b.messageCount === b.members.length &&
+      b.members.every((m, index) => m.recordIndex === index),
+  )
+  .refine((batch) => {
+    const unchecked = batch.members.every((m) => m.recordResult === undefined)
+    if (batch.verificationPending)
+      return (
+        batch.availability === 'CORRUPT' &&
+        batch.batchStatus === undefined &&
+        unchecked
+      )
+    if (batch.availability !== 'AVAILABLE' || !batch.batchStatus) return false
+    if (batch.batchStatus === 'STRUCTURE_INVALID') return unchecked
+    return (
+      batch.members.every((m) => m.recordResult !== undefined) &&
+      (batch.batchStatus === 'VALID') ===
+        batch.members.every((m) => m.recordResult === 'VALID')
+    )
+  })

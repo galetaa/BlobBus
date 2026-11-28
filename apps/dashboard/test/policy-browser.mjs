@@ -128,7 +128,7 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
       login: 'policy.reader',
       displayName: 'Оператор политики',
       appIds: [manifest.appId],
-      scopes: ['config:read', 'scheduler:operate'],
+      scopes: ['config:read', 'scheduler:operate', 'operations:read'],
     },
     password,
   )
@@ -612,6 +612,152 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
     submit,
     dir,
   })
+  const {
+    rows: [checked],
+  } = await db.query(
+    'SELECT attempt_id,id FROM publisher.attempt_reconciles WHERE context_id=$1 ORDER BY submitted_at DESC LIMIT 1',
+    [ctx],
+  )
+  await owner.query(
+    `INSERT INTO control.users(login,normalized_login,display_name,password_hash,password_parameters,role,status,app_ids,scopes)
+    SELECT 'attempt.viewer','attempt.viewer','Просмотр отправок',password_hash,password_parameters,'viewer','ACTIVE',app_ids,ARRAY['operations:read']
+    FROM control.users WHERE id=$1`,
+    [actorId],
+  )
+  async function observerHeaders() {
+    const identity = await auth.login(
+      'attempt.viewer',
+      password,
+      '127.0.0.1',
+      undefined,
+    )
+    return { ...serviceHeaders, 'x-bb-session': identity.token }
+  }
+  const observer = await observerHeaders()
+  const inspect =
+    '/v1/attempts/' + checked.attempt_id + '?appId=' + manifest.appId
+  const statusRoute = '/v1/control/operations/' + checked.id
+  assert.equal(
+    (await publisher.inject({ url: inspect, headers: observer })).statusCode,
+    200,
+  )
+  assert.equal(
+    (await publisher.inject({ url: statusRoute, headers: observer })).json()
+      .operationId,
+    checked.id,
+  )
+  const selectedAttempt = await publisher.inject({
+    url: '/v1/attempts/' + checked.attempt_id.toUpperCase(),
+    headers: observer,
+  })
+  assert.equal(selectedAttempt.statusCode, 200)
+  const batchPath = '/v1/batches/' + selectedAttempt.json().batchId
+  assert.equal(
+    (await publisher.inject({ url: batchPath, headers: observer })).statusCode,
+    200,
+  )
+  assert.equal(
+    (
+      await publisher.inject({
+        url: batchPath + '?appId=0x' + 'ab'.repeat(32),
+        headers: observer,
+      })
+    ).statusCode,
+    403,
+  )
+  assert.equal(
+    (
+      await publisher.inject({
+        url: '/v1/batches/' + randomUUID(),
+        headers: observer,
+      })
+    ).statusCode,
+    404,
+  )
+  const batchId = selectedAttempt.json().batchId
+  const {
+    rows: [originalBatch],
+  } = await db.query(
+    `SELECT b.batch_bytes,b.batch_hash,s.signature FROM publisher.batches b
+    JOIN publisher.batch_members m ON m.batch_id=b.id AND m.record_index=0
+    JOIN publisher.event_signatures s ON s.id=m.signature_id WHERE b.id=$1`,
+    [batchId],
+  )
+  const viewBatch = async () =>
+    (await publisher.inject({ url: batchPath, headers: observer })).json()
+  const replaceCopy = async (bytes, hash) =>
+    owner.query(
+      'UPDATE publisher.batches SET batch_bytes=$1,batch_hash=$2 WHERE id=$3',
+      [bytes, hash, batchId],
+    )
+  const digest = (bytes) => Buffer.from(hashPayload(bytes).slice(2), 'hex')
+  const invalid = Buffer.from(originalBatch.batch_bytes)
+  const offset = invalid.indexOf(originalBatch.signature)
+  assert(offset >= 0)
+  invalid.fill(0, offset, offset + originalBatch.signature.length)
+  try {
+    await replaceCopy(invalid, originalBatch.batch_hash)
+    const corrupt = await viewBatch()
+    assert.equal(corrupt.availability, 'CORRUPT')
+    assert.equal(corrupt.verificationPending, true)
+    assert(!Object.hasOwn(corrupt, 'batchStatus'))
+    await replaceCopy(invalid, digest(invalid))
+    const mixed = await viewBatch()
+    assert.equal(mixed.availability, 'AVAILABLE')
+    assert.equal(mixed.batchStatus, 'PARTIALLY_VALID')
+    assert.deepEqual(
+      mixed.members.map((m) => m.recordResult),
+      ['INVALID_SIGNATURE', 'VALID'],
+    )
+    const malformed = Buffer.from(originalBatch.batch_bytes)
+    malformed[0] ^= 255
+    await replaceCopy(malformed, digest(malformed))
+    const structural = await viewBatch()
+    assert.equal(structural.batchStatus, 'STRUCTURE_INVALID')
+    assert(!structural.members.some((m) => Object.hasOwn(m, 'recordResult')))
+  } finally {
+    await replaceCopy(originalBatch.batch_bytes, originalBatch.batch_hash)
+  }
+  const mutate = {
+    method: 'POST',
+    url: '/v1/control/attempts/' + checked.attempt_id + '/reconcile',
+    payload: {
+      appId: manifest.appId,
+      expectedRevision: '1',
+      reason: 'Проверка роли',
+    },
+  }
+  for (const headers of [observer, machine]) {
+    assert.equal(
+      (
+        await publisher.inject({
+          ...mutate,
+          headers: { ...headers, 'idempotency-key': randomUUID() },
+        })
+      ).statusCode,
+      403,
+    )
+  }
+  await owner.query(
+    "UPDATE control.users SET app_ids='{}' WHERE login='attempt.viewer'",
+  )
+  assert.equal(
+    (await publisher.inject({ url: inspect, headers: observer })).statusCode,
+    401,
+  )
+  const outside = await observerHeaders()
+  assert.equal(
+    (await publisher.inject({ url: batchPath, headers: outside })).statusCode,
+    403,
+  )
+  assert.equal(
+    (await publisher.inject({ url: inspect, headers: outside })).statusCode,
+    403,
+  )
+  assert.equal(
+    (await publisher.inject({ url: statusRoute, headers: outside })).statusCode,
+    403,
+  )
   await migrateStore(owner, 'reader')
   const cli = fileURLToPath(
     new URL('../../../packages/ops/src/recovery-cli.ts', import.meta.url),

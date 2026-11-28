@@ -11,12 +11,15 @@ import {
 } from '@blobbus/config/reader-view'
 import { call, short, useRead } from './api'
 import { Copy, ErrorBox, Field, Heading, Loading } from './shared'
-export function EventSearch() {
+export function EventSearch({inspectAttempts}:{inspectAttempts:boolean}) {
   const router = useRouter()
   return (
     <>
       <Heading title="События и восстановление" />
-      <Link href="/events/lanes">Каталог lane</Link>
+      <nav className="toolbar" aria-label="Разделы восстановления">
+        <Link href="/events/lanes">Каталог lane</Link>
+        {inspectAttempts && <Link href="/events/attempts">Отправки</Link>}
+      </nav>
       <EventCatalogue />
       {['event', 'checkpoint'].map((kind) => {
         const event = kind === 'event'

@@ -1,6 +1,7 @@
+import { failObservation } from './attempt-control.js'
 import { finishResume } from './runtime-control.js'
 import { BaseError } from 'viem'
-import { flushBlockReason } from '@blobbus/config/policy-view'
+import { reconcileFailure, flushBlockReason } from '@blobbus/config/policy-view'
 import { decideWait } from '@blobbus/scheduler'
 import { BATCH_OVERHEAD_BYTES, MAX_RECORDS } from '@blobbus/protocol'
 import type { ArrivalObserver } from './arrival-observer.js'
@@ -53,6 +54,7 @@ export async function dispatchTick(
   } = await store.db.query(
     `SELECT (SELECT r.id FROM publisher.runtime_commands r WHERE r.context_id=a.context_id AND r.action='resume' AND r.finished_at IS NULL AND r.result IS NULL
        AND r.account_id=$2) AS resume_id,
+       (SELECT j.id FROM publisher.attempt_reconciles j WHERE j.context_id=a.context_id AND j.account_id=$2 AND j.finished_at IS NULL ORDER BY j.submitted_at,j.id LIMIT 1) AS reconcile_id,
        l.active_fee,l.active_tip,l.active_blob_fee,l.active_gas_cap,a.dispatch_paused,f.id AS flush_id,a.runtime_revision=f.expected_revision+1 AS current
      FROM publisher.admission_counters a LEFT JOIN publisher.scheduler_flushes f ON f.context_id=a.context_id AND f.result IS NULL
      LEFT JOIN publisher.active_sender_limits l ON l.context_id=a.context_id AND l.account_id=$2
@@ -114,6 +116,51 @@ export async function dispatchTick(
     }
     await finishResume(store, lease, runtime.resume_id, failure, pendingNonce)
     return { state: 'RESUME_CHECKED' }
+  }
+  if (runtime.reconcile_id) {
+    const {
+      rows: [job],
+    } = await store.db.query(
+      `SELECT j.family_id,a.address FROM publisher.attempt_reconciles j
+      JOIN publisher.signer_accounts a ON a.id=j.account_id WHERE j.id=$1 AND j.finished_at IS NULL`,
+      [runtime.reconcile_id],
+    )
+    if (job) {
+      try {
+        try {
+          await network.checkDeployment()
+        } catch (error) {
+          if (error instanceof Error && error.message === 'DEPLOYMENT_MISMATCH')
+            throw error
+          throw new Error('SOURCE_UNAVAILABLE')
+        }
+        if (dbHex(job.address) !== network.payer.toLowerCase())
+          throw new Error('SENDER_CONFIGURATION_MISMATCH')
+        await reconcileFamily(
+          store.db,
+          store.contextId,
+          lease,
+          job.family_id,
+          network.rpc,
+          runtime.reconcile_id,
+        )
+      } catch (e) {
+        const failure = reconcileFailure.safeParse(
+          e instanceof Error ? e.message : undefined,
+        )
+        if (!failure.success) throw e
+        await inTransaction(store.db, async (c) => {
+          await guardedAccount(c, lease)
+          await failObservation(
+            c,
+            store.contextId,
+            runtime.reconcile_id,
+            failure.data,
+          )
+        })
+      }
+    }
+    return { state: 'ATTEMPT_CHECKED' }
   }
   const id: string | undefined = runtime.flush_id ?? undefined
   if (!id) return runDecision(store, lease, network, runtime.dispatch_paused)

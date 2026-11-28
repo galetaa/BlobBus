@@ -1,3 +1,5 @@
+import { reconcileFailure } from '@blobbus/config/policy-view'
+import { failObservation, finishObservation } from './attempt-control.js'
 import { refundFairService } from './fair-state.js'
 import type { Pool, PoolClient } from 'pg'
 import type { CallRpc } from '@blobbus/chain'
@@ -139,6 +141,7 @@ export async function reconcileFamily(
   lease: SenderLease,
   familyId: string,
   rpc: CallRpc,
+  operationId?: string,
 ): Promise<Reconciliation> {
   const { rows } = await db.query(
     `SELECT t.id,t.generation,t.revision,t.tx_hash,t.state,t.max_fee,t.blob_fee,f.account_nonce,f.gas_limit,f.resolution,f.batch_id,
@@ -194,7 +197,23 @@ export async function reconcileFamily(
           "UPDATE publisher.signer_accounts SET paused_reason='FINALIZED_HISTORY_CONFLICT' WHERE id=$1",
           [lease.accountId],
         )
+        if (operationId)
+          await failObservation(
+            c,
+            ctx,
+            operationId,
+            'FINALIZED_HISTORY_CONFLICT',
+          )
       })
+    // A network or decoding failure has no receipt evidence. Keep the database
+    // and fencing errors outside this mapping so an interrupted commit can retry.
+    if (
+      operationId &&
+      !reconcileFailure.safeParse(
+        error instanceof Error ? error.message : undefined,
+      ).success
+    )
+      throw new Error('SOURCE_UNAVAILABLE')
     throw error
   }
   const { mined, pending, nonces } = evidence
@@ -215,8 +234,13 @@ export async function reconcileFamily(
       )
     )
       throw new Error('ATTEMPT_STATE_CHANGED')
+    const finish = async (result: Reconciliation) => {
+      if (operationId)
+        await finishObservation(c, ctx, familyId, operationId, result.state)
+      return result
+    }
     if (f.resolution.startsWith('FINAL_'))
-      return { state: String(f.resolution) }
+      return finish({ state: String(f.resolution) })
     if (old && (!mined || mined.receipt.blockHash !== dbHex(old.block_hash))) {
       await c.query(
         'UPDATE publisher.receipt_observations SET canonical=false WHERE attempt_id=$1 AND block_hash=$2 AND NOT finalized',
@@ -277,14 +301,14 @@ export async function reconcileFamily(
           "UPDATE publisher.queue_items SET state='DISPATCHED',revision=revision+1 WHERE batch_id=$1 AND state='RESERVED'",
           [f.batch_id],
         )
-      return { state: resolution }
+      return finish({ state: resolution })
     }
     if (nonces.latest > scope.nonce) {
       await c.query(
         "UPDATE publisher.signer_accounts SET paused_reason='UNEXPECTED_NONCE_CONSUMED' WHERE id=$1 AND paused_reason IS NULL",
         [lease.accountId],
       )
-      return { state: 'UNEXPECTED_NONCE_CONSUMED' }
+      return finish({ state: 'UNEXPECTED_NONCE_CONSUMED' })
     }
     for (const a of rows) {
       if (!a.tx_hash || (a.state === 'SIGNED' && !pending.includes(a.id)))
@@ -310,7 +334,7 @@ export async function reconcileFamily(
       "SELECT 1 FROM publisher.nonce_families WHERE signer_account_id=$1 AND resolution='OPEN' AND account_nonce<$2 LIMIT 1",
       [lease.accountId, String(scope.nonce)],
     )
-    return {
+    return finish({
       state: String(state),
       attemptId: String(preferred.id),
       revision,
@@ -321,6 +345,6 @@ export async function reconcileFamily(
           (preferred.generation > 0 &&
             pending.length > 0 &&
             !pending.includes(preferred.id))),
-    }
+    })
   })
 }

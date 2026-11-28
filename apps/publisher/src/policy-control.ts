@@ -1,3 +1,10 @@
+import { readBatch } from './batch-view.js'
+import {
+  listRecoverable,
+  lookupReconcile,
+  readAttempt,
+  submitReconcile,
+} from './attempt-control.js'
 import {
   contextRuntime,
   confirmRuntimeCommands,
@@ -39,7 +46,7 @@ function parameter(req: FastifyRequest, key: 'id' | 'version') {
         )
   )
     throw new IntakeError(400, 'INVALID_REQUEST')
-  return value!
+  return key === 'id' ? value!.toLowerCase() : value!
 }
 export function policyRoutes(
   app: FastifyInstance,
@@ -60,11 +67,16 @@ export function policyRoutes(
   const historyKey = secret ?? randomBytes(32)
   async function withActor<T>(
     req: FastifyRequest,
-    mode: 'read' | 'edit' | 'scheduler' | 'operation',
+    mode: 'read' | 'edit' | 'scheduler' | 'operation' | 'attempt' | 'reconcile',
     work: (
       id: string,
       apiKey: boolean,
-      access: { canRead: boolean; canOperate: boolean },
+      access: {
+        canRead: boolean
+        canOperate: boolean
+        canInspect: boolean
+        canReconcile: boolean
+      },
     ) => Promise<T>,
   ) {
     if (req.headers.authorization?.startsWith('Bearer bbk_')) {
@@ -82,7 +94,12 @@ export function policyRoutes(
         )
       if (mode !== 'read' || req.headers['x-bb-session'] !== undefined)
         throw new IntakeError(403, 'SCOPE_DENIED')
-      return work(principal.id, true, { canRead: true, canOperate: false })
+      return work(principal.id, true, {
+        canRead: true,
+        canOperate: false,
+        canInspect: false,
+        canReconcile: false,
+      })
     }
     if (!secret) throw new IntakeError(503, 'POLICY_SERVICE_UNAVAILABLE', true)
     const bearer = /^Bearer ([a-f0-9]{64})$/.exec(
@@ -103,19 +120,27 @@ export function policyRoutes(
         .digest()
       const {
         rows: [access],
-      } = await c.query('SELECT * FROM control.policy_actor($1,$2)', [
+      } = await c.query('SELECT * FROM control.publisher_actor($1,$2)', [
         digest,
         dbBytes(store.manifest.appId),
       ])
       if (!access) throw new IntakeError(401, 'SESSION_INVALID')
-      const permitted =
-        mode === 'scheduler'
-          ? access.can_operate
-          : mode === 'operation'
-            ? access.can_operate || access.can_read
-            : access.can_read && (mode === 'read' || access.can_operate)
+      const permitted = {
+        attempt: access.can_inspect,
+        reconcile: access.can_reconcile,
+        scheduler: access.can_operate,
+        operation:
+          access.can_operate ||
+          access.can_read ||
+          access.can_inspect ||
+          access.can_reconcile,
+        read: access.can_read,
+        edit: access.can_read && access.can_operate,
+      }[mode]
       if (!permitted) throw new IntakeError(403, 'SCOPE_DENIED')
       return work(access.actor_id, false, {
+        canInspect: access.can_inspect,
+        canReconcile: access.can_reconcile,
         canRead: access.can_read,
         canOperate: access.can_operate,
       })
@@ -267,6 +292,51 @@ export function policyRoutes(
       .code(op.status === 'PENDING' ? 202 : 200)
       .send({ ...op, requestId: req.id })
   })
+  const inspectionQuery = appQuery.partial()
+  function inspect(req: FastifyRequest) {
+    const q = inspectionQuery.safeParse(req.query)
+    if (!q.success) throw new IntakeError(400, 'INVALID_REQUEST')
+    if (q.data.appId !== undefined && q.data.appId !== store.manifest.appId)
+      throw new IntakeError(403, 'SCOPE_DENIED')
+  }
+  app.get('/v1/control/recoverable-attempts', async (req, reply) => {
+    inspect(req)
+    reply.header('Cache-Control', 'no-store')
+    return withActor(req, 'attempt', () => listRecoverable(store))
+  })
+  for (const [path, read] of [
+    ['/v1/batches/:id', readBatch],
+    ['/v1/attempts/:id', readAttempt],
+  ] as const) {
+    app.get(path, async (req, reply) => {
+      inspect(req)
+      reply.header('Cache-Control', 'no-store')
+      return withActor(
+        req,
+        'attempt',
+        async () => await read(store, parameter(req, 'id')),
+      )
+    })
+  }
+  app.post('/v1/control/attempts/:id/reconcile', async (req, reply) => {
+    const key = z.uuid().safeParse(req.headers['idempotency-key'])
+    if (!key.success || Object.keys(req.query as object).length)
+      throw new IntakeError(400, 'INVALID_REQUEST')
+    const op = await withActor(req, 'reconcile', (actor) =>
+      submitReconcile(
+        store,
+        actor,
+        parameter(req, 'id'),
+        key.data,
+        req.body,
+        req.id,
+      ),
+    )
+    return reply
+      .header('Location', op.statusUrl)
+      .code(op.status === 'PENDING' ? 202 : 200)
+      .send(op)
+  })
   app.get('/v1/control/operations/:id', async (req, reply) => {
     if (Object.keys(req.query as object).length)
       throw new IntakeError(400, 'INVALID_REQUEST')
@@ -274,6 +344,15 @@ export function policyRoutes(
     return withActor(req, 'operation', async (id, apiKey, access) => {
       if (apiKey) throw new IntakeError(403, 'SCOPE_DENIED')
       const operationId = parameter(req, 'id')
+      if (access.canInspect || access.canReconcile) {
+        const op = await lookupReconcile(
+          store,
+          id,
+          access.canInspect,
+          operationId,
+        )
+        if (op) return op
+      }
       if (access.canOperate) {
         const runtime = await lookupRuntime(store, id, operationId)
         if (runtime) return runtime

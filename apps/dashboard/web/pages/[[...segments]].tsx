@@ -1,3 +1,5 @@
+import { PublisherBatch } from '../ui/publisher-batch'
+import { Attempts, AttemptDetail } from '../ui/attempts'
 import { SchedulerFlush } from '../ui/scheduler-flush'
 import { ActivePolicy } from '../ui/active-policy'
 import { LaneCatalogue } from '../ui/lane-catalogue'
@@ -133,6 +135,11 @@ function Workspace({
     segments = router.query.segments ?? [],
     [section = 'jobs', id, mode] =
       typeof segments === 'string' ? [segments] : segments
+  const attemptsPage =
+    section === 'events' && (id === 'attempts' || id === 'batch')
+  const inspect =
+    s.scopes.includes('operations:read') &&
+    ['owner', 'operator', 'viewer'].includes(s.role)
   const eventPage = section === 'events' && s.scopes.includes('events:read')
   const policyPage =
     section === 'streams' && id === 'policy' && s.scopes.includes('config:read')
@@ -142,10 +149,11 @@ function Workspace({
   const dispatchPage = section === 'streams' && id === 'dispatch'
   const c = useRead(
       () =>
-        eventPage || policyPage || dispatchPage
+        eventPage || policyPage || dispatchPage || attemptsPage
           ? Promise.resolve(null)
           : call('jobs/catalog', catalog),
-      s.userId + String(eventPage || policyPage || dispatchPage),
+      s.userId +
+        String(eventPage || policyPage || dispatchPage || attemptsPage),
     ),
     [nav, setNav] = useState(false),
     [error, setError] = useState('')
@@ -163,6 +171,7 @@ function Workspace({
     ...(s.scopes.includes('events:read')
       ? [['events', 'События и восстановление']]
       : []),
+    ...(inspect ? [['events/attempts', 'Отправки']] : []),
     ...(s.role === 'owner'
       ? [
           ['users', 'Пользователи'],
@@ -171,11 +180,13 @@ function Workspace({
       : []),
     ['profile', 'Профиль'],
   ]
-  const navigationPath = policyPage
-    ? 'streams/policy'
-    : dispatchPage
-      ? 'streams/dispatch'
-      : section
+  const navigationPath = attemptsPage
+    ? 'events/attempts'
+    : policyPage
+      ? 'streams/policy'
+      : dispatchPage
+        ? 'streams/dispatch'
+        : section
   const label = links.find((x) => x[0] === navigationPath)?.[1] ?? 'Страница'
   return (
     <div className="shell">
@@ -241,7 +252,21 @@ function Workspace({
         </header>
         <div className="workspace">
           <ErrorBox message={error} />
-          {dispatchPage ? (
+          {attemptsPage ? (
+            inspect ? (
+              mode ? (
+                id === 'batch' ? (
+                  <PublisherBatch s={s} id={mode} />
+                ) : (
+                  <AttemptDetail s={s} id={mode} />
+                )
+              ) : (
+                <Attempts s={s} />
+              )
+            ) : (
+              <ErrorBox message="Для просмотра отправок требуется право operations:read." />
+            )
+          ) : dispatchPage ? (
             canFlush ? (
               <SchedulerFlush s={s} />
             ) : (
@@ -288,7 +313,7 @@ function Workspace({
                 }
               />
             ) : (
-              <EventSearch key={s.userId + s.authRevision} />
+              <EventSearch key={s.userId + s.authRevision} inspectAttempts={inspect} />
             )
           ) : c.error ? (
             <>

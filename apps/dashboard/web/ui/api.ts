@@ -72,6 +72,11 @@ export const receipt = z.object({
 export const empty = z.unknown()
 const messages: Record<string, string> = {
   POLICY_SERVICE_UNAVAILABLE: 'Сведения о политике publisher сейчас недоступны.',
+  BATCH_INDEX_INCONSISTENT: 'Состав сохранённого пакета расходится с индексом событий.',
+  BATCH_NOT_FOUND: 'Пакет недоступен в этом приложении.',
+  ATTEMPT_NOT_FOUND: 'Попытка отправки недоступна.',
+  ATTEMPT_NOT_RECOVERABLE: 'Состояние попытки изменилось. Обновите сведения об отправке.',
+  RECONCILE_PENDING: 'Сверка этого семейства уже принята. Дождитесь результата и обновите сведения.',
   POLICY_IMMUTABLE: 'Эта версия зафиксирована. Создайте новый черновик для изменений.',
   SENDER_POLICY_UNAVAILABLE: 'Для приложения ещё не настроен счёт отправителя.',
   POLICY_INVALID: 'Параметры политики не соответствуют установке.',

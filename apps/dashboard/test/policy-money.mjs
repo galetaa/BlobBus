@@ -5,7 +5,7 @@ import {
   hashPayload,
 } from '../../../packages/protocol/dist/index.js'
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { writeFile } from 'node:fs/promises'
 import { DispatchStore } from '../../publisher/dist/dispatch-store.js'
@@ -300,10 +300,91 @@ export async function checkPolicyMoney({
     if (method === 'eth_getTransactionCount') return '0x1'
     return network.rpc(method, params)
   }
+  const endpoint = base + '/bff/v1/attempts/' + signed.id
+  const detail = async () => (await page.request.get(endpoint)).json()
+  const pendingAttempt = await detail()
+  const session = await (
+    await page.request.get(base + '/bff/v1/auth/session')
+  ).json()
+  const submitCheck = async (reason) => {
+    const response = await page.request.post(endpoint + '/reconcile', {
+      headers: {
+        origin: base,
+        'x-csrf-token': session.csrfToken,
+        'idempotency-key': randomUUID(),
+      },
+      data: {
+        appId: manifest.appId,
+        reason,
+        expectedRevision: pendingAttempt.revision,
+      },
+    })
+    assert.equal(response.status(), 202)
+    return response.json()
+  }
+  const failed = await submitCheck('Проверка недоступного источника')
+  assert.equal(
+    (
+      await controls.tick({
+        ...network,
+        rpc: async () => {
+          throw new Error('private source details')
+        },
+      })
+    ).state,
+    'ATTEMPT_CHECKED',
+  )
+  const failure = await (await page.request.get(base + failed.statusUrl)).json()
+  assert.equal(failure.status, 'FAILED')
+  assert.equal(failure.error, 'SOURCE_UNAVAILABLE')
+  assert.equal((await detail()).state, 'UNKNOWN')
+  const accepted = await submitCheck('Сверить финализированную квитанцию')
+  await owner.query(`CREATE FUNCTION publisher.fail_reconcile_write() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN RAISE EXCEPTION 'TEST_RECONCILE_ROLLBACK'; END $$;
+    CREATE TRIGGER inject_reconcile_write BEFORE UPDATE ON publisher.attempt_reconciles FOR EACH ROW EXECUTE FUNCTION publisher.fail_reconcile_write()`)
+  try {
+    await assert.rejects(
+      controls.tick({ ...network, rpc }),
+      /TEST_RECONCILE_ROLLBACK/,
+    )
+    assert.equal((await detail()).receipt, null)
+    assert.equal((await budget()).reservedWei, reserved)
+    assert.equal((await budget()).finalizedWei, '0')
+    assert.equal(
+      (await (await page.request.get(base + accepted.statusUrl)).json()).status,
+      'PENDING',
+    )
+  } finally {
+    await owner.query(
+      'DROP TRIGGER inject_reconcile_write ON publisher.attempt_reconciles; DROP FUNCTION publisher.fail_reconcile_write()',
+    )
+  }
   assert.equal(
     (await controls.tick({ ...network, rpc })).state,
-    'DISPATCH_PAUSED',
+    'ATTEMPT_CHECKED',
   )
+  const finalCheck = await (
+    await page.request.get(base + accepted.statusUrl)
+  ).json()
+  assert.equal(finalCheck.result.state, 'FINALIZED')
+  const finalDetail = await detail()
+  assert.equal(finalDetail.receipt.actualWei, '63000')
+  assert.equal(finalDetail.lastOperationId, accepted.operationId)
+  if (dir)
+    await writeFile(
+      join(dir, 'attempt-settlement.json'),
+      JSON.stringify(
+        {
+          source: 'LOCAL_POSTGRESQL_FIXED_RPC',
+          failed: failure,
+          finalCheck,
+          finalDetail,
+          receiptWriteRollbackChecked: true,
+        },
+        null,
+        2,
+      ) + '\n',
+    )
   const settled = await budget()
   assert.equal(settled.finalizedWei, '63000')
   assert.equal(settled.reservedWei, '0')

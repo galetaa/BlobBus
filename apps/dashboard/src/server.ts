@@ -244,6 +244,73 @@ export function dashboardServer(
     if (!policy) throw new AuthError(503, 'POLICY_SERVICE_UNAVAILABLE')
     return { session, client: policy }
   }
+  async function attemptAccess(
+    r: FastifyRequest,
+    mode: 'inspect' | 'reconcile' | 'status',
+  ) {
+    empty.parse(r.query)
+    const session = token(r)
+    if (!session) throw new AuthError(401, 'SESSION_INVALID')
+    const actor = await auth.session(
+      session,
+      mode === 'reconcile' ? csrf(r) : undefined,
+    )
+    const inspect =
+      actor.scopes.includes('operations:read') &&
+      ['owner', 'operator', 'viewer'].includes(actor.role)
+    const reconcile = ['owner', 'operator'].includes(actor.role)
+    if (
+      !actor.appIds.includes(auth.manifest.appId) ||
+      !(mode === 'status'
+        ? inspect || reconcile
+        : mode === 'inspect'
+          ? inspect
+          : reconcile)
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (!policy) throw new AuthError(503, 'POLICY_SERVICE_UNAVAILABLE')
+    return { session, client: policy }
+  }
+  const attemptId = (r: FastifyRequest) =>
+    z.strictObject({ id: z.uuid() }).parse(r.params).id.toLowerCase()
+  api.get('/bff/v1/batches/:id', async (r, reply) => {
+    const { session, client } = await attemptAccess(r, 'inspect')
+    reply.header('Cache-Control', 'no-store')
+    return client.batch(session, attemptId(r))
+  })
+  api.get('/bff/v1/attempts', async (r, reply) => {
+    const { session, client } = await attemptAccess(r, 'inspect')
+    reply.header('Cache-Control', 'no-store')
+    return client.recoverable(session)
+  })
+  api.get('/bff/v1/attempts/:id', async (r, reply) => {
+    const { session, client } = await attemptAccess(r, 'inspect')
+    reply.header('Cache-Control', 'no-store')
+    return client.attempt(session, attemptId(r))
+  })
+  api.post('/bff/v1/attempts/:id/reconcile', async (r, reply) => {
+    const { session, client } = await attemptAccess(r, 'reconcile')
+    const body = flushRequest.parse(r.body)
+    if (body.appId !== auth.manifest.appId)
+      throw new AuthError(403, 'SCOPE_DENIED')
+    const op = await client.reconcile(
+      session,
+      attemptId(r),
+      body,
+      z.uuid().parse(header(r, 'idempotency-key')),
+    )
+    const statusUrl = '/bff/v1/attempts/operations/' + op.operationId
+    return reply
+      .header('Location', statusUrl)
+      .code(op.status === 'PENDING' ? 202 : 200)
+      .send({ ...op, statusUrl })
+  })
+  api.get('/bff/v1/attempts/operations/:id', async (r, reply) => {
+    const { session, client } = await attemptAccess(r, 'status')
+    reply.header('Cache-Control', 'no-store')
+    const op = await client.reconcileStatus(session, attemptId(r))
+    return { ...op, statusUrl: '/bff/v1/attempts/operations/' + op.operationId }
+  })
   api.get('/bff/v1/sender-budget', async (r, reply) => {
     const { session, client } = await policyAccess(r)
     reply.header('Cache-Control', 'no-store')

@@ -1,0 +1,135 @@
+{
+  "source": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+  "applicationRunSha256": "711137e1592fa19d8f279171e785d2c01db6ef62576391e088597ba640db6792",
+  "deploymentQualification": {
+    "profile": "local-full",
+    "mode": "local-electra",
+    "chainId": "4311928",
+    "genesisHash": "0xfc2c5dff9a3ae10bc329253effd9c271301b8228b001589bed532f26466646b1",
+    "registry": "0x5047e0470b3ce989b8709626c60e53f3ea91c6f0",
+    "deploymentTx": "0xb0e9494e5ba5ecd72b028b03b0162224293b1abf7c0806b9ed0dde998c62c094",
+    "deploymentBlock": "3",
+    "deploymentBlockHash": "0x0fabdbc740a9e9df1f707610a8c77f699f6c33424509284d3596b08c2fc2bf05",
+    "runtimeBytecodeHash": "0x9bd22d37eaff1f3f820becc6f149cd92b0cb1958dde607d4184ef50d78e9c31f",
+    "deploymentSha256": "8e7925856de29a83ea46f81fbb24dbb1c42c3765f013f05780e2209dd533c270",
+    "applicationSha256": "ac568f47878f8b55a14ff87b2f651ad275f7a06f9ea2a880666021a3efb79b34",
+    "configSha256": "ebf3eb59cbd4e4396ebc60220414f2d73e297e41f08a002125c7d42d827441cb",
+    "verifiedExit": 0,
+    "changedRuntimeExit": 6,
+    "changedRuntimeCode": "CHAIN_VERIFICATION_FAILED"
+  },
+  "eventId": "0xb4df9f73e9671def683eb4f548347c283c32098272f124a5c3fa2dcb4c1a69e5",
+  "reconciliation": {
+    "selected": {
+      "attemptId": "cdaf1cfc-c2cb-43a3-b258-ebc9c9604270",
+      "familyId": "b3264df7-cf7f-4925-92de-35b1ac06db14",
+      "payer": "0x6a96f4df4a132bed47b447410bd624054243655f",
+      "nonce": "0",
+      "generation": 0,
+      "state": "SUBMITTED",
+      "txHash": "0x14f85dda78cc0384893d0c3c070f77122f8e5d112b90f8e942dea382ffa2b4d7",
+      "revision": "4",
+      "transport": "BLOB"
+    },
+    "operation": {
+      "reason": "Проверка сохранённой отправки в приватной сети",
+      "operationId": "7387601c-05de-4ba9-8c31-92419af529a2",
+      "actorId": "3067b846-69e5-4f80-87cb-e652793c7322",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "expectedRevision": "4",
+      "statusUrl": "/bff/v1/attempts/operations/7387601c-05de-4ba9-8c31-92419af529a2",
+      "submittedAt": "2026-11-28T21:04:11.100Z",
+      "requestId": "0fb07b24-c5ab-4e77-9add-ed20b0b50339",
+      "action": "reconcile",
+      "attemptId": "cdaf1cfc-c2cb-43a3-b258-ebc9c9604270",
+      "status": "SUCCEEDED",
+      "finishedAt": "2026-11-28T21:04:11.924Z",
+      "result": {
+        "state": "SUBMITTED",
+        "familyState": "SUBMITTED",
+        "txHash": "0x14f85dda78cc0384893d0c3c070f77122f8e5d112b90f8e942dea382ffa2b4d7",
+        "revision": "4"
+      }
+    },
+    "afterRestart": {
+      "attemptId": "cdaf1cfc-c2cb-43a3-b258-ebc9c9604270",
+      "familyId": "b3264df7-cf7f-4925-92de-35b1ac06db14",
+      "payer": "0x6a96f4df4a132bed47b447410bd624054243655f",
+      "nonce": "0",
+      "generation": 0,
+      "state": "FINALIZED",
+      "txHash": "0x14f85dda78cc0384893d0c3c070f77122f8e5d112b90f8e942dea382ffa2b4d7",
+      "revision": "645",
+      "transport": "BLOB",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "chainId": "4311928",
+      "registry": "0x5047e0470b3ce989b8709626c60e53f3ea91c6f0",
+      "reasonCodes": [],
+      "resolution": "FINAL_SUCCESS",
+      "batchId": "7c78ba01-58b7-46ba-ae5a-e9f372d8b436",
+      "lastOperationId": "7387601c-05de-4ba9-8c31-92419af529a2",
+      "nextNonce": "1",
+      "gasLimit": "31754",
+      "maxFeePerGas": "4000000000",
+      "maxPriorityFeePerGas": "600000000",
+      "maxFeePerBlobGas": "700000000",
+      "hashes": [
+        {
+          "generation": 0,
+          "txHash": "0x14f85dda78cc0384893d0c3c070f77122f8e5d112b90f8e942dea382ffa2b4d7"
+        }
+      ],
+      "reservedWei": "0",
+      "finalizedWei": "17492179814096",
+      "receipt": {
+        "blockHash": "0xa535d619225d2057a44a0b75a9fe17bc77e046bc0d33d2daf5b7a6fd71d483a7",
+        "blockNumber": "20",
+        "success": true,
+        "finalized": true,
+        "actualWei": "17492179814096"
+      }
+    }
+  },
+  "readerOccurrence": {
+    "publicationId": "330d454c-739f-4c88-8618-26ad44059294",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0x14f85dda78cc0384893d0c3c070f77122f8e5d112b90f8e942dea382ffa2b4d7",
+    "blockHash": "0xa535d619225d2057a44a0b75a9fe17bc77e046bc0d33d2daf5b7a6fd71d483a7",
+    "blockNumber": "20",
+    "logIndex": 0,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "publisher": "0x6a96f4df4a132bed47b447410bd624054243655f",
+    "observedAt": "2026-11-28T21:04:17.390Z",
+    "finalizedAt": "2026-11-28T21:15:05.633Z",
+    "finalityAnchor": {
+      "blockHash": "0x8fae5652722da5ef2705a45cdd5b2046f09bd75a8a8887967cb07210148809c8",
+      "blockNumber": "64",
+      "sourceId": "local-electra"
+    }
+  },
+  "settlement": {
+    "eventId": "0xb4df9f73e9671def683eb4f548347c283c32098272f124a5c3fa2dcb4c1a69e5",
+    "transactionHash": "0x14f85dda78cc0384893d0c3c070f77122f8e5d112b90f8e942dea382ffa2b4d7",
+    "familyId": "b3264df7-cf7f-4925-92de-35b1ac06db14",
+    "signedFeeCap": "4000000000",
+    "signedTip": "600000000",
+    "signedBlobFeeCap": "700000000",
+    "state": "SETTLED",
+    "resolution": "FINAL_SUCCESS",
+    "budgetWei": "9007199254740993",
+    "reservedWei": "0",
+    "executionWei": "17492179683024",
+    "blobWei": "131072",
+    "finalizedWei": "17492179814096"
+  },
+  "consumer": {
+    "eventId": "0xb4df9f73e9671def683eb4f548347c283c32098272f124a5c3fa2dcb4c1a69e5",
+    "localCommitId": "9c8f1f1b-4d51-4f03-81ce-dc611350f34f",
+    "localCursor": "1",
+    "jobState": "CREATED",
+    "ackState": "ACKNOWLEDGED",
+    "remoteCursor": "1"
+  }
+}

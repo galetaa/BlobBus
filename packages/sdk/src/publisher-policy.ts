@@ -1,4 +1,8 @@
 import {
+  publisherBatch,
+  recoveryAttempts,
+  attemptView,
+  reconcileOperation,
   runtimeDetails,
   runtimeRequest,
   runtimeOperation,
@@ -50,6 +54,7 @@ export class PublisherPolicyClient {
     method = 'GET',
     body?: unknown,
     key?: string,
+    root: '/v1/' | '/v1/control/' = '/v1/control/',
   ) {
     const headers = {
       authorization: 'Bearer ' + this.#secret,
@@ -59,7 +64,7 @@ export class PublisherPolicyClient {
         : {}),
     }
     try {
-      const response = await fetch(this.#origin + '/v1/control/' + path, {
+      const response = await fetch(this.#origin + root + path, {
         method,
         headers,
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -68,7 +73,11 @@ export class PublisherPolicyClient {
       })
       const data = await readJson(
         response,
-        path.startsWith('policy-versions?') ? 16 * 1024 * 1024 : 65536,
+        path.startsWith('policy-versions?')
+          ? 16 * 1024 * 1024
+          : root === '/v1/'
+            ? 256 * 1024
+            : 65536,
       )
       if (!response.ok) {
         const err = z
@@ -95,6 +104,11 @@ export class PublisherPolicyClient {
             'IDEMPOTENCY_KEY_REUSED',
             'POLICY_INVALID',
             'SENDER_POLICY_UNAVAILABLE',
+            'BATCH_INDEX_INCONSISTENT',
+            'BATCH_NOT_FOUND',
+            'ATTEMPT_NOT_FOUND',
+            'ATTEMPT_NOT_RECOVERABLE',
+            'RECONCILE_PENDING',
             'FLUSH_PENDING',
             'RESUME_PENDING',
             'RECONCILE_REQUIRED',
@@ -132,6 +146,77 @@ export class PublisherPolicyClient {
         method === 'GET' ? 'POLICY_SERVICE_UNAVAILABLE' : 'OUTCOME_UNKNOWN',
       )
     }
+  }
+  async recoverable(session: string) {
+    const v = await this.request(
+      session,
+      'recoverable-attempts?appId=' + this.appId,
+      recoveryAttempts,
+    )
+    if (v.appId !== this.appId)
+      throw new PolicyServiceFailure(503, 'UPSTREAM_UNAVAILABLE')
+    return v
+  }
+  async batch(session: string, id: string) {
+    const v = await this.request(
+      session,
+      'batches/' + z.uuid().parse(id) + '?appId=' + this.appId,
+      publisherBatch,
+      'GET',
+      undefined,
+      undefined,
+      '/v1/',
+    )
+    if (v.appId !== this.appId || v.batchId !== id)
+      throw new PolicyServiceFailure(503, 'UPSTREAM_UNAVAILABLE')
+    return v
+  }
+  async attempt(session: string, id: string) {
+    const v = await this.request(
+      session,
+      'attempts/' + z.uuid().parse(id) + '?appId=' + this.appId,
+      attemptView,
+      'GET',
+      undefined,
+      undefined,
+      '/v1/',
+    )
+    if (v.appId !== this.appId || v.attemptId !== id)
+      throw new PolicyServiceFailure(503, 'UPSTREAM_UNAVAILABLE')
+    return v
+  }
+  async reconcile(
+    session: string,
+    id: string,
+    body: z.infer<typeof flushRequest>,
+    key: string,
+  ) {
+    const v = await this.request(
+      session,
+      'attempts/' + z.uuid().parse(id) + '/reconcile',
+      reconcileOperation,
+      'POST',
+      flushRequest.parse(body),
+      z.uuid().parse(key),
+    )
+    if (
+      v.appId !== this.appId ||
+      v.attemptId !== id ||
+      v.expectedRevision !== body.expectedRevision ||
+      v.reason !== body.reason
+    )
+      throw new PolicyServiceFailure(503, 'OUTCOME_UNKNOWN')
+    return v
+  }
+  async reconcileStatus(session: string, id: string) {
+    const v = await this.request(
+      session,
+      'operations/' + z.uuid().parse(id),
+      reconcileOperation,
+    )
+    if (v.appId !== this.appId || v.operationId !== id)
+      throw new PolicyServiceFailure(503, 'UPSTREAM_UNAVAILABLE')
+    return v
   }
   async current(session: string) {
     const v = await this.request(

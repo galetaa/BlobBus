@@ -681,3 +681,15 @@ dialog.runtime-dialog {
 .runtime-facts dd { margin: 0; overflow-wrap: anywhere; }
 .runtime-facts code { overflow-wrap: anywhere; }
 .runtime-dialog form > * { margin-top: 0; }
+
+.dispatch-facts {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: .55rem 1rem;
+}
+.dispatch-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .dispatch-facts { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .dispatch-facts dd { margin-bottom: .6rem; }
+}

@@ -1,0 +1,77 @@
+{
+  "source": "LOCAL_POSTGRESQL_FIXED_RPC",
+  "failed": {
+    "reason": "Проверка недоступного источника",
+    "operationId": "61176c0c-8125-4255-86dd-fa67cef90288",
+    "actorId": "191c16c4-d9ad-4ab2-a663-6a3ab876be23",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "expectedRevision": "5",
+    "statusUrl": "/bff/v1/attempts/operations/61176c0c-8125-4255-86dd-fa67cef90288",
+    "submittedAt": "2026-11-28T21:14:21.503Z",
+    "requestId": "d6d32df0-9bff-4766-94c0-a0f5be0860ab",
+    "action": "reconcile",
+    "attemptId": "1f1f836f-4cae-4540-af12-57766496e56d",
+    "status": "FAILED",
+    "finishedAt": "2026-11-28T21:14:21.510Z",
+    "error": "SOURCE_UNAVAILABLE"
+  },
+  "finalCheck": {
+    "reason": "Сверить финализированную квитанцию",
+    "operationId": "2694993d-958e-415d-8b4c-4de971e9e2ad",
+    "actorId": "191c16c4-d9ad-4ab2-a663-6a3ab876be23",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "expectedRevision": "5",
+    "statusUrl": "/bff/v1/attempts/operations/2694993d-958e-415d-8b4c-4de971e9e2ad",
+    "submittedAt": "2026-11-28T21:14:21.535Z",
+    "requestId": "956adf4c-58c8-4aa6-b2bc-4a25aac0b654",
+    "action": "reconcile",
+    "attemptId": "1f1f836f-4cae-4540-af12-57766496e56d",
+    "status": "SUCCEEDED",
+    "finishedAt": "2026-11-28T21:14:21.586Z",
+    "result": {
+      "state": "FINALIZED",
+      "familyState": "FINAL_SUCCESS",
+      "txHash": "0x2dbcd7211ab72616ae61d5536ec274cf0f505125bd4e46eeef4353317a4517fa",
+      "revision": "6"
+    }
+  },
+  "finalDetail": {
+    "attemptId": "1f1f836f-4cae-4540-af12-57766496e56d",
+    "familyId": "363567c6-3bdf-4e77-8e4e-7c25e73633f4",
+    "payer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "nonce": "0",
+    "generation": 0,
+    "state": "FINALIZED",
+    "txHash": "0x2dbcd7211ab72616ae61d5536ec274cf0f505125bd4e46eeef4353317a4517fa",
+    "revision": "6",
+    "transport": "CALLDATA",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "chainId": "31337",
+    "registry": "0x1111111111111111111111111111111111111111",
+    "reasonCodes": [],
+    "resolution": "FINAL_SUCCESS",
+    "batchId": "8fa5942a-fd40-41ba-a9d1-69fa1a981e41",
+    "lastOperationId": "2694993d-958e-415d-8b4c-4de971e9e2ad",
+    "nextNonce": "1",
+    "gasLimit": "55000",
+    "maxFeePerGas": "21",
+    "maxPriorityFeePerGas": "3",
+    "maxFeePerBlobGas": "0",
+    "hashes": [
+      {
+        "generation": 0,
+        "txHash": "0x2dbcd7211ab72616ae61d5536ec274cf0f505125bd4e46eeef4353317a4517fa"
+      }
+    ],
+    "reservedWei": "0",
+    "finalizedWei": "63000",
+    "receipt": {
+      "blockHash": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "blockNumber": "1",
+      "success": true,
+      "finalized": true,
+      "actualWei": "63000"
+    }
+  },
+  "receiptWriteRollbackChecked": true
+}

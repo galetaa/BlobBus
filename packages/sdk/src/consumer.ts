@@ -1,6 +1,6 @@
 import {
   leaseRef,
-  ReaderClient,
+  type ReaderClient,
   ReaderFailure,
   type AckIntent,
 } from './deliveries.js'
@@ -12,22 +12,31 @@ export class ApplyFailure extends Error {
       | 'LOCAL_STORAGE_ERROR'
       | 'TRANSIENT_HANDLER_ERROR',
     code: string,
+    options?: ErrorOptions,
   ) {
-    super(code)
+    super(code, options)
   }
 }
 
-export interface ConsumerStoreAdapter {
+export type DeliveryReader = Pick<
+  ReaderClient,
+  'subscriptionId' | 'poll' | 'acknowledge' | 'nack'
+>
+
+export interface ConsumerAckStore {
   readonly subscriptionId: string
-  apply(input: unknown): Promise<'APPLIED' | 'DUPLICATE'>
   pending(limit: number): (AckIntent & { id: number })[]
-  settle(id: number, state: 'ACKNOWLEDGED' | 'STALE'): void
-  defer(id: number): void
+  settle(id: number, state: 'ACKNOWLEDGED' | 'STALE'): void | Promise<void>
+  defer(id: number): void | Promise<void>
+}
+
+export interface ConsumerStoreAdapter extends ConsumerAckStore {
+  apply(input: unknown): Promise<'APPLIED' | 'DUPLICATE'>
 }
 
 export async function flushAcks(
-  store: ConsumerStoreAdapter,
-  reader: ReaderClient,
+  store: ConsumerAckStore,
+  reader: DeliveryReader,
   limit: number,
   signal?: AbortSignal,
 ) {
@@ -39,17 +48,17 @@ export async function flushAcks(
   for (const intent of store.pending(limit)) {
     try {
       await reader.acknowledge(intent, signal)
-      store.settle(intent.id, 'ACKNOWLEDGED')
+      await store.settle(intent.id, 'ACKNOWLEDGED')
       acknowledged++
     } catch (error) {
       if (error instanceof ReaderFailure && error.code === 'LEASE_STALE') {
-        store.settle(intent.id, 'STALE')
+        await store.settle(intent.id, 'STALE')
         stale++
       } else if (
         error instanceof ReaderFailure &&
         (error.retryable || error.code === 'DELIVERY_BLOCKED')
       ) {
-        store.defer(intent.id)
+        await store.defer(intent.id)
         pending++
       } else throw error
     }
@@ -59,7 +68,7 @@ export async function flushAcks(
 
 export async function consumeOnce(
   store: ConsumerStoreAdapter,
-  reader: ReaderClient,
+  reader: DeliveryReader,
   consumerId: string,
   capacity: number,
   waitMs = 0,

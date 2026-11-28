@@ -218,6 +218,10 @@ NFR ориентиры R1 на явно описанном reference host 4 vCPU
 *Модульный источник: [CHANGELOG.md](CHANGELOG.md).*
 
 
+## Обработчик бизнес-событий через Consumer SDK
+
+Для BB-038 и REQ-SDK-016 приложение регистрирует свою проекцию и версию обработчика. SDK ожидает завершения handler внутри локальной транзакции. При повторной доставке SQLite возвращает прежний localCommitId. [Пример и порядок миграции](apps/demo-consumer/README.md#подключение-прикладного-обработчика)
+
 ## Команды оператора для повторной доставки
 
 Добавлены диагностика отдельной доставки, предварительная проверка и повтор с ожидаемым поколением. CLI использует сессию оператора и позволяет прочитать сохранённую квитанцию. [Порядок восстановления RB-12](docs/15_RUNBOOKS.md#rb-12-retry-и-dlq-consumer)
@@ -2759,6 +2763,8 @@ interface ConsumerRunnerOptions {
 5. При rollback handler отправить NACK, если lease еще актуальна; иначе естественное expiration приводит к redelivery.
 
 SDK не может гарантировать локальную атомарность, если handler открыл другой connection, выполнил HTTP-вызов или закоммитил собственную транзакцию. Поэтому transaction-bound repository — обязательный контракт adapter, а documentation показывает корректный пример business SQL и отдельный external-effect outbox. Никакая опция `autoAckBeforeHandler` не предоставляется. [Пример SQLite и проверка потери ответа HTTP-приёмника](apps/demo-consumer/examples/README.md).
+
+В TypeScript SDK `ConsumerRunner.tick()` принимает обработчик через параметры конструктора. В SQLite-адаптере проверка позиции и вставка inbox объединены в `stage` под одним writer lock. Handler получает `tx.business` и `enqueueExternalEffect`; продвижение cursor и создание ACK intent выполняет runner. Зарегистрированные SQL-запросы, запуск и обновление существующей базы описаны в [инструкции consumer](apps/demo-consumer/README.md#подключение-прикладного-обработчика).
 
 Работа разных lane допускает bounded concurrency, но запись SQLite сериализуется. Проверка/parse выполняются до транзакции, внутри нее нет сетевых операций. `maxParallelLanes` задается явно и не должен превышать capacity local store/lease; SDK ограничивает общее in-flight число и не poll-ит новые deliveries, когда capacity занята. Одна длинная handler operation не должна блокировать event loop так, чтобы терялись все leases.
 

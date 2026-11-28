@@ -19,7 +19,7 @@ Consumer читает подписанные события через HTTP read
 
 ## Граница транзакции
 
-Вызов SDK `consumeOnce(store, reader, consumerId, capacity, waitMs, signal)` сначала повторяет ожидающие ACK, затем получает delivery. SQLite-адаптер сохраняет inbox, переход состояния job, курсор lane и намерение ACK в одном `BEGIN IMMEDIATE`. Обработчик получает тот же SQLite handle. Формирование ACK начинается после COMMIT. Квитанция проверяется по deliveryId, eventId, laneId и sequence.
+Вызов SDK `consumeOnce(store, reader, consumerId, capacity, waitMs, signal)` сначала повторяет ожидающие ACK, затем получает delivery. SQLite-адаптер сохраняет inbox, переход состояния job, курсор lane и намерение ACK в одном `BEGIN IMMEDIATE`. Обработчик получает именованные запросы к тому же SQLite-соединению. Адаптер ожидает завершения возвращённого Promise и закрывает доступ к запросам после транзакции. Формирование ACK начинается после COMMIT. Квитанция проверяется по deliveryId, eventId, laneId и sequence.
 
 | Ситуация | Результат |
 |---|---|
@@ -32,6 +32,38 @@ Consumer читает подписанные события через HTTP read
 | Ошибка подписи, domain, schema или финальности | Consumer отклоняет delivery. При наличии корректного идентификатора lease отправляет NACK |
 
 Восстановите SQLite согласованной резервной копией всей базы либо создайте новый consumer и подписку с началом `earliest`. При работающем процессе используйте SQLite backup API. Для холодной копии остановите consumer и выполните checkpoint WAL. В базе хранятся подписанный контент и действующие lease tokens, поэтому резервным копиям нужны те же права доступа.
+
+## Подключение прикладного обработчика
+
+Сначала примените миграции consumer и своего приложения. В примере прикладная миграция создаёт таблицу `applied_events(event_id TEXT PRIMARY KEY)`. Версия обработчика сохраняется в inbox вместе с первым применением события. [Интерфейсы SDK](../../packages/sdk/src/consumer-transaction.ts)
+
+```ts
+import { ConsumerRunner } from '@blobbus/sdk'
+import { ConsumerStore, type ConsumerProjection } from '@blobbus/demo-consumer'
+
+const projection: ConsumerProjection = {
+  version: 'applied-events-v1',
+  statements: { record: 'INSERT INTO applied_events(event_id) VALUES(?)' },
+  async handler(event, tx) {
+    tx.business.run('record', event.eventId)
+    await tx.enqueueExternalEffect({
+      kind: 'notify',
+      body: JSON.stringify({ eventId: event.eventId }),
+    })
+  },
+}
+const store = new ConsumerStore(db, subscriptionId, manifest, projection)
+const runner = new ConsumerRunner({
+  store, reader, manifest, subscriptionId, consumerId,
+  handler: projection.handler, handlerVersion: projection.version,
+  maxParallelLanes: 6, signal,
+})
+await runner.tick()
+```
+
+Регистрация SQL выполняется доверенным кодом приложения при запуске. Параметры события передаются отдельно через `tx.business.run/get`. Повторный вызов `tick` в ходе активного опроса возвращает тот же Promise. При исключении обработчика SDK дожидается отката перед NACK. Открытие второго записывающего соединения внутри handler нарушает границу транзакции и может задержать обработку до истечения SQLite busy timeout. HTTP-вызов выполняет отдельный worker после commit. Ключ команды состоит из идентификатора подписки, события и вида эффекта. [Рабочий пример HTTP-приёмника](examples/README.md)
+
+Миграция consumer v2 переносит существующие команды из установленного примера, включая `UNKNOWN`, привязку к получателю и его квитанцию. Перед обновлением работающей установки остановите consumer и обработчик внешних команд, сохраните проверенную копию SQLite, затем выполните `node apps/demo-consumer/dist/cli.js migrate`. При восстановлении копии v1 проверьте её исходный манифест и примените миграцию к восстановленной базе до запуска worker. [Миграция](migrations/002_effect_outbox.sql)
 
 ## Проверки
 

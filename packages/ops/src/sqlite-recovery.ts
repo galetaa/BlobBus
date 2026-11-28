@@ -20,7 +20,7 @@ import { z } from 'zod'
 import { parseExactJson } from '@blobbus/config'
 import { readBounded } from '@blobbus/config/files'
 import { verifyProducer } from '../../../apps/demo-producer/src/database.ts'
-import { verifyConsumer } from '../../../apps/demo-consumer/src/database.ts'
+import { verifyConsumerSnapshot } from '../../../apps/demo-consumer/src/database.ts'
 
 const roles = ['producer', 'consumer'] as const
 type Role = (typeof roles)[number]
@@ -61,14 +61,21 @@ function describe(role: Role, file: string) {
   try {
     db.exec('PRAGMA trusted_schema=OFF')
     if (role === 'producer') verifyProducer(db)
-    else verifyConsumer(db)
+    else verifyConsumerSnapshot(db)
     if (
       db.prepare('PRAGMA integrity_check(1)').get()?.integrity_check !== 'ok' ||
       db.prepare('PRAGMA foreign_key_check').get()
     )
       throw new Error('SQLITE_INTEGRITY_FAILED')
     const rows: Record<string, string> = {}
-    for (const table of tables[role])
+    const schemaVersion = Number(
+      db.prepare('PRAGMA user_version').get()?.user_version,
+    )
+    const members =
+      role === 'consumer' && schemaVersion >= 2
+        ? [...tables[role], 'effect_outbox']
+        : tables[role]
+    for (const table of members)
       rows[table] = String(
         db.prepare('SELECT CAST(count(*) AS TEXT) AS n FROM ' + table).get()?.n,
       )
@@ -76,9 +83,7 @@ function describe(role: Role, file: string) {
     for (const item of db.prepare(heads[role]).iterate())
       h.update(JSON.stringify(Object.values(item)) + '\n')
     return {
-      schemaVersion: Number(
-        db.prepare('PRAGMA user_version').get()?.user_version,
-      ),
+      schemaVersion,
       rows,
       headsSha256: h.digest('hex'),
     }
@@ -109,7 +114,7 @@ async function snapshot(source: string, scratch: string) {
       reads.push(db)
       db.exec('PRAGMA trusted_schema=OFF; BEGIN')
       if (role === 'producer') verifyProducer(db)
-      else verifyConsumer(db)
+      else verifyConsumerSnapshot(db)
     }
     const cutoff = new Date().toISOString()
     for (const lock of locks) lock.exec('ROLLBACK')

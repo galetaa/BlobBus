@@ -1,3 +1,5 @@
 export * from './database.js'
 export * from './store.js'
 export { consumeOnce, flushAcks } from '@blobbus/sdk'
+export type { BusinessRepository, ConsumerProjection } from './projection.js'
+export { gpuProjection } from './business.js'

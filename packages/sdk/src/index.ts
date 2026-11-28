@@ -265,3 +265,4 @@ export class PublisherClient {
 
 export * from './deliveries.js'
 export * from './consumer.js'
+export * from './consumer-transaction.js'

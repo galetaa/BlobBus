@@ -2,12 +2,12 @@ import { workerLifecycle } from '@blobbus/config/worker-lifecycle'
 import { z } from 'zod'
 import { setTimeout as delay } from 'node:timers/promises'
 import { readApplication, readBounded } from '@blobbus/config/files'
-import { ReaderClient, ReaderFailure } from '@blobbus/sdk'
+import { ConsumerRunner, ReaderClient, ReaderFailure } from '@blobbus/sdk'
 import {
   migrateConsumer,
   openConsumer,
   ConsumerStore,
-  consumeOnce,
+  gpuProjection,
 } from './index.js'
 
 function env(name: string) {
@@ -48,16 +48,20 @@ async function main() {
     lifecycle = workerLifecycle(() => abort.abort())
   try {
     const store = new ConsumerStore(db, sub, manifest)
+    const runner = new ConsumerRunner({
+      subscriptionId: sub,
+      consumerId: consumer,
+      store,
+      manifest,
+      reader,
+      handler: gpuProjection.handler,
+      handlerVersion: gpuProjection.version,
+      maxParallelLanes: capacity,
+      signal: abort.signal,
+    })
     do {
       try {
-        const out = await consumeOnce(
-          store,
-          reader,
-          consumer,
-          capacity,
-          action === 'worker' ? 1000 : 0,
-          abort.signal,
-        )
+        const out = await runner.tick(action === 'worker' ? 1000 : 0)
         lifecycle.ready()
         if (out.received || out.recovered.acknowledged || action === 'tick')
           console.log(JSON.stringify(out))

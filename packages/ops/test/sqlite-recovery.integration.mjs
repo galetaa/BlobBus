@@ -263,3 +263,53 @@ test('Writers on opposite sides of the two-store barrier appear on the correct s
     other.close()
   }
 })
+
+test('restore a schema v1 consumer backup before migrating the offline copy', async (t) => {
+  const { src, restore, key, run, create } = await setup(t)
+  const legacy = join(src, 'legacy.sqlite')
+  const { localStore } = await import('@blobbus/db/sqlite')
+  const v1 = localStore(
+    0x42424331,
+    'consumer_migrations',
+    await readFile(
+      new URL(
+        '../../../apps/demo-consumer/migrations/001_consumer.sql',
+        import.meta.url,
+      ),
+    ),
+    'MIGRATE',
+  )
+  v1.migrate(legacy)
+  const db = v1.open(legacy)
+  const sub = randomUUID()
+  db.prepare('INSERT INTO subscriptions VALUES(?,?)').run(sub, '1'.repeat(64))
+  db.close()
+  const { rename } = await import('node:fs/promises')
+  await rename(legacy, join(src, 'consumer.sqlite'))
+  const copy = await create()
+  const result = await run(
+    'restore',
+    '--key-file',
+    key,
+    '--bundle',
+    copy.path,
+    '--sha256',
+    copy.sha256,
+    '--output',
+    restore,
+  )
+  assert.equal(result.consumer.schemaVersion, 1)
+  assert.equal(result.consumer.rows.subscriptions, '1')
+  const path = join(result.path, 'consumer.sqlite')
+  migrateConsumer(path)
+  const migrated = new DatabaseSync(path)
+  try {
+    assert.equal(migrated.prepare('SELECT id FROM subscriptions').get().id, sub)
+    assert.equal(
+      migrated.prepare('SELECT count(*) n FROM effect_outbox').get().n,
+      0,
+    )
+  } finally {
+    migrated.close()
+  }
+})

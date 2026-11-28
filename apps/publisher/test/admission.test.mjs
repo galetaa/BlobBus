@@ -1,3 +1,5 @@
+import { qualifyIntakeRestart } from './restart-intake.mjs'
+import { performance } from 'node:perf_hooks'
 import { notificationFrames } from '@blobbus/config/notification'
 import { formatApiKey } from '@blobbus/config/api-key'
 import test from 'node:test'
@@ -474,6 +476,7 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
         writeFileSync(manifestPath, raw)
         const next = await signed({ sequence: '3', previousEventId: second })
         const idBytes = Buffer.from(next.expectedEventId.slice(2), 'hex')
+        let restartStart
         for (const phase of ['before', 'after']) {
           const child = fork(
             new URL('./crash-worker.mjs', import.meta.url),
@@ -503,6 +506,7 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
             { code: 'OUTCOME_UNKNOWN', retryable: true },
           )
           assert.deepEqual(await exit, [null, 'SIGKILL'])
+          if (phase === 'after') restartStart = performance.now()
           const {
             rows: [state],
           } = await pool.query(
@@ -518,6 +522,7 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
             global_count: phase === 'after' ? 3 : 2,
           })
         }
+        await qualifyIntakeRestart({start:restartStart,directory,manifestPath,store,ctx,bearer,next})
         const replay = await client.submit(next)
         assert.equal(replay.result, 'DUPLICATE')
         assert.equal(replay.eventId, next.expectedEventId)

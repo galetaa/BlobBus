@@ -1,0 +1,37 @@
+{
+  "test": "T-NFR-001",
+  "outcome": "INTERRUPTED_AFTER_MEASUREMENT_WINDOW",
+  "sourceCommit": "c11235a9d1a884421ccefd12778b12b4d6f77e2d",
+  "diagnosticSnapshot": {
+    "observedAt": "2026-11-29T00:32:10.170486+01:00",
+    "receiptCount": 48223,
+    "firstAdmission": "2026-11-29T00:19:13.492601+01:00",
+    "latestAdmission": "2026-11-29T00:32:02.973405+01:00",
+    "warmupLastTransactionStart": "2026-11-29T00:20:24.132328+01:00",
+    "msSinceWarmupLastStart": 706078.444,
+    "distinctEvents": 48223,
+    "counters": 48223,
+    "producers": 20,
+    "lanes": 32,
+    "synchronousCommit": "on",
+    "fsync": "on",
+    "wal": "replica"
+  },
+  "hostIoPressure": [
+    "some avg10=85.64 avg60=80.28 avg300=68.86 total=4716289214",
+    "full avg10=82.73 avg60=76.22 avg300=62.33 total=4336110899"
+  ],
+  "cpuQuota": "400000 100000",
+  "memoryMaxBytes": "8589934592",
+  "affinity": "0-3",
+  "storage": "ext4 /var/tmp on Samsung NVMe, shared workstation",
+  "reason": "Load generator continued issuing work after the nominal measurement window. Stopped the private test to release the shared SSD during sustained I/O stalls. No complete client latency trace was emitted.",
+  "measurementTarget": {
+    "warmupSeconds": 60,
+    "measuredSeconds": 600,
+    "requiredAccepted": 60000,
+    "producers": 20,
+    "maxConcurrent": 32,
+    "payloadBytes": 1024
+  }
+}

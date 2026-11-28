@@ -154,7 +154,7 @@ function hostProfile() {
 
 async function runPhase({
   seconds,
-  offset,
+  nextOrdinal,
   events,
   tokens,
   origin,
@@ -174,6 +174,7 @@ async function runPhase({
   const samples = []
   const cpuBefore = cpu(),
     ioBefore = await io()
+  const startedAt = new Date().toISOString()
   const start = performance.now()
   let active = 0,
     peakInFlight = 0
@@ -184,7 +185,9 @@ async function runPhase({
       const due = (batch + i / width) * periodMs
       const remaining = start + due - performance.now()
       if (remaining > 0) await sleep(remaining)
-      const ordinal = offset + batch * width + i
+      if (performance.now() - start >= cutoff) break
+      const ordinal = nextOrdinal[i]
+      nextOrdinal[i] += width
       const event = events[ordinal]
       const sent = performance.now() - start
       active++
@@ -194,6 +197,7 @@ async function runPhase({
       try {
         const response = await globalThis.fetch(origin + '/v1/events', {
           method: 'POST',
+          signal: globalThis.AbortSignal.timeout(30000),
           headers: {
             'content-type': 'application/json',
             authorization: tokens[i % producers],
@@ -248,8 +252,11 @@ async function runPhase({
   return {
     rows,
     samples,
+    startedAt,
     summary: {
-      offered: total,
+      scheduled: total,
+      offered: rows.length,
+      unissued: total - rows.length,
       accepted,
       outcomes,
       elapsedMs,
@@ -312,14 +319,20 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
     0,
   )
   const events = await prepare(inputs, count)
-  const args = { events, tokens: inputs.tokens, origin, db: metrics, cgroup }
+  const args = {
+    events,
+    tokens: inputs.tokens,
+    origin,
+    db: metrics,
+    cgroup,
+    nextOrdinal: Array.from({ length: width }, (_, i) => i),
+  }
   const startedAt = new Date().toISOString()
-  const warmup = await runPhase({ ...args, seconds: warm, offset: 0 })
+  const warmup = await runPhase({ ...args, seconds: warm })
   if (sqlProfile) await metrics.query('SELECT pg_stat_statements_reset()')
   const measurement = await runPhase({
     ...args,
     seconds: measured,
-    offset: warmup.rows.length,
   })
   for (const phase of [warmup, measurement]) {
     const durations = phase.rows
@@ -331,6 +344,7 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
       durations[Math.ceil(durations.length * 0.95) - 1]
     for (const row of phase.rows) row.push(serverTimes.get(row[0]) ?? null)
   }
+  await server.close()
   const dbIds = (
     await owner.query(
       "SELECT encode(event_id,'hex') AS id FROM publisher.queue_items WHERE context_id=$1",
@@ -339,13 +353,16 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
   ).rows.map((row) => '0x' + row.id)
   const hashIds = (ids) => sha256Hex(Buffer.from(ids.sort().join('\n')))
   const storedDigest = hashIds(dbIds),
-    offeredDigest = hashIds(events.map((e) => e.id))
+    offeredDigest = hashIds(
+      [...warmup.rows, ...measurement.rows].map((row) => events[row[0]].id),
+    )
   const result = measurement.summary
   const pass =
     warmup.summary.accepted === warmup.rows.length &&
     result.accepted === result.offered &&
     result.acceptedPerSecond >= 100 &&
     result.serverSamples === result.offered &&
+    result.offered > 0 &&
     result.serverP95Ms <= 250 &&
     storedDigest === offeredDigest
   const raw = gzipSync(
@@ -390,6 +407,7 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
     periodMs,
     warmupSeconds: warm,
     measurementSeconds: measured,
+    measurementStartedAt: measurement.startedAt,
     manifestDigest: inputs.manifest.digest,
     warmup: warmup.summary,
     measurement: result,

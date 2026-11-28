@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor A as Устройство A
+  participant F as BFF
+  participant D as PostgreSQL
+  actor B as Устройство B
+  A->>F: PATCH, revision 5, ключ команды
+  F->>F: Сессия, CSRF и права
+  F->>D: BEGIN, контекст и членство
+  F->>D: Проверить ключ и revision 5
+  F->>D: UPDATE до 6, квитанция и audit
+  F->>D: COMMIT
+  D-->>F: Запись подтверждена
+  F-->>A: 200, revision 6
+  B->>F: GET из второй сессии
+  F->>D: Контекст сессии B и SELECT под RLS
+  D-->>F: Доступная запись, revision 6
+  F-->>B: Данные для сравнения
+  B->>F: PATCH старой формы, revision 5
+  F->>D: Текущий контекст и проверка revision
+  D-->>F: Фактическая revision 6
+  F->>D: ROLLBACK
+  F-->>B: 409, введённые поля остаются в форме

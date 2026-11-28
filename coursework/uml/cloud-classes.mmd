@@ -1,0 +1,44 @@
+classDiagram
+  direction TB
+  class Workspace {
+    UUID id
+    UUID installationId
+    string name
+    int revision
+  }
+  class Membership {
+    UUID workspaceId
+    UUID localUserId
+    string status
+    int localEpoch
+  }
+  class Profile {
+    UUID workspaceId
+    UUID localUserId
+    string displayName
+    string timezone
+    int revision
+  }
+  class WorkspaceApp {
+    UUID workspaceId
+    bytes32 appId
+  }
+  class SavedView {
+    UUID id
+    UUID ownerUserId
+    string visibility
+    JSON filters
+    int revision
+  }
+  class EventNote {
+    UUID id
+    UUID authorUserId
+    bytes32 eventId
+    string body
+    int revision
+  }
+  Workspace "1" --> "0..*" Membership : участники
+  Membership "1" --> "0..1" Profile : личный профиль
+  Workspace "1" --> "0..*" WorkspaceApp : приложения
+  WorkspaceApp "1" --> "0..*" SavedView : представления
+  WorkspaceApp "1" --> "0..*" EventNote : заметки

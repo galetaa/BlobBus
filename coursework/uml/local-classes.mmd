@@ -1,0 +1,46 @@
+classDiagram
+  direction TB
+  class JobDraft {
+    UUID draftId
+    string jobId
+    int revision
+    DraftState state
+    bytes32 publishedEventId
+  }
+  class JobIdentityReservation {
+    bytes32 appId
+    string jobId
+    UUID draftId
+    UUID businessId
+  }
+  class BusinessJob {
+    UUID businessId
+    string jobId
+    string executorId
+    string state
+    bytes32 lastEventId
+  }
+  class ProducerLane {
+    bytes32 laneId
+    uint64 lastSequence
+    bytes32 lastEventId
+  }
+  class OutboxEntry {
+    bytes32 eventId
+    uint64 sequence
+    bytes32 previousEventId
+    bytes payload
+    bytes signature
+  }
+  class JobCommandReceipt {
+    UUID operationId
+    UUID actorId
+    UUID draftId
+    int revision
+  }
+  JobCommandReceipt ..> JobDraft : ссылка по draftId
+  JobIdentityReservation --> "0..1" JobDraft : до публикации
+  JobIdentityReservation --> "0..1" BusinessJob : после публикации
+  JobDraft --> "0..1" OutboxEntry : publishedEventId
+  BusinessJob --> "1" OutboxEntry : lastEventId
+  ProducerLane "1" --> "0..*" OutboxEntry : порядок sequence

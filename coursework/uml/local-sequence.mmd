@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor U as Пользователь
+  participant B as BFF
+  participant P as Producer
+  participant D as SQLite
+  participant S as Signer
+  U->>B: Опубликовать черновик
+  B->>P: Actor, revision, ключ команды
+  P->>D: BEGIN IMMEDIATE
+  P->>D: Найти квитанцию, проверить права
+  alt Новая команда
+    P->>D: Сверить revision, записать job, outbox и lane
+    P->>D: PUBLISHED, квитанция и audit
+  else Повтор с тем же ключом и телом
+    D-->>P: Сохранённый eventId и revision
+  end
+  P->>D: COMMIT
+  P-->>B: 202, eventId и revision
+  B-->>U: Задание принято локально
+  Note over P,S: Фоновое подписание
+  D-->>P: PENDING_SIGNATURE и digest
+  P->>S: Подписать сохранённый digest
+  S-->>P: Подпись EOA
+  P->>D: Проверка подписи и CAS в READY_TO_SEND

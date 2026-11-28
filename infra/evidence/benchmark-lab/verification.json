@@ -1,0 +1,70 @@
+{
+  "implementationCommit": "0e378f03095f83a0f789acc8b8b3e44fb89678ee",
+  "tasks": [
+    "BB-052",
+    "BB-063"
+  ],
+  "scope": "Read and compare verified historical simulations, transactional owner import, permission-checked aggregate download.",
+  "requirementCoverage": [
+    "REQ-API-024 (read/artifacts)",
+    "REQ-UI-015",
+    "REQ-UI-016 (aggregate artifact)",
+    "REQ-UI-018 (360px and desktop)",
+    "REQ-UI-021"
+  ],
+  "inputRelease": "infra/evidence/benchmark-core/verification.json",
+  "inputIndexSha256": "4638010c3d04a6db92d0944ac7e26bc47bf8ad5aaeb91fcd7c9f81e8c8e4cf82",
+  "sourceRuntimeCommit": "bf9e8dd0cd621e26fcd4be653513c5f49781d98b",
+  "importedRuns": 7,
+  "policiesPerRun": 8,
+  "displayedRun": {
+    "scenario": "W1-01",
+    "seed": "1",
+    "source": "SIMULATED_EXOGENOUS",
+    "lifecycle": "COMPLETED",
+    "financialCompleteness": "UNRESOLVED",
+    "unresolvedAcrossPolicies": 85
+  },
+  "database": {
+    "schema": "control",
+    "migration": 13,
+    "serviceRole": "bb_test_control IN ROLE bb_control",
+    "backupDrill": {
+      "state": "PASSED",
+      "operation": "postgres-drill",
+      "cutoff": "2026-11-28T13:32:43.263Z",
+      "logicalSha256": "ff9c502d576d3d2ecc65d3fd5cfff177ea7a1ef6108d9f68f6795ec5a0dd7636",
+      "captureMs": 117,
+      "restoreAndVerifyMs": 1206
+    }
+  },
+  "checks": {
+    "cleanInstall": "pnpm install --offline --frozen-lockfile",
+    "dashboardApi": "PostgreSQL and actual BFF session, cursor tampering, cross-stand IDs, viewer/benchmark_runner, missing permission, revoked session, digest, length, safe filename, unknown stored field suppression",
+    "browser": "Chromium, production Next.js, failed list request then refresh, lost HTTP response after import commit then retry with same key and operationId, phase and policy selection, JSON download",
+    "desktopViewport": [
+      1366,
+      768
+    ],
+    "mobileViewport": [
+      360,
+      800
+    ],
+    "mobileOverflow": false,
+    "rawPayloadInArtifact": false
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "48a7e8bef8625bfd7e8135aad927b92fb23777a735288e4d3f05cf06f70a104c",
+      "bytes": 6322
+    },
+    "desktop.png": {
+      "sha256": "deec8344f80bb47a42b067044e796ecc4affdaeea1568547a268f14c1634c739",
+      "bytes": 235558
+    },
+    "mobile.png": {
+      "sha256": "2e165e8b24aaf28fa8bdaca8f6c6b8ee0ca2adf7300f7ff8a6b6215b350e4b9f",
+      "bytes": 277116
+    }
+  }
+}

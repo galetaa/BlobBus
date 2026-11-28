@@ -105,3 +105,5 @@ Control DB ограничивает команды записи до 30 в ми�
 Метаданные доступны по `GET /v1/control/benchmark-runs`, карточка — по `GET /v1/control/benchmark-runs/{runId}`, артефакты — по `GET /v1/control/benchmark-runs/{runId}/artifacts`. Эти маршруты обслуживает control-модуль dashboard с серверной сессией. Клиентский BFF использует тот же модуль через `/bff/v1/benchmark-runs`. Импорт принимает пустой JSON, CSRF-токен и UUID Idempotency-Key по `POST /bff/v1/benchmark-runs/reference-imports`. Ответ содержит operationId и сохранённые runIds. При потере ответа UI повторяет исходную команду с тем же ключом.
 
 [Отчёт JSON, скачанный через Chromium](../../infra/evidence/benchmark-lab/summary.json) · [Десктоп](../../infra/evidence/benchmark-lab/desktop.png) · [Мобильная карточка](../../infra/evidence/benchmark-lab/mobile.png)
+
+Миграция применяется транзакционно. При переходе к версии приложения, которая не поддерживает control 013, остановите операции записи и восстановите согласованную копию в отдельной БД по инструкции восстановления. [Проверка восстановления и контрольные суммы экрана и отчёта](../../infra/evidence/benchmark-lab/verification.json)

@@ -12,7 +12,11 @@ import test from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import pg from 'pg'
 import { Buffer } from 'node:buffer'
-import { provisionConsumer, verifyConsumer } from './consumer-qualification.mjs'
+import {
+  provisionConsumer,
+  verifyConsumer,
+  verifyPaidSettlement,
+} from './consumer-qualification.mjs'
 import { formatApiKey } from '../../config/src/api-key.ts'
 import { promisify } from 'node:util'
 import { root } from '../src/profile.ts'
@@ -483,6 +487,11 @@ test(
       }
     }
     if (consume) {
+      publication.settlement = await verifyPaidSettlement(
+        state,
+        publication.eventId,
+        publication.occurrence.transactionHash,
+      )
       publication.consumer = await verifyConsumer(
         state,
         readerDb,

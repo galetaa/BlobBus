@@ -131,3 +131,63 @@ export async function verifyConsumer(state, reader, sub, eventId, jobId) {
     db.close()
   }
 }
+
+// This disposable installation funds one transaction and one logical event.
+export async function verifyPaidSettlement(state, eventId, transactionHash) {
+  const db = new pg.Client({
+    connectionString: await readFile(
+      join(state.credentials, 'publisher.url'),
+      'utf8',
+    ),
+  })
+  await db.connect()
+  try {
+    const deadline = Date.now() + 90000
+    while (Date.now() < deadline) {
+      const { rows } = await db.query(
+        `SELECT q.state, f.resolution, r.gas_used,r.gas_price,r.blob_gas_used,r.blob_gas_price,r.actual_wei,
+        b.total_wei,b.reserved_wei,b.finalized_wei,
+        (SELECT sum(l.amount_wei)::text FROM publisher.budget_ledger l WHERE l.family_id=f.id AND l.kind='ACTUAL') AS charged
+        FROM publisher.queue_items q JOIN publisher.nonce_families f ON f.batch_id=q.batch_id
+        JOIN publisher.tx_attempts t ON t.family_id=f.id JOIN publisher.receipt_observations r ON r.attempt_id=t.id
+        JOIN publisher.sender_budgets b ON b.account_id=f.signer_account_id AND b.context_id=f.context_id
+        WHERE q.event_id=$1 AND t.tx_hash=$2 AND r.success AND r.canonical AND r.finalized`,
+        [
+          Buffer.from(eventId.slice(2), 'hex'),
+          Buffer.from(transactionHash.slice(2), 'hex'),
+        ],
+      )
+      if (rows.length) {
+        assert.equal(rows.length, 1)
+        const [r] = rows
+        assert.equal(r.state, 'SETTLED')
+        assert.equal(r.resolution, 'FINAL_SUCCESS')
+        assert.equal(r.reserved_wei, '0')
+        assert.equal(r.finalized_wei, r.actual_wei)
+        assert.equal(r.charged, r.actual_wei)
+        const execution = BigInt(r.gas_used) * BigInt(r.gas_price),
+          blob = BigInt(r.blob_gas_used) * BigInt(r.blob_gas_price)
+        assert.equal((execution + blob).toString(), r.actual_wei)
+        assert.ok(
+          BigInt(r.actual_wei) > 0n &&
+            BigInt(r.actual_wei) <= BigInt(r.total_wei),
+        )
+        return {
+          eventId,
+          transactionHash,
+          state: r.state,
+          resolution: r.resolution,
+          budgetWei: r.total_wei,
+          reservedWei: r.reserved_wei,
+          executionWei: execution.toString(),
+          blobWei: blob.toString(),
+          finalizedWei: r.actual_wei,
+        }
+      }
+      await delay(400)
+    }
+    assert.fail('Publisher has not settled the canonical finalized receipt')
+  } finally {
+    await db.end()
+  }
+}

@@ -1,8 +1,9 @@
 // Verify an existing private deployment. Application qualification is enabled only by the M0 runner.
 import assert from 'node:assert/strict'
-import { execFile } from 'node:child_process'
+import { once } from 'node:events'
+import { execFile, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, open, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import process from 'node:process'
@@ -83,23 +84,37 @@ async function qualify() {
     assert.equal(accepted.status, 0)
     assert.equal(accepted.state, 'PASSED')
     if (process.argv[2] === '--applications') {
-      const { stdout } = await exec(
-        process.execPath,
-        ['--test', join(root, 'packages/ops/test/dev.integration.mjs')],
-        {
-          cwd: root,
-          timeout: 1550000,
-          maxBuffer: 2 ** 20,
-          env: {
-            ...process.env,
-            BB_TEST_LOCAL_ELECTRA_PROFILE: join(temp, 'profile.json'),
-            BB_TEST_LOCAL_PIPELINE: '1',
-            BB_TEST_LOCAL_BROADCAST: '1',
-            BB_TEST_LOCAL_CONSUMER: '1',
-          },
-        },
+      const log = await open(
+        join(process.env.BB_DEVNET_DIR, 'application.tap'),
+        'wx',
+        0o600,
       )
-      assert.match(stdout, /# pass 1\b/)
+      try {
+        const suite = spawn(
+          process.execPath,
+          ['--test', join(root, 'packages/ops/test/dev.integration.mjs')],
+          {
+            cwd: root,
+            stdio: ['ignore', log.fd, log.fd],
+            env: {
+              ...process.env,
+              BB_TEST_LOCAL_ELECTRA_PROFILE: join(temp, 'profile.json'),
+              BB_TEST_LOCAL_PIPELINE: '1',
+              BB_TEST_LOCAL_BROADCAST: '1',
+              BB_TEST_LOCAL_CONSUMER: '1',
+              BB_TEST_LOCAL_UI: '1',
+            },
+          },
+        )
+        const [status] = await once(suite, 'exit')
+        assert.equal(
+          status,
+          0,
+          'Private application qualification failed. See application.tap in the run directory.',
+        )
+      } finally {
+        await log.close()
+      }
     }
     const forged = JSON.stringify({
       ...deployment,

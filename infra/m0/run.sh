@@ -18,6 +18,8 @@ cleanup() {
   kurtosis enclave stop "$enclave" >&2 || true
 }
 trap cleanup EXIT
+trap 'exit 143' TERM
+trap 'exit 130' INT
 kurtosis run --enclave "$enclave" --args-file "$run_dir/config.yaml" \
   github.com/ethpandaops/ethereum-package@5.0.1 2>&1 |
   # Upstream genesis diagnostics can include credentials. Save only service names.

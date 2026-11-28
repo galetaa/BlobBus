@@ -1,4 +1,4 @@
-import { once } from 'node:events'
+import { waitForHttpShutdown } from '@blobbus/config/http-lifecycle'
 import pg from 'pg'
 import { z } from 'zod'
 import { readBounded } from '@blobbus/config/files'
@@ -33,20 +33,18 @@ export async function serveDrafts(store: ProducerStore) {
     new DraftPages(store.db, Buffer.from(secret, 'hex')),
     new JobServiceAuth(pool, service, store.manifest.appId, scopes),
   )
-  const stop = () => {
-    void api.close()
-  }
   try {
     await api.listen({
       host: env('BB_BIND_HOST'),
-      port: z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT')),
+      port: z.coerce
+        .number()
+        .int()
+        .min(process.send ? 0 : 1)
+        .max(65535)
+        .parse(env('BB_PORT')),
     })
-    process.once('SIGTERM', stop)
-    process.once('SIGINT', stop)
-    await once(api.server, 'close')
+    await waitForHttpShutdown(api.server, () => api.close())
   } finally {
-    process.removeListener('SIGTERM', stop)
-    process.removeListener('SIGINT', stop)
     await api.close()
     await pool.end()
   }

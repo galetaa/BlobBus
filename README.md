@@ -26,6 +26,8 @@ pnpm config:validate -- --profile local-demo --json
 
 У pnpm 10.18.3 есть собственная команда `doctor`, поэтому для диагностики BlobBus требуется слово `run`. Поставляемый профиль `local-demo` использует fixture. Отчёт содержит выбранный режим сети и хеш проверенной конфигурации. Команды `pnpm infra:up`, `pnpm db:migrate` и `pnpm infra:down` управляют локальными хранилищами. Порядок их запуска и параметры для проверки живой сети описаны в [руководстве по профилям](infra/profiles/README.md).
 
+Для запуска панели с локальной SQLite и учётными записями из PostgreSQL предусмотрена команда `pnpm dev`. Первый вход и выбор HTTPS или loopback HTTP описаны в [руководстве по локальной панели](infra/profiles/README.md#локальная-панель).
+
 1. [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) — единый документ для последовательного чтения.
 2. [AGENTS.md](AGENTS.md) — инструкция разработчикам и coding agents по всему проекту.
 3. [CHANGELOG.md](CHANGELOG.md) — что изменено при адаптации, какие свойства сохранены.

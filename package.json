@@ -27,7 +27,10 @@
     "infra:up": "node packages/ops/src/compose.ts up",
     "infra:down": "node packages/ops/src/compose.ts down",
     "test:infra": "node --test packages/ops/test/compose.integration.mjs",
-    "test:profile:devnet": "pnpm --silent --filter @blobbus/chain run build && node packages/ops/test/qualify-deployment.mjs"
+    "test:profile:devnet": "pnpm --silent --filter @blobbus/chain run build && node packages/ops/test/qualify-deployment.mjs",
+    "dev": "pnpm --silent --filter @blobbus/demo-producer run build >&2 && pnpm --silent --filter @blobbus/dashboard run build >&2 && node packages/ops/src/dev.ts serve",
+    "owner:bootstrap": "pnpm --silent --filter @blobbus/chain run build && pnpm --silent --filter @blobbus/dashboard exec tsc -b && node packages/ops/src/dev.ts bootstrap-owner",
+    "test:dev": "node --test packages/ops/test/dev.integration.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

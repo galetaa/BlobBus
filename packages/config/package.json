@@ -31,6 +31,14 @@
     "./admission-policy": {
       "types": "./dist/admission-policy.d.ts",
       "import": "./dist/admission-policy.js"
+    },
+    "./http-lifecycle": {
+      "types": "./dist/http-lifecycle.d.ts",
+      "import": "./dist/http-lifecycle.js"
+    },
+    "./gateway": {
+      "types": "./dist/gateway.d.ts",
+      "import": "./dist/gateway.js"
     }
   },
   "scripts": {

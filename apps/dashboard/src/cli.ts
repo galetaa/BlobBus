@@ -1,7 +1,8 @@
 import { CloudMembers } from './cloud-members.js'
 import { WorkspaceCloud } from './cloud.js'
 import { cloudPool } from '@blobbus/db/cloud'
-import { once } from 'node:events'
+import { waitForHttpShutdown } from '@blobbus/config/http-lifecycle'
+import { verifyStore } from '@blobbus/db/migrations'
 import { z } from 'zod'
 import pg from 'pg'
 import { ReaderEventClient } from '@blobbus/sdk/reader-event'
@@ -23,6 +24,7 @@ async function main() {
     connectionTimeoutMillis: 5000,
   })
   try {
+    await verifyStore(pool, 'control')
     const key = z
       .string()
       .regex(/^[0-9a-f]{64}$/)
@@ -215,16 +217,9 @@ async function main() {
       host,
       port: z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT')),
     })
-    const stop = () => {
-      void api.close()
-    }
     try {
-      process.once('SIGTERM', stop)
-      process.once('SIGINT', stop)
-      await once(api.server, 'close')
+      await waitForHttpShutdown(api.server,()=>api.close())
     } finally {
-      process.off('SIGTERM', stop)
-      process.off('SIGINT', stop)
       await api.close()
     }
   } finally {

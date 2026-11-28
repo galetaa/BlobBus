@@ -1,0 +1,130 @@
+// Pre-018 simulations retained finalized identities and event journals.
+// Recover the payload-byte denominator only from the matching signed-off files.
+import { createHash } from 'node:crypto'
+import { createReadStream } from 'node:fs'
+import { createGunzip } from 'node:zlib'
+import { join } from 'node:path'
+import { z } from 'zod'
+import { fingerprint } from '@blobbus/config/benchmark-view'
+import { projectAnalysis } from '@blobbus/config/benchmark-analysis'
+
+const observations = z
+  .object({
+    uniqueFinalized: z.number().int().nonnegative(),
+    finalizedEventIdsSha256: fingerprint,
+    uniqueFinalizedPayloadBytes: z.number().int().nonnegative().optional(),
+  })
+  .passthrough()
+const name = z.string().regex(/^[a-z0-9_]+(?:\.(?:[0-9]+|fixed)){0,2}$/)
+const legacy = z
+  .object({
+    files: z.array(
+      z.object({
+        file: z.string(),
+        sha256: fingerprint,
+        lines: z.number().int().nonnegative(),
+      }),
+    ),
+    results: z
+      .array(
+        z
+          .object({
+            preset: name,
+            configuration: z.object({ journal: name }).optional(),
+            warmup: observations,
+            steady: observations,
+          })
+          .passthrough(),
+      )
+      .max(100),
+  })
+  .passthrough()
+const event = z.object({
+  kind: z.literal('EVENT'),
+  cohort: z.enum(['warmup', 'steady']),
+  id: z.string().regex(/^0x[a-f0-9]{64}$/),
+  finalized: z.number().int().nonnegative().nullable(),
+  payloadBytes: z.number().int().min(0).max(8192),
+})
+async function readDenominators(
+  path: string,
+  ref: { sha256: string; lines: number },
+  policy: z.infer<typeof legacy>['results'][number],
+) {
+  const hash = createHash('sha256'),
+    totals = { warmup: 0, steady: 0 },
+    ids = { warmup: new Set<string>(), steady: new Set<string>() }
+  const file = createReadStream(path),
+    unzip = createGunzip()
+  file.on('error', (e) => unzip.destroy(e))
+  file.on('data', (chunk) => hash.update(chunk))
+  unzip.setEncoding('utf8')
+  file.pipe(unzip)
+  let tail = '',
+    lines = 0
+  try {
+    for await (const part of unzip) {
+      const rows = (tail + part.toString('utf8')).split('\n')
+      tail = rows.pop()!
+      if (tail.length > 1048576) throw Error('Invalid journal line')
+      for (const line of rows) {
+        if (++lines > ref.lines || line.length > 1048576)
+          throw Error('Invalid journal length')
+        // The runner emits "kind" first for every journal row.
+        if (!line.startsWith('{"kind":"EVENT",')) continue
+        const e = event.parse(JSON.parse(line))
+        if (e.finalized === null) continue
+        if (
+          ids[e.cohort].size >= policy[e.cohort].uniqueFinalized ||
+          ids[e.cohort].has(e.id)
+        )
+          throw Error('Invalid finalized set')
+        ids[e.cohort].add(e.id)
+        totals[e.cohort] += e.payloadBytes
+      }
+    }
+    if (tail || lines !== ref.lines || hash.digest('hex') !== ref.sha256)
+      throw Error('Journal digest mismatch')
+    for (const phase of ['warmup', 'steady'] as const) {
+      const digest = createHash('sha256')
+        .update([...ids[phase]].sort().join('\n') + '\n')
+        .digest('hex')
+      if (
+        ids[phase].size !== policy[phase].uniqueFinalized ||
+        digest !== policy[phase].finalizedEventIdsSha256
+      )
+        throw Error('Finalized set mismatch')
+    }
+    return totals
+  } finally {
+    file.destroy()
+    unzip.destroy()
+  }
+}
+export async function analyzeArchived(
+  raw: unknown,
+  digest: string,
+  dir: string,
+) {
+  const input = legacy.parse(raw)
+  const results = []
+  for (const p of input.results) {
+    if (
+      p.warmup.uniqueFinalizedPayloadBytes !== undefined &&
+      p.steady.uniqueFinalizedPayloadBytes !== undefined
+    ) {
+      results.push(p)
+      continue
+    }
+    const file = (p.configuration?.journal ?? p.preset) + '.jsonl.gz'
+    const ref = input.files.find((x) => x.file === file)
+    if (!ref) throw Error('Missing policy journal')
+    const bytes = await readDenominators(join(dir, file), ref, p)
+    results.push({
+      ...p,
+      warmup: { ...p.warmup, uniqueFinalizedPayloadBytes: bytes.warmup },
+      steady: { ...p.steady, uniqueFinalizedPayloadBytes: bytes.steady },
+    })
+  }
+  return projectAnalysis({ ...input, results }, digest)
+}

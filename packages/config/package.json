@@ -24,6 +24,10 @@
       "types": "./dist/reader-view.d.ts",
       "import": "./dist/reader-view.js"
     },
+    "./benchmark-analysis": {
+      "types": "./dist/benchmark-analysis.d.ts",
+      "import": "./dist/benchmark-analysis.js"
+    },
     "./benchmark-review": {
       "types": "./dist/benchmark-review.d.ts",
       "import": "./dist/benchmark-review.js"

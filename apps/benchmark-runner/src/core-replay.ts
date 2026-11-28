@@ -451,6 +451,10 @@ export class CoreReplay {
         },
         retries: events.reduce((n, e) => n + e.retries, 0),
         uniqueFinalized: finalized.length,
+        uniqueFinalizedPayloadBytes: finalized.reduce(
+          (total, e) => total + e.payloadBytes,
+          0,
+        ),
         finalizedEventIdsSha256: hashIds(finalized),
         applied: finalized.length,
         applicationCensored: events.length - finalized.length,

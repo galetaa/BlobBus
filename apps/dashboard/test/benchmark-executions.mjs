@@ -1,3 +1,4 @@
+import { verifyAnalysis } from './benchmark-analysis.mjs'
 import { readFile, rename } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { createHash, randomUUID } from 'node:crypto'
@@ -72,6 +73,7 @@ export async function verifyExecutions({
       409,
     )
     const path = url + '/' + start.runId
+    assert.equal((await get(path + '/analysis')).statusCode, 409)
     const exportBody = {
       format: 'research-bundle',
       reason: 'Проверить журналы прогона',
@@ -140,6 +142,19 @@ export async function verifyExecutions({
       reviewSha256,
     )
     assert.equal(data.outcome.policies.length, 8)
+    const report = (await get(path + '/analysis')).json()
+    assert.equal(report.resultSha256, data.outcome.resultSha256)
+    assert.equal(report.status, data.run.lifecycle)
+    await verifyAnalysis(
+      report,
+      join(
+        process.env.BB_BENCHMARK_RUN_DIR,
+        manifest.digest,
+        start.runId,
+        'output',
+      ),
+    )
+
     assert.equal(data.progress.phase, 'WRITING')
     assert.equal(data.rerunOf, stop ? first : null)
     if (stop) {
@@ -204,6 +219,7 @@ export async function verifyExecutions({
       )
       await rename(source, source + '.offline')
       try {
+        assert.deepEqual((await get(path + '/analysis')).json(), report)
         const download = await get(bundle.downloadUrl)
         assert.equal(download.statusCode, 200)
         assert.equal(

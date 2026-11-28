@@ -54,6 +54,7 @@ const finality = z.object({
 })
 const event = z.object({
   id: key,
+  payloadBytes: nat.max(8192),
   cohort: z.enum(['warmup', 'steady']),
   offered: nat,
   accepted: nat.nullable(),
@@ -90,6 +91,7 @@ async function auditLedger(
   const families: Family[] = [],
     positions = new Map<string, Family>(),
     seen = new Set<string>()
+  const finalizedBytes = { warmup: 0, steady: 0 }
   let stopped = false
   const counts = {
     accepted: 0,
@@ -237,7 +239,10 @@ async function auditLedger(
         if (e.accepted !== null) counts.accepted++
         if (e.rpc !== null) counts.dispatched++
         if (e.included !== null) counts.included++
-        if (e.finalized !== null) counts.finalized++
+        if (e.finalized !== null) {
+          counts.finalized++
+          finalizedBytes[e.cohort] += e.payloadBytes
+        }
         if (e.consumerApplied !== null) counts.applied++
         seen.add(e.id)
       }
@@ -251,6 +256,7 @@ async function auditLedger(
   for (const id of positions.keys()) check(seen.has(id), 'MISSING_EVENT')
   return {
     offered: seen.size,
+    finalizedBytes,
     progress: {
       ...counts,
       unmined: open ? 1 : 0,
@@ -365,6 +371,8 @@ export async function verifyCore(dir: string) {
       )
       check(
         a.offered === replay.offered &&
+          a.finalizedBytes.warmup === r.warmup.uniqueFinalizedPayloadBytes &&
+          a.finalizedBytes.steady === r.steady.uniqueFinalizedPayloadBytes &&
           a.finalizedWei === r.finalizedWei &&
           a.provisionalWei === r.provisionalWei &&
           a.upperReservedWei === r.upperReservedWei,

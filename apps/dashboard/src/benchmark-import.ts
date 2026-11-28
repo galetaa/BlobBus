@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+import { analyzeArchived } from './benchmark-legacy-analysis.js'
 import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
 import { createGunzip } from 'node:zlib'
@@ -71,12 +73,27 @@ async function workloadDomain(path: string, pin: string) {
     gz.destroy()
   }
 }
+export async function referenceAnalysis(digest: string) {
+  const index = verified.parse(
+    await pinned('verification.json', verificationPin),
+  )
+  const ref = index.verifiedRuns.find(
+    (row) => row.verified && row.resultSha256 === digest,
+  )
+  if (!ref) throw Error('REFERENCE_NOT_FOUND')
+  return analyzeArchived(
+    await pinned(ref.directory + '/result.json', digest),
+    digest,
+    fileURLToPath(new URL(ref.directory + '/', root)),
+  )
+}
 async function referenceReports() {
   const index = verified.parse(
     await pinned('verification.json', verificationPin),
   )
   const reports = []
   for (const v of index.verifiedRuns) {
+    const document = await pinned(v.directory + '/result.json', v.resultSha256)
     const result = z
       .object({
         source: z.literal('SIMULATED_EXOGENOUS'),
@@ -87,7 +104,7 @@ async function referenceReports() {
         files: z.array(z.object({ file: z.string(), sha256: fingerprint })),
         results: z.array(benchmarkPolicy).length(8),
       })
-      .parse(await pinned(v.directory + '/result.json', v.resultSha256))
+      .parse(document)
     const raw = await pinned(
       v.directory + '/manifest.json',
       result.manifestSha256,
@@ -103,8 +120,13 @@ async function referenceReports() {
       v.directory + '/cohort.jsonl.gz',
       input.sha256,
     )
-    reports.push(
-      benchmarkReport.parse({
+    reports.push({
+      analysis: await analyzeArchived(
+        document,
+        v.resultSha256,
+        fileURLToPath(new URL(v.directory + '/', root)),
+      ),
+      report: benchmarkReport.parse({
         sourceCommit: index.runtimeCommit,
         resultSha256: v.resultSha256,
         manifestSha256: result.manifestSha256,
@@ -133,7 +155,7 @@ async function referenceReports() {
         },
         policies,
       }),
-    )
+    })
   }
   return reports
 }
@@ -185,12 +207,12 @@ export async function importReferenceRuns(
     const concurrent = await receipt(c, user.userId)
     if (concurrent) return concurrent
     const runIds: string[] = []
-    for (const report of reports) {
+    for (const { report, analysis } of reports) {
       const result = Buffer.from(report.resultSha256, 'hex'),
         encoded = Buffer.from(JSON.stringify(report) + '\n')
       await c.query(
-        `INSERT INTO control.benchmark_runs(app_id,stand_digest,result_digest,imported_by,status,completeness,summary,report,artifact_digest)
-    VALUES($1,$2,$3,$4,'COMPLETED',$5,$6,$7,sha256($7)) ON CONFLICT(app_id,stand_digest,result_digest) DO NOTHING`,
+        `INSERT INTO control.benchmark_runs(app_id,stand_digest,result_digest,imported_by,status,completeness,summary,report,artifact_digest,analysis)
+    VALUES($1,$2,$3,$4,'COMPLETED',$5,$6,$7,sha256($7),$8) ON CONFLICT(app_id,stand_digest,result_digest) DO NOTHING`,
         [
           app,
           stand,
@@ -199,6 +221,7 @@ export async function importReferenceRuns(
           report.summary.completeness,
           report.summary,
           encoded,
+          analysis,
         ],
       )
       const saved = await c.query(

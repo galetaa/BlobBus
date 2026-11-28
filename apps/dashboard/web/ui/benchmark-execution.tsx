@@ -1,3 +1,4 @@
+import { PolicyComparison } from './benchmark-comparison'
 import { BenchmarkManifest } from './benchmark-manifest'
 import { BenchmarkExport } from './benchmark-export'
 import Link from 'next/link'
@@ -272,22 +273,9 @@ export function LiveExecution({ initial, s }: { initial: Detail; s: Session }) {
               )}
             </div>
           ))}
-          {result.policies.map((x) => (
-            <details key={x.journal}>
-              <summary>{x.journal}</summary>
-              <p>
-                {completeness[x.completeness]} · основной интервал:{' '}
-                {x.steady.uniqueFinalized} финализировано из {x.steady.offered}.
-                Пропущено сроков {x.steady.misses} из {x.steady.due}.
-              </p>
-              <p>
-                Финализированный расход {x.finalizedWei} wei · предварительный{' '}
-                {x.provisionalWei} wei · верхний резерв {x.upperReservedWei} wei
-              </p>
-            </details>
-          ))}
         </section>
       )}
+      {result && <PolicyComparison id={id} policies={result.policies} />}
       {result && ['owner', 'operator', 'benchmark_runner'].includes(s.role) && (
         <BenchmarkExport id={id} s={s} refresh={() => setTick((n) => n + 1)} />
       )}

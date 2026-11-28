@@ -1,3 +1,4 @@
+import { analyzeArchived } from './benchmark-legacy-analysis.js'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstat, mkdir, open } from 'node:fs/promises'
@@ -160,7 +161,7 @@ export function executionWorker(
         return fail('BENCHMARK_RESULT_INVALID')
       }
       if ('error' in marker) return fail(marker.error)
-      let outcome, status
+      let outcome, status, analysis
       try {
         const raw = await optional(join(out, 'result.json'), 2097152)
         if (
@@ -168,7 +169,15 @@ export function executionWorker(
           createHash('sha256').update(raw).digest('hex') !== marker.resultSha256
         )
           throw Error('Invalid result')
-        const r = result.parse(JSON.parse(raw.toString()))
+        const document = JSON.parse(raw.toString())
+        const r = result.parse(document)
+        // A detached process may finish with the previous runner after a deployment.
+        // Additional metrics can be recovered later from the authenticated journals.
+        analysis = await analyzeArchived(
+          document,
+          marker.resultSha256,
+          out,
+        ).catch(() => null)
         if (
           row.sha !== r.reviewSha256 ||
           row.manifest_sha !== r.manifestSha256 ||
@@ -197,7 +206,7 @@ export function executionWorker(
         return fail('BENCHMARK_RESULT_INVALID')
       }
       await c.query(
-        'UPDATE control.benchmark_executions SET lifecycle=$2,progress=$3,outcome=$4,report=$6,report_digest=sha256($6),started_at=coalesce(started_at,$5),finished_at=now() WHERE id=$1 AND finished_at IS NULL',
+        'UPDATE control.benchmark_executions SET lifecycle=$2,progress=$3,outcome=$4,analysis=$7,report=$6,report_digest=sha256($6),started_at=coalesce(started_at,$5),finished_at=now() WHERE id=$1 AND finished_at IS NULL',
         [
           id,
           status,
@@ -205,6 +214,7 @@ export function executionWorker(
           outcome,
           progress?.startedAt ?? null,
           Buffer.from(JSON.stringify(outcome) + '\n'),
+          analysis,
         ],
       )
       return true

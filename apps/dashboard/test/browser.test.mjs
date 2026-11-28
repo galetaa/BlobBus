@@ -246,6 +246,33 @@ test(
       await page.locator('.bench-table tbody tr').last().innerText(),
       /160.*176/s,
     )
+    const stage = page.getByLabel('Измеряемый этап')
+    await stage.selectOption('inclusionToFinality')
+    await page
+      .getByText('Измерений: 160. Предложено в интервале: 176.')
+      .waitFor()
+    const p99 = page
+      .getByText('p99, мс', { exact: true })
+      .locator('..')
+      .locator('dd')
+    assert.equal((await p99.innerText()).replace(/\s/g, ''), '768000')
+    await page.getByText(/Оценка p99 нестабильна/).waitFor()
+    await page
+      .getByText('Ожидает финальности транзакций', { exact: true })
+      .first()
+      .waitFor()
+    if (dir) {
+      const runId = page.url().split('/').at(-1)
+      const imported = await (
+        await page.request.get(
+          base + '/v1/control/benchmark-runs/' + runId + '/analysis',
+        )
+      ).json()
+      await writeFile(
+        join(dir, 'reference-analysis.json'),
+        JSON.stringify(imported) + '\n',
+      )
+    }
     const amount = page.locator('.bench-values dd').first()
     const initial = await amount.innerText()
     await page
@@ -364,6 +391,68 @@ test(
     assert.equal(run.run.lifecycle, 'STOPPED')
     assert.ok(run.outcome.stop.offered > 0)
     assert.ok(run.outcome.stop.offered < run.review.workload.offered)
+    const measured = await (
+      await page.request.get(
+        base + '/v1/control/benchmark-runs/' + run.run.runId + '/analysis',
+      )
+    ).json()
+    assert.equal(measured.resultSha256, run.outcome.resultSha256)
+    const b7 = measured.policies.find((p) => p.preset === 'blobbus_v1')
+    await page.getByLabel('Измеряемый этап').selectOption('outboxToApplication')
+    const latency = b7.steady.conditionalLatencyMs.outboxToApplication
+    await page
+      .getByText(
+        'Измерений: ' +
+          latency.count.toLocaleString('ru-RU') +
+          '. Предложено в интервале: ' +
+          b7.steady.offered.toLocaleString('ru-RU') +
+          '.',
+      )
+      .waitFor()
+    if (!latency.count)
+      await page
+        .getByText('Нет наблюдений с обеими отметками времени.')
+        .waitFor()
+    const ratio = page
+      .getByText('Wei на байт payload', { exact: true })
+      .locator('..')
+      .locator('dd')
+    const denom =
+      b7.warmup.uniqueFinalizedPayloadBytes +
+      b7.steady.uniqueFinalizedPayloadBytes
+    assert.equal(
+      await ratio.getAttribute('title'),
+      b7.finalizedWei + ' / ' + denom,
+    )
+    if (b7.financialStatus === 'SETTLED' && denom) {
+      const rounded =
+        (BigInt(b7.finalizedWei) * 1000n + BigInt(Math.floor(denom / 2))) /
+        BigInt(denom)
+      const displayed = (await ratio.innerText()).replace(/\s/g, '').split(',')
+      assert.equal(
+        BigInt(displayed[0]) * 1000n +
+          BigInt((displayed[1] ?? '').padEnd(3, '0')),
+        rounded,
+      )
+    }
+    await page.setViewportSize({ width: 360, height: 800 })
+    assert.ok(
+      await page.evaluate(
+        () =>
+          globalThis.document.documentElement.scrollWidth <=
+          globalThis.innerWidth,
+      ),
+    )
+    if (dir) {
+      await page
+        .getByRole('region', { name: 'Измерения политики' })
+        .screenshot({ path: join(dir, 'managed-analysis-mobile.png') })
+      await writeFile(
+        join(dir, 'managed-analysis.json'),
+        JSON.stringify(measured) + '\n',
+      )
+    }
+    await page.setViewportSize({ width: 1366, height: 768 })
     const manifestToggle = page.getByText('Манифест и параметры политик', {
       exact: true,
     })

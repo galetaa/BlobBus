@@ -1,3 +1,4 @@
+import { readAnalysis } from './benchmark-analysis.js'
 import {
   executionRoutes,
   executionView,
@@ -150,6 +151,14 @@ export function benchmarkRoutes(
         }
       })
     }
+    api.get(path + '/:runId/analysis', (r) =>
+      auth.asSession(token(r), async (c, user) => {
+        authorize(user)
+        empty.parse(r.query)
+        const { runId } = ids.parse(r.params)
+        return readAnalysis(c, args, runId)
+      }),
+    )
     api.get(path + '/:runId', detail)
     api.get(
       path + '/:runId/artifacts',

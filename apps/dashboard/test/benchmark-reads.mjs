@@ -1,3 +1,5 @@
+import { verifyAnalysis } from './benchmark-analysis.mjs'
+import { fileURLToPath, URL } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
@@ -57,6 +59,31 @@ export async function verifyBenchmarks({
     detail.report.policies[7].steady.conditionalAcceptedToRpcP95Ms,
     26389,
   )
+  const analysis = (await get(run + '/analysis')).json()
+  assert.equal(analysis.resultSha256, detail.report.resultSha256)
+  const { scenario, fee, seed } = detail.run
+  await verifyAnalysis(
+    analysis,
+    fileURLToPath(
+      new URL(
+        '../../../infra/evidence/benchmark-core/' +
+          scenario +
+          '/' +
+          fee +
+          '/' +
+          seed +
+          '/',
+        import.meta.url,
+      ),
+    ),
+  )
+  // Simulate a pre-018 immutable import and recover additional aggregates.
+  await owner.query(
+    'UPDATE control.benchmark_runs SET analysis=NULL WHERE id=$1',
+    [detail.run.runId],
+  )
+  assert.deepEqual((await get(run + '/analysis')).json(), analysis)
+  assert.equal((await get(run + '/analysis?directory=x')).statusCode, 400)
   assert.equal(detail.run.appId, manifest.appId)
   assert.notEqual(detail.report.workloadAppId, detail.run.appId)
   const [artifact] = (await get(run + '/artifacts')).json()
@@ -192,6 +219,7 @@ export async function verifyBenchmarks({
   )
   const foreign = path + '/' + other.rows[0].id
   assert.equal((await get(foreign)).statusCode, 404)
+  assert.equal((await get(foreign + '/analysis')).statusCode, 404)
   assert.equal(
     (
       await get(

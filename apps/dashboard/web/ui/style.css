@@ -622,3 +622,17 @@ summary {
 }
 
 .bench-manifest { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.bench-analysis { display: grid; gap: .8rem; }
+.bench-analysis h3, .bench-analysis p { margin: 0; }
+.bench-analysis h3:not(:first-child) { margin-top: .75rem; }
+.bench-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.8rem 1.2rem;
+  margin: 0;
+}
+.bench-stats dt { color: var(--muted); font-size: .9rem; }
+.bench-stats dd { margin: .25rem 0 0; font-variant-numeric: tabular-nums; }
+
+.bench-quantiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }

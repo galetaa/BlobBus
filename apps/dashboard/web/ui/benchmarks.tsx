@@ -1,3 +1,4 @@
+import { PolicyComparison } from './benchmark-comparison'
 import { LiveExecution, lifecycle } from './benchmark-execution'
 import { executionDetail } from '@blobbus/config/benchmark-review'
 import { BenchmarkReview } from './benchmark-review'
@@ -7,23 +8,13 @@ import { useState } from 'react'
 import { z } from 'zod'
 import { benchmarkDetail, benchmarkPage } from '@blobbus/config/benchmark-view'
 import { call, date, useRead, useWrite, type Session } from './api'
-import { ErrorBox, Field, Heading, Loading } from './shared'
+import { ErrorBox, Heading, Loading } from './shared'
 
 const runDetail = z.union([executionDetail, benchmarkDetail])
 const state = {
   COMPLETE: 'Учёт завершён',
   CENSORED: 'Наблюдение ограничено',
   UNRESOLVED: 'Есть незавершённые транзакции',
-}
-const policy: Record<string, string> = {
-  calldata_immediate_v1: 'B0 · Calldata по одному',
-  calldata_batched_v1: 'B1 · Пакетный calldata',
-  blob_full_timeout_v1: 'B2 · Blob по заполнению',
-  bam_like_v1: 'B3 · BAM',
-  auto_current_v1: 'B4 · Текущая цена',
-  edf_drr_auto_v1: 'B5 · EDF/DRR',
-  amfs_adapt_v1: 'B6 · AMFS',
-  blobbus_v1: 'B7 · BlobBus',
 }
 const whole = (n: string | number) =>
   new Intl.NumberFormat('ru-RU').format(BigInt(n))
@@ -129,8 +120,6 @@ export function BenchmarkList({ s }: { s: Session }) {
   )
 }
 export function BenchmarkResult({ id, s }: { id: string; s: Session }) {
-  const [selected, setSelected] = useState('blobbus_v1'),
-    [phase, setPhase] = useState<'steady' | 'warmup'>('steady')
   const read = useRead(
     () => call('benchmark-runs/' + encodeURIComponent(id), runDetail),
     id,
@@ -152,10 +141,7 @@ export function BenchmarkResult({ id, s }: { id: string; s: Session }) {
       </>
     )
   if ('kind' in data) return <LiveExecution initial={data} s={s} />
-  const { report, run } = data,
-    detail =
-      report.policies.find((p) => p.preset === selected) ?? report.policies[0]!,
-    metrics = detail[phase]
+  const { report, run } = data
   return (
     <>
       <Link href="/benchmarks">Все прогоны</Link>
@@ -175,92 +161,7 @@ export function BenchmarkResult({ id, s }: { id: string; s: Session }) {
           Содержание {run.content} · профиль комиссий {run.fee}
         </p>
       </section>
-      <section className="panel bench-compare">
-        <h2>Сравнение политик</h2>
-        <Field title="Интервал наблюдения">
-          <select
-            value={phase}
-            onChange={(e) =>
-              setPhase(e.target.value === 'warmup' ? 'warmup' : 'steady')
-            }
-          >
-            <option value="steady">Основной интервал</option>
-            <option value="warmup">Прогрев</option>
-          </select>
-        </Field>
-        <table className="bench-table">
-          <caption>
-            Доставка и условная задержка от приёма до ответа RPC
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Политика</th>
-              <th scope="col">Финализировано / предложено</th>
-              <th scope="col">Пропущено / наступило сроков</th>
-              <th scope="col">p95, мс</th>
-            </tr>
-          </thead>
-          <tbody>
-            {report.policies.map((p) => (
-              <tr key={p.preset}>
-                <th scope="row">{policy[p.preset]}</th>
-                <td data-label="Финализировано / предложено">
-                  {p[phase].offered ? (
-                    <span className="bench-coverage">
-                      {whole(p[phase].uniqueFinalized)} /{' '}
-                      {whole(p[phase].offered)}
-                      <meter
-                        aria-hidden="true"
-                        min={0}
-                        max={p[phase].offered}
-                        value={p[phase].uniqueFinalized}
-                      />
-                    </span>
-                  ) : (
-                    'Нет предложенных событий'
-                  )}
-                </td>
-                <td data-label="Пропущено / наступило сроков">
-                  {whole(p[phase].misses)} / {whole(p[phase].due)}
-                </td>
-                <td data-label="Условный p95, мс">
-                  {p[phase].conditionalAcceptedToRpcP95Ms === null
-                    ? 'Нет выборки'
-                    : whole(p[phase].conditionalAcceptedToRpcP95Ms!)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-      <section className="panel form">
-        <h2>Учёт по политике</h2>
-        <Field title="Политика">
-          <select
-            value={detail.preset}
-            onChange={(e) => setSelected(e.target.value)}
-          >
-            {report.policies.map((p) => (
-              <option key={p.preset} value={p.preset}>
-                {policy[p.preset]}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <p>
-          Принято {whole(metrics.accepted)} · отправлено{' '}
-          {whole(metrics.dispatched)} · без подтверждённого применения к
-          горизонту {whole(metrics.applicationCensored)}
-        </p>
-        <dl className="bench-values">
-          <dt>Финализированный расход за весь прогон, wei</dt>
-          <dd>{whole(detail.finalizedWei)}</dd>
-          <dt>Предварительный расход, wei</dt>
-          <dd>{whole(detail.provisionalWei)}</dd>
-          <dt>Верхний резерв, wei</dt>
-          <dd>{whole(detail.upperReservedWei)}</dd>
-        </dl>
-      </section>
+      <PolicyComparison id={id} policies={report.policies} />
       <section className="panel form">
         <h2>Происхождение и отчёт</h2>
         <dl className="bench-values">

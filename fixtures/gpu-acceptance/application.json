@@ -1,0 +1,85 @@
+{
+  "protocolVersion": 1,
+  "codecVersion": 1,
+  "domainName": "BlobBus",
+  "domainVersion": "1",
+  "chainId": "31337",
+  "registry": "0x1111111111111111111111111111111111111111",
+  "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+  "allowedProducerEpochs": [
+    {
+      "producer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+      "producerEpoch": "0",
+      "streamId": "0x493b95d5e52800f105f502d4fb4787d54ec633e76c9e66a793ef241b663fe915",
+      "serviceClasses": [
+        2
+      ]
+    },
+    {
+      "producer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+      "producerEpoch": "0",
+      "streamId": "0x32afe0807f8780d790e0434cbf8de75d968c35358729935ee2a2d2f557a301b9",
+      "serviceClasses": [
+        2
+      ]
+    },
+    {
+      "producer": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+      "producerEpoch": "0",
+      "streamId": "0x493b95d5e52800f105f502d4fb4787d54ec633e76c9e66a793ef241b663fe915",
+      "serviceClasses": [
+        2
+      ]
+    },
+    {
+      "producer": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+      "producerEpoch": "0",
+      "streamId": "0x32afe0807f8780d790e0434cbf8de75d968c35358729935ee2a2d2f557a301b9",
+      "serviceClasses": [
+        2
+      ]
+    },
+    {
+      "producer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "producerEpoch": "0",
+      "streamId": "0x493b95d5e52800f105f502d4fb4787d54ec633e76c9e66a793ef241b663fe915",
+      "serviceClasses": [
+        2
+      ]
+    },
+    {
+      "producer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "producerEpoch": "0",
+      "streamId": "0x32afe0807f8780d790e0434cbf8de75d968c35358729935ee2a2d2f557a301b9",
+      "serviceClasses": [
+        2
+      ]
+    }
+  ],
+  "schemas": [
+    {
+      "file": "JobCreated.v1.json",
+      "eventType": 1,
+      "schemaId": "0xd07a1778aa7d68cb8276bcf8f9c32be40c16407969be66cf09548d93ec16be8d",
+      "sha256": "85e790ecdfae60f0d2eafaceadf6893deb9f627a3d20b8955319a93d01c90019"
+    },
+    {
+      "file": "JobStarted.v1.json",
+      "eventType": 2,
+      "schemaId": "0xf346146cc09fe5ea88e2aad9ec63f1e47d46fb1087d0959edaab1705cc102582",
+      "sha256": "4f547a023f3c8524ec5570ddcc68ed78ede3e66d16fc915ade57d093b3b97aca"
+    },
+    {
+      "file": "JobCompleted.v1.json",
+      "eventType": 3,
+      "schemaId": "0x756bbee7965ec94574fca7ca53ccbaede1cd196977a6c8b0e0827126f0114870",
+      "sha256": "e8018eb0db6091dec1d0af696a10aa6b40eddfb302d9d7e23fb6d6fff5276810"
+    },
+    {
+      "file": "JobFailed.v1.json",
+      "eventType": 4,
+      "schemaId": "0x6e88a5561e69d65d2f4ce103beb742ae442cc387e6c14a6c92a2d631adf07d4a",
+      "sha256": "5e704631914c1f8994a7827a319ca09f225ac1587247d1e4e645f753d2aa984e"
+    }
+  ]
+}

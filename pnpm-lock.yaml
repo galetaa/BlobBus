@@ -24,11 +24,35 @@ importers:
         specifier: 8.48.0
         version: 8.48.0(eslint@9.39.1)(typescript@5.9.3)
 
+  apps/demo-consumer:
+    dependencies:
+      '@blobbus/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@blobbus/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@blobbus/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
+      '@blobbus/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      viem:
+        specifier: 2.58.8
+        version: 2.58.8(typescript@5.9.3)(zod@4.1.13)
+      zod:
+        specifier: 4.1.13
+        version: 4.1.13
+
   apps/demo-producer:
     dependencies:
       '@blobbus/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@blobbus/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@blobbus/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol

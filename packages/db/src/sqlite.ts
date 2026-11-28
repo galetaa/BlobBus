@@ -1,0 +1,101 @@
+import { closeSync, existsSync, openSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { DatabaseSync } from 'node:sqlite'
+export function transaction<T>(db: DatabaseSync, work: () => T): T {
+  db.exec('BEGIN IMMEDIATE')
+  try {
+    const value = work()
+    db.exec('COMMIT')
+    return value
+  } catch (error) {
+    if (db.isTransaction) db.exec('ROLLBACK')
+    throw error
+  }
+}
+
+function connect(path: string) {
+  const db = new DatabaseSync(path)
+  try {
+    db.exec(
+      'PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL;',
+    )
+    if (db.prepare('PRAGMA journal_mode=WAL').get()?.journal_mode !== 'wal')
+      throw new Error('WAL required')
+    if (
+      db.prepare('PRAGMA foreign_keys').get()?.foreign_keys !== 1 ||
+      db.prepare('PRAGMA synchronous').get()?.synchronous !== 2
+    )
+      throw new Error('Invalid SQLite durability settings')
+    return db
+  } catch (error) {
+    db.close()
+    throw error
+  }
+}
+
+export function localStore(
+  owner: number,
+  table: 'producer_migrations' | 'consumer_migrations',
+  migration: Buffer,
+  missing: string,
+) {
+  const checksum = createHash('sha256').update(migration).digest('hex')
+  function verify(db: DatabaseSync) {
+    if (
+      db.prepare('PRAGMA application_id').get()?.application_id !== owner ||
+      db.prepare('PRAGMA user_version').get()?.user_version !== 1 ||
+      db.prepare(`SELECT digest FROM ${table} WHERE version=1`).get()
+        ?.digest !== checksum
+    ) {
+      throw new Error('Unsupported SQLite database or migration checksum')
+    }
+  }
+  function migrate(path: string) {
+    // Create a private file before SQLite opens it. The SQLite WAL inherits its permissions.
+    try {
+      closeSync(openSync(path, 'wx', 0o600))
+    } catch (error) {
+      if (
+        !(error instanceof Error && 'code' in error && error.code === 'EEXIST')
+      )
+        throw error
+    }
+    const db = connect(path)
+    try {
+      transaction(db, () => {
+        if (db.prepare('PRAGMA user_version').get()?.user_version === 0) {
+          if (
+            db.prepare('PRAGMA application_id').get()?.application_id !== 0 ||
+            db
+              .prepare(
+                "SELECT 1 FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'",
+              )
+              .get()
+          )
+            throw new Error('Unrecognized database')
+          db.exec(
+            `CREATE TABLE ${table}(version INTEGER PRIMARY KEY,digest TEXT NOT NULL) STRICT`,
+          )
+          db.exec(migration.toString('utf8'))
+          db.prepare(`INSERT INTO ${table} VALUES (1,?)`).run(checksum)
+          db.exec('PRAGMA application_id=' + owner + '; PRAGMA user_version=1')
+        }
+        verify(db)
+      })
+    } finally {
+      db.close()
+    }
+  }
+  function open(path: string) {
+    if (!existsSync(path)) throw new Error(missing)
+    const db = connect(path)
+    try {
+      verify(db)
+      return db
+    } catch (error) {
+      db.close()
+      throw error
+    }
+  }
+  return { open, migrate }
+}

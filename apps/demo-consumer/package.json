@@ -1,0 +1,26 @@
+{
+  "name": "@blobbus/demo-consumer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test:unit": "pnpm run build && node --test test/*.test.mjs",
+    "consumer": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@blobbus/config": "workspace:*",
+    "@blobbus/protocol": "workspace:*",
+    "viem": "2.58.8",
+    "zod": "4.1.13",
+    "@blobbus/sdk": "workspace:*",
+    "@blobbus/db": "workspace:*"
+  }
+}

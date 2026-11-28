@@ -1,0 +1,88 @@
+import { z } from 'zod'
+import { setTimeout as delay } from 'node:timers/promises'
+import { readApplication, readBounded } from '@blobbus/config/files'
+import { ReaderClient, ReaderFailure } from '@blobbus/sdk'
+import {
+  migrateConsumer,
+  openConsumer,
+  ConsumerStore,
+  consumeOnce,
+} from './index.js'
+
+function env(name: string) {
+  const v = process.env[name]
+  if (!v) throw new Error('MISSING_CONFIGURATION')
+  return v
+}
+async function main() {
+  process.umask(0o077)
+  const action = z.enum(['migrate', 'tick', 'worker']).parse(process.argv[2]),
+    path = env('BB_CONSUMER_SQLITE')
+  if (action === 'migrate') {
+    migrateConsumer(path)
+    return
+  }
+  const manifest = readApplication(
+    env('BB_APP_MANIFEST_FILE'),
+    env('BB_APP_MANIFEST_SHA256'),
+    env('BB_SCHEMA_DIR'),
+  )
+  const secret = (name: string) =>
+    readBounded(env(name), 16384).toString('utf8').trim()
+  const sub = z.uuid().parse(env('BB_SUBSCRIPTION_ID')),
+    consumer = z.uuid().parse(env('BB_CONSUMER_ID'))
+  const capacity = z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(500)
+    .parse(env('BB_CONSUMER_CAPACITY'))
+  const reader = new ReaderClient(
+    secret('BB_READER_ORIGIN_FILE'),
+    secret('BB_CONSUMER_API_KEY_FILE'),
+    sub,
+  )
+  const db = openConsumer(path),
+    abort = new AbortController(),
+    stop = () => abort.abort()
+  process.once('SIGTERM', stop)
+  process.once('SIGINT', stop)
+  try {
+    const store = new ConsumerStore(db, sub, manifest)
+    do {
+      try {
+        const out = await consumeOnce(
+          store,
+          reader,
+          consumer,
+          capacity,
+          action === 'worker' ? 1000 : 0,
+          abort.signal,
+        )
+        if (out.received || out.recovered.acknowledged || action === 'tick')
+          console.log(JSON.stringify(out))
+      } catch (error) {
+        if (abort.signal.aborted) break
+        if (
+          action !== 'worker' ||
+          !(error instanceof ReaderFailure && error.retryable)
+        )
+          throw error
+        console.error(error.code)
+        await delay(1000)
+      }
+    } while (action === 'worker' && !abort.signal.aborted)
+  } finally {
+    process.removeListener('SIGTERM', stop)
+    process.removeListener('SIGINT', stop)
+    db.close()
+  }
+}
+main().catch((error) => {
+  console.error(
+    error instanceof Error && /^[A-Z_]{1,80}$/.test(error.message)
+      ? error.message
+      : 'CONSUMER_FAILED',
+  )
+  process.exitCode = 1
+})

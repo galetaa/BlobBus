@@ -32,8 +32,14 @@ import {
 import { provisionSender } from '../dist/sender-account.js'
 import { publisherServer } from '../dist/server.js'
 import { AdmissionStore } from '../dist/admission.js'
+import {
+  fixtureManifest,
+  fixtureCommands,
+  signFixture,
+} from '../../demo-producer/test/a2-fixture.mjs'
 import { ApiKeyAuth } from '../dist/auth.js'
 const run = promisify(execFile)
+const a2 = process.env.BB_QUALIFY_SCENARIO === 'A2'
 const dir = process.env.BB_DEVNET_DIR
 const path = (name) => join(dir, name)
 const write = (name, data) => {
@@ -54,7 +60,7 @@ async function main() {
   assert.notEqual(signer.address, payer.address)
   const appBytes = Buffer.from(
     json({
-      ...fixture('application.json'),
+      ...(a2 ? fixtureManifest() : fixture('application.json')),
       registry: dep.registryAddress.toLowerCase(),
       chainId: dep.chainId,
     }),
@@ -62,6 +68,12 @@ async function main() {
   const schemaDir = fileURLToPath(
     new URL('../../../packages/config/schemas/', import.meta.url),
   )
+  if (existsSync(path('dispatch-app.json')))
+    assert.deepEqual(
+      readFileSync(path('dispatch-app.json')),
+      appBytes,
+      'Use a fresh devnet when changing workload',
+    )
   write('dispatch-app.json', appBytes)
   const manifest = readApplication(
     path('dispatch-app.json'),
@@ -113,17 +125,21 @@ async function main() {
         identity.owner,
       ],
     )
-    const cmd = fixture('create.json')
-    await owner.query(
-      "INSERT INTO control.principal_grants VALUES($1,$2,'events:publish',$3,$4,$5) ON CONFLICT DO NOTHING",
-      [
-        identity.key,
-        Buffer.from(manifest.appId.slice(2), 'hex'),
-        Buffer.from(cmd.producer.slice(2), 'hex'),
-        cmd.producerEpoch,
-        cmd.serviceClass,
-      ],
-    )
+    const commands = a2
+      ? fixtureCommands()
+      : [{ cmd: fixture('create.json'), created: BigInt(Date.now()) }]
+    const producers = new Map(commands.map(({ cmd }) => [cmd.producer, cmd]))
+    for (const cmd of producers.values())
+      await owner.query(
+        "INSERT INTO control.principal_grants VALUES($1,$2,'events:publish',$3,$4,$5) ON CONFLICT DO NOTHING",
+        [
+          identity.key,
+          Buffer.from(manifest.appId.slice(2), 'hex'),
+          Buffer.from(cmd.producer.slice(2), 'hex'),
+          cmd.producerEpoch,
+          cmd.serviceClass,
+        ],
+      )
     api = publisherServer(
       new AdmissionStore(pool, ctx, manifest, config),
       new ApiKeyAuth(auth),
@@ -136,22 +152,29 @@ async function main() {
       pendingSignatureLimit: 64,
       requestedUnitsLimit: 1000000000n,
     })
-    const id = local.append(cmd)
-    await local.signPending(cmd.producer, (hash) => signer.sign({ hash }))
-    await dispatchNext(
-      local,
-      new PublisherClient(
-        endpoint,
-        identity.key + '.' + identity.secret,
-        manifest,
-      ),
+    const ids = []
+    const client = new PublisherClient(
+      endpoint,
+      identity.key + '.' + identity.secret,
+      manifest,
     )
-    assert.equal(
+    for (const { cmd, created } of commands) {
+      ids.push(local.append(cmd, () => created))
+      await local.signPending(cmd.producer, (hash) =>
+        a2 ? signFixture(cmd.producer, hash) : signer.sign({ hash }),
+      )
+    }
+    const id = ids[0]
+    const endAdmission = Date.now() + 60000
+    while (
       local.db
-        .prepare('SELECT state FROM outbox WHERE event_id=?')
-        .get(Buffer.from(id.slice(2), 'hex')).state,
-      'ADMITTED',
-    )
+        .prepare("SELECT count(*) n FROM outbox WHERE state='ADMITTED'")
+        .get().n < ids.length
+    ) {
+      assert(Date.now() < endAdmission, 'admission timeout')
+      await dispatchNext(local, client)
+      await sleep(15)
+    }
     // Only the first successful eth_sendRawTransaction response is discarded. The EL really receives the bytes.
     proxy = createServer(async (req, res) => {
       try {
@@ -258,7 +281,54 @@ async function main() {
         LEFT JOIN publisher.receipt_observations r ON r.attempt_id=t.id AND r.canonical WHERE q.context_id=$1 AND q.event_id=$2`,
         [ctx, Buffer.from(id.slice(2), 'hex')],
       )
-      if (f?.resolution === 'FINAL_SUCCESS') {
+      if (a2) {
+        const settled = await pool.query(
+          "SELECT count(*) FROM publisher.queue_items WHERE context_id=$1 AND state='SETTLED'",
+          [ctx],
+        )
+        if (Number(settled.rows[0].count) === ids.length) {
+          const { rows: transactions } = await pool.query(
+            `SELECT b.transport,b.message_count AS record_count,r.block_number,encode(tx.tx_hash,'hex') tx_hash,
+            encode(b.batch_hash,'hex') batch_hash,r.actual_wei FROM publisher.batches b JOIN publisher.nonce_families n ON n.batch_id=b.id
+            JOIN publisher.tx_attempts tx ON tx.family_id=n.id JOIN publisher.receipt_observations r ON r.attempt_id=tx.id
+            WHERE b.context_id=$1 AND r.canonical AND r.finalized AND n.resolution='FINAL_SUCCESS' ORDER BY r.block_number`,
+            [ctx],
+          )
+          assert.equal(
+            transactions.reduce((n, t) => n + Number(t.record_count), 0),
+            60,
+          )
+          assert(transactions.some((t) => t.transport === 'BLOB'))
+          const {
+            rows: [budget],
+          } = await pool.query(
+            'SELECT reserved_wei,finalized_wei FROM publisher.sender_budgets WHERE context_id=$1',
+            [ctx],
+          )
+          assert.equal(budget.reserved_wei, '0')
+          assert.equal(
+            transactions.reduce((n, t) => n + BigInt(t.actual_wei), 0n),
+            BigInt(budget.finalized_wei),
+          )
+          write(
+            'publisher-a2.json',
+            json({
+              genesis: dep.genesisHash,
+              registry: dep.registryAddress,
+              chainId: dep.chainId,
+              applicationDigest: manifest.digest,
+              admissionCount: ids.length,
+              eventIds: ids,
+              transactions,
+              finalizedWei: budget.finalized_wei,
+            }),
+          )
+          console.log(
+            'Verified 60 settled durable admissions and finalized Registry receipts',
+          )
+          break
+        }
+      } else if (f?.resolution === 'FINAL_SUCCESS') {
         assert.equal(f.state, 'FINALIZED')
         assert.equal(f.queue_state, 'SETTLED')
         assert(f.finalized)

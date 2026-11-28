@@ -1,0 +1,10 @@
+{
+  "eventsSha256": "e18cc96214b97adcb63d13d7c95e6bdca143b7ee3ef72e577586e16b46ad7439",
+  "uniqueEvents": 60,
+  "completed": 18,
+  "created": 6,
+  "laneCount": 6,
+  "sequence": "10",
+  "consumedUnits": "18",
+  "businessSha256": "5ef09ee7a4363198b05051ab3b4e4a16540bcc48132212771939396ef973b73c"
+}

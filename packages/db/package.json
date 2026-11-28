@@ -15,6 +15,10 @@
     "./positions": {
       "types": "./dist/positions.d.ts",
       "import": "./dist/positions.js"
+    },
+    "./sqlite": {
+      "types": "./dist/sqlite.d.ts",
+      "import": "./dist/sqlite.js"
     }
   },
   "scripts": {

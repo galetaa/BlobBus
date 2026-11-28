@@ -1,6 +1,6 @@
+import { readJson, BodyReadFailure, serviceOrigin } from './transport.js'
 import { z } from 'zod'
 import {
-  parseExactJson,
   verifyEnvelope,
   publishEventSchema,
   type ApplicationManifest,
@@ -71,29 +71,6 @@ export function retryDelay(
   const bound = Math.min(60000, 1000 * 2 ** Math.max(0, Math.min(6, failures)))
   return Math.max(retryAfterMs, Math.floor(random() * bound))
 }
-async function json(response: Response): Promise<unknown> {
-  const reader = response.body?.getReader()
-  if (!reader) throw new Error('Missing response')
-  const chunks: Uint8Array[] = []
-  let length = 0
-  try {
-    for (;;) {
-      const { done, value } = await reader.read().catch(() => {
-        throw new SubmissionFailure('OUTCOME_UNKNOWN', true)
-      })
-      if (done) break
-      length += value.length
-      if (length > 131072) {
-        await reader.cancel()
-        throw new Error('Response exceeds bound')
-      }
-      chunks.push(value)
-    }
-    return parseExactJson(Buffer.concat(chunks), 131072)
-  } finally {
-    reader.releaseLock()
-  }
-}
 export class PublisherClient {
   readonly #origin: string
   readonly #bearer: string
@@ -105,24 +82,7 @@ export class PublisherClient {
     readonly timeoutMs = 10000,
     readonly transport: typeof fetch = fetch,
   ) {
-    const url = new URL(origin)
-    if (
-      (url.protocol !== 'https:' &&
-        !(
-          url.protocol === 'http:' &&
-          ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
-        )) ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash ||
-      url.pathname !== '/' ||
-      !bearer ||
-      !Number.isSafeInteger(timeoutMs) ||
-      timeoutMs < 1
-    )
-      throw new Error('Invalid publisher route')
-    this.#origin = url.origin
+    this.#origin = serviceOrigin(origin, bearer, timeoutMs)
     this.#bearer = bearer
   }
   private async request(path: string, init: RequestInit, signal?: AbortSignal) {
@@ -141,9 +101,10 @@ export class PublisherClient {
       if (response.status >= 300 && response.status < 400)
         throw new SubmissionFailure('PUBLISHER_REDIRECT_REJECTED', false)
       try {
-        body = await json(response)
+        body = await readJson(response, 131072)
       } catch (error) {
-        if (error instanceof SubmissionFailure) throw error
+        if (error instanceof BodyReadFailure)
+          throw new SubmissionFailure('OUTCOME_UNKNOWN', true)
         if (response.ok)
           throw new SubmissionFailure('INVALID_PUBLISHER_RESPONSE', false)
         body = null
@@ -281,3 +242,6 @@ export class PublisherClient {
     return parsed.data
   }
 }
+
+export * from './deliveries.js'
+export * from './consumer.js'

@@ -1,0 +1,289 @@
+// Run in a fresh PostgreSQL instance created by packages/db/test/postgres.sh.
+// Only the orchestrator receives the devnet path. Each service gets its own allowlisted environment.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { randomBytes, randomUUID, createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath, URL } from 'node:url'
+import process from 'node:process'
+import { Buffer } from 'node:buffer'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { createServer } from 'node:http'
+import { once } from 'node:events'
+import { setTimeout as sleep } from 'node:timers/promises'
+import pg from 'pg'
+import { sha256Hex } from '@blobbus/config'
+import { migrateStore } from '@blobbus/db/migrations'
+import { deliveryServer } from '../dist/delivery-api.js'
+import { createSubscription } from '../dist/subscriptions.js'
+import { openConsumer } from '../../demo-consumer/dist/index.js'
+import {
+  businessColumns,
+  expectedProjection,
+  projectionDigest,
+} from '../../demo-producer/test/a2-fixture.mjs'
+const run = promisify(execFile)
+const relative = (name) => fileURLToPath(new URL(name, import.meta.url))
+const read = (path) => readFileSync(path, 'utf8')
+test('A2 independent Electra scan, signed payloads over HTTP, committed consumer effects and lost ACK response', async (t) => {
+  const tmp = process.env.PGHOST,
+    net = process.env.BB_DEVNET_DIR
+  const file = (name, value) => {
+    const f = join(tmp, name)
+    writeFileSync(f, value, { mode: 0o600 })
+    return f
+  }
+  const dbFile = (name) =>
+    file(
+      name,
+      'postgresql://' +
+        name +
+        '@localhost/postgres?host=' +
+        encodeURIComponent(tmp),
+    )
+  const owner = new pg.Pool({ user: 'bb_test_migrator' }),
+    reader = new pg.Pool({ user: 'bb_test_reader' }),
+    auth = new pg.Pool({ user: 'bb_test_intake_auth' })
+  t.after(() => Promise.all([owner.end(), reader.end(), auth.end()]))
+  const deployment = join(net, 'manifest.json'),
+    app = join(net, 'dispatch-app.json'),
+    appId = JSON.parse(read(app)).appId
+  const manifest = {
+    PATH: process.env.PATH,
+    BB_APP_MANIFEST_FILE: app,
+    BB_APP_MANIFEST_SHA256: sha256Hex(readFileSync(app)),
+    BB_SCHEMA_DIR: relative('../../../packages/config/schemas'),
+  }
+  const chain = {
+    ...manifest,
+    BB_DEPLOYMENT_MANIFEST_FILE: deployment,
+    BB_DEPLOYMENT_MANIFEST_SHA256: sha256Hex(readFileSync(deployment)),
+    BB_RPC_SOURCE_ID: 'a2-independent',
+    BB_EL_URL_FILE: file('el', process.env.M0_EL),
+    BB_CL_URL_FILE: file('cl', process.env.M0_CL),
+  }
+  async function cli(entry, action, env) {
+    try {
+      return (
+        await run(process.execPath, [entry, action], { env, timeout: 60000 })
+      ).stdout
+    } catch (error) {
+      throw Error(
+        'CLI ' +
+          action +
+          ' ' +
+          (error.stderr
+            ?.trim()
+            .split('\n')
+            .at(-1)
+            ?.match(/^[A-Z_]{1,80}$/)?.[0] ?? 'FAILED'),
+      )
+    }
+  }
+  const readerEntry = relative('../dist/cli.js'),
+    consumerEntry = relative('../../demo-consumer/dist/cli.js')
+  const ctx = JSON.parse(
+    await cli(readerEntry, 'provision', {
+      ...chain,
+      BB_MIGRATION_DB_URL_FILE: dbFile('bb_test_migrator'),
+    }),
+  ).contextId
+  const scan = {
+    ...chain,
+    BB_READER_CONTEXT_ID: ctx,
+    BB_READER_DB_URL_FILE: dbFile('bb_test_reader'),
+  }
+  await assert.rejects(
+    reader.query('SELECT * FROM publisher.queue_items'),
+    (err) => ['42P01', '42501'].includes(err.code),
+  )
+  const deadline = Date.now() + 18 * 60000
+  for (;;) {
+    assert(Date.now() < deadline, 'finality timeout')
+    let result
+    try {
+      result = JSON.parse(await cli(readerEntry, 'tick', scan))
+    } catch (e) {
+      if (e.message.endsWith('HEAD_CHANGED')) continue
+      throw e
+    }
+    assert.notEqual(result.scan.state, 'HALT')
+    const {
+      rows: [state],
+    } = await reader.query(
+      'SELECT count(*) n FROM reader.lane_projections WHERE finalized_sequence=10',
+    )
+    if (Number(state.n) === 6) break
+    if (result.scan.state === 'IDLE' && !result.projection) await sleep(2000)
+  }
+  await migrateStore(owner, 'control')
+  const sub = await createSubscription(reader, ctx, {
+      appId,
+      name: 'A2 lifecycle',
+      start: { mode: 'earliest' },
+    }),
+    key = randomUUID(),
+    secret = randomBytes(32)
+  await owner.query(
+    "INSERT INTO control.users(id,login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES($1,'a2','a2','A2','no-password','{}','operator','ACTIVE')",
+    [key],
+  )
+  await owner.query(
+    "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$1,'consumer','local-demo')",
+    [key, createHash('sha256').update(secret).digest()],
+  )
+  await owner.query(
+    "INSERT INTO control.delivery_grants VALUES($1,$2,$3,'deliveries:consume'),($1,$2,$3,'payload:read')",
+    [key, Buffer.from(appId.slice(2), 'hex'), sub],
+  )
+  const api = deliveryServer(reader, auth, ctx, appId),
+    base = await api.listen({ host: '127.0.0.1', port: 0 })
+  t.after(() => api.close())
+  let lost = null,
+    confirmedRetry = false
+  const proxy = createServer(async (req, res) => {
+    try {
+      const pieces = []
+      for await (const chunk of req) pieces.push(chunk)
+      const reply = await globalThis.fetch(base + req.url, {
+        method: 'POST',
+        headers: {
+          authorization: req.headers.authorization,
+          'content-type': 'application/json',
+        },
+        body: Buffer.concat(pieces),
+      })
+      const body = await reply.text()
+      if (reply.ok && req.url.endsWith('/ack')) {
+        const receipt = JSON.parse(body)
+        if (!lost) {
+          lost = receipt.deliveryId
+          res.destroy()
+          return
+        }
+        if (
+          receipt.deliveryId === lost &&
+          receipt.result === 'ALREADY_ACKNOWLEDGED'
+        )
+          confirmedRetry = true
+      }
+      res.writeHead(reply.status, { 'content-type': 'application/json' })
+      res.end(body)
+    } catch {
+      res.destroy()
+    }
+  })
+  proxy.listen(0, '127.0.0.1')
+  await once(proxy, 'listening')
+  t.after(() => new Promise((resolve) => proxy.close(resolve)))
+  const local = join(tmp, 'consumer.sqlite')
+  const runtime = {
+    ...manifest,
+    BB_CONSUMER_SQLITE: local,
+    BB_SUBSCRIPTION_ID: sub,
+    BB_CONSUMER_ID: randomUUID(),
+    BB_CONSUMER_CAPACITY: '6',
+    BB_CONSUMER_API_KEY_FILE: file(
+      'bearer',
+      key + '.' + secret.toString('hex'),
+    ),
+    BB_READER_ORIGIN_FILE: file(
+      'reader-origin',
+      'http://127.0.0.1:' + proxy.address().port,
+    ),
+  }
+  await cli(consumerEntry, 'migrate', {
+    PATH: process.env.PATH,
+    BB_CONSUMER_SQLITE: local,
+  })
+  const db = openConsumer(local)
+  t.after(() => db.close())
+  let processes = 0
+  while (processes++ < 32) {
+    const step = JSON.parse(await cli(consumerEntry, 'tick', runtime))
+    assert.equal(step.rejected, 0)
+    const localCount = db
+      .prepare("SELECT count(*) n FROM ack_outbox WHERE state='ACKNOWLEDGED'")
+      .get().n
+    if (localCount === 60 && confirmedRetry) break
+    if (!step.received) await sleep(200)
+  }
+  assert(
+    lost && confirmedRetry,
+    'Lost ACK response must be reconciled after restart',
+  )
+  const jobs = db
+    .prepare('SELECT ' + businessColumns + ' FROM jobs ORDER BY job_id')
+    .all()
+    .map(Object.values)
+  assert.deepEqual(jobs, expectedProjection())
+  const normalized = db
+    .prepare(
+      'SELECT lower(hex(event_id)) event_id,lane_id,sequence,local_commit_id FROM inbox ORDER BY lane_id,sequence_sort',
+    )
+    .all()
+  const { rows: events } = await reader.query(
+    `SELECT encode(e.event_id,'hex') event_id,'0x'||encode(l.lane_id,'hex') lane_id,e.sequence,d.id delivery_id,a.local_commit_id,
+    p.transport,encode(p.tx_hash,'hex') tx_hash,encode(p.block_hash,'hex') block_hash,b.number block_number,o.record_index,
+    pc.verification_evidence->>'commitment' commitment FROM reader.event_contents e JOIN reader.lanes l ON l.id=e.lane_pk
+    JOIN reader.event_occurrences o ON o.context_id=e.context_id AND o.event_id=e.event_id JOIN reader.publications p ON p.id=o.publication_id
+    JOIN reader.publication_contents pc ON pc.publication_id=p.id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
+    JOIN reader.deliveries d ON d.context_id=e.context_id AND d.event_id=e.event_id JOIN reader.ack_receipts a ON a.delivery_id=d.id
+    WHERE e.context_id=$1 AND d.subscription_id=$2 AND d.state='APPLIED' AND b.canonical AND b.finalized AND pc.availability='AVAILABLE'
+      AND o.record_result='VALID' AND o.authentic_authorized ORDER BY l.lane_id,e.sequence`,
+    [ctx, sub],
+  )
+  assert.equal(events.length, 60)
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(normalized)),
+    events.map(({ event_id, lane_id, sequence, local_commit_id }) => ({
+      event_id,
+      lane_id,
+      sequence,
+      local_commit_id,
+    })),
+  )
+  const { rows: cursors } = await reader.query(
+    "SELECT '0x'||encode(l.lane_id,'hex') lane_id,u.last_acked_sequence sequence,encode(u.last_acked_event_id,'hex') tip FROM reader.subscription_lane_cursors u JOIN reader.lanes l ON l.id=u.lane_pk WHERE u.subscription_id=$1 ORDER BY l.lane_id",
+    [sub],
+  )
+  assert.equal(cursors.length, 6)
+  for (const c of cursors) {
+    assert.equal(c.sequence, '10')
+    assert(
+      normalized.some(
+        (row) =>
+          row.lane_id === c.lane_id &&
+          row.sequence === '10' &&
+          row.event_id === c.tip,
+      ),
+    )
+  }
+  assert.equal(
+    db
+      .prepare("SELECT count(*) n FROM local_cursors WHERE last_sequence='10'")
+      .get().n,
+    6,
+  )
+  const result = {
+    genesis: JSON.parse(read(deployment)).genesisHash,
+    registry: JSON.parse(read(deployment)).registryAddress,
+    manifestDigest: manifest.BB_APP_MANIFEST_SHA256,
+    subscriptionId: sub,
+    applied: normalized.length,
+    jobsCreated: jobs.filter((j) => j[2] === 'CREATED').length,
+    jobsCompleted: jobs.filter((j) => j[2] === 'COMPLETED').length,
+    consumedUnits: '18',
+    businessSha256: projectionDigest(jobs),
+    recoveredAckDelivery: lost,
+    consumerProcessCount: processes,
+    cursors,
+    events,
+  }
+  writeFileSync(
+    join(net, 'consumer-a2.json'),
+    JSON.stringify(result, null, 2) + '\n',
+  )
+})

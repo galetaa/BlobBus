@@ -453,9 +453,15 @@ function quantiles(values: number[]) {
   const pick = (p: number) => values[Math.ceil(values.length * p) - 1] ?? null
   return {
     count: values.length,
+    min: values[0] ?? null,
     p50: pick(0.5),
+    p90: pick(0.9),
     p95: pick(0.95),
     p99: pick(0.99),
+    p99Unstable: values.length < 10000,
+    observationsAtOrAboveP99Rank: values.length
+      ? values.length - Math.ceil(values.length * 0.99) + 1
+      : 0,
     max: values.at(-1) ?? null,
   }
 }

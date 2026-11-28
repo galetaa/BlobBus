@@ -1,0 +1,67 @@
+{
+  "implementationCommit": "f150ea4fda48e7913e3c32703800620c43af73f0",
+  "scope": "Seven imported local simulations, each with default and payload research ZIP. No chain spend.",
+  "tasks": [
+    "BB-052",
+    "BB-063"
+  ],
+  "requirements": [
+    "REQ-API-015",
+    "REQ-API-024",
+    "REQ-UI-016",
+    "REQ-BENCH-005",
+    "REQ-OPS-024"
+  ],
+  "verification": {
+    "defaultReleaseSha256": "781f0ff3a0c4aa8010a440238f9e565612946e0d06a3c454e6600207da04c475",
+    "payloadReleaseSha256": "0702992a0bcbcb380f4dd0e6031f94e78472c8403a338e229e1dcf368067fe29",
+    "reassembledAndCompared": 14,
+    "payloadRowsCheckedAgainstSignedInputBySeed": [
+      193,
+      189,
+      184,
+      191,
+      181,
+      200,
+      9640
+    ],
+    "memberComparison": "Every existing member in each payload ZIP equals the default member except bundle.json and SHA256SUMS. The additional member contains only eventId and payload.",
+    "browserDownload": {
+      "browser": "Chromium",
+      "viewportWidth": 360,
+      "scenario": "W1-01",
+      "seed": "1",
+      "byteLength": "804805",
+      "sha256": "515cc9e9d48b9f3f798fcdda14fcf3a430b9b92f8514f8f04d036c4cea6d6a3f",
+      "lostFirstResponse": true,
+      "sameOperationAndKeyAfterReload": true,
+      "screenshot": "mobile-download.png",
+      "screenshotSha256": "f1329dbcc8bdb668df607d8e7d08b58dd557d6900865e80e6de446f93e31b323"
+    },
+    "http": [
+      "Default and payload downloads equal CLI digests",
+      "Different body with same command UUID rejected",
+      "Payload download audit committed",
+      "Viewer can read default download and cannot create export",
+      "Revoked payload permission hides private artifact and operation and denies download",
+      "Restart resumes committed RUNNING operation"
+    ],
+    "postgresRestore": {
+      "controlMigration": 14,
+      "backedUp": "real payload ZIP, completed operation and download audit",
+      "state": "PASSED",
+      "logicalSha256": "15cdfde4798a1d526c6b3bf47f72ee9d6a9ff56da8b01ecd2c3b780063d52d88",
+      "captureMs": 206,
+      "restoreAndVerifyMs": 985
+    },
+    "checks": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm --filter @blobbus/db test:integration",
+      "pnpm --filter @blobbus/dashboard test:integration",
+      "pnpm --filter @blobbus/dashboard test:jobs-browser",
+      "pnpm test:backup:postgres",
+      "python3 -B -m unittest discover -s apps/benchmark-runner/analysis (11 tests)"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "profile": "local-full",
+  "mode": "local-electra",
+  "chainId": "4311928",
+  "genesisHash": "0xa8ecd8ca42f207184ef08dcff8e4d736f3620c47f528e06423cd0ba304c86350",
+  "registry": "0x7e27d8e45b13fda2120d9adc636dd47a7d9b2184",
+  "deploymentTx": "0xa755f6c20df136bf17a7fdced20ae58cbd7e8df9f6b77391dd544a30115dee07",
+  "deploymentBlock": "2",
+  "deploymentBlockHash": "0xaefcf57dc268ac97a64db6d30e720581b1bfe308ea129e6a0b763c2602e33408",
+  "runtimeBytecodeHash": "0xe4b954edae23f447c026927ad25358c24e3c49e5e75dcad6e667204f7b9b18ea",
+  "deploymentSha256": "b4026fbb7b05b26a006d3c618cf2bd653d69dc849c819eced0a6dbc2b2c6a1e4",
+  "applicationSha256": "d9756f21a9992c8350f99dba3021d7953345ed3c4b3a35f1e9714ae66518918b",
+  "configSha256": "c69d91167162438c569c8e2d691d79b859c10360d9aad9c7b86e842a14cc1ea6",
+  "verifiedExit": 0,
+  "changedRuntimeExit": 6,
+  "changedRuntimeCode": "CHAIN_VERIFICATION_FAILED"
+}

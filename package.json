@@ -26,7 +26,8 @@
     "db:migrate": "pnpm --silent --filter @blobbus/db run build && node packages/ops/src/migrate.ts",
     "infra:up": "node packages/ops/src/compose.ts up",
     "infra:down": "node packages/ops/src/compose.ts down",
-    "test:infra": "node --test packages/ops/test/compose.integration.mjs"
+    "test:infra": "node --test packages/ops/test/compose.integration.mjs",
+    "test:profile:devnet": "pnpm --silent --filter @blobbus/chain run build && node packages/ops/test/qualify-deployment.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

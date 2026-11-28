@@ -123,11 +123,13 @@ export async function run(
   const requestId = randomUUID()
   let status: Exit
   let data: Record<string, unknown>
+  let profile: string | undefined
   try {
     const loaded = loadProfile(process.argv.slice(2))
+    profile = loaded.config.profile
     const outcome = await operation(loaded)
     status = outcome.status
-    data = { profile: loaded.config.profile, ...outcome.data }
+    data = outcome.data
   } catch (error) {
     status = error instanceof Failure ? error.status : 4
     data = {
@@ -139,6 +141,7 @@ export async function run(
     operationId: command,
     requestId,
     retryable: status === 4,
+    profile,
     ...data,
   }
   process.stdout.write(

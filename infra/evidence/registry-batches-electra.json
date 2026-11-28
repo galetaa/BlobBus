@@ -1,0 +1,135 @@
+{
+  "ticket": "BB-024",
+  "activeFork": "electra",
+  "genesis": "0xb965a17a77f0838a0d5da777e61ce4323c90e1c38a16752de9cd2a679c50a841",
+  "registry": "0xeeccaba4eade1e830b495b527e37dfafcad4403a",
+  "chainId": "4311928",
+  "deploymentTx": "0xff4ef1dfaf2f794e835f0d7e85ea1703ca58083d8ef494701fe40af6aeb1b46c",
+  "batchHash": "0xfead47f4400563985921300c3237491dd25010b60f6eeb27fd3ae15d87fa191a",
+  "byteLength": 928,
+  "eventId": "0xff2e820bef029347dcd01940e125c54e8357568d20cb36f4a5c38c22ce8a1885",
+  "steps": [
+    {
+      "transport": "CALLDATA",
+      "nonce": 1,
+      "hash": "0xf56f0dc815d4d0eba6f8fcdd14ceb6e7efbe355b0d9a11a651dcfac2e17694b3",
+      "head": "0x31aa68737abef03a86aa021d42d87b43ea1f170551e80c8f9b19d6a8485aebdd",
+      "blockNumber": "24",
+      "state": "INCLUDED",
+      "gasUsed": "44370",
+      "effectiveGasPrice": "1040875291",
+      "blobGasUsed": "0",
+      "blobGasPrice": "0",
+      "provisionalActualWei": "46183636661670",
+      "upperWei": "268495000000000",
+      "estimate": {
+        "head": {
+          "number": "23",
+          "hash": "0xfc80a8fb2c653f70f20c769b11c47f9e333d622cddbbb4d761791c75afcd5ba0",
+          "gasLimit": "30681081",
+          "baseFeePerGas": "46714618"
+        },
+        "batchHash": "0xfead47f4400563985921300c3237491dd25010b60f6eeb27fd3ae15d87fa191a",
+        "calldata": {
+          "gasEstimate": "44749",
+          "gasLimit": "53699"
+        },
+        "blob": {
+          "gasEstimate": "26461",
+          "gasLimit": "31754"
+        },
+        "balance": "9999857657247055905",
+        "quote": {
+          "executionPrice": "1046714618",
+          "maxFeePerGas": "5000000000",
+          "blobBaseFee": "1",
+          "maxFeePerBlobGas": "1000000000",
+          "blobGasPerBlob": "131072",
+          "networkGasCap": "1000000"
+        },
+        "prices": {
+          "calldata": {
+            "feasible": true,
+            "transport": "CALLDATA",
+            "estimatedWei": "46839432440882",
+            "upperWei": "268495000000000"
+          },
+          "blob": {
+            "feasible": true,
+            "transport": "BLOB",
+            "estimatedWei": "27697115637970",
+            "upperWei": "289842000000000"
+          },
+          "selected": {
+            "feasible": true,
+            "transport": "BLOB",
+            "estimatedWei": "27697115637970",
+            "upperWei": "289842000000000"
+          }
+        }
+      }
+    },
+    {
+      "transport": "BLOB",
+      "nonce": 2,
+      "hash": "0x79019aee71f8c311cea29454c036a725fdb110c283bb4e1058dcb147ef4837c6",
+      "head": "0x8b66fa7a99f49dc4dfe6495136f9746ceda03a307f6de570f837bd43add18e12",
+      "blockNumber": "25",
+      "state": "INCLUDED",
+      "gasUsed": "26118",
+      "effectiveGasPrice": "1035780644",
+      "blobGasUsed": "131072",
+      "blobGasPrice": "1",
+      "provisionalActualWei": "27052518991064",
+      "upperWei": "289842000000000",
+      "estimate": {
+        "head": {
+          "number": "24",
+          "hash": "0x31aa68737abef03a86aa021d42d87b43ea1f170551e80c8f9b19d6a8485aebdd",
+          "gasLimit": "30711041",
+          "baseFeePerGas": "40875291"
+        },
+        "batchHash": "0xfead47f4400563985921300c3237491dd25010b60f6eeb27fd3ae15d87fa191a",
+        "calldata": {
+          "gasEstimate": "44749",
+          "gasLimit": "53699"
+        },
+        "blob": {
+          "gasEstimate": "26461",
+          "gasLimit": "31754"
+        },
+        "balance": "9999811473610394235",
+        "quote": {
+          "executionPrice": "1040875291",
+          "maxFeePerGas": "5000000000",
+          "blobBaseFee": "1",
+          "maxFeePerBlobGas": "1000000000",
+          "blobGasPerBlob": "131072",
+          "networkGasCap": "1000000"
+        },
+        "prices": {
+          "calldata": {
+            "feasible": true,
+            "transport": "CALLDATA",
+            "estimatedWei": "46578128396959",
+            "upperWei": "268495000000000"
+          },
+          "blob": {
+            "feasible": true,
+            "transport": "BLOB",
+            "estimatedWei": "27542601206223",
+            "upperWei": "289842000000000"
+          },
+          "selected": {
+            "feasible": true,
+            "transport": "BLOB",
+            "estimatedWei": "27542601206223",
+            "upperWei": "289842000000000"
+          }
+        }
+      },
+      "slot": "25",
+      "versionedHash": "0x011672c8b2a1a31f98845762c34c56423e1fe70ecaae5669b8d5b73af670b5d5"
+    }
+  ]
+}

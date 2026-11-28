@@ -1,4 +1,4 @@
-import { numberToHex, type Hex } from 'viem'
+import { BaseError, RpcRequestError, numberToHex, type Hex } from 'viem'
 import { address, bytes32, uint256, type Address } from '@blobbus/protocol'
 import { priceTransports, type Funds, type GasEstimate } from './cost.js'
 import {
@@ -68,7 +68,19 @@ export async function estimateRegistryBatch(
     try {
       raw = await rpc('eth_estimateGas', [tx, at])
     } catch (error) {
-      if (error instanceof EstimateRejected) return null
+      const rejection =
+        error instanceof BaseError
+          ? error.walk((cause) => cause instanceof RpcRequestError)
+          : undefined
+      if (
+        rejection instanceof RpcRequestError &&
+        (rejection.code === 3 ||
+          (rejection.code === -32000 &&
+            /^(execution reverted|gas required exceeds allowance|intrinsic gas too low)(?:$|[: (])/i.test(
+              rejection.details,
+            )))
+      )
+        return null
       throw error
     }
     const gasEstimate = quantity.parse(raw)
@@ -112,7 +124,6 @@ export async function estimateRegistryBatch(
     prices: priceTransports(quote, { ...budget, balance }, calldata, blob),
   }
 }
-export class EstimateRejected extends Error {}
 export async function quoteIsFresh(
   rpc: CallRpc,
   source: { number: bigint; hash: Hex },

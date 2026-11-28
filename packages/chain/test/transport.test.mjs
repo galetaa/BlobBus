@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import { privateKeyToAccount } from 'viem/accounts'
 import {
+  RpcRequestError,
   decodeFunctionData,
   keccak256,
   parseTransaction,
@@ -19,6 +20,7 @@ import {
   publicationAbi,
   signRegistryTransaction,
   priceTransports,
+  estimateRegistryBatch,
   quoteIsFresh,
 } from '../dist/index.js'
 
@@ -44,6 +46,66 @@ test('One verified batch binds both Registry calls, KZG material, typed tx hash 
   assert.throws(
     () => registryCall(batch, 'BLOB', { ...material }),
     /SIDECAR_BATCH_MISMATCH/,
+  )
+  const canonical = {
+    number: '0x1',
+    hash: '0x' + 'ab'.repeat(32),
+    gasLimit: '0xfffff',
+    baseFeePerGas: '0x5',
+  }
+  const rpc = async (method, params) => {
+    if (method === 'eth_estimateGas') {
+      if (params[0].type === '0x3')
+        throw new RpcRequestError({
+          body: {},
+          url: 'http://localhost',
+          error: { code: 3, message: 'execution reverted' },
+        })
+      return '0x7700'
+    }
+    return {
+      eth_blockNumber: '0x1',
+      eth_getBlockByNumber: canonical,
+      eth_chainId: '0x7a69',
+      eth_getBalance: '0xffffffffffff',
+      eth_feeHistory: { oldestBlock: '0x1', baseFeePerBlobGas: ['0x1', '0x2'] },
+    }[method]
+  }
+  const policy = {
+    maxFeePerGas: 15n,
+    maxPriorityFeePerGas: 1n,
+    maxFeePerBlobGas: 15n,
+    maxGasLimit: 100000n,
+    gasMarginBps: 10000n,
+  }
+  const funds = {
+    totalBudget: 10n ** 18n,
+    activeUpperReservations: 0n,
+    finalizedDebits: 0n,
+  }
+  const estimated = await estimateRegistryBatch(
+    rpc,
+    batch,
+    material,
+    payer.address.toLowerCase(),
+    policy,
+    funds,
+  )
+  assert.equal(estimated.prices.blob.reason, 'ESTIMATE_UNAVAILABLE')
+  assert.equal(estimated.prices.selected.transport, 'CALLDATA')
+  await assert.rejects(
+    estimateRegistryBatch(
+      async (method, params) => {
+        if (method === 'eth_estimateGas') throw Error('RPC timeout')
+        return rpc(method, params)
+      },
+      batch,
+      material,
+      payer.address.toLowerCase(),
+      policy,
+      funds,
+    ),
+    /RPC timeout/,
   )
   for (const transport of ['BLOB', 'CALLDATA']) {
     const call = registryCall(batch, transport, material)

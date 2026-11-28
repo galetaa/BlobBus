@@ -26,6 +26,10 @@ import {
   expectedProjection,
   projectionDigest,
 } from '../../demo-producer/test/a2-fixture.mjs'
+const isJob = process.env.BB_QUALIFY_SCENARIO === 'JOB'
+const expectedEvents = isJob ? 1 : 60
+const laneCount = isJob ? 1 : 6
+const tip = isJob ? '1' : '10'
 const run = promisify(execFile)
 const relative = (name) => fileURLToPath(new URL(name, import.meta.url))
 const read = (path) => readFileSync(path, 'utf8')
@@ -115,9 +119,10 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     const {
       rows: [state],
     } = await reader.query(
-      'SELECT count(*) n FROM reader.lane_projections WHERE finalized_sequence=10',
+      'SELECT count(*) n FROM reader.lane_projections WHERE finalized_sequence=$1',
+      [tip],
     )
-    if (Number(state.n) === 6) break
+    if (Number(state.n) === laneCount) break
     if (result.scan.state === 'IDLE' && !result.projection) await sleep(2000)
   }
   await migrateStore(owner, 'control')
@@ -206,7 +211,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     const localCount = db
       .prepare("SELECT count(*) n FROM ack_outbox WHERE state='ACKNOWLEDGED'")
       .get().n
-    if (localCount === 60 && confirmedRetry) break
+    if (localCount === expectedEvents && confirmedRetry) break
     if (!step.received) await sleep(200)
   }
   assert(
@@ -217,7 +222,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     .prepare('SELECT ' + businessColumns + ' FROM jobs ORDER BY job_id')
     .all()
     .map(Object.values)
-  assert.deepEqual(jobs, expectedProjection())
+  if (!isJob) assert.deepEqual(jobs, expectedProjection())
   const normalized = db
     .prepare(
       'SELECT lower(hex(event_id)) event_id,lane_id,sequence,local_commit_id FROM inbox ORDER BY lane_id,sequence_sort',
@@ -234,7 +239,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
       AND o.record_result='VALID' AND o.authentic_authorized ORDER BY l.lane_id,e.sequence`,
     [ctx, sub],
   )
-  assert.equal(events.length, 60)
+  assert.equal(events.length, expectedEvents)
   assert.deepEqual(
     JSON.parse(JSON.stringify(normalized)),
     events.map(({ event_id, lane_id, sequence, local_commit_id }) => ({
@@ -248,24 +253,63 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     "SELECT '0x'||encode(l.lane_id,'hex') lane_id,u.last_acked_sequence sequence,encode(u.last_acked_event_id,'hex') tip FROM reader.subscription_lane_cursors u JOIN reader.lanes l ON l.id=u.lane_pk WHERE u.subscription_id=$1 ORDER BY l.lane_id",
     [sub],
   )
-  assert.equal(cursors.length, 6)
+  assert.equal(cursors.length, laneCount)
   for (const c of cursors) {
-    assert.equal(c.sequence, '10')
+    assert.equal(c.sequence, tip)
     assert(
       normalized.some(
         (row) =>
           row.lane_id === c.lane_id &&
-          row.sequence === '10' &&
+          row.sequence === tip &&
           row.event_id === c.tip,
       ),
     )
   }
   assert.equal(
     db
-      .prepare("SELECT count(*) n FROM local_cursors WHERE last_sequence='10'")
-      .get().n,
-    6,
+      .prepare('SELECT count(*) n FROM local_cursors WHERE last_sequence=?')
+      .get(tip).n,
+    laneCount,
   )
+  if (isJob) {
+    const origin = JSON.parse(read(join(net, 'ui-draft.json')))
+    assert.equal(origin.manifestDigest, manifest.BB_APP_MANIFEST_SHA256)
+    assert.equal('0x' + events[0].event_id, origin.eventId)
+    assert.equal(lost, events[0].delivery_id)
+    assert.deepEqual(jobs, [
+      [
+        origin.jobId,
+        origin.executorId,
+        'CREATED',
+        origin.taskDigest,
+        origin.requestedUnits,
+        null,
+        null,
+        null,
+        null,
+        null,
+      ],
+    ])
+    writeFileSync(
+      join(net, 'consumer-job.json'),
+      JSON.stringify(
+        {
+          genesis: JSON.parse(read(deployment)).genesisHash,
+          registry: JSON.parse(read(deployment)).registryAddress,
+          subscriptionId: sub,
+          origin,
+          events,
+          cursors,
+          jobs,
+          recoveredAck: lost,
+          consumerProcessCount: processes,
+        },
+        null,
+        2,
+      ) + '\n',
+    )
+    return
+  }
   const { rows: publications } = await reader.query(
     `SELECT p.transport,encode(p.tx_hash,'hex') tx_hash,encode(p.block_hash,'hex') block_hash,
     b.number,encode(pc.batch_hash,'hex') batch_hash,octet_length(pc.retained_blob) blob_bytes,octet_length(pc.retained_bytes) batch_bytes,

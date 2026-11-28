@@ -42,6 +42,7 @@ import { ApiKeyAuth } from '../dist/auth.js'
 const run = promisify(execFile)
 const a3 = process.env.BB_QUALIFY_SCENARIO === 'A3'
 const a2 = a3 || process.env.BB_QUALIFY_SCENARIO === 'A2'
+const browserDraft = process.env.BB_QUALIFY_SCENARIO === 'JOB'
 const dir = process.env.BB_DEVNET_DIR
 const path = (name) => join(dir, name)
 const write = (name, data) => {
@@ -175,7 +176,17 @@ async function main() {
         requestedUnitsLimit: 1000000000n,
       })
       for (const { cmd, created } of commands) {
-        ids.push(local.append(cmd, () => created))
+        if (browserDraft) {
+          const browser = read('ui-draft.json')
+          assert.equal(browser.manifestDigest, manifest.digest)
+          const draft = sqlite
+            .prepare(
+              "SELECT lower(hex(published_event_id)) AS event_id FROM job_drafts WHERE draft_id=? AND state='PUBLISHED'",
+            )
+            .get(browser.draftId)
+          assert.equal('0x' + draft.event_id, browser.eventId)
+          ids.push(browser.eventId)
+        } else ids.push(local.append(cmd, () => created))
         await local.signPending(cmd.producer, (hash) =>
           a2 ? signFixture(cmd.producer, hash) : signer.sign({ hash }),
         )

@@ -1,3 +1,4 @@
+import { formatApiKey } from '@blobbus/config/api-key'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
@@ -266,8 +267,7 @@ test('Late 3/1/2 positions, competing occurrences, finality, orphan and alternat
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              authorization:
-                'Bearer ' + principal + '.' + secret.toString('hex'),
+              authorization: 'Bearer ' + formatApiKey(principal, secret),
             },
             body: JSON.stringify(body),
           },

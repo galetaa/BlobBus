@@ -1,3 +1,4 @@
+import { formatApiKey } from '@blobbus/config/api-key'
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
@@ -149,7 +150,7 @@ async function main() {
     const endpoint = await api.listen({ host: '127.0.0.1', port: 0 })
     const client = new PublisherClient(
       endpoint,
-      identity.key + '.' + identity.secret,
+      formatApiKey(identity.key, Buffer.from(identity.secret, 'hex')),
       manifest,
     )
     const ids = []

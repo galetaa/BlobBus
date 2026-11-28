@@ -1,3 +1,4 @@
+import { clientApiKey } from '@blobbus/config/api-key'
 import { z } from 'zod'
 import { address, bytes32, uint64, hashPayload } from '@blobbus/protocol'
 import {
@@ -101,7 +102,7 @@ export class ReaderClient {
     readonly transport: typeof fetch = fetch,
   ) {
     this.#origin = serviceOrigin(origin, bearer, timeoutMs)
-    this.#bearer = bearer
+    this.#bearer = clientApiKey(bearer)
     z.uuid().parse(subscriptionId)
   }
   private async post(

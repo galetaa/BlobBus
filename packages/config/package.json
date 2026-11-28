@@ -15,6 +15,10 @@
     "./job-drafts": {
       "types": "./dist/job-drafts.d.ts",
       "import": "./dist/job-drafts.js"
+    },
+    "./api-key": {
+      "types": "./dist/api-key.d.ts",
+      "import": "./dist/api-key.js"
     }
   },
   "scripts": {

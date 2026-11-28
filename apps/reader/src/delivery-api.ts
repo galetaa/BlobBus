@@ -1,4 +1,5 @@
-import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
+import { parseApiBearer } from '@blobbus/config/api-key'
+import { randomUUID, timingSafeEqual } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { performance } from 'node:perf_hooks'
 import Fastify from 'fastify'
@@ -21,19 +22,16 @@ async function authorize(
   sub: string,
 ) {
   if (!bearer) throw new Error('AUTHENTICATION_REQUIRED')
-  const key = /^Bearer ([0-9a-f-]{36})\.([0-9a-f]{64})$/.exec(bearer)
-  if (!key || !z.uuid().safeParse(key[1]).success)
-    throw new Error('INVALID_API_KEY')
-  const digest = createHash('sha256')
-    .update(Buffer.from(key[2]!, 'hex'))
-    .digest()
+  const key = parseApiBearer(bearer)
+  if (!key) throw new Error('INVALID_API_KEY')
+  const { id, digest } = key
   const {
     rows: [row],
   } = await pool.query(
     `SELECT k.secret_digest,(SELECT count(*)=2 FROM control.delivery_grants g
     WHERE g.principal_id=k.key_id AND g.app_id=$2 AND g.subscription_id=$3 AND g.action IN ('deliveries:consume','payload:read')) allowed
     FROM control.active_intake_keys k WHERE k.key_id=$1`,
-    [key[1], dbBytes(appId), sub],
+    [id, dbBytes(appId), sub],
   )
   if (!timingSafeEqual(digest, row?.secret_digest ?? Buffer.alloc(32)) || !row)
     throw new Error('INVALID_API_KEY')
@@ -108,17 +106,15 @@ export function deliveryServer(
       code = 'REQUEST_TOO_LARGE'
     const status = statusCodes[code] ?? 503
     if (status === 503) reply.header('Retry-After', '1')
-    return reply
-      .code(status)
-      .send({
-        error: {
-          code,
-          message: code,
-          requestId: req.id,
-          retryable: status === 503,
-          details: {},
-        },
-      })
+    return reply.code(status).send({
+      error: {
+        code,
+        message: code,
+        requestId: req.id,
+        retryable: status === 503,
+        details: {},
+      },
+    })
   })
   const path = '/v1/subscriptions/:subscriptionId/deliveries'
   const subscription = z.strictObject({ subscriptionId: z.uuid() })

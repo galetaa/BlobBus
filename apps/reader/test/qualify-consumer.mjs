@@ -1,3 +1,4 @@
+import { formatApiKey } from '@blobbus/config/api-key'
 // Run in a fresh PostgreSQL instance created by packages/db/test/postgres.sh.
 // Only the orchestrator receives the devnet path. Each service gets its own allowlisted environment.
 import test from 'node:test'
@@ -186,10 +187,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     BB_SUBSCRIPTION_ID: sub,
     BB_CONSUMER_ID: randomUUID(),
     BB_CONSUMER_CAPACITY: '6',
-    BB_CONSUMER_API_KEY_FILE: file(
-      'bearer',
-      key + '.' + secret.toString('hex'),
-    ),
+    BB_CONSUMER_API_KEY_FILE: file('bearer', formatApiKey(key, secret)),
     BB_READER_ORIGIN_FILE: file(
       'reader-origin',
       'http://127.0.0.1:' + proxy.address().port,

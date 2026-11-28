@@ -1,9 +1,10 @@
+import { formatApiKey } from '@blobbus/config/api-key'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import process from 'node:process'
 import { Buffer } from 'node:buffer'
 import { spawnSync } from 'node:child_process'
-import { randomBytes } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdtempSync, rmSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -163,7 +164,7 @@ test('Consumer runner rejects invalid deliveries, waits for commit before ACK an
     new globalThis.Response(JSON.stringify(body), { status })
   const reader = new ReaderClient(
     'http://127.0.0.1',
-    'test',
+    formatApiKey(randomUUID(), randomBytes(32)),
     sub,
     1000,
     async (url, opts) => {

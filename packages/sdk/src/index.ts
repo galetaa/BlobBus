@@ -1,3 +1,4 @@
+import { clientApiKey } from '@blobbus/config/api-key'
 import { readJson, BodyReadFailure, serviceOrigin } from './transport.js'
 import { z } from 'zod'
 import {
@@ -83,7 +84,7 @@ export class PublisherClient {
     readonly transport: typeof fetch = fetch,
   ) {
     this.#origin = serviceOrigin(origin, bearer, timeoutMs)
-    this.#bearer = bearer
+    this.#bearer = clientApiKey(bearer)
   }
   private async request(path: string, init: RequestInit, signal?: AbortSignal) {
     if (this.#halted)

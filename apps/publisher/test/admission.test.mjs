@@ -1,3 +1,4 @@
+import { formatApiKey } from '@blobbus/config/api-key'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
@@ -242,7 +243,7 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
     "INSERT INTO control.principal_grants VALUES($1,$2,'events:publish',$3,$4,$5)",
     grant,
   )
-  const bearer = key + '.' + secret.toString('hex')
+  const bearer = formatApiKey(key, secret)
   const directory = mkdtempSync(join(tmpdir(), 'bb-http-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const path = join(directory, 'db')

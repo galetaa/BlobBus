@@ -1,4 +1,5 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
+import { parseApiBearer } from '@blobbus/config/api-key'
+import { timingSafeEqual } from 'node:crypto'
 import type { Pool } from 'pg'
 import type { PublishEventRequest } from '@blobbus/config'
 import { IntakeError } from './admission.js'
@@ -16,19 +17,13 @@ export class ApiKeyAuth {
       ? 'events:publish'
       : 'protocol',
   ): Promise<string> {
-    const match =
-      /^Bearer ([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.([0-9a-f]{64})$/.exec(
-        bearer ?? '',
-      )
-    if (!match)
+    const keyData = parseApiBearer(bearer)
+    if (!keyData)
       throw new IntakeError(
         401,
         bearer ? 'INVALID_API_KEY' : 'AUTHENTICATION_REQUIRED',
       )
-    const id = match[1]!,
-      digest = createHash('sha256')
-        .update(Buffer.from(match[2]!, 'hex'))
-        .digest()
+    const { id, digest } = keyData
     // The auth pool can read only active key verifiers and grants. Re-evaluate
     // the active view and the grant together on every request.
     const {

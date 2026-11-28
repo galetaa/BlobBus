@@ -1,0 +1,75 @@
+{
+  "chainId": "4311928",
+  "genesisHash": "0x8c62b098db052b1c7eeea347287d01a744432a19b0bae7e4778cea724ba32497",
+  "registry": "0xe8dc43cec6a6b0c082abbf45db4de08c058766f3",
+  "deploymentTx": "0xe83b9fc318eb54a4ad67fe7720880e67ed43b16b6126249344ac35d3bdcc3225",
+  "firstScanBlock": "2",
+  "scanBlock": "129",
+  "services": [
+    "publisher",
+    "reader",
+    "reader-worker",
+    "publisher-sender",
+    "demo-producer",
+    "outbox-dispatch",
+    "event-signer",
+    "demo-consumer",
+    "dashboard"
+  ],
+  "contextIdsPreserved": true,
+  "ownerSessionPreserved": true,
+  "draftPreserved": true,
+  "publication": {
+    "eventId": "0x3a083828bc2fcfad73103749666adc804f793105d97aa4f729fa8d39d055ba12",
+    "outboxState": "ADMITTED",
+    "admission": {
+      "state": "QUEUED",
+      "accepted_at": "2026-11-28T11:00:14.839Z",
+      "deadline_at": "2026-11-28T11:01:14.839Z",
+      "policy_version": 1,
+      "signature_bytes": 65,
+      "crypto_result": "VALID"
+    },
+    "occurrence": {
+      "publicationId": "e19ce8a4-87ab-4d0f-85eb-74ef0c6ab649",
+      "recordIndex": 0,
+      "transport": "BLOB",
+      "transactionHash": "0xe075bd38b3ae72663d15d42d560e8aaf11e8f18b7ea5b6664a490207e56c1f7d",
+      "blockHash": "0x8cdaba0d5f31bab88c4c31a7c1253f800a14fa90addbcc3bd61f67c76481f721",
+      "blockNumber": "10",
+      "logIndex": 0,
+      "chainState": "FINALIZED",
+      "availability": "AVAILABLE",
+      "publisher": "0x76ad8d31f6032c1621daeeb813c2faeb668890cf",
+      "observedAt": "2026-11-28T11:00:26.081Z",
+      "finalizedAt": "2026-11-28T11:12:13.001Z",
+      "finalityAnchor": {
+        "blockHash": "0x018cd043050fc16cf2e9e61ce3a76c6ba2eda5a17f17a57a44018a43e1c89f90",
+        "blockNumber": "64",
+        "sourceId": "local-electra"
+      }
+    },
+    "consumer": {
+      "eventId": "0x3a083828bc2fcfad73103749666adc804f793105d97aa4f729fa8d39d055ba12",
+      "localCommitId": "25c96e34-a81a-4056-a1a4-ca1fdac979d5",
+      "localCursor": "1",
+      "jobState": "CREATED",
+      "ackState": "ACKNOWLEDGED",
+      "remoteCursor": "1"
+    },
+    "settlement": {
+      "eventId": "0x3a083828bc2fcfad73103749666adc804f793105d97aa4f729fa8d39d055ba12",
+      "transactionHash": "0xe075bd38b3ae72663d15d42d560e8aaf11e8f18b7ea5b6664a490207e56c1f7d",
+      "state": "SETTLED",
+      "resolution": "FINAL_SUCCESS",
+      "budgetWei": "10000000000000000",
+      "reservedWei": "0",
+      "executionWei": "33041459341350",
+      "blobWei": "131072",
+      "finalizedWei": "33041459472422"
+    }
+  },
+  "readerReady": 200,
+  "missingEventViaBff": 404,
+  "configSha256": "ae21924656ac2e9d0e6ae847ee17189ea9639a7c3f968725e99fe07fe56299c9"
+}

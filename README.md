@@ -28,6 +28,8 @@ pnpm config:validate -- --profile local-demo --json
 
 Для запуска панели с локальной SQLite и учётными записями из PostgreSQL предусмотрена команда `pnpm dev`. Первый вход и выбор HTTPS или loopback HTTP описаны в [руководстве по локальной панели](infra/profiles/README.md#локальная-панель).
 
+Для сквозной проверки в новой частной Electra используйте `pnpm test:dev:electra`. Команда разворачивает Registry, запускает приложения и прослеживает одно задание от публикации до финальной квитанции, изменения в SQLite consumer и ACK. [Подготовка стенда](infra/m0/README.md#прогон-приложений-на-новом-genesis) · [Результат и расходы в wei](infra/evidence/local-finalized-delivery.json)
+
 1. [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) — единый документ для последовательного чтения.
 2. [AGENTS.md](AGENTS.md) — инструкция разработчикам и coding agents по всему проекту.
 3. [CHANGELOG.md](CHANGELOG.md) — что изменено при адаптации, какие свойства сохранены.

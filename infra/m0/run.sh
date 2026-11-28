@@ -4,10 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [[ $# == 0 ]]; then
   run_dir=$(node prepare-devnet.mts)
-elif [[ $# == 1 && $1 == --applications ]]; then
+elif [[ $# == 1 && ( $1 == --applications || $1 == --sender-recovery ) ]]; then
   run_dir=$(node prepare-devnet.mts --second-publisher)
 else
-  echo "Usage: run.sh [--applications]" >&2
+  echo "Usage: run.sh [--applications|--sender-recovery]" >&2
   exit 2
 fi
 enclave=$(basename "$run_dir" | tr '[:upper:]' '[:lower:]')
@@ -40,7 +40,7 @@ if (( n == 90 )); then
   echo "Timed out waiting for an Electra execution payload" >&2
   exit 1
 fi
-if [[ ${1:-} == --applications ]]; then
+if [[ $# == 1 ]]; then
   export BB_DEVNET_DIR="$run_dir"
   BB_GENESIS_HASH=$(curl -fsS --max-time 8 -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"eth_getBlockByNumber","params":["0x0",false]}' "$M0_EL" | jq -er '.result.hash')
   export BB_GENESIS_HASH
@@ -58,7 +58,7 @@ if [[ ${1:-} == --applications ]]; then
   printf '%s' "$M0_EL" >"$BB_EL_URL_FILE"
   printf '%s' "$M0_CL" >"$BB_CL_URL_FILE"
   export BB_TEST_LOCAL_ELECTRA_RESULT="$run_dir/application.json"
-  node ../../packages/ops/test/qualify-deployment.mjs --applications >"$run_dir/result.tmp"
+  node ../../packages/ops/test/qualify-deployment.mjs "$1" >"$run_dir/result.tmp"
   echo "Application evidence: $BB_TEST_LOCAL_ELECTRA_RESULT"
 else
   node qualify.mts >"$run_dir/result.tmp"

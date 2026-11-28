@@ -21,6 +21,7 @@ const versions = {
     'publisher/009_scheduler_credit.sql',
     'publisher/010_lane_queue_heads.sql',
     'publisher/011_scheduler_waits.sql',
+    'publisher/012_recovery_observations.sql',
   ],
   reader: [
     'common/001_types.sql',
@@ -147,11 +148,18 @@ export async function migrateStore(
     client.release(discard)
   }
 }
-export async function verifyStore(pool: Pool, store: StoreName) {
+export async function verifyStore(
+  pool: Pool,
+  store: StoreName,
+  through?: number,
+) {
   const files = migrations(store)
   const client = await pool.connect()
   try {
-    if ((await checkedVersion(client, store, files)) !== files.length)
+    const expected = through ?? files.length
+    if (!Number.isInteger(expected) || expected < 1 || expected > files.length)
+      throw new RangeError('Unknown migration version')
+    if ((await checkedVersion(client, store, files)) !== expected)
       throw new Error('MIGRATION_REQUIRED')
   } finally {
     client.release()

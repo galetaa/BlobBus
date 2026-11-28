@@ -20,10 +20,10 @@ import {
   discoverWeightedPlan,
   loadQueuePlan,
 } from './queue-plan.js'
-import { accountNonces } from './chain-observation.js'
+import { accountNonces, minedAccountNonce } from './chain-observation.js'
 import { broadcast } from './broadcast.js'
 import { cancelPrepared, reconcileFamily } from './reconciliation.js'
-import type { SenderLease } from './sender-account.js'
+import { checkRestoredNonce, type SenderLease } from './sender-account.js'
 
 export interface WorkerNetwork {
   fairWeights?: Readonly<Record<string, number>>
@@ -46,6 +46,8 @@ export async function dispatchTick(
   const { db, contextId: ctx } = store
   const { rpc, fees, payer, sign } = network
   await network.checkDeployment()
+  const minedNonce = await minedAccountNonce(rpc, payer)
+  const halt = await checkRestoredNonce(db, lease, payer, minedNonce)
   const { rows: families } = await db.query(
     `SELECT f.id,f.context_id,f.resolution FROM publisher.nonce_families f
     WHERE f.signer_account_id=$1 AND f.resolution IN ('OPEN','MINED_SUCCESS','MINED_REVERT') ORDER BY f.account_nonce`,
@@ -63,6 +65,7 @@ export async function dispatchTick(
       return { state: check.state, familyId: family.id }
     if (check.state.startsWith('MINED_') || check.state.startsWith('FINAL_'))
       continue
+    if (halt) continue
     if (family.context_id !== ctx) return { state: 'SENDER_BUSY' }
     if (check.state === 'PREPARED' && check.canSend) {
       try {
@@ -105,6 +108,7 @@ export async function dispatchTick(
     }
     return { state: check.state, familyId: family.id }
   }
+  if (halt) return { state: halt }
   const now = new Date()
   const fair = network.fairWeights
     ? await discoverWeightedPlan(db, ctx, now, network.fairWeights)

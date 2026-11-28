@@ -42,6 +42,13 @@ export interface CanonicalReceipt {
   actualWei: bigint
   finalized: boolean
 }
+export async function minedAccountNonce(
+  rpc: CallRpc,
+  payer: Address,
+  block: string = 'latest',
+) {
+  return quantity.parse(await rpc('eth_getTransactionCount', [payer, block]))
+}
 export async function accountNonces(rpc: CallRpc, payer: Address) {
   const [latest, pending] = await Promise.all(
     ['latest', 'pending'].map((tag) =>

@@ -93,3 +93,25 @@ export async function guardedAccount(c: PoolClient, lease: SenderLease) {
   if (!account) throw new Error('LEASE_LOST')
   return account
 }
+
+// next_nonce is the first position outside all locally reserved families.
+// An observed mined nonce beyond it must survive restart as a durable halt.
+export async function checkRestoredNonce(
+  db: Pool,
+  lease: SenderLease,
+  payer: Address,
+  latest: bigint,
+) {
+  return inTransaction(db, async (c) => {
+    const a = await guardedAccount(c, lease)
+    if (!dbBytes(payer).equals(a.address))
+      throw new Error('SENDER_CONFIGURATION_MISMATCH')
+    if (a.paused_reason) return String(a.paused_reason)
+    if (latest <= BigInt(a.next_nonce)) return null
+    await c.query(
+      "UPDATE publisher.signer_accounts SET paused_reason='UNEXPECTED_NONCE_CONSUMED' WHERE id=$1",
+      [a.id],
+    )
+    return 'UNEXPECTED_NONCE_CONSUMED'
+  })
+}

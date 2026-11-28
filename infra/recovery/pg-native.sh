@@ -77,7 +77,8 @@ CONF
 "${target_env[@]}" "$bin/createdb" -w --template=template0 --owner=bb_migrator bb_drill
 target_env+=(PGDATABASE=bb_drill)
 "${target_env[@]}" "$bin/pg_restore" -w --exit-on-error --single-transaction --no-owner --role=bb_migrator -d bb_drill "$dump_dir/store.dump"
-"${target_env[@]}" node "$script_dir/../../packages/ops/src/verify-restored-pg.mjs"
+migration_required=$("${target_env[@]}" node "$script_dir/../../packages/ops/src/verify-restored-pg.mjs")
+[[ $migration_required == true || $migration_required == false ]]
 "${target_env[@]}" "${sql[@]}" -f "$script_dir/pg-identity.sql" >/dev/null
 actual=$(fingerprint '' "${target_env[@]}")
 stop_cluster
@@ -90,4 +91,4 @@ host all all 0.0.0.0/0 reject
 host all all ::0/0 reject
 HBA
 rm -- "$stage/postgres.log"
-printf '{"logicalSha256":"%s"}\n' "$actual"
+printf '{"logicalSha256":"%s","publisherMigrationRequired":%s}\n' "$actual" "$migration_required"

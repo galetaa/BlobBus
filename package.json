@@ -32,6 +32,7 @@
     "test:profile:devnet": "pnpm --silent --filter @blobbus/chain run build && node packages/ops/test/qualify-deployment.mjs",
     "dev": "pnpm --silent --filter '@blobbus/dashboard...' --filter '@blobbus/demo-producer...' --filter '@blobbus/demo-consumer...' --filter '@blobbus/publisher...' --filter '@blobbus/reader...' run build >&2 && node packages/ops/src/dev.ts serve",
     "owner:bootstrap": "pnpm --silent --filter @blobbus/chain run build && pnpm --silent --filter @blobbus/dashboard exec tsc -b && node packages/ops/src/dev.ts bootstrap-owner",
+    "test:dr:electra": "bash infra/m0/run.sh --sender-recovery",
     "test:dev:electra": "bash infra/m0/run.sh --applications",
     "test:dev": "node --test packages/ops/test/dev.integration.mjs",
     "drill:postgres": "pnpm --silent --filter '@blobbus/db...' run build >&2 && node packages/ops/src/recovery-cli.ts postgres drill",

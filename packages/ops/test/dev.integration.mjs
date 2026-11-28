@@ -300,6 +300,7 @@ test(
     assert.equal(response.status, 201)
     const receipt = await response.json()
     const draftUrl = origin + '/bff/v1/jobs/drafts/' + receipt.draftId
+    let earlyBackup
     let publication, browserEvidence
     async function admission(contextId, eventId, sending = false) {
       const db = new pg.Client({
@@ -409,6 +410,17 @@ test(
           ownerId: bootstrap.ownerId,
         })
       await writeFile(config, JSON.stringify(profile))
+      if (process.env.BB_TEST_LOCAL_STALE_BACKUP === '1') {
+        const { backupBeforeDispatch } = await import(
+          './stale-sender-drill.mjs'
+        )
+        earlyBackup = await backupBeforeDispatch(
+          state,
+          base,
+          profile,
+          before.publisherContextId,
+        )
+      }
     }
     let after = await start(true)
     const restored = await globalThis.fetch(
@@ -543,6 +555,19 @@ test(
         cursor.last_number !== null &&
           BigInt(cursor.last_number) >= BigInt(deployment.firstScanBlock),
       )
+      if (earlyBackup) {
+        await stop()
+        const { inspectAfterInclusion } = await import(
+          './stale-sender-drill.mjs'
+        )
+        publication.staleBackup = await inspectAfterInclusion(
+          earlyBackup,
+          base,
+          profile,
+          before.publisherContextId,
+          publication,
+        )
+      }
       if (consume && process.env.BB_TEST_LOCAL_DRILL === '1') {
         await stop()
         const { drillAfterStop } = await import('./drill-qualification.mjs')

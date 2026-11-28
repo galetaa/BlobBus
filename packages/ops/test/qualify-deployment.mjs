@@ -83,7 +83,7 @@ async function qualify() {
     const accepted = await probe()
     assert.equal(accepted.status, 0)
     assert.equal(accepted.state, 'PASSED')
-    if (process.argv[2] === '--applications') {
+    if (['--applications', '--sender-recovery'].includes(process.argv[2])) {
       const log = await open(
         join(process.env.BB_DEVNET_DIR, 'application.tap'),
         'wx',
@@ -101,7 +101,10 @@ async function qualify() {
               BB_TEST_LOCAL_ELECTRA_PROFILE: join(temp, 'profile.json'),
               BB_TEST_LOCAL_PIPELINE: '1',
               BB_TEST_LOCAL_BROADCAST: '1',
-              BB_TEST_LOCAL_CONSUMER: '1',
+              BB_TEST_LOCAL_CONSUMER:
+                process.argv[2] === '--applications' ? '1' : '0',
+              BB_TEST_LOCAL_STALE_BACKUP:
+                process.argv[2] === '--sender-recovery' ? '1' : '0',
               BB_TEST_LOCAL_UI: '1',
             },
           },

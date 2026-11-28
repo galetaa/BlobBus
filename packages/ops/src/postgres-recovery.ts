@@ -54,13 +54,17 @@ async function restore(dumpDir: string, target: string, expected: string) {
   ]).catch(() => {
     throw new Error('POSTGRES_RESTORE_FAILED')
   })
-  if (
-    z.strictObject({ logicalSha256: sha256 }).parse(JSON.parse(stdout))
-      .logicalSha256 !== expected
-  )
+  const verified = z
+    .strictObject({
+      logicalSha256: sha256,
+      publisherMigrationRequired: z.boolean(),
+    })
+    .parse(JSON.parse(stdout))
+  if (verified.logicalSha256 !== expected)
     throw new Error('RESTORED_CONTENT_OR_PRIVILEGES_MISMATCH')
   await durable(join(target, 'data', 'pg_hba.conf'))
   await durable(join(target, 'data'))
+  return verified.publisherMigrationRequired
 }
 export async function createPostgresBackup(output: string, keyFile: string) {
   const stage = await staging(output)
@@ -137,8 +141,13 @@ export async function recoverPostgresBackup(
     }
     const stage = await staging(output ?? scratch)
     try {
-      await restore(scratch, stage, info.logicalSha256)
+      const publisherMigrationRequired = await restore(
+        scratch,
+        stage,
+        info.logicalSha256,
+      )
       const result = {
+        publisherMigrationRequired,
         id: info.id,
         cutoff: info.cutoff,
         logicalSha256: info.logicalSha256,

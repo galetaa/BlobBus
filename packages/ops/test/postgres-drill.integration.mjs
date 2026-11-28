@@ -17,7 +17,7 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
   const pool = new pg.Pool({ user: 'bb_test_migrator' })
   t.after(() => pool.end())
   for (const role of ['control', 'publisher', 'reader'])
-    await migrateStore(pool, role)
+    await migrateStore(pool, role, role === 'publisher' ? 11 : undefined)
   await pool.query(
     `INSERT INTO control.users(login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES('drill','drill','DR synthetic','SYNTHETIC-DIGEST','{}','viewer','DISABLED')`,
   )
@@ -66,6 +66,11 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     const data = await readFile(join(retained.path, member))
     assert.equal(data.includes('SYNTHETIC-DIGEST'), false)
   }
+  assert.deepEqual(await migrateStore(pool, 'publisher'), {
+    previousVersion: 11,
+    version: 12,
+    applied: 1,
+  })
   await pool.query(
     "UPDATE publisher.signer_accounts SET paused_reason='RECONCILE_REQUIRED'",
   )
@@ -92,6 +97,7 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     detached,
   )
   assert.equal(restored.logicalSha256, result.logicalSha256)
+  assert.equal(restored.publisherMigrationRequired, true)
   assert.equal(
     (await readFile(join(restored.path, 'data', 'PG_VERSION'), 'utf8')).trim(),
     (await exec('pg_config', ['--version'])).stdout.match(

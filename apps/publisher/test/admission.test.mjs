@@ -1118,3 +1118,186 @@ test('PostgreSQL commit notifications train complete monotonic bins and durable 
     observer.close()
   }
 })
+
+test('An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll', async (t) => {
+  const { randomUUID } = await import('node:crypto')
+  const { claimSender, provisionSender } = await import(
+    '../dist/sender-account.js'
+  )
+  const { dispatchTick } = await import('../dist/dispatch-worker.js')
+  const { DispatchStore } = await import('../dist/dispatch-store.js')
+  const { owner, pool, ctx, store } = await setup(t, 240)
+  const payer = '0x' + '44'.repeat(20)
+  const account = await provisionSender(owner, ctx, payer, '3', '10000')
+  const lease = await claimSender(pool, account, randomUUID())
+  const sender = new DispatchStore(
+    pool,
+    ctx,
+    store.manifest,
+    store.config.digest,
+  )
+  let nonce = '0x3'
+  const network = {
+    payer,
+    checkDeployment: async () => {},
+    rpc: async (method, params) => {
+      assert.equal(method, 'eth_getTransactionCount')
+      assert.deepEqual(params, [payer, 'latest'])
+      return nonce
+    },
+    sign: () => assert.fail('unexpected signing'),
+  }
+  assert.equal((await dispatchTick(sender, lease, network)).state, 'EMPTY')
+  nonce = '0x4'
+  assert.equal(
+    (await dispatchTick(sender, lease, network)).state,
+    'UNEXPECTED_NONCE_CONSUMED',
+  )
+  nonce = '0x3'
+  assert.equal(
+    (await dispatchTick(sender, lease, network)).state,
+    'UNEXPECTED_NONCE_CONSUMED',
+  )
+  assert.deepEqual(
+    (
+      await pool.query(
+        'SELECT next_nonce,paused_reason FROM publisher.signer_accounts WHERE id=$1',
+        [account],
+      )
+    ).rows,
+    [{ next_nonce: '3', paused_reason: 'UNEXPECTED_NONCE_CONSUMED' }],
+  )
+})
+
+test('Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg', async (t) => {
+  const { randomUUID } = await import('node:crypto')
+  const { provisionSender } = await import('../dist/sender-account.js')
+  const { investigateNonce, recordNonceEvidence } = await import(
+    '../dist/nonce-investigation.js'
+  )
+  const { owner, pool, ctx, store } = await setup(t, 241)
+  const payer = '0x' + '45'.repeat(20),
+    account = await provisionSender(owner, ctx, payer, '17', '80000')
+  const batch = randomUUID(),
+    family = randomUUID(),
+    attempt = randomUUID()
+  await owner.query(
+    `INSERT INTO publisher.batches(id,context_id,batch_hash,batch_bytes,byte_length,message_count,transport,policy_version,decision)
+    VALUES($1,$2,$3,$4,1,1,'CALLDATA',1,'{}')`,
+    [batch, ctx, Buffer.alloc(32, 1), Buffer.from([42])],
+  )
+  await owner.query(
+    `INSERT INTO publisher.nonce_families(id,context_id,signer_account_id,account_nonce,batch_id,gas_limit) VALUES($1,$2,$3,17,$4,30000)`,
+    [family, ctx, account, batch],
+  )
+  const oldHash = '0x' + '22'.repeat(32)
+  await owner.query(
+    `INSERT INTO publisher.tx_attempts(id,family_id,generation,state,max_fee,tip,blob_fee,raw_transaction,network_bytes,tx_hash,fence_at_write)
+    VALUES($1,$2,0,'UNKNOWN',3,1,0,$3,$3,$4,1)`,
+    [attempt, family, Buffer.from([1]), Buffer.from(oldHash.slice(2), 'hex')],
+  )
+  await owner.query(
+    'UPDATE publisher.signer_accounts SET next_nonce=18 WHERE id=$1',
+    [account],
+  )
+  let blockHash = '0x' + '33'.repeat(32),
+    txHash = '0x' + '44'.repeat(32),
+    headChanged = false,
+    badReceipt = false
+  const genesis = '0x' + 'fe'.repeat(32),
+    headHash = '0x' + 'ab'.repeat(32),
+    to = store.manifest.domain.verifyingContract
+  const rpc = async (method, params) => {
+    if (method === 'eth_getTransactionCount') {
+      const n = BigInt(params[1])
+      assert.ok(n >= 96n, 'recent transaction should not need genesis history')
+      return n >= 98n ? '0x12' : '0x11'
+    }
+    if (method === 'eth_getBlockByNumber') {
+      if (params[0] === 'latest' || params[0] === '0x64')
+        return {
+          number: '0x64',
+          hash: headChanged && params[0] !== 'latest' ? genesis : headHash,
+        }
+      assert.deepEqual(params, ['0x62', true])
+      return {
+        number: '0x62',
+        hash: blockHash,
+        transactions: [
+          {
+            hash: txHash,
+            from: payer,
+            to,
+            nonce: '0x11',
+            blockNumber: '0x62',
+            blockHash,
+            transactionIndex: '0x0',
+            input: '0xabcd',
+          },
+        ],
+      }
+    }
+    assert.equal(method, 'eth_getTransactionReceipt')
+    return {
+      from: payer,
+      to,
+      transactionHash: txHash,
+      blockHash: badReceipt ? genesis : blockHash,
+      blockNumber: '0x62',
+      transactionIndex: '0x0',
+      status: '0x0',
+      effectiveGasPrice: '0x3',
+      gasUsed: '0x5208',
+    }
+  }
+  const inspect = (requested) =>
+    investigateNonce(pool, rpc, store.manifest, ctx, account, '0', requested)
+  await assert.rejects(inspect('18'), /NONCE_OUTSIDE_MINED_RANGE/)
+  badReceipt = true
+  await assert.rejects(inspect(), /RPC_CONTRADICTION/)
+  badReceipt = false
+  headChanged = true
+  await assert.rejects(inspect(), /HEAD_CHANGED/)
+  headChanged = false
+  const report = await inspect()
+  assert.equal(report.state, 'UNEXPECTED_NONCE_CONSUMED')
+  assert.equal(report.evidence.receiptStatus, 'REVERT')
+  assert.equal(report.evidence.actualWei, '63000')
+  const first = await recordNonceEvidence(pool, report, 'dr-a', genesis)
+  assert.deepEqual(
+    await recordNonceEvidence(pool, report, 'dr-b', genesis),
+    first,
+  )
+  txHash = '0x' + '55'.repeat(32)
+  await assert.rejects(
+    recordNonceEvidence(pool, await inspect(), 'dr-b', genesis),
+    /RECOVERY_EVIDENCE_CONTRADICTION/,
+  )
+  blockHash = '0x' + '66'.repeat(32)
+  await recordNonceEvidence(pool, await inspect(), 'dr-b', genesis)
+  txHash = oldHash
+  const known = await inspect()
+  assert.equal(known.state, 'KNOWN_MINED_GENERATION')
+  await assert.rejects(
+    recordNonceEvidence(pool, known, 'dr-b', genesis),
+    /NO_MISSING_NONCE_EVIDENCE/,
+  )
+  const result = await pool.query(
+    `SELECT a.next_nonce,a.paused_reason,(SELECT count(*)::int FROM publisher.recovery_nonce_observations WHERE signer_account_id=a.id) observations,
+    (SELECT count(*)::int FROM publisher.budget_ledger WHERE account_id=a.id) debits FROM publisher.signer_accounts a WHERE id=$1`,
+    [account],
+  )
+  assert.deepEqual(result.rows, [
+    {
+      next_nonce: '18',
+      paused_reason: 'UNEXPECTED_NONCE_CONSUMED',
+      observations: 2,
+      debits: 0,
+    },
+  ])
+  for (const sql of [
+    'UPDATE publisher.recovery_nonce_observations SET source_id=source_id',
+    'DELETE FROM publisher.recovery_nonce_observations',
+  ])
+    await assert.rejects(pool.query(sql), { code: '42501' })
+})

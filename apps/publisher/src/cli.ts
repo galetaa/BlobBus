@@ -4,6 +4,8 @@ import { publisherBlob } from './archive.js'
 import pg from 'pg'
 import { address } from '@blobbus/protocol'
 import { provisionSender } from './sender-account.js'
+import { qualifiedSources } from '@blobbus/chain'
+import { investigateNonce, recordNonceEvidence } from './nonce-investigation.js'
 import { runDispatch } from './worker-cli.js'
 import { readApplication, readBounded } from '@blobbus/config/files'
 import { parseExactJson } from '@blobbus/config'
@@ -47,6 +49,46 @@ async function main() {
         action === 'archive-worker',
         (id) => publisherBlob(db, ctx, id),
       )
+    } finally {
+      await db.end()
+    }
+    return
+  }
+  if (action === 'investigate-nonce' || action === 'record-nonce-evidence') {
+    const db = pool('BB_PUBLISHER_DB_URL_FILE')
+    try {
+      await verifyStore(db, 'publisher')
+      const source = qualifiedSources(manifest, env)
+      await source.checkDeployment()
+      const result = await investigateNonce(
+        db,
+        source.rpc,
+        manifest,
+        z.uuid().parse(env('BB_CONTEXT_ID')),
+        z.uuid().parse(env('BB_SIGNER_ACCOUNT_ID')),
+        source.firstScanBlock,
+        process.env.BB_INVESTIGATE_NONCE,
+      )
+      const record =
+        action === 'record-nonce-evidence'
+          ? await recordNonceEvidence(
+              db,
+              result,
+              source.sourceId,
+              source.genesisHash,
+            )
+          : undefined
+      console.log(
+        JSON.stringify({
+          ...result,
+          pausedReason: record?.pausedReason ?? result.pausedReason,
+          record,
+          genesisHash: source.genesisHash,
+          sourceId: source.sourceId,
+        }),
+      )
+      if (result.state === 'UNEXPECTED_NONCE_CONSUMED' || result.pausedReason)
+        process.exitCode = 6
     } finally {
       await db.end()
     }

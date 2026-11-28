@@ -83,17 +83,17 @@ function ProfileEditor({ id, session }: { id: string; session: Session }) {
     w = useWrite(session.csrfToken)
   const [draft, edit] = useState<Profile | null>(null),
     [saved, setSaved] = useState('')
-  const refresh = r.refresh
+  const { refresh, refreshMetadata } = r
   useEffect(() => {
     const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') refresh()
+      if (document.visibilityState === 'visible') refreshMetadata()
     }, 5000)
     return () => window.clearInterval(timer)
   }, [id]) // refresh only increments the request counter of this mounted reader.
   const value = draft ?? r.data
   return (
     <>
-      <ErrorBox message={r.error} />
+      <ErrorBox message={r.error === w.error ? undefined : r.error} />
       {!value && !r.error && <Loading />}
       <button type="button" onClick={refresh}>
         Перечитать профиль

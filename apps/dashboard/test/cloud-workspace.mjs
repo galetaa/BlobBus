@@ -6,6 +6,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { URL } from 'node:url'
+import { join } from 'node:path'
+import { cloudPool } from '@blobbus/db/cloud'
 import { randomBytes, randomUUID } from 'node:crypto'
 import pg from 'pg'
 import { migrateStore } from '@blobbus/db/migrations'
@@ -91,8 +93,56 @@ test('Workspace BFF with separate control/application databases checks current s
       },
     )
   ).user.id
-  const remote = pool('test_ws_runtime', 'cloud_workspace'),
-    provision = pool('test_ws_member', 'cloud_workspace')
+  const tls = process.env.BB_TEST_CLOUD_TLS === '1'
+  async function applicationPool(role, user, variable) {
+    if (!tls) return pool(user, 'cloud_workspace')
+    const password = randomBytes(32).toString('hex')
+    await admin.query(`ALTER ROLE ${user} PASSWORD '${password}'`)
+    const application = cloudPool(role, {
+      [variable]: `postgresql://${user}:${password}@localhost:${process.env.PGPORT}/cloud_workspace`,
+      CLOUD_TLS_CA_FILE: join(process.env.PGHOST, 'ca.pem'),
+    })
+    t.after(() => application.end())
+    await assertTransport(application, user)
+    return application
+  }
+  async function assertTransport(application, user) {
+    const { rows } = await application.query(
+      'SELECT current_user, ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()',
+    )
+    assert.deepEqual(rows, [{ current_user: user, ssl: true }])
+  }
+  const remote = await applicationPool(
+      'runtime',
+      'test_ws_runtime',
+      'CLOUD_DATABASE_URL',
+    ),
+    provision = await applicationPool(
+      'provision',
+      'test_ws_member',
+      'CLOUD_PROVISION_DATABASE_URL',
+    )
+  async function withRuntimeOutage(exercise) {
+    await admin.query('ALTER ROLE test_ws_runtime NOLOGIN')
+    try {
+      await admin.query(
+        "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=current_database() AND usename='test_ws_runtime'",
+      )
+      const key = await exercise()
+      const { rows } = await admin.query(
+        `SELECT revision::text, display_name,
+          (SELECT count(*)::int FROM bb_cloud.operation_receipts WHERE idempotency_key=$3) AS receipts
+          FROM bb_cloud.profiles WHERE workspace_id=$1 AND local_user_id=$2`,
+        [w, viewer, key],
+      )
+      assert.deepEqual(rows, [
+        { revision: '4', display_name: 'С телефона', receipts: 0 },
+      ])
+    } finally {
+      await admin.query('ALTER ROLE test_ws_runtime LOGIN')
+    }
+    await assertTransport(remote, 'test_ws_runtime')
+  }
   const cloud = new WorkspaceCloud(remote, ctx, secret),
     members = new CloudMembers(local, provision, ctx, secret)
   const listener = createServer()
@@ -374,6 +424,7 @@ test('Workspace BFF with separate control/application databases checks current s
       password: viewerPass,
       workspace: w,
       eventId: observed,
+      withRuntimeOutage: tls ? withRuntimeOutage : undefined,
     })
   // Use a fresh window and the same committed key to exercise the HTTP limit
   // without changing the stored profile or the number of operation receipts.

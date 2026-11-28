@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import process from 'node:process'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { createHash } from 'node:crypto'
 export async function editProfileInTwoSessions(
   t,
-  { origin, password, workspace, eventId },
+  { origin, password, workspace, eventId, withRuntimeOutage },
 ) {
   const browser = await chromium.launch({
     headless: true,
@@ -12,6 +15,40 @@ export async function editProfileInTwoSessions(
       : {}),
   })
   t.after(() => browser.close())
+  const folder = process.env.BB_TEST_CLOUD_SCREENSHOTS
+  if (folder) {
+    assert.ok(
+      withRuntimeOutage,
+      'Screenshot evidence requires the TLS qualification',
+    )
+    await mkdir(folder, { recursive: true })
+  }
+  const captures = []
+  async function capture(id, page, anchor, metadata) {
+    if (!folder) return
+    await anchor.evaluate((element) =>
+      element.scrollIntoView({ block: 'center' }),
+    )
+    const image = await page.screenshot({
+      animations: 'disabled',
+      path: join(folder, id + '.png'),
+    })
+    captures.push({
+      id,
+      file: id + '.png',
+      capturedAt: new Date().toISOString(),
+      session: page === desktop ? 'desktop' : 'mobile',
+      viewport: page.viewportSize(),
+      sha256: createHash('sha256').update(image).digest('hex'),
+      ...metadata,
+    })
+  }
+  const onResponse = (page, url, method) =>
+    page.waitForResponse(
+      (response) =>
+        response.url().split('?')[0] === url &&
+        response.request().method() === method,
+    )
   async function open(width, height) {
     const context = await browser.newContext({
       viewport: { width, height },
@@ -28,6 +65,10 @@ export async function editProfileInTwoSessions(
   }
   const [desktop, mobile] = await Promise.all([open(1366, 768), open(390, 844)])
   const field = (p) => p.getByLabel('Имя в рабочем пространстве')
+  await capture('SC-027', desktop, field(desktop), {
+    resource: 'profile',
+    revision: '2',
+  })
   await field(mobile).fill('С телефона')
   await field(desktop).fill('С компьютера')
   const url = origin + '/bff/v1/workspaces/' + workspace + '/profile'
@@ -47,7 +88,9 @@ export async function editProfileInTwoSessions(
   await desktop.getByText(/Сохранена версия 3\./).waitFor()
   assert.equal(requestIds.length, 2)
   assert.equal(requestIds[0], requestIds[1])
+  const rejected = onResponse(mobile, url, 'PATCH')
   await mobile.getByRole('button', { name: 'Сохранить профиль' }).click()
+  assert.equal((await rejected).status(), 409)
   await mobile
     .getByRole('alert')
     .filter({ hasText: 'Другой пользователь' })
@@ -56,6 +99,12 @@ export async function editProfileInTwoSessions(
   const compare = mobile.getByRole('button', { name: /Сравнил, применить/ })
   await compare.waitFor()
   assert.equal(await field(mobile).inputValue(), 'С телефона')
+  await capture('SC-030', mobile, compare, {
+    resource: 'profile',
+    attemptedRevision: '2',
+    currentRevision: '3',
+    httpStatus: 409,
+  })
   await compare.click()
   await mobile.getByRole('button', { name: 'Сохранить профиль' }).click()
   await mobile.getByText(/Сохранена версия 4\./).waitFor()
@@ -67,16 +116,93 @@ export async function editProfileInTwoSessions(
   )
   await mobile.reload()
   assert.equal(await field(mobile).inputValue(), 'С телефона')
+  if (withRuntimeOutage) {
+    const draft = 'Ввод во время недоступности'
+    await field(desktop).fill(draft)
+    await withRuntimeOutage(async () => {
+      const failed = onResponse(desktop, url, 'PATCH')
+      await desktop.getByRole('button', { name: 'Сохранить профиль' }).click()
+      const response = await failed
+      assert.equal(response.status(), 503)
+      assert.equal((await response.json()).error.code, 'CLOUD_UNAVAILABLE')
+      const retry = desktop.getByRole('button', {
+        name: 'Повторить сохранение',
+      })
+      await retry.waitFor()
+      const refresh = await onResponse(desktop, url, 'GET')
+      assert.equal(refresh.status(), 503)
+      assert.equal(await field(desktop).inputValue(), draft)
+      assert.equal(await desktop.getByText(/^Сохранена версия/).count(), 0)
+      assert.equal(
+        await desktop
+          .getByText(
+            'Связь с облачной базой прервана. Сохранение не подтверждено.',
+            { exact: true },
+          )
+          .count(),
+        1,
+      )
+      const session = await desktop.request.get(origin + '/bff/v1/auth/session')
+      assert.equal(session.status(), 200)
+      await capture('SC-031', desktop, retry, {
+        resource: 'profile',
+        confirmedRevision: '4',
+        httpStatus: 503,
+        localSessionStatus: 200,
+      })
+      return response.request().headers()['idempotency-key']
+    })
+    const restored = onResponse(desktop, url, 'PATCH')
+    await desktop.getByRole('button', { name: 'Повторить сохранение' }).click()
+    const response = await restored
+    assert.equal(response.status(), 200)
+    assert.equal((await response.json()).revision, '5')
+    assert.equal(requestIds.length, 4)
+    assert.equal(requestIds[2], requestIds[3])
+    await desktop.getByText('Сохранена версия 5.', { exact: true }).waitFor()
+    await mobile.reload()
+    assert.equal(await field(mobile).inputValue(), draft)
+  }
   await desktop
     .getByRole('link', { name: 'Рабочие пространства', exact: true })
     .click()
   await desktop.getByRole('button', { name: 'Создать представление' }).click()
   await desktop.getByLabel('Название представления').fill('Общий срез GPU')
   await desktop.getByLabel('Видимость').selectOption('WORKSPACE')
+  const viewsUrl = origin + '/bff/v1/workspaces/' + workspace + '/views'
+  const committed = onResponse(desktop, viewsUrl, 'POST')
   await desktop.getByRole('button', { name: 'Сохранить запись' }).click()
   await desktop.getByRole('heading', { name: 'Общий срез GPU' }).waitFor()
+  const saved = await committed
+  assert.equal(saved.status(), 201)
+  const { resourceId, revision, operationId } = await saved.json()
+  assert.equal(revision, '1')
+  await capture(
+    'SC-028',
+    desktop,
+    desktop.getByRole('heading', { name: 'Общий срез GPU' }),
+    {
+      resource: 'sharedView',
+      resourceId,
+      revision,
+      operationId,
+      httpStatus: 201,
+    },
+  )
+  const read = onResponse(mobile, viewsUrl, 'GET')
   await mobile.goto(origin + '/workspaces')
   await mobile.getByRole('heading', { name: 'Общий срез GPU' }).waitFor()
+  const shared = (await (await read).json()).items.find(
+    (item) => item.id === resourceId,
+  )
+  assert.equal(shared.revision, revision)
+  assert.equal(shared.name, 'Общий срез GPU')
+  await capture(
+    'SC-029',
+    mobile,
+    mobile.locator('article').filter({ hasText: 'Общий срез GPU' }),
+    { resource: 'sharedView', resourceId, revision },
+  )
   await desktop.goto(origin + '/workspaces/' + eventId)
   await desktop.getByRole('button', { name: 'Добавить заметку' }).click()
   assert.equal(
@@ -94,6 +220,17 @@ export async function editProfileInTwoSessions(
   let article = mobile
     .locator('article')
     .filter({ hasText: 'Проверено второй сменой' })
+  assert.equal(
+    await article
+      .getByRole('link', { name: 'Открыть событие в reader' })
+      .getAttribute('href'),
+    '/events/' + eventId,
+  )
+  await capture('SC-043', mobile, article, {
+    resource: 'eventNote',
+    eventId,
+    revision: '1',
+  })
   await article.getByRole('button', { name: 'Открыть для изменения' }).click()
   await mobile
     .getByLabel('Текст заметки', { exact: true })
@@ -116,4 +253,25 @@ export async function editProfileInTwoSessions(
     .getByRole('button', { name: 'Заметки событий', exact: true })
     .click()
   await mobile.getByText('Заметок пока нет.', { exact: true }).waitFor()
+  if (folder) {
+    assert.equal(captures.length, 6)
+    await writeFile(
+      join(folder, 'manifest.json'),
+      JSON.stringify(
+        {
+          profile: 'LOCAL_TLS_POSTGRESQL_CHROMIUM',
+          workspace,
+          browser: browser.version(),
+          runtimeRole: 'test_ws_runtime',
+          provisionRole: 'test_ws_member',
+          origin: 'HTTP loopback',
+          sessions: 'Two isolated Chromium contexts on one computer',
+          readerMetadata: 'Synthetic fixed response for event-note lookup',
+          captures,
+        },
+        null,
+        2,
+      ) + '\n',
+    )
+  }
 }

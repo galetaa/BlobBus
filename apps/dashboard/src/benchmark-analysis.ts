@@ -1,9 +1,7 @@
-import { createHash } from 'node:crypto'
-import { createReadStream } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import type { PoolClient } from 'pg'
 import { benchmarkAnalysis } from '@blobbus/config/benchmark-analysis'
-import { analyzeArchived } from './benchmark-legacy-analysis.js'
+import { readCoreAnalysis } from '../../benchmark-runner/dist/core-analysis.js'
 import { referenceAnalysis } from './benchmark-import.js'
 import { benchmarkDirectory } from './benchmark-storage.js'
 import { AuthError } from './password.js'
@@ -35,7 +33,10 @@ export async function readAnalysis(c: PoolClient, args: Buffer[], id: string) {
   let recovered
   try {
     recovered = row.managed
-      ? await managedAnalysis(args[1]!.toString('hex'), id, row.digest)
+      ? await readCoreAnalysis(
+          join(benchmarkDirectory(args[1]!.toString('hex')), id, 'output'),
+          row.digest,
+        )
       : await referenceAnalysis(row.digest)
   } catch {
     if (stored) return stored
@@ -46,23 +47,4 @@ export async function readAnalysis(c: PoolClient, args: Buffer[], id: string) {
     [id, row.digest, recovered],
   )
   return recovered
-}
-async function managedAnalysis(stand: string, id: string, digest: string) {
-  const path = join(benchmarkDirectory(stand), id, 'output', 'result.json')
-  const parts: Buffer[] = []
-  let size = 0
-  for await (const part of createReadStream(path)) {
-    const bytes = Buffer.from(part)
-    size += bytes.length
-    if (size > 2097152) throw Error('Result too large')
-    parts.push(bytes)
-  }
-  const raw = Buffer.concat(parts)
-  if (createHash('sha256').update(raw).digest('hex') !== digest)
-    throw Error('Invalid source')
-  return await analyzeArchived(
-    JSON.parse(raw.toString()),
-    digest,
-    dirname(path),
-  )
 }

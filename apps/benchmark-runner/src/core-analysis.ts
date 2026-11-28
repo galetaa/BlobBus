@@ -1,6 +1,6 @@
-import { observedEvent, PublicationLedger } from '../../benchmark-runner/dist/publication-ledger.js'
-// Pre-018 simulations retained finalized identities and event journals.
-// Recover the payload-byte denominator only from the matching signed-off files.
+import { observedEvent, PublicationLedger } from './publication-ledger.js'
+// Bind per-record service, batch sizes and older payload denominators to the
+// journals declared by the authenticated simulation result.
 import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
 import { createGunzip } from 'node:zlib'
@@ -136,4 +136,21 @@ export async function analyzeArchived(
     })
   }
   return projectAnalysis({ ...input, results }, digest)
+}
+
+export async function readCoreAnalysis(directory: string, digest: string) {
+  fingerprint.parse(digest)
+  const path = join(directory, 'result.json')
+  const parts: Buffer[] = []
+  let size = 0
+  for await (const part of createReadStream(path)) {
+    const bytes = Buffer.from(part)
+    size += bytes.length
+    if (size > 2097152) throw Error('Result too large')
+    parts.push(bytes)
+  }
+  const raw = Buffer.concat(parts)
+  if (createHash('sha256').update(raw).digest('hex') !== digest)
+    throw Error('Invalid source')
+  return await analyzeArchived(JSON.parse(raw.toString()), digest, directory)
 }

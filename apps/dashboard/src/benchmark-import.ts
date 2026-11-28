@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { analyzeArchived } from './benchmark-legacy-analysis.js'
+import { analyzeArchived } from '../../benchmark-runner/dist/core-analysis.js'
 import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
 import { createGunzip } from 'node:zlib'

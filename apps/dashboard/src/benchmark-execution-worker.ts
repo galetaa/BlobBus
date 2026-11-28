@@ -1,5 +1,5 @@
 import { projectAnalysis } from '@blobbus/config/benchmark-analysis'
-import { analyzeArchived } from './benchmark-legacy-analysis.js'
+import { analyzeArchived } from '../../benchmark-runner/dist/core-analysis.js'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstat, mkdir, open } from 'node:fs/promises'

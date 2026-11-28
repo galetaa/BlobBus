@@ -31,6 +31,13 @@ async function main() {
     )
     return
   }
+  if (args[0] === 'report' && args[1] === 'core') {
+    if (args.length !== 4)
+      throw Error('Usage: bench -- report core RUN_DIR RESULT_SHA256')
+    const { readCoreAnalysis } = await import('./core-analysis.js')
+    console.log(JSON.stringify(await readCoreAnalysis(args[2]!, args[3]!)))
+    return
+  }
   if (args.length === 3 && args[0] === 'status' && args[1] === 'core') {
     const { coreStatus } = await import('./core-stop.js')
     console.log(JSON.stringify(coreStatus(args[2]!)))

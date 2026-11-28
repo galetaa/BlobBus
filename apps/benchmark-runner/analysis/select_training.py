@@ -114,6 +114,10 @@ def training_cell(directories):
             m.get("mode") == "training-grid" and seed in expected and seed not in runs,
             "expected distinct training grid seeds",
         )
+        require(
+            m["resources"] == design["resources"],
+            "training selection requires the frozen study resources",
+        )
         cell = {k: v for k, v in m.items() if k != "seed"}
         require(identity is None or identity == cell, "training cells or builds differ")
         identity = cell

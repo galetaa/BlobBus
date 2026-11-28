@@ -1,102 +1,19 @@
-import { createHash } from 'node:crypto'
+import { Journal } from './core-journal.js'
 import {
-  closeSync,
-  openSync,
-  writeSync,
-  fsyncSync,
   mkdirSync,
   readFileSync,
-  readdirSync,
+  statfsSync,
   writeFileSync,
   renameSync,
 } from 'node:fs'
-import { join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { gzipSync } from 'node:zlib'
-import { calibration } from './calibration.js'
+import { dirname, join, resolve } from 'node:path'
+import { coreProfile, json } from './core-profile.js'
+import { coreOptions, previewCore } from './core-preview.js'
+export { json } from './core-profile.js'
 import { cohort } from './cohort.js'
-import { coreModel } from './core-model.js'
 import { CoreReplay } from './core-replay.js'
-import { digest, study } from './plan.js'
+import { digest } from './plan.js'
 
-export const json = (v: unknown) =>
-  JSON.stringify(v, (_, x) => (typeof x === 'bigint' ? String(x) : x))
-function fingerprint() {
-  const root = fileURLToPath(new URL('../../../', import.meta.url))
-  const sha = createHash('sha256')
-  for (const dir of [
-    'apps/benchmark-runner',
-    'packages/chain',
-    'packages/config',
-    'packages/protocol',
-    'packages/scheduler',
-  ]) {
-    const base = join(root, dir, 'dist')
-    for (const name of readdirSync(base, { recursive: true, encoding: 'utf8' })
-      .filter((n) => n.endsWith('.js'))
-      .sort())
-      sha.update(
-        dir + '/' + name + '\0' + digest(readFileSync(join(base, name))) + '\n',
-      )
-  }
-  return {
-    runtimeSha256: sha.digest('hex'),
-    lockfileSha256: digest(readFileSync(join(root, 'pnpm-lock.yaml'))),
-    node: process.version,
-  }
-}
-class Journal {
-  private fd: number
-  private pending: Buffer[] = []
-  private length = 0
-  private count = 0
-  private readonly raw = createHash('sha256')
-  private readonly zipped = createHash('sha256')
-  constructor(
-    private readonly file: string,
-    dir: string,
-  ) {
-    this.fd = openSync(join(dir, file), 'wx', 0o600)
-  }
-  row(value: unknown) {
-    const bytes = Buffer.from(json(value) + '\n')
-    this.raw.update(bytes)
-    this.count++
-    this.pending.push(bytes)
-    this.length += bytes.length
-    if (this.length >= 131072) this.flush()
-  }
-  private flush() {
-    if (!this.pending.length) return
-    const bytes = gzipSync(Buffer.concat(this.pending, this.length))
-    let pos = 0
-    while (pos < bytes.length)
-      pos += writeSync(this.fd, bytes, pos, bytes.length - pos)
-    this.zipped.update(bytes)
-    this.pending = []
-    this.length = 0
-  }
-  close() {
-    if (this.fd !== -1) {
-      try {
-        this.flush()
-        fsyncSync(this.fd)
-      } finally {
-        closeSync(this.fd)
-        this.fd = -1
-      }
-    }
-  }
-  finish() {
-    this.close()
-    return {
-      file: this.file,
-      lines: this.count,
-      sha256: this.zipped.digest('hex'),
-      rawSha256: this.raw.digest('hex'),
-    }
-  }
-}
 function publish(dir: string, file: string, body: unknown) {
   const temp = join(dir, file + '.tmp')
   writeFileSync(temp, json(body) + '\n', {
@@ -107,69 +24,36 @@ function publish(dir: string, file: string, body: unknown) {
   renameSync(temp, join(dir, file))
 }
 export async function runCore(args: string[]) {
-  const [scenario, seedText, content, fee, preset, out] = args
-  const plan = study(),
-    model = coreModel()
-  const row = plan.core.find((r) => r.id === scenario),
-    seed = Number(seedText)
-  const grid = preset === 'training-grid'
-  const presets =
-    grid || preset === 'paired'
-      ? plan.presets
-      : plan.presets.filter((p) => p === preset)
-  if (
-    args.length !== 6 ||
-    !row ||
-    (grid && !plan.seeds.training.includes(seed)) ||
-    String(seed) !== seedText ||
-    !Object.values(plan.seeds).flat().includes(seed) ||
-    !['pseudorandom', 'zero80'].includes(content ?? '') ||
-    !fee ||
-    !out ||
-    !presets.length
-  )
-    throw Error(
-      'Usage: bench -- run core SCENARIO SEED pseudorandom|zero80 FEE_PROFILE paired|training-grid|PRESET NEW_DIRECTORY',
-    )
-  const trace = plan.trace(fee)
-  const gas = await calibration(),
-    fixed = BigInt(gas.blobExecutionGas)
-  const configurations = presets.flatMap((preset) =>
-    (grid
-      ? plan.configurations(preset)
-      : [{ timeoutMs: null, fillBasisPoints: null }]
-    ).map(({ timeoutMs, fillBasisPoints }) => ({
-      preset,
-      timeoutMs,
-      fillBasisPoints,
-      journal: grid
-        ? [preset, timeoutMs ?? 'fixed', fillBasisPoints ?? 'fixed'].join('.')
-        : preset,
-    })),
-  )
-  const manifest = {
-    ...(grid ? { mode: 'training-grid', configurations } : {}),
-    version: model.version,
-    source: model.series,
-    ...fingerprint(),
-    modelSha256: model.sha256,
-    designSha256: plan.freezeSha256,
-    traceSha256: plan.traceHashes[fee],
-    calibrationSha256: digest(json(gas)),
-    blobExecutionGas: gas.blobExecutionGas,
-    scenario,
+  if (!args[5]) throw Error('MISSING_OUTPUT_DIRECTORY')
+  const options = coreOptions(args.slice(6), true)
+  const profile = await coreProfile(args.slice(0, 5), options.budgetLimitWei)
+  const {
+    plan,
+    model,
+    row,
     seed,
     content,
-    fee,
-    presets,
-    resources: plan.resources,
-    horizonMs: plan.censorAtMs,
+    trace,
+    fixed,
+    configurations,
+    manifest,
+    grid,
+  } = profile
+  const dir = resolve(args[5])
+  let reviewed: Awaited<ReturnType<typeof previewCore>> | undefined
+  if (options.review) {
+    reviewed = await previewCore(profile)
+    if (reviewed.reviewSha256 !== options.review) throw Error('STALE_DRY_RUN')
+    if (!reviewed.startAllowed) throw Error('DRY_RUN_INFEASIBLE')
+    const space = statfsSync(dirname(dir), { bigint: true })
+    if (space.bavail * space.bsize < BigInt(reviewed.minimumOutputBytes))
+      throw Error('INSUFFICIENT_STORAGE')
   }
-  const dir = resolve(out)
   mkdirSync(dir, { mode: 0o700 })
   const files: Journal[] = []
   try {
     publish(dir, 'manifest.json', manifest)
+    if (reviewed) publish(dir, 'dry-run.json', reviewed)
     const journal = (name: string) => {
       const j = new Journal(name + '.jsonl.gz', dir)
       files.push(j)
@@ -182,7 +66,7 @@ export async function runCore(args: string[]) {
     for await (const entry of cohort(
       row,
       seed,
-      content as 'pseudorandom' | 'zero80',
+      content,
       plan.version,
       plan.timeline.warmup + plan.timeline.steady,
       {
@@ -228,6 +112,8 @@ export async function runCore(args: string[]) {
     }
     if (!inputDigest || engines.size !== configurations.length)
       throw Error('INCOMPLETE_SIMULATION_INPUT')
+    if (reviewed && reviewed.workload.offeredRowsSha256 !== inputDigest)
+      throw Error('REVIEWED_WORKLOAD_CHANGED')
     const results = configurations.map((config) => ({
       preset: config.preset,
       ...(grid && { configuration: config }),
@@ -238,6 +124,7 @@ export async function runCore(args: string[]) {
         throw Error('OFFER_COUNT_MISMATCH')
     const result = {
       status: 'COMPLETED',
+      ...(reviewed && { reviewSha256: reviewed.reviewSha256 }),
       source: model.series,
       manifestSha256: digest(readFileSync(join(dir, 'manifest.json'))),
       inputDigest,
@@ -245,6 +132,13 @@ export async function runCore(args: string[]) {
       files: files.map((x) => x.finish()),
       results,
     }
+    if (
+      reviewed &&
+      (result.manifestSha256 !== reviewed.manifestSha256 ||
+        result.files[0]?.sha256 !== reviewed.workload.cohortGzipSha256 ||
+        input.byteLength !== reviewed.workload.cohortGzipBytes)
+    )
+      throw Error('REVIEWED_WORKLOAD_CHANGED')
     publish(dir, 'result.json', result)
     return {
       directory: dir,

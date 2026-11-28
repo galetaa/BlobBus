@@ -18,6 +18,7 @@ const wei = z
   .transform(BigInt)
 const envelope = z.object({
   mode: z.literal('training-grid').optional(),
+  resources: z.object({ totalBudgetWei: z.string() }),
   scenario: key,
   seed: nat,
   fee: key,
@@ -225,6 +226,14 @@ async function auditLedger(
 export async function verifyCore(dir: string) {
   const source = await readFile(join(dir, 'manifest.json'))
   const m = envelope.parse(JSON.parse(source.toString()))
+  const result = z
+    .object({
+      reviewSha256: z
+        .string()
+        .regex(/^[a-f0-9]{64}$/)
+        .optional(),
+    })
+    .parse(JSON.parse(await readFile(join(dir, 'result.json'), 'utf8')))
   const work = await mkdtemp(join(tmpdir(), 'blobbus-core-verify-'))
   try {
     const target = join(work, 'run')
@@ -235,6 +244,9 @@ export async function verifyCore(dir: string) {
       m.fee,
       m.mode ?? (m.presets.length === 1 ? m.presets[0]! : 'paired'),
       target,
+      '--budget-wei',
+      m.resources.totalBudgetWei,
+      ...(result.reviewSha256 ? ['--review-sha256', result.reviewSha256] : []),
     ])
     check(
       digest(source) === (await shaFile(join(target, 'manifest.json'))),
@@ -244,9 +256,16 @@ export async function verifyCore(dir: string) {
       replay.resultSha256 === (await shaFile(join(dir, 'result.json'))),
       'RESULT_REPLAY_MISMATCH',
     )
+    if (result.reviewSha256)
+      check(
+        (await shaFile(join(dir, 'dry-run.json'))) ===
+          (await shaFile(join(target, 'dry-run.json'))),
+        'DRY_RUN_REPLAY_MISMATCH',
+      )
     const plan = study(),
       trace = plan.trace(m.fee),
       model = coreModel()
+    plan.resources.totalBudgetWei = m.resources.totalBudgetWei
     const actual = JSON.parse(
       await readFile(join(target, 'result.json'), 'utf8'),
     ) as { files: { file: string; sha256: string }[] }

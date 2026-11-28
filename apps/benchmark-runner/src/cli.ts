@@ -13,6 +13,19 @@ async function main() {
     console.log(JSON.stringify(await verifyCore(args[2]!)))
     return
   }
+  if (args[0] === 'dry-run' && args[1] === 'core') {
+    const { coreProfile, json } = await import('./core-profile.js')
+    const { coreOptions, previewCore } = await import('./core-preview.js')
+    const options = coreOptions(args.slice(7), false)
+    console.log(
+      json(
+        await previewCore(
+          await coreProfile(args.slice(2, 7), options.budgetLimitWei),
+        ),
+      ),
+    )
+    return
+  }
   if (args[0] === 'run' && args[1] === 'core') {
     const { runCore, json } = await import('./core-run.js')
     console.log(json(await runCore(args.slice(2))))

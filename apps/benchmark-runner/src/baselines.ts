@@ -24,6 +24,22 @@ export type Baseline =
   | 'blob_full_timeout_v1'
   | 'bam_like_v1'
   | 'auto_current_v1'
+// B0/B1 use calldata and B2/B3/B6 use blobs. The other policies price both.
+export function requiredTransport(
+  preset: import('./presets.js').Preset,
+): Transport | undefined {
+  switch (preset) {
+    case 'calldata_immediate_v1':
+    case 'calldata_batched_v1':
+      return 'CALLDATA'
+    case 'blob_full_timeout_v1':
+    case 'bam_like_v1':
+    case 'amfs_adapt_v1':
+      return 'BLOB'
+    default:
+      return undefined
+  }
+}
 export interface PackingOptions {
   nowMs: number
   timeoutMs?: number
@@ -128,7 +144,7 @@ function groups(initial: Lane[], options: Required<PackingOptions>): Candidate {
   const packed = packGroups(ready)
   return {
     ...packed,
-    requiredTransport: 'BLOB',
+    requiredTransport: requiredTransport('bam_like_v1')!,
     reason: packed.records.length ? 'READY_GROUP' : 'WAIT',
   }
 }
@@ -187,13 +203,13 @@ export function packBaseline(
       : nowMs - records[0]!.acceptedAtMs >= timeoutMs
         ? 'TIMEOUT'
         : 'WAIT'
-  const required = preset === 'blob_full_timeout_v1' ? 'BLOB' : 'CALLDATA'
+  const required = requiredTransport(preset)
   return {
     records,
     bytes,
     deferred,
     reason,
-    ...(preset === 'auto_current_v1' ? {} : { requiredTransport: required }),
+    ...(required && { requiredTransport: required }),
   }
 }
 

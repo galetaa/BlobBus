@@ -3,6 +3,7 @@ import { compareHeads, type QueueHead } from '@blobbus/scheduler'
 import {
   laneGroup,
   packBaseline,
+  requiredTransport,
   packGroups,
   type PackingOptions,
   type Candidate,
@@ -124,7 +125,7 @@ export function scorePrefixes(
   const candidate: Candidate = {
     ...packGroups(ranked),
     reason: trigger.reason,
-    requiredTransport: 'BLOB',
+    requiredTransport: requiredTransport('amfs_adapt_v1')!,
   }
   const scores = ranked.map((c) => ({
     laneId: c.records[0]!.laneId,

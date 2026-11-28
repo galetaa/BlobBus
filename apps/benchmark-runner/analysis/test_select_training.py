@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from fractions import Fraction
+from paired import PROTOCOL
 from select_training import select, summarize, training_cell
 
 
@@ -84,14 +85,18 @@ class SelectionTest(unittest.TestCase):
     def test_selection_rejects_holdout_missing_and_mixed_cells_before_replay(self):
         with tempfile.TemporaryDirectory() as temp:
 
-            def manifest(seed, fee):
+            resources = json.loads((PROTOCOL / "design.json").read_bytes())["resources"]
+
+            def manifest(seed, fee, limits=resources):
                 d = Path(temp) / str(seed)
                 d.mkdir()
                 (d / "manifest.json").write_text(
-                    json.dumps({"mode": "training-grid", "seed": seed, "fee": fee})
+                    json.dumps({"mode": "training-grid", "seed": seed, "fee": fee, "resources": limits})
                 )
                 return d
 
+            with self.assertRaisesRegex(ValueError, "frozen study resources"):
+                training_cell([manifest(1003, "low", {**resources, "totalBudgetWei": "0"})])
             first = manifest(1001, "low")
             with self.assertRaisesRegex(ValueError, "all five"):
                 training_cell([first])

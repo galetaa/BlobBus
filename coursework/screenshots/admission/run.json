@@ -1,0 +1,42 @@
+{
+  "chainId": "4311928",
+  "genesisHash": "0x780b7a8634845bf4c82c9f5330ed5c9637e586a5abe1f35bdcf0d2c2f91ab60b",
+  "registry": "0x9b76ec18d00c1c29653a16d99ddd843e0de08be2",
+  "deploymentTx": "0xf54e0dd656602710e5cb28374f9dd71c7d48d295c25a3830b6fce8f823bb8481",
+  "firstScanBlock": "2",
+  "scanBlock": "12",
+  "services": [
+    "publisher",
+    "reader",
+    "reader-worker",
+    "demo-producer",
+    "outbox-dispatch",
+    "event-signer",
+    "dashboard"
+  ],
+  "contextIdsPreserved": true,
+  "ownerSessionPreserved": true,
+  "draftPreserved": true,
+  "publication": {
+    "eventId": "0xb3fc1aea41195b7fa936c0bcc458add3bb668f2e38e20804c302398521428ba8",
+    "outboxState": "ADMITTED",
+    "admission": {
+      "state": "QUEUED",
+      "accepted_at": "2026-11-28T11:06:40.491Z",
+      "deadline_at": "2026-11-28T11:07:40.491Z",
+      "policy_version": 1,
+      "signature_bytes": 65,
+      "crypto_result": "VALID"
+    },
+    "browser": {
+      "receiptObserved": true,
+      "screenshot": {
+        "name": "admission-receipt.png",
+        "sha256": "4cd32c08fd830cbc5d965692944098d035ff550dde7efc89a95915653b2d2b7f"
+      }
+    }
+  },
+  "readerReady": 200,
+  "missingEventViaBff": 404,
+  "configSha256": "d993435f45165acc4f3e50d1ffab9be712d56a7ed6d2b79038d8486e6f1b3dcd"
+}

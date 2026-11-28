@@ -10,7 +10,7 @@ import {
 process.umask(0o077)
 const [store, ...args] = process.argv.slice(2)
 try {
-  if (store !== 'sqlite' && store !== 'postgres')
+  if (store !== 'sqlite' && store !== 'postgres' && store !== 'cloud')
     throw new Error('INVALID_ARGUMENTS')
   if (args[0] === '--') args.shift()
   const action = args.shift()
@@ -22,7 +22,7 @@ try {
   } else if (action === 'verify' || action === 'restore') {
     options.bundle = { type: 'string' }
     options.sha256 = { type: 'string' }
-  } else if (action === 'drill' && store === 'postgres') {
+  } else if (action === 'drill' && store !== 'sqlite') {
     delete options['key-file']
   } else throw new Error('INVALID_ARGUMENTS')
   if (action === 'create' || action === 'restore')
@@ -34,7 +34,8 @@ try {
   )
     throw new Error('INVALID_ARGUMENTS')
   let result
-  if (action === 'drill') result = await drillPostgres()
+  if (action === 'drill')
+    result = await drillPostgres(store === 'cloud' ? 'cloud' : 'postgres')
   else if (action === 'create') {
     result =
       store === 'sqlite'
@@ -43,16 +44,18 @@ try {
             values.output!,
             values['key-file']!,
           )
-        : await createPostgresBackup(values.output!, values['key-file']!)
+        : await createPostgresBackup(values.output!, values['key-file']!, store)
   } else {
-    const recover =
-      store === 'sqlite' ? recoverSqliteBackup : recoverPostgresBackup
-    result = await recover(
+    const args = [
       values.bundle!,
       values.sha256!,
       values['key-file']!,
       values.output,
-    )
+    ] as const
+    result =
+      store === 'sqlite'
+        ? await recoverSqliteBackup(...args)
+        : await recoverPostgresBackup(...args, store)
   }
   console.log(
     JSON.stringify({
@@ -65,7 +68,7 @@ try {
   const code =
     e instanceof Error && /^[A-Z][A-Z_]+$/.test(e.message)
       ? e.message
-      : store === 'postgres'
+      : store !== 'sqlite'
         ? 'POSTGRES_BACKUP_FAILED'
         : 'SQLITE_BACKUP_FAILED'
   console.error(JSON.stringify({ state: 'FAILED', code }))

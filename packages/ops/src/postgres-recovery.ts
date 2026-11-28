@@ -28,29 +28,43 @@ const snapshot = z.strictObject({
   cutoff: z.iso.datetime(),
   logicalSha256: sha256,
 })
-const manifest = snapshot.extend({
-  format: z.literal('blobbus-postgres-backup-v1'),
-  id: z.uuid(),
-  database: encryptedFile,
-})
-const binding = (id: string) => 'blobbus-postgres-backup-v1/' + id + '/database'
-async function capture(directory: string) {
+type Store = 'postgres' | 'cloud'
+const formats = {
+  postgres: 'blobbus-postgres-backup-v1',
+  cloud: 'blobbus-cloud-backup-v1',
+} as const
+const manifest = (store: Store) =>
+  snapshot.extend({
+    format: z.literal(formats[store]),
+    id: z.uuid(),
+    database: encryptedFile,
+  })
+const binding = (store: Store, id: string) =>
+  formats[store] + '/' + id + '/database'
+async function capture(directory: string, store: Store) {
   const { stdout } = await run('bash', [
     native,
     'capture',
     directory,
     directory,
+    store,
   ]).catch(() => {
     throw new Error('POSTGRES_CAPTURE_FAILED')
   })
   return snapshot.parse(JSON.parse(stdout))
 }
-async function restore(dumpDir: string, target: string, expected: string) {
+async function restore(
+  dumpDir: string,
+  target: string,
+  expected: string,
+  store: Store,
+) {
   const { stdout } = await run('bash', [
     native,
     'restore',
     dumpDir,
     target,
+    store,
   ]).catch(() => {
     throw new Error('POSTGRES_RESTORE_FAILED')
   })
@@ -66,25 +80,29 @@ async function restore(dumpDir: string, target: string, expected: string) {
   await durable(join(target, 'data'))
   return verified.publisherMigrationRequired
 }
-export async function createPostgresBackup(output: string, keyFile: string) {
+export async function createPostgresBackup(
+  output: string,
+  keyFile: string,
+  store: Store = 'postgres',
+) {
   const stage = await staging(output)
   try {
     const scratch = await staging(tmpdir())
     try {
       const key = await backupKey(keyFile)
       try {
-        const observed = await capture(scratch),
+        const observed = await capture(scratch, store),
           id = randomUUID(),
           archive = join(stage, 'database.gcm')
         const part = await encryptFile(
           join(scratch, 'store.dump'),
           archive,
-          binding(id),
+          binding(store, id),
           key,
         )
-        const info = manifest.parse({
+        const info = manifest(store).parse({
           ...observed,
-          format: 'blobbus-postgres-backup-v1',
+          format: formats[store],
           id,
           database: part,
         })
@@ -93,15 +111,15 @@ export async function createPostgresBackup(output: string, keyFile: string) {
         await decryptFile(
           archive,
           join(check, 'store.dump'),
-          binding(id),
+          binding(store, id),
           key,
           part,
         )
-        await restore(check, check, observed.logicalSha256)
+        await restore(check, check, observed.logicalSha256, store)
         return {
           ...observed,
           sha256: digest,
-          path: await publishDirectory(stage, output, 'postgres-' + id),
+          path: await publishDirectory(stage, output, store + '-' + id),
         }
       } finally {
         key.fill(0)
@@ -118,13 +136,14 @@ export async function recoverPostgresBackup(
   expected: string,
   keyFile: string,
   output?: string,
+  store: Store = 'postgres',
 ) {
   const bytes = readBounded(join(bundle, 'manifest.json'), 65536)
   if (
     createHash('sha256').update(bytes).digest('hex') !== sha256.parse(expected)
   )
     throw new Error('BACKUP_MANIFEST_MISMATCH')
-  const info = manifest.parse(parseExactJson(bytes, 65536))
+  const info = manifest(store).parse(parseExactJson(bytes, 65536))
   const scratch = await staging(tmpdir())
   try {
     const key = await backupKey(keyFile)
@@ -132,7 +151,7 @@ export async function recoverPostgresBackup(
       await decryptFile(
         join(bundle, 'database.gcm'),
         join(scratch, 'store.dump'),
-        binding(info.id),
+        binding(store, info.id),
         key,
         info.database,
       )
@@ -145,9 +164,10 @@ export async function recoverPostgresBackup(
         scratch,
         stage,
         info.logicalSha256,
+        store,
       )
       const result = {
-        publisherMigrationRequired,
+        ...(store === 'postgres' ? { publisherMigrationRequired } : {}),
         id: info.id,
         cutoff: info.cutoff,
         logicalSha256: info.logicalSha256,
@@ -164,13 +184,13 @@ export async function recoverPostgresBackup(
     await rm(scratch, { recursive: true, force: true })
   }
 }
-export async function drillPostgres() {
+export async function drillPostgres(store: Store = 'postgres') {
   const scratch = await staging(tmpdir())
   try {
     const started = Date.now()
-    const observed = await capture(scratch)
+    const observed = await capture(scratch, store)
     const captured = Date.now()
-    await restore(scratch, scratch, observed.logicalSha256)
+    await restore(scratch, scratch, observed.logicalSha256, store)
     return {
       ...observed,
       captureMs: captured - started,

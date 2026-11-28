@@ -38,3 +38,5 @@
 BB_TEST_CLOUD_BROWSER=1 BB_TEST_CLOUD_TLS=1 BB_TEST_CLOUD_SCREENSHOTS=/tmp/blobbus-workspace-captures \
   bash packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs
 ```
+
+Для RB-14 отдельно проверено восстановление прикладных таблиц и политик доступа из зашифрованного снимка. [Измерение восстановления и проверка квитанции](workspace-restore.json) · [Команды](../recovery/README.md#прикладная-postgresql-рабочего-пространства)

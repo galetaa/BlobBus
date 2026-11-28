@@ -416,6 +416,21 @@ test('Workspace BFF with separate control/application databases checks current s
   )
   assert.equal(receipt.json().resourceId, noteId)
   assert(!receipt.body.includes(noteText))
+  if (process.env.BB_TEST_CLOUD_RESTORE === '1') {
+    assert.ok(tls)
+    await (
+      await import('./cloud-restore.mjs')
+    ).verifyCloudRecovery({
+      admin,
+      ctx,
+      workspace: w,
+      viewer,
+      secret,
+      winner,
+      winningKey,
+      first,
+    })
+  }
   if (process.env.BB_TEST_CLOUD_BROWSER === '1')
     await (
       await import('./cloud-browser.mjs')

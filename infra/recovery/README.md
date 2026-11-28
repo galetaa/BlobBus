@@ -52,6 +52,22 @@ pnpm --silent backup:postgres restore --bundle "$PG_BUNDLE" --sha256 "$PG_PIN" -
 
 После `restore` каталог `offline-…/data` содержит остановленный PostgreSQL-кластер с БД `bb_drill`. Правила `pg_hba.conf` этого кластера отклоняют подключения. Дальнейшее provision login и включение доступа относятся к вводу в эксплуатацию. При `verify` проверочный кластер удаляется. Для одноразового учения непосредственно от источника с теми же `PGHOST`, `PGDATABASE`, `PGUSER` и `PGPASSFILE` доступна команда `pnpm --silent drill:postgres`.
 
+## Прикладная PostgreSQL рабочего пространства
+
+Для BB-082 используйте адрес прямого PostgreSQL-подключения к согласованному проекту с поддержкой экспортированных снимков. Нужны доверенный файл CA, login с правом `SET ROLE bb_cloud_migrator` и отдельный пароль в закрытом файле libpq. Для Supabase подтвердите настройки соединения и права на конкретном проекте. Передайте имена и пути через окружение.
+
+```bash
+PGHOST="$CLOUD_PG_HOST" PGPORT="$CLOUD_PG_PORT" PGDATABASE="$CLOUD_PG_DATABASE" PGUSER="$CLOUD_BACKUP_LOGIN" \
+  PGSSLROOTCERT="$CLOUD_TLS_CA_FILE" PGPASSFILE="$CLOUD_BACKUP_PASSFILE" \
+  pnpm --silent backup:cloud create --output "$BACKUP_DIR" --key-file "$RECOVERY_KEY"
+pnpm --silent backup:cloud verify --bundle "$CLOUD_BUNDLE" --sha256 "$CLOUD_PIN" --key-file "$RECOVERY_KEY"
+pnpm --silent backup:cloud restore --bundle "$CLOUD_BUNDLE" --sha256 "$CLOUD_PIN" --key-file "$RECOVERY_KEY" --output "$RESTORE_DIR"
+```
+
+Создание читает только схему `bb_cloud` по TLS с проверкой имени. Упакованные таблицы, роли-владельцы объектов, права, функции и политики RLS сверяются с одним repeatable-read снимком. Проверка повторно открывает копию отдельным runtime-login, проверяет доступ к профилю и квитанции при наличии данных, а также изоляцию акторов. Права входа в восстановленный кластер закрываются перед публикацией каталога. Для работы приложения после восстановления нужны сохранённая конфигурация установки, отдельные локальные идентификаторы и исходный серверный ключ дайджестов команд.
+
+Локальная репетиция `pnpm test:backup:cloud` прошла на двух изолированных кластерах. В копии прежняя команда вернула исходную квитанцию, конфликт устаревшей версии был отклонён, а следующая разрешённая запись обновила только копию. Фактическое время восстановления и проверки составило 1444 мс для этого набора. Для RPO/RTO провайдера нужны измерения на целевом проекте. [Результат репетиции](../evidence/workspace-restore.json)
+
 ## Если проверка завершилась ошибкой
 
 При `BACKUP_MANIFEST_MISMATCH` сверьте комплект с независимо сохранённым хешем. При `SOURCE_WAL_REQUIRED` сверьте путь и режим базы. При `POSTGRES_CAPTURE_FAILED` проверьте сокет, login, доступ к трём схемам и свободное место. При `POSTGRES_RESTORE_FAILED` проверьте версии миграций, место для временного кластера и непротиворечивость identity sequences. Для любого неуспешного результата сохраните предыдущую verified-копию.

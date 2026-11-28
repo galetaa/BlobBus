@@ -6,6 +6,13 @@ umask 077
 action=$1
 dump_dir=$2
 stage=$3
+store=${4:-postgres}
+case "$store" in
+  postgres) owner=bb_migrator; schemas=(control publisher reader); bootstrap=bootstrap.sql ;;
+  cloud) owner=bb_cloud_migrator; schemas=(bb_cloud); bootstrap=cloud-roles.sql ;;
+  *) exit 2 ;;
+esac
+schema_list=$(IFS=,; echo "${schemas[*]}")
 script_dir=$(cd "$(dirname "$0")" && pwd)
 bin=$(pg_config --bindir)
 base=(env -i PATH="$PATH" HOME="$stage" LC_ALL=C)
@@ -16,16 +23,23 @@ fingerprint(){
   {
     echo 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;'
     if [[ -n $source_snapshot ]]; then echo "SET TRANSACTION SNAPSHOT '$source_snapshot';"; fi
-    echo 'SET LOCAL ROLE bb_migrator;'
+    echo "SET LOCAL ROLE $owner;"
     cat "$script_dir/pg-content.sql"
+    if [[ $store == cloud ]]; then cat "$script_dir/cloud-policies.sql"; fi
     echo 'COMMIT;'
-  } | "$@" "${sql[@]}" | sha256sum | cut -d ' ' -f1
+  } | "$@" "${sql[@]}" -v schema_list="$schema_list" | sha256sum | cut -d ' ' -f1
 }
 capture(){
-  : "${PGHOST:?source Unix socket required}" "${PGDATABASE:?source database required}" "${PGUSER:?source login required}"
-  [[ $PGHOST = /* && $PGDATABASE =~ ^[a-zA-Z0-9_-]+$ && $PGUSER =~ ^[a-zA-Z0-9_-]+$ ]]
+  : "${PGHOST:?source host required}" "${PGDATABASE:?source database required}" "${PGUSER:?source login required}"
+  [[ $PGDATABASE =~ ^[a-zA-Z0-9_-]+$ && $PGUSER =~ ^[a-zA-Z0-9_.-]+$ ]]
   [[ ${PGPORT:-5432} =~ ^[0-9]{1,5}$ ]]
   source_env=("${base[@]}" PGHOST="$PGHOST" PGPORT="${PGPORT:-5432}" PGUSER="$PGUSER" PGDATABASE="$PGDATABASE" PGCONNECT_TIMEOUT=5)
+  if [[ $store == cloud ]]; then
+    [[ $PGHOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && ${PGSSLROOTCERT:-} = /* && -f $PGSSLROOTCERT && -n ${PGPASSFILE:-} ]]
+    source_env+=(PGSSLROOTCERT="$PGSSLROOTCERT" PGSSLMODE=verify-full PGGSSENCMODE=disable)
+  else
+    [[ $PGHOST = /* ]]
+  fi
   if [[ -n ${PGPASSFILE:-} ]]; then
     [[ $PGPASSFILE = /* && -f $PGPASSFILE && ! -L $PGPASSFILE && -O $PGPASSFILE && $(stat -c %a "$PGPASSFILE") =~ ^[46]00$ ]]
     source_env+=(PGPASSFILE="$PGPASSFILE")
@@ -36,15 +50,17 @@ capture(){
   source_pid=$SOURCE_TX_PID
   read_fd=${SOURCE_TX[0]}
   write_fd=${SOURCE_TX[1]}
-  cat >&"$write_fd" <<'SQL'
+  cat >&"$write_fd" <<SQL
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
-SET LOCAL ROLE bb_migrator;
+SET LOCAL ROLE $owner;
 SELECT pg_export_snapshot() || ' ' || to_char(statement_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
 SQL
   read -r snapshot cutoff <&"$read_fd"
   [[ $snapshot =~ ^[0-9A-Fa-f]+-[0-9A-Fa-f]+-[0-9]+$ ]]
-  "${source_env[@]}" "$bin/pg_dump" -w --role=bb_migrator --format=custom --strict-names \
-    --schema=control --schema=publisher --schema=reader --snapshot="$snapshot" --file="$dump_dir/store.dump"
+  schema_flags=()
+  for schema in "${schemas[@]}"; do schema_flags+=("--schema=$schema"); done
+  "${source_env[@]}" "$bin/pg_dump" -w --role="$owner" --format=custom --strict-names \
+    "${schema_flags[@]}" --snapshot="$snapshot" --file="$dump_dir/store.dump"
   expected=$(fingerprint "$snapshot" "${source_env[@]}")
   echo 'ROLLBACK;' >&"$write_fd"
   exec {write_fd}>&-
@@ -73,13 +89,18 @@ CONF
 "${target_env[@]}" "$bin/pg_ctl" -D "$stage/data" -l "$stage/postgres.log" -w start >/dev/null
 # Bootstrap cluster roles in the maintenance database. The restored database
 # itself starts empty and all restored objects are created as bb_migrator.
-"${target_env[@]}" "${sql[@]}" -f "$script_dir/../postgres/bootstrap.sql" >/dev/null
-"${target_env[@]}" "$bin/createdb" -w --template=template0 --owner=bb_migrator bb_drill
+"${target_env[@]}" "${sql[@]}" -f "$script_dir/../postgres/$bootstrap" >/dev/null
+"${target_env[@]}" "$bin/createdb" -w --template=template0 --owner="$owner" bb_drill
 target_env+=(PGDATABASE=bb_drill)
-"${target_env[@]}" "$bin/pg_restore" -w --exit-on-error --single-transaction --no-owner --role=bb_migrator -d bb_drill "$dump_dir/store.dump"
-migration_required=$("${target_env[@]}" node "$script_dir/../../packages/ops/src/verify-restored-pg.mjs")
-[[ $migration_required == true || $migration_required == false ]]
-"${target_env[@]}" "${sql[@]}" -f "$script_dir/pg-identity.sql" >/dev/null
+"${target_env[@]}" "$bin/pg_restore" -w --exit-on-error --single-transaction --no-owner --role="$owner" -d bb_drill "$dump_dir/store.dump"
+if [[ $store == cloud ]]; then
+  "${target_env[@]}" node "$script_dir/../../packages/ops/src/verify-restored-cloud.mjs"
+  migration_required=false
+else
+  migration_required=$("${target_env[@]}" node "$script_dir/../../packages/ops/src/verify-restored-pg.mjs")
+  [[ $migration_required == true || $migration_required == false ]]
+  "${target_env[@]}" "${sql[@]}" -f "$script_dir/pg-identity.sql" >/dev/null
+fi
 actual=$(fingerprint '' "${target_env[@]}")
 stop_cluster
 trap - EXIT

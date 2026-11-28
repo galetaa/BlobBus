@@ -1,0 +1,19 @@
+{
+  "mode": "LOCAL_POSTGRESQL_TLS_ISOLATED_RESTORE",
+  "cutoff": "2026-11-28T22:50:27.075Z",
+  "logicalSha256": "10a61e208312f0eb8653e6ded460dacaeb496130f73a8fe6b5bbfcad9e5144bf",
+  "sourceConnection": "verify-full",
+  "sourceSchemas": [
+    "bb_cloud"
+  ],
+  "snapshotRevision": "2",
+  "isolatedRevision": "3",
+  "sourceRevisionAfterDrill": "2",
+  "operationId": "586c6c88-d32c-426e-b003-313052331ac1",
+  "restoredReceiptMatches": true,
+  "foreignActor": "WORKSPACE_NOT_FOUND",
+  "staleMutation": "REVISION_CONFLICT",
+  "createIncludingVerifyMs": 1257,
+  "restoreAndVerifyMs": 1444,
+  "providerQualification": "PENDING"
+}

@@ -91,8 +91,19 @@ export class DraftPages {
         const count = db
           .prepare('SELECT count(*) n FROM job_list_snapshots WHERE actor_id=?')
           .get(actor.id)
-        if (Number(count?.n) >= 4)
-          throw new DraftError(429, 'SNAPSHOT_QUOTA_EXCEEDED')
+        if (Number(count?.n) >= 4) {
+          // A first page with no continuation has no cursor to invalidate. Keep all replayable pages.
+          const retired = db
+            .prepare(
+              `DELETE FROM job_list_snapshots WHERE id=(
+            SELECT s.id FROM job_list_snapshots s WHERE s.actor_id=? AND NOT EXISTS(
+              SELECT 1 FROM job_list_snapshot_rows r WHERE r.snapshot_id=s.id AND r.ordinal>=s.page_size)
+            ORDER BY s.created_at,s.id LIMIT 1)`,
+            )
+            .run(actor.id)
+          if (!retired.changes)
+            throw new DraftError(429, 'SNAPSHOT_QUOTA_EXCEEDED')
+        }
         id = randomUUID()
         const filters = JSON.stringify({
           appId: q.appId,

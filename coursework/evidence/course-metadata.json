@@ -1,0 +1,33 @@
+{
+  "asOf": "2026-11-28",
+  "institution": "ГУАП",
+  "discipline": "Проектирование информационных систем",
+  "city": "Санкт-Петербург",
+  "workingTitle": "Проектирование и разработка информационной системы BlobBus для проверяемого обмена событиями и исследования их публикации в Ethereum",
+  "approvedTopic": null,
+  "topicApprovalEvidence": null,
+  "studentName": null,
+  "group": null,
+  "unit": null,
+  "titleTemplate": null,
+  "teacherNamedInCriteria": "Мирошниченко Н. И.",
+  "teacherForGroup": null,
+  "defenseSlot": null,
+  "reportUploadDeadline": null,
+  "reportFreeze": null,
+  "rehearsalDate": null,
+  "releaseCommit": null,
+  "buildDigest": null,
+  "criteriaSource": {
+    "id": "COURSE-2026",
+    "registeredSha256": "5f1d91f929ec4462a6290321c0689f52f252ecf2dc44aa309c84229be17b9894",
+    "registry": "../../docs/20_SOURCES.md"
+  },
+  "scopeBaseline": "../../SPEC_BASELINE.md",
+  "criteriaMatrix": "../../docs/22_COURSEWORK_ALIGNMENT.md",
+  "workingEvidence": "../../infra/evidence/dashboard.md",
+  "c0": "BLOCKED",
+  "c0Reason": "Официальную тему, реквизиты группы и личный календарь предстоит подтвердить.",
+  "submission": "NOT_DONE",
+  "defense": "NOT_DONE"
+}

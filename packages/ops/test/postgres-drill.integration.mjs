@@ -63,6 +63,28 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     INSERT INTO control.benchmark_payload_downloads(actor_id,artifact_id) SELECT actor_id,artifact_id FROM completed`,
     [await readFile(bundleFile)],
   )
+  const review = await readFile(
+    join(
+      source,
+      'infra/evidence/benchmark-preflight/dashboard/preflight-allowed.json',
+    ),
+  )
+  const { manifest } = JSON.parse(review)
+  const selection = {
+    profileId: manifest.scenario,
+    seed: String(manifest.seed),
+    content: manifest.content,
+    fee: manifest.fee,
+    preset: 'paired',
+    budgetLimitWei: manifest.resources.totalBudgetWei,
+    dryRun: true,
+    reason: 'Restore drill',
+  }
+  await pool.query(
+    `INSERT INTO control.benchmark_reviews(actor_id,app_id,stand_digest,idempotency_key,selection,request_digest,status,started_at,finished_at,report,report_digest,storage)
+    SELECT imported_by,app_id,stand_digest,gen_random_uuid(),$1,sha256('restore-review'::bytea),'SUCCEEDED',now(),now(),$2,sha256($2),'{"state":"UNAVAILABLE","availableBytes":null}'::jsonb FROM control.benchmark_runs`,
+    [selection, review],
+  )
   await pool.query(`INSERT INTO publisher.signer_accounts(chain_id,address,initial_nonce,next_nonce,paused_reason)
     VALUES (31337,decode(repeat('3a',20),'hex'),17,18,'UNKNOWN_CONSUMED_NONCE')`)
   await pool.query(`INSERT INTO reader.chain_blocks(chain_id,block_hash,number,parent_hash,timestamp,source_id,canonical,finalized)

@@ -1,0 +1,81 @@
+{
+  "implementationCommit": "c5668f5f3dba951c17a4528a07c1eb20ffdd5707",
+  "tasks": [
+    "BB-052",
+    "BB-063"
+  ],
+  "requirements": [
+    "REQ-UI-014 (dry run)",
+    "REQ-API-015 (operation replay)",
+    "REQ-BENCH-001 (core simulation profiles)"
+  ],
+  "scope": "Browser and authenticated control API dry-run for the frozen local simulation profiles. Deployment of a new run is a separate command.",
+  "catalog": {
+    "coreProfiles": 25,
+    "policies": 8,
+    "environment": "LOCAL_SIMULATION",
+    "designSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4"
+  },
+  "files": {
+    "preflight-allowed.json": "10974d39a8792a77edaa066390b9b49296d6bd423a06058d187e932eb7576541",
+    "preflight-allowed.png": "f6dcbcbe2070309afef14ab79f3d89b3b1915280b4e9ed5077238a61ed9bd699",
+    "preflight-budget.json": "7bee8795ab011fe5eae71b4356c9083ff46d2d085688fcc43a45b5e7fa035f1f",
+    "preflight-budget.png": "b87a23cf82b8bbb17d68cf23c79e6015bb8342c421e5a0e4d3e4358cca886d96"
+  },
+  "chromium": {
+    "scenario": "W1-01",
+    "seed": "1",
+    "policySelection": "paired",
+    "offered": 193,
+    "warmup": 17,
+    "steady": 176,
+    "firstResponseLost": true,
+    "sameKeyAndOperationAfterReload": true,
+    "changeInvalidatedReview": true,
+    "startAllowedByInitialTransportQuotes": [
+      true,
+      false
+    ],
+    "reviewSha256": [
+      "9bb10cecb47bcd70cf5f55cf1b83781edb4aa96fda5fee71615d4632269af7ae",
+      "28001345943617662271225b9bd0bb9e03c3b1e7afaa9f96d0363a2a9ee0d520"
+    ]
+  },
+  "cleanReplay": {
+    "cleanLocalClone": true,
+    "dependencies": "pnpm --offline --frozen-lockfile --filter @blobbus/benchmark-runner... install",
+    "build": "pnpm --filter @blobbus/benchmark-runner build",
+    "outputs": "Both CLI outputs exactly equal the respective saved HTTP bodies plus the CLI trailing newline."
+  },
+  "checks": [
+    "pnpm lint",
+    "pnpm typecheck",
+    "pnpm --filter @blobbus/benchmark-runner test:unit (35 passed)",
+    "pnpm --filter @blobbus/db test:integration",
+    "pnpm --filter @blobbus/dashboard test:integration",
+    "pnpm --filter @blobbus/dashboard test:jobs-browser",
+    "pnpm test:backup:postgres"
+  ],
+  "postgres": {
+    "controlMigration": 15,
+    "restartedRunningReviewMatchesOriginal": true,
+    "terminalMutationRejected": true,
+    "restoreFixture": "Stored browser preflight and operation restored in a separate cluster",
+    "logicalSha256": "8903180439289289090812c4db08e2baf571e848a2a5856c287ee26699a97315",
+    "captureMs": 163,
+    "restoreAndVerifyMs": 783
+  },
+  "storageChecks": [
+    "Writable private directory with actual statfs",
+    "Insufficient space for requested lower bound",
+    "Unavailable directory"
+  ],
+  "otherCliSelections": {
+    "seed": "1001",
+    "fee": "low",
+    "content": "zero80",
+    "offered": 189,
+    "trainingGridConfigurations": 26,
+    "singlePolicy": "blobbus_v1"
+  }
+}

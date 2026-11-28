@@ -230,6 +230,17 @@ export async function dispatchTick(
   return result
 }
 
+// Reuse the paused decision path: observe every unresolved nonce family under
+// the sender fence, without signing, broadcasting or reserving new work.
+export async function reconcileSenderStartup(
+  store: DispatchStore,
+  lease: SenderLease,
+  network: WorkerNetwork,
+) {
+  const result = await runDecision(store, lease, network, true)
+  return result.state === 'DISPATCH_PAUSED'
+}
+
 async function runDecision(
   store: DispatchStore,
   lease: SenderLease,

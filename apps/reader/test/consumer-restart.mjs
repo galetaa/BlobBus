@@ -2,15 +2,13 @@
 // The reader verifies the actual calldata and signatures and serves the real lease/ACK API.
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
-import { fork } from 'node:child_process'
+import { restartWorker } from '../../../scripts/test/restart-worker.mjs'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
-import { once } from 'node:events'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import process from 'node:process'
 import test from 'node:test'
-import { clearTimeout, setTimeout } from 'node:timers'
 import { fileURLToPath, URL } from 'node:url'
 import pg from 'pg'
 import { bytesToHex, encodeFunctionData, keccak256 } from 'viem'
@@ -187,50 +185,18 @@ test(
     const children = []
     t.after(async () => {
       release.resolve()
-      for (const { child, exit } of children) {
-        if (child.exitCode === null && child.signalCode === null)
-          child.kill('SIGKILL')
-        await exit
-      }
+      for (const worker of children) await worker.close()
       observer.close()
       await api.close()
     })
     function start() {
-      const child = fork(
-        fileURLToPath(
-          new URL('../../demo-consumer/dist/cli.js', import.meta.url),
-        ),
-        ['worker'],
-        { env, execArgv: [], stdio: ['ignore', 'ignore', 'pipe', 'ipc'] },
+      const worker = restartWorker(
+        new URL('../../demo-consumer/dist/cli.js', import.meta.url),
+        'worker',
+        env,
       )
-      let diagnostic = ''
-      child.stderr.on('data', (data) => {
-        diagnostic += data.toString()
-      })
-      const ready = Promise.withResolvers()
-      child.on('message', (m) => {
-        if (m.state === 'RUNNING') ready.resolve(performance.now())
-      })
-      const exit = once(child, 'exit')
-      children.push({ child, exit })
-      const observe = (value) =>
-        Promise.race([
-          value,
-          exit.then(() => {
-            throw Error(
-              'Worker exited before milestone: ' + diagnostic.slice(-200),
-            )
-          }),
-          new Promise((_, reject) => {
-            const timer = setTimeout(() => reject(Error('RTO exceeded')), 60000)
-            timer.unref()
-            value.then(
-              () => clearTimeout(timer),
-              () => clearTimeout(timer),
-            )
-          }),
-        ])
-      return { child, exit, ready: ready.promise, observe }
+      children.push(worker)
+      return worker
     }
     const inbox = () =>
       observer

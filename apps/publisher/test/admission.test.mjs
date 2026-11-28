@@ -1950,3 +1950,8 @@ test('Runtime commands preserve the intake transaction, actor scope, revision an
       ),
   )
 })
+
+test('T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness', async t => {
+  const { qualifySenderRestart } = await import('./restart-sender.mjs')
+  await qualifySenderRestart(t, await setup(t, 180))
+})

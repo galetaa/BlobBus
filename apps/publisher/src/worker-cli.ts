@@ -13,7 +13,7 @@ import { address, bytes32, signature65, uint256 } from '@blobbus/protocol'
 import { qualifiedSources } from '@blobbus/chain'
 import { claimSender, renewSender, dbHex } from './sender-account.js'
 import { DispatchStore } from './dispatch-store.js'
-import { dispatchTick } from './dispatch-worker.js'
+import { dispatchTick, reconcileSenderStartup } from './dispatch-worker.js'
 import { prepareReplacement } from './replacement.js'
 import { reconcileFamily } from './reconciliation.js'
 
@@ -66,11 +66,8 @@ export async function runDispatch(
     throw new Error('SENDER_CONFIGURATION_MISMATCH')
   const worker = randomUUID()
   const lifecycle = workerLifecycle()
+  let startupReconciled = false
   try {
-    if (process.env.BB_SUPERVISED === '1') {
-      await network.checkDeployment()
-      lifecycle.ready()
-    }
     do {
       if (lifecycle.stopping) break
       const started = Date.now()
@@ -133,6 +130,14 @@ export async function runDispatch(
               observer = undefined
             }
             const store = new DispatchStore(db, ctx, manifest, current.digest)
+            if (action === 'dispatch-worker' && !startupReconciled) {
+              startupReconciled = await reconcileSenderStartup(
+                store,
+                lease,
+                network,
+              )
+              if (startupReconciled) lifecycle.ready()
+            }
             console.log(
               JSON.stringify(
                 await dispatchTick(store, lease, {

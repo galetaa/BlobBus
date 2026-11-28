@@ -1,0 +1,176 @@
+{
+  "sourceCommit": "372e468a75d1b306f1cb47ee78e5243667ff98e7",
+  "sourceTree": "fec1c481639e05f5156063f446e1136f96ec8600",
+  "requirements": [
+    "REQ-REL-015",
+    "REQ-NFR-004"
+  ],
+  "backlog": [
+    "BB-056"
+  ],
+  "acceptance": [
+    "T-DATA-006"
+  ],
+  "environment": {
+    "platform": "Linux x86_64",
+    "node": "v22.21.1",
+    "pnpm": "10.18.3",
+    "lockfileSha256": "15d16b9210d2ff5df04f1a00098f1f25be21ab327eb90ba26cfca1f328f94a2b",
+    "m0LockfileSha256": "12d47e47612da62ad1f45c6f3b93d84263444160a6d96727f3cf65b1c09ffe6d"
+  },
+  "verification": {
+    "source": "Tracked sources from git archive. The successful Registry deployment used the same tree with its Git metadata present.",
+    "checks": [
+      {
+        "command": "pnpm install --offline --frozen-lockfile",
+        "exit": 0,
+        "elapsedMs": 2806
+      },
+      {
+        "command": "pnpm --dir infra/m0 install --offline --frozen-lockfile",
+        "exit": 0,
+        "elapsedMs": 727
+      },
+      {
+        "command": "pnpm lint",
+        "exit": 0,
+        "elapsedMs": 3237
+      },
+      {
+        "command": "pnpm typecheck",
+        "exit": 0,
+        "elapsedMs": 15793
+      },
+      {
+        "command": "pnpm build",
+        "exit": 0,
+        "elapsedMs": 15459
+      },
+      {
+        "command": "pnpm test:integration",
+        "exit": 0,
+        "elapsedMs": 18117
+      },
+      {
+        "command": "pnpm test:backup:postgres",
+        "exit": 0,
+        "elapsedMs": 8053
+      },
+      {
+        "command": "pnpm test:dr:electra",
+        "exit": 0,
+        "elapsedMs": 122333
+      }
+    ],
+    "initialDrAttempt": {
+      "exit": 1,
+      "reason": "Registry requires Git provenance for its build inputs. The bare source archive lacked commit history."
+    }
+  },
+  "qualification": {
+    "profile": "local-full",
+    "mode": "local-electra",
+    "chainId": "4311928",
+    "genesisHash": "0x31f95ad280f42a12a0e0a3d3b87dc1a25fd4d89e8a03382cc3b028a6eb1c1b09",
+    "registry": "0x154222ffb47cf2ab7c65bd3104a3a5e826f79537",
+    "deploymentTx": "0xcb90b3f4005c9a8e7b9bebb223658caf4ffbce2c01dc39062a7e060749a2209e",
+    "deploymentBlock": "2",
+    "deploymentBlockHash": "0xd1ea9ca61b17a76d84ee7460aaa3f35e534d739fb14aa375b4120efbcea074eb",
+    "runtimeBytecodeHash": "0xb59be7ed39bcd74839785f1735ac5ffa4a3025ad5153822688ad3abc13c86102",
+    "deploymentSha256": "ee203e80b4f50b8b03dd83727f1d0a8960e370b6f9f40d56a92c33a061eddb0f",
+    "applicationSha256": "e1a486d9c42758a2065a428cbf497ec37d11282b0ae1d7cc81eaef1b6ffffc9d",
+    "configSha256": "70c5508af01aed11c5efc16dafa721d4cef9d75202c2af9a8defd142cf166f94",
+    "verifiedExit": 0,
+    "changedRuntimeExit": 6,
+    "changedRuntimeCode": "CHAIN_VERIFICATION_FAILED"
+  },
+  "eventId": "0x4758466e7c4be601a788ea216541f3d6f65eb2ab6067e0372b7c4e6306e96772",
+  "originalOccurrence": {
+    "publicationId": "711d3ef8-8423-44e3-8bf1-fc5912905e63",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0x276da866092cb3229e64a4e33ce9cc50a15fe44761a72f43f812bc535605dd63",
+    "blockHash": "0xed00e34f2653c884f3d3f20d732823e38753ebdefc4070d759e2fab7234ea7a0",
+    "blockNumber": "10",
+    "logIndex": 0,
+    "chainState": "INCLUDED",
+    "availability": "AVAILABLE",
+    "publisher": "0xb18893bbe495ab0c118cda9353e0c6380b4fc9df",
+    "observedAt": "2026-11-28T12:20:09.619Z"
+  },
+  "staleBackup": {
+    "reader": {
+      "scanBefore": "7",
+      "scanAfter": "11",
+      "occurrence": {
+        "eventId": "0x4758466e7c4be601a788ea216541f3d6f65eb2ab6067e0372b7c4e6306e96772",
+        "transactionHash": "0x276da866092cb3229e64a4e33ce9cc50a15fe44761a72f43f812bc535605dd63",
+        "blockHash": "0xed00e34f2653c884f3d3f20d732823e38753ebdefc4070d759e2fab7234ea7a0",
+        "blockNumber": "10",
+        "canonical": true,
+        "finalized": false,
+        "availability": "AVAILABLE",
+        "structure": "VALID",
+        "authorized": true,
+        "signature": "VALID",
+        "versionedHash": "0x017ebeae118ae95f401a097917a7ecb30fefec53f73e748ee0055f303d73eab3",
+        "payloadHash": "0x554eb0e69c6e16f7574756935b73239f816e8dc0be1fac0d4263f63642f3dfab"
+      }
+    },
+    "backupManifestSha256": "e881c14d0b661c39417bdf50d262a87bbfdb6fb1ee023760377ba351d2793514",
+    "cutoff": "2026-11-28T12:19:55.681Z",
+    "incidentAt": "2026-11-28T12:20:11.875Z",
+    "recoveryPointAgeMs": 16194,
+    "restoreAndInvestigateMs": 5139,
+    "local": {
+      "next_nonce": "0",
+      "paused_reason": "UNEXPECTED_NONCE_CONSUMED",
+      "evidence_rows": "1",
+      "attempts": "0",
+      "ledger_entries": "0"
+    },
+    "report": {
+      "chainId": "4311928",
+      "registry": "0x154222ffb47cf2ab7c65bd3104a3a5e826f79537",
+      "payer": "0xb18893bbe495ab0c118cda9353e0c6380b4fc9df",
+      "accountId": "7519f521-1e50-4de5-ac08-bff80e823617",
+      "contextId": "4daa30af-9586-4292-a495-f86845e5ddbb",
+      "restoredNextNonce": "0",
+      "minedNonce": "1",
+      "observedBlock": "10",
+      "observedBlockHash": "0xed00e34f2653c884f3d3f20d732823e38753ebdefc4070d759e2fab7234ea7a0",
+      "pausedReason": "UNEXPECTED_NONCE_CONSUMED",
+      "state": "UNEXPECTED_NONCE_CONSUMED",
+      "evidence": {
+        "nonce": "0",
+        "transactionHash": "0x276da866092cb3229e64a4e33ce9cc50a15fe44761a72f43f812bc535605dd63",
+        "blockNumber": "10",
+        "blockHash": "0xed00e34f2653c884f3d3f20d732823e38753ebdefc4070d759e2fab7234ea7a0",
+        "transactionIndex": "0",
+        "payer": "0xb18893bbe495ab0c118cda9353e0c6380b4fc9df",
+        "destination": "0x154222ffb47cf2ab7c65bd3104a3a5e826f79537",
+        "inputKeccak256": "0x5dbd582c5fe91406858a5f498f62ee64aa7dfccde786079aceaa574adc9a3ec9",
+        "inputBytes": 164,
+        "blobVersionedHashes": [
+          "0x017ebeae118ae95f401a097917a7ecb30fefec53f73e748ee0055f303d73eab3"
+        ],
+        "receiptStatus": "SUCCESS",
+        "actualWei": "33041459472422"
+      },
+      "record": {
+        "recordedAt": "2026-11-28T12:20:14.162Z",
+        "firstSourceId": "isolated-stale-backup",
+        "pausedReason": "UNEXPECTED_NONCE_CONSUMED"
+      },
+      "genesisHash": "0x31f95ad280f42a12a0e0a3d3b87dc1a25fd4d89e8a03382cc3b028a6eb1c1b09",
+      "sourceId": "isolated-stale-backup"
+    }
+  },
+  "sha256": {
+    "qualification": "e2da137dcb1ae2df1d019b5f03c9e94e56dc5850b2f70347b8e98fd25cb8e8b7",
+    "application": "8ed30665d646bfdef76dd39d0d7f1605fe92d330bf2663bf7004b61efe79ae25",
+    "deployment": "ee203e80b4f50b8b03dd83727f1d0a8960e370b6f9f40d56a92c33a061eddb0f",
+    "commandLogIndex": "d62d8bbaae04d310ed527133089e0f6a33553b2fd6e21c3b78e3e47080fbe844"
+  },
+  "scope": "Private Electra. The recovery duration ends after the sender halt, persisted receipt evidence and independent reader replay. Restarting payments, reconciling the complete budget and finalized consumer delivery are outside this measurement."
+}

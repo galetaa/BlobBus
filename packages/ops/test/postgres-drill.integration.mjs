@@ -91,43 +91,67 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     [selection, review],
   )
   const managed = join(source, 'infra/evidence/benchmark-managed')
-  const card = JSON.parse(await readFile(join(managed, 'run.json'), 'utf8'))
-  const artifact = await readFile(join(managed, 'result.json'))
-  assert.deepEqual(JSON.parse(artifact), card.outcome)
-  await pool.query(
-    `WITH reviewed AS (
+  async function seedExecution(directory, analysis) {
+    const card = JSON.parse(await readFile(join(directory, 'run.json'), 'utf8'))
+    const artifact = await readFile(join(directory, 'result.json'))
+    assert.deepEqual(JSON.parse(artifact), card.outcome)
+    if (analysis) assert.equal(analysis.resultSha256, card.outcome.resultSha256)
+    await pool.query(
+      `WITH reviewed AS (
        INSERT INTO control.benchmark_reviews(id,actor_id,app_id,stand_digest,idempotency_key,selection,request_digest,status,started_at,finished_at,report,report_digest,storage)
        SELECT $1,imported_by,app_id,stand_digest,gen_random_uuid(),$2,sha256('managed-review'::bytea),'SUCCEEDED',now(),now(),$3,sha256($3),'{"state":"UNAVAILABLE","availableBytes":null}'::jsonb
        FROM control.benchmark_runs RETURNING id,actor_id,app_id,stand_digest
      ), stopped AS (
-       INSERT INTO control.benchmark_executions(id,actor_id,app_id,stand_digest,review_id,review_digest,initialized,lifecycle,created_at,started_at,finished_at,progress,outcome,artifact_id,report,report_digest)
-       SELECT $4,actor_id,app_id,stand_digest,id,decode($5,'hex'),true,'STOPPED',$6,$7,$8,$9,$10,$11,$12,decode($13,'hex')
+       INSERT INTO control.benchmark_executions(id,actor_id,app_id,stand_digest,review_id,review_digest,initialized,lifecycle,created_at,started_at,finished_at,progress,outcome,artifact_id,report,report_digest${analysis ? ',analysis' : ''})
+       SELECT $4,actor_id,app_id,stand_digest,id,decode($5,'hex'),true,'STOPPED',$6,$7,$8,$9,$10,$11,$12,decode($13,'hex')${analysis ? ',$14' : ''}
        FROM reviewed RETURNING id,actor_id
      ) INSERT INTO control.benchmark_run_commands(run_id,actor_id,action,idempotency_key,request_digest,reason)
        SELECT id,actor_id,action,gen_random_uuid(),sha256(convert_to(action,'UTF8')),'Restore drill'
        FROM stopped CROSS JOIN (VALUES ('BENCHMARK_START'),('BENCHMARK_STOP')) commands(action)`,
-    [
-      card.reviewId,
-      { ...card.selection, dryRun: true, reason: 'Restore drill' },
-      Buffer.from(JSON.stringify(card.review) + '\n'),
-      card.run.runId,
-      card.review.reviewSha256,
-      card.run.createdAt,
-      card.startedAt,
-      card.finishedAt,
-      card.progress,
-      card.outcome,
-      card.artifacts[0].id,
-      artifact,
-      card.artifacts[0].sha256,
-    ],
-  )
+      [
+        card.reviewId,
+        { ...card.selection, dryRun: true, reason: 'Restore drill' },
+        Buffer.from(JSON.stringify(card.review) + '\n'),
+        card.run.runId,
+        card.review.reviewSha256,
+        card.run.createdAt,
+        card.startedAt,
+        card.finishedAt,
+        card.progress,
+        card.outcome,
+        card.artifacts[0].id,
+        artifact,
+        card.artifacts[0].sha256,
+        ...(analysis ? [analysis] : []),
+      ],
+    )
+    return card
+  }
+  const card = await seedExecution(managed)
   // Upgrade both kinds of populated run, retaining existing export foreign keys.
   await migrateStore(pool, 'control')
   assert.equal(
     (await pool.query('SELECT id FROM control.benchmark_export_targets'))
       .rowCount,
     2,
+  )
+  const evidence = join(source, 'infra/evidence/benchmark-analysis')
+  const importedAnalysis = JSON.parse(
+    await readFile(join(evidence, 'reference-analysis.json'), 'utf8'),
+  )
+  assert.equal(importedAnalysis.resultSha256, measured.resultSha256)
+  assert.equal(
+    (
+      await pool.query(
+        "UPDATE control.benchmark_runs SET analysis=$1 WHERE result_digest=decode($2,'hex')",
+        [importedAnalysis, measured.resultSha256],
+      )
+    ).rowCount,
+    1,
+  )
+  await seedExecution(
+    evidence,
+    JSON.parse(await readFile(join(evidence, 'analysis.json'), 'utf8')),
   )
   const replay = await readFile(join(managed, 'replay.zip'))
   const proof = JSON.parse(

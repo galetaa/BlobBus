@@ -1,0 +1,80 @@
+{
+  "requirements": [
+    "REQ-API-024",
+    "REQ-UI-014",
+    "REQ-BENCH-003",
+    "REQ-BENCH-004",
+    "REQ-BENCH-005",
+    "REQ-OPS-024"
+  ],
+  "backlog": [
+    "BB-052",
+    "BB-063"
+  ],
+  "implementationCommit": "09ecce779a141adea50aa94fad890baa44301fac",
+  "source": "SIMULATED_EXOGENOUS",
+  "node": "22.21.1",
+  "pnpm": "10.18.3",
+  "api": "GET /v1/control/benchmark-runs/{runId}/analysis",
+  "evidence": {
+    "run": "run.json",
+    "metadataDownload": "result.json",
+    "analysis": "analysis.json",
+    "reference": "reference-analysis.json",
+    "viewportWidth": 360,
+    "mobile": "mobile.png"
+  },
+  "regeneration": {
+    "receipt": {
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "status": "STOPPED",
+      "resultSha256": "db46ab177b1597faccfb489571654733b2c87998e8ef2d88d95a4b977d450650",
+      "offered": 837,
+      "presets": 8
+    },
+    "analysisSha256": "082ab9c9a1414dc3c60e4c16bdce5284b7213590392bb2013aa0a42a174893ba",
+    "checkedPolicies": 8,
+    "phasesPerPolicy": 2,
+    "latencyStagesPerPhase": 6,
+    "checkedAgainstEventRows": true,
+    "checkedAgainstIndependentLedger": true,
+    "identicalAnalysis": true
+  },
+  "reproductionScript": {
+    "verified": {
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "status": "STOPPED",
+      "resultSha256": "db46ab177b1597faccfb489571654733b2c87998e8ef2d88d95a4b977d450650",
+      "offered": 837,
+      "presets": 8
+    },
+    "historicalResultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+    "latencyStages": 6,
+    "phases": 2,
+    "comparedWithEventRows": true
+  },
+  "legacyTrainingGrid": {
+    "source": "infra/evidence/benchmark-training/W1-01/pseudorandom/high.tar.zst",
+    "directory": "high/1001",
+    "resultSha256": "0980b6d71e99b3a4961b5d386c1962132a46ccb7c47ee591222e522fe4753596",
+    "distinctJournals": 26,
+    "presets": 8,
+    "checkedAgainstEventRows": true
+  },
+  "controlRestore": {
+    "state": "PASSED",
+    "operation": "postgres-drill",
+    "cutoff": "2026-11-28T15:16:46.404Z",
+    "logicalSha256": "f6af2d5e7af3b683298f907ab105c0e38e0c2bcf26d9dbaae3793125ea2e1895",
+    "captureMs": 314,
+    "restoreAndVerifyMs": 931
+  },
+  "checks": [
+    "A clean offline install and build reproduced the recorded stop and the API projection. Each of the sixteen policy/phase combinations was compared with its event journal. The ledger verifier checked both payload-byte totals independently for each policy.",
+    "The API suite exercised an active run, normal completion, early stop, a different deployment, the previous schema without stored analysis, and a persisted result while its source directory was offline.",
+    "The browser switched from steady state to warm-up and between policies and stages; it checked the p99 sample size warning and the finalized cost quotient on the stopped run.",
+    "An isolated PostgreSQL cluster restored populated control tables after upgrading from version 016 through 018. The drill compared logical contents and role grants."
+  ]
+}

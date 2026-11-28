@@ -1,3 +1,4 @@
+import { BenchmarkList, BenchmarkResult } from '../ui/benchmarks'
 import { Workspaces } from '../ui/workspaces'
 import { CheckpointDetail } from '../ui/checkpoints'
 import { EventSearch, EventDetail } from '../ui/events'
@@ -132,6 +133,9 @@ function Workspace({
     ['jobs', 'Задания'],
     ['workspaces', 'Рабочие пространства'],
     ['streams', 'Потоки'],
+    ...(s.scopes.includes('benchmarks:read')
+      ? [['benchmarks', 'Benchmark Lab']]
+      : []),
     ...(s.scopes.includes('events:read')
       ? [['events', 'События и восстановление']]
       : []),
@@ -214,6 +218,13 @@ function Workspace({
               s={s}
               {...(c.data ? { c: c.data } : {})}
             />
+          ) : section === 'benchmarks' &&
+            s.scopes.includes('benchmarks:read') ? (
+            id ? (
+              <BenchmarkResult key={id} id={id} />
+            ) : (
+              <BenchmarkList s={s} />
+            )
           ) : section === 'profile' ? (
             <Profile s={s} exit={exit} />
           ) : c.error ? (

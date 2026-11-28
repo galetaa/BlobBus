@@ -20,7 +20,7 @@ export async function mountWeb(
     await web.close()
   })
   api.get('/*', async (r, reply) => {
-    if (r.url.startsWith('/bff/'))
+    if (r.url.startsWith('/bff/') || r.url.startsWith('/v1/'))
       return reply
         .code(404)
         .send({

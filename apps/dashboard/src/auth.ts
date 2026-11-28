@@ -215,6 +215,20 @@ export class DashboardAuth {
   session(token: string | undefined, csrf?: string) {
     return inTransaction(this.pool, (c) => this.active(c, token, csrf))
   }
+  signPage(value: string) {
+    return this.hmac('benchmark-page', value)
+  }
+  asSession<T>(
+    token: string | undefined,
+    work: (
+      c: PoolClient,
+      user: Awaited<ReturnType<DashboardAuth['session']>>,
+    ) => Promise<T>,
+  ) {
+    return inTransaction(this.pool, async (c) =>
+      work(c, await this.active(c, token)),
+    )
+  }
   asOwner<T>(
     token: string | undefined,
     csrf: string | undefined,

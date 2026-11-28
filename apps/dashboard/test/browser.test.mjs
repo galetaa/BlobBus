@@ -79,7 +79,12 @@ test(
       {
         login: 'studio.owner',
         displayName: 'Владелец установки',
-        scopes: [...actor.scopes, 'events:publish'],
+        scopes: [
+          ...actor.scopes,
+          'events:publish',
+          'benchmarks:read',
+          'benchmarks:import',
+        ],
         appIds: actor.appIds,
         jobGrants: actor.jobGrants,
       },
@@ -157,6 +162,48 @@ test(
     await button('Войти').waitFor()
     await shot('sc-001-login')
     await login('studio.owner', ownerPass)
+    await link('Benchmark Lab').click()
+    await page
+      .getByText('В этом стенде пока нет сохранённых прогонов.')
+      .waitFor()
+    await button('Импортировать контрольную серию').click()
+    await link('W1-01 · seed 1').click()
+    await page.getByRole('heading', { name: 'Сравнение политик' }).waitFor()
+    assert.equal(await page.locator('.bench-table tbody tr').count(), 8)
+    assert.match(
+      await page.locator('.bench-table tbody tr').last().innerText(),
+      /160.*176/s,
+    )
+    const amount = page.locator('.bench-values dd').first()
+    const initial = await amount.innerText()
+    await page
+      .getByLabel('Политика', { exact: true })
+      .selectOption('calldata_immediate_v1')
+    assert.notEqual(await amount.innerText(), initial)
+    await page.getByLabel('Интервал наблюдения').selectOption('warmup')
+    assert.match(
+      await page.locator('.bench-table tbody tr').last().innerText(),
+      /17/,
+    )
+    await page.getByLabel('Интервал наблюдения').selectOption('steady')
+    await shot('benchmark-desktop')
+    await page.setViewportSize({ width: 360, height: 800 })
+    assert.ok(
+      await page.evaluate(
+        () =>
+          globalThis.document.documentElement.scrollWidth <=
+          globalThis.innerWidth,
+      ),
+      'benchmark reflows at 360px',
+    )
+    await shot('benchmark-mobile')
+    const dl = page.waitForEvent('download')
+    await page.getByRole('link', { name: /Скачать агрегаты JSON/ }).click()
+    const download = await dl
+    assert.match(download.suggestedFilename(), /^benchmark-.*\.json$/)
+    assert.equal(await download.failure(), null)
+    if (dir) await download.saveAs(join(dir, 'benchmark-summary.json'))
+    await page.setViewportSize({ width: 1366, height: 768 })
     await link('Ключи API').click()
     await button('Создать ключ').click()
     await page.getByLabel('Название ключа').fill('Доступ к GPU очереди')

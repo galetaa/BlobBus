@@ -1,3 +1,4 @@
+import { benchmarkRoutes } from './benchmark-routes.js'
 import { healthRoutes } from '@blobbus/observability/health'
 import { verifyStore } from '@blobbus/db/migrations'
 import { CloudDocuments } from './cloud-documents.js'
@@ -172,6 +173,7 @@ export function dashboardServer(
       },
     })
   })
+  benchmarkRoutes(api, auth, token)
   const authPath = '/bff/v1/auth'
   api.post(authPath + '/login', async (r, reply) => {
     empty.parse(r.query)

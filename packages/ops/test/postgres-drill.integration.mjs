@@ -21,6 +21,27 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
   await pool.query(
     `INSERT INTO control.users(login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES('drill','drill','DR synthetic','SYNTHETIC-DIGEST','{}','viewer','DISABLED')`,
   )
+  const report = await readFile(
+    new URL(
+      '../../../infra/evidence/benchmark-lab/summary.json',
+      import.meta.url,
+    ),
+  )
+  const measured = JSON.parse(report)
+  await pool.query(
+    `WITH imported AS (
+    INSERT INTO control.benchmark_runs(app_id,stand_digest,result_digest,imported_by,status,completeness,summary,report,artifact_digest)
+    SELECT sha256('restore-app'::bytea),sha256('restore-stand'::bytea),decode($1,'hex'),id,'COMPLETED',$2,$3,$4,sha256($4)
+    FROM control.users WHERE normalized_login='drill' RETURNING id,app_id,stand_digest,imported_by)
+    INSERT INTO control.benchmark_imports(actor_id,idempotency_key,app_id,stand_digest,release_digest,run_ids)
+    SELECT imported_by,gen_random_uuid(),app_id,stand_digest,sha256('restore-release'::bytea),ARRAY[id] FROM imported`,
+    [
+      measured.resultSha256,
+      measured.summary.completeness,
+      measured.summary,
+      report,
+    ],
+  )
   await pool.query(`INSERT INTO publisher.signer_accounts(chain_id,address,initial_nonce,next_nonce,paused_reason)
     VALUES (31337,decode(repeat('3a',20),'hex'),17,18,'UNKNOWN_CONSUMED_NONCE')`)
   await pool.query(`INSERT INTO reader.chain_blocks(chain_id,block_hash,number,parent_hash,timestamp,source_id,canonical,finalized)

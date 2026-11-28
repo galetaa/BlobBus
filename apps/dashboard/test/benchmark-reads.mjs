@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict'
+import { createHash, randomUUID } from 'node:crypto'
+
+export async function verifyBenchmarks({
+  api,
+  cookie,
+  csrf,
+  publicOrigin,
+  manifest,
+  control,
+}) {
+  const path = '/v1/control/benchmark-runs',
+    mutation = '/bff/v1/benchmark-runs/reference-imports'
+  const get = (url, credentials = cookie) =>
+    api.inject({ url, headers: { cookie: credentials } })
+  const submit = (headers, body = {}) =>
+    api.inject({
+      method: 'POST',
+      url: mutation,
+      headers: {
+        cookie,
+        origin: publicOrigin,
+        'idempotency-key': randomUUID(),
+        'x-csrf-token': csrf,
+        ...headers,
+      },
+      payload: body,
+    })
+  assert.equal((await get(path, '')).statusCode, 401)
+  assert.deepEqual((await get(path)).json().items, [])
+  assert.equal((await submit({ 'x-csrf-token': 'invalid' })).statusCode, 403)
+  assert.equal((await submit({}, { directory: '/tmp' })).statusCode, 400)
+  const command = { 'idempotency-key': randomUUID() }
+  const requests = await Promise.all([submit(command), submit(command)])
+  assert.ok(requests[0].json().operationId)
+  assert.equal(requests[0].json().operationId, requests[1].json().operationId)
+  assert.equal(requests[0].statusCode, 200, requests[0].body)
+  assert.deepEqual(requests[0].json().runIds, requests[1].json().runIds)
+  assert.equal(requests[0].json().runIds.length, 7)
+  const first = (await get(path + '?limit=2')).json()
+  assert.equal(first.items.length, 2)
+  const cursor = encodeURIComponent(first.nextCursor)
+  assert.equal((await get(path + '?limit=1&cursor=' + cursor)).statusCode, 409)
+  assert.equal((await get(path + '?cursor=broken')).statusCode, 400)
+  const next = (await get(path + '?cursor=' + cursor)).json()
+  assert.equal(next.snapshotAt, first.snapshotAt)
+  assert.ok(
+    next.items.every((b) => !first.items.some((a) => a.runId === b.runId)),
+  )
+  const run = path + '/' + requests[0].json().runIds[0]
+  const detail = (await get(run)).json()
+  assert.equal(detail.report.summary.completeness, 'UNRESOLVED')
+  assert.equal(
+    detail.report.policies[7].steady.conditionalAcceptedToRpcP95Ms,
+    26389,
+  )
+  assert.equal(detail.run.appId, manifest.appId)
+  assert.notEqual(detail.report.workloadAppId, detail.run.appId)
+  const [artifact] = (await get(run + '/artifacts')).json()
+  const file = await get(artifact.downloadUrl)
+  assert.equal(file.statusCode, 200)
+  assert.equal(String(file.rawPayload.length), artifact.byteLength)
+  assert.equal(
+    createHash('sha256').update(file.rawPayload).digest('hex'),
+    artifact.sha256,
+  )
+  assert.deepEqual(file.json(), detail.report)
+  assert.doesNotMatch(
+    file.body,
+    /"(?:payload|signature|rawTransaction|token|password)"\s*:/i,
+  )
+  assert.equal((await get(artifact.downloadUrl + '?uri=other')).statusCode, 400)
+  assert.equal(
+    (await get(artifact.downloadUrl.replace(artifact.id, randomUUID())))
+      .statusCode,
+    404,
+  )
+  assert.equal(
+    (await get(path + '?appId=0x' + 'ff'.repeat(32))).statusCode,
+    403,
+  )
+  // Store the same report in a second installation namespace; neither detail nor download accepts its ID.
+  const other = await control.query(
+    `INSERT INTO control.benchmark_runs(app_id,stand_digest,result_digest,imported_by,status,completeness,summary,report,artifact_digest) SELECT app_id,sha256(stand_digest),result_digest,imported_by,status,completeness,summary,report,artifact_digest FROM control.benchmark_runs WHERE id=$1 RETURNING id,artifact_id`,
+    [detail.run.runId],
+  )
+  const foreign = path + '/' + other.rows[0].id
+  assert.equal((await get(foreign)).statusCode, 404)
+  assert.equal(
+    (
+      await get(
+        foreign + '/artifacts/' + other.rows[0].artifact_id + '/download',
+      )
+    ).statusCode,
+    404,
+  )
+  assert.equal((await get(path)).json().items.length, 7)
+  await assert.rejects(
+    control.query("UPDATE control.benchmark_runs SET status='COMPLETED'"),
+    (e) => e.code === '42501',
+  )
+  return artifact.downloadUrl
+}

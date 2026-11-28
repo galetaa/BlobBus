@@ -1,0 +1,150 @@
+import type { FastifyInstance, FastifyRequest } from 'fastify'
+import { z } from 'zod'
+import {
+  benchmarkArtifact,
+  benchmarkReport,
+  benchmarkRow,
+} from '@blobbus/config/benchmark-view'
+import { fields } from '@blobbus/config/job-drafts'
+import type { DashboardAuth } from './auth.js'
+import { AuthError } from './password.js'
+import { metadataPage } from './owner-page.js'
+import { importReferenceRuns } from './benchmark-import.js'
+
+const empty = z.strictObject({})
+const listQuery = z.strictObject({
+  appId: fields.shape.appId.optional(),
+  limit: z.string().optional(),
+  cursor: z.string().optional(),
+})
+const rowSql = `summary || jsonb_build_object('runId',id,'appId','0x'||encode(app_id,'hex'),
+ 'createdAt',to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))`
+const ids = z.strictObject({ runId: z.uuid() })
+export function benchmarkRoutes(
+  api: FastifyInstance,
+  auth: DashboardAuth,
+  token: (r: FastifyRequest) => string | undefined,
+) {
+  const appId = auth.manifest.appId,
+    stand = auth.manifest.digest
+  const args = [Buffer.from(appId.slice(2), 'hex'), Buffer.from(stand, 'hex')]
+  function authorize(
+    user: { appIds: string[]; scopes: string[] },
+    requested: string = appId,
+  ) {
+    if (
+      requested !== appId ||
+      !user.appIds.includes(appId) ||
+      !user.scopes.includes('benchmarks:read')
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+  }
+  api.post('/bff/v1/benchmark-runs/reference-imports', async (r) => {
+    empty.parse(r.query)
+    empty.parse(r.body)
+    const key = z.uuid().parse(r.headers['idempotency-key'])
+    return importReferenceRuns(
+      auth,
+      token(r),
+      typeof r.headers['x-csrf-token'] === 'string'
+        ? r.headers['x-csrf-token']
+        : '',
+      key,
+    )
+  })
+  for (const path of ['/bff/v1/benchmark-runs', '/v1/control/benchmark-runs']) {
+    api.get(path, async (r) =>
+      auth.asSession(token(r), async (c, user) => {
+        const { appId: filter, ...page } = listQuery.parse(r.query)
+        authorize(user, filter)
+        return metadataPage(
+          c,
+          user,
+          (v) => auth.signPage(v),
+          'benchmark-runs',
+          `INSERT INTO control.user_snapshot_rows SELECT $1,row_number() OVER(ORDER BY created_at DESC,id DESC),metadata
+     FROM (SELECT id,created_at,${rowSql} metadata FROM control.benchmark_runs WHERE app_id=$2 AND stand_digest=$3 ORDER BY created_at DESC,id DESC LIMIT 100001) authorized`,
+          args,
+          (v) => benchmarkRow.parse(v),
+          page,
+          appId + '/' + stand,
+        )
+      }),
+    )
+    async function detail(r: FastifyRequest) {
+      return auth.asSession(token(r), async (c, user) => {
+        authorize(user)
+        empty.parse(r.query)
+        const { runId } = ids.parse(r.params)
+        const { rows } = await c.query(
+          `SELECT ${rowSql} metadata,artifact_id,report,encode(artifact_digest,'hex') sha FROM control.benchmark_runs WHERE app_id=$1 AND stand_digest=$2 AND id=$3`,
+          [...args, runId],
+        )
+        const row = rows[0]
+        if (!row) throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
+        const run = benchmarkRow.parse(row.metadata)
+        const artifact = benchmarkArtifact.parse({
+          id: row.artifact_id,
+          kind: 'SIMULATION_SUMMARY',
+          sha256: row.sha,
+          byteLength: String(row.report.length),
+          mediaType: 'application/json',
+          requiresPayloadScope: false,
+          createdAt: run.createdAt,
+          downloadUrl:
+            '/v1/control/benchmark-runs/' +
+            runId +
+            '/artifacts/' +
+            row.artifact_id +
+            '/download',
+        })
+        return {
+          run,
+          report: benchmarkReport.parse(
+            JSON.parse(row.report.toString('utf8')),
+          ),
+          artifacts: [artifact],
+        }
+      })
+    }
+    api.get(path + '/:runId', detail)
+    api.get(
+      path + '/:runId/artifacts',
+      async (r) => (await detail(r)).artifacts,
+    )
+    api.get(
+      path + '/:runId/artifacts/:artifactId/download',
+      async (r, reply) => {
+        const file = await auth.asSession(token(r), async (c, user) => {
+          authorize(user)
+          empty.parse(r.query)
+          const { runId, artifactId } = ids
+            .extend({ artifactId: z.uuid() })
+            .parse(r.params)
+          const { rows } = await c.query(
+            `SELECT report,encode(artifact_digest,'hex') sha FROM control.benchmark_runs WHERE app_id=$1 AND stand_digest=$2 AND id=$3 AND artifact_id=$4`,
+            [...args, runId, artifactId],
+          )
+          if (!rows.length) throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
+          return {
+            bytes: rows[0].report as Buffer,
+            sha: rows[0].sha as string,
+            id: artifactId,
+          }
+        })
+        return reply
+          .type('application/json')
+          .header(
+            'Content-Disposition',
+            'attachment; filename="benchmark-' + file.id + '.json"',
+          )
+          .header('Content-Length', file.bytes.length)
+          .header(
+            'Content-Digest',
+            'sha-256=:' + Buffer.from(file.sha, 'hex').toString('base64') + ':',
+          )
+          .send(file.bytes)
+      },
+    )
+  }
+}

@@ -50,6 +50,7 @@ const versions = {
     'control/010_cloud_write_limits.sql',
     'control/011_cloud_membership_epoch.sql',
     'control/012_managed_keys.sql',
+    'control/013_benchmark_runs.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

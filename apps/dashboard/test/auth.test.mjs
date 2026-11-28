@@ -1,3 +1,4 @@
+import { verifyBenchmarks } from './benchmark-reads.mjs'
 import test from 'node:test'
 import { verifyKeys } from './managed-keys.mjs'
 import assert from 'node:assert/strict'
@@ -42,7 +43,12 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   const profile = {
     login: 'Test.Owner',
     displayName: 'Владелец',
-    scopes: [...actor.scopes, 'events:publish'],
+    scopes: [
+      ...actor.scopes,
+      'events:publish',
+      'benchmarks:read',
+      'benchmarks:import',
+    ],
     appIds: actor.appIds,
     jobGrants: actor.jobGrants,
   }
@@ -184,11 +190,24 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   csrf = r.body.csrfToken
   assert(!JSON.stringify(r.body).includes(cookie.split('=')[1]))
   assert.equal(r.body.userId, id)
+  const downloadUrl = await verifyBenchmarks({
+    api,
+    cookie,
+    csrf,
+    publicOrigin,
+    manifest,
+    control,
+  })
   const oldCookie = cookie
   r = await request('POST', '/auth/login', login)
   cookie = r.cookie.split(';')[0]
   csrf = r.body.csrfToken
   assert.notEqual(cookie, oldCookie)
+  assert.equal(
+    (await api.inject({ url: downloadUrl, headers: { cookie: oldCookie } }))
+      .statusCode,
+    401,
+  )
   assert.equal(
     (await request('GET', '/auth/session', undefined, { cookie: oldCookie }))
       .status,
@@ -259,6 +278,20 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   )
   assert.equal(oldMember.status, 200)
   const memberCookie = oldMember.cookie.split(';')[0]
+  assert.equal(
+    (await api.inject({ url: downloadUrl, headers: { cookie: memberCookie } }))
+      .statusCode,
+    403,
+  )
+  assert.equal(
+    (
+      await api.inject({
+        url: '/v1/control/benchmark-runs',
+        headers: { cookie: memberCookie },
+      })
+    ).statusCode,
+    403,
+  )
   assert.equal(
     (
       await request('GET', '/control/api-keys', undefined, {
@@ -412,6 +445,42 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   ])
   assert.equal((await request('GET', '/auth/session')).status, 401)
   await relogin()
+  assert.equal(
+    (await api.inject({ url: downloadUrl, headers: { cookie } })).statusCode,
+    200,
+  )
+  assert.equal(
+    (
+      await request(
+        'POST',
+        '/benchmark-runs/reference-imports',
+        {},
+        { 'idempotency-key': randomUUID() },
+      )
+    ).status,
+    403,
+  )
+  await control.query(
+    "UPDATE control.users SET role='benchmark_runner' WHERE id=$1",
+    [id],
+  )
+  assert.equal(
+    (await api.inject({ url: downloadUrl, headers: { cookie } })).statusCode,
+    401,
+  )
+  await relogin()
+  assert.equal((await request('GET', '/benchmark-runs')).body.items.length, 7)
+  assert.equal(
+    (
+      await request(
+        'POST',
+        '/benchmark-runs/reference-imports',
+        {},
+        { 'idempotency-key': randomUUID() },
+      )
+    ).status,
+    403,
+  )
   assert.equal(
     (
       await request('POST', '/jobs/drafts', fields(), {

@@ -71,6 +71,7 @@ export const receipt = z.object({
 })
 export const empty = z.unknown()
 const messages: Record<string, string> = {
+  BENCHMARK_NOT_FOUND: 'Прогон или отчёт недоступен в текущем стенде.',
   CLOUD_DISABLED: 'Облачные функции отключены в этой установке.',
   CLOUD_UNAVAILABLE:
     'Связь с облачной базой прервана. Сохранение не подтверждено.',

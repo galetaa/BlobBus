@@ -24,6 +24,10 @@
       "types": "./dist/reader-view.d.ts",
       "import": "./dist/reader-view.js"
     },
+    "./benchmark-view": {
+      "types": "./dist/benchmark-view.d.ts",
+      "import": "./dist/benchmark-view.js"
+    },
     "./checkpoint": {
       "types": "./dist/checkpoint.d.ts",
       "import": "./dist/checkpoint.js"

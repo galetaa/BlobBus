@@ -1,3 +1,4 @@
+import { BenchmarkExport } from './benchmark-export'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useEffect, useRef, useState } from 'react'
@@ -107,7 +108,6 @@ export function LiveExecution({ initial, s }: { initial: Detail; s: Session }) {
     [tick, setTick] = useState(0)
   const id = data.run.runId
   useEffect(() => {
-    if (data.finishedAt) return
     let active = true,
       timer: ReturnType<typeof setTimeout>
     async function poll() {
@@ -253,9 +253,22 @@ export function LiveExecution({ initial, s }: { initial: Detail; s: Session }) {
             <dd>{result.resultSha256}</dd>
           </dl>
           {data.artifacts.map((a) => (
-            <a key={a.id} href={a.downloadUrl} download>
-              Скачать результат JSON ({a.byteLength} байт)
-            </a>
+            <div key={a.id}>
+              <a href={a.downloadUrl} download>
+                {a.kind === 'RESEARCH_BUNDLE'
+                  ? a.requiresPayloadScope
+                    ? 'Скачать ZIP с payload'
+                    : 'Скачать ZIP исследования'
+                  : 'Скачать результат JSON'}{' '}
+                ({a.byteLength} байт)
+              </a>
+              {a.kind === 'RESEARCH_BUNDLE' && (
+                <dl className="bench-values">
+                  <dt>SHA-256 архива</dt>
+                  <dd>{a.sha256}</dd>
+                </dl>
+              )}
+            </div>
           ))}
           {result.policies.map((x) => (
             <details key={x.journal}>
@@ -272,6 +285,9 @@ export function LiveExecution({ initial, s }: { initial: Detail; s: Session }) {
             </details>
           ))}
         </section>
+      )}
+      {result && ['owner', 'operator', 'benchmark_runner'].includes(s.role) && (
+        <BenchmarkExport id={id} s={s} refresh={() => setTick((n) => n + 1)} />
       )}
       {data.finishedAt && data.canRerun && (
         <section className="panel form">

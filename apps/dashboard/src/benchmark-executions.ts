@@ -15,6 +15,7 @@ import {
 } from '@blobbus/config/benchmark-view'
 import type { DashboardAuth } from './auth.js'
 import { AuthError } from './password.js'
+import { bundleViews } from './benchmark-bundles.js'
 import { checkedReport } from './benchmark-checked-review.js'
 import { executionWorker } from './benchmark-execution-worker.js'
 import { benchmarkDirectory, reviewStorage } from './benchmark-storage.js'
@@ -139,6 +140,7 @@ export async function executionView(
               b.artifact_id +
               '/download',
           }),
+          ...(await bundleViews(c, id, user.scopes.includes('payload:read'))),
         ]
       : [],
   })

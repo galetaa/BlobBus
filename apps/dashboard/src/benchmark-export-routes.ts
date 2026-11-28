@@ -63,15 +63,15 @@ export function exportRoutes(
           const body = command.parse(r.body)
           if (body.includePayload && !user.scopes.includes('payload:read'))
             throw new AuthError(403, 'SCOPE_DENIED')
-          if (
-            !(
-              await c.query(
-                'SELECT id FROM control.benchmark_runs WHERE app_id=$1 AND stand_digest=$2 AND id=$3',
-                [...args, runId],
-              )
-            ).rowCount
-          )
-            throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
+          const source = (
+            await c.query(
+              'SELECT result FROM control.benchmark_export_sources WHERE app_id=$1 AND stand_digest=$2 AND id=$3',
+              [...args, runId],
+            )
+          ).rows[0]
+          if (!source) throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
+          if (!source.result)
+            throw new AuthError(409, 'BENCHMARK_EXPORT_UNAVAILABLE')
           const digest = createHash('sha256')
             .update(
               JSON.stringify([
@@ -123,7 +123,7 @@ export function exportRoutes(
         const { id } = z.strictObject({ id: z.uuid() }).parse(r.params)
         const row = (
           await c.query(
-            `SELECT e.* FROM control.benchmark_exports e JOIN control.benchmark_runs r ON r.id=e.run_id
+            `SELECT e.* FROM control.benchmark_exports e JOIN control.benchmark_export_sources r ON r.id=e.run_id
        WHERE r.app_id=$1 AND r.stand_digest=$2 AND e.id=$3 AND (e.actor_id=$4 OR $5) AND (NOT e.includes_payload OR $6)`,
             [
               ...args,

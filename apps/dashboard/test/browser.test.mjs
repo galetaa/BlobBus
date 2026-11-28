@@ -2,7 +2,7 @@ import { draftProcess } from './producer-process.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { randomBytes, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer } from 'node:net'
 import { Buffer } from 'node:buffer'
 import { once } from 'node:events'
@@ -376,6 +376,35 @@ test(
       await shot('managed-stopped')
       await resultFile.saveAs(join(dir, 'managed-result.json'))
       await writeFile(join(dir, 'managed-run.json'), JSON.stringify(run) + '\n')
+    }
+    await page
+      .getByLabel('Причина экспорта')
+      .fill('Сохранить журналы остановленного прогона')
+    await button('Собрать ZIP').click()
+    const zipLink = page.getByRole('link', { name: /Скачать ZIP исследования/ })
+    await zipLink.waitFor({ timeout: 90000 })
+    const href = await zipLink.getAttribute('href')
+    const artifacts = await (
+      await page.request.get(
+        base + '/v1/control/benchmark-runs/' + run.run.runId + '/artifacts',
+      )
+    ).json()
+    const artifact = artifacts.find((a) => a.downloadUrl === href)
+    assert.equal(artifact.requiresPayloadScope, false)
+    const requested = page.waitForEvent('download')
+    await zipLink.click()
+    const zip = await requested
+    const zipBytes = await readFile(await zip.path())
+    assert.equal(
+      createHash('sha256').update(zipBytes).digest('hex'),
+      artifact.sha256,
+    )
+    if (dir) {
+      await zip.saveAs(join(dir, 'managed-browser.zip'))
+      await writeFile(
+        join(dir, 'managed-export.json'),
+        JSON.stringify(artifact) + '\n',
+      )
     }
     await link('Ключи API').click()
     await button('Создать ключ').click()

@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, rename } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { createHash, randomUUID } from 'node:crypto'
 import { execFile } from 'node:child_process'
@@ -72,6 +72,12 @@ export async function verifyExecutions({
       409,
     )
     const path = url + '/' + start.runId
+    const exportBody = {
+      format: 'research-bundle',
+      reason: 'Проверить журналы прогона',
+      includePayload: true,
+    }
+    assert.equal((await post(path + '/exports', exportBody)).statusCode, 409)
     let command
     if (stop) {
       assert.notEqual(first, start.runId)
@@ -175,6 +181,43 @@ export async function verifyExecutions({
     const proof = JSON.parse(stdout)
     assert.equal(proof.verified, true)
     assert.equal(proof.resultSha256, data.outcome.resultSha256)
+    if (!stop) {
+      const ek = randomUUID()
+      const response = await post(path + '/exports', exportBody, ek)
+      assert.equal(response.statusCode, 202, response.body)
+      const job = response.json()
+      let op
+      for (let i = 0; i < 600; i++) {
+        op = (await get(job.statusUrl)).json()
+        if (['FAILED', 'SUCCEEDED'].includes(op.status)) break
+        await delay(150)
+      }
+      assert.equal(op.status, 'SUCCEEDED', JSON.stringify(op))
+      const artifacts = (await get(path + '/artifacts')).json()
+      const bundle = artifacts.find((a) => a.id === op.result.artifactId)
+      assert.equal(bundle.requiresPayloadScope, true)
+      const source = join(
+        process.env.BB_BENCHMARK_RUN_DIR,
+        manifest.digest,
+        start.runId,
+        'output',
+      )
+      await rename(source, source + '.offline')
+      try {
+        const download = await get(bundle.downloadUrl)
+        assert.equal(download.statusCode, 200)
+        assert.equal(
+          createHash('sha256').update(download.rawPayload).digest('hex'),
+          bundle.sha256,
+        )
+      } finally {
+        await rename(source + '.offline', source)
+      }
+      assert.equal(
+        (await post(path + '/exports', exportBody, ek)).json().operationId,
+        job.operationId,
+      )
+    }
   }
   return first
 }

@@ -1,3 +1,4 @@
+import { benchmarkDirectory } from './benchmark-storage.js'
 import { benchmarkWorker } from './benchmark-worker.js'
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -53,7 +54,19 @@ async function reference(result: string, payload: boolean) {
   return ref
 }
 
-async function materialize(operationId: string, ref: z.infer<typeof entry>) {
+type ExportSource = {
+  directory: string
+  resultSha256: string
+  includesPayload: boolean
+  pinned: z.infer<typeof entry> | undefined
+}
+const exportResult = z.object({
+  resultSha256: fingerprint,
+  sha256: fingerprint,
+  byteLength: z.string().regex(/^\d{1,8}$/),
+  requiresPayloadScope: z.boolean(),
+})
+async function materialize(operationId: string, source: ExportSource) {
   // Reuse the CLI's locked journal parts when a worker stops mid-export.
   const uid = process.getuid!()
   const base = join(tmpdir(), 'bb-research-' + uid)
@@ -65,30 +78,65 @@ async function materialize(operationId: string, ref: z.infer<typeof entry>) {
   await mkdir(work, { recursive: true, mode: 0o700 })
   try {
     const output = join(work, 'bundle.zip')
-    await execute(
+    const options = {
+      timeout: 300000,
+      maxBuffer: 16384,
+      env: {
+        NODE_ENV: 'production' as const,
+        PATH: process.env.PATH,
+        LANG: 'C.UTF-8',
+      },
+    }
+    const { stdout } = await execute(
       'python3',
       [
         '-B',
         join(root, 'apps/benchmark-runner/analysis/export_core.py'),
-        join(root, ref.source),
+        source.directory,
         output,
-        ...(ref.requiresPayloadScope ? ['--include-payload'] : []),
+        ...(source.includesPayload ? ['--include-payload'] : []),
       ],
-      {
-        timeout: 300000,
-        maxBuffer: 16384,
-        env: {
-          NODE_ENV: 'production',
-          PATH: process.env.PATH,
-          LANG: 'C.UTF-8',
-        },
-      },
+      options,
     )
-    if (String((await stat(output)).size) !== ref.byteLength)
-      throw Error('Invalid ZIP length')
+    const ref = exportResult.parse(JSON.parse(stdout))
+    const size = (await stat(output)).size
+    if (
+      ref.resultSha256 !== source.resultSha256 ||
+      ref.requiresPayloadScope !== source.includesPayload ||
+      String(size) !== ref.byteLength ||
+      size > 67108864 ||
+      (source.pinned &&
+        (ref.sha256 !== source.pinned.sha256 ||
+          ref.byteLength !== source.pinned.byteLength))
+    )
+      throw Error('Invalid ZIP provenance')
+    if (!source.pinned) {
+      const verification = await execute(
+        'python3',
+        [
+          '-B',
+          join(root, 'apps/benchmark-runner/analysis/verify_bundle.py'),
+          output,
+          ref.sha256,
+        ],
+        options,
+      )
+      const proof = z
+        .object({
+          verified: z.literal(true),
+          resultSha256: fingerprint,
+          sha256: fingerprint,
+        })
+        .parse(JSON.parse(verification.stdout))
+      if (
+        proof.resultSha256 !== source.resultSha256 ||
+        proof.sha256 !== ref.sha256
+      )
+        throw Error('Invalid ZIP verification')
+    }
     const bytes = await readFile(output)
     if (sha(bytes) !== ref.sha256) throw Error('Invalid ZIP digest')
-    return bytes
+    return { bytes, digest: Buffer.from(ref.sha256, 'hex') }
   } finally {
     await rm(work, { recursive: true, force: true })
   }
@@ -132,8 +180,8 @@ export async function downloadBundle(
   user: { userId: string; scopes: string[] },
 ) {
   const { rows } = await c.query(
-    `SELECT b.includes_payload, encode(r.result_digest,'hex') result,encode(b.digest,'hex') digest,octet_length(b.content) size
-    FROM control.benchmark_bundles b JOIN control.benchmark_runs r ON r.id=b.run_id
+    `SELECT b.includes_payload, r.managed,r.result,encode(b.digest,'hex') digest,octet_length(b.content) size
+    FROM control.benchmark_bundles b JOIN control.benchmark_export_sources r ON r.id=b.run_id
     WHERE r.app_id=$1 AND r.stand_digest=$2 AND r.id=$3 AND b.id=$4`,
     [...args, runId, id],
   )
@@ -141,20 +189,22 @@ export async function downloadBundle(
   if (!b) throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
   if (b.includes_payload && !user.scopes.includes('payload:read'))
     throw new AuthError(403, 'SCOPE_DENIED')
-  const ref = await reference(b.result, b.includes_payload)
-  if (b.digest !== ref.sha256 || String(b.size) !== ref.byteLength)
-    throw new AuthError(503, 'BENCHMARK_BUNDLE_INVALID')
+  if (!b.managed) {
+    const ref = await reference(b.result, b.includes_payload)
+    if (b.digest !== ref.sha256 || String(b.size) !== ref.byteLength)
+      throw new AuthError(503, 'BENCHMARK_BUNDLE_INVALID')
+  }
   if (b.includes_payload)
     await c.query(
       'INSERT INTO control.benchmark_payload_downloads(actor_id,artifact_id) VALUES($1,$2)',
       [user.userId, id],
     )
   return {
-    body: Readable.from(bundleChunks(pool, id, ref.sha256, b.size), {
+    body: Readable.from(bundleChunks(pool, id, b.digest, b.size), {
       objectMode: false,
     }),
     size: b.size as number,
-    sha: ref.sha256,
+    sha: b.digest,
     id,
     extension: 'zip',
     mediaType: 'application/zip',
@@ -185,8 +235,8 @@ async function* bundleChunks(
 
 async function processNext(c: PoolClient, args: Buffer[]) {
   const { rows } = await c.query(
-    `SELECT e.id,e.run_id,e.includes_payload,encode(r.result_digest,'hex') result,b.id artifact
-    FROM control.benchmark_exports e JOIN control.benchmark_runs r ON r.id=e.run_id
+    `SELECT e.id,e.run_id,e.includes_payload,r.managed,r.result,b.id artifact
+    FROM control.benchmark_exports e JOIN control.benchmark_export_sources r ON r.id=e.run_id
     LEFT JOIN control.benchmark_bundles b ON b.run_id=e.run_id AND b.includes_payload=e.includes_payload
     WHERE r.app_id=$1 AND r.stand_digest=$2 AND e.status IN ('PENDING','RUNNING') ORDER BY e.created_at,e.id LIMIT 1`,
     args,
@@ -201,9 +251,23 @@ async function processNext(c: PoolClient, args: Buffer[]) {
   let digest: Buffer | undefined
   if (!job.artifact) {
     try {
-      const ref = await reference(job.result, job.includes_payload)
-      bytes = await materialize(job.id, ref)
-      digest = Buffer.from(ref.sha256, 'hex')
+      const pinned = job.managed
+        ? undefined
+        : await reference(job.result, job.includes_payload)
+      const artifact = await materialize(job.id, {
+        directory: pinned
+          ? join(root, pinned.source)
+          : join(
+              benchmarkDirectory(args[1]!.toString('hex')),
+              z.uuid().parse(job.run_id),
+              'output',
+            ),
+        resultSha256: fingerprint.parse(job.result),
+        includesPayload: job.includes_payload,
+        pinned,
+      })
+      bytes = artifact.bytes
+      digest = artifact.digest
     } catch {
       await c.query(
         "UPDATE control.benchmark_exports SET status='FAILED',finished_at=now() WHERE id=$1",

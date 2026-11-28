@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
@@ -17,7 +18,11 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
   const pool = new pg.Pool({ user: 'bb_test_migrator' })
   t.after(() => pool.end())
   for (const role of ['control', 'publisher', 'reader'])
-    await migrateStore(pool, role, role === 'publisher' ? 11 : undefined)
+    await migrateStore(
+      pool,
+      role,
+      role === 'publisher' ? 11 : role === 'control' ? 16 : undefined,
+    )
   await pool.query(
     `INSERT INTO control.users(login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES('drill','drill','DR synthetic','SYNTHETIC-DIGEST','{}','viewer','DISABLED')`,
   )
@@ -116,6 +121,27 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
       artifact,
       card.artifacts[0].sha256,
     ],
+  )
+  // Upgrade both kinds of populated run, retaining existing export foreign keys.
+  await migrateStore(pool, 'control')
+  assert.equal(
+    (await pool.query('SELECT id FROM control.benchmark_export_targets'))
+      .rowCount,
+    2,
+  )
+  const replay = await readFile(join(managed, 'replay.zip'))
+  const proof = JSON.parse(
+    await readFile(join(managed, 'verification.json'), 'utf8'),
+  )
+  assert.equal(proof.cliExport.resultSha256, card.outcome.resultSha256)
+  await pool.query(
+    `WITH bundle AS (
+    INSERT INTO control.benchmark_bundles(run_id,includes_payload,content,digest)
+    VALUES ($1,false,$2,decode($3,'hex')) RETURNING run_id,id)
+    INSERT INTO control.benchmark_exports(actor_id,run_id,idempotency_key,request_digest,includes_payload,reason,status,started_at,finished_at,artifact_id)
+    SELECT e.actor_id,e.id,gen_random_uuid(),sha256('managed-zip'::bytea),false,'Restore managed export','SUCCEEDED',now(),now(),b.id
+    FROM bundle b JOIN control.benchmark_executions e ON e.id=b.run_id`,
+    [card.run.runId, replay, proof.cliExport.sha256],
   )
   await pool.query(`INSERT INTO publisher.signer_accounts(chain_id,address,initial_nonce,next_nonce,paused_reason)
     VALUES (31337,decode(repeat('3a',20),'hex'),17,18,'UNKNOWN_CONSUMED_NONCE')`)

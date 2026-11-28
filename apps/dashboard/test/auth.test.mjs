@@ -233,6 +233,13 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     review,
     manifest,
   })
+  const managedArtifacts =
+    '/v1/control/benchmark-runs/' + completedRun + '/artifacts'
+  const managedPayload = (
+    await api.inject({ url: managedArtifacts, headers: { cookie } })
+  )
+    .json()
+    .find((a) => a.requiresPayloadScope).downloadUrl
   const oldCookie = cookie
   r = await request('POST', '/auth/login', login)
   cookie = r.cookie.split(';')[0]
@@ -573,6 +580,13 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     ).status,
     403,
   )
+  assert.equal(
+    (await scopedGet(managedArtifacts))
+      .json()
+      .some((a) => a.requiresPayloadScope),
+    false,
+  )
+  assert.equal((await scopedGet(managedPayload)).statusCode, 403)
   assert.equal((await scopedExport(exportBody)).statusCode, 403)
 
   assert.equal(

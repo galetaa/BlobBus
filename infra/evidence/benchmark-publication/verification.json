@@ -1,0 +1,111 @@
+{
+  "implementationCommit": "a298e6246b706427fd975979c71461b27c30d8be",
+  "backlog": [
+    "BB-052",
+    "BB-063"
+  ],
+  "requirements": [
+    "REQ-BENCH-004",
+    "REQ-BENCH-005",
+    "REQ-API-024",
+    "REQ-OPS-024"
+  ],
+  "environment": "LOCAL_SIMULATION",
+  "node": "22.21.1",
+  "pnpm": "10.18.3",
+  "browser": {
+    "viewportWidth": 360,
+    "run": "run.json",
+    "analysis": "analysis.json",
+    "mobile": "mobile.png",
+    "offered": 473,
+    "planned": 1939,
+    "b7FinalizedBlobs": {
+      "batches": 23,
+      "records": 457,
+      "encodedBytes": 370752,
+      "payloadBytes": 116992,
+      "minEncodedBytes": 1024,
+      "maxEncodedBytes": 26624
+    },
+    "abiCapacityBytes": 2920356,
+    "physicalBlobBytes": 3014656
+  },
+  "cleanCheckout": {
+    "ledger": {
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "status": "STOPPED",
+      "resultSha256": "a67907922ff3c04fa6d2853383b7583ce449c578b81907847118b34a59130fab",
+      "offered": 473,
+      "presets": 8
+    },
+    "managed": {
+      "resultSha256": "a67907922ff3c04fa6d2853383b7583ce449c578b81907847118b34a59130fab",
+      "cliMatchesApi": true,
+      "verified": true,
+      "signedOffers": 473,
+      "checkedBatches": 140,
+      "blobTransactions": 93,
+      "policies": 8
+    },
+    "historical": {
+      "resultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+      "cliMatchesApi": true,
+      "verified": true,
+      "signedOffers": 193,
+      "checkedBatches": 523,
+      "blobTransactions": 303,
+      "policies": 8
+    }
+  },
+  "additionalJournalChecks": [
+    {
+      "source": "infra/evidence/benchmark-training/W1-01/pseudorandom/high.tar.zst (high/1001)",
+      "resultSha256": "0980b6d71e99b3a4961b5d386c1962132a46ccb7c47ee591222e522fe4753596",
+      "verified": true,
+      "signedOffers": 189,
+      "checkedBatches": 1643,
+      "blobTransactions": 992,
+      "policies": 26
+    },
+    {
+      "source": "infra/evidence/benchmark-core/W4-5-100/medium/1",
+      "resultSha256": "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160",
+      "verified": true,
+      "signedOffers": 9640,
+      "checkedBatches": 1094,
+      "blobTransactions": 763,
+      "policies": 8
+    }
+  ],
+  "saturatedRegression": {
+    "series": 16,
+    "decisionCount": 192,
+    "identicalToFrozenOutput": true,
+    "uncompressedSha256": "800c5933773ac23802483fbba1fb64680281c3a93be58acd265e66e9bcc00544"
+  },
+  "databaseRestore": {
+    "state": "PASSED",
+    "operation": "postgres-drill",
+    "cutoff": "2026-11-28T15:33:38.205Z",
+    "logicalSha256": "e2de89978fed1f64d6d9acbf259147dde3a0a16711f28e8ce18019f4b75d83e8",
+    "captureMs": 392,
+    "restoreAndVerifyMs": 1120
+  },
+  "evidenceSha256": {
+    "run.json": "632f24ffbddf24a784628866e22d02bd87e3b2cdcd602a9cd2207c8d9eefdd96",
+    "analysis.json": "93990d40f4ca9c7a779d92412a86e9cb38a068d187de53fdcf932583e6f67660",
+    "reference-analysis.json": "203ad79b241377bcd822ff57c1a306c5d3593ad813bbafe90bbbf6e61ce0366c",
+    "mobile.png": "560fbebea5b97b9ed6994cb05496af43b8dba1f8e690395f41d2e3fdb7c5523b"
+  },
+  "regressionChecks": {
+    "build": true,
+    "lint": true,
+    "typecheck": true,
+    "workspaceUnitPassed": 92,
+    "workspaceIntegrationPassed": 21,
+    "foundryPassed": 6,
+    "productionBrowserScenario": true
+  }
+}

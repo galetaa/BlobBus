@@ -149,6 +149,26 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     ).rowCount,
     1,
   )
+  const restoredAnalysis = JSON.parse(
+    await readFile(
+      join(
+        source,
+        'infra/evidence/benchmark-publication/reference-analysis.json',
+      ),
+      'utf8',
+    ),
+  )
+  assert.equal(restoredAnalysis.resultSha256, measured.resultSha256)
+  assert.equal(
+    (
+      await pool.query(
+        `INSERT INTO control.benchmark_recovered_analysis(run_id,result_digest,analysis)
+    SELECT id,result_digest,$1 FROM control.benchmark_runs WHERE result_digest=decode($2,'hex')`,
+        [restoredAnalysis, restoredAnalysis.resultSha256],
+      )
+    ).rowCount,
+    1,
+  )
   await seedExecution(
     evidence,
     JSON.parse(await readFile(join(evidence, 'analysis.json'), 'utf8')),

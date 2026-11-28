@@ -3,6 +3,7 @@ import {
   signedCheckpoint,
   verifyCheckpoint,
 } from '@blobbus/config/checkpoint'
+import { admissionSummary } from '@blobbus/config/publication'
 import { clientApiKey } from '@blobbus/config/api-key'
 import { readJson, BodyReadFailure, serviceOrigin } from './transport.js'
 import { z } from 'zod'
@@ -18,17 +19,7 @@ const receipt = z.object({
   eventId: z.string().transform(bytes32),
   laneId: z.string().transform(bytes32),
   sequence: z.string().transform(uint64),
-  result: z.enum(['ACCEPTED', 'DUPLICATE']),
-  acceptedAt: z.iso.datetime(),
-  deadlineAt: z.iso.datetime(),
-  policyVersion: z.number().int().positive(),
-  admissionState: z.enum([
-    'QUEUED',
-    'RESERVED',
-    'DISPATCHED',
-    'SETTLED',
-    'BLOCKED',
-  ]),
+  ...admissionSummary.shape,
   statusUrl: z.string(),
   conflictId: z.uuid().optional(),
   requestId: z.string().min(1).max(128),

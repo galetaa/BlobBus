@@ -47,6 +47,10 @@
     "./dispatch-fees": {
       "types": "./dist/dispatch-fees.d.ts",
       "import": "./dist/dispatch-fees.js"
+    },
+    "./publication": {
+      "types": "./dist/publication.d.ts",
+      "import": "./dist/publication.js"
     }
   },
   "scripts": {

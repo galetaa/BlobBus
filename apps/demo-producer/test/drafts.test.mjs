@@ -399,3 +399,42 @@ test('Competing processes with the same revision serialize update/update, update
     )
   }
 })
+
+test('draft detail projects the admission receipt only for the matching published event', (t) => {
+  const path = pathFor(t)
+  migrateProducer(path)
+  const c = catalog(path)
+  t.after(() => c.db.close())
+  const id = c.mutate(actor, 'CREATE', null, randomUUID(), fields()).body
+    .draftId
+  const { eventId } = c.mutate(actor, 'PUBLISH', id, randomUUID(), {
+    expectedRevision: '1',
+    reason: 'Выпуск',
+  }).body
+  assert.deepEqual(c.get(actor, id).publicationStatus, {
+    outboxState: 'PENDING_SIGNATURE',
+  })
+  const safe = {
+    result: 'ACCEPTED',
+    acceptedAt: '2026-11-28T10:00:00.000Z',
+    deadlineAt: '2026-11-28T10:01:00.000Z',
+    policyVersion: 1,
+    admissionState: 'QUEUED',
+  }
+  const update = c.db.prepare(
+    'UPDATE outbox SET publisher_receipt=? WHERE event_id=?',
+  )
+  const event = Buffer.from(eventId.slice(2), 'hex')
+  update.run(
+    JSON.stringify({
+      ...safe,
+      eventId,
+      requestId: 'private-upstream-request',
+      statusUrl: '/internal',
+    }),
+    event,
+  )
+  assert.deepEqual(c.get(actor, id).publicationStatus.admission, safe)
+  update.run(JSON.stringify({ ...safe, eventId: '0x' + 'f'.repeat(64) }), event)
+  assert.throws(() => c.get(actor, id), /PUBLISHER_RECEIPT_MISMATCH/)
+})

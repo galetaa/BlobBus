@@ -357,6 +357,7 @@ export function JobDetail({
     published = d.state === 'PUBLISHED'
   if ((mode === 'edit' && !published) || mode === 'copy')
     return <JobForm key={id + mode} s={s} c={c} d={d} copy={mode === 'copy'} />
+  const admission = r.data.publicationStatus?.admission
   const publish =
     ['owner', 'operator'].includes(s.role) &&
     s.scopes.includes('jobs:publish') &&
@@ -411,6 +412,24 @@ export function JobDetail({
           <div className="publication">
             <h3>Публикация зафиксирована локально</h3>
             <p>Outbox · {r.data.publicationStatus?.outboxState}</p>
+            {admission && (
+              <section>
+                <h4>Квитанция приёма publisher</h4>
+                <dl className="facts">
+                  {[
+                    ['Принято', date(admission.acceptedAt)],
+                    ['Срок доставки', date(admission.deadlineAt)],
+                    ['Версия политики', admission.policyVersion],
+                    ['Состояние при приёме', admission.admissionState],
+                  ].map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
             <Copy value={d.publishedEventId ?? ''} />
             {s.scopes.includes('events:read') && d.publishedEventId && (
               <Link href={'/events/' + d.publishedEventId}>

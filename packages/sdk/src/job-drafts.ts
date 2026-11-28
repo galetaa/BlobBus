@@ -1,4 +1,5 @@
 // Server-side client used by the BFF over a fixed, private service origin.
+import { publicationStatus } from '@blobbus/config/publication'
 import { z } from 'zod'
 import {
   fields,
@@ -11,13 +12,6 @@ import {
 import { readJson, serviceOrigin } from './transport.js'
 
 const requestId = z.string().min(1).max(128)
-const outbox = z.enum([
-  'PENDING_SIGNATURE',
-  'READY_TO_SEND',
-  'ADMITTED',
-  'CONFIRMED',
-  'ATTENTION_REQUIRED',
-])
 const receipt = z.strictObject({
   draftId: z.uuid(),
   revision,
@@ -30,7 +24,7 @@ const deleted = receipt.extend({ deleted: z.literal(true) })
 const published = receipt.extend({
   eventId: fields.shape.appId,
   outboxState: z.literal('PENDING_SIGNATURE'),
-  currentOutboxState: outbox,
+  currentOutboxState: publicationStatus.shape.outboxState,
 })
 const outcome = {
   outcome: z.literal('SUCCEEDED'),
@@ -43,7 +37,7 @@ const operation = z.union([
 ])
 const detail = z.strictObject({
   draft: draftView,
-  publicationStatus: z.strictObject({ outboxState: outbox }).optional(),
+  publicationStatus: publicationStatus.optional(),
   requestId,
 })
 const page = z.strictObject({

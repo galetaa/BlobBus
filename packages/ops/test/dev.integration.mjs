@@ -35,6 +35,8 @@ test(
     delete profile.publisherSender
     delete profile.producerDelivery
     const pipeline = process.env.BB_TEST_LOCAL_PIPELINE === '1'
+    const ui = process.env.BB_TEST_LOCAL_UI === '1'
+    if (ui) assert.ok(pipeline)
     const broadcast = process.env.BB_TEST_LOCAL_BROADCAST === '1'
     const consume = process.env.BB_TEST_LOCAL_CONSUMER === '1'
     if (consume) assert.ok(broadcast)
@@ -292,7 +294,7 @@ test(
     assert.equal(response.status, 201)
     const receipt = await response.json()
     const draftUrl = origin + '/bff/v1/jobs/drafts/' + receipt.draftId
-    let publication
+    let publication, browserEvidence
     async function admission(contextId, eventId, sending = false) {
       const db = new pg.Client({
         connectionString: await readFile(
@@ -325,22 +327,36 @@ test(
       }
     }
     if (pipeline) {
-      const published = await globalThis.fetch(draftUrl + '/publish', {
-        method: 'POST',
-        headers: {
+      let eventId
+      if (ui) {
+        const { publishLiveDraft } = await import(
+          '../../../apps/dashboard/test/publish-live-draft.mjs'
+        )
+        browserEvidence = await publishLiveDraft(
           origin,
-          cookie,
-          'content-type': 'application/json',
-          'x-csrf-token': session.csrfToken,
-          'idempotency-key': randomUUID(),
-        },
-        body: JSON.stringify({
-          expectedRevision: receipt.revision,
-          reason: 'Проверка публикации',
-        }),
-      })
-      assert.equal(published.status, 202)
-      const { eventId } = await published.json()
+          receipt.draftId,
+          owner.login,
+          password,
+        )
+        eventId = browserEvidence.eventId
+      } else {
+        const published = await globalThis.fetch(draftUrl + '/publish', {
+          method: 'POST',
+          headers: {
+            origin,
+            cookie,
+            'content-type': 'application/json',
+            'x-csrf-token': session.csrfToken,
+            'idempotency-key': randomUUID(),
+          },
+          body: JSON.stringify({
+            expectedRevision: receipt.revision,
+            reason: 'Проверка публикации',
+          }),
+        })
+        assert.equal(published.status, 202)
+        eventId = (await published.json()).eventId
+      }
       assert.match(eventId, /^0x[0-9a-f]{64}$/)
       let outboxState
       const until = Date.now() + 20000
@@ -403,6 +419,23 @@ test(
         restoredBody.publicationStatus.outboxState,
         publication.outboxState,
       )
+      const view = restoredBody.publicationStatus.admission
+      assert.equal(
+        view.acceptedAt,
+        publication.admission.accepted_at.toISOString(),
+      )
+      assert.equal(
+        view.deadlineAt,
+        publication.admission.deadline_at.toISOString(),
+      )
+      assert.equal(view.admissionState, publication.admission.state)
+      assert.equal(view.policyVersion, publication.admission.policy_version)
+      assert.equal(view.result, 'ACCEPTED')
+      if (ui)
+        publication.browser = {
+          receiptObserved: true,
+          screenshot: browserEvidence.screenshot,
+        }
       const current = await admission(
         after.publisherContextId,
         publication.eventId,

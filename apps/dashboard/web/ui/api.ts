@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { publicationStatus } from '@blobbus/config/publication'
 import { z } from 'zod'
 export const grant = z.object({
   appId: z.string(),
@@ -61,7 +62,7 @@ export const draft = z.object({
 export type Draft = z.infer<typeof draft>
 export const detail = z.object({
   draft,
-  publicationStatus: z.object({ outboxState: z.string() }).optional(),
+  publicationStatus: publicationStatus.optional(),
 })
 export const receipt = z.object({
   draftId: z.string(),

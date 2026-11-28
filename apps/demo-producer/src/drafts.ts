@@ -1,5 +1,7 @@
 import { type DatabaseSync } from 'node:sqlite'
 import { randomUUID, createHash } from 'node:crypto'
+import { admissionSummary } from '@blobbus/config/publication'
+import { parseExactJson } from '@blobbus/config'
 import { z } from 'zod'
 import { transaction } from './database.js'
 import type { ProducerStore } from './store.js'
@@ -58,16 +60,28 @@ export class DraftCatalog {
     return {
       draft,
       ...(draft.publishedEventId
-        ? { publicationStatus: this.outbox(binary(draft.publishedEventId)) }
+        ? {
+            publicationStatus: this.outbox(
+              binary(draft.publishedEventId),
+              true,
+            ),
+          }
         : {}),
     }
   }
-  private outbox(event: Uint8Array) {
+  private outbox(event: Uint8Array, includeReceipt = false) {
     const row = this.db
-      .prepare('SELECT state FROM outbox WHERE event_id=?')
+      .prepare('SELECT state,publisher_receipt FROM outbox WHERE event_id=?')
       .get(event)
     if (!row) throw new Error('PUBLISHED_EVENT_MISSING')
-    return { outboxState: String(row.state) }
+    const result = { outboxState: String(row.state) }
+    if (!includeReceipt || row.publisher_receipt === null) return result
+    const receipt = admissionSummary
+      .extend({ eventId: fields.shape.appId })
+      .parse(parseExactJson(Buffer.from(String(row.publisher_receipt)), 8192))
+    if (!binary(receipt.eventId).equals(Buffer.from(event)))
+      throw new Error('PUBLISHER_RECEIPT_MISMATCH')
+    return { ...result, admission: admissionSummary.parse(receipt) }
   }
   private validate(f: DraftFields) {
     const manifest = this.producer.manifest

@@ -45,3 +45,5 @@ bash packages/db/test/postgres.sh ../../apps/reader/test/qualify-consumer.mjs
 ```
 
 В каталоге devnet появляются `publisher-a2.json` и `consumer-a2.json`. Отчёты содержат eventId, hash и стоимость транзакций, record index, KZG commitment, deliveryId, localCommitId, локальный результат и удалённые курсоры. Для другой chain или Registry требуются новые подписи. Фиксированные скаляры генератора предназначены только для тестового стенда.
+
+Результаты двух независимых восстановлений, команды сверки и условия прогона опубликованы в [отчёте A2](../../infra/evidence/a2-consumer.md).

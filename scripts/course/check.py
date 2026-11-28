@@ -200,7 +200,7 @@ def check():
         else:
             require(
                 row["status"]
-                in {"BLOCKED", "IN_PROGRESS", "NOT_RUN", "NOT_DONE", "FAIL"}
+                in {"BLOCKED", "NOT_RUN", "FAIL"}
                 and row.get("open"),
                 f"Unexplained gate {gate}",
             )

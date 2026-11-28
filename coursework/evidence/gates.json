@@ -5,17 +5,17 @@
     "sources": ["coursework/evidence/course-metadata.json"]
   },
   "C1": {
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "open": "Предстоят проверка прикладной БД на удалённом проекте с двух физических устройств и сверка полного R1.",
     "sources": ["coursework/evidence/local-crud-acceptance.json", "infra/evidence/workspace-profile.md", "infra/evidence/workspace-restore.json", "coursework/uml/README.md"]
   },
   "C2": {
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "open": "Требуются официальный титульный лист, проверка руководства на едином выпуске с удалённой прикладной БД и итоговый экспорт с Times New Roman.",
     "sources": ["coursework/report/evidence.json", "coursework/report/README.md"]
   },
   "C3": {
-    "status": "IN_PROGRESS",
+    "status": "NOT_RUN",
     "open": "Требуется свести свидетельства, код и исследование на одном зафиксированном выпуске.",
     "sources": ["infra/evidence/benchmark-heldout/REPORT.md", "coursework/report/evidence.json"]
   },
@@ -25,7 +25,7 @@
     "sources": ["coursework/defense/README.md"]
   },
   "C5": {
-    "status": "NOT_DONE",
+    "status": "NOT_RUN",
     "open": "Внешние подтверждения подачи и защиты в реестре отсутствуют.",
     "sources": ["coursework/evidence/course-metadata.json"]
   }

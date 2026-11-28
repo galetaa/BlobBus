@@ -16,6 +16,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import pg from 'pg'
 import { sha256Hex } from '@blobbus/config'
 import { migrateStore } from '@blobbus/db/migrations'
+import { observeCalldataReplay } from './a3-replay.mjs'
 import { deliveryServer } from '../dist/delivery-api.js'
 import { createSubscription } from '../dist/subscriptions.js'
 import { openConsumer } from '../../demo-consumer/dist/index.js'
@@ -315,4 +316,16 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     join(net, 'consumer-a2.json'),
     JSON.stringify(result, null, 2) + '\n',
   )
+  if (process.env.BB_QUALIFY_SCENARIO === 'A3')
+    await observeCalldataReplay({
+      reader,
+      ctx,
+      sub,
+      db,
+      base: result,
+      net,
+      scan: async () => JSON.parse(await cli(readerEntry, 'tick', scan)),
+      consume: async () =>
+        JSON.parse(await cli(consumerEntry, 'tick', runtime)),
+    })
 })

@@ -182,6 +182,13 @@ test('Integer estimates compare the identical plan, ties use calldata and both c
   const prices = (q, f, c, b) =>
     priceTransports({ ...quote, ...q }, { ...funds, ...f }, c, b)
   assert.equal(prices({}, {}, gas(30n), gas(19n)).selected.transport, 'BLOB')
+  const required = priceTransports(quote, funds, gas(30n), gas(19n), 'CALLDATA')
+  assert.equal(required.selected.transport, 'CALLDATA')
+  assert.equal(required.blob.feasible, true)
+  assert.equal(
+    priceTransports(quote, funds, gas(1001n), gas(19n), 'CALLDATA').selected,
+    null,
+  )
   assert.equal(
     prices({}, {}, gas(30n), gas(20n)).selected.transport,
     'CALLDATA',

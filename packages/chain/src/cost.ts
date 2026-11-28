@@ -46,6 +46,7 @@ export function priceTransports(
   funds: Funds,
   calldata: GasEstimate | null,
   blob: GasEstimate | null,
+  requiredTransport?: Transport,
 ) {
   checkUnsigned([
     quote.executionPrice,
@@ -98,11 +99,21 @@ export function priceTransports(
   }
   const cal = price('CALLDATA', calldata),
     bl = price('BLOB', blob)
-  const selected =
+  const cheapest =
     cal.feasible && (!bl.feasible || cal.estimatedWei <= bl.estimatedWei)
       ? cal
       : bl.feasible
         ? bl
         : null
-  return { calldata: cal, blob: bl, selected }
+  const candidate =
+    requiredTransport === 'CALLDATA'
+      ? cal
+      : requiredTransport === 'BLOB'
+        ? bl
+        : cheapest
+  return {
+    calldata: cal,
+    blob: bl,
+    selected: candidate?.feasible ? candidate : null,
+  }
 }

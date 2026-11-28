@@ -183,6 +183,7 @@ export class DispatchStore {
         },
         estimate.calldata,
         estimate.blob,
+        estimate.requiredTransport,
       )
       const price = transport === 'BLOB' ? prices.blob : prices.calldata
       if (!price.feasible) throw new Error(price.reason)

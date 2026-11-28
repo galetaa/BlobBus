@@ -33,6 +33,7 @@ export async function estimateRegistryBatch(
   payer: Address,
   policy: EstimationPolicy,
   budget: Omit<Funds, 'balance'>,
+  requiredTransport?: 'CALLDATA' | 'BLOB',
 ) {
   for (const value of Object.values(policy)) uint256(value.toString())
   if (
@@ -121,7 +122,14 @@ export async function estimateRegistryBatch(
     blob,
     balance,
     quote,
-    prices: priceTransports(quote, { ...budget, balance }, calldata, blob),
+    requiredTransport,
+    prices: priceTransports(
+      quote,
+      { ...budget, balance },
+      calldata,
+      blob,
+      requiredTransport,
+    ),
   }
 }
 export async function quoteIsFresh(

@@ -6,6 +6,19 @@ import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 const directory = mkdtempSync(join(tmpdir(), 'blobbus-m0-'))
 const key = generatePrivateKey()
 const balance = { [privateKeyToAccount(key).address]: { balance: '10ETH' } }
+if (
+  process.argv.slice(2).length &&
+  !(process.argv.length === 3 && process.argv[2] === '--second-publisher')
+)
+  throw new Error('Unknown devnet option')
+if (process.argv[2] === '--second-publisher') {
+  const second = generatePrivateKey()
+  balance[privateKeyToAccount(second).address] = { balance: '10ETH' }
+  writeFileSync(join(directory, 'second-payer'), second, {
+    flag: 'wx',
+    mode: 0o600,
+  })
+}
 const template = readFileSync(new URL('./devnet.yaml', import.meta.url), 'utf8')
 const config = template.replace(
   'network_params:\n',

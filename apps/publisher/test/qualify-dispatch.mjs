@@ -39,7 +39,8 @@ import {
 } from '../../demo-producer/test/a2-fixture.mjs'
 import { ApiKeyAuth } from '../dist/auth.js'
 const run = promisify(execFile)
-const a2 = process.env.BB_QUALIFY_SCENARIO === 'A2'
+const a3 = process.env.BB_QUALIFY_SCENARIO === 'A3'
+const a2 = a3 || process.env.BB_QUALIFY_SCENARIO === 'A2'
 const dir = process.env.BB_DEVNET_DIR
 const path = (name) => join(dir, name)
 const write = (name, data) => {
@@ -98,7 +99,7 @@ async function main() {
       owner,
       ctx,
       payer.address.toLowerCase(),
-      '1',
+      a3 ? '0' : '1',
       '100000000000000000',
     )
     if (!existsSync(path('dispatch-credential.json')))
@@ -146,35 +147,56 @@ async function main() {
       100,
     )
     const endpoint = await api.listen({ host: '127.0.0.1', port: 0 })
-    migrateProducer(path('dispatch-producer.sqlite'))
-    sqlite = openProducer(path('dispatch-producer.sqlite'))
-    const local = new ProducerStore(sqlite, manifest, {
-      pendingSignatureLimit: 64,
-      requestedUnitsLimit: 1000000000n,
-    })
-    const ids = []
     const client = new PublisherClient(
       endpoint,
       identity.key + '.' + identity.secret,
       manifest,
     )
-    for (const { cmd, created } of commands) {
-      ids.push(local.append(cmd, () => created))
-      await local.signPending(cmd.producer, (hash) =>
-        a2 ? signFixture(cmd.producer, hash) : signer.sign({ hash }),
-      )
+    const ids = []
+    if (a3) {
+      const original = read('source-a2.json'),
+        envelopes = read('source-envelopes.json')
+      assert.equal(original.genesis, dep.genesisHash)
+      assert.equal(original.applicationDigest, manifest.digest)
+      assert.notEqual(original.payer, payer.address.toLowerCase())
+      assert.equal(envelopes.length, 60)
+      for (const e of envelopes) {
+        const receipt = await client.submit(e)
+        ids.push(receipt.eventId)
+        await sleep(30)
+      }
+      assert.deepEqual(ids, original.eventIds)
+    } else {
+      migrateProducer(path('dispatch-producer.sqlite'))
+      sqlite = openProducer(path('dispatch-producer.sqlite'))
+      const local = new ProducerStore(sqlite, manifest, {
+        pendingSignatureLimit: 64,
+        requestedUnitsLimit: 1000000000n,
+      })
+      for (const { cmd, created } of commands) {
+        ids.push(local.append(cmd, () => created))
+        await local.signPending(cmd.producer, (hash) =>
+          a2 ? signFixture(cmd.producer, hash) : signer.sign({ hash }),
+        )
+      }
+      const endAdmission = Date.now() + 60000
+      while (
+        local.db
+          .prepare("SELECT count(*) n FROM outbox WHERE state='ADMITTED'")
+          .get().n < ids.length
+      ) {
+        assert(Date.now() < endAdmission, 'admission timeout')
+        await dispatchNext(local, client)
+        await sleep(15)
+      }
+
+      if (a2)
+        write(
+          'signed-envelopes.json',
+          json(ids.map((id) => local.signedEnvelope(id))),
+        )
     }
     const id = ids[0]
-    const endAdmission = Date.now() + 60000
-    while (
-      local.db
-        .prepare("SELECT count(*) n FROM outbox WHERE state='ADMITTED'")
-        .get().n < ids.length
-    ) {
-      assert(Date.now() < endAdmission, 'admission timeout')
-      await dispatchNext(local, client)
-      await sleep(15)
-    }
     // Only the first successful eth_sendRawTransaction response is discarded. The EL really receives the bytes.
     proxy = createServer(async (req, res) => {
       try {
@@ -238,7 +260,8 @@ async function main() {
           maxFeePerGas: '5000000000',
           maxPriorityFeePerGas: '1000000000',
           maxFeePerBlobGas: '1000000000',
-          maxGasLimit: '1000000',
+          maxGasLimit: a3 ? '5000000' : '1000000',
+          ...(a3 ? { requiredTransport: 'CALLDATA' } : {}),
           gasMarginBps: '12000',
         }),
       ),
@@ -298,7 +321,11 @@ async function main() {
             transactions.reduce((n, t) => n + Number(t.record_count), 0),
             60,
           )
-          assert(transactions.some((t) => t.transport === 'BLOB'))
+          assert(
+            transactions.every(
+              (t) => t.transport === (a3 ? 'CALLDATA' : 'BLOB'),
+            ),
+          )
           const {
             rows: [budget],
           } = await pool.query(
@@ -311,12 +338,13 @@ async function main() {
             BigInt(budget.finalized_wei),
           )
           write(
-            'publisher-a2.json',
+            a3 ? 'publisher-a3.json' : 'publisher-a2.json',
             json({
               genesis: dep.genesisHash,
               registry: dep.registryAddress,
               chainId: dep.chainId,
               applicationDigest: manifest.digest,
+              payer: payer.address.toLowerCase(),
               admissionCount: ids.length,
               eventIds: ids,
               transactions,

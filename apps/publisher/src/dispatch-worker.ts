@@ -15,6 +15,7 @@ import { cancelPrepared, reconcileFamily } from './reconciliation.js'
 import type { SenderLease } from './sender-account.js'
 
 export interface WorkerNetwork {
+  requiredTransport?: 'CALLDATA' | 'BLOB' | undefined
   rpc: CallRpc
   checkDeployment: () => Promise<void>
   sourceId: string
@@ -102,6 +103,7 @@ export async function dispatchTick(
     payer,
     fees,
     funds,
+    network.requiredTransport,
   )
   if (!estimate.prices.selected)
     return {

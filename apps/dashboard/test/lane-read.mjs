@@ -4,6 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { recordPosition } from '@blobbus/db/positions'
 import { inTransaction } from '@blobbus/db/transaction'
+import { notificationFrames } from '@blobbus/config/notification'
 import { projectNext } from '../../reader/dist/projections.js'
 import {
   hashCheckpoint,
@@ -86,8 +87,24 @@ export async function checkLane({
     [pub, ctx, hex(third.id)],
   )
   assert.deepEqual((await get()).projection, { state: 'PENDING' })
-  while (await projectNext(db, ctx)) {
-    /* Drain the test reader's known dirty lanes. */
+  const projectionStream = await globalThis.fetch(upstream + '/v1/notifications?appId=' + manifest.appId, {
+    headers: { accept: 'text/event-stream', authorization: 'Bearer ' + bearer },
+    signal: globalThis.AbortSignal.timeout(10000),
+  })
+  assert.equal(projectionStream.status, 200)
+  const frames = notificationFrames(projectionStream.body)
+  try {
+    while (await projectNext(db, ctx)) {
+      /* Drain the test reader's known dirty lanes. */
+    }
+    const observed = new Set()
+    for await (const hint of frames) {
+      if (hint?.data.laneId === id) observed.add(hint.kind)
+      if (observed.has('lane_blocked') && observed.has('delivery_ready')) break
+    }
+    assert.deepEqual(observed, new Set(['lane_blocked', 'delivery_ready']))
+  } finally {
+    await frames.return()
   }
   const matches = async state => {
     const response = await globalThis.fetch(upstream+'/v1/lanes?appId='+manifest.appId+'&laneId='+id+'&state='+state, {

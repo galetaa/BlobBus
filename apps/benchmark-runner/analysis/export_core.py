@@ -154,9 +154,41 @@ def offered_metadata(run, entry, result, output):
     return domain
 
 
-def protocol_members(m):
+def release_lockfile(expected, commit):
+    path = ROOT / "pnpm-lock.yaml"
+    if sha256_file(path) == expected:
+        return pinned(path, expected)
+    # An archived run belongs to its verified source revision. Changing workspace
+    # dependencies must not change the lockfile shipped with that run.
+    # Source archives can be distributed without Git history. Published bundles
+    # already contain the original bytes. Validate them against this run's manifest.
+    for archive in sorted((ROOT / "infra/evidence/benchmark-export").glob("*.zip")):
+        with zipfile.ZipFile(archive) as bundle:
+            member = bundle.getinfo("pnpm-lock.yaml")
+            if member.file_size <= 4 * 1024 * 1024:
+                data = bundle.read(member)
+                if digest(data) == expected:
+                    return data
+    require(
+        commit and re.fullmatch(r"[a-f0-9]{40}", commit) and shutil.which("git"),
+        "release lockfile unavailable",
+    )
+    source = subprocess.run(
+        ["git", "show", commit + ":pnpm-lock.yaml"],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    )
+    require(
+        source.returncode == 0 and digest(source.stdout) == expected,
+        "release lockfile mismatch",
+    )
+    return source.stdout
+
+
+def protocol_members(m, commit):
     items = {
-        "pnpm-lock.yaml": pinned(ROOT / "pnpm-lock.yaml", m["lockfileSha256"]),
+        "pnpm-lock.yaml": release_lockfile(m["lockfileSha256"], commit),
         "protocol/core-replay.json": pinned(
             PROTOCOL / "core-replay.json", m["modelSha256"]
         ),
@@ -260,7 +292,7 @@ def assemble(run, output, cache, include_payload):
         and set(files) == {"cohort.jsonl.gz", *(n + ".jsonl.gz" for n in labels)},
         "unexpected input files",
     )
-    members = protocol_members(m)
+    members = protocol_members(m, commit)
     members.update(
         {"manifest.json": manifest, "result.json": result_bytes, **reports(m, result)}
     )

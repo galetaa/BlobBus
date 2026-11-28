@@ -1,0 +1,22 @@
+{
+  "source": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM",
+  "checkedAt": "2026-11-28T19:24:00.826Z",
+  "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+  "firstRevision": "2",
+  "replayedRevision": "3",
+  "rolledBackRevision": "8000001",
+  "connectionQuota": 429,
+  "slowQueueLimit": 1000,
+  "committedBurst": 1001,
+  "evictedCursor": 409,
+  "snapshotAfterOverflow": "1005",
+  "browserRefetchedRevision": "1006",
+  "idleRevocationClosed": true,
+  "ackCursorsUnchanged": 22,
+  "durablePollRecoveredEvent": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+  "leasesUnchanged": 1,
+  "fallbackRevision": "1007",
+  "foreignBrowserCursor": 409,
+  "idleSessionUnchanged": true,
+  "revokedSessionClosed": true
+}

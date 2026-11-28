@@ -22,6 +22,7 @@ export async function checkApiGrant(
   appId: string,
   scope: EventGrant | LaneGrant | undefined,
   action: ApiAction,
+  recordUsage = true,
 ) {
   const input = parseApiBearer(bearer)
   if (!input)
@@ -63,6 +64,7 @@ export async function checkApiGrant(
   )
     return { error: 'INVALID_API_KEY' } as const
   if (!row.allowed) return { error: 'SCOPE_DENIED' } as const
-  await pool.query('SELECT control.mark_key_used($1)', [input.id])
+  if (recordUsage)
+    await pool.query('SELECT control.mark_key_used($1)', [input.id])
   return { id: input.id } as const
 }

@@ -18,6 +18,7 @@ export async function checkEventPages({
   grant,
   keyId,
   evidence,
+  readerMigration,
 }) {
   const startedAt = new Date().toISOString()
   const eventId = Buffer.from(event.id.slice(2), 'hex')
@@ -309,7 +310,7 @@ export async function checkEventPages({
     startedAt,
     finishedAt: new Date().toISOString(),
     source: 'POSTGRESQL_READER_BFF_CHROMIUM',
-    readerMigration: '012 -> 015',
+    readerMigration,
     signatureRowsAtSnapshot: 23,
     signatureRowsAfterInsert: 24,
     occurrenceRowsAtSnapshot: 23,

@@ -22,6 +22,7 @@ const versions = {
     'publisher/010_lane_queue_heads.sql',
     'publisher/011_scheduler_waits.sql',
     'publisher/012_recovery_observations.sql',
+    'publisher/013_notifications.sql',
   ],
   reader: [
     'common/001_types.sql',
@@ -39,6 +40,7 @@ const versions = {
     'reader/013_api_snapshots.sql',
     'reader/014_event_search.sql',
     'reader/015_lane_catalogue.sql',
+    'reader/016_notifications.sql',
   ],
   control: [
     'common/001_types.sql',

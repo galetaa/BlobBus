@@ -190,18 +190,25 @@ export function useRead<T>(load: () => Promise<T>, identity: string) {
       id: '',
     }),
     [tick, refresh] = useState(0)
+  const quiet = useRef(false)
   const latest = useRef(load)
   latest.current = load
   useEffect(() => {
     let active = true
     const id = identity
-    set({ id })
+    const background = quiet.current
+    if (!background) set({ id })
+    quiet.current = false
     latest.current().then(
       (data) => {
         if (active) set({ id, data })
       },
       (e) => {
-        if (active) set({ id, error: e.message })
+        if (!active) return
+        const transient = e instanceof ApiError && (e.status >= 500 || e.status === 429)
+        set(previous => background && transient && previous.id === id
+          ? { ...previous, error: e.message }
+          : { id, error: e.message })
       },
     )
     return () => {
@@ -210,7 +217,14 @@ export function useRead<T>(load: () => Promise<T>, identity: string) {
   }, [identity, tick])
   return {
     ...(state.id === identity ? state : {}),
-    refresh: () => refresh((v) => v + 1),
+    refresh: () => {
+      quiet.current = false
+      refresh((v) => v + 1)
+    },
+    refreshMetadata: () => {
+      quiet.current = true
+      refresh((v) => v + 1)
+    },
   }
 }
 export function useWrite(csrf: string) {

@@ -1,5 +1,6 @@
 // The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
 import test from 'node:test'
+import { checkNotifications } from './reader-notifications.mjs'
 import { checkLaneCatalogue } from './lane-catalogue.mjs'
 import { checkLane } from './lane-read.mjs'
 import { checkEventSearch } from './event-search.mjs'
@@ -153,7 +154,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
   t.after(() =>
     Promise.all([admin, owner, db, control, grants].map((p) => p.end())),
   )
-  await migrateStore(owner, 'reader', 12)
+  const initialReader = await migrateStore(owner, 'reader', 12)
   await migrateStore(owner, 'control')
   const ctx = await provisionReader(owner, manifest, '1')
   const known = await retain(
@@ -262,7 +263,14 @@ test('explicit evidence read, binary download, signed identity and intersected g
   for (const action of ['events:read', 'payload:read']) await grant(action)
   const reader = deliveryServer(db, grants, ctx, manifest.appId)
   let reads = 0
-  reader.addHook('onRequest', async (r) => {
+  reader.addHook('onRequest', async (r, reply) => {
+    if (r.headers['x-test-hold-sse'] === '1' && r.url.startsWith('/v1/notifications?')) {
+      const write = reply.raw.write.bind(reply.raw)
+      reply.raw.write = (chunk, ...rest) => {
+        const accepted = write(chunk, ...rest)
+        return typeof chunk === 'string' && chunk.startsWith('id:') ? false : accepted
+      }
+    }
     if (r.url.includes('/content')) reads++
   })
   const upstream = await reader.listen({ host: '127.0.0.1', port: 0 })
@@ -428,6 +436,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
     admin, db, page, viewer: view, base, upstream,
     appId: manifest.appId, ctx, event: known,
     bearer: formatApiKey(keyId, secret), grant, keyId, evidence,
+    readerMigration: [initialReader.version, migration.version].map(v => String(v).padStart(3, '0')).join(' -> '),
   })
   if (evidence)
     await writeFile(
@@ -445,6 +454,11 @@ test('explicit evidence read, binary download, signed identity and intersected g
       sameSnapshot: continued.snapshot.id === beforeUpgrade.snapshot.id,
       firstEventId: beforeUpgrade.items[0].eventId, nextEventId: continued.items[0].eventId,
     },
+  })
+  await checkNotifications({
+    db, admin, ctx, appId: manifest.appId, keyId, upstream,
+    bearer: formatApiKey(keyId, secret), view, owner: page, base,
+    eventId: known.id, evidence,
   })
   await page.goto(base + '/events/' + bin.id)
   await opened.click()

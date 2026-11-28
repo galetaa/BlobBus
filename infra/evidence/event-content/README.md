@@ -60,3 +60,14 @@ BB_TEST_EVENT_SEARCH_LIMITS=1 BB_TEST_CONTENT_EVIDENCE="$PWD/infra/evidence/even
 ```sh
 BB_TEST_LANE_LIMITS=1 pnpm --filter @blobbus/dashboard test:event-content
 ```
+
+## Уведомления и восстановление
+
+BB-036 связывает REQ-API-013 и REQ-UI-012 с проверкой T-API-009. Сценарий запускает PostgreSQL, reader, BFF и Chromium. Для воспроизведения медленного соединения HTTP-адаптер теста возвращает backpressure после первой переданной записи. Рабочая транзакция записывает ещё 1001 изменение. Reader закрывает поток, возвращает 409 для старого курсора, а consumer получает ожидаемое событие через durable poll. Проверки сверяют ACK-курсоры и срок уже выданной аренды. [Результат прогона](notifications.json) · [Сценарий](../../../apps/dashboard/test/reader-notifications.mjs)
+
+В отдельном сценарии publisher получает два конкурентных запроса на публикацию одного checkpoint. Через HTTP-поток тест читает идентификаторы принятого checkpoint и единственной relay-операции, затем проверяет уведомление об изменении очереди. [Тест publisher](../../../apps/publisher/test/admission.test.mjs)
+
+```sh
+BB_TEST_CONTENT_EVIDENCE="$(mktemp -d)" pnpm --filter @blobbus/dashboard test:event-content
+pnpm --filter @blobbus/publisher test:integration
+```

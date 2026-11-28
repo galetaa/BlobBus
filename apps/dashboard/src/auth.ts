@@ -164,15 +164,16 @@ export class DashboardAuth {
     c: PoolClient,
     token: string | undefined,
     csrf?: string,
+    refreshIdle = true,
   ) {
     const raw = tokenBytes(token)
     if (!raw) throw new AuthError(401, 'SESSION_INVALID')
     const csrfBytes = this.hmac('csrf', raw)
     const r = await c.query(
-      `SELECT ${sessionUser},s.id AS session_id,s.csrf_digest,s.created_at,s.absolute_expires_at
+      `SELECT ${sessionUser},s.id AS session_id,s.csrf_digest,s.created_at,s.absolute_expires_at,s.idle_expires_at
       FROM control.users u JOIN control.sessions s ON s.user_id=u.id AND s.auth_revision=u.auth_revision
       WHERE s.token_digest=$1 AND u.status='ACTIVE' AND s.revoked_at IS NULL AND s.idle_expires_at>clock_timestamp()
-        AND s.absolute_expires_at>clock_timestamp() FOR SHARE OF u FOR UPDATE OF s`,
+        AND s.absolute_expires_at>clock_timestamp() FOR SHARE OF u ${refreshIdle ? 'FOR UPDATE' : 'FOR SHARE'} OF s`,
       [digest(raw)],
     )
     const row = r.rows[0]
@@ -183,11 +184,15 @@ export class DashboardAuth {
       if (!supplied || !timingSafeEqual(supplied, csrfBytes))
         throw new AuthError(403, 'CSRF_INVALID')
     }
-    const times = await c.query(
-      `UPDATE control.sessions SET last_seen_at=statement_timestamp(),idle_expires_at=least(absolute_expires_at,statement_timestamp()+interval '30 minutes')
+    const expiry = refreshIdle
+      ? (
+          await c.query(
+            `UPDATE control.sessions SET last_seen_at=statement_timestamp(),idle_expires_at=least(absolute_expires_at,statement_timestamp()+interval '30 minutes')
       WHERE id=$1 RETURNING idle_expires_at`,
-      [row.session_id],
-    )
+            [row.session_id],
+          )
+        ).rows[0].idle_expires_at
+      : row.idle_expires_at
     const user = actorSchema.parse({
       id: row.id,
       authRevision: row.auth_revision,
@@ -206,14 +211,16 @@ export class DashboardAuth {
       jobGrants: user.jobGrants,
       csrfToken: csrfBytes.toString('base64url'),
       issuedAt: row.created_at.toISOString() as string,
-      idleExpiresAt: times.rows[0].idle_expires_at.toISOString() as string,
+      idleExpiresAt: expiry.toISOString() as string,
       absoluteExpiresAt: row.absolute_expires_at.toISOString() as string,
       authRevision: user.authRevision,
       membershipEpoch: row.cloud_membership_epoch as number,
     }
   }
-  session(token: string | undefined, csrf?: string) {
-    return inTransaction(this.pool, (c) => this.active(c, token, csrf))
+  session(token: string | undefined, csrf?: string, refreshIdle = true) {
+    return inTransaction(this.pool, (c) =>
+      this.active(c, token, csrf, refreshIdle),
+    )
   }
   evidencePageScope(userId: string, revision: number) {
     return this.hmac(

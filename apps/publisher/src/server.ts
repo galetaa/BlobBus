@@ -1,3 +1,5 @@
+import { NotificationHub } from '@blobbus/db/notifications'
+import { notificationRoute } from '@blobbus/observability/notifications'
 import { checkpointRoutes } from './checkpoints.js'
 import { eventRoutes } from './event-view.js'
 import Fastify from 'fastify'
@@ -155,6 +157,10 @@ export function publisherServer(
       .header('Location', result.statusUrl)
       .send({ ...result, requestId: req.id })
   })
+  notificationRoute(
+    app,
+    new NotificationHub(store.pool, auth.pool, 'publisher', store.contextId, store.manifest.appId),
+  )
   checkpointRoutes(app, store, auth, rate)
   eventRoutes(app, store, auth)
   return app

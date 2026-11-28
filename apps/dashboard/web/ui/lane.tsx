@@ -1,3 +1,4 @@
+import { useReaderNotifications } from './use-reader-notifications'
 import Link from 'next/link'
 import { readerLane } from '@blobbus/config/reader-view'
 import { call, useRead } from './api'
@@ -14,6 +15,11 @@ export function LaneDetail({
     () => call('lanes/' + encodeURIComponent(id), readerLane),
     id,
   )
+  const recovering = useReaderNotifications(
+    id,
+    result.refreshMetadata,
+    Boolean(result.error),
+  )
   const lane = result.data
   return (
     <>
@@ -24,6 +30,9 @@ export function LaneDetail({
       <Heading title="Состояние lane">
         <button onClick={result.refresh}>Обновить</button>
       </Heading>
+      {recovering && (
+        <p role="status">Данные обновляются после разрыва связи.</p>
+      )}
       <ErrorBox message={result.error} />
       {!lane && !result.error && <Loading />}
       {lane && (

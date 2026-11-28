@@ -18,7 +18,8 @@
     "viem": "2.58.8",
     "zod": "4.1.13",
     "@blobbus/archive": "workspace:*",
-    "@blobbus/scheduler": "workspace:*"
+    "@blobbus/scheduler": "workspace:*",
+    "@blobbus/observability": "workspace:*"
   },
   "devDependencies": {
     "@blobbus/sdk": "workspace:*",

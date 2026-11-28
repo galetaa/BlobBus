@@ -31,6 +31,10 @@
     "./local-migration": {
       "types": "./dist/local-migration.d.ts",
       "import": "./dist/local-migration.js"
+    },
+    "./notifications": {
+      "types": "./dist/notifications.d.ts",
+      "import": "./dist/notifications.js"
     }
   },
   "scripts": {

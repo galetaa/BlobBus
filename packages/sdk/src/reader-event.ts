@@ -47,6 +47,45 @@ export class ReaderEventClient {
     this.#origin = serviceOrigin(origin, key, 10000)
     this.#key = clientApiKey(key)
   }
+  async notifications(last: string | undefined, signal: AbortSignal) {
+    const headers: Record<string, string> = {
+      authorization: 'Bearer ' + this.#key,
+      accept: 'text/event-stream',
+    }
+    if (last !== undefined) headers['Last-Event-ID'] = last
+    const timeout = new AbortController()
+    const timer = setTimeout(() => timeout.abort(), 10000)
+    try {
+      const response = await fetch(
+        this.#origin + '/v1/notifications?appId=' + this.manifest.appId,
+        {
+          headers,
+          signal: AbortSignal.any([timeout.signal, signal]),
+          redirect: 'error',
+        },
+      )
+      if (
+        response.status === 200 &&
+        response.body &&
+        response.headers.get('content-type')?.split(';')[0] ===
+          'text/event-stream'
+      )
+        return response.body
+      await response.body?.cancel()
+      if (response.status === 409)
+        throw new ReaderEventFailure(409, 'SSE_RESYNC_REQUIRED')
+      if (response.status === 429)
+        throw new ReaderEventFailure(429, 'RATE_LIMITED')
+      if (response.status === 403)
+        throw new ReaderEventFailure(403, 'SCOPE_DENIED')
+      throw new ReaderEventFailure(503, 'READER_UNAVAILABLE')
+    } catch (error) {
+      if (error instanceof ReaderEventFailure) throw error
+      throw new ReaderEventFailure(503, 'READER_UNAVAILABLE')
+    } finally {
+      clearTimeout(timer)
+    }
+  }
   private async read(
     path: string,
     missing: string,

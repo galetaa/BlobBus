@@ -63,6 +63,10 @@
     "./publication": {
       "types": "./dist/publication.d.ts",
       "import": "./dist/publication.js"
+    },
+    "./notification": {
+      "types": "./dist/notification.d.ts",
+      "import": "./dist/notification.js"
     }
   },
   "scripts": {

@@ -1,3 +1,4 @@
+import { notificationFrames } from '@blobbus/config/notification'
 import { formatApiKey } from '@blobbus/config/api-key'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -366,6 +367,30 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
       [cp, { 'idempotency-key': second }, 409],
     ])
       assert.equal((await post(bad, extra)).statusCode, status)
+    const get = (suffix = '') =>
+      globalThis.fetch(origin + '/v1/events/' + first + suffix, {
+        headers: { authorization: 'Bearer ' + bearer },
+      })
+    assert.equal((await get()).status, 403)
+    await owner.query(
+      "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,$5)",
+      grant,
+    )
+    const streamAbort = new globalThis.AbortController()
+    t.after(() => streamAbort.abort())
+    const response = await globalThis.fetch(
+      origin + '/v1/notifications?appId=' + fixture.appId,
+      {
+        headers: { ...headers, accept: 'text/event-stream' },
+        signal: globalThis.AbortSignal.any([
+          streamAbort.signal,
+          globalThis.AbortSignal.timeout(10000),
+        ]),
+      },
+    )
+    assert.equal(response.status, 200)
+    const hints = notificationFrames(response.body)
+    assert.equal((await hints.next()).value, null)
     const receipts = await Promise.all([post(cp), post(cp)])
     assert.deepEqual(receipts.map((r) => r.statusCode).sort(), [200, 202])
     const cpReceipt = await snapshots.submit(
@@ -379,6 +404,20 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
         (r) => r.json().relayOperationId === cpReceipt.relayOperationId,
       ),
     )
+    const checkpointHint = (await hints.next()).value
+    assert.equal(checkpointHint.kind, 'checkpoint_changed')
+    assert.equal(checkpointHint.data.checkpointId, checkpointId)
+    const operationHint = (await hints.next()).value
+    assert.equal(operationHint.kind, 'operation_changed')
+    assert.equal(operationHint.data.operationId, cpReceipt.relayOperationId)
+    await pool.query(
+      'UPDATE publisher.queue_items SET revision=revision+1 WHERE context_id=$1 AND event_id=$2',
+      [ctx, Buffer.from(first.slice(2), 'hex')],
+    )
+    const eventHint = (await hints.next()).value
+    assert.equal(eventHint.kind, 'event_changed')
+    assert.equal(eventHint.data.eventId, first)
+    streamAbort.abort()
     const relay = await app.inject({ url: cpReceipt.statusUrl, headers })
     assert.equal(relay.json().relayState, 'QUEUED')
     assert(!relay.body.includes(cp.signature))
@@ -405,15 +444,6 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
       assert.equal(error.error.requestId, res.headers.get('x-request-id'))
       assert(!JSON.stringify(error).includes(bearer))
     }
-    const get = (suffix = '') =>
-      globalThis.fetch(origin + '/v1/events/' + first + suffix, {
-        headers: { authorization: 'Bearer ' + bearer },
-      })
-    assert.equal((await get()).status, 403)
-    await owner.query(
-      "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,$5)",
-      grant,
-    )
     const checked = await client.getStatus(first)
     assert.equal(checked.eventId, first)
     assert.equal(checked.admissionState, 'QUEUED')

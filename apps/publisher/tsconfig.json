@@ -26,6 +26,9 @@
     },
     {
       "path": "../../packages/scheduler"
+    },
+    {
+      "path": "../../packages/observability"
     }
   ],
   "include": [

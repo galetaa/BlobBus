@@ -3,7 +3,24 @@
   "version": "1.0.0",
   "type": "module",
   "private": true,
-  "exports": { "./health": { "types": "./dist/health.d.ts", "import": "./dist/health.js" } },
-  "scripts": { "build": "tsc -b", "typecheck": "tsc -b" },
-  "devDependencies": { "fastify": "5.6.2" }
+  "exports": {
+    "./health": {
+      "types": "./dist/health.d.ts",
+      "import": "./dist/health.js"
+    },
+    "./notifications": {
+      "types": "./dist/notifications.d.ts",
+      "import": "./dist/notifications.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b"
+  },
+  "devDependencies": {
+    "fastify": "5.6.2"
+  },
+  "dependencies": {
+    "@blobbus/db": "workspace:*"
+  }
 }

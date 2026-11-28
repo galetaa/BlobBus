@@ -1,3 +1,4 @@
+import { useReaderNotifications } from './use-reader-notifications'
 import Link from 'next/link'
 import { readerCheckpoint } from '@blobbus/config/reader-view'
 import { call, useRead } from './api'
@@ -16,12 +17,20 @@ export function CheckpointDetail({ id }: { id: string }) {
       id,
     ),
     cp = r.data
+  const recovering = useReaderNotifications(
+    id,
+    r.refreshMetadata,
+    Boolean(r.error),
+  )
   return (
     <>
       <Link href="/events">Поиск событий и контрольных точек</Link>
       <Heading title="Полнота потока">
         <button onClick={r.refresh}>Обновить</button>
       </Heading>
+      {recovering && (
+        <p role="status">Данные обновляются после разрыва связи.</p>
+      )}
       <section className="panel form">
         <h2>Контрольная точка</h2>
         <Copy value={id} />

@@ -1,3 +1,4 @@
+import { useReaderNotifications } from './use-reader-notifications'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { EventCatalogue } from './event-catalogue'
@@ -63,6 +64,11 @@ export function EventDetail({
   )
   const signatures = useEventPage(id, 'signatures', signaturePage)
   const occurrences = useEventPage(id, 'occurrences', occurrencePage)
+  const recovering = useReaderNotifications(
+    id,
+    r.refreshMetadata,
+    Boolean(r.error),
+  )
   const e = r.data
   const shownSignatures = signatures.page?.items ?? e?.signatureEvidence ?? []
   const shownOccurrences = occurrences.page?.items ?? e?.occurrences ?? []
@@ -72,6 +78,9 @@ export function EventDetail({
       <Heading title="Карточка события">
         <button onClick={r.refresh}>Обновить</button>
       </Heading>
+      {recovering && (
+        <p role="status">Данные обновляются после разрыва связи.</p>
+      )}
       <section className="panel form">
         <h2>Event ID</h2>
         <Copy value={id} />
@@ -79,7 +88,9 @@ export function EventDetail({
         {!e && !r.error && <Loading />}
         {e && (
           <>
-            <Link href={'/events/lane/' + e.laneId}>Непрерывные позиции и конфликты lane</Link>
+            <Link href={'/events/lane/' + e.laneId}>
+              Непрерывные позиции и конфликты lane
+            </Link>
             <Link href={{ pathname: '/events', query: { laneId: e.laneId } }}>
               История событий этой lane
             </Link>

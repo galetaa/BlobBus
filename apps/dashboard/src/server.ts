@@ -1,3 +1,4 @@
+import { dashboardNotifications } from './notifications.js'
 import {
   evidenceFilters,
   eventSearchFilters,
@@ -461,8 +462,8 @@ export function dashboardServer(
     )
     return reply.code(202).send({ ...receipt, requestId: r.id })
   })
-  async function eventReader(r: FastifyRequest, content = false) {
-    const u = await auth.session(token(r))
+  async function eventReader(r: FastifyRequest, content = false, refreshIdle = true) {
+    const u = await auth.session(token(r), undefined, refreshIdle)
     if (
       !u.scopes.includes('events:read') ||
       (content && !u.scopes.includes('payload:read')) ||
@@ -472,6 +473,7 @@ export function dashboardServer(
     if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
     return { client: reader, actor: u }
   }
+  dashboardNotifications(api, auth, r => eventReader(r, false, false))
   for (const resource of ['events', 'lanes', 'signatures', 'occurrences'] as const)
     api.get(
       resource === 'events' || resource === 'lanes'

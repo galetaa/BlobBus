@@ -1,3 +1,4 @@
+import { retrieveCheckpoint, saveCheckpoint } from './checkpoints.js'
 import { randomUUID } from 'node:crypto'
 import type { Pool, PoolClient } from 'pg'
 import { keccak256 } from 'viem'
@@ -146,7 +147,7 @@ export async function verifyNext(
     `WITH picked AS (
     SELECT j.publication_id FROM reader.retrieval_jobs j JOIN reader.publications p ON p.id=j.publication_id
     JOIN reader.scan_cursors sc ON sc.context_id=p.context_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
-    WHERE p.context_id=$1 AND sc.manifest_digest=$3 AND sc.halted_reason IS NULL AND p.transport IN ('BLOB','CALLDATA') AND b.canonical AND
+    WHERE p.context_id=$1 AND sc.manifest_digest=$3 AND sc.halted_reason IS NULL AND p.direct_call AND b.canonical AND
     ((j.state IN ('PENDING','RETRY') AND j.next_attempt_at<=clock_timestamp()) OR (j.state='IN_PROGRESS' AND j.lease_until<=clock_timestamp()))
     ORDER BY j.next_attempt_at,b.number,p.log_index LIMIT 1 FOR UPDATE OF j SKIP LOCKED
   ), claimed AS (UPDATE reader.retrieval_jobs j SET state='IN_PROGRESS',lease_owner=$2,lease_until=clock_timestamp()+interval '60 seconds',
@@ -155,23 +156,22 @@ export async function verifyNext(
     [ctx, worker, Buffer.from(manifest.digest, 'hex')],
   )
   if (!p) return { state: 'IDLE' }
+  let checkpoint: Awaited<ReturnType<typeof retrieveCheckpoint>> | undefined
   let bundle: RetrievedBatch | undefined, fail: RetrievalFailure | undefined
   try {
-    bundle = await retrievePublication(
-      {
-        id: p.id,
-        transport: p.transport,
-        actor: dbHex(p.publisher),
-        txHash: dbHex(p.tx_hash),
-        txIndex: BigInt(p.transaction_index),
-        blockHash: dbHex(p.block_hash),
-        blockNumber: BigInt(p.number),
-        advertised: p.advertised,
-      },
-      manifest,
-      rpc,
-      beacon,
-    )
+    const pub = {
+      id: p.id,
+      transport: p.transport,
+      actor: dbHex(p.publisher),
+      txHash: dbHex(p.tx_hash),
+      txIndex: BigInt(p.transaction_index),
+      blockHash: dbHex(p.block_hash),
+      blockNumber: BigInt(p.number),
+      advertised: p.advertised,
+    }
+    if (p.transport === 'CHECKPOINT')
+      checkpoint = await retrieveCheckpoint(pub, manifest, rpc)
+    else bundle = await retrievePublication(pub, manifest, rpc, beacon)
   } catch (err) {
     fail =
       err instanceof RetrievalFailure
@@ -188,7 +188,9 @@ export async function verifyNext(
       [p.id, worker, p.generation],
     )
     if (!claim.rowCount) throw new Error('RETRIEVAL_LEASE_LOST')
-    if (bundle) {
+    if (checkpoint)
+      await saveCheckpoint(c, ctx, p.id, checkpoint, manifest.manifestVersion)
+    else if (bundle) {
       await c.query(
         `UPDATE reader.publication_contents SET retained_bytes=$2,batch_hash=$3,retained_blob=$4,structure_status=$5,availability='AVAILABLE',
         verification_evidence=$6,verified_at=clock_timestamp() WHERE publication_id=$1`,
@@ -214,18 +216,20 @@ export async function verifyNext(
         p.id,
         p.generation,
         sourceId,
-        bundle ? 'AVAILABLE' : fail!.availability,
+        bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
         fail?.code ?? null,
       ],
     )
     await c.query(
       `UPDATE reader.retrieval_jobs SET state=$2,lease_owner=NULL,lease_until=NULL,last_reason=$3,
       next_attempt_at=clock_timestamp()+least(60,1<<least(6,attempts))*interval '1 second' WHERE publication_id=$1`,
-      [p.id, bundle ? 'DONE' : 'RETRY', fail?.code ?? null],
+      [p.id, bundle || checkpoint ? 'DONE' : 'RETRY', fail?.code ?? null],
     )
     return {
       publicationId: String(p.id),
-      state: bundle?.structure ?? fail!.availability,
+      state: checkpoint
+        ? 'CHECKPOINT_VERIFIED'
+        : (bundle?.structure ?? fail!.availability),
     }
   })
 }

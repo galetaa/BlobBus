@@ -5,7 +5,8 @@ import type { ApplicationManifest } from '@blobbus/config'
 import { uint64 } from '@blobbus/protocol'
 import {
   publicationEvents,
-  publicationTopics,
+  batchTopics,
+  checkpointTopic,
   finalizedBlock,
   type CallRpc,
 } from '@blobbus/chain'
@@ -128,6 +129,51 @@ async function publication(
     ),
   }
 }
+async function persistPublication(
+  c: PoolClient,
+  ctx: string,
+  chain: string,
+  p: Awaited<ReturnType<typeof publication>>,
+) {
+  const l = p.log,
+    args = [
+      ctx,
+      chain,
+      dbBytes(l.blockHash),
+      dbBytes(l.transactionHash),
+      String(l.transactionIndex),
+      String(l.logIndex),
+      p.transport,
+      dbBytes(p.actor),
+      l.topics.map(dbBytes),
+      dbBytes(l.data),
+      p.args,
+      p.direct,
+    ]
+  await c.query(
+    `INSERT INTO reader.publications(context_id,chain_id,block_hash,tx_hash,transaction_index,log_index,transport,publisher,topics,log_data,advertised,receipt_status,direct_call)
+          VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,true,$12) ON CONFLICT DO NOTHING`,
+    args,
+  )
+  const {
+    rows: [pub],
+  } = await c.query(
+    'SELECT id FROM reader.publications WHERE context_id=$1 AND block_hash=$2 AND tx_hash=$3 AND log_index=$4',
+    [ctx, dbBytes(l.blockHash), dbBytes(l.transactionHash), String(l.logIndex)],
+  )
+  await c.query(
+    'INSERT INTO reader.retrieval_jobs(publication_id,state,last_reason) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',
+    [
+      pub.id,
+      p.direct ? 'PENDING' : 'UNSUPPORTED',
+      p.direct ? null : 'UNSUPPORTED_INTERNAL_CALL',
+    ],
+  )
+  await c.query(
+    "INSERT INTO reader.publication_contents(publication_id,availability) VALUES($1,'UNKNOWN') ON CONFLICT DO NOTHING",
+    [pub.id],
+  )
+}
 export class HeaderScanner {
   readonly chain: string
   constructor(
@@ -140,6 +186,94 @@ export class HeaderScanner {
     if (!/^[a-zA-Z0-9_.-]{1,96}$/.test(source))
       throw new Error('INVALID_SOURCE_ID')
     this.chain = String(manifest.domain.chainId)
+  }
+  private async logs(from: bigint, end: bigint, topics: unknown[]) {
+    const filter = {
+      address: this.manifest.domain.verifyingContract,
+      fromBlock: numberToHex(from),
+      toBlock: numberToHex(end),
+      topics,
+    }
+    return z
+      .array(logSchema)
+      .max(8192)
+      .parse(await this.rpc('eth_getLogs', [filter]))
+  }
+  async recoverCheckpointRange() {
+    const {
+      rows: [job],
+    } = await this.db.query(
+      `SELECT j.*,s.finalized_number,s.revision FROM reader.checkpoint_rescans j
+      JOIN reader.scan_cursors s USING(context_id) WHERE j.context_id=$1 AND s.halted_reason IS NULL`,
+      [this.ctx],
+    )
+    if (!job || job.finalized_number === null) return null
+    const from = BigInt(job.next_block),
+      target = BigInt(job.target_block),
+      final = BigInt(job.finalized_number)
+    if (from > final) return null
+    let end = from + 31n
+    if (target < end) end = target
+    if (final < end) end = final
+    let logs: RegistryLog[]
+    for (;;) {
+      try {
+        logs = await this.logs(from, end, [
+          checkpointTopic,
+          null,
+          this.manifest.appId,
+        ])
+        break
+      } catch (error) {
+        if (from === end) throw error
+        end = from + (end - from) / 2n
+      }
+    }
+    const endpoint = await this.block(end)
+    if (!endpoint) throw new Error('ANCHOR_UNAVAILABLE')
+    const saved = await this.db.query(
+      'SELECT 1 FROM reader.chain_blocks WHERE chain_id=$1 AND number=$2 AND block_hash=$3 AND canonical AND finalized',
+      [this.chain, String(end), dbBytes(endpoint.hash)],
+    )
+    if (!saved.rowCount) throw new Error('CHECKPOINT_RESCAN_ANCHOR_MISMATCH')
+    const pubs: Awaited<ReturnType<typeof publication>>[] = []
+    for (const log of logs) {
+      if (
+        log.blockNumber < from ||
+        log.blockNumber > end ||
+        log.topics[0] !== checkpointTopic
+      )
+        throw new Error('LOG_RANGE_MISMATCH')
+      pubs.push(await publication(log, this.manifest, this.rpc))
+    }
+    return inTransaction(this.db, async (c) => {
+      await this.lock(c, job.revision)
+      const claim = await c.query(
+        'SELECT 1 FROM reader.checkpoint_rescans WHERE context_id=$1 AND next_block=$2 FOR UPDATE',
+        [this.ctx, String(from)],
+      )
+      if (!claim.rowCount) return null
+      for (const p of pubs) {
+        const block = await c.query(
+          'SELECT 1 FROM reader.chain_blocks WHERE chain_id=$1 AND number=$2 AND block_hash=$3 AND canonical AND finalized',
+          [this.chain, String(p.log.blockNumber), dbBytes(p.log.blockHash)],
+        )
+        if (!block.rowCount)
+          throw new Error('CHECKPOINT_RESCAN_ANCHOR_MISMATCH')
+        await persistPublication(c, this.ctx, this.chain, p)
+      }
+      if (end === target)
+        await c.query(
+          'DELETE FROM reader.checkpoint_rescans WHERE context_id=$1',
+          [this.ctx],
+        )
+      else
+        await c.query(
+          'UPDATE reader.checkpoint_rescans SET next_block=$2 WHERE context_id=$1',
+          [this.ctx, String(end + 1n)],
+        )
+      return { through: String(end), publications: pubs.length }
+    })
   }
   async block(number: bigint | 'latest' | 'finalized') {
     const r =
@@ -276,19 +410,17 @@ export class HeaderScanner {
         rangeHash = (await this.block(end))?.hash
         if (!rangeHash) throw new Error('HEAD_UNAVAILABLE')
         try {
-          logs = z
-            .array(logSchema)
-            .max(8192)
-            .parse(
-              await this.rpc('eth_getLogs', [
-                {
-                  fromBlock: numberToHex(from),
-                  toBlock: numberToHex(end),
-                  address: this.manifest.domain.verifyingContract,
-                  topics: [publicationTopics, this.manifest.appId],
-                },
-              ]),
-            )
+          const batches = await this.logs(from, end, [
+            batchTopics,
+            this.manifest.appId,
+          ])
+          const checkpoints = await this.logs(from, end, [
+            checkpointTopic,
+            null,
+            this.manifest.appId,
+          ])
+          logs = [...batches, ...checkpoints]
+          if (logs.length > 8192) throw new Error('LOG_RANGE_LIMIT')
           break
         } catch (err) {
           if (end === from) throw err
@@ -358,49 +490,7 @@ export class HeaderScanner {
         )
       }
       for (const p of pubs) {
-        const l = p.log,
-          args = [
-            this.ctx,
-            this.chain,
-            dbBytes(l.blockHash),
-            dbBytes(l.transactionHash),
-            String(l.transactionIndex),
-            String(l.logIndex),
-            p.transport,
-            dbBytes(p.actor),
-            l.topics.map(dbBytes),
-            dbBytes(l.data),
-            p.args,
-            p.direct,
-          ]
-        await c.query(
-          `INSERT INTO reader.publications(context_id,chain_id,block_hash,tx_hash,transaction_index,log_index,transport,publisher,topics,log_data,advertised,receipt_status,direct_call)
-          VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,true,$12) ON CONFLICT DO NOTHING`,
-          args,
-        )
-        const {
-          rows: [pub],
-        } = await c.query(
-          'SELECT id FROM reader.publications WHERE context_id=$1 AND block_hash=$2 AND tx_hash=$3 AND log_index=$4',
-          [
-            this.ctx,
-            dbBytes(l.blockHash),
-            dbBytes(l.transactionHash),
-            String(l.logIndex),
-          ],
-        )
-        await c.query(
-          'INSERT INTO reader.retrieval_jobs(publication_id,state,last_reason) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',
-          [
-            pub.id,
-            p.direct ? 'PENDING' : 'UNSUPPORTED',
-            p.direct ? null : 'UNSUPPORTED_INTERNAL_CALL',
-          ],
-        )
-        await c.query(
-          "INSERT INTO reader.publication_contents(publication_id,availability) VALUES($1,'UNKNOWN') ON CONFLICT DO NOTHING",
-          [pub.id],
-        )
+        await persistPublication(c, this.ctx, this.chain, p)
       }
       // Finality attaches only to already indexed canonical blocks.
       if (anchor) {

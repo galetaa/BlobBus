@@ -155,6 +155,9 @@ export function loadApplicationManifest(
     domain: signingDomain,
     appId: app.appId,
     policy,
+    authorizesLane(producer: string, epoch: string, streamId: string) {
+      return grants.has(laneKey(producer, epoch, streamId))
+    },
     schemaId(eventType: number) {
       const entry = schemas.get(eventType)
       if (!entry) throw new RangeError('Unregistered event type')

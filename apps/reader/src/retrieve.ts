@@ -86,13 +86,11 @@ export interface RetrievedBatch {
   proof: Record<string, string>
   records: { raw: RawRecord; result: RecordResult }[]
 }
-export async function retrievePublication(
-  pub: Publication,
+export async function boundTransaction(
+  pub: Omit<Publication, 'transport'>,
   manifest: ApplicationManifest,
   rpc: CallRpc,
-  beacon: Beacon,
-): Promise<RetrievedBatch> {
-  const meta = advertised.parse(pub.advertised)
+) {
   const rawTx = await rpc('eth_getTransactionByHash', [pub.txHash])
   if (!rawTx) throw new RetrievalFailure('TRANSACTION_UNAVAILABLE')
   const t = tx.parse(rawTx)
@@ -102,10 +100,21 @@ export async function retrievePublication(
     t.transactionIndex !== pub.txIndex ||
     t.blockNumber !== pub.blockNumber ||
     t.to !== manifest.domain.verifyingContract ||
-    t.from !== pub.actor ||
-    meta.appId !== manifest.appId
+    t.from !== pub.actor
   )
     throw new RetrievalFailure('TX_BINDING_MISMATCH', 'CORRUPT')
+  return t
+}
+export async function retrievePublication(
+  pub: Publication,
+  manifest: ApplicationManifest,
+  rpc: CallRpc,
+  beacon: Beacon,
+): Promise<RetrievedBatch> {
+  const meta = advertised.parse(pub.advertised)
+  if (meta.appId !== manifest.appId)
+    throw new RetrievalFailure('TX_BINDING_MISMATCH', 'CORRUPT')
+  const t = await boundTransaction(pub, manifest, rpc)
   const proof: Record<string, string> = {
     blockHash: pub.blockHash,
     txHash: t.hash,

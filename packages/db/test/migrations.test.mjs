@@ -13,7 +13,38 @@ test('Independent schema upgrades, advisory lock, real runtime login grants and 
   for (const store of ['reader', 'publisher', 'control']) {
     await migrateStore(owner, store, 1)
     await assert.rejects(verifyStore(owner, store), /MIGRATION_REQUIRED/)
+    if (store === 'reader') {
+      await migrateStore(owner, store, 8)
+      const {
+        rows: [ctx],
+      } = await owner.query(
+        'INSERT INTO reader.contexts(chain_id,registry,app_id,deployment_start_block,protocol_version) VALUES(17,$1,$2,10,1) RETURNING id',
+        [Buffer.alloc(20, 3), Buffer.alloc(32, 3)],
+      )
+      const block = Buffer.alloc(32, 15)
+      await owner.query(
+        "INSERT INTO reader.chain_blocks VALUES(17,$1,15,$2,0,'upgrade',true,true)",
+        [block, Buffer.alloc(32, 14)],
+      )
+      await owner.query(
+        'INSERT INTO reader.scan_cursors(context_id,chain_id,manifest_digest,last_number,last_hash,finalized_number,finalized_hash) VALUES($1,17,$2,15,$3,15,$3)',
+        [ctx.id, Buffer.alloc(32), block],
+      )
+    }
     await Promise.all([migrateStore(owner, store), migrateStore(owner, store)])
+    if (store === 'reader') {
+      const {
+        rows: [replay],
+      } = await owner.query(
+        'SELECT j.next_block,j.target_block,s.last_number,s.finalized_number FROM reader.checkpoint_rescans j JOIN reader.scan_cursors s USING(context_id)',
+      )
+      assert.deepEqual(replay, {
+        next_block: '10',
+        target_block: '15',
+        last_number: '15',
+        finalized_number: '15',
+      })
+    }
     await assert.rejects(migrateStore(owner, store, 1), /DOWNGRADE/)
   }
   const pub = connection('publisher'),

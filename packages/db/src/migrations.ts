@@ -20,6 +20,7 @@ const versions = {
     'reader/006_scan.sql',
     'reader/007_prefixes.sql',
     'reader/008_deliveries.sql',
+    'reader/009_checkpoints.sql',
   ],
   control: [
     'common/001_types.sql',

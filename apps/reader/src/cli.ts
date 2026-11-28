@@ -9,6 +9,7 @@ import { readApplication, readBounded } from '@blobbus/config/files'
 import { qualifiedSources } from '@blobbus/chain'
 import { migrateStore, verifyStore } from '@blobbus/db/migrations'
 import { HeaderScanner, provisionReader } from './scanner.js'
+import { evaluateCheckpoints } from './checkpoints.js'
 import { projectNext } from './projections.js'
 import { verifyNext } from './verifier-store.js'
 
@@ -145,6 +146,7 @@ async function run() {
             console.log(JSON.stringify(scan))
             break
           }
+          const checkpointRescan = await scanner.recoverCheckpointRange()
           const retrieval = await verifyNext(
             pool,
             ctx,
@@ -154,7 +156,16 @@ async function run() {
             source.sourceId,
           )
           const projection = await projectNext(pool, ctx)
-          console.log(JSON.stringify({ scan, retrieval, projection }))
+          const checkpointChanges = await evaluateCheckpoints(pool, ctx)
+          console.log(
+            JSON.stringify({
+              scan,
+              retrieval,
+              projection,
+              checkpointRescan,
+              checkpointChanges,
+            }),
+          )
         } catch (error) {
           if (action !== 'worker') throw error
           console.error(

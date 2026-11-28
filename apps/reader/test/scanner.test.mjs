@@ -115,7 +115,7 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
             : Number(BigInt(params[0])),
       )
     if (method === 'eth_getLogs') {
-      const { fromBlock, toBlock } = params[0],
+      const { fromBlock, toBlock, topics } = params[0],
         from = Number(BigInt(fromBlock)),
         to = Number(BigInt(toBlock))
       if (to > from) {
@@ -132,7 +132,14 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
         .filter(
           (l) =>
             Number(BigInt(l.blockNumber)) === from &&
-            l.blockHash === blocks[from],
+            l.blockHash === blocks[from] &&
+            topics.every(
+              (topic, index) =>
+                topic === null ||
+                (Array.isArray(topic) ? topic : [topic]).includes(
+                  l.topics[index],
+                ),
+            ),
         )
     }
     const entry = txs.get(params[0])

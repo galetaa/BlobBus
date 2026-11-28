@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "forge build",
-    "test:contracts": "forge test",
+    "test:contracts": "forge test && node scripts/check-reader-abi.mjs",
     "vectors": "forge test --match-contract ReferenceVectorTest",
     "typecheck": "tsc --noEmit",
     "deploy:devnet": "node scripts/deploy.mts",

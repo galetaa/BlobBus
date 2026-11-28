@@ -45,3 +45,20 @@ node packages/archive/test/with-minio.mjs bash apps/publisher/test/qualify-archi
 ```
 
 Runner сначала проверяет отказ архивной записи и последующий повтор. Затем полностью выключает кластер PostgreSQL publisher. Независимый reader начинает с пустой БД. Тестовый прокси возвращает 410 на исторические sidecars, остальные данные читает из реальных Geth/Lighthouse. В отдельном одноразовом bucket runner подменяет копию тела, проверяет состояние CORRUPT и отсутствие записей из неё, затем восстанавливает исходные bytes и проверяет повтор. Результаты сохраняются в `consumer-archive.json`.
+
+## Копия защищённого диапазона
+
+`pnpm archive:export` читает финализированный диапазон из PostgreSQL reader и переносит каждый объявленный blob из основного S3 в резервный. Укажите штатные `BB_APP_MANIFEST_FILE`, `BB_APP_MANIFEST_SHA256`, `BB_SCHEMA_DIR`, закреплённые `BB_DEPLOYMENT_MANIFEST_FILE`, `BB_DEPLOYMENT_MANIFEST_SHA256`, а также `BB_READER_DB_URL_FILE` и `BB_READER_CONTEXT_ID`. Команда использует права чтения reader.
+
+| Параметр | Назначение |
+|---|---|
+| `BB_ARCHIVE_FIRST_BLOCK`, `BB_ARCHIVE_LAST_BLOCK` | Включительные десятичные номера блоков от начала deployment до финализированного курсора reader |
+| `BB_ARCHIVE_CONFIG_FILE`, `BB_ARCHIVE_CREDENTIAL_FILE` | Основной S3 и его read-only credential |
+| `BB_ARCHIVE_SECONDARY_CONFIG_FILE`, `BB_ARCHIVE_BACKUP_WRITER_KEY_FILE` | Резервный S3 и отдельный credential с GetObject и PutObject |
+| `BB_ARCHIVE_EXPORT_DIR` | Существующий закрытый каталог для описи |
+
+Выберите резервное хранилище в отдельном домене отказа. Команда отклоняет совпадающие endpoint и bucket. Физическое размещение и доступность второй площадки подтверждает оператор. Reader сверяет хеш блока развертывания, непрерывное покрытие выбранных высот и верхнюю границу финальности. Архивный клиент проверяет SHA-256 и KZG при чтении, использует условные записи и повторно считывает blob из целевого хранилища.
+
+Команда выводит путь и SHA-256 файла `inventory.jsonl`. Первая строка закрепляет domain, диапазон и последний block hash. На каждое вхождение blob приходится одна строка с block hash, tx hash, log index, versioned hash и SHA-256 исходных байтов. Если проверка любого вхождения завершилась ошибкой, опубликованная опись для этого запуска отсутствует. Уже скопированные объекты доступны для идемпотентного повтора. Для чтения копии через reader используйте отдельный `BB_ARCHIVE_SECONDARY_CREDENTIAL_FILE` с GetObject.
+
+Интеграционная проверка `pnpm test:backup:archive` требует `BB_MINIO_BIN`. Она создаёт два отдельных MinIO с собственными данными и временными credentials, PostgreSQL с реальными миграциями и синтетические chain observations. Тест сравнивает исходный blob с чтением второго сервера и проверяет отказ при несовпадающем покрытии, отсутствующем объекте и непроверенном вхождении.

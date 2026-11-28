@@ -74,6 +74,7 @@ function bindingOK(bytes: Uint8Array, m: Manifest) {
 // Keys are derived locally. Manifests and application payloads cannot choose an endpoint or an object path.
 export class BlobArchive {
   private readonly client: S3Client
+  private readonly endpoint: string
   private readonly bucket: string
   private readonly root: string
   private readonly identity: ArchiveContext
@@ -95,6 +96,7 @@ export class BlobArchive {
     )
       throw new Error('INVALID_ARCHIVE_ENDPOINT')
     this.identity = context.parse(identity)
+    this.endpoint = url.origin
     this.bucket = s.bucket
     this.root = [
       s.prefix,
@@ -118,6 +120,9 @@ export class BlobArchive {
       maxAttempts: 3,
       followRegionRedirects: false,
     })
+  }
+  sharesBucket(other: BlobArchive) {
+    return this.endpoint === other.endpoint && this.bucket === other.bucket
   }
   close() {
     this.client.destroy()

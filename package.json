@@ -33,7 +33,14 @@
     "dev": "pnpm --silent --filter '@blobbus/dashboard...' --filter '@blobbus/demo-producer...' --filter '@blobbus/demo-consumer...' --filter '@blobbus/publisher...' --filter '@blobbus/reader...' run build >&2 && node packages/ops/src/dev.ts serve",
     "owner:bootstrap": "pnpm --silent --filter @blobbus/chain run build && pnpm --silent --filter @blobbus/dashboard exec tsc -b && node packages/ops/src/dev.ts bootstrap-owner",
     "test:dev:electra": "bash infra/m0/run.sh --applications",
-    "test:dev": "node --test packages/ops/test/dev.integration.mjs"
+    "test:dev": "node --test packages/ops/test/dev.integration.mjs",
+    "drill:postgres": "pnpm --silent --filter '@blobbus/db...' run build >&2 && node packages/ops/src/recovery-cli.ts postgres drill",
+    "archive:export": "pnpm --silent --filter '@blobbus/reader...' run build >&2 && node apps/reader/dist/cli.js archive-export",
+    "test:backup:archive": "pnpm --silent --filter '@blobbus/reader...' run build && node packages/archive/test/with-minio.mjs bash infra/recovery/test-archive-export.sh",
+    "test:backup:postgres": "pnpm --silent --filter '@blobbus/db...' run build && bash packages/db/test/postgres.sh ../ops/test/postgres-drill.integration.mjs",
+    "backup:postgres": "pnpm --silent --filter '@blobbus/db...' run build >&2 && node packages/ops/src/recovery-cli.ts postgres",
+    "backup:sqlite": "pnpm --silent --filter '@blobbus/db...' run build >&2 && node packages/ops/src/recovery-cli.ts sqlite",
+    "test:backup:sqlite": "pnpm --silent --filter '@blobbus/demo-producer...' --filter '@blobbus/demo-consumer...' run build && node --test packages/ops/test/sqlite-recovery.integration.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

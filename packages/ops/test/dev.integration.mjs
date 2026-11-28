@@ -543,6 +543,11 @@ test(
         cursor.last_number !== null &&
           BigInt(cursor.last_number) >= BigInt(deployment.firstScanBlock),
       )
+      if (consume && process.env.BB_TEST_LOCAL_DRILL === '1') {
+        await stop()
+        const { drillAfterStop } = await import('./drill-qualification.mjs')
+        publication.recovery = await drillAfterStop(state, base, publication)
+      }
       if (process.env.BB_TEST_LOCAL_ELECTRA_RESULT)
         await writeFile(
           process.env.BB_TEST_LOCAL_ELECTRA_RESULT,

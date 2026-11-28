@@ -28,6 +28,8 @@ jobs:
       - run: pnpm test:unit
       - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
         run: pnpm test:integration
+      - run: pnpm test:backup:sqlite
+      - run: pnpm test:backup:postgres
       - run: pnpm test:cloud
       - name: Qualify S3 conditional writes, recovery and retention on local MinIO
         env:
@@ -36,6 +38,7 @@ jobs:
           mkdir -p "$(dirname "$BB_MINIO_BIN")"
           GOBIN="$(dirname "$BB_MINIO_BIN")" go install github.com/minio/minio@v0.0.0-20251015172955-9e49d5e7a648
           pnpm test:archive
+          pnpm test:backup:archive
       - name: Install Chromium for dashboard tests
         run: pnpm --filter @blobbus/dashboard exec playwright-core install --with-deps chromium
       - run: pnpm test:e2e

@@ -1,0 +1,135 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { fileURLToPath, URL } from 'node:url'
+import process from 'node:process'
+import { randomBytes } from 'node:crypto'
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import pg from 'pg'
+import { migrateStore } from '@blobbus/db/migrations'
+
+const exec = promisify(execFile)
+const script = fileURLToPath(new URL('../src/recovery-cli.ts', import.meta.url))
+test('A migrated publisher, reader and control snapshot restores to a separate cluster and retains grants and row contents', async (t) => {
+  const pool = new pg.Pool({ user: 'bb_test_migrator' })
+  t.after(() => pool.end())
+  for (const role of ['control', 'publisher', 'reader'])
+    await migrateStore(pool, role)
+  await pool.query(
+    `INSERT INTO control.users(login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES('drill','drill','DR synthetic','SYNTHETIC-DIGEST','{}','viewer','DISABLED')`,
+  )
+  await pool.query(`INSERT INTO publisher.signer_accounts(chain_id,address,initial_nonce,next_nonce,paused_reason)
+    VALUES (31337,decode(repeat('3a',20),'hex'),17,18,'UNKNOWN_CONSUMED_NONCE')`)
+  await pool.query(`INSERT INTO reader.chain_blocks(chain_id,block_hash,number,parent_hash,timestamp,source_id,canonical,finalized)
+    VALUES (31337,decode(repeat('4a',32),'hex'),1,decode(repeat('00',32),'hex'),1,'fixture',TRUE,TRUE)`)
+  await pool.query(`WITH ctx AS (INSERT INTO publisher.contexts(chain_id,registry,app_id,deployment_start_block,protocol_version)
+    VALUES(31337,decode(repeat('3a',20),'hex'),decode(repeat('7c',32),'hex'),1,1) RETURNING id)
+    INSERT INTO publisher.scheduler_waits(context_id,policy_version,base_revision,wake_at,decision)
+    SELECT id,1,1,transaction_timestamp(),'{}' FROM ctx`)
+  const env = { ...process.env, PGUSER: 'bb_test_migrator' }
+  const first = await exec(process.execPath, [script, 'postgres', 'drill'], {
+    env,
+    timeout: 60000,
+  })
+  const result = JSON.parse(first.stdout)
+  assert.equal(result.state, 'PASSED')
+  assert.match(result.logicalSha256, /^[0-9a-f]{64}$/)
+  assert.ok(result.restoreAndVerifyMs > 0)
+  assert.equal(
+    (first.stdout + first.stderr).includes('SYNTHETIC-DIGEST'),
+    false,
+  )
+  const directory = await mkdtemp(join(tmpdir(), 'bb-pg-restore-'))
+  t.after(() => rm(directory, { recursive: true, force: true }))
+  const key = join(directory, 'key')
+  await writeFile(key, randomBytes(32).toString('hex'), { mode: 0o600 })
+  const command = async (args, environment) =>
+    JSON.parse(
+      (
+        await exec(process.execPath, [script, 'postgres', ...args], {
+          env: environment,
+          timeout: 60000,
+        })
+      ).stdout,
+    )
+  const retained = await command(
+    ['create', '--key-file', key, '--output', directory],
+    env,
+  )
+  assert.equal(retained.logicalSha256, result.logicalSha256)
+  const members = await readdir(retained.path)
+  assert.deepEqual(members.sort(), ['database.gcm', 'manifest.json'])
+  for (const member of members) {
+    const data = await readFile(join(retained.path, member))
+    assert.equal(data.includes('SYNTHETIC-DIGEST'), false)
+  }
+  await pool.query(
+    "UPDATE publisher.signer_accounts SET paused_reason='RECONCILE_REQUIRED'",
+  )
+  const changed = JSON.parse(
+    (
+      await exec(process.execPath, [script, 'postgres', 'drill'], {
+        env,
+        timeout: 60000,
+      })
+    ).stdout,
+  )
+  assert.notEqual(changed.logicalSha256, result.logicalSha256)
+  const detached = { PATH: process.env.PATH }
+  const args = [
+    '--key-file',
+    key,
+    '--sha256',
+    retained.sha256,
+    '--bundle',
+    retained.path,
+  ]
+  const restored = await command(
+    ['restore', ...args, '--output', directory],
+    detached,
+  )
+  assert.equal(restored.logicalSha256, result.logicalSha256)
+  assert.equal(
+    (await readFile(join(restored.path, 'data', 'PG_VERSION'), 'utf8')).trim(),
+    (await exec('pg_config', ['--version'])).stdout.match(
+      /PostgreSQL (\d+)/,
+    )[1],
+  )
+  assert.equal(
+    (await readFile(join(restored.path, 'data', 'pg_hba.conf'), 'utf8'))
+      .split('\n')
+      .filter(Boolean)
+      .every((line) => line.endsWith('reject')),
+    true,
+  )
+  assert.equal(
+    (await readdir(join(restored.path, 'data'))).includes('postmaster.pid'),
+    false,
+  )
+  const before = (await readdir(directory)).sort()
+  const file = join(retained.path, 'database.gcm'),
+    damaged = await readFile(file)
+  damaged[0] ^= 1
+  await writeFile(file, damaged)
+  await assert.rejects(
+    command(['restore', ...args, '--output', directory], detached),
+    /POSTGRES_BACKUP_FAILED/,
+  )
+  assert.deepEqual((await readdir(directory)).sort(), before)
+  await assert.rejects(
+    exec(process.execPath, [script, 'postgres', 'drill'], {
+      env: { ...env, PGUSER: 'bb_test_reader' },
+      timeout: 15000,
+    }),
+  )
+  await pool.query("SELECT setval('publisher.scheduler_waits_id_seq',1,false)")
+  await assert.rejects(
+    command(['create', '--output', directory, '--key-file', key], env),
+    /POSTGRES_(BACKUP|RESTORE)_FAILED/,
+  )
+  assert.deepEqual((await readdir(directory)).sort(), before)
+  t.diagnostic(JSON.stringify(result))
+})

@@ -1,5 +1,6 @@
 import { readerContext, readerReadiness } from './health.js'
 import { runArchive } from '@blobbus/archive/worker'
+import { exportArchiveRange } from './archive-export.js'
 import { readerBlob } from './archive.js'
 import { readerArchives } from './archive.js'
 import pg from 'pg'
@@ -31,6 +32,7 @@ async function run() {
       'worker',
       'archive-tick',
       'archive-worker',
+      'archive-export',
       'serve',
       'provision-subscription',
     ].includes(action ?? '')
@@ -102,6 +104,14 @@ async function run() {
         await app.close()
         await auth.end()
       }
+      return
+    }
+    if (action === 'archive-export') {
+      await verifyStore(pool, 'reader')
+      const ctx = z.uuid().parse(env('BB_READER_CONTEXT_ID'))
+      console.log(
+        JSON.stringify(await exportArchiveRange(pool, manifest, ctx, env)),
+      )
       return
     }
     if (action === 'archive-tick' || action === 'archive-worker') {

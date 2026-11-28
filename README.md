@@ -30,6 +30,8 @@ pnpm config:validate -- --profile local-demo --json
 
 Для сквозной проверки в новой частной Electra используйте `pnpm test:dev:electra`. Команда разворачивает Registry, запускает приложения и прослеживает одно задание от публикации до финальной квитанции, изменения в SQLite consumer и ACK. [Подготовка стенда](infra/m0/README.md#прогон-приложений-на-новом-genesis) · [Результат и расходы в wei](infra/evidence/local-finalized-delivery.json)
 
+Резервные копии локальных БД создают команды `pnpm backup:sqlite` и `pnpm backup:postgres`. Обе проверяют восстановление перед публикацией комплекта. [Восстановление в изолированный каталог](infra/recovery/README.md)
+
 Для сборки перечня зависимостей выпуска выполните `pnpm release:inventory --with-m0 ./artifacts/release-inventory` после frozen install в корне и в `infra/m0`. Команда сверяет установленные lockfiles, записывает связи компонентов, хеши npm-архивов и образы, закреплённые в Compose и M0. Она собирает исходные лицензионные уведомления из установленных npm-пакетов. Список пакетов без отдельного файла уведомления находится в сводке. Внутренние пакеты слоёв OCI требуют отдельной описи образов. [SBOM CycloneDX](infra/evidence/release-inventory/bom.cdx.json) · [Уведомления](infra/evidence/release-inventory/third-party-notices.txt) · [Сводка с хешами](infra/evidence/release-inventory/inventory.json)
 
 1. [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) — единый документ для последовательного чтения.

@@ -87,7 +87,7 @@ export interface WaitInput {
   blob: GasEstimate | null
   requiredTransport?: Transport | undefined
 }
-interface Forecast {
+export interface Forecast {
   horizonMs: number
   marginalBytes: bigint
   estimatedWei: bigint

@@ -8,5 +8,10 @@
     "typecheck": "tsc -b",
     "test:unit": "pnpm run build && node --test test/*.test.mjs",
     "bench": "tsc -b && node dist/cli.js"
+  },
+  "dependencies": {
+    "@blobbus/protocol": "workspace:*",
+    "@blobbus/scheduler": "workspace:*",
+    "@blobbus/config": "workspace:*"
   }
 }

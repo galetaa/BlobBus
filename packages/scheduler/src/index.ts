@@ -5,7 +5,13 @@ import {
   minimumMarginal,
   type QueueHead,
 } from './head.js'
-export { compareHeads, type QueueHead } from './head.js'
+export {
+  checkInitial,
+  checkSuccessor,
+  compareHeads,
+  minimumMarginal,
+  type QueueHead,
+} from './head.js'
 export * from './weighted.js'
 import {
   BATCH_OVERHEAD_BYTES,

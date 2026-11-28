@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { Preset } from './presets.js'
 import { feeTrace, type FeeDesign } from './fees.js'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
@@ -38,7 +39,7 @@ type Split = 'smoke' | 'training' | 'held-out'
 interface Design {
   version: string
   seeds: Record<Split, number[]>
-  presets: string[]
+  presets: Preset[]
   feeProfiles: string[]
   faultFeeProfile: string
   analysis: { censorAtMs: number }
@@ -115,6 +116,7 @@ export function study() {
   }
   return {
     version: design.version,
+    presets: design.presets,
     freezeSha256,
     traceHashes,
     runs,

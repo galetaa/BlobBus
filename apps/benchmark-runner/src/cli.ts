@@ -1,9 +1,14 @@
 import { once } from 'node:events'
+import { fixtureReplay } from './fixture.js'
 import { study } from './plan.js'
 
 async function main() {
   const args = process.argv.slice(2)
   if (args[0] === '--') args.shift()
+  if (args.length === 2 && args[0] === 'dry-run' && args[1] === 'fixture') {
+    console.log(JSON.stringify(await fixtureReplay()))
+    return
+  }
   const [action, split = 'smoke', format] = args
   if (
     args.length > 3 ||
@@ -13,7 +18,7 @@ async function main() {
     (action === 'verify' && args.length !== 1)
   )
     throw Error(
-      'Usage: bench -- verify | dry-run [smoke|training|training-grid|held-out] [--jsonl]',
+      'Usage: bench -- verify | dry-run fixture | dry-run [smoke|training|training-grid|held-out] [--jsonl]',
     )
   const plan = study()
   if (action === 'verify') {

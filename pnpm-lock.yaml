@@ -24,7 +24,17 @@ importers:
         specifier: 8.48.0
         version: 8.48.0(eslint@9.39.1)(typescript@5.9.3)
 
-  apps/benchmark-runner: {}
+  apps/benchmark-runner:
+    dependencies:
+      '@blobbus/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@blobbus/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
+      '@blobbus/scheduler':
+        specifier: workspace:*
+        version: link:../../packages/scheduler
 
   apps/dashboard:
     dependencies:

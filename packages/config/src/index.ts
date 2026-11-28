@@ -91,6 +91,14 @@ export function loadApplicationManifest(
     removeAdditional: false,
     useDefaults: false,
   })
+  // The representation is inside the hashed schema, so switching between
+  // JSON and raw octets changes schemaId and requires a new signature.
+  ajv.addKeyword({
+    keyword: 'x-blobbus-payload',
+    schemaType: 'string',
+    metaSchema: { const: 'octet-array-v1' },
+    valid: true,
+  })
   ajv.addFormat('uint64-decimal', isUint64)
   ajv.addFormat(
     'positive-uint64-decimal',
@@ -98,7 +106,11 @@ export function loadApplicationManifest(
   )
   const schemas = new Map<
     number,
-    { id: ReturnType<typeof bytes32>; validate: ValidateFunction }
+    {
+      id: ReturnType<typeof bytes32>
+      octets: boolean
+      validate: ValidateFunction
+    }
   >()
   for (const ref of app.schemas) {
     const content = schemaFiles.get(ref.file)
@@ -116,6 +128,9 @@ export function loadApplicationManifest(
       throw new RangeError('Invalid schema document')
     schemas.set(ref.eventType, {
       id: ref.schemaId,
+      octets:
+        'x-blobbus-payload' in schema &&
+        schema['x-blobbus-payload'] === 'octet-array-v1',
       validate: ajv.compile(schema),
     })
   }
@@ -138,11 +153,20 @@ export function loadApplicationManifest(
     },
     acceptsSchema(fields: EventFields, payload: Uint8Array) {
       const entry = schemas.get(fields.eventType)
-      if (!entry || fields.appId !== app.appId || fields.schemaId !== entry.id)
+      if (
+        !entry ||
+        fields.appId !== app.appId ||
+        fields.schemaId !== entry.id ||
+        payload.length > MAX_PAYLOAD_BYTES
+      )
         return false
       try {
         return (
-          entry.validate(parseExactJson(payload, MAX_PAYLOAD_BYTES)) === true
+          entry.validate(
+            entry.octets
+              ? Array.from(payload)
+              : parseExactJson(payload, MAX_PAYLOAD_BYTES),
+          ) === true
         )
       } catch {
         return false

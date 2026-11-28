@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { CoreRow } from './workload.js'
 import type { Preset } from './presets.js'
 import { feeTrace, type FeeDesign } from './fees.js'
 
@@ -61,7 +62,7 @@ export function study() {
   const design: Design = JSON.parse(input('design.json'))
   const workloads: {
     defaults: { content: string[] }
-    core: { id: string }[]
+    core: CoreRow[]
     faults: { id: string }[]
   } = JSON.parse(input('workloads.json'))
   const fees: FeeDesign = JSON.parse(input('fees.json'))
@@ -116,6 +117,8 @@ export function study() {
   }
   return {
     version: design.version,
+    core: workloads.core,
+    seeds: design.seeds,
     presets: design.presets,
     freezeSha256,
     traceHashes,

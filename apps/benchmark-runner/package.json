@@ -12,6 +12,7 @@
   "dependencies": {
     "@blobbus/protocol": "workspace:*",
     "@blobbus/scheduler": "workspace:*",
-    "@blobbus/config": "workspace:*"
+    "@blobbus/config": "workspace:*",
+    "viem": "2.58.8"
   }
 }

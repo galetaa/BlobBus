@@ -198,3 +198,50 @@ test('Strict JSON rejects escaped duplicate keys, comments, overflows, BOM, exce
     { x: 1 },
   ])
 })
+
+test('a pinned octet-array schema validates exact raw bytes, including zeros, and enforces byte bounds', async () => {
+  const { schemaIdFromExactBytes } = await import('@blobbus/protocol')
+  const schema = readFileSync(
+    new URL('../schemas/BenchmarkOctets.v1.json', import.meta.url),
+  )
+  const name = 'BenchmarkOctets.v1.json',
+    schemaId = schemaIdFromExactBytes(schema)
+  const app = {
+    ...json,
+    schemas: [
+      { file: name, eventType: 1001, schemaId, sha256: sha256Hex(schema) },
+    ],
+  }
+  const bytes = Buffer.from(JSON.stringify(app))
+  const load = (doc, refs = bytes) =>
+    loadApplicationManifest(refs, sha256Hex(refs), new Map([[name, doc]]))
+  const m = load(schema)
+  const fields = { appId: m.appId, schemaId, eventType: 1001 }
+  assert(m.policy.acceptsSchema(fields, Uint8Array.of(0, 255, 0x7b)))
+  assert(m.policy.acceptsSchema(fields, new Uint8Array(8192)))
+  assert(!m.policy.acceptsSchema(fields, new Uint8Array(8193)))
+  assert(!m.policy.acceptsSchema(fields, new Uint8Array(0)))
+  assert(
+    !manifest.policy.acceptsSchema(
+      { ...fields, schemaId: envelope.schemaId, eventType: envelope.eventType },
+      Uint8Array.of(0, 255),
+    ),
+  )
+  const unknown = Buffer.from(
+    schema.toString('utf8').replace('octet-array-v1', 'other-encoding'),
+  )
+  const ref = Buffer.from(
+    JSON.stringify({
+      ...app,
+      schemas: [
+        {
+          file: name,
+          eventType: 1001,
+          schemaId: schemaIdFromExactBytes(unknown),
+          sha256: sha256Hex(unknown),
+        },
+      ],
+    }),
+  )
+  assert.throws(() => load(unknown, ref))
+})

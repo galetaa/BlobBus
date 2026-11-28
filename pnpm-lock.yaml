@@ -35,6 +35,9 @@ importers:
       '@blobbus/scheduler':
         specifier: workspace:*
         version: link:../../packages/scheduler
+      viem:
+        specifier: 2.58.8
+        version: 2.58.8(typescript@5.9.3)(zod@4.1.13)
 
   apps/dashboard:
     dependencies:

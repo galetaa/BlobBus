@@ -1,0 +1,73 @@
+{
+  "scenario": "W8-preloaded",
+  "seed": 1,
+  "content": "pseudorandom",
+  "preloaded": 100000,
+  "preloadedRowsSha256": "52bf2a9cac89ae7608546398b8fd798610c61d64112168ad0e03573da567c77d",
+  "fileSha256": "123960405849769bc793579f743d42346d1a2ee4ea98ac1f24fbd829902390d1",
+  "freezeSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+  "boundary": {
+    "producers": 20,
+    "perProducer": 5000,
+    "minimumBytesAtCountCap": 139488,
+    "countRejected": true,
+    "byPreset": [
+      {
+        "preset": "calldata_immediate_v1",
+        "records": 1,
+        "bytes": 832,
+        "stale": "STALE_QUOTE",
+        "budget": "BUDGET_EXHAUSTED"
+      },
+      {
+        "preset": "calldata_batched_v1",
+        "records": 35,
+        "bytes": 126720,
+        "stale": "STALE_QUOTE",
+        "budget": "BUDGET_EXHAUSTED"
+      },
+      {
+        "preset": "blob_full_timeout_v1",
+        "records": 35,
+        "bytes": 126720,
+        "stale": "STALE_QUOTE",
+        "budget": "BUDGET_EXHAUSTED"
+      },
+      {
+        "preset": "bam_like_v1",
+        "records": 32,
+        "bytes": 124960,
+        "stale": "STALE_QUOTE",
+        "budget": "BUDGET_EXHAUSTED"
+      },
+      {
+        "preset": "auto_current_v1",
+        "records": 35,
+        "bytes": 126720,
+        "stale": "STALE_QUOTE",
+        "budget": "BUDGET_EXHAUSTED"
+      },
+      {
+        "preset": "edf_drr_auto_v1",
+        "records": 35,
+        "bytes": 126720,
+        "stale": "STALE_QUOTE",
+        "budget": "BUDGET_EXHAUSTED"
+      },
+      {
+        "preset": "amfs_adapt_v1",
+        "records": 36,
+        "bytes": 119136,
+        "stale": "STALE_QUOTE",
+        "budget": "BUDGET_EXHAUSTED"
+      },
+      {
+        "preset": "blobbus_v1",
+        "records": 35,
+        "bytes": 126720,
+        "stale": "STALE_QUOTE",
+        "budget": "BUDGET_EXHAUSTED"
+      }
+    ]
+  }
+}

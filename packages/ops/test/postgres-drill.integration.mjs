@@ -85,6 +85,38 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     SELECT imported_by,app_id,stand_digest,gen_random_uuid(),$1,sha256('restore-review'::bytea),'SUCCEEDED',now(),now(),$2,sha256($2),'{"state":"UNAVAILABLE","availableBytes":null}'::jsonb FROM control.benchmark_runs`,
     [selection, review],
   )
+  const managed = join(source, 'infra/evidence/benchmark-managed')
+  const card = JSON.parse(await readFile(join(managed, 'run.json'), 'utf8'))
+  const artifact = await readFile(join(managed, 'result.json'))
+  assert.deepEqual(JSON.parse(artifact), card.outcome)
+  await pool.query(
+    `WITH reviewed AS (
+       INSERT INTO control.benchmark_reviews(id,actor_id,app_id,stand_digest,idempotency_key,selection,request_digest,status,started_at,finished_at,report,report_digest,storage)
+       SELECT $1,imported_by,app_id,stand_digest,gen_random_uuid(),$2,sha256('managed-review'::bytea),'SUCCEEDED',now(),now(),$3,sha256($3),'{"state":"UNAVAILABLE","availableBytes":null}'::jsonb
+       FROM control.benchmark_runs RETURNING id,actor_id,app_id,stand_digest
+     ), stopped AS (
+       INSERT INTO control.benchmark_executions(id,actor_id,app_id,stand_digest,review_id,review_digest,initialized,lifecycle,created_at,started_at,finished_at,progress,outcome,artifact_id,report,report_digest)
+       SELECT $4,actor_id,app_id,stand_digest,id,decode($5,'hex'),true,'STOPPED',$6,$7,$8,$9,$10,$11,$12,decode($13,'hex')
+       FROM reviewed RETURNING id,actor_id
+     ) INSERT INTO control.benchmark_run_commands(run_id,actor_id,action,idempotency_key,request_digest,reason)
+       SELECT id,actor_id,action,gen_random_uuid(),sha256(convert_to(action,'UTF8')),'Restore drill'
+       FROM stopped CROSS JOIN (VALUES ('BENCHMARK_START'),('BENCHMARK_STOP')) commands(action)`,
+    [
+      card.reviewId,
+      { ...card.selection, dryRun: true, reason: 'Restore drill' },
+      Buffer.from(JSON.stringify(card.review) + '\n'),
+      card.run.runId,
+      card.review.reviewSha256,
+      card.run.createdAt,
+      card.startedAt,
+      card.finishedAt,
+      card.progress,
+      card.outcome,
+      card.artifacts[0].id,
+      artifact,
+      card.artifacts[0].sha256,
+    ],
+  )
   await pool.query(`INSERT INTO publisher.signer_accounts(chain_id,address,initial_nonce,next_nonce,paused_reason)
     VALUES (31337,decode(repeat('3a',20),'hex'),17,18,'UNKNOWN_CONSUMED_NONCE')`)
   await pool.query(`INSERT INTO reader.chain_blocks(chain_id,block_hash,number,parent_hash,timestamp,source_id,canonical,finalized)

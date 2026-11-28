@@ -1,0 +1,70 @@
+{
+  "backlog": [
+    "BB-052",
+    "BB-063"
+  ],
+  "requirements": [
+    "REQ-UI-014",
+    "REQ-API-015",
+    "REQ-API-024",
+    "REQ-BENCH-005",
+    "REQ-OPS-024"
+  ],
+  "implementationCommit": "4e75b0cb45c2681573d8c3520b3796a513b76d1b",
+  "environment": "LOCAL_SIMULATION",
+  "node": "22.21.1",
+  "pnpm": "10.18.3",
+  "browser": {
+    "capture": "stopped.png",
+    "runDetail": "run.json",
+    "download": "result.json",
+    "scenario": "Review W1-1, drop the first successful HTTP Start response, reload and repeat the same command, observe a nonzero offered count, stop, reopen the run, download its result."
+  },
+  "cleanCloneReplay": {
+    "reviewSha256": "9744206bf3425ad74cad29108eebfd735f90b2e23d0c067f17a520aa929b9359",
+    "downloadSha256": "c9eba78d1aff6fcd1f1b7e70e54726baf4cb8692409818cee2489b02a29995db",
+    "stop": {
+      "phase": "GENERATING",
+      "atMs": 671093,
+      "offered": 677
+    },
+    "planned": 1939,
+    "verified": {
+      "source": "SIMULATED_EXOGENOUS",
+      "verified": true,
+      "status": "STOPPED",
+      "resultSha256": "c9643d9899e9dec37eaabc5e2cf473a66e06ec04521381572baae9bc12fed8c8",
+      "offered": 677,
+      "presets": 8
+    }
+  },
+  "cliExport": {
+    "file": "replay.zip",
+    "sha256": "3e4df45b2850d337ddfd47cb3f61f11797b49d90c0821a7445e0415de77fda47",
+    "byteLength": "1799720",
+    "members": 39,
+    "resultSha256": "c9643d9899e9dec37eaabc5e2cf473a66e06ec04521381572baae9bc12fed8c8",
+    "status": "STOPPED",
+    "requiresPayloadScope": false,
+    "verification": {
+      "verified": true,
+      "sha256": "3e4df45b2850d337ddfd47cb3f61f11797b49d90c0821a7445e0415de77fda47",
+      "members": 39,
+      "status": "STOPPED",
+      "resultSha256": "c9643d9899e9dec37eaabc5e2cf473a66e06ec04521381572baae9bc12fed8c8"
+    }
+  },
+  "databaseRestore": {
+    "state": "PASSED",
+    "operation": "postgres-drill",
+    "cutoff": "2026-11-28T14:51:52.418Z",
+    "logicalSha256": "ae35e46cb9a7a6cdc779c4fd8bed101d6f4729f6db1514ab60990da404a221e5",
+    "captureMs": 181,
+    "restoreAndVerifyMs": 854
+  },
+  "otherChecks": [
+    "API exercised normal completion and graceful stop, rerun lineage and idempotent status, plus restart of the BFF while the simulation held its kernel lock. The CLI independently verified both terminal results.",
+    "After termination of an isolated worker with SIGKILL, lock reacquisition preserved worker identity and partial progress and reported WORKER_EXITED.",
+    "The restore drill populated the control database with this execution, the approved review, both command receipts and the downloaded JSON."
+  ]
+}

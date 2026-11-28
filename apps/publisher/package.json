@@ -9,6 +9,7 @@
     "test:integration": "pnpm --filter @blobbus/demo-producer build && pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/publisher/test/*.test.mjs"
   },
   "dependencies": {
+    "@blobbus/chain": "workspace:*",
     "@blobbus/config": "workspace:*",
     "@blobbus/db": "workspace:*",
     "@blobbus/protocol": "workspace:*",

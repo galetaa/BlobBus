@@ -1,4 +1,7 @@
 import pg from 'pg'
+import { address } from '@blobbus/protocol'
+import { provisionSender } from './sender-account.js'
+import { runDispatch } from './worker-cli.js'
 import { readApplication, readBounded } from '@blobbus/config/files'
 import { parseExactJson } from '@blobbus/config'
 import { migrateStore, verifyStore } from '@blobbus/db/migrations'
@@ -49,8 +52,38 @@ async function main() {
     }
     return
   }
-  if (action !== 'serve') throw new Error('INVALID_ARGUMENTS')
   const ctx = z.uuid().parse(env('BB_CONTEXT_ID'))
+  if (action === 'provision-sender') {
+    const db = pool('BB_MIGRATION_DB_URL_FILE')
+    try {
+      const accountId = await provisionSender(
+        db,
+        ctx,
+        address(env('BB_PAYER_ADDRESS')),
+        env('BB_INITIAL_NONCE'),
+        env('BB_TOTAL_BUDGET_WEI'),
+      )
+      console.log(JSON.stringify({ accountId }))
+    } finally {
+      await db.end()
+    }
+    return
+  }
+  if (
+    action === 'dispatch-tick' ||
+    action === 'dispatch-worker' ||
+    action === 'replace-fees'
+  ) {
+    const db = pool('BB_PUBLISHER_DB_URL_FILE')
+    try {
+      await verifyStore(db, 'publisher')
+      await runDispatch(db, ctx, manifest, config.digest, action, env)
+    } finally {
+      await db.end()
+    }
+    return
+  }
+  if (action !== 'serve') throw new Error('INVALID_ARGUMENTS')
   const db = pool('BB_PUBLISHER_DB_URL_FILE'),
     auth = pool('BB_INTAKE_AUTH_DB_URL_FILE')
   try {
@@ -74,7 +107,11 @@ async function main() {
     throw error
   }
 }
-main().catch(() => {
-  console.error('PUBLISHER_STARTUP_FAILED')
+main().catch((error: unknown) => {
+  console.error(
+    error instanceof Error && /^[A-Z_]{1,80}$/.test(error.message)
+      ? error.message
+      : 'PUBLISHER_STARTUP_FAILED',
+  )
   process.exitCode = 1
 })

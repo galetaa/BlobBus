@@ -9,6 +9,7 @@ const versions = {
     'publisher/003_admission.sql',
     'common/004_validation.sql',
     'publisher/005_validation_grants.sql',
+    'publisher/006_dispatch.sql',
   ],
   reader: [
     'common/001_types.sql',

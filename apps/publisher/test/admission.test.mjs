@@ -449,3 +449,339 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
     local.db.close()
   }
 })
+
+test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs', async (t) => {
+  const { DispatchStore } = await import('../dist/dispatch-store.js')
+  const { discoverQueue, loadQueuePlan } = await import('../dist/queue-plan.js')
+  const { claimSender, provisionSender } = await import(
+    '../dist/sender-account.js'
+  )
+  const { broadcast } = await import('../dist/broadcast.js')
+  const { cancelPrepared, reconcileFamily } = await import(
+    '../dist/reconciliation.js'
+  )
+  const { randomUUID } = await import('node:crypto')
+  const { priceTransports } = await import('@blobbus/chain')
+  const { keccak256, parseTransaction } = await import('viem')
+  const { prepareReplacement } = await import('../dist/replacement.js')
+  const { store, pool, ctx, signed, owner } = await setup(t, 50)
+  const first = await signed(),
+    second = await signed({
+      sequence: '2',
+      previousEventId: first.expectedEventId,
+      createdAtMs: '2',
+    })
+  await store.admit(first)
+  await store.admit(second)
+  const payer = privateKeyToAccount('0x' + '2'.padStart(64, '0'))
+  const addr = payer.address.toLowerCase()
+  const account = await provisionSender(owner, ctx, addr, '0', '10000000')
+  const contenders = await Promise.all(
+    Array.from({ length: 8 }, () => claimSender(pool, account, randomUUID())),
+  )
+  assert.equal(contenders.filter(Boolean).length, 1)
+  let lease = contenders.find(Boolean)
+  const sender = new DispatchStore(
+    pool,
+    ctx,
+    store.manifest,
+    store.config.digest,
+  )
+  const ids = await discoverQueue(pool, ctx, new Date())
+  assert.deepEqual(ids, [first.expectedEventId, second.expectedEventId])
+  const quote = {
+    executionPrice: 2n,
+    maxFeePerGas: 3n,
+    blobBaseFee: 1n,
+    maxFeePerBlobGas: 2n,
+    networkGasCap: 500000n,
+    blobGasPerBlob: 131072n,
+  }
+  async function inputs(ids, blob = false) {
+    const plan = await loadQueuePlan(pool, ctx, store.manifest, ids)
+    const calldata = {
+        gasEstimate: blob ? 200000n : 23000n,
+        gasLimit: blob ? 220000n : 26000n,
+      },
+      reg = { gasEstimate: 21000n, gasLimit: 24000n }
+    const funds = await sender.funds(account),
+      balance = 100000000000n
+    return {
+      operationId: randomUUID(),
+      tip: 1n,
+      plan,
+      nonces: { pending: 0n, latest: 0n },
+      estimate: {
+        head: { number: 1n, hash: '0x' + 'aa'.repeat(32) },
+        batchHash: plan.batch.hash,
+        calldata,
+        blob: reg,
+        quote,
+        balance,
+        prices: priceTransports(quote, { ...funds, balance }, calldata, reg),
+      },
+    }
+  }
+  // Selecting the child alone cannot advance a lane across an unpublished predecessor.
+  await assert.rejects(
+    sender.prepare(lease, await inputs([ids[1]])),
+    /PREFIX_BLOCKED/,
+  )
+  const input = await inputs([ids[0]], true)
+  const same = await Promise.all([
+    sender.prepare(lease, input),
+    sender.prepare(lease, input),
+  ])
+  assert.deepEqual(same, [input.operationId, input.operationId])
+  await assert.rejects(
+    sender.prepare(lease, { ...input, operationId: randomUUID() }),
+    /SENDER_BUSY/,
+  )
+  const family = same[0],
+    attempt = (
+      await pool.query(
+        'SELECT id FROM publisher.tx_attempts WHERE family_id=$1',
+        [family],
+      )
+    ).rows[0].id
+  const upper = input.estimate.prices.selected.upperWei
+  assert.equal((await sender.funds(account)).activeUpperReservations, upper)
+  assert.deepEqual(await discoverQueue(pool, ctx, new Date()), [])
+  await assert.rejects(
+    sender.sign(lease, family, async (digest) => {
+      await owner.query(
+        "UPDATE publisher.signer_accounts SET lease_until=clock_timestamp()-interval '1 second' WHERE id=$1",
+        [account],
+      )
+      lease = await claimSender(pool, account, randomUUID())
+      return payer.sign({ hash: digest })
+    }),
+    /LEASE_LOST/,
+  )
+  assert.equal(
+    (
+      await pool.query('SELECT state FROM publisher.tx_attempts WHERE id=$1', [
+        attempt,
+      ])
+    ).rows[0].state,
+    'PREPARED',
+  )
+  const hash = await sender.sign(lease, family, (d) => payer.sign({ hash: d }))
+  await assert.rejects(
+    cancelPrepared(pool, ctx, lease, family),
+    /CANCELLATION_UNSAFE/,
+  )
+  let networkBytes
+  assert.equal(
+    await broadcast(pool, ctx, lease, attempt, 'test-el', async (wire) => {
+      const row = (
+        await pool.query('SELECT * FROM publisher.tx_attempts WHERE id=$1', [
+          attempt,
+        ])
+      ).rows[0]
+      assert.equal(row.state, 'SUBMITTING')
+      assert.equal('0x' + row.network_bytes.toString('hex'), wire)
+      assert.equal(keccak256(row.raw_transaction), hash)
+      assert(!row.raw_transaction.equals(row.network_bytes))
+      networkBytes = wire
+      throw Error('lost response')
+    }),
+    'UNKNOWN',
+  )
+  const blockHash = '0x' + '12'.repeat(32),
+    branch = '0x' + '34'.repeat(32)
+  let receipt = null,
+    pending = false,
+    finalized = false,
+    canonical = blockHash,
+    nonce = '0x0'
+  async function rpc(method, params) {
+    if (method === 'eth_chainId')
+      return '0x' + store.manifest.domain.chainId.toString(16)
+    if (method === 'eth_getTransactionCount') return nonce
+    if (method === 'eth_getTransactionReceipt')
+      return params[0] === hash ? receipt : null
+    if (method === 'eth_getTransactionByHash')
+      return pending && params[0] === hash
+        ? {
+            nonce: '0x0',
+            from: addr,
+            to: store.manifest.domain.verifyingContract,
+            hash,
+            blockHash: null,
+          }
+        : null
+    if (method === 'eth_getBlockByNumber') {
+      if (params[0] === 'finalized' && !finalized)
+        return { number: '0x0', hash: branch }
+      return {
+        number: '0x9',
+        hash: canonical,
+        transactions: receipt ? [hash] : [],
+      }
+    }
+    throw Error('unexpected method')
+  }
+  const reconcile = () => reconcileFamily(pool, ctx, lease, family, rpc)
+  const absent = await reconcile()
+  assert.equal(absent.canSend, true)
+  assert.equal(
+    await broadcast(
+      pool,
+      ctx,
+      lease,
+      attempt,
+      'test-el',
+      async (wire) => {
+        assert.equal(wire, networkBytes)
+        return hash
+      },
+      'UNKNOWN',
+      absent.revision,
+    ),
+    'SUBMITTED',
+  )
+  pending = true
+  assert.equal((await reconcile()).state, 'SUBMITTED')
+  const beforeReplace = await reconcile()
+  const caps = {
+    maxFeePerGas: 7n,
+    maxPriorityFeePerGas: 2n,
+    maxFeePerBlobGas: 4n,
+  }
+  const base = { id: attempt, revision: beforeReplace.revision }
+  await assert.rejects(
+    prepareReplacement(pool, ctx, lease, family, base, caps, 10000000n, 10n),
+    /BUDGET_EXHAUSTED/,
+  )
+  const replacement = await prepareReplacement(
+    pool,
+    ctx,
+    lease,
+    family,
+    base,
+    caps,
+    10000000n,
+    10000000n,
+  )
+  await assert.rejects(
+    prepareReplacement(
+      pool,
+      ctx,
+      lease,
+      family,
+      base,
+      caps,
+      10000000n,
+      10000000n,
+    ),
+    /REPLACEMENT_STALE/,
+  )
+  const replacedUpper = 24000n * 7n + 131072n * 4n
+  assert.equal(
+    (await sender.funds(account)).activeUpperReservations,
+    replacedUpper,
+  )
+  const replacementHash = await sender.sign(lease, family, (d) =>
+    payer.sign({ hash: d }),
+  )
+  assert.notEqual(replacementHash, hash)
+  const approved = await reconcile()
+  assert.equal(approved.canSend, true)
+  await broadcast(pool, ctx, lease, replacement, 'test-el', async (wire) => {
+    const old = parseTransaction(networkBytes),
+      changed = parseTransaction(wire)
+    for (const k of [
+      'type',
+      'gas',
+      'chainId',
+      'nonce',
+      'to',
+      'value',
+      'data',
+      'accessList',
+      'sidecars',
+      'blobVersionedHashes',
+    ])
+      assert.deepEqual(changed[k], old[k])
+    assert.equal(changed.maxFeePerGas, 7n)
+    assert.equal(changed.maxFeePerBlobGas, 4n)
+    return replacementHash
+  })
+  const received = {
+    transactionHash: hash,
+    blockHash,
+    blockNumber: '0x9',
+    from: addr,
+    to: store.manifest.domain.verifyingContract,
+    status: '0x0',
+    gasUsed: '0x5208',
+    effectiveGasPrice: '0x2',
+    blobGasUsed: '0x20000',
+    blobGasPrice: '0x1',
+  }
+  pending = false
+  nonce = '0x1'
+  receipt = received
+  assert.equal((await reconcile()).state, 'MINED_REVERT')
+  assert.equal(
+    (await sender.funds(account)).activeUpperReservations,
+    replacedUpper,
+  )
+  assert.deepEqual(await discoverQueue(pool, ctx, new Date()), [])
+  // A different lane could use nonce 1 at this point. The successor is still blocked.
+  nonce = '0x0'
+  receipt = null
+  canonical = branch
+  assert.equal((await reconcile()).state, 'UNKNOWN')
+  let history = await pool.query(
+    'SELECT canonical,finalized FROM publisher.receipt_observations WHERE attempt_id=$1',
+    [attempt],
+  )
+  assert.deepEqual(history.rows, [{ canonical: false, finalized: false }])
+  receipt = { ...received, status: '0x1', blockHash: branch }
+  nonce = '0x1'
+  assert.equal((await reconcile()).state, 'MINED_SUCCESS')
+  assert.deepEqual(await discoverQueue(pool, ctx, new Date()), [ids[1]])
+  const next = await inputs([ids[1]])
+  next.nonces = { pending: 1n, latest: 1n }
+  const nextFamily = await sender.prepare(lease, next)
+  await cancelPrepared(pool, ctx, lease, nextFamily)
+  assert.equal(
+    (await sender.funds(account)).activeUpperReservations,
+    replacedUpper,
+  )
+  finalized = true
+  assert.equal((await reconcile()).state, 'FINAL_SUCCESS')
+  assert.equal((await reconcile()).state, 'FINAL_SUCCESS')
+  assert.deepEqual(await sender.funds(account), {
+    totalBudget: 10000000n,
+    activeUpperReservations: 0n,
+    finalizedDebits: 173072n,
+  })
+  history = await pool.query(
+    'SELECT kind FROM publisher.budget_ledger WHERE family_id=$1 ORDER BY kind',
+    [family],
+  )
+  assert.deepEqual(
+    history.rows.map((r) => r.kind),
+    ['ACTUAL', 'RELEASE', 'RESERVE', 'RESERVE'],
+  )
+  assert.equal((await store.admit(first)).admissionState, 'SETTLED')
+  assert.deepEqual(await discoverQueue(pool, ctx, new Date()), [ids[1]])
+  const badNonce = await inputs([ids[1]])
+  badNonce.nonces = { pending: 3n, latest: 3n }
+  await assert.rejects(
+    sender.prepare(lease, badNonce),
+    /UNEXPECTED_NONCE_CONSUMED/,
+  )
+  assert.equal(
+    (
+      await pool.query(
+        'SELECT paused_reason FROM publisher.signer_accounts WHERE id=$1',
+        [account],
+      )
+    ).rows[0].paused_reason,
+    'UNEXPECTED_NONCE_CONSUMED',
+  )
+})

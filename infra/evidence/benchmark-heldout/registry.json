@@ -1,0 +1,778 @@
+{
+  "kind": "HELD_OUT_RELEASE",
+  "source": "SIMULATED_EXOGENOUS",
+  "trainingIndexSha256": "9d6c28b464a5cfcbea7e14e6f8a479027ad5ef4c3c14f569acf16475d8db249b",
+  "runtimeCommit": "3f7d8751e4ea287013162414e6e3dd0fda3b4c28",
+  "selectionCommit": "953e71e467ebaf69cdc7a549bb0185169acbea50",
+  "runtimeSha256": "5947b6f4786d217320db2556638822788520398f0146688d48ec9a24ea63528f",
+  "designSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+  "analysisSha256": "e88c6b19cbb09828ead40b3301294411daf8c7d84347442b29c817d572c143b0",
+  "trainingSeeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+  ],
+  "heldOutSeeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "primaryContrast": [
+    "blobbus_v1",
+    "edf_drr_auto_v1"
+  ],
+  "analysis": {
+    "primary": [
+      "finalized-paid-wei",
+      "unique-valid-finalized",
+      "offered-completed-coverage",
+      "deadline-miss-ratio",
+      "p95-accepted-to-dispatch-ms"
+    ],
+    "counts": [
+      "offered",
+      "accepted",
+      "rejected",
+      "backlog",
+      "censored",
+      "duplicate",
+      "paid-reverted",
+      "unresolved"
+    ],
+    "subtotals": [
+      "data",
+      "checkpoint",
+      "revert",
+      "duplicate"
+    ],
+    "tails": [
+      "p90",
+      "p95",
+      "p99",
+      "min",
+      "max",
+      "ecdf"
+    ],
+    "fairness": [
+      "weighted-jain",
+      "normalized-min-max",
+      "per-producer-p95-max-wait",
+      "longest-eligible-unserved",
+      "fraction-unserved-intervals",
+      "starvation-count",
+      "weighted-ideal-integral"
+    ],
+    "fairnessWindowMs": 60000,
+    "bootstrap": {
+      "method": "paired percentile over independent seeds within a single cell",
+      "resamples": 10000,
+      "seed": 73181,
+      "confidencePercent": 95
+    },
+    "unstableP99BelowN": 10000,
+    "zeroDenominator": "undefined",
+    "unresolvedCost": "incomplete",
+    "censorAtMs": 2520000,
+    "multiplicity": "Primary descriptive intervals by cell. No pooled or family-wide significance claim."
+  },
+  "cells": [
+    {
+      "scenario": "W1-01",
+      "content": "pseudorandom",
+      "fee": "high",
+      "selection": "W1-01/pseudorandom/high.json",
+      "selectionSha256": "9375078afd8907145f7b7408e63fcfa355cf34f55b9a1f92d12ef26ebfc42ea8",
+      "arms": {
+        "calldata_immediate_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_immediate_v1"
+        },
+        "calldata_batched_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_batched_v1"
+        },
+        "blob_full_timeout_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "blob_full_timeout_v1"
+        },
+        "bam_like_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "journal": "bam_like_v1"
+        },
+        "auto_current_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "auto_current_v1"
+        },
+        "edf_drr_auto_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "edf_drr_auto_v1"
+        },
+        "amfs_adapt_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "amfs_adapt_v1"
+        },
+        "blobbus_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "blobbus_v1"
+        }
+      }
+    },
+    {
+      "scenario": "W1-01",
+      "content": "pseudorandom",
+      "fee": "low",
+      "selection": "W1-01/pseudorandom/low.json",
+      "selectionSha256": "b1d121156da933b0bf0cf74840f615f344694c8bba1771e51d63a1537bc494e5",
+      "arms": {
+        "calldata_immediate_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_immediate_v1"
+        },
+        "calldata_batched_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_batched_v1"
+        },
+        "blob_full_timeout_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "blob_full_timeout_v1"
+        },
+        "bam_like_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "journal": "bam_like_v1"
+        },
+        "auto_current_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "auto_current_v1"
+        },
+        "edf_drr_auto_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "edf_drr_auto_v1"
+        },
+        "amfs_adapt_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "amfs_adapt_v1"
+        },
+        "blobbus_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "blobbus_v1"
+        }
+      }
+    },
+    {
+      "scenario": "W1-01",
+      "content": "pseudorandom",
+      "fee": "medium",
+      "selection": "W1-01/pseudorandom/medium.json",
+      "selectionSha256": "ed1d013a2ecd2d109e43a2358e7f1aaab265ca72648c0ee08f29251b155feec5",
+      "arms": {
+        "calldata_immediate_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_immediate_v1"
+        },
+        "calldata_batched_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_batched_v1"
+        },
+        "blob_full_timeout_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "blob_full_timeout_v1"
+        },
+        "bam_like_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "journal": "bam_like_v1"
+        },
+        "auto_current_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "auto_current_v1"
+        },
+        "edf_drr_auto_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "edf_drr_auto_v1"
+        },
+        "amfs_adapt_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "amfs_adapt_v1"
+        },
+        "blobbus_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "blobbus_v1"
+        }
+      }
+    },
+    {
+      "scenario": "W1-01",
+      "content": "zero80",
+      "fee": "high",
+      "selection": "W1-01/zero80/high.json",
+      "selectionSha256": "feeca59a1ddde760787bbc3083c64ff04eada4ca424957dfe7b7d24ff2bbe409",
+      "arms": {
+        "calldata_immediate_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_immediate_v1"
+        },
+        "calldata_batched_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_batched_v1"
+        },
+        "blob_full_timeout_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "blob_full_timeout_v1"
+        },
+        "bam_like_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "journal": "bam_like_v1"
+        },
+        "auto_current_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "auto_current_v1"
+        },
+        "edf_drr_auto_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "edf_drr_auto_v1"
+        },
+        "amfs_adapt_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "amfs_adapt_v1"
+        },
+        "blobbus_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "blobbus_v1"
+        }
+      }
+    },
+    {
+      "scenario": "W1-01",
+      "content": "zero80",
+      "fee": "low",
+      "selection": "W1-01/zero80/low.json",
+      "selectionSha256": "0191077c2364fde43f9ab04f1fa50d374ec6a8aa8248d14cdbce22aa33cb7688",
+      "arms": {
+        "calldata_immediate_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_immediate_v1"
+        },
+        "calldata_batched_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_batched_v1"
+        },
+        "blob_full_timeout_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "blob_full_timeout_v1"
+        },
+        "bam_like_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "journal": "bam_like_v1"
+        },
+        "auto_current_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "auto_current_v1"
+        },
+        "edf_drr_auto_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "edf_drr_auto_v1"
+        },
+        "amfs_adapt_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "amfs_adapt_v1"
+        },
+        "blobbus_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "blobbus_v1"
+        }
+      }
+    },
+    {
+      "scenario": "W1-01",
+      "content": "zero80",
+      "fee": "medium",
+      "selection": "W1-01/zero80/medium.json",
+      "selectionSha256": "33557d82c1c9be479c7c8d87b97d97836a2ff0344f9d3d63d7de72dbe1ea490e",
+      "arms": {
+        "calldata_immediate_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_immediate_v1"
+        },
+        "calldata_batched_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_batched_v1"
+        },
+        "blob_full_timeout_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "blob_full_timeout_v1"
+        },
+        "bam_like_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "journal": "bam_like_v1"
+        },
+        "auto_current_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "auto_current_v1"
+        },
+        "edf_drr_auto_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "edf_drr_auto_v1"
+        },
+        "amfs_adapt_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "amfs_adapt_v1"
+        },
+        "blobbus_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "blobbus_v1"
+        }
+      }
+    },
+    {
+      "scenario": "W1-1",
+      "content": "zero80",
+      "fee": "high",
+      "selection": "W1-1/zero80/high.json",
+      "selectionSha256": "2df63d7eff2679b83ab3896fe33b1f1152bc9f689fe737baa10175fe4af123d9",
+      "arms": {
+        "calldata_immediate_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_immediate_v1"
+        },
+        "calldata_batched_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "calldata_batched_v1"
+        },
+        "blob_full_timeout_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "blob_full_timeout_v1"
+        },
+        "bam_like_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": 7500
+          },
+          "journal": "bam_like_v1"
+        },
+        "auto_current_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "auto_current_v1"
+        },
+        "edf_drr_auto_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "edf_drr_auto_v1"
+        },
+        "amfs_adapt_v1": {
+          "default": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": 60000,
+            "fillBasisPoints": null
+          },
+          "journal": "amfs_adapt_v1"
+        },
+        "blobbus_v1": {
+          "default": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "selected": {
+            "timeoutMs": null,
+            "fillBasisPoints": null
+          },
+          "journal": "blobbus_v1"
+        }
+      }
+    }
+  ]
+}

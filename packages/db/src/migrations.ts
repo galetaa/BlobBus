@@ -18,6 +18,7 @@ const versions = {
     'publisher/007_archive_jobs.sql',
     'publisher/008_checkpoints.sql',
     'publisher/009_scheduler_credit.sql',
+    'publisher/010_lane_queue_heads.sql',
   ],
   reader: [
     'common/001_types.sql',

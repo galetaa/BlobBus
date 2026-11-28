@@ -118,7 +118,7 @@ export async function discoverFifoPlan(
     const { rows } = await c.query<DiscoveryRow>(
       eligibleHeads +
         `
-    ORDER BY CASE WHEN d.effective_deadline<=$3 THEN d.effective_deadline END NULLS LAST,r.accepted_at,l.producer,l.lane_id,r.sequence,r.event_id LIMIT 256`,
+    ORDER BY CASE WHEN effective_deadline<=$3 THEN effective_deadline END NULLS LAST,accepted_at,producer,lane_id,sequence,event_id LIMIT 256`,
       [ctx, now, guard],
     )
     const initial = rows.map(discoveryHead)
@@ -133,15 +133,8 @@ export async function discoverFifoPlan(
     }
   })
 }
-const eligibleHeads = `SELECT r.*,l.producer,l.lane_id,e.previous_event_id,d.effective_deadline FROM publisher.lanes l
-      JOIN publisher.lane_admission_state a ON a.lane_pk=l.id AND a.blocked_reason IS NULL
-      JOIN LATERAL (SELECT event_id,accepted_at,sequence,lane_pk,admission_size,not_before FROM publisher.queue_items
-        WHERE lane_pk=l.id AND state='QUEUED' ORDER BY sequence LIMIT 1) r ON true
-      JOIN publisher.event_contents e ON e.context_id=l.context_id AND e.event_id=r.event_id
-      JOIN LATERAL (SELECT min(deadline_at) effective_deadline FROM publisher.queue_items WHERE lane_pk=l.id AND state='QUEUED') d ON true
-      WHERE l.context_id=$1 AND r.not_before<=$2 AND (r.sequence=1 OR EXISTS(
-        SELECT FROM publisher.queue_items p JOIN publisher.nonce_families f ON f.batch_id=p.batch_id
-        WHERE p.lane_pk=l.id AND p.sequence=r.sequence-1 AND p.event_id=e.previous_event_id AND f.resolution IN ('MINED_SUCCESS','FINAL_SUCCESS')))`
+const eligibleHeads = `SELECT lane_pk,lane_id,producer,event_id,previous_event_id,sequence,admission_size,accepted_at,effective_deadline
+  FROM publisher.lane_queue_heads WHERE context_id=$1 AND not_before<=$2`
 async function readSelection<P>(
   c: PoolClient,
   rows: DiscoveryRow[],
@@ -182,21 +175,28 @@ export function discoverWeightedPlan(
       guard = new Date(now.getTime() + guardMs)
     const earliest = await c.query<DiscoveryRow>(
       eligibleHeads +
-        ` AND d.effective_deadline<=$3
-      ORDER BY d.effective_deadline,r.accepted_at,l.producer,l.lane_id,r.sequence,r.event_id LIMIT 128`,
+        ` AND effective_deadline<=$3
+      ORDER BY effective_deadline,accepted_at,producer,lane_id,sequence,event_id LIMIT 128`,
       [ctx, now, guard],
     )
+    const globalMinimum = (
+      await c.query<{ effective_deadline: Date }>(
+        `SELECT effective_deadline FROM publisher.lane_queue_heads
+      WHERE context_id=$1 AND not_before<=$2 ORDER BY effective_deadline LIMIT 1`,
+        [ctx, now],
+      )
+    ).rows[0]
     const marker = cursor.laneCursor ? dbBytes(cursor.laneCursor) : null
     const rotated = await c.query<DiscoveryRow>(
       eligibleHeads +
-        ` AND ($3::bytea IS NULL OR l.lane_id>$3)
-      ORDER BY l.lane_id LIMIT 128`,
+        ` AND ($3::bytea IS NULL OR lane_id>$3)
+      ORDER BY lane_id LIMIT 128`,
       [ctx, now, marker],
     )
     const page = rotated.rows
     if (marker && page.length < 128) {
       const wrapped = await c.query<DiscoveryRow>(
-        eligibleHeads + ` AND l.lane_id<=$3 ORDER BY l.lane_id LIMIT $4`,
+        eligibleHeads + ` AND lane_id<=$3 ORDER BY lane_id LIMIT $4`,
         [ctx, now, marker, 128 - page.length],
       )
       page.push(...wrapped.rows)
@@ -227,6 +227,8 @@ export function discoverWeightedPlan(
     const last = page.at(-1)
     return {
       revision: cursor.revision,
+      globalMinimumDeadlineMs:
+        globalMinimum?.effective_deadline.getTime() ?? null,
       base,
       result,
       nextLane: last ? bytes32(dbHex(last.lane_id)) : cursor.laneCursor,

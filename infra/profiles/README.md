@@ -56,3 +56,5 @@ pnpm infra:down -- --profile local-demo --json
 Для запущенной квалифицированной сети с развёрнутым BB-1 Registry задайте `BB_DEPLOYMENT_MANIFEST_FILE`, доверенный `BB_DEPLOYMENT_MANIFEST_SHA256`, `BB_EL_URL_FILE` и `BB_CL_URL_FILE`. Команда `pnpm --silent test:profile:devnet` строит временный синтетический application manifest для этого домена и запускает обычный `config:validate`. Затем она повторяет запрос с другим ожидаемым хешем runtime-кода и самостоятельно пересчитанным пином изменённого файла. Обе попытки читают одну и ту же сеть.
 
 На приватной сети с chainId 4311928 команда подтвердила настоящий Registry с кодом выхода 0 и отвергла изменённый runtime hash с кодом 6. Сохранены genesis, транзакция развёртывания, block hash и хеши публичной конфигурации. [Протокол проверки Electra](../evidence/profile-electra.json)
+
+В чистой копии коммита `a93eb61` прошли 14 команд, включая установку по lockfile, перезапуск хранилищ, Foundry, архив, миграции и браузерные сценарии. Проверка cloud в этом прогоне использовала отдельную локальную PostgreSQL с TLS и RLS. [Команды, коды выхода и проверенные версии](../evidence/ops-clean-checks.json)

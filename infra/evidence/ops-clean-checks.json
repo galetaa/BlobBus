@@ -1,0 +1,85 @@
+{
+  "sourceCommit": "a93eb6101523fb1d338e8bdc0e75b5740fd6e6ec",
+  "sourceTree": "a1cde1b9bd7d54b071f6d63011900c86ae8aad8c",
+  "checkout": "git archive into an empty directory",
+  "sha256Lockfile": "a652950fd467ab016e930143ab2666347f932760add2d8e281b065d433851396",
+  "profile": "ci",
+  "chainMode": "fixture",
+  "effectiveConfigSha256": "bec12c939082fe8c2b54a6b2e2d1a115afb5ac30789f2b69b535ea8b9c07c5c2",
+  "hostChecks": {
+    "architecture": "x64",
+    "compose": "5.8.0",
+    "dockerEngine": "29.10.0",
+    "forge": "1.7.1",
+    "freeBytes": "4206886912",
+    "gatewayPort": 3000,
+    "kzg": "4.1.0",
+    "node": "22.21.1",
+    "pnpm": "10.18.3",
+    "solc": "0.8.30",
+    "sqlite": "3.50.4",
+    "typescript": "5.9.3",
+    "viem": "2.58.8"
+  },
+  "commands": [
+    {
+      "command": "pnpm install --offline --frozen-lockfile",
+      "exit": 0
+    },
+    {
+      "command": "pnpm --silent run doctor -- --profile ci --json",
+      "exit": 0
+    },
+    {
+      "command": "pnpm --silent run config:validate -- --profile ci --json",
+      "exit": 0
+    },
+    {
+      "command": "pnpm lint",
+      "exit": 0
+    },
+    {
+      "command": "pnpm typecheck",
+      "exit": 0
+    },
+    {
+      "command": "pnpm build",
+      "exit": 0
+    },
+    {
+      "command": "pnpm test:unit",
+      "exit": 0
+    },
+    {
+      "command": "pnpm test:infra",
+      "exit": 0
+    },
+    {
+      "command": "pnpm test:contracts",
+      "exit": 0
+    },
+    {
+      "command": "pnpm protocol:vectors",
+      "exit": 0
+    },
+    {
+      "command": "pnpm test:integration",
+      "exit": 0
+    },
+    {
+      "command": "pnpm test:cloud",
+      "exit": 0
+    },
+    {
+      "command": "pnpm test:archive",
+      "exit": 0
+    },
+    {
+      "command": "pnpm test:e2e",
+      "exit": 0
+    }
+  ],
+  "cloudTestScope": "isolated local PostgreSQL with TLS and RLS",
+  "composeRestart": "preserved all three migration histories and exact MinIO object bytes",
+  "liveElectraEvidence": "profile-electra.json"
+}

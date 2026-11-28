@@ -1,3 +1,9 @@
+import {
+  contextRuntime,
+  confirmRuntimeCommands,
+  lookupRuntime,
+  submitRuntime,
+} from './runtime-control.js'
 import { readSenderBudget } from './sender-limits.js'
 import { getRuntime, lookupFlush, submitFlush } from './scheduler-flush.js'
 import { policyHistory } from './policy-history.js'
@@ -155,7 +161,11 @@ export function policyRoutes(
   let running: Promise<void> | undefined
   const tick = () => {
     if (!running)
-      running = processPolicyCommands(store)
+      running = Promise.all([
+        processPolicyCommands(store),
+        confirmRuntimeCommands(store),
+      ])
+        .then(() => {})
         .catch(() => {
           app.log.error('Policy command processing unavailable')
         })
@@ -217,14 +227,34 @@ export function policyRoutes(
       budget: await readSenderBudget(store.pool, store.contextId, q.data.appId),
     }))
   })
-  app.get('/v1/control/runtime', async (req, reply) => {
-    const q = appQuery.safeParse(req.query)
-    if (!q.success) throw new IntakeError(400, 'INVALID_REQUEST')
-    if (q.data.appId !== store.manifest.appId)
-      throw new IntakeError(403, 'SCOPE_DENIED')
-    reply.header('Cache-Control', 'no-store')
-    return withActor(req, 'scheduler', () => getRuntime(store))
-  })
+  for (const detailed of [false, true])
+    app.get(
+      detailed ? '/v1/control/runtime/details' : '/v1/control/runtime',
+      async (req, reply) => {
+        const q = appQuery.safeParse(req.query)
+        if (!q.success) throw new IntakeError(400, 'INVALID_REQUEST')
+        if (q.data.appId !== store.manifest.appId)
+          throw new IntakeError(403, 'SCOPE_DENIED')
+        reply.header('Cache-Control', 'no-store')
+        return withActor(req, 'scheduler', () =>
+          detailed ? contextRuntime(store) : getRuntime(store),
+        )
+      },
+    )
+  for (const action of ['pause', 'resume'] as const)
+    app.post('/v1/control/runtime/' + action, async (req, reply) => {
+      const key = z.uuid().safeParse(req.headers['idempotency-key'])
+      if (!key.success || Object.keys(req.query as object).length)
+        throw new IntakeError(400, 'INVALID_REQUEST')
+      const op = await withActor(req, 'scheduler', (actor) =>
+        submitRuntime(store, actor, action, key.data, req.body, req.id),
+      )
+      if (op.status === 'PENDING') setImmediate(tick)
+      return reply
+        .header('Location', op.statusUrl)
+        .code(op.status === 'PENDING' ? 202 : 200)
+        .send({ ...op, requestId: req.id })
+    })
   app.post('/v1/control/scheduler/flush', async (req, reply) => {
     const key = z.uuid().safeParse(req.headers['idempotency-key'])
     if (!key.success || Object.keys(req.query as object).length)
@@ -245,6 +275,8 @@ export function policyRoutes(
       if (apiKey) throw new IntakeError(403, 'SCOPE_DENIED')
       const operationId = parameter(req, 'id')
       if (access.canOperate) {
+        const runtime = await lookupRuntime(store, id, operationId)
+        if (runtime) return runtime
         const flush = await lookupFlush(store, id, operationId)
         if (flush) return flush
       }

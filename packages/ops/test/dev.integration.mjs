@@ -561,6 +561,19 @@ test(
               ['FINALIZED', 'INCLUDED'].includes(o.chainState),
             )
             if (
+              moneyCheck &&
+              occurrence?.chainState === 'INCLUDED' &&
+              !publication.runtime
+            ) {
+              const paused = await moneyCheck.runtime('pause', 'both')
+              assert.equal(paused.result.dispatchPaused, true)
+              assert.equal(paused.result.intakePaused, true)
+              publication.runtime = {
+                includedBlock: occurrence.blockNumber,
+                paused,
+              }
+            }
+            if (
               detail.verification === 'VALID' &&
               occurrence?.availability === 'AVAILABLE' &&
               (!consume ||
@@ -612,6 +625,16 @@ test(
         publication.eventId,
         draft.jobId,
       )
+      if (moneyCheck) {
+        assert.ok(
+          publication.runtime,
+          'Observed live inclusion before paused reconciliation',
+        )
+        const resumed = await moneyCheck.runtime('resume', 'both')
+        assert.equal(resumed.result.dispatchPaused, false)
+        assert.equal(resumed.result.intakePaused, false)
+        publication.runtime.resumed = resumed
+      }
       await stop()
       after = await start(true)
       if (moneyCheck)

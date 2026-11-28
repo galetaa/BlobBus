@@ -1,9 +1,10 @@
+import { RuntimeControl } from './runtime-control'
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import {
   flushOperation,
   flushRequest,
-  runtimeView,
+  runtimeDetails,
 } from '@blobbus/config/policy-view'
 import { ApiError, call, useRead, type Session } from './api'
 import { Copy, ErrorBox, Field, Loading } from './shared'
@@ -40,7 +41,7 @@ const reasons: Record<string, string> = {
 
 export function SchedulerFlush({ s }: { s: Session }) {
   const runtime = useRead(
-    () => call('scheduler/runtime', runtimeView),
+    () => call('runtime', runtimeDetails),
     s.userId + '/' + s.authRevision,
   )
   const [reason, setReason] = useState(''),
@@ -136,7 +137,7 @@ export function SchedulerFlush({ s }: { s: Session }) {
     }
   }
   const result = receipt?.status === 'SUCCEEDED' ? receipt.result : undefined
-  return (
+  const flushPanel = (
     <section className="panel form">
       <h2>Проверка отправки</h2>
       {!runtime.data && !runtime.error && <Loading />}
@@ -211,5 +212,13 @@ export function SchedulerFlush({ s }: { s: Session }) {
         )}
       </div>
     </section>
+  )
+  return (
+    <>
+      {runtime.data && (
+        <RuntimeControl s={s} state={runtime.data} refresh={runtime.refreshMetadata} />
+      )}
+      {flushPanel}
+    </>
   )
 }

@@ -69,6 +69,37 @@ export function policyQualification(origin, cookie, csrf, appId) {
   const budget = async () => (await read('sender-budget')).budget
   return {
     budget,
+    async runtime(action, target) {
+      const before = await read('scheduler/runtime')
+      const response = await globalThis.fetch(
+        origin + '/bff/v1/runtime/' + action,
+        {
+          method: 'POST',
+          headers: {
+            origin,
+            cookie,
+            'content-type': 'application/json',
+            'x-csrf-token': csrf,
+            'idempotency-key': randomUUID(),
+          },
+          body: JSON.stringify({
+            appId,
+            target,
+            expectedRevision: before.revision,
+            reason: 'Проверка управления отправителем в приватной сети',
+          }),
+        },
+      )
+      assert.equal(response.status, 202)
+      const accepted = await response.json()
+      for (let i = 0; i < 120; i++) {
+        const op = await read('runtime/operations/' + accepted.operationId)
+        if (op.status === 'SUCCEEDED') return op
+        assert.equal(op.status, 'PENDING', op.error)
+        await delay(250)
+      }
+      assert.fail('Runtime operation did not complete')
+    },
     async activate(changes) {
       const before = await budget()
       const current = await read('policy-versions/current')

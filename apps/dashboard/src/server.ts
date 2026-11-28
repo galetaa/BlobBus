@@ -1,4 +1,5 @@
 import {
+  runtimeRequest,
   flushRequest,
   policyRequests,
   type PolicyAction,
@@ -223,10 +224,10 @@ export function dashboardServer(
   })
   async function policyAccess(
     r: FastifyRequest,
-    mode: 'read' | 'history' | 'edit' | 'runtime' | 'flush' = 'read',
+    mode: 'read' | 'history' | 'edit' | 'runtime' | 'operate' = 'read',
   ) {
-    const mutation = mode === 'edit' || mode === 'flush'
-    const schedulerOnly = mode === 'runtime' || mode === 'flush'
+    const mutation = mode === 'edit' || mode === 'operate'
+    const schedulerOnly = mode === 'runtime' || mode === 'operate'
     if (mode !== 'history') empty.parse(r.query)
     const session = token(r)
     if (!session) throw new AuthError(401, 'SESSION_INVALID')
@@ -253,8 +254,38 @@ export function dashboardServer(
     reply.header('Cache-Control', 'no-store')
     return client.runtime(session)
   })
+  api.get('/bff/v1/runtime', async (r, reply) => {
+    const { session, client } = await policyAccess(r, 'runtime')
+    reply.header('Cache-Control', 'no-store')
+    return client.runtimeDetails(session)
+  })
+  for (const action of ['pause', 'resume'] as const)
+    api.post('/bff/v1/runtime/' + action, async (r, reply) => {
+      const { session, client } = await policyAccess(r, 'operate')
+      const body = runtimeRequest.parse(r.body)
+      if (body.appId !== auth.manifest.appId)
+        throw new AuthError(403, 'SCOPE_DENIED')
+      const op = await client.runtimeCommand(
+        session,
+        action,
+        body,
+        z.uuid().parse(header(r, 'idempotency-key')),
+      )
+      const statusUrl = '/bff/v1/runtime/operations/' + op.operationId
+      return reply
+        .header('Location', statusUrl)
+        .code(op.status === 'PENDING' ? 202 : 200)
+        .send({ ...op, statusUrl })
+    })
+  api.get('/bff/v1/runtime/operations/:id', async (r, reply) => {
+    const { session, client } = await policyAccess(r, 'runtime')
+    reply.header('Cache-Control', 'no-store')
+    const id = z.strictObject({ id: z.uuid() }).parse(r.params).id
+    const op = await client.runtimeStatus(session, id)
+    return { ...op, statusUrl: '/bff/v1/runtime/operations/' + id }
+  })
   api.post('/bff/v1/scheduler/flush', async (r, reply) => {
-    const { session, client } = await policyAccess(r, 'flush')
+    const { session, client } = await policyAccess(r, 'operate')
     const body = flushRequest.parse(r.body)
     if (body.appId !== auth.manifest.appId)
       throw new AuthError(403, 'SCOPE_DENIED')

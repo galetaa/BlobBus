@@ -88,11 +88,13 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
       ctx,
     ],
   )
-  const moneyUpgrade = await migrateStore(owner, 'publisher')
+  const moneyUpgrade = await migrateStore(owner, 'publisher', 16)
+  const runtimeUpgrade = await migrateStore(owner, 'publisher')
   const upgrade = {
     previousVersion: beforeMoney.previousVersion,
-    version: moneyUpgrade.version,
-    applied: beforeMoney.applied + moneyUpgrade.applied,
+    version: runtimeUpgrade.version,
+    applied:
+      beforeMoney.applied + moneyUpgrade.applied + runtimeUpgrade.applied,
   }
 
   const store = new AdmissionStore(db, ctx, manifest, bootstrap)
@@ -172,6 +174,29 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
       .statusCode,
     200,
   )
+  const runtimePath = '/v1/control/runtime?appId=' + manifest.appId
+  const initialRuntime = (
+    await publisher.inject({ url: runtimePath, headers: serviceHeaders })
+  ).json()
+  assert.deepEqual(
+    Object.keys(initialRuntime).sort(),
+    ['appId', 'revision', 'intakePaused', 'dispatchPaused'].sort(),
+  )
+  const controlBody = {
+    appId: manifest.appId,
+    target: 'both',
+    expectedRevision: initialRuntime.revision,
+    reason: 'Проверка доступа',
+  }
+  const changeRuntime = (headers, action = 'pause') =>
+    publisher.inject({
+      method: 'POST',
+      url: '/v1/control/runtime/' + action,
+      headers: { ...headers, 'idempotency-key': randomUUID() },
+      payload: controlBody,
+    })
+  assert.equal((await changeRuntime(machine)).statusCode, 403)
+  assert.equal((await changeRuntime({})).statusCode, 401)
   const reserve = createServer().listen(0, '127.0.0.1')
   await once(reserve, 'listening')
   const port = reserve.address().port
@@ -623,6 +648,37 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
     ).statusCode,
     403,
   )
+  assert.equal(
+    (
+      await changeRuntime(
+        { ...serviceHeaders, 'x-bb-session': denied.token },
+        'resume',
+      )
+    ).statusCode,
+    403,
+  )
+  // A viewer with the scheduler scope still lacks the required role.
+  await owner.query(
+    "UPDATE control.users SET role='viewer',scopes=ARRAY['scheduler:operate','config:read'] WHERE id=$1",
+    [actorId],
+  )
+  const viewer = await auth.login(
+    'policy.reader',
+    password,
+    '127.0.0.1',
+    undefined,
+  )
+  const viewerHeaders = { ...serviceHeaders, 'x-bb-session': viewer.token }
+  assert.equal(
+    (await publisher.inject({ url: route, headers: viewerHeaders })).statusCode,
+    200,
+  )
+  assert.equal(
+    (await publisher.inject({ url: runtimePath, headers: viewerHeaders }))
+      .statusCode,
+    403,
+  )
+  assert.equal((await changeRuntime(viewerHeaders)).statusCode, 403)
   if (dir)
     await writeFile(
       join(dir, 'current-policy.json'),
@@ -632,6 +688,7 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
           checkedAt: new Date().toISOString(),
           upgrade,
           moneyUpgrade,
+          runtimeUpgrade,
           legacySenderPreserved: true,
           initialDigest: bootstrap.digest,
           activatedDigest: data.configDigest,

@@ -647,3 +647,37 @@ summary {
 .event-result { min-width: 0; }
 .hash-link,
 .event-result h3 a { overflow-wrap: anywhere; }
+
+.runtime-targets {
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+.runtime-targets fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .75rem 1rem 1rem;
+}
+.runtime-targets legend { padding: 0 .35rem; }
+.runtime-targets fieldset p, .runtime-dialog h2, .runtime-dialog p { margin: 0; }
+.runtime-dialog:not([open]) { display: none; }
+dialog.runtime-dialog {
+  margin: auto;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: 90dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  color: var(--ink);
+  background: var(--surface);
+}
+.runtime-dialog::backdrop { background: rgb(15 30 55 / 55%); }
+.runtime-dialog .runtime-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .45rem .85rem;
+  margin: 0;
+}
+.runtime-facts dd { margin: 0; overflow-wrap: anywhere; }
+.runtime-facts code { overflow-wrap: anywhere; }
+.runtime-dialog form > * { margin-top: 0; }

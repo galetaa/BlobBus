@@ -26,6 +26,7 @@ const versions = {
     'publisher/014_policy_versions.sql',
     'publisher/015_scheduler_flush.sql',
     'publisher/016_sender_policy.sql',
+    'publisher/017_runtime_commands.sql',
   ],
   reader: [
     'common/001_types.sql',

@@ -1,3 +1,4 @@
+import { runtimeChecks } from './runtime-control.mjs'
 import { Buffer } from 'node:buffer'
 import {
   hashEvent,
@@ -11,7 +12,6 @@ import { DispatchStore } from '../../publisher/dist/dispatch-store.js'
 import { dispatchTick } from '../../publisher/dist/dispatch-worker.js'
 import { broadcast } from '../../publisher/dist/broadcast.js'
 import { prepareReplacement } from '../../publisher/dist/replacement.js'
-import { reconcileFamily } from '../../publisher/dist/reconciliation.js'
 import { provisionSender } from '../../publisher/dist/sender-account.js'
 
 export async function checkPolicyMoney({
@@ -142,6 +142,22 @@ export async function checkPolicyMoney({
   })
   assert.equal(selected.state, 'PREPARED')
   const family = selected.familyId
+  const controls = await runtimeChecks({
+    page,
+    base,
+    dispatch,
+    network,
+    lease,
+    dir,
+  })
+  await controls.prepared()
+  await assert.rejects(
+    dispatch.sign(lease, family, () =>
+      assert.fail('Signed during dispatch pause'),
+    ),
+    /DISPATCH_PAUSED/,
+  )
+  await controls.change('resume', 'dispatch')
   const txHash = await dispatch.sign(lease, family, (digest) =>
     signer.sign({ hash: digest }),
   )
@@ -154,6 +170,17 @@ export async function checkPolicyMoney({
       )
     ).rows[0]
   const signed = await attempt()
+  await controls.signed()
+  await assert.rejects(
+    broadcast(db, ctx, lease, signed.id, 'runtime-fixture', () =>
+      assert.fail('Broadcast during dispatch pause'),
+    ),
+    /DISPATCH_PAUSED/,
+  )
+  assert.deepEqual((await attempt()).raw_transaction, signed.raw_transaction)
+  const resumedDispatch = await controls.change('resume', 'dispatch')
+  assert.equal(resumedDispatch.intakePaused, true)
+  assert.equal(resumedDispatch.dispatchPaused, false)
   assert.equal(signed.max_fee, '21')
   assert.equal(signed.tip, '3')
   assert.equal(signed.decision.totalBudgetWei, huge)
@@ -254,6 +281,7 @@ export async function checkPolicyMoney({
     ),
     /BUDGET_EXHAUSTED|FEE_CAP/,
   )
+  const unknown = await controls.unknown()
   const blockHash = '0x' + 'a2'.repeat(32)
   const rpc = async (method, params) => {
     if (method === 'eth_getBlockByNumber')
@@ -273,8 +301,8 @@ export async function checkPolicyMoney({
     return network.rpc(method, params)
   }
   assert.equal(
-    (await reconcileFamily(db, ctx, lease, family, rpc)).state,
-    'FINAL_SUCCESS',
+    (await controls.tick({ ...network, rpc })).state,
+    'DISPATCH_PAUSED',
   )
   const settled = await budget()
   assert.equal(settled.finalizedWei, '63000')
@@ -289,6 +317,8 @@ export async function checkPolicyMoney({
     payloadHash: hashPayload(Buffer.from(later.payload.slice(2), 'hex')),
   })
   later.signature = await signer.sign({ hash: later.expectedEventId })
+  await assert.rejects(store.admit(later), { code: 'INTAKE_PAUSED' })
+  await controls.end(settled, unknown)
   assert.equal((await store.admit(later)).policyVersion, low.version)
   const quote = async (method, params) => {
     if (method === 'eth_getTransactionCount') return '0x1'

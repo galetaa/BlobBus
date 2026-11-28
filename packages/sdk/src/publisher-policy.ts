@@ -1,4 +1,8 @@
 import {
+  runtimeDetails,
+  runtimeRequest,
+  runtimeOperation,
+  type runtimeAction,
   senderBudgetResponse,
   flushOperation,
   flushRequest,
@@ -92,6 +96,13 @@ export class PublisherPolicyClient {
             'POLICY_INVALID',
             'SENDER_POLICY_UNAVAILABLE',
             'FLUSH_PENDING',
+            'RESUME_PENDING',
+            'RECONCILE_REQUIRED',
+            'UNEXPECTED_NONCE_CONSUMED',
+            'FINALIZED_HISTORY_CONFLICT',
+            'DEPLOYMENT_MISMATCH',
+            'SENDER_NOT_CONFIGURED',
+            'SENDER_CONFIGURATION_MISMATCH',
             'INVALID_REQUEST',
             'POLICY_NOT_FOUND',
             'OPERATION_NOT_FOUND',
@@ -172,6 +183,53 @@ export class PublisherPolicyClient {
     if (r.appId !== this.appId)
       throw new PolicyServiceFailure(503, 'POLICY_SERVICE_UNAVAILABLE')
     return r
+  }
+  async runtimeDetails(session: string) {
+    const snapshot = await this.request(
+      session,
+      'runtime/details?appId=' + this.appId,
+      runtimeDetails,
+    )
+    if (snapshot.appId !== this.appId)
+      throw new PolicyServiceFailure(503, 'POLICY_SERVICE_UNAVAILABLE')
+    return snapshot
+  }
+  async runtimeCommand(
+    session: string,
+    action: z.infer<typeof runtimeAction>,
+    body: z.infer<typeof runtimeRequest>,
+    key: string,
+  ) {
+    const op = await this.request(
+      session,
+      'runtime/' + action,
+      runtimeOperation,
+      'POST',
+      runtimeRequest.parse(body),
+      z.uuid().parse(key),
+    )
+    if (
+      op.appId !== this.appId ||
+      op.action !== action ||
+      op.target !== body.target ||
+      op.expectedRevision !== body.expectedRevision
+    )
+      throw new PolicyServiceFailure(503, 'OUTCOME_UNKNOWN')
+    return op
+  }
+  async runtimeStatus(session: string, id: string) {
+    const op = await this.request(
+      session,
+      'operations/' + z.uuid().parse(id),
+      runtimeOperation,
+    )
+    if (
+      op.operationId !== id ||
+      op.appId !== this.appId ||
+      (op.status === 'SUCCEEDED' && op.result.appId !== this.appId)
+    )
+      throw new PolicyServiceFailure(503, 'POLICY_SERVICE_UNAVAILABLE')
+    return op
   }
   flushScheduler(
     session: string,

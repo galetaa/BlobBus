@@ -1767,3 +1767,181 @@ test('Safe flush binds one decision to its receipt and preserves runtime pauses,
   assert.equal(snapshot.decision.prediction.input.flush, true)
   assert.equal(snapshot.decision.prediction.decision.reason, 'OPERATOR_FLUSH')
 })
+
+test('Runtime commands preserve the intake transaction, actor scope, revision and sender HALT', async (t) => {
+  const { randomUUID } = await import('node:crypto')
+  const {
+    submitRuntime,
+    lookupRuntime,
+    confirmRuntimeCommands,
+    contextRuntime,
+    finishResume,
+  } = await import('../dist/runtime-control.js')
+  const { getRuntime } = await import('../dist/scheduler-flush.js')
+  const { provisionSender, claimSender } = await import(
+    '../dist/sender-account.js'
+  )
+  const { dispatchTick } = await import('../dist/dispatch-worker.js')
+  const { DispatchStore } = await import('../dist/dispatch-store.js')
+  const { flushNetwork } = await import('./flush-network.mjs')
+  const { store, ctx, pool, owner, signed } = await setup(t, 247)
+  const { manifest } = store
+  const actor = randomUUID()
+  const req = async (target) => ({
+    appId: manifest.appId,
+    reason: 'Сверка режима приёма',
+    target,
+    expectedRevision: (await getRuntime(store)).revision,
+  })
+  const submit = (action, body, key = randomUUID()) =>
+    submitRuntime(store, actor, action, key, body, 'runtime-qualification')
+  const original = await getRuntime(store)
+  assert.deepEqual(
+    Object.keys(original).sort(),
+    ['appId', 'revision', 'dispatchPaused', 'intakePaused'].sort(),
+  )
+  await owner.query(
+    "ALTER TABLE publisher.runtime_commands ADD CONSTRAINT forced_runtime_failure CHECK(request_id<>'runtime-qualification') NOT VALID",
+  )
+  try {
+    await assert.rejects(submit('pause', await req('both')), { code: '23514' })
+    assert.deepEqual(await getRuntime(store), original)
+  } finally {
+    await owner.query(
+      'ALTER TABLE publisher.runtime_commands DROP CONSTRAINT forced_runtime_failure',
+    )
+  }
+  const command = await req('intake'),
+    key = randomUUID()
+  const [one, two] = await Promise.all([
+    submit('pause', command, key),
+    submit('pause', command, key),
+  ])
+  assert.equal(one.operationId, two.operationId)
+  const paused = await getRuntime(store)
+  assert.equal(paused.intakePaused, true)
+  assert.equal(paused.dispatchPaused, false)
+  assert.equal(BigInt(paused.revision), BigInt(original.revision) + 1n)
+  const event = await signed({ serviceClass: 2 })
+  await assert.rejects(store.admit(event), { code: 'INTAKE_PAUSED' })
+  assert.equal(
+    await lookupRuntime(store, randomUUID(), one.operationId),
+    undefined,
+  )
+  await confirmRuntimeCommands(store)
+  assert.deepEqual(
+    (await submit('pause', command, key)).result,
+    await contextRuntime(store),
+  )
+  await assert.rejects(submit('resume', await req('dispatch')), {
+    code: 'SENDER_NOT_CONFIGURED',
+  })
+  await submit('resume', await req('intake'))
+  assert.equal((await store.admit(event)).result, 'ACCEPTED')
+  await confirmRuntimeCommands(store)
+  const net = flushNetwork(manifest)
+  const id = await provisionSender(owner, ctx, net.payer, '0', '1000', net.fees)
+  const lease = await claimSender(pool, id, randomUUID(), 60000)
+  const sender = new DispatchStore(pool, ctx, manifest, store.config.digest)
+  await submit('pause', await req('both'))
+  for (const reason of [
+    'FINALIZED_HISTORY_CONFLICT',
+    'UNEXPECTED_NONCE_CONSUMED',
+    'RECONCILE_REQUIRED',
+  ]) {
+    await owner.query(
+      'UPDATE publisher.signer_accounts SET paused_reason=$2 WHERE id=$1',
+      [id, reason],
+    )
+    await assert.rejects(submit('resume', await req('intake')), {
+      code: reason,
+    })
+    assert.equal((await contextRuntime(store)).halt, reason)
+  }
+  // Isolated fixture recovery restores the previous account state.
+  await owner.query(
+    'UPDATE publisher.signer_accounts SET paused_reason=NULL WHERE id=$1',
+    [id],
+  )
+  const op = await submit('resume', await req('both'))
+  await assert.rejects(submit('resume', await req('dispatch')), {
+    code: 'RESUME_PENDING',
+  })
+  const mismatch = {
+    ...net,
+    rpc: (method, params) =>
+      method === 'eth_getTransactionCount' && params[1] === 'pending'
+        ? Promise.resolve('0x4')
+        : net.rpc(method, params),
+  }
+  assert.equal(
+    (await dispatchTick(sender, lease, mismatch)).state,
+    'RESUME_CHECKED',
+  )
+  assert.equal(
+    (await lookupRuntime(store, actor, op.operationId)).error,
+    'NONCE_RECONCILIATION_REQUIRED',
+  )
+  assert.equal((await contextRuntime(store)).dispatchPaused, true)
+  const check = await submit('resume', await req('both'))
+  const wrong = { ...net, payer: '0x' + 'ff'.repeat(20) }
+  assert.equal(
+    (await dispatchTick(sender, lease, wrong)).state,
+    'RESUME_CHECKED',
+  )
+  assert.equal(
+    (await lookupRuntime(store, actor, check.operationId)).error,
+    'SENDER_CONFIGURATION_MISMATCH',
+  )
+  assert.equal((await contextRuntime(store)).intakePaused, true)
+  const final = await submit('resume', await req('both'))
+  const secondary = await provisionSender(
+    owner,
+    ctx,
+    '0x' + 'ac'.repeat(20),
+    '0',
+    '1',
+  )
+  await owner.query("UPDATE publisher.signer_accounts SET paused_reason='UNEXPECTED_NONCE_CONSUMED' WHERE id=$1",[secondary])
+  assert.equal((await contextRuntime(store)).halt,null)
+  const secondaryLease = await claimSender(pool, secondary, randomUUID(), 60000)
+  await finishResume(sender, secondaryLease, final.operationId, undefined, 0n)
+  assert.equal(
+    (await lookupRuntime(store, actor, final.operationId)).status,
+    'PENDING',
+  )
+  await owner.query(
+    'UPDATE publisher.signer_accounts SET lease_until=clock_timestamp() WHERE id=$1',
+    [id],
+  )
+  const successor = await claimSender(pool, id, randomUUID(), 60000)
+  assert.ok(BigInt(successor.token) > BigInt(lease.token))
+  await assert.rejects(
+    finishResume(sender, lease, final.operationId, undefined, 0n),
+    /LEASE_LOST/,
+  )
+  assert.equal((await getRuntime(store)).dispatchPaused, true)
+  const recovered = new DispatchStore(pool, ctx, manifest, store.config.digest)
+  assert.equal(
+    (await dispatchTick(recovered, successor, net)).state,
+    'RESUME_CHECKED',
+  )
+  assert.equal(
+    (await lookupRuntime(store, actor, final.operationId)).result
+      .dispatchPaused,
+    false,
+  )
+  const audit = await pool.query(
+    'SELECT actor_id,request_id,reason FROM publisher.runtime_commands WHERE context_id=$1',
+    [ctx],
+  )
+  assert.ok(
+    audit.rows.length >= 6 &&
+      audit.rows.every(
+        (r) =>
+          r.actor_id === actor &&
+          r.request_id === 'runtime-qualification' &&
+          r.reason === command.reason,
+      ),
+  )
+})

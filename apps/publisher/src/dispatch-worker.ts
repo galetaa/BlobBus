@@ -1,3 +1,4 @@
+import { finishResume } from './runtime-control.js'
 import { BaseError } from 'viem'
 import { flushBlockReason } from '@blobbus/config/policy-view'
 import { decideWait } from '@blobbus/scheduler'
@@ -50,7 +51,9 @@ export async function dispatchTick(
   const {
     rows: [runtime],
   } = await store.db.query(
-    `SELECT l.active_fee,l.active_tip,l.active_blob_fee,l.active_gas_cap,a.dispatch_paused,f.id AS flush_id,a.runtime_revision=f.expected_revision+1 AS current
+    `SELECT (SELECT r.id FROM publisher.runtime_commands r WHERE r.context_id=a.context_id AND r.action='resume' AND r.finished_at IS NULL AND r.result IS NULL
+       AND r.account_id=$2) AS resume_id,
+       l.active_fee,l.active_tip,l.active_blob_fee,l.active_gas_cap,a.dispatch_paused,f.id AS flush_id,a.runtime_revision=f.expected_revision+1 AS current
      FROM publisher.admission_counters a LEFT JOIN publisher.scheduler_flushes f ON f.context_id=a.context_id AND f.result IS NULL
      LEFT JOIN publisher.active_sender_limits l ON l.context_id=a.context_id AND l.account_id=$2
      WHERE a.context_id=$1`,
@@ -70,6 +73,48 @@ export async function dispatchTick(
             maxGasLimit: BigInt(runtime.active_gas_cap),
           },
         }
+  if (runtime.resume_id) {
+    let failure: string | undefined
+    let pendingNonce: bigint | undefined
+    try {
+      const preflight = await runDecision(store, lease, network, true)
+      if (preflight.state !== 'DISPATCH_PAUSED') failure = preflight.state
+      else {
+        const nonces = await accountNonces(network.rpc, network.payer)
+        failure =
+          (await checkRestoredNonce(
+            store.db,
+            lease,
+            network.payer,
+            nonces.latest,
+          )) ?? undefined
+        if (nonces.pending < nonces.latest)
+          failure ??= 'NONCE_RECONCILIATION_REQUIRED'
+        pendingNonce = nonces.pending
+      }
+    } catch (e) {
+      const code = e instanceof Error ? e.message : ''
+      if (
+        ['LEASE_LOST', 'ATTEMPT_STATE_CHANGED'].includes(code) ||
+        (e instanceof Error &&
+          'code' in e &&
+          typeof e.code === 'string' &&
+          /^[0-9A-Z]{5}$/.test(e.code))
+      )
+        throw e
+      failure = [
+        'DEPLOYMENT_MISMATCH',
+        'SENDER_CONFIGURATION_MISMATCH',
+        'FINALIZED_HISTORY_CONFLICT',
+        'UNEXPECTED_NONCE_CONSUMED',
+        'DOMAIN_MISMATCH',
+      ].includes(code)
+        ? code
+        : 'RESUME_CHECK_FAILED'
+    }
+    await finishResume(store, lease, runtime.resume_id, failure, pendingNonce)
+    return { state: 'RESUME_CHECKED' }
+  }
   const id: string | undefined = runtime.flush_id ?? undefined
   if (!id) return runDecision(store, lease, network, runtime.dispatch_paused)
   let result: FlushResult

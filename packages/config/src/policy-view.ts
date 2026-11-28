@@ -164,12 +164,65 @@ export const policyHistoryPage = z.strictObject({
 })
 
 export const flushRequest = selection
+export const runtimeAction = z.enum(['pause', 'resume'])
+export const runtimeTarget = z.enum(['intake', 'dispatch', 'both'])
+export const runtimeRequest = selection.extend({ target: runtimeTarget })
 export const runtimeView = z.strictObject({
   appId: activePolicyView.shape.appId,
   revision: policyRevision,
   dispatchPaused: z.boolean(),
   intakePaused: z.boolean(),
 })
+export const runtimeDetails = runtimeView.extend({
+  chainId: wei,
+  registry: z.string().regex(/^0x[0-9a-f]{40}$/),
+  queueSize: z.number().int().nonnegative(),
+  signedAttempts: wei,
+  unknownAttempts: wei,
+  halt: z
+    .enum([
+      'FINALIZED_HISTORY_CONFLICT',
+      'UNEXPECTED_NONCE_CONSUMED',
+      'RECONCILE_REQUIRED',
+    ])
+    .nullable(),
+})
+export const runtimeFailure = z.enum([
+  'RUNTIME_CHANGED',
+  'FINALIZED_HISTORY_CONFLICT',
+  'UNEXPECTED_NONCE_CONSUMED',
+  'RECONCILE_REQUIRED',
+  'NONCE_RECONCILIATION_REQUIRED',
+  'SENDER_CONFIGURATION_MISMATCH',
+  'DEPLOYMENT_MISMATCH',
+  'DOMAIN_MISMATCH',
+  'RESUME_CHECK_FAILED',
+])
+const runtimeReceipt = z.strictObject({
+  reason,
+  operationId: z.uuid(),
+  actorId: z.uuid(),
+  appId: activePolicyView.shape.appId,
+  action: runtimeAction,
+  target: runtimeTarget,
+  expectedRevision: policyRevision,
+  statusUrl: z.string(),
+  submittedAt: z.iso.datetime(),
+  requestId: z.string(),
+})
+export const runtimeOperation = z.discriminatedUnion('status', [
+  runtimeReceipt.extend({ status: z.literal('PENDING') }),
+  runtimeReceipt.extend({
+    status: z.literal('SUCCEEDED'),
+    finishedAt: z.iso.datetime(),
+    result: runtimeDetails,
+  }),
+  runtimeReceipt.extend({
+    status: z.literal('FAILED'),
+    finishedAt: z.iso.datetime(),
+    error: runtimeFailure,
+  }),
+])
 const transportBlockReason = z.enum([
   'ESTIMATE_UNAVAILABLE',
   'GAS_CAP',

@@ -1,0 +1,117 @@
+{
+  "source": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+  "applicationRunSha256": "2aa6d493c78677ce95983a80ba65836b3a1c588244c8d60e54ca8b592ad5ef27",
+  "deploymentQualification": {
+    "profile": "local-full",
+    "mode": "local-electra",
+    "chainId": "4311928",
+    "genesisHash": "0x72c3ad2abcc092cb6bf714d1688828649effddaec68e2ab90eec4db4b2a24de1",
+    "registry": "0x94f55bc6b2d6978011078d57c0508d9a3a9b5ca7",
+    "deploymentTx": "0x1ded46690642f08a18dc3ff3fddb3458b1d285f4f2f8e76eda8c1b32b9066015",
+    "deploymentBlock": "3",
+    "deploymentBlockHash": "0x2c9fa246e4d6a02d670a96cde66020e51ac52d433b27fbd3a3f61cfb11116e9e",
+    "runtimeBytecodeHash": "0x42346e9423b5a2d3988043c140c49dd848853b448ea9df8ced3c7ba930dde3bb",
+    "deploymentSha256": "084190d5e747764854636e19c9d531a731038cd29452b457c207b91d40730ead",
+    "applicationSha256": "ee6643e04e75d9e809659ce6f0fdfccf1d09f04578f7cd2c4d915261b73a6f60",
+    "configSha256": "37cc55a2f26c2d3a5949d9e81533d3d1f6d7cbc556ea1d04f2341e1fff70806a",
+    "verifiedExit": 0,
+    "changedRuntimeExit": 6,
+    "changedRuntimeCode": "CHAIN_VERIFICATION_FAILED"
+  },
+  "runtime": {
+    "includedBlock": "15",
+    "paused": {
+      "operationId": "07ba791f-0ae4-4127-a8ae-17ee8707e093",
+      "actorId": "60a9ca62-970c-4b8b-88f7-84bde088f86a",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "action": "pause",
+      "target": "both",
+      "expectedRevision": "2",
+      "statusUrl": "/v1/control/operations/07ba791f-0ae4-4127-a8ae-17ee8707e093",
+      "submittedAt": "2026-11-28T20:41:35.589Z",
+      "finishedAt": "2026-11-28T20:41:35.606Z",
+      "requestId": "282ffc4f-9919-4e3d-a518-62f69d612a54",
+      "status": "SUCCEEDED",
+      "result": {
+        "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+        "revision": "3",
+        "dispatchPaused": true,
+        "intakePaused": true,
+        "chainId": "4311928",
+        "registry": "0x94f55bc6b2d6978011078d57c0508d9a3a9b5ca7",
+        "queueSize": 1,
+        "signedAttempts": "0",
+        "unknownAttempts": "0",
+        "halt": null
+      }
+    },
+    "resumed": {
+      "operationId": "6e8317cd-4e9d-4153-b133-43daf7440141",
+      "actorId": "60a9ca62-970c-4b8b-88f7-84bde088f86a",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "action": "resume",
+      "target": "both",
+      "expectedRevision": "3",
+      "statusUrl": "/v1/control/operations/6e8317cd-4e9d-4153-b133-43daf7440141",
+      "submittedAt": "2026-11-28T20:52:50.995Z",
+      "finishedAt": "2026-11-28T20:52:51.143Z",
+      "requestId": "f21f7d97-b144-48f7-b04d-a25a6da1af04",
+      "status": "SUCCEEDED",
+      "result": {
+        "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+        "revision": "4",
+        "dispatchPaused": false,
+        "intakePaused": false,
+        "chainId": "4311928",
+        "registry": "0x94f55bc6b2d6978011078d57c0508d9a3a9b5ca7",
+        "queueSize": 0,
+        "signedAttempts": "0",
+        "unknownAttempts": "0",
+        "halt": null
+      }
+    }
+  },
+  "occurrence": {
+    "publicationId": "50d43dd8-0724-40cc-b6af-522bf89fe65a",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0x82ddf238a795474f755999a06e63ba7ce743775bd596a0c8702def04e7e4881f",
+    "blockHash": "0xf93fc5bfd8de2332e2ef075ff4a5922e7e8b35453c0ed3e11773d18206f33d2e",
+    "blockNumber": "15",
+    "logIndex": 0,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "publisher": "0x72879f4329fed88bf5ea8e35546ba5bd3fd15e2f",
+    "observedAt": "2026-11-28T20:41:30.910Z",
+    "finalizedAt": "2026-11-28T20:52:48.432Z",
+    "finalityAnchor": {
+      "blockHash": "0x4f564a75ba6af22cdad5d137fe934f39848b1dd3724b39f224f5c023bb5b6d7c",
+      "blockNumber": "64",
+      "sourceId": "local-electra"
+    }
+  },
+  "settlement": {
+    "eventId": "0x175b8d260096329016c58ddc3a1be2792d1edd18514cffdea5e93c238aa4df10",
+    "transactionHash": "0x82ddf238a795474f755999a06e63ba7ce743775bd596a0c8702def04e7e4881f",
+    "familyId": "1e2956c0-5565-4b19-ae4e-b4d32e241b33",
+    "signedFeeCap": "4000000000",
+    "signedTip": "600000000",
+    "signedBlobFeeCap": "700000000",
+    "state": "SETTLED",
+    "resolution": "FINAL_SUCCESS",
+    "budgetWei": "9007199254740993",
+    "reservedWei": "0",
+    "executionWei": "19221877951362",
+    "blobWei": "131072",
+    "finalizedWei": "19221878082434"
+  },
+  "consumer": {
+    "eventId": "0x175b8d260096329016c58ddc3a1be2792d1edd18514cffdea5e93c238aa4df10",
+    "localCommitId": "db20cf67-b1be-4327-abf4-a8d697ea606c",
+    "localCursor": "1",
+    "jobState": "CREATED",
+    "ackState": "ACKNOWLEDGED",
+    "remoteCursor": "1"
+  },
+  "publisherConfigSha256": "6b824b3d7bf394015f7e98c46320a7a4255713ed8e9a61bf62d64d1c070c228d"
+}

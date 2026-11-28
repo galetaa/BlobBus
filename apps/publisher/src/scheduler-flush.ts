@@ -1,10 +1,11 @@
+import { contextRuntime } from './runtime-control.js'
 import { z } from 'zod'
 import type { PoolClient, QueryResultRow } from 'pg'
 import {
+  runtimeView,
   flushOperation,
   flushRequest,
   flushResult,
-  runtimeView,
 } from '@blobbus/config/policy-view'
 import { inTransaction } from '@blobbus/db/transaction'
 import { IntakeError, type AdmissionStore } from './admission.js'
@@ -31,19 +32,7 @@ function operation(appId: string, row: QueryResultRow) {
 }
 
 export async function getRuntime(store: AdmissionStore) {
-  const {
-    rows: [r],
-  } = await store.pool.query(
-    'SELECT runtime_revision,dispatch_paused,paused FROM publisher.admission_counters WHERE context_id=$1',
-    [store.contextId],
-  )
-  if (!r) throw new Error('CONTEXT_MISMATCH')
-  return runtimeView.parse({
-    appId: store.manifest.appId,
-    revision: r.runtime_revision,
-    dispatchPaused: r.dispatch_paused,
-    intakePaused: r.paused,
-  })
+  return runtimeView.strip().parse(await contextRuntime(store))
 }
 
 export async function lookupFlush(

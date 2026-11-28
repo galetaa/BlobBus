@@ -267,6 +267,33 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
       .get().n,
     6,
   )
+  const { rows: publications } = await reader.query(
+    `SELECT p.transport,encode(p.tx_hash,'hex') tx_hash,encode(p.block_hash,'hex') block_hash,
+    b.number,encode(pc.batch_hash,'hex') batch_hash,octet_length(pc.retained_blob) blob_bytes,octet_length(pc.retained_bytes) batch_bytes,
+    pc.verification_evidence proof,(SELECT count(*) FROM reader.event_occurrences o WHERE o.publication_id=p.id) record_count
+    FROM reader.publications p JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
+    JOIN reader.publication_contents pc ON pc.publication_id=p.id WHERE p.context_id=$1 AND b.finalized AND b.canonical
+      AND pc.availability='AVAILABLE' AND pc.structure_status='VALID' ORDER BY b.number,p.log_index`,
+    [ctx],
+  )
+  assert.equal(
+    publications.reduce((n, r) => n + Number(r.record_count), 0),
+    60,
+  )
+  for (const p of publications) {
+    assert.equal(p.transport, 'BLOB')
+    assert.equal(p.blob_bytes, 131072)
+    assert.match(p.proof.commitment, /^0x[0-9a-f]{96}$/)
+    assert.match(p.proof.proof, /^0x[0-9a-f]{96}$/)
+  }
+  const {
+    rows: [anchor],
+  } = await reader.query(
+    "SELECT finalized_number,encode(finalized_hash,'hex') finalized_hash FROM reader.scan_cursors WHERE context_id=$1",
+    [ctx],
+  )
+  for (const p of publications)
+    assert(BigInt(anchor.finalized_number) >= BigInt(p.number))
   const result = {
     genesis: JSON.parse(read(deployment)).genesisHash,
     registry: JSON.parse(read(deployment)).registryAddress,
@@ -279,6 +306,8 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     businessSha256: projectionDigest(jobs),
     recoveredAckDelivery: lost,
     consumerProcessCount: processes,
+    anchor,
+    publications,
     cursors,
     events,
   }

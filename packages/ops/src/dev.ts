@@ -13,6 +13,7 @@ import { storage, verifyRoleFile } from './storage.ts'
 
 const exec = promisify(execFile)
 const producer = resolve(root, 'apps/demo-producer/dist/cli.js')
+const consumer = resolve(root, 'apps/demo-consumer/dist/cli.js')
 const dashboard = resolve(root, 'apps/dashboard/dist/cli.js')
 const action = process.argv.splice(2, 1)[0]
 const host = '127.0.0.1'
@@ -206,6 +207,25 @@ async function launch(loaded: Loaded) {
         ],
         { ...common, BB_EXPECTED_PRODUCER: config.producerDelivery.producer },
       )
+    }
+    if (config.consumer && chain) {
+      const consumerDb = join(runtime, 'consumer.sqlite')
+      await exec(process.execPath, [consumer, 'migrate'], {
+        env: { PATH: process.env.PATH, BB_CONSUMER_SQLITE: consumerDb },
+        timeout: 30000,
+      })
+      await services.worker('demo-consumer', consumer, ['worker'], {
+        ...common,
+        BB_CONSUMER_SQLITE: consumerDb,
+        BB_READER_ORIGIN: chain.readerOrigin,
+        BB_SUBSCRIPTION_ID: config.consumer.subscriptionId,
+        BB_CONSUMER_ID: config.consumer.consumerId,
+        BB_CONSUMER_CAPACITY: String(config.consumer.capacity),
+        BB_CONSUMER_API_KEY_FILE: resolve(
+          directory,
+          config.consumer.credentialFile,
+        ),
+      })
     }
     await services.http('dashboard', dashboard, ['serve-ui'], {
       ...gateway,

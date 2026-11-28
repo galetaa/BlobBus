@@ -112,6 +112,15 @@ test('profile, duplicate fields, unknown fields and incompatible live modes fail
   await save()
   assert.throws(() => load(), /SENDER_REQUIRES_PRIVATE_CHAIN/)
   delete config.publisherSender
+  config.consumer = {
+    subscriptionId: 'bffc8bd7-bb55-4714-8dfb-ad39860f5295',
+    consumerId: 'bffc8bd7-bb55-4714-8dfb-ad39860f5296',
+    credentialFile: 'key',
+    capacity: 1,
+  }
+  await save()
+  assert.throws(() => load(), /CONSUMER_REQUIRES_PRIVATE_READER/)
+  delete config.consumer
   for (const profile of ['course-demo', 'prod-like', 'testnet', 'local-full']) {
     config.profile = profile
     await save()

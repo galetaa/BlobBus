@@ -13,7 +13,12 @@ if (
   throw new Error('Unknown devnet option')
 if (process.argv[2] === '--second-publisher') {
   const second = generatePrivateKey()
-  balance[privateKeyToAccount(second).address] = { balance: '10ETH' }
+  const address = privateKeyToAccount(second).address.toLowerCase()
+  balance[address] = { balance: '10ETH' }
+  writeFileSync(join(directory, 'second-payer.address'), address, {
+    flag: 'wx',
+    mode: 0o600,
+  })
   writeFileSync(join(directory, 'second-payer'), second, {
     flag: 'wx',
     mode: 0o600,

@@ -33,6 +33,39 @@
       "minLength": 1,
       "maxLength": 4096
     },
+    "consumer": {
+      "type": "object",
+      "properties": {
+        "subscriptionId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "consumerId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "credentialFile": {
+          "pattern": "^[^\\x00]+$",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "subscriptionId",
+        "consumerId",
+        "credentialFile",
+        "capacity"
+      ],
+      "additionalProperties": false
+    },
     "publisherSender": {
       "type": "object",
       "properties": {
@@ -211,6 +244,11 @@
           {
             "required": [
               "publisherSender"
+            ]
+          },
+          {
+            "required": [
+              "consumer"
             ]
           }
         ]

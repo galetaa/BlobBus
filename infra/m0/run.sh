@@ -2,12 +2,19 @@
 # Start a fresh, disposable EL/CL network. Keep evidence outside the enclave.
 set -euo pipefail
 cd "$(dirname "$0")"
-run_dir=$(node prepare-devnet.mts)
+if [[ $# == 0 ]]; then
+  run_dir=$(node prepare-devnet.mts)
+elif [[ $# == 1 && $1 == --applications ]]; then
+  run_dir=$(node prepare-devnet.mts --second-publisher)
+else
+  echo "Usage: run.sh [--applications]" >&2
+  exit 2
+fi
 enclave=$(basename "$run_dir" | tr '[:upper:]' '[:lower:]')
 echo "Qualification directory: $run_dir" >&2
 echo "Devnet: $enclave" >&2
 cleanup() {
-  rm -f -- "$run_dir/payer"
+  rm -f -- "$run_dir/payer" "$run_dir/second-payer" "$run_dir/config.yaml"
   kurtosis enclave stop "$enclave" >&2 || true
 }
 trap cleanup EXIT
@@ -31,6 +38,28 @@ if (( n == 90 )); then
   echo "Timed out waiting for an Electra execution payload" >&2
   exit 1
 fi
-node qualify.mts >"$run_dir/result.tmp"
+if [[ ${1:-} == --applications ]]; then
+  export BB_DEVNET_DIR="$run_dir"
+  BB_GENESIS_HASH=$(curl -fsS --max-time 8 -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"eth_getBlockByNumber","params":["0x0",false]}' "$M0_EL" | jq -er '.result.hash')
+  export BB_GENESIS_HASH
+  pnpm --dir ../.. --filter @blobbus/contracts build >&2
+  pnpm --dir ../.. --filter @blobbus/chain... run build >&2
+  node ../../contracts/scripts/deploy.mts >"$run_dir/deployment.json"
+  node ../../contracts/scripts/verify.mts "$run_dir/deployment.json" >&2
+  export BB_DEPLOYMENT_MANIFEST_FILE="$run_dir/deployment.json"
+  BB_DEPLOYMENT_MANIFEST_SHA256=$(sha256sum "$BB_DEPLOYMENT_MANIFEST_FILE" | cut -d ' ' -f 1)
+  export BB_DEPLOYMENT_MANIFEST_SHA256
+  export BB_TEST_LOCAL_PAYER_KEY_FILE="$run_dir/second-payer"
+  BB_TEST_LOCAL_PAYER_ADDRESS=$(<"$run_dir/second-payer.address")
+  export BB_TEST_LOCAL_PAYER_ADDRESS
+  export BB_EL_URL_FILE="$run_dir/el" BB_CL_URL_FILE="$run_dir/cl"
+  printf '%s' "$M0_EL" >"$BB_EL_URL_FILE"
+  printf '%s' "$M0_CL" >"$BB_CL_URL_FILE"
+  export BB_TEST_LOCAL_ELECTRA_RESULT="$run_dir/application.json"
+  node ../../packages/ops/test/qualify-deployment.mjs --applications >"$run_dir/result.tmp"
+  echo "Application evidence: $BB_TEST_LOCAL_ELECTRA_RESULT"
+else
+  node qualify.mts >"$run_dir/result.tmp"
+fi
 mv "$run_dir/result.tmp" "$run_dir/result.json"
 echo "Evidence: $run_dir/result.json"

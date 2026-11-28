@@ -1,3 +1,4 @@
+import { workerLifecycle } from '@blobbus/config/worker-lifecycle'
 import { z } from 'zod'
 import { setTimeout as delay } from 'node:timers/promises'
 import { readApplication, readBounded } from '@blobbus/config/files'
@@ -38,15 +39,13 @@ async function main() {
     .max(500)
     .parse(env('BB_CONSUMER_CAPACITY'))
   const reader = new ReaderClient(
-    secret('BB_READER_ORIGIN_FILE'),
+    process.env.BB_READER_ORIGIN ?? secret('BB_READER_ORIGIN_FILE'),
     secret('BB_CONSUMER_API_KEY_FILE'),
     sub,
   )
   const db = openConsumer(path),
     abort = new AbortController(),
-    stop = () => abort.abort()
-  process.once('SIGTERM', stop)
-  process.once('SIGINT', stop)
+    lifecycle = workerLifecycle(() => abort.abort())
   try {
     const store = new ConsumerStore(db, sub, manifest)
     do {
@@ -59,6 +58,7 @@ async function main() {
           action === 'worker' ? 1000 : 0,
           abort.signal,
         )
+        lifecycle.ready()
         if (out.received || out.recovered.acknowledged || action === 'tick')
           console.log(JSON.stringify(out))
       } catch (error) {
@@ -73,8 +73,7 @@ async function main() {
       }
     } while (action === 'worker' && !abort.signal.aborted)
   } finally {
-    process.removeListener('SIGTERM', stop)
-    process.removeListener('SIGINT', stop)
+    lifecycle.close()
     db.close()
   }
 }

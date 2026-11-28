@@ -130,3 +130,9 @@ BB_ALLOW_LOCAL_HTTP=true pnpm dev -- --profile local-demo --json
 Для проверки отправки из JobDraft на одноразовом стенде M0 используйте второй профинансированный аккаунт из `prepare-devnet.mts --second-publisher`. Вместе с `BB_TEST_LOCAL_PIPELINE=1` задайте `BB_TEST_LOCAL_BROADCAST=1`, `BB_TEST_LOCAL_PAYER_ADDRESS` и `BB_TEST_LOCAL_PAYER_KEY_FILE`. Тест предполагает исходный nonce 0 и общий лимит 0,01 тестового ETH. После приёма события тест перезапускает установку с sender и ждёт чтения канонического вхождения через BFF.
 
 [Результат проверки sender](../evidence/local-sender-electra.json) содержит transactionHash, blockHash и независимо проверенное состояние вхождения на момент чтения.
+
+### Локальное применение в consumer
+
+При работающем независимом reader необязательная секция `consumer` запускает demo-consumer. Укажите UUID уже созданной подписки в `subscriptionId`, постоянный UUID экземпляра в `consumerId`, путь к его отдельному credential в `credentialFile` и число доступных мест в `capacity` от 1 до 500. Создание подписки описано в [инструкции reader](../../apps/reader/README.md). В control для ключа требуются `deliveries:consume` и `payload:read` на эту подписку и приложение. Перед `READY` consumer выполняет успешный цикл опроса reader.
+
+Consumer хранит inbox, бизнес-таблицы, локальный непрерывный cursor и очередь ACK в отдельном файле `apps/consumer.sqlite` каталога установки. Перезапуск сохраняет файл, идентификатор подписки и результат уже зафиксированной обработки. При `BB_TEST_LOCAL_CONSUMER=1` проверка отправки M0 ждёт финализации, сопоставляет локальный commit с квитанцией reader и повторяет проверку после ещё одного перезапуска.

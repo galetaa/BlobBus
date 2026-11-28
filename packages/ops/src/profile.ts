@@ -35,6 +35,14 @@ export const profileSchema = z.strictObject({
   gatewayPort: z.number().int().min(1).max(65535),
   minimumFreeMiB: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   admissionPolicy: path,
+  consumer: z
+    .strictObject({
+      subscriptionId: z.uuid(),
+      consumerId: z.uuid(),
+      credentialFile: path,
+      capacity: z.number().int().min(1).max(500),
+    })
+    .optional(),
   publisherSender: z
     .strictObject({
       payer: z.string().regex(/^0x[0-9a-f]{40}$/),
@@ -79,6 +87,7 @@ export function jsonSchema() {
           anyOf: [
             { required: ['producerDelivery'] },
             { required: ['publisherSender'] },
+            { required: ['consumer'] },
           ],
         },
         then: {
@@ -142,6 +151,8 @@ export function loadProfile(
       throw new Failure(2, 'PRODUCER_DELIVERY_REQUIRES_PRIVATE_CHAIN')
     if (config.publisherSender && mode !== 'local-electra')
       throw new Failure(2, 'SENDER_REQUIRES_PRIVATE_CHAIN')
+    if (config.consumer && mode !== 'local-electra')
+      throw new Failure(2, 'CONSUMER_REQUIRES_PRIVATE_READER')
     return { config, directory: dirname(file) }
   } catch (error) {
     if (error instanceof Failure) throw error

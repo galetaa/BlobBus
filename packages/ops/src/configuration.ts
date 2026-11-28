@@ -113,6 +113,15 @@ export async function validateProfile({ config, directory }: Loaded) {
         }
       : {}),
     version: config.version,
+    ...(config.consumer
+      ? {
+          consumer: {
+            subscriptionId: config.consumer.subscriptionId,
+            consumerId: config.consumer.consumerId,
+            capacity: config.consumer.capacity,
+          },
+        }
+      : {}),
     ...(config.producerDelivery
       ? { outboxProducer: config.producerDelivery.producer }
       : {}),

@@ -12,6 +12,7 @@ import test from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import pg from 'pg'
 import { Buffer } from 'node:buffer'
+import { provisionConsumer, verifyConsumer } from './consumer-qualification.mjs'
 import { formatApiKey } from '../../config/src/api-key.ts'
 import { promisify } from 'node:util'
 import { root } from '../src/profile.ts'
@@ -20,7 +21,7 @@ import { storage } from '../src/storage.ts'
 const exec = promisify(execFile)
 test(
   'local launcher boots the owner and preserves an authenticated SQLite draft across child restarts',
-  { timeout: 300000 },
+  { timeout: process.env.BB_TEST_LOCAL_CONSUMER === '1' ? 1500000 : 300000 },
   async (t) => {
     const base = await mkdtemp(join(tmpdir(), 'bb-ui-'))
     process.env.BB_INFRA_STATE_DIR = base
@@ -30,10 +31,13 @@ test(
       liveProfile || resolve(root, 'infra/profiles/local-demo.json')
     const profile = JSON.parse(await readFile(profileFile))
     // Qualification only uses credentials created for this disposable installation.
+    delete profile.consumer
     delete profile.publisherSender
     delete profile.producerDelivery
     const pipeline = process.env.BB_TEST_LOCAL_PIPELINE === '1'
     const broadcast = process.env.BB_TEST_LOCAL_BROADCAST === '1'
+    const consume = process.env.BB_TEST_LOCAL_CONSUMER === '1'
+    if (consume) assert.ok(broadcast)
     if (broadcast) assert.ok(pipeline)
     if (pipeline) assert.ok(liveProfile)
     const directory = dirname(resolve(profileFile))
@@ -237,6 +241,7 @@ test(
                   ...(profile.publisherSender ? ['publisher-sender'] : []),
                   'demo-producer',
                   ...(pipeline ? ['outbox-dispatch', 'event-signer'] : []),
+                  ...(profile.consumer ? ['demo-consumer'] : []),
                   'dashboard',
                 ]
               : ['demo-producer', 'dashboard'],
@@ -372,9 +377,18 @@ test(
         feesSha256: createHash('sha256').update(raw).digest('hex'),
       }
       await writeFile(profile.publisherSender.feesFile, raw)
+      if (consume)
+        profile.consumer = await provisionConsumer({
+          state,
+          base,
+          profile,
+          appId: application.appId,
+          context: before.readerContextId,
+          ownerId: bootstrap.ownerId,
+        })
       await writeFile(config, JSON.stringify(profile))
     }
-    const after = await start(true)
+    let after = await start(true)
     const restored = await globalThis.fetch(
       origin + '/bff/v1/jobs/drafts/' + receipt.draftId,
       { headers: { cookie } },
@@ -403,7 +417,7 @@ test(
       ])
         assert.deepEqual(current[field], publication.admission[field])
       if (broadcast) {
-        const deadline = Date.now() + 120000
+        const deadline = Date.now() + (consume ? 1200000 : 120000)
         while (Date.now() < deadline) {
           const event = await globalThis.fetch(
             origin + '/bff/v1/events/' + publication.eventId,
@@ -416,7 +430,10 @@ test(
             )
             if (
               detail.verification === 'VALID' &&
-              occurrence?.availability === 'AVAILABLE'
+              occurrence?.availability === 'AVAILABLE' &&
+              (!consume ||
+                (occurrence.chainState === 'FINALIZED' &&
+                  detail.readyForDelivery))
             ) {
               assert.equal(detail.eventId, publication.eventId)
               assert.equal(occurrence.publisher, profile.publisherSender.payer)
@@ -424,13 +441,34 @@ test(
               break
             }
           } else assert.equal(event.status, 404)
-          await delay(400)
+          await delay(consume ? 2500 : 400)
         }
         assert.ok(
           publication.occurrence,
           'Reader did not report an available canonical occurrence',
         )
       }
+    }
+    if (consume) {
+      publication.consumer = await verifyConsumer(
+        state,
+        readerDb,
+        profile.consumer.subscriptionId,
+        publication.eventId,
+        draft.jobId,
+      )
+      await stop()
+      after = await start(true)
+      assert.deepEqual(
+        await verifyConsumer(
+          state,
+          readerDb,
+          profile.consumer.subscriptionId,
+          publication.eventId,
+          draft.jobId,
+        ),
+        publication.consumer,
+      )
     }
     if (liveProfile) {
       assert.equal(before.readerContextId, after.readerContextId)

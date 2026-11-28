@@ -58,3 +58,5 @@ node apps/reader/test/compare-a3.mjs verify "$BB_DEVNET_DIR/a3-report.json"
 ```
 
 Команда capture считывает receipt каждого плательщика из живого EL и сверяет расходы с журналом publisher. Последняя команда проверяет сохранённый отчёт автономно.
+
+Сохранённый прогон от 28 ноября содержит фактические receipts обоих плательщиков, связи для всех 120 включений и результаты consumer. [Отчёт A3](../../infra/evidence/a3-calldata.md)

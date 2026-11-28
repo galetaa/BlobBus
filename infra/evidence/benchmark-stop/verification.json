@@ -1,0 +1,90 @@
+{
+  "requirements": [
+    "REQ-API-024",
+    "REQ-UI-014",
+    "REQ-BENCH-004",
+    "REQ-BENCH-005"
+  ],
+  "tasks": [
+    "BB-052",
+    "BB-063"
+  ],
+  "scope": "LOCAL_SIMULATION runner CLI",
+  "implementationCommit": "1a7f3682a7de8cb9cc83e36bf0edb362eeab28ab",
+  "node": "v22.21.1",
+  "workload": "W1-1",
+  "fee": "medium",
+  "seed": "1",
+  "runDirectory": "run",
+  "stopBoundary": {
+    "phase": "GENERATING",
+    "atMs": 279294,
+    "offered": 276
+  },
+  "stopCommandReply": {
+    "status": "STOPPING",
+    "worker": "LIVE"
+  },
+  "lifecycle": "STOPPED",
+  "completeness": "CENSORED",
+  "afterStopTransactionsByPolicy": {
+    "calldata_immediate_v1": {
+      "INCLUDED": 1,
+      "FINALIZED": 24
+    },
+    "calldata_batched_v1": {
+      "FINALIZED": 4
+    },
+    "blob_full_timeout_v1": {
+      "FINALIZED": 4
+    },
+    "bam_like_v1": {
+      "INCLUDED": 1,
+      "FINALIZED": 16
+    },
+    "auto_current_v1": {
+      "FINALIZED": 4
+    },
+    "edf_drr_auto_v1": {
+      "FINALIZED": 12
+    },
+    "amfs_adapt_v1": {
+      "FINALIZED": 4
+    },
+    "blobbus_v1": {
+      "INCLUDED": 1,
+      "FINALIZED": 14
+    }
+  },
+  "admissionsOrNewPreparationsAfterStop": 0,
+  "cleanReplay": {
+    "source": "SIMULATED_EXOGENOUS",
+    "verified": true,
+    "status": "STOPPED",
+    "resultSha256": "6372669038533ecae028d9b4f80bf33d11937d745e6ff6cf0f60428fc2450434",
+    "offered": 276,
+    "presets": 8
+  },
+  "uninterruptedRegression": {
+    "preflightResultSha256": "c64d250bb718337157e5b5f983f3df2afab565d841035579a78842d04c0ee51b",
+    "fullRunStatus": "COMPLETED",
+    "inputDigest": "b0bc4615f47c1b57d4cb95ab7809b48cf27747f1897a00fdcd0ea539ce8ed17e",
+    "policies": 8,
+    "byteIdenticalJournals": 9,
+    "policySummariesIdentical": true
+  },
+  "qa": {
+    "cleanOfflineInstall": true,
+    "runnerTestsPassed": 35,
+    "trainingAnalysisTestsPassed": 8,
+    "repositoryLint": "PASS",
+    "cases": [
+      "simultaneous stop commands",
+      "stop before first admission with reviewed input",
+      "stop during drain with unresolved financial reservations",
+      "replay rejects altered stop boundary or progress counters",
+      "hard process loss distinguished from graceful stop",
+      "training campaign stops and retains partial seed before explicit retry"
+    ]
+  }
+}

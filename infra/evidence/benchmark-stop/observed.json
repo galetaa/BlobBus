@@ -1,0 +1,104 @@
+{
+  "status": "RUNNING",
+  "worker": "LIVE",
+  "source": "SIMULATED_EXOGENOUS",
+  "progress": {
+    "startedAt": "2026-11-28T13:52:57.927Z",
+    "sampledAt": "2026-11-28T13:52:57.943Z",
+    "elapsedMs": 15,
+    "phase": "GENERATING",
+    "modelTimeMs": 0,
+    "offered": 0,
+    "plannedOffers": null,
+    "policies": [
+      {
+        "journal": "calldata_immediate_v1",
+        "accepted": 0,
+        "refusalAttempts": 0,
+        "dispatched": 0,
+        "included": 0,
+        "finalized": 0,
+        "applied": 0,
+        "unmined": 0,
+        "provisional": 0
+      },
+      {
+        "journal": "calldata_batched_v1",
+        "accepted": 0,
+        "refusalAttempts": 0,
+        "dispatched": 0,
+        "included": 0,
+        "finalized": 0,
+        "applied": 0,
+        "unmined": 0,
+        "provisional": 0
+      },
+      {
+        "journal": "blob_full_timeout_v1",
+        "accepted": 0,
+        "refusalAttempts": 0,
+        "dispatched": 0,
+        "included": 0,
+        "finalized": 0,
+        "applied": 0,
+        "unmined": 0,
+        "provisional": 0
+      },
+      {
+        "journal": "bam_like_v1",
+        "accepted": 0,
+        "refusalAttempts": 0,
+        "dispatched": 0,
+        "included": 0,
+        "finalized": 0,
+        "applied": 0,
+        "unmined": 0,
+        "provisional": 0
+      },
+      {
+        "journal": "auto_current_v1",
+        "accepted": 0,
+        "refusalAttempts": 0,
+        "dispatched": 0,
+        "included": 0,
+        "finalized": 0,
+        "applied": 0,
+        "unmined": 0,
+        "provisional": 0
+      },
+      {
+        "journal": "edf_drr_auto_v1",
+        "accepted": 0,
+        "refusalAttempts": 0,
+        "dispatched": 0,
+        "included": 0,
+        "finalized": 0,
+        "applied": 0,
+        "unmined": 0,
+        "provisional": 0
+      },
+      {
+        "journal": "amfs_adapt_v1",
+        "accepted": 0,
+        "refusalAttempts": 0,
+        "dispatched": 0,
+        "included": 0,
+        "finalized": 0,
+        "applied": 0,
+        "unmined": 0,
+        "provisional": 0
+      },
+      {
+        "journal": "blobbus_v1",
+        "accepted": 0,
+        "refusalAttempts": 0,
+        "dispatched": 0,
+        "included": 0,
+        "finalized": 0,
+        "applied": 0,
+        "unmined": 0,
+        "provisional": 0
+      }
+    ]
+  }
+}

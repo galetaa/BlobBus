@@ -1,0 +1,37 @@
+{
+  "test": "T-NFR-003",
+  "scope": "consumer worker with healthy SQLite and PostgreSQL reader",
+  "chainSource": "retained finalized calldata fixture",
+  "fault": "SIGKILL after reader ACK commit, before local receipt",
+  "entry": "apps/demo-consumer/dist/cli.js worker",
+  "readyMs": 339.40011100000004,
+  "continuedMs": 339.956468,
+  "limitMs": 60000,
+  "eventIds": [
+    "0x0db1504f20162a1ed857726299e9ed24ca0b447cf73695181c3107ddb54e5bbf",
+    "0xe50585aae471cb9ded50486b6d4249e5a9d7b30895b28c0fb0cca2868841a6d0"
+  ],
+  "retainedCommitId": "eb2b1e8b-e113-449f-bc07-ec742334c545",
+  "receipts": [
+    {
+      "deliveryId": "f7ef9999-e8b6-4324-8acb-cfa7e20e9bec",
+      "result": "ACKNOWLEDGED",
+      "sequence": "1"
+    },
+    {
+      "deliveryId": "f7ef9999-e8b6-4324-8acb-cfa7e20e9bec",
+      "result": "ALREADY_ACKNOWLEDGED",
+      "sequence": "1"
+    },
+    {
+      "deliveryId": "c3dca59d-36aa-40f9-8a23-6d695ec6db17",
+      "result": "ACKNOWLEDGED",
+      "sequence": "2"
+    }
+  ],
+  "localJob": "STARTED",
+  "localCursor": "2",
+  "remoteCursor": "2",
+  "jobRows": 1,
+  "sourceCommit": "45f5fdf069a1ddae240361ad0cd8843d2df02dd4"
+}

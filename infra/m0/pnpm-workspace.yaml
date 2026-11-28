@@ -1,0 +1,4 @@
+# The captured qualification has its own dependency graph and evidence lockfile.
+packages: []
+onlyBuiltDependencies:
+  - c-kzg

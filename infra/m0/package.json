@@ -1,0 +1,29 @@
+{
+  "name": "@blobbus/m0-qualification",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.18.3",
+  "scripts": {
+    "qualify": "node qualify.mts",
+    "test": "node --test probe.test.mts",
+    "typecheck": "tsc --noEmit",
+    "prepare-devnet": "node prepare-devnet.mts"
+  },
+  "dependencies": {
+    "c-kzg": "4.1.0",
+    "viem": "2.58.8",
+    "zod": "4.1.13"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "c-kzg"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": "22.21.1"
+  }
+}

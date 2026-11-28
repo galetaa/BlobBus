@@ -1,0 +1,76 @@
+# BlobBus — полное техническое задание для реализации и курсовой
+
+**Версия 1.1.0 · 28 ноября 2026 · Русский язык · Markdown**
+
+Полный инженерный R1 адаптирован к предоставленным критериям курсовой ГУАП. Протокол BB-1, независимый reader, scheduler, восстановление и исследования сохранены. Добавлены полноценный localCRUD, настоящая remote PostgreSQL, расширенный UI, UML и весь процесс подготовки отчёта/защиты. Это спецификация будущей реализации; приложение и учебный отчёт ещё не изготовлены.
+
+## С чего начать
+
+1. [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) — единый документ для последовательного чтения.
+2. [AGENTS.md](AGENTS.md) — инструкция разработчикам и coding agents по всему проекту.
+3. [CHANGELOG.md](CHANGELOG.md) — что изменено при адаптации, какие свойства сохранены.
+4. [Матрица критериев](docs/22_COURSEWORK_ALIGNMENT.md) — 12 критериев, источники и доказательства.
+5. [Отчёт и защита](docs/23_REPORT_AND_DEFENSE.md) — структура из 9 элементов, оформление, инструкция и защита.
+6. [Local CRUD и cloud](docs/24_LOCAL_CRUD_AND_CLOUD.md) — подробные schemas/API/RBAC/transactions/error contracts.
+7. [Общие инварианты](SPEC_BASELINE.md), [план](docs/17_IMPLEMENTATION_PLAN.md), [backlog](docs/18_BACKLOG.md), [трассировка](docs/21_TRACEABILITY.md) — основа реализации.
+
+## Объём комплекта
+
+- 25 глав и 6 приложений, плюс baseline, AGENTS, changelog, manifest и единый файл.
+- 314 нормативных требований: 204 P0 и 110 P1; все 258 исходных сохранены.
+- 137 плановых тестовых/проверочных сценариев; 88 основных задач и 9 отдельных P2.
+- 9 инженерных gates G0–G8 и 6 учебных C0–C5; 14 сквозных acceptance scenarios.
+- 8 benchmark presets, 14 эксплуатационных runbooks, 19 ADR.
+- 4 UML-модели двух типов; 29 evidence IDs и 45 screenshot steps, из них последний относится только к optional AI.
+- 39 групп первичных технических источников и отдельный COURSE-2026 с SHA-256 входного PDF.
+
+Все программные тесты и учебные доказательства имеют начальный статус NOT_RUN/PLANNED. Mermaid source и планы screenshots не выдаются за готовый UI. Полный DOCX/PDF отчёт создаётся после реализации по главе 23. Инженерный R1, готовность к защите, загрузка отчёта и фактическая защита имеют отдельные статусы.
+
+## Основные принятые решения
+
+JobDraft хранится в SQLite producer. До публикации возможен полный CRUD; publish атомарно создаёт immutable outbox и business snapshot. Remote Supabase PostgreSQL хранит workspace, profiles, views и notes за BFF/TLS/RLS; изменения проверяются на двух устройствах. Cloud не является источником canonicality. Сохраняется owner-created account flow. Необязательный обученный AI analyst остаётся P2; EWMA не объявляется обученной моделью.
+
+BB-1 сохраняет EIP-712/EOA ECDSA, общий canonical ABI, один registry, один appId на batch и один blob на tx. Consumer применяет finalized+available+valid+authorized+contiguous события с атомарной inbox/business/cursor transaction. Версии зависимостей, сеть и addresses квалифицируются M0. ТЗ не содержит фиктивных deployments, доказанной заранее экономии или полученной оценки.
+
+## Главы
+
+| Файл | Содержание |
+|---|---|
+| [00_SCOPE.md](docs/00_SCOPE.md) | 00. Назначение, границы и критерий результата |
+| [01_REQUIREMENTS.md](docs/01_REQUIREMENTS.md) | 01. Каталог требований и правила чтения |
+| [02_ARCHITECTURE.md](docs/02_ARCHITECTURE.md) | 02. Архитектура и границы компонентов |
+| [03_PROTOCOL.md](docs/03_PROTOCOL.md) | 03. Прикладной протокол BB-1 |
+| [04_SMART_CONTRACTS.md](docs/04_SMART_CONTRACTS.md) | 04. Контракт регистрации и интеграция с Ethereum |
+| [05_SCHEDULER.md](docs/05_SCHEDULER.md) | 05. Scheduler: точный алгоритм и экономическая модель |
+| [06_DELIVERY_AND_RECOVERY.md](docs/06_DELIVERY_AND_RECOVERY.md) | 06. Доставка, повторы, восстановление и полнота |
+| [07_DATA_MODEL.md](docs/07_DATA_MODEL.md) | 07. Модель данных, транзакции и миграции |
+| [08_API.md](docs/08_API.md) | 08. HTTP API, DTO, ошибки и административные операции |
+| [09_SERVICES_AND_SDK.md](docs/09_SERVICES_AND_SDK.md) | 09. Сервисы, worker interfaces и SDK |
+| [10_SECURITY.md](docs/10_SECURITY.md) | 10. Безопасность и модель доверия |
+| [11_UI.md](docs/11_UI.md) | 11. Интерфейс управления и исследования |
+| [12_TEST_STRATEGY.md](docs/12_TEST_STRATEGY.md) | 12. Стратегия тестирования и проверка надежности |
+| [13_BENCHMARKS.md](docs/13_BENCHMARKS.md) | 13. Исследовательские эксперименты и воспроизводимость |
+| [14_DEVOPS.md](docs/14_DEVOPS.md) | 14. Разработка, окружения, выпуск и эксплуатация |
+| [15_RUNBOOKS.md](docs/15_RUNBOOKS.md) | 15. Runbooks: диагностика и восстановление |
+| [16_ACCEPTANCE.md](docs/16_ACCEPTANCE.md) | 16. Приемка, доказательства готовности и выпуск |
+| [17_IMPLEMENTATION_PLAN.md](docs/17_IMPLEMENTATION_PLAN.md) | 17. Процесс разработки от подготовки до передачи |
+| [18_BACKLOG.md](docs/18_BACKLOG.md) | 18. Декомпозиция на задачи реализации |
+| [19_ADR.md](docs/19_ADR.md) | 19. Реестр архитектурных решений |
+| [20_SOURCES.md](docs/20_SOURCES.md) | 20. Источники, заимствования и границы утверждений |
+| [21_TRACEABILITY.md](docs/21_TRACEABILITY.md) | 21. Матрица трассируемости |
+| [22_COURSEWORK_ALIGNMENT.md](docs/22_COURSEWORK_ALIGNMENT.md) | 22. Адаптация к критериям курсовой работы ГУАП |
+| [23_REPORT_AND_DEFENSE.md](docs/23_REPORT_AND_DEFENSE.md) | 23. Пояснительная записка, материалы и проведение защиты |
+| [24_LOCAL_CRUD_AND_CLOUD.md](docs/24_LOCAL_CRUD_AND_CLOUD.md) | 24. Прикладной контур: задания, локальный CRUD и облачное рабочее пространство |
+
+## Приложения
+
+- [A_GLOSSARY.md](appendices/A_GLOSSARY.md) — Приложение A. Термины и инварианты
+- [B_CONFIGURATION.md](appendices/B_CONFIGURATION.md) — Приложение B. Словарь конфигурации и исходные значения
+- [C_REFERENCE_VECTORS.md](appendices/C_REFERENCE_VECTORS.md) — Приложение C. Reference vectors для BB-1
+- [D_DOCUMENT_QA.md](appendices/D_DOCUMENT_QA.md) — Приложение D. Проверка комплекта ТЗ
+- [E_UML_MODELS.md](appendices/E_UML_MODELS.md) — Приложение E. UML-модели прикладного контура
+- [F_COURSEWORK_EVIDENCE.md](appendices/F_COURSEWORK_EVIDENCE.md) — Приложение F. Доказательства выполнения курсовой и рабочие чек-листы
+
+## Целостность и обновление
+
+[MANIFEST.md](MANIFEST.md) содержит SHA-256 всех других Markdown-файлов. Распаковать архив целиком: ссылки относительные. Канонические источники — SPEC_BASELINE, docs, appendices и AGENTS; FULL является снимком. После изменений пересобрать каталог, трассировку, общий файл и manifest. Исходные подписи и fixtures не перегенерировать ради оформления. Блоки SQL/TypeScript/CLI в тексте описывают контракты будущего кода; monorepo приложения не включён в архив.

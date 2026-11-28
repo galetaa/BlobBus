@@ -1,0 +1,77 @@
+{
+  "scope": "local transport inclusion and independent byte retrieval",
+  "rpcMethodsVerified": [
+    "eth_chainId",
+    "eth_sendRawTransaction",
+    "eth_getTransactionReceipt",
+    "eth_getTransactionByHash",
+    "eth_getBlockByNumber",
+    "eth_getBlockByHash"
+  ],
+  "ticket": "BB-001",
+  "observedAt": "2026-11-28T04:48:53.830Z",
+  "inputsSha256": {
+    "devnet.yaml": "1d0e14c912f6adfc55ea4350d1c6086c4c4697d2a162e73653a72ddcda37fab6",
+    "pnpm-lock.yaml": "12d47e47612da62ad1f45c6f3b93d84263444160a6d96727f3cf65b1c09ffe6d",
+    "qualify.mts": "f0815f5962f409608b83c7a3194c9ac10ab3942fae13f4d8c77814d827119141",
+    "probe.mts": "04a73d762a737286e758db50f9358596212e9de8afb27185443fe0ccefc26216",
+    "prepare-devnet.mts": "47d0382f5cdd093d9d80d49710cd6024a7f56b7d8647555a3c8280d281134dc0",
+    "run.sh": "f2d13a1b809165ac28d92ddaaea6e81a1cebc0336cdffa465fd5aeae8faaa299"
+  },
+  "chainId": "4311928",
+  "genesisHash": "0x522c6a41ec9c629bd7d4a52ea1de324f3ed689c019890e6105800448580777f6",
+  "consensusGenesis": {
+    "genesis_time": "1795841315",
+    "genesis_validators_root": "0xd61ea484febacfae5298d52a2b581f3e305a51f3112a9241b968dccf019f7b11"
+  },
+  "activeFork": "electra",
+  "forkSchedule": {
+    "ALTAIR_FORK_EPOCH": "0",
+    "BELLATRIX_FORK_EPOCH": "0",
+    "CAPELLA_FORK_EPOCH": "0",
+    "DENEB_FORK_EPOCH": "0",
+    "ELECTRA_FORK_EPOCH": "0",
+    "FULU_FORK_EPOCH": "18446744073709551615"
+  },
+  "executionClient": "Geth/v1.16.4-stable-41714b49/linux-amd64/go1.24.7",
+  "consensusClient": "Lighthouse/v7.1.0-cfb1f73/x86_64-linux",
+  "node": "v22.21.1",
+  "architecture": "x64",
+  "viem": "2.58.8",
+  "kzg": "4.1.0",
+  "setupSha256": "d39b9f2d047cc9dca2de58f264b6a09448ccd34db967881a6713eacacf0f26b7",
+  "wrapper": "EIP-4844 v0",
+  "retrievalPath": "/eth/v1/beacon/blob_sidecars/{slot}",
+  "transactions": [
+    {
+      "hash": "0xc53824af2b52de0b11ccf26e42e8e3e71dea850d7463223033d98305c18ab492",
+      "type": "eip1559",
+      "blockHash": "0x46d6984d6dc5a8385acb562d034faadae2d3d840fa1973e6f79e50ad64be9ba9",
+      "blockNumber": "2",
+      "receiptStatus": "success",
+      "input": "0x426c6f624275732042422d303031207472616e73706f72742070726f6265207631",
+      "gasUsed": "22320",
+      "effectiveGasPrice": "766625000"
+    },
+    {
+      "hash": "0x146fcfa70f06dacbcf8e528f67de9abacf3f387cb7daecbeb749cb245c429288",
+      "type": "eip4844",
+      "blockHash": "0x3146eeada3f207fa433bdca073baf495c3b568a49c4295eb91ba053130542ee8",
+      "blockNumber": "3",
+      "receiptStatus": "success",
+      "input": "0x42422d303031",
+      "gasUsed": "21240",
+      "effectiveGasPrice": "671064004",
+      "blobGasUsed": "131072",
+      "blobGasPrice": "1",
+      "retrieval": {
+        "slot": "3",
+        "versionedHash": "0x01d246e58d9b203421db7c08fa022fe61648f749430168c8246d87f7827c546f",
+        "commitment": "0x81587d7e0e5cc7bc55b466ffc12b949a6d28e7cca7a23151d558e44516590a37643ce24425ed716d716f166871554152",
+        "proof": "0xac31e7fc36884d6074ef49d6af56d247bbc91742170afdcc31a68adc5198f6b6bed72b6626b357df0647b030dbdf5e76",
+        "blobSha256": "0ac917524a43d396c3351563d0a1e1df6c53b9a94af231b43fbcfbc28d362da8",
+        "bytes": 131072
+      }
+    }
+  ]
+}

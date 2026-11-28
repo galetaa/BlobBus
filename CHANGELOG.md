@@ -1,0 +1,33 @@
+# История изменений BlobBus ТЗ
+
+## 1.1.0 — 28 ноября 2026
+
+**Цель редакции:** адаптировать полное техническое задание к предоставленным критериям курсовой ГУАП и подготовить самостоятельные инструкции разработчикам. Это редакция спецификации, не релиз работающего приложения.
+
+### Сохранённый объём
+
+Сохранены все258 исходных требований P0/P1 и их приоритеты, все101 исходных тестовых сценариев, задачиBB-001–070, engineering gates G0–G8, восемь benchmark presets, полный scheduler/checkpoints/recovery и security/DevOps. Protocol BB-1, EIP-712 domain/types, ABI, лимиты и reference vectors не изменены; протокольная версия остаётся1. Отсутствует обещание готовности полного проекта к1декабря или заранее полученных баллов.
+
+### Добавленные требования и проектирование
+
+- Local SQLite JobDraft: настоящий UI CRUD, физический DELETE неопубликованного черновика, revision/idempotency/quota, уникальность в управляемом local catalog, атомарный publish в business/outbox/lane/receipt.
+- Гранулярные jobGrants для local users и полный owner-provisioned account lifecycle в интерфейсе/инструкции.
+- Реальная remote Supabase PostgreSQL: workspace/membership/profile/shared views/event notes, server BFF/TLS/RLS, context isolation, sanitized receipts, CAS и наблюдение изменений со второго устройства.
+- Cloud provisioning/backup/restore/outage, отдельные server roles, безопасное поведение при неизвестном commit. Cloud не становится источником истины для chain state.
+- Расширенный UI с Jobs/Workspace/Users при сохранении исходных разделов и полноценного Benchmark Lab; design tokens и responsive evidence.
+- Две группы новых функциональных требованийAPP/CLOUD и20учебных требованийCOURSE; отдельные проверки APP/CLOUD/COURSE и задачиBB-071–088.
+- Главы22–24:12критериев с точными страницамиPDF, весь процесс отчёта/защиты и прикладной local/cloud контракт.
+- Формальные UML class/sequence в приложенииE; реестр evidence/45screenshot steps вF. Это проектные диаграммы и план будущих доказательств, не фотографии уже работающей системы.
+- Точные правила официального титула, девяти элементов отчёта, автоматического содержания, Times New Roman/полей/подписей/источников, code appendix и live demo.
+- Самостоятельный AGENTS.md для всего жизненного цикла, включён также в корень архива.
+- Необязательный P2 AI analyst вынесен вBB-209; EWMA/EDF/DRR не переименованы в обученныйAI.
+
+### Согласование существующих глав
+
+Изменены scope/baseline/architecture/data/API/services/security/UI/DevOps/runbooks/acceptance/plan/backlog/ADR/sources/configuration. Убрано ограничение «ровно три» как верхний предел UI; факт регистрации у owner отделён от отсутствующего public signup. Дополнены user DTO/grants и traceability; локальная и облачная БД имеют отдельные roles/migrations/receipts. Engineering G0–G8 сохранены; C0–C5 описывают учебную подготовку и фактическую сдачу отдельно.
+
+При выпуске v1.1 пересобраны README, каталог01, матрица21, единый BlobBus_TZ_FULL.md, отчёт проверкиD и MANIFEST. Их числа получены проверкой исходных деклараций, не ручной оценкой. Архив не включает фиктивный исходный код приложения, filled report, deployed адреса, успешные test runs, screenshots или grade.
+
+## 1.0.0 — 28 ноября 2026
+
+Первое полное инженерное ТЗ выбранной концепции BlobBus:22главы, четыре приложения,258нормативных требований,101сценарий тестирования,70основных задач и8P2направлений. Точное состояние предыдущей редакции сохранено отдельно; v1.1 расширяет его под учебные критерии.

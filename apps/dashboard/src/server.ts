@@ -1,3 +1,5 @@
+import { CloudMembers, newMember } from './cloud-members.js'
+import { WorkspaceCloud, profilePatch, CloudRevisionConflict } from './cloud.js'
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
@@ -67,6 +69,8 @@ export function dashboardServer(
   users: OwnerUsers,
   local = false,
   reader?: ReaderEventClient,
+  cloud?: WorkspaceCloud,
+  members?: CloudMembers,
 ) {
   const profile = browserOrigin(origin, local)
   const api = Fastify({
@@ -129,6 +133,8 @@ export function dashboardServer(
     ) {
       status = e.status
       code = e.code
+      if (e instanceof CloudRevisionConflict)
+        details = { currentRevision: e.currentRevision }
       if (e instanceof JobRequestError) details = e.details ?? {}
     } else if (e instanceof z.ZodError) {
       status = 400
@@ -213,6 +219,73 @@ export function dashboardServer(
     z.strictObject({ id: z.uuid() }).parse(r.params).id
   const key = (r: FastifyRequest) =>
     z.uuid().parse(header(r, 'idempotency-key'))
+  const workspace = (r: FastifyRequest) =>
+    z.strictObject({ workspaceId: z.uuid() }).parse(r.params).workspaceId
+  const workspaceStore = () => {
+    if (!cloud) throw new AuthError(503, 'CLOUD_DISABLED')
+    return cloud
+  }
+  api.get('/bff/v1/cloud-health', async (r) => {
+    empty.parse(r.query)
+    const identity = await auth.session(token(r))
+    if (!cloud) return { state: 'DISABLED', requestId: r.id }
+    try {
+      await cloud.health(identity)
+      return { state: 'AVAILABLE', requestId: r.id }
+    } catch {
+      return { state: 'UNAVAILABLE', requestId: r.id }
+    }
+  })
+  api.get('/bff/v1/workspaces', async (r) => {
+    empty.parse(r.query)
+    const identity = await auth.session(token(r))
+    return { ...(await workspaceStore().workspaces(identity)), requestId: r.id }
+  })
+  api.get('/bff/v1/workspaces/:workspaceId/profile', async (r) => {
+    empty.parse(r.query)
+    const identity = await auth.session(token(r))
+    return {
+      ...(await workspaceStore().profile(identity, workspace(r))),
+      requestId: r.id,
+    }
+  })
+  api.patch('/bff/v1/workspaces/:workspaceId/profile', async (r) => {
+    empty.parse(r.query)
+    const identity = await auth.session(token(r), csrf(r))
+    return {
+      ...(await workspaceStore().updateProfile(
+        identity,
+        workspace(r),
+        key(r),
+        profilePatch.parse(r.body),
+      )),
+      requestId: r.id,
+    }
+  })
+  api.post('/bff/v1/workspaces/:workspaceId/memberships', async (r) => {
+    empty.parse(r.query)
+    const actor = await auth.session(token(r), csrf(r))
+    if (actor.role !== 'owner') throw new AuthError(403, 'SCOPE_DENIED')
+    workspaceStore()
+    if (!members) throw new AuthError(403, 'SCOPE_DENIED')
+    return {
+      ...(await members.add(
+        actor,
+        workspace(r),
+        key(r),
+        newMember.parse(r.body),
+      )),
+      requestId: r.id,
+    }
+  })
+  api.get('/bff/v1/cloud-operations/:id', async (r) => {
+    empty.parse(r.query)
+    const identity = await auth.session(token(r))
+    return {
+      ...(await workspaceStore().operation(identity, id(r))),
+      requestId: r.id,
+    }
+  })
   api.get('/bff/v1/jobs/catalog', async (r) => {
     empty.parse(r.query)
     const identity = await auth.session(token(r)),

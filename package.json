@@ -15,7 +15,10 @@
     "protocol:vectors": "pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors",
     "test:integration": "pnpm -r --if-present run test:integration",
     "test:e2e": "pnpm --filter @blobbus/dashboard test:e2e",
-    "test:archive": "pnpm --filter @blobbus/archive build && pnpm --filter @blobbus/db build && node packages/archive/test/with-minio.mjs bash packages/db/test/postgres.sh ../archive/test/minio.test.mjs ../archive/test/queue.mjs"
+    "test:archive": "pnpm --filter @blobbus/archive build && pnpm --filter @blobbus/db build && node packages/archive/test/with-minio.mjs bash packages/db/test/postgres.sh ../archive/test/minio.test.mjs ../archive/test/queue.mjs",
+    "cloud:provision": "pnpm --filter @blobbus/dashboard bff cloud-provision",
+    "db:migrate:cloud": "pnpm --filter @blobbus/db migrate:cloud",
+    "test:cloud": "pnpm --filter @blobbus/db test:cloud && pnpm --filter @blobbus/dashboard test:cloud"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

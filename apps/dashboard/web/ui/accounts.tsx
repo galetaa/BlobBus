@@ -1,3 +1,4 @@
+import { CloudProfile, ProvisionMember } from './cloud-profile'
 import { useState } from 'react'
 import { z } from 'zod'
 import {
@@ -135,6 +136,7 @@ export function Profile({ s, exit }: { s: Session; exit: () => void }) {
           <button disabled={w.busy}>Сменить пароль</button>
         </form>
       </section>
+      <CloudProfile session={s} />
     </>
   )
 }
@@ -405,6 +407,9 @@ function AccountForm({
           </button>
         </div>
       </form>
+      {initial?.status === 'ACTIVE' && (
+        <ProvisionMember session={s} userId={initial.id} />
+      )}
     </>
   )
 }

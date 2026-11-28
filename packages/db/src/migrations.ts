@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import type { Pool, PoolClient } from 'pg'
 
 const versions = {
+  bb_cloud: ['cloud/001_workspace.sql'],
   publisher: [
     'common/001_types.sql',
     'common/002_events.sql',
@@ -36,6 +37,7 @@ const versions = {
     'control/006_dashboard_auth.sql',
     'control/007_owner_users.sql',
     'control/008_checkpoint_grants.sql',
+    'control/009_cloud_provisioning.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions
@@ -94,7 +96,11 @@ export async function migrateStore(
   let discard = false
   try {
     await client.query('BEGIN')
-    await client.query('SET LOCAL ROLE bb_migrator')
+    await client.query(
+      store === 'bb_cloud'
+        ? 'SET LOCAL ROLE bb_cloud_migrator'
+        : 'SET LOCAL ROLE bb_migrator',
+    )
     await client.query(
       'SELECT pg_advisory_xact_lock(hashtext(current_database()),hashtext($1))',
       ['blobbus/' + store],

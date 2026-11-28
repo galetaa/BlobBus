@@ -23,13 +23,19 @@
     "./api-grant": {
       "types": "./dist/api-grant.d.ts",
       "import": "./dist/api-grant.js"
+    },
+    "./cloud": {
+      "types": "./dist/cloud.d.ts",
+      "import": "./dist/cloud.js"
     }
   },
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b",
     "migrate": "node dist/cli.js",
-    "test:integration": "pnpm run build && bash test/postgres.sh"
+    "test:integration": "pnpm run build && bash test/postgres.sh",
+    "migrate:cloud": "pnpm run build && node dist/cloud-migrate.js",
+    "test:cloud": "pnpm run build && BB_TEST_CLOUD_TLS=1 bash test/postgres.sh test/cloud-rls.mjs"
   },
   "dependencies": {
     "pg": "8.16.3",

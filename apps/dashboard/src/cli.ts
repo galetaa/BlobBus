@@ -1,3 +1,6 @@
+import { CloudMembers } from './cloud-members.js'
+import { WorkspaceCloud } from './cloud.js'
+import { cloudPool } from '@blobbus/db/cloud'
 import { once } from 'node:events'
 import { z } from 'zod'
 import pg from 'pg'
@@ -48,6 +51,63 @@ async function main() {
       )
       return
     }
+    const enabled =
+      z.enum(['true', 'false']).parse(process.env.CLOUD_ENABLED ?? 'false') ===
+      'true'
+    const installation = enabled
+      ? {
+          id: z.uuid().parse(env('CLOUD_INSTALLATION_ID')),
+          appIds: [auth.manifest.appId],
+          moderationWorkspaceIds: z
+            .array(z.uuid())
+            .max(100)
+            .parse(
+              process.env.CLOUD_MODERATION_WORKSPACES_FILE
+                ? parseExactJson(
+                    readBounded(
+                      process.env.CLOUD_MODERATION_WORKSPACES_FILE,
+                      8192,
+                    ),
+                    8192,
+                  )
+                : [],
+            ),
+        }
+      : undefined
+    if (action === 'cloud-provision') {
+      if (!installation) throw new Error('CLOUD_DISABLED')
+      const identity = await auth.session(
+        file('CLOUD_OWNER_SESSION_FILE'),
+        file('CLOUD_OWNER_CSRF_FILE'),
+      )
+      const provision = cloudPool('provision')
+      try {
+        const { bootstrapWorkspace } = await import('./cloud-bootstrap.js')
+        console.log(
+          JSON.stringify(
+            await bootstrapWorkspace(
+              provision,
+              installation,
+              identity,
+              parseExactJson(
+                readBounded(env('CLOUD_WORKSPACE_COMMAND_FILE'), 8192),
+                8192,
+              ),
+              Buffer.from(
+                z
+                  .string()
+                  .regex(/^[0-9a-f]{64}$/)
+                  .parse(file('BB_CONTROL_DIGEST_KEY_FILE')),
+                'hex',
+              ),
+            ),
+          ),
+        )
+      } finally {
+        await provision.end()
+      }
+      return
+    }
     if (action !== 'serve' && action !== 'serve-ui')
       throw new Error('INVALID_COMMAND')
     const origin = env('BB_PUBLIC_ORIGIN'),
@@ -76,6 +136,22 @@ async function main() {
           auth.manifest,
         )
       : undefined
+    const remote = installation
+      ? new WorkspaceCloud(
+          cloudPool('runtime'),
+          installation,
+          Buffer.from(receiptKey, 'hex'),
+        )
+      : undefined
+    const members =
+      installation && installation.moderationWorkspaceIds.length
+        ? new CloudMembers(
+            pool,
+            cloudPool('provision'),
+            installation,
+            Buffer.from(receiptKey, 'hex'),
+          )
+        : undefined
     const api = dashboardServer(
       auth,
       new JobDraftClient(env('BB_JOB_ORIGIN'), file('BB_JOB_SERVICE_KEY_FILE')),
@@ -83,7 +159,11 @@ async function main() {
       users,
       local,
       reader,
+      remote,
+      members,
     )
+    if (members) api.addHook('onClose', async () => members.remote.end())
+    if (remote) api.addHook('onClose', async () => remote.db.end())
     if (action === 'serve-ui')
       await (
         await import('./web.js')

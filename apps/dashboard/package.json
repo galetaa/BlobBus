@@ -8,7 +8,8 @@
     "typecheck": "tsc -b && tsc --noEmit -p web",
     "bff": "node dist/cli.js",
     "test:integration": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/auth.test.mjs",
-    "test:e2e": "pnpm run build && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/browser.test.mjs"
+    "test:e2e": "pnpm run build && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/browser.test.mjs && BB_TEST_CLOUD_BROWSER=1 bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs",
+    "test:cloud": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs"
   },
   "dependencies": {
     "@blobbus/config": "workspace:*",

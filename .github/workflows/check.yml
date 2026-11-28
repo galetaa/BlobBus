@@ -23,6 +23,7 @@ jobs:
       - run: pnpm test:unit
       - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
         run: pnpm test:integration
+      - run: pnpm test:cloud
       - name: Qualify S3 conditional writes, recovery and retention on local MinIO
         env:
           BB_MINIO_BIN: ${{ runner.temp }}/archive-bin/minio

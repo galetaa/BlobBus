@@ -63,3 +63,14 @@ node apps/dashboard/test/compare-job.mjs verify "$BB_DEVNET_DIR/job-proof.json"
 ```
 
 Для сохранённого JSON команда `verify` выполняет сравнение без подключения к сети. Кнопка «Открыть событие в reader» требует `events:read`. Ответ API с метаданными содержит хеши payload и подписи. Чтение точных bytes через API reader требует дополнительного `payload:read`.
+
+## Рабочие пространства и профиль
+
+Для новой облачной БД администратор применяет [cloud-roles.sql](../../infra/postgres/cloud-roles.sql) и назначает трём отдельным login членство соответственно в bb_cloud_migrator, bb_cloud_provision и bb_cloud_app. Выберите закрытую схему bb_cloud и исключите её из exposed schemas провайдера. DSN миграций доступен только команде развёртывания. Файлы подключения содержат PostgreSQL URI без query-параметров. TLS проверяет CA и имя узла. Доступны CLOUD_DATABASE_URL_FILE, CLOUD_PROVISION_DATABASE_URL_FILE, CLOUD_MIGRATION_DATABASE_URL_FILE и CLOUD_TLS_CA_FILE.
+
+1. Выполните `pnpm db:migrate:cloud` с migration credential. Примените обычную миграцию control 009 к локальной БД BFF.
+2. Укажите в серверной конфигурации `CLOUD_ENABLED=true`, закреплённый UUID `CLOUD_INSTALLATION_ID` и `CLOUD_MODERATION_WORKSPACES_FILE` с JSON-массивом разрешённых для администрирования UUID. Пустой список оставляет доступ к членству только для чтения. Профили установки загружают appId из закреплённого application manifest.
+3. Для первоначального создания пространства запустите `pnpm cloud:provision` после сборки dashboard. Укажите пути CLOUD_OWNER_SESSION_FILE и CLOUD_OWNER_CSRF_FILE к данным действующей серверной сессии локального владельца и CLOUD_WORKSPACE_COMMAND_FILE к JSON с workspaceId, name, idempotencyKey (UUID). Повтор той же команды возвращает исходную квитанцию. Эта команда использует provisioning pool.
+4. В «Пользователи» откройте активную учётную запись, выберите пространство, укажите причину и нажмите «Предоставить доступ». В профиле пользователь может прочитать и изменить своё отображаемое имя, язык и часовой пояс. При конфликте формой сохраняется введённое значение и показывается более свежая версия для сравнения.
+
+`pnpm test:cloud` проверяет миграции PostgreSQL, TLS, изоляцию строк, профиль через BFF и повтор предоставления членства. `pnpm test:e2e` включает параллельные браузерные сессии, потерю HTTP-ответа после сохранения и конфликт revision. Эти проверки используют временные локальные БД. Для учебной приёмки требуется отдельное измерение на удалённом PostgreSQL с двух устройств.

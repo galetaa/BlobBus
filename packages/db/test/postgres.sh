@@ -10,8 +10,11 @@ cleanup() {
 }
 trap cleanup EXIT
 "$bin/initdb" -D "$run_dir/data" -U bb_test_admin --no-locale --encoding=UTF8 --auth-local=trust --auth-host=scram-sha-256 >/dev/null
-"$bin/pg_ctl" -D "$run_dir/data" -l "$run_dir/postgres.log" -o "-k $run_dir -c listen_addresses='' -c unix_socket_permissions=0700" -w start >/dev/null
-export PGHOST="$run_dir" PGDATABASE=postgres PGUSER=bb_test_admin PGPORT=5432
+listen_addresses=''
+export PGPORT=5432
+if [[ ${BB_TEST_CLOUD_TLS:-0} == 1 ]]; then source test/cloud-tls.sh; fi
+"$bin/pg_ctl" -D "$run_dir/data" -l "$run_dir/postgres.log" -o "-k $run_dir -p $PGPORT -c listen_addresses=$listen_addresses -c unix_socket_permissions=0700" -w start >/dev/null
+export PGHOST="$run_dir" PGDATABASE=postgres PGUSER=bb_test_admin
 psql -Xq -v ON_ERROR_STOP=1 -f ../../infra/postgres/bootstrap.sql
 psql -Xq -v ON_ERROR_STOP=1 <<'SQL'
 CREATE ROLE bb_test_migrator LOGIN IN ROLE bb_migrator;

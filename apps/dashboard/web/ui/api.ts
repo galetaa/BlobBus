@@ -70,6 +70,11 @@ export const receipt = z.object({
 })
 export const empty = z.unknown()
 const messages: Record<string, string> = {
+  CLOUD_DISABLED: 'Облачные функции отключены в этой установке.',
+  CLOUD_UNAVAILABLE:
+    'Связь с облачной базой прервана. Сохранение не подтверждено.',
+  WORKSPACE_NOT_FOUND: 'Рабочее пространство недоступно.',
+  PROFILE_NOT_FOUND: 'Профиль ещё не создан в рабочем пространстве.',
   CHECKPOINT_NOT_FOUND:
     'Reader ещё не обнаружил эту контрольную точку в доступном контексте.',
   READER_EVENT_NOT_FOUND:

@@ -17,6 +17,7 @@ const wei = z
   .regex(/^(0|[1-9][0-9]*)$/)
   .transform(BigInt)
 const envelope = z.object({
+  mode: z.literal('training-grid').optional(),
   scenario: key,
   seed: nat,
   fee: key,
@@ -232,7 +233,7 @@ export async function verifyCore(dir: string) {
       String(m.seed),
       m.content,
       m.fee,
-      m.presets.length === 1 ? m.presets[0]! : 'paired',
+      m.mode ?? (m.presets.length === 1 ? m.presets[0]! : 'paired'),
       target,
     ])
     check(
@@ -256,7 +257,7 @@ export async function verifyCore(dir: string) {
       )
     for (const r of replay.results) {
       const a = await auditLedger(
-        join(dir, r.preset + '.jsonl.gz'),
+        join(dir, (r.configuration?.journal ?? r.preset) + '.jsonl.gz'),
         trace,
         plan,
         model,
@@ -274,7 +275,8 @@ export async function verifyCore(dir: string) {
       verified: true,
       resultSha256: replay.resultSha256,
       offered: replay.offered,
-      presets: replay.results.length,
+      presets: m.presets.length,
+      ...(m.mode && { configurations: replay.results.length }),
     }
   } finally {
     await rm(work, { recursive: true, force: true })

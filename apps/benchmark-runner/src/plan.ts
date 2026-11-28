@@ -149,18 +149,22 @@ export function study() {
                 }
     }
   }
-  function* trainingGrid() {
+  function configurations(preset: Preset) {
     const grid = design.tuningBudget
+    const axes = grid.applicable[preset]!
+    const timeouts = axes.includes('timeout') ? grid.timeoutsMs : [null]
+    const fills = axes.includes('fill') ? grid.fillBasisPoints : [null]
+    if (timeouts.length * fills.length > grid.maxConfigurationsPerPreset)
+      throw Error('TUNING_BUDGET_EXCEEDED')
+    return timeouts.flatMap((timeoutMs) =>
+      fills.map((fillBasisPoints) => ({ timeoutMs, fillBasisPoints })),
+    )
+  }
+  function* trainingGrid() {
     for (const row of runs('training')) {
       if (row.series !== 'core') continue
-      const axes = grid.applicable[row.preset]!
-      const timeouts = axes.includes('timeout') ? grid.timeoutsMs : [null]
-      const fills = axes.includes('fill') ? grid.fillBasisPoints : [null]
-      if (timeouts.length * fills.length > grid.maxConfigurationsPerPreset)
-        throw Error('TUNING_BUDGET_EXCEEDED')
-      for (const timeoutMs of timeouts)
-        for (const fillBasisPoints of fills)
-          yield { ...row, timeoutMs, fillBasisPoints }
+      for (const config of configurations(row.preset))
+        yield { ...row, ...config }
     }
   }
   return {
@@ -183,5 +187,6 @@ export function study() {
     traceHashes,
     runs,
     trainingGrid,
+    configurations,
   }
 }

@@ -18,7 +18,6 @@ import { cohort } from './cohort.js'
 import { coreModel } from './core-model.js'
 import { CoreReplay } from './core-replay.js'
 import { digest, study } from './plan.js'
-import type { Preset } from './presets.js'
 
 export const json = (v: unknown) =>
   JSON.stringify(v, (_, x) => (typeof x === 'bigint' ? String(x) : x))
@@ -113,13 +112,15 @@ export async function runCore(args: string[]) {
     model = coreModel()
   const row = plan.core.find((r) => r.id === scenario),
     seed = Number(seedText)
+  const grid = preset === 'training-grid'
   const presets =
-    preset === 'paired'
+    grid || preset === 'paired'
       ? plan.presets
       : plan.presets.filter((p) => p === preset)
   if (
     args.length !== 6 ||
     !row ||
+    (grid && !plan.seeds.training.includes(seed)) ||
     String(seed) !== seedText ||
     !Object.values(plan.seeds).flat().includes(seed) ||
     !['pseudorandom', 'zero80'].includes(content ?? '') ||
@@ -128,12 +129,26 @@ export async function runCore(args: string[]) {
     !presets.length
   )
     throw Error(
-      'Usage: bench -- run core SCENARIO SEED pseudorandom|zero80 FEE_PROFILE paired|PRESET NEW_DIRECTORY',
+      'Usage: bench -- run core SCENARIO SEED pseudorandom|zero80 FEE_PROFILE paired|training-grid|PRESET NEW_DIRECTORY',
     )
   const trace = plan.trace(fee)
   const gas = await calibration(),
     fixed = BigInt(gas.blobExecutionGas)
+  const configurations = presets.flatMap((preset) =>
+    (grid
+      ? plan.configurations(preset)
+      : [{ timeoutMs: null, fillBasisPoints: null }]
+    ).map(({ timeoutMs, fillBasisPoints }) => ({
+      preset,
+      timeoutMs,
+      fillBasisPoints,
+      journal: grid
+        ? [preset, timeoutMs ?? 'fixed', fillBasisPoints ?? 'fixed'].join('.')
+        : preset,
+    })),
+  )
   const manifest = {
+    ...(grid ? { mode: 'training-grid', configurations } : {}),
     version: model.version,
     source: model.series,
     ...fingerprint(),
@@ -161,7 +176,7 @@ export async function runCore(args: string[]) {
       return j
     }
     const input = journal('cohort')
-    const engines = new Map<Preset, CoreReplay>()
+    const engines = new Map<string, CoreReplay>()
     let inputDigest = '',
       offered = 0
     for await (const entry of cohort(
@@ -181,19 +196,27 @@ export async function runCore(args: string[]) {
         const producers = entry.application.allowedProducerEpochs.map(
           (g) => g.producer,
         )
-        for (const name of presets) {
-          const target = journal(name)
+        for (const config of configurations) {
+          const target = journal(config.journal)
           engines.set(
-            name,
+            config.journal,
             new CoreReplay(
               plan,
               model,
               trace,
-              name,
+              config.preset,
               producers,
               row.producerWeights ?? [1],
               fixed,
               (kind, item) => target.row({ kind, ...item }),
+              {
+                ...(config.timeoutMs !== null && {
+                  timeoutMs: config.timeoutMs,
+                }),
+                ...(config.fillBasisPoints !== null && {
+                  fillBasisPoints: config.fillBasisPoints,
+                }),
+              },
             ),
           )
         }
@@ -203,11 +226,12 @@ export async function runCore(args: string[]) {
         offered = entry.offered
       }
     }
-    if (!inputDigest || engines.size !== presets.length)
+    if (!inputDigest || engines.size !== configurations.length)
       throw Error('INCOMPLETE_SIMULATION_INPUT')
-    const results = [...engines].map(([name, engine]) => ({
-      preset: name,
-      ...engine.finish(),
+    const results = configurations.map((config) => ({
+      preset: config.preset,
+      ...(grid && { configuration: config }),
+      ...engines.get(config.journal)!.finish(),
     }))
     for (const r of results)
       if (r.warmup.offered + r.steady.offered !== offered)

@@ -6,6 +6,7 @@ import {
   observeHead,
   type FairState,
 } from '@blobbus/scheduler'
+import type { PackingOptions } from './baselines.js'
 import { initialScore } from './amfs.js'
 import { digest } from './plan.js'
 import { CoreQueue } from './core-queue.js'
@@ -92,6 +93,7 @@ export class CoreReplay {
     weights: readonly number[],
     private readonly blobExecutionGas: bigint,
     private readonly write: WriteRecord,
+    private readonly tuning: Omit<PackingOptions, 'nowMs'> = {},
   ) {
     this.queue = new CoreQueue(plan)
     this.sender = new ModeledSender(plan, model)
@@ -254,6 +256,7 @@ export class CoreReplay {
     const prefixes = this.queue.prefixes()
     if (!prefixes.length) return
     const selected = selectPreset(this.preset, {
+      ...this.tuning,
       prefixes,
       nowMs: at,
       fair: this.fair,

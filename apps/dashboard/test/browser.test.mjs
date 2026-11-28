@@ -162,11 +162,32 @@ test(
     await button('Войти').waitFor()
     await shot('sc-001-login')
     await login('studio.owner', ownerPass)
+    const listRoute = '**/bff/v1/benchmark-runs'
+    await page.route(listRoute, (route) => route.abort('failed'), { times: 1 })
     await link('Benchmark Lab').click()
+    await button('Обновить список').click()
     await page
       .getByText('В этом стенде пока нет сохранённых прогонов.')
       .waitFor()
+    const importRoute = '**/bff/v1/benchmark-runs/reference-imports'
+    const importAttempts = []
+    await page.route(importRoute, async (route) => {
+      const response = await route.fetch()
+      const body = await response.json()
+      importAttempts.push([
+        route.request().headers()['idempotency-key'],
+        body.operationId,
+      ])
+      if (importAttempts.length === 1) await route.abort('failed')
+      else await route.fulfill({ response })
+    })
     await button('Импортировать контрольную серию').click()
+    await button('Повторить импорт').click()
+    await page.getByText('Отчётов в контрольной серии: 7').waitFor()
+    assert.equal(importAttempts.length, 2)
+    assert.ok(importAttempts[0][1])
+    assert.deepEqual(importAttempts[0], importAttempts[1])
+    await page.unroute(importRoute)
     await link('W1-01 · seed 1').click()
     await page.getByRole('heading', { name: 'Сравнение политик' }).waitFor()
     assert.equal(await page.locator('.bench-table tbody tr').count(), 8)

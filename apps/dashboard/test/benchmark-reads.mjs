@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { Buffer } from 'node:buffer'
 import { createHash, randomUUID } from 'node:crypto'
 
 export async function verifyBenchmarks({
@@ -60,6 +61,15 @@ export async function verifyBenchmarks({
   const file = await get(artifact.downloadUrl)
   assert.equal(file.statusCode, 200)
   assert.equal(String(file.rawPayload.length), artifact.byteLength)
+  assert.equal(file.headers['content-length'], artifact.byteLength)
+  assert.equal(
+    file.headers['content-digest'],
+    'sha-256=:' + Buffer.from(artifact.sha256, 'hex').toString('base64') + ':',
+  )
+  assert.equal(
+    file.headers['content-disposition'],
+    'attachment; filename="benchmark-' + artifact.id + '.json"',
+  )
   assert.equal(
     createHash('sha256').update(file.rawPayload).digest('hex'),
     artifact.sha256,

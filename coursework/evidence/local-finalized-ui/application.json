@@ -1,0 +1,82 @@
+{
+  "chainId": "4311928",
+  "genesisHash": "0xeca93cc3ec1a70cec029e1e450f1e83b226aef328708205c08cd0f30216f81b8",
+  "registry": "0xd9f8e69e1ccecb77fca3cbfc9f0772ff42eaa8dd",
+  "deploymentTx": "0x621c605399597293e96ed420d1475049e2708703598e6b8b81c2e9a48dfbabed",
+  "firstScanBlock": "2",
+  "scanBlock": "129",
+  "services": [
+    "publisher",
+    "reader",
+    "reader-worker",
+    "publisher-sender",
+    "demo-producer",
+    "outbox-dispatch",
+    "event-signer",
+    "demo-consumer",
+    "dashboard"
+  ],
+  "contextIdsPreserved": true,
+  "ownerSessionPreserved": true,
+  "draftPreserved": true,
+  "publication": {
+    "eventId": "0xc61639176116afa2fc37e97f5d8b75bf353b51e36f54286269884df5431d8cbb",
+    "outboxState": "ADMITTED",
+    "admission": {
+      "state": "QUEUED",
+      "accepted_at": "2026-11-28T11:27:32.224Z",
+      "deadline_at": "2026-11-28T11:28:32.224Z",
+      "policy_version": 1,
+      "signature_bytes": 65,
+      "crypto_result": "VALID"
+    },
+    "browser": {
+      "receiptObserved": true,
+      "screenshot": {
+        "name": "admission-receipt.png",
+        "sha256": "5f8e4a2b7649e58205cd078b1c6f61ade75ec725939de70dfc21b56f4914ecd0"
+      }
+    },
+    "occurrence": {
+      "publicationId": "b74e77cf-025d-47df-8dd7-e43c5b4311bd",
+      "recordIndex": 0,
+      "transport": "BLOB",
+      "transactionHash": "0xb39c9f9f10fec9bf334ed2aa69cabfeaa239d048ce4120b4763b5aaa63d91a60",
+      "blockHash": "0xcb9e494fd56e43f00cf409c005b185c8ade3f837f000feaf1de4591279e5959d",
+      "blockNumber": "11",
+      "logIndex": 0,
+      "chainState": "FINALIZED",
+      "availability": "AVAILABLE",
+      "publisher": "0x3f956f9729e5b858f9e41ed9cd4c8d4baa0bc25d",
+      "observedAt": "2026-11-28T11:27:41.461Z",
+      "finalizedAt": "2026-11-28T11:39:23.520Z",
+      "finalityAnchor": {
+        "blockHash": "0x4ee6abb04437a7a721c1672f72a0d80351e5237acee21dfd893fb61df41ce9dc",
+        "blockNumber": "64",
+        "sourceId": "local-electra"
+      }
+    },
+    "settlement": {
+      "eventId": "0xc61639176116afa2fc37e97f5d8b75bf353b51e36f54286269884df5431d8cbb",
+      "transactionHash": "0xb39c9f9f10fec9bf334ed2aa69cabfeaa239d048ce4120b4763b5aaa63d91a60",
+      "state": "SETTLED",
+      "resolution": "FINAL_SUCCESS",
+      "budgetWei": "10000000000000000",
+      "reservedWei": "0",
+      "executionWei": "32176026926946",
+      "blobWei": "131072",
+      "finalizedWei": "32176027058018"
+    },
+    "consumer": {
+      "eventId": "0xc61639176116afa2fc37e97f5d8b75bf353b51e36f54286269884df5431d8cbb",
+      "localCommitId": "d4a70055-423a-4f19-bb61-6551d02b6de9",
+      "localCursor": "1",
+      "jobState": "CREATED",
+      "ackState": "ACKNOWLEDGED",
+      "remoteCursor": "1"
+    }
+  },
+  "readerReady": 200,
+  "missingEventViaBff": 404,
+  "configSha256": "608075e846e710c3786422c45178302378794eb31f78d4747a22dd1e94822a34"
+}

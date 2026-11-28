@@ -1,0 +1,14 @@
+{
+  "observedAt": "2026-11-28T11:34:46.313Z",
+  "eventId": "0xc61639176116afa2fc37e97f5d8b75bf353b51e36f54286269884df5431d8cbb",
+  "transactionHash": "0xb39c9f9f10fec9bf334ed2aa69cabfeaa239d048ce4120b4763b5aaa63d91a60",
+  "blockNumber": "11",
+  "headBefore": "81",
+  "headAfter": "81",
+  "chainState": "INCLUDED",
+  "finalized": false,
+  "localInboxRows": 0,
+  "businessRows": 0,
+  "localCursorsForEvent": 0,
+  "remoteAckReceipts": "0"
+}

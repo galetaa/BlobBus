@@ -108,5 +108,23 @@
     "jobState": "CREATED",
     "ackState": "ACKNOWLEDGED",
     "remoteCursor": "1"
+  },
+  "applicationRunSha256": "af99fb0932c1ec0cede5572aeb69d6ed4821a509375f6751fa00393923576ed1",
+  "deploymentQualification": {
+    "profile": "local-full",
+    "mode": "local-electra",
+    "chainId": "4311928",
+    "genesisHash": "0xa7438ee9708d3e12ed0aed6739524a784fddbba19d5402815403ba303a6a5f88",
+    "registry": "0x901450dffd8314bd16ea4814e3bbc708ac02d045",
+    "deploymentTx": "0x7a4353832a657a7a2d479e9aff664be217a7ddb6a7b7ce25320035282467682a",
+    "deploymentBlock": "2",
+    "deploymentBlockHash": "0x544f19e334e46c10522b6c570cd8181c0a5e528722a5ca30dc4a737875d5a55f",
+    "runtimeBytecodeHash": "0x7547823adcc41f50783c668a7588c5b0420e83245ef9e45b68d573124f12fda1",
+    "deploymentSha256": "a80ca006effe5fad9b169bd68d1ac93c5c2089010b33c1c98fcff064ec2b4577",
+    "applicationSha256": "40902f51bb98d9b2b5c47eba607e7e4f006cf1183d6d2af5d319df9c7835e238",
+    "configSha256": "1b34385cce53369097a8c54bc1c2efc544d6540ca71707628159b0e4efcd813e",
+    "verifiedExit": 0,
+    "changedRuntimeExit": 6,
+    "changedRuntimeCode": "CHAIN_VERIFICATION_FAILED"
   }
 }

@@ -1,0 +1,21 @@
+{
+  "chainId": "4311928",
+  "genesisHash": "0x97889c4ab7ae7c215ba98cdc24052484cacd4d57cb0c4f1ac37a016181413276",
+  "registry": "0x31c775cad49892d5c56c00143ceae5e7b5690f2e",
+  "deploymentTx": "0x90c1cc79bc7313334c28703003aea5d860ec61a4d5cfab2cd04e90f0fbe04d3d",
+  "firstScanBlock": "2",
+  "scanBlock": "8",
+  "services": [
+    "publisher",
+    "reader",
+    "reader-worker",
+    "demo-producer",
+    "dashboard"
+  ],
+  "contextIdsPreserved": true,
+  "ownerSessionPreserved": true,
+  "draftPreserved": true,
+  "readerReady": 200,
+  "missingEventViaBff": 404,
+  "configSha256": "0f645d5c74e9ce68e45de5df1cff9f969ca8c059e846736eab467509954389c9"
+}

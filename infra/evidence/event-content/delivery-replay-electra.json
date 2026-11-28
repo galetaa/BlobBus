@@ -1,0 +1,86 @@
+{
+  "source": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+  "qualificationCode": "21eb60826173a24527e284ac580918c3f2848e3d",
+  "applicationRunSha256": "7ebfa82be7a9654b069cab8d8bd96401ceceddd27fa44102591ee78ce704b7b2",
+  "chainId": "4311928",
+  "genesisHash": "0x6c7804754035b27f1df6a2961e753d7ea82774ce06da732184e01f7932d4a20e",
+  "registry": "0xd6cfcd8227d18d24fe43ea7d8423ab6e5c41ac8c",
+  "deploymentTx": "0x2433dd37b729159813464ea8cf8f82838225082276a0a1b3bfe37ab129e6632f",
+  "configSha256": "081dfe0f8b3c0453f97dcae747f6c9a19fb2c053f2de3a88d1e8d1b961adb29a",
+  "occurrence": {
+    "publicationId": "eea58324-95ea-4ba0-b254-8a7bddf8f38c",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0x2ed3e3ba96d85c790f31c312b55b7cb58afd29197f7c1902e8f0fbc929f5d6e6",
+    "blockHash": "0x29a61753ff3a6c0f936f7b32245052298f804b3b7b73406712335b28a0c08db8",
+    "blockNumber": "12",
+    "logIndex": 0,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "publisher": "0x454173df95c943e5c60582c22eb4dc20c7a02b8c",
+    "observedAt": "2026-11-28T22:43:05.222Z",
+    "finalizedAt": "2026-11-28T22:54:40.778Z",
+    "finalityAnchor": {
+      "blockHash": "0x971450a075759fc128285e23761a81e4b60e6679a4c3bd5fa6c928be4310d6ae",
+      "blockNumber": "64",
+      "sourceId": "local-electra"
+    }
+  },
+  "verification": {
+    "batchStatus": "VALID",
+    "verifiedAt": "2026-11-28T22:43:07.308Z",
+    "batchHash": "0x9f35c44873b7dcf9dbbeb23d049704bfd03b24f74d24250a5978360769cb12e0",
+    "announcedVersionedHash": "0x01f4f5f2889ae5aba02053ef3679942765cf2bf05b45c7348eedd358d942de30",
+    "verifiedKzg": {
+      "versionedHash": "0x01f4f5f2889ae5aba02053ef3679942765cf2bf05b45c7348eedd358d942de30",
+      "commitment": "0x954202e6b347209dadae40b62fd96996e4c1d171c66589540fd46e62aaa5ada7b5c4004e943a45e515d940d411f5711b",
+      "slot": "12",
+      "blockBlobIndex": "0"
+    }
+  },
+  "deliveryReplay": {
+    "subscriptionId": "3ff1146e-690d-41f3-b494-c9d33a9e8c1e",
+    "deliveryId": "a58277f3-8d8c-4732-9dda-a90bbac9a6f2",
+    "eventId": "0xceb2f3c159385ccbd8ddf22b94fde63275f1a70ad774b9fc8fb7368cf34dad7c",
+    "failures": [
+      {
+        "reason_code": "LEASE_EXPIRED",
+        "attempts": 1
+      },
+      {
+        "reason_code": "LOCAL_STORAGE_ERROR",
+        "attempts": 9
+      }
+    ],
+    "consumerResult": "DUPLICATE",
+    "localJobs": 1,
+    "localInboxRows": 1,
+    "remoteCursorBeforeAck": "0",
+    "remoteCursorAfterAck": "1",
+    "operation": {
+      "operationId": "2a883a72-350a-4e25-ba86-d50dab04b269",
+      "action": "REPLAY_DELIVERY",
+      "status": "SUCCEEDED",
+      "laneId": "0xadb9ed33445e4dccb2359ff6641c0cb1bcfbfe90d0826f01b79ceefd8bb062b9",
+      "sequence": "1",
+      "previousGeneration": 0,
+      "result": {
+        "replayGeneration": 1
+      },
+      "submittedAt": "2026-11-28T22:56:02.808Z",
+      "finishedAt": "2026-11-28T22:56:04.126Z"
+    },
+    "freshAck": {
+      "result": "ACKNOWLEDGED",
+      "deliveryId": "a58277f3-8d8c-4732-9dda-a90bbac9a6f2",
+      "acknowledgedAt": "2026-11-28T22:56:04.396Z",
+      "laneCursor": {
+        "laneId": "0xadb9ed33445e4dccb2359ff6641c0cb1bcfbfe90d0826f01b79ceefd8bb062b9",
+        "sequence": "1",
+        "eventId": "0xceb2f3c159385ccbd8ddf22b94fde63275f1a70ad774b9fc8fb7368cf34dad7c"
+      },
+      "requestId": "3f59b32c-3c00-46e9-9b63-8a9f23e0deff"
+    },
+    "expiredAckError": "LEASE_STALE"
+  }
+}

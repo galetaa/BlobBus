@@ -47,3 +47,14 @@ bash packages/db/test/postgres.sh ../../apps/reader/test/qualify-consumer.mjs
 В каталоге devnet появляются `publisher-a2.json` и `consumer-a2.json`. Отчёты содержат eventId, hash и стоимость транзакций, record index, KZG commitment, deliveryId, localCommitId, локальный результат и удалённые курсоры. Для другой chain или Registry требуются новые подписи. Фиксированные скаляры генератора предназначены только для тестового стенда.
 
 Результаты двух независимых восстановлений, команды сверки и условия прогона опубликованы в [отчёте A2](../../infra/evidence/a2-consumer.md).
+
+Для A3 при создании нового devnet передайте `--second-publisher` команде `node infra/m0/prepare-devnet.mts`. Это создаст отдельного плательщика с тестовым балансом. После deployment запустите следующие команды. Второй скрипт сам создаёт reader и consumer, дожидается применения исходных 60 событий, затем запускает второй publisher с отдельной PostgreSQL и исходными подписями.
+
+```sh
+BB_QUALIFY_SCENARIO=A2 bash apps/publisher/test/qualify-dispatch.sh
+bash apps/publisher/test/qualify-a3.sh
+node apps/reader/test/compare-a3.mjs capture "$BB_DEVNET_DIR" "$BB_DEVNET_DIR/a3-report.json"
+node apps/reader/test/compare-a3.mjs verify "$BB_DEVNET_DIR/a3-report.json"
+```
+
+Команда capture считывает receipt каждого плательщика из живого EL и сверяет расходы с журналом publisher. Последняя команда проверяет сохранённый отчёт автономно.

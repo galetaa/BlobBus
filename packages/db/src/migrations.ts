@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import type { Pool, PoolClient } from 'pg'
 
 const versions = {
-  bb_cloud: ['cloud/001_workspace.sql'],
+  bb_cloud: ['cloud/001_workspace.sql', 'cloud/002_document_limits.sql'],
   publisher: [
     'common/001_types.sql',
     'common/002_events.sql',
@@ -38,6 +38,7 @@ const versions = {
     'control/007_owner_users.sql',
     'control/008_checkpoint_grants.sql',
     'control/009_cloud_provisioning.sql',
+    'control/010_cloud_write_limits.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

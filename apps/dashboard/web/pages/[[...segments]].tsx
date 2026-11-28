@@ -1,3 +1,4 @@
+import { Workspaces } from '../ui/workspaces'
 import { CheckpointDetail } from '../ui/checkpoints'
 import { EventSearch, EventDetail } from '../ui/events'
 import Head from 'next/head'
@@ -127,6 +128,7 @@ function Workspace({
     [error, setError] = useState('')
   const links = [
     ['jobs', 'Задания'],
+    ['workspaces', 'Рабочие пространства'],
     ['streams', 'Потоки'],
     ...(s.scopes.includes('events:read')
       ? [['events', 'События и восстановление']]
@@ -207,6 +209,8 @@ function Workspace({
             </>
           ) : !c.data ? (
             <Loading />
+          ) : section === 'workspaces' ? (
+            <Workspaces s={s} c={c.data} {...(id ? { eventId: id } : {})} />
           ) : section === 'jobs' ? (
             id === 'new' ? (
               <JobForm s={s} c={c.data} />

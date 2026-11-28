@@ -103,6 +103,23 @@ export class DashboardAuth {
     })
     if (!allowed) throw new AuthError(429, 'LOGIN_RATE_LIMITED')
   }
+  async allowCloudWrite(userId: string, workspaceId: string) {
+    const allowed = await inTransaction(this.pool, async (c) => {
+      await c.query(
+        'DELETE FROM control.cloud_write_limits WHERE expires_at <= statement_timestamp()',
+      )
+      const result = await c.query(
+        `INSERT INTO control.cloud_write_limits(actor_id,workspace_id,expires_at,attempts)
+         VALUES($1,$2,statement_timestamp()+interval '1 minute',1)
+         ON CONFLICT(actor_id,workspace_id) DO UPDATE
+           SET attempts=least(control.cloud_write_limits.attempts+1,31)
+         RETURNING attempts`,
+        [userId, workspaceId],
+      )
+      return result.rows[0].attempts <= 30
+    })
+    if (!allowed) throw new AuthError(429, 'CLOUD_RATE_LIMITED')
+  }
   async login(
     name: string,
     secret: string,

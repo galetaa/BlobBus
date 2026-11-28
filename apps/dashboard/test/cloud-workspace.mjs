@@ -46,7 +46,13 @@ test('Workspace BFF with separate control/application databases checks current s
   await migrateStore(pool('test_ws_migration', 'cloud_workspace'), 'bb_cloud')
   const w = randomUUID(),
     install = randomUUID(),
-    ctx = { id: install, appIds: [manifest.appId], moderationWorkspaceIds: [w] }
+    ctx = {
+      chainId: String(manifest.domain.chainId),
+      registry: manifest.domain.verifyingContract,
+      id: install,
+      appIds: [manifest.appId],
+      moderationWorkspaceIds: [w],
+    }
   const secret = randomBytes(32),
     auth = new DashboardAuth(
       local,
@@ -62,7 +68,7 @@ test('Workspace BFF with separate control/application databases checks current s
       login: 'owner.ws',
       displayName: 'Владелец',
       appIds: ctx.appIds,
-      scopes: ['jobs:read'],
+      scopes: ['jobs:read', 'events:read'],
     },
     pass,
   )
@@ -79,7 +85,7 @@ test('Workspace BFF with separate control/application databases checks current s
         displayName: 'Читатель',
         role: 'viewer',
         appIds: ctx.appIds,
-        scopes: ['jobs:read'],
+        scopes: ['jobs:read', 'events:read'],
         initialPassword: viewerPass,
         reason: 'Workspace qualification',
       },
@@ -94,6 +100,18 @@ test('Workspace BFF with separate control/application databases checks current s
   await once(listener, 'listening')
   const port = listener.address().port
   await new Promise((done) => listener.close(done))
+  const eventContext = {
+    chainId: String(manifest.domain.chainId),
+    registry: manifest.domain.verifyingContract,
+    appId: manifest.appId,
+  }
+  const observed = '0x' + 'a1'.repeat(32)
+  const metadata = {
+    get: async (id) => {
+      assert.equal(id, observed)
+      return { eventId: id, metadata: eventContext }
+    },
+  }
   const origin = 'http://127.0.0.1:' + port,
     api = dashboardServer(
       auth,
@@ -104,7 +122,7 @@ test('Workspace BFF with separate control/application databases checks current s
       origin,
       users,
       true,
-      undefined,
+      metadata,
       cloud,
       members,
     )
@@ -128,11 +146,11 @@ test('Workspace BFF with separate control/application databases checks current s
       cookie: r.headers['set-cookie'].split(';')[0],
       'x-csrf-token': r.json().csrfToken,
     }
-    return (method, path, body, idempotencyKey = randomUUID()) =>
+    return (method, path, body, idempotencyKey = randomUUID(), extra = {}) =>
       api.inject({
         method,
         url: '/bff/v1/' + path,
-        headers: { ...headers, 'idempotency-key': idempotencyKey },
+        headers: { ...headers, 'idempotency-key': idempotencyKey, ...extra },
         ...(body ? { payload: body } : {}),
       })
   }
@@ -217,6 +235,109 @@ test('Workspace BFF with separate control/application databases checks current s
   const operation = await a('GET', 'cloud-operations/' + first.operationId)
   assert.equal(operation.json().revision, '2')
   assert(!operation.body.includes(winner.displayName))
+  const views = 'workspaces/' + w + '/views',
+    notes = 'workspaces/' + w + '/notes'
+  const baseView = {
+    ...eventContext,
+    viewKind: 'EVENTS',
+    visibility: 'PRIVATE',
+    name: 'Только мои фильтры',
+    filters: {
+      schemaVersion: 1,
+      appId: manifest.appId,
+      sequenceFrom: '10',
+      cursor: 'old',
+    },
+  }
+  const make = await a('POST', views, baseView)
+  assert.equal(make.statusCode, 201, make.body)
+  const viewPath = views + '/' + make.json().resourceId
+  assert.equal((await owner('GET', viewPath)).statusCode, 404)
+  assert.equal((await b('GET', viewPath)).json().filters.cursor, undefined)
+  assert.equal(
+    (
+      await a('POST', views, {
+        ...baseView,
+        filters: { schemaVersion: 2, appId: manifest.appId },
+      })
+    ).statusCode,
+    400,
+  )
+  assert.equal(
+    (
+      await a('PATCH', viewPath, {
+        expectedRevision: '1',
+        visibility: 'WORKSPACE',
+      })
+    ).statusCode,
+    200,
+  )
+  assert.equal((await owner('GET', viewPath)).json().visibility, 'WORKSPACE')
+  assert.equal(
+    (
+      await owner('PATCH', viewPath, {
+        expectedRevision: '2',
+        name: 'moderated',
+      })
+    ).statusCode,
+    403,
+  )
+  assert.equal(
+    (
+      await owner('PATCH', viewPath, {
+        expectedRevision: '2',
+        name: 'moderated',
+        reason: 'Approved for group',
+      })
+    ).json().revision,
+    '3',
+  )
+  const personal = await a('POST', views, baseView)
+  assert.equal(personal.statusCode, 201)
+  const page = (await a('GET', views + '?limit=1')).json()
+  assert(page.hasMore && page.nextCursor)
+  const rest = (
+    await a('GET', views + '?limit=1&cursor=' + page.nextCursor)
+  ).json()
+  assert.equal(rest.items.length, 1)
+  assert.notEqual(rest.items[0].id, page.items[0].id)
+  assert.equal(
+    (await owner('GET', views + '?cursor=' + page.nextCursor)).statusCode,
+    400,
+  )
+  const noteText = 'Аннотация учебной группы',
+    note = await b('POST', notes, {
+      ...eventContext,
+      eventId: observed,
+      body: noteText,
+    })
+  assert.equal(note.statusCode, 201, note.body)
+  assert(!note.body.includes(noteText))
+  const path = notes + '/' + note.json().resourceId,
+    noteId = note.json().resourceId
+  assert.equal((await owner('GET', path)).json().body, noteText)
+  const concurrent = await Promise.all(
+    [a, b].map((device, i) =>
+      device('PATCH', path, { expectedRevision: '1', body: noteText + i }),
+    ),
+  )
+  assert.deepEqual(concurrent.map((row) => row.statusCode).sort(), [200, 409])
+  const deletionKey = randomUUID(),
+    del = () =>
+      b('DELETE', path + '?expectedRevision=2', undefined, deletionKey, {
+        'x-operation-reason': 'Remove test note',
+      })
+  const deleted = await del()
+  assert.equal(deleted.statusCode, 200, deleted.body)
+  assert.equal(deleted.json().deleted, true)
+  assert.equal((await del()).json().operationId, deleted.json().operationId)
+  assert.equal((await a('GET', path)).statusCode, 404)
+  const receipt = await b(
+    'GET',
+    'cloud-operations/' + deleted.json().operationId,
+  )
+  assert.equal(receipt.json().resourceId, noteId)
+  assert(!receipt.body.includes(noteText))
   if (process.env.BB_TEST_CLOUD_BROWSER === '1')
     await (
       await import('./cloud-browser.mjs')
@@ -224,7 +345,26 @@ test('Workspace BFF with separate control/application databases checks current s
       origin,
       password: viewerPass,
       workspace: w,
+      eventId: observed,
     })
+  // Use a fresh window and the same committed key to exercise the HTTP limit
+  // without changing the stored profile or the number of operation receipts.
+  await local.query(
+    'DELETE FROM control.cloud_write_limits WHERE actor_id=$1',
+    [viewer],
+  )
+  for (let request = 0; request < 30; request++)
+    assert.equal(
+      (await a('PATCH', profile, winner, winningKey)).statusCode,
+      200,
+    )
+  assert.equal((await b('PATCH', profile, winner, winningKey)).statusCode, 429)
+  assert.equal((await b('GET', profile)).statusCode, 200)
+  await local.query(
+    'UPDATE control.cloud_write_limits SET expires_at=statement_timestamp() WHERE actor_id=$1',
+    [viewer],
+  )
+  assert.equal((await b('PATCH', profile, winner, winningKey)).statusCode, 200)
   await admin.query(
     "UPDATE bb_cloud.memberships SET status='DISABLED' WHERE workspace_id=$1 AND local_user_id=$2",
     [w, viewer],

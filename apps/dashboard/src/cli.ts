@@ -57,6 +57,8 @@ async function main() {
     const installation = enabled
       ? {
           id: z.uuid().parse(env('CLOUD_INSTALLATION_ID')),
+          chainId: String(auth.manifest.domain.chainId),
+          registry: auth.manifest.domain.verifyingContract,
           appIds: [auth.manifest.appId],
           moderationWorkspaceIds: z
             .array(z.uuid())

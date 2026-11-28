@@ -60,6 +60,9 @@ export function EventDetail({ id }: { id: string }) {
         {!e && !r.error && <Loading />}
         {e && (
           <>
+            <Link href={'/workspaces/' + id}>
+              Заметки рабочего пространства
+            </Link>
             <dl className="facts">
               {[
                 ['Проверка reader', e.verification],

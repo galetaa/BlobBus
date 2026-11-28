@@ -8,7 +8,7 @@ import {
 } from '@blobbus/db/cloud'
 import { AuthError } from './password.js'
 
-const revision = z
+export const revision = z
   .string()
   .regex(/^[1-9][0-9]{0,9}$/)
   .refine((v) => BigInt(v) <= 2147483647n)
@@ -57,7 +57,10 @@ export class WorkspaceCloud {
     readonly installation: CloudInstallation,
     private readonly digestKey: Buffer,
   ) {}
-  private async scoped<T>(
+  metadataDigest(canonical: string) {
+    return createHmac('sha256', this.digestKey).update(canonical).digest()
+  }
+  async scoped<T>(
     identity: CloudIdentity,
     workspace: string | null,
     work: (c: PoolClient) => Promise<T>,
@@ -76,6 +79,8 @@ export class WorkspaceCloud {
         (e instanceof Error && e.message === 'COMMIT_OUTCOME_UNKNOWN')
       )
         throw e
+      if (e instanceof Error && e.message === 'CLOUD_QUOTA_EXCEEDED')
+        throw new AuthError(409, e.message)
       if (e instanceof Error && e.message === 'WORKSPACE_NOT_FOUND')
         throw new AuthError(404, 'WORKSPACE_NOT_FOUND')
       throw new AuthError(503, 'CLOUD_UNAVAILABLE')

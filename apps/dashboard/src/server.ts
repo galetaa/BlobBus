@@ -1,3 +1,4 @@
+import { CloudDocuments } from './cloud-documents.js'
 import { CloudMembers, newMember } from './cloud-members.js'
 import { WorkspaceCloud, profilePatch, CloudRevisionConflict } from './cloud.js'
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify'
@@ -62,6 +63,17 @@ function header(r: FastifyRequest, key: string) {
 function csrf(r: FastifyRequest) {
   return header(r, 'x-csrf-token') ?? ''
 }
+function operationReason(r: FastifyRequest) {
+  let text = header(r, 'x-operation-reason')
+  if (text?.startsWith("UTF-8''")) {
+    try {
+      text = decodeURIComponent(text.slice(7))
+    } catch {
+      throw new AuthError(400, 'INVALID_REQUEST')
+    }
+  }
+  return text
+}
 export function dashboardServer(
   auth: DashboardAuth,
   jobs: JobDraftClient,
@@ -116,7 +128,10 @@ export function dashboardServer(
     { parseAs: 'buffer' },
     (_r, b, done) => {
       try {
-        done(null, parseExactJson(b as Buffer, 16384))
+        done(
+          null,
+          parseExactJson(b as Buffer, _r.routeOptions.bodyLimit ?? 16384),
+        )
       } catch {
         done(new AuthError(400, 'INVALID_REQUEST'))
       }
@@ -225,6 +240,76 @@ export function dashboardServer(
     if (!cloud) throw new AuthError(503, 'CLOUD_DISABLED')
     return cloud
   }
+  const documents = cloud ? new CloudDocuments(cloud, reader) : undefined
+  for (const kind of ['notes', 'views'] as const) {
+    const collection = '/bff/v1/workspaces/:workspaceId/' + kind
+    for (const [method, url] of [
+      ['GET', collection],
+      ['POST', collection],
+      ['GET', collection + '/:id'],
+      ['PATCH', collection + '/:id'],
+      ['DELETE', collection + '/:id'],
+    ] as const) {
+      api.route({
+        method,
+        url,
+        bodyLimit: 32768,
+        async handler(r, reply) {
+          const actor = await auth.session(
+            token(r),
+            method === 'GET' ? undefined : csrf(r),
+          )
+          if (!documents) throw new AuthError(503, 'CLOUD_DISABLED')
+          const params = z
+            .strictObject({ workspaceId: z.uuid(), id: z.uuid().optional() })
+            .parse(r.params)
+          if (method === 'GET') {
+            if (!params.id)
+              return {
+                ...(await documents.list(
+                  actor,
+                  params.workspaceId,
+                  kind,
+                  r.query,
+                )),
+                requestId: r.id,
+              }
+            empty.parse(r.query)
+            return {
+              ...(await documents.get(
+                actor,
+                params.workspaceId,
+                kind,
+                params.id,
+              )),
+              requestId: r.id,
+            }
+          }
+          await auth.allowCloudWrite(actor.userId, params.workspaceId)
+          let body = r.body
+          if (method === 'DELETE') {
+            if (body !== undefined) throw new AuthError(400, 'INVALID_REQUEST')
+            body = {
+              ...z.strictObject({ expectedRevision: revision }).parse(r.query),
+              reason: operationReason(r),
+            }
+          } else empty.parse(r.query)
+          const result = await documents.mutate(
+            actor,
+            params.workspaceId,
+            kind,
+            params.id ?? null,
+            method,
+            key(r),
+            body,
+          )
+          return reply
+            .code(method === 'POST' ? 201 : 200)
+            .send({ ...result, requestId: r.id })
+        },
+      })
+    }
+  }
   api.get('/bff/v1/cloud-health', async (r) => {
     empty.parse(r.query)
     const identity = await auth.session(token(r))
@@ -252,6 +337,8 @@ export function dashboardServer(
   api.patch('/bff/v1/workspaces/:workspaceId/profile', async (r) => {
     empty.parse(r.query)
     const identity = await auth.session(token(r), csrf(r))
+    workspaceStore()
+    await auth.allowCloudWrite(identity.userId, workspace(r))
     return {
       ...(await workspaceStore().updateProfile(
         identity,
@@ -268,6 +355,7 @@ export function dashboardServer(
     if (actor.role !== 'owner') throw new AuthError(403, 'SCOPE_DENIED')
     workspaceStore()
     if (!members) throw new AuthError(403, 'SCOPE_DENIED')
+    await auth.allowCloudWrite(actor.userId, workspace(r))
     return {
       ...(await members.add(
         actor,
@@ -346,14 +434,7 @@ export function dashboardServer(
   api.delete(drafts + '/:id', async (r) => {
     if (r.body !== undefined) throw new AuthError(400, 'INVALID_REQUEST')
     const q = z.strictObject({ expectedRevision: revision }).parse(r.query)
-    let text = header(r, 'x-operation-reason')
-    if (text?.startsWith("UTF-8''")) {
-      try {
-        text = decodeURIComponent(text.slice(7))
-      } catch {
-        throw new AuthError(400, 'INVALID_REQUEST')
-      }
-    }
+    const text = operationReason(r)
     return {
       ...(await jobs.delete(await authorize(r, 'jobs:write'), id(r), key(r), {
         ...q,

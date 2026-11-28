@@ -85,6 +85,10 @@ const messages: Record<string, string> = {
   LOGIN_RATE_LIMITED: 'Слишком много попыток входа. Повторите через минуту.',
   SCOPE_DENIED: 'Для этого действия нужны дополнительные права.',
   JOB_GRANT_DENIED: 'Выбранный поток или класс недоступен для публикации.',
+  CLOUD_RATE_LIMITED:
+    'Достигнут лимит записей в пространство. Повторите через минуту.',
+  CLOUD_QUOTA_EXCEEDED: 'Достигнут предел записей в пространстве.',
+  FILTER_VERSION_UNSUPPORTED: 'Эта версия фильтра доступна только для чтения.',
   INVALID_DRAFT: 'Проверьте поля задания.',
   JOB_ID_EXISTS: 'Задание с таким Job ID уже существует.',
   REVISION_CONFLICT:
@@ -122,7 +126,9 @@ export async function call<T>(
       credentials: 'same-origin',
       cache: 'no-store',
       redirect: 'error',
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(
+        /^(?:workspaces(?:[/?]|$)|cloud-)/.test(path) ? 10000 : 15000,
+      ),
       headers: {
         ...(data === undefined ? {} : { 'content-type': 'application/json' }),
         ...headers,

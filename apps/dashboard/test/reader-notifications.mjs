@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { notificationFrames } from '@blobbus/config/notification'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { evaluateCheckpoints } from '../../reader/dist/checkpoints.js'
 import { inTransaction } from '@blobbus/db/transaction'
 
@@ -17,6 +17,7 @@ export async function checkNotifications({
   upstream,
   bearer,
   view,
+  viewerPass,
   owner,
   base,
   eventId,
@@ -253,10 +254,17 @@ export async function checkNotifications({
   )
   await view.goto(base + '/profile')
   await view.unroute('**/bff/v1/notifications')
-  // Attach with the browser's cookie, obtain its cursor, then try the other account.
-  const cookie = (await view.context().cookies(base))
-    .map((c) => c.name + '=' + c.value)
-    .join('; ')
+  // Isolate the idle deadline from profile/catalog GETs in the open browser.
+  const streamLogin = await globalThis.fetch(base + '/bff/v1/auth/login', {
+    method: 'POST',
+    headers: { origin: base, 'content-type': 'application/json' },
+    body: JSON.stringify({ login: 'metadata.viewer', password: viewerPass }),
+  })
+  assert.equal(streamLogin.status, 200)
+  const cookie = streamLogin.headers.get('set-cookie').split(';')[0]
+  const tokenDigest = createHash('sha256')
+    .update(Buffer.from(cookie.split('=')[1], 'base64url'))
+    .digest()
   const local = await globalThis.fetch(base + '/bff/v1/notifications', {
     headers: { cookie, accept: 'text/event-stream' },
     signal: globalThis.AbortSignal.timeout(15000),
@@ -274,15 +282,17 @@ export async function checkNotifications({
   const expiry = async () =>
     (
       await admin.query(
-        "SELECT s.idle_expires_at FROM control.sessions s JOIN control.users u ON u.id=s.user_id WHERE u.login='metadata.viewer' AND s.revoked_at IS NULL ORDER BY s.id",
+        'SELECT idle_expires_at FROM control.sessions WHERE token_digest=$1 AND revoked_at IS NULL',
+        [tokenDigest],
       )
     ).rows
   const idle = await expiry()
-  assert(idle.length > 0)
+  assert.equal(idle.length, 1)
   await delay(3500)
   assert.deepEqual(await expiry(), idle)
   await admin.query(
-    "UPDATE control.sessions SET revoked_at=clock_timestamp() WHERE user_id=(SELECT id FROM control.users WHERE login='metadata.viewer') AND revoked_at IS NULL",
+    'UPDATE control.sessions SET revoked_at=clock_timestamp() WHERE token_digest=$1 AND revoked_at IS NULL',
+    [tokenDigest],
   )
   const closed = await localFrames.next().then(
     (x) => x.done,

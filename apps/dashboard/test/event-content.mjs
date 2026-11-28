@@ -457,7 +457,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
   })
   await checkNotifications({
     db, admin, ctx, appId: manifest.appId, keyId, upstream,
-    bearer: formatApiKey(keyId, secret), view, owner: page, base,
+    bearer: formatApiKey(keyId, secret), view, viewerPass, owner: page, base,
     eventId: known.id, evidence,
   })
   await page.goto(base + '/events/' + bin.id)

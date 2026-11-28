@@ -1,0 +1,182 @@
+{
+  "series": "SIMULATED_EXOGENOUS",
+  "tasks": [
+    "BB-061",
+    "BB-062",
+    "BB-063",
+    "BB-065"
+  ],
+  "requirements": [
+    "REQ-BENCH-001",
+    "REQ-BENCH-002",
+    "REQ-BENCH-004",
+    "REQ-BENCH-005",
+    "REQ-BENCH-006"
+  ],
+  "tests": [
+    "T-SCH-011",
+    "core-replay.test.mjs",
+    "baselines.test.mjs",
+    "test_select_training.py",
+    "test_run_training.py"
+  ],
+  "runtimeCommit": "3f7d8751e4ea287013162414e6e3dd0fda3b4c28",
+  "selectionCommit": "953e71e467ebaf69cdc7a549bb0185169acbea50",
+  "campaignCommit": "f28299d0f5609ca755508d08b60f039bd48bb9a5",
+  "nodeVersion": "v22.21.1",
+  "pythonVersion": "3.11.12",
+  "runtimeSha256": "5947b6f4786d217320db2556638822788520398f0146688d48ec9a24ea63528f",
+  "modelSha256": "a948f1cb005083a025a6192d6bd2d6ce9a8d4ee49e054988c871e383d9111f84",
+  "designSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+  "trainingSeeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+  ],
+  "plannedTrainingCells": 150,
+  "plannedTrainingConfigurations": 19500,
+  "verifiedCells": 7,
+  "verifiedSeedGroups": 35,
+  "verifiedConfigurations": 910,
+  "scope": "Healthy Prague/Electra model, bounded run horizon; includes unfinished and provisional service/accounting. Held-out seeds excluded.",
+  "verification": "Each seed regenerated, compared byte-for-byte and independently audited using verify core before selection. Each archive extracted and compared to the verified source files.",
+  "resumeDrill": {
+    "scenario": "W1-01",
+    "content": "pseudorandom",
+    "fee": "medium",
+    "completedSeedsRetained": 4,
+    "partialSeedRetained": 1005,
+    "replayedSeed": 1005,
+    "matchingSelectionSha256": "ed1d013a2ecd2d109e43a2358e7f1aaab265ca72648c0ee08f29251b155feec5"
+  },
+  "cells": [
+    {
+      "scenario": "W1-01",
+      "content": "pseudorandom",
+      "fee": "high",
+      "archive": "W1-01/pseudorandom/high.tar.zst",
+      "archiveSha256": "925d9916b6b0a9f22a3718dbaaa4d9e528deba75dbd45772bb967d4967218786",
+      "selection": "W1-01/pseudorandom/high.json",
+      "selectionSha256": "9375078afd8907145f7b7408e63fcfa355cf34f55b9a1f92d12ef26ebfc42ea8",
+      "offeredAcrossFiveSeeds": 945,
+      "verifiedConfigurations": 130,
+      "completeness": {
+        "UNRESOLVED": 130
+      },
+      "selectionReasons": {
+        "NO_ELIGIBLE_CONFIGURATION": 8
+      },
+      "identicalBamFillTriplets": 15
+    },
+    {
+      "scenario": "W1-01",
+      "content": "pseudorandom",
+      "fee": "low",
+      "archive": "W1-01/pseudorandom/low.tar.zst",
+      "archiveSha256": "4a61e7e10251703c5574445d6d6b2344b4952f53ef03148e0ce636c2eef77641",
+      "selection": "W1-01/pseudorandom/low.json",
+      "selectionSha256": "b1d121156da933b0bf0cf74840f615f344694c8bba1771e51d63a1537bc494e5",
+      "offeredAcrossFiveSeeds": 945,
+      "verifiedConfigurations": 130,
+      "completeness": {
+        "UNRESOLVED": 130
+      },
+      "selectionReasons": {
+        "NO_ELIGIBLE_CONFIGURATION": 8
+      },
+      "identicalBamFillTriplets": 15
+    },
+    {
+      "scenario": "W1-01",
+      "content": "pseudorandom",
+      "fee": "medium",
+      "archive": "W1-01/pseudorandom/medium.tar.zst",
+      "archiveSha256": "bc200c7f9b06bc44b56760e60395cb32ba8def2034cafdd644ce8dd0ea4a79be",
+      "selection": "W1-01/pseudorandom/medium.json",
+      "selectionSha256": "ed1d013a2ecd2d109e43a2358e7f1aaab265ca72648c0ee08f29251b155feec5",
+      "offeredAcrossFiveSeeds": 945,
+      "verifiedConfigurations": 130,
+      "completeness": {
+        "UNRESOLVED": 130
+      },
+      "selectionReasons": {
+        "NO_ELIGIBLE_CONFIGURATION": 8
+      },
+      "identicalBamFillTriplets": 15
+    },
+    {
+      "scenario": "W1-01",
+      "content": "zero80",
+      "fee": "high",
+      "archive": "W1-01/zero80/high.tar.zst",
+      "archiveSha256": "3aa346a195f4564c2cd4191cf02d5af18db8259cc63a0d2efcf8b6b485152a14",
+      "selection": "W1-01/zero80/high.json",
+      "selectionSha256": "feeca59a1ddde760787bbc3083c64ff04eada4ca424957dfe7b7d24ff2bbe409",
+      "offeredAcrossFiveSeeds": 945,
+      "verifiedConfigurations": 130,
+      "completeness": {
+        "UNRESOLVED": 130
+      },
+      "selectionReasons": {
+        "NO_ELIGIBLE_CONFIGURATION": 8
+      },
+      "identicalBamFillTriplets": 15
+    },
+    {
+      "scenario": "W1-01",
+      "content": "zero80",
+      "fee": "low",
+      "archive": "W1-01/zero80/low.tar.zst",
+      "archiveSha256": "1187669d4095e8daf1054f2d7077458e65378876d4f365ec76457332a6c6b32e",
+      "selection": "W1-01/zero80/low.json",
+      "selectionSha256": "0191077c2364fde43f9ab04f1fa50d374ec6a8aa8248d14cdbce22aa33cb7688",
+      "offeredAcrossFiveSeeds": 945,
+      "verifiedConfigurations": 130,
+      "completeness": {
+        "UNRESOLVED": 130
+      },
+      "selectionReasons": {
+        "NO_ELIGIBLE_CONFIGURATION": 8
+      },
+      "identicalBamFillTriplets": 15
+    },
+    {
+      "scenario": "W1-01",
+      "content": "zero80",
+      "fee": "medium",
+      "archive": "W1-01/zero80/medium.tar.zst",
+      "archiveSha256": "dd17bd23e958d45d12592067a6cfd40e5891497db60cc2b6cea6681a7bee7603",
+      "selection": "W1-01/zero80/medium.json",
+      "selectionSha256": "33557d82c1c9be479c7c8d87b97d97836a2ff0344f9d3d63d7de72dbe1ea490e",
+      "offeredAcrossFiveSeeds": 945,
+      "verifiedConfigurations": 130,
+      "completeness": {
+        "UNRESOLVED": 130
+      },
+      "selectionReasons": {
+        "NO_ELIGIBLE_CONFIGURATION": 8
+      },
+      "identicalBamFillTriplets": 15
+    },
+    {
+      "scenario": "W1-1",
+      "content": "zero80",
+      "fee": "high",
+      "archive": "W1-1/zero80/high.tar.zst",
+      "archiveSha256": "aa33373410a52a0b6d7e1472073c1201ebb1ee385aa3134765e81b83f039d7af",
+      "selection": "W1-1/zero80/high.json",
+      "selectionSha256": "2df63d7eff2679b83ab3896fe33b1f1152bc9f689fe737baa10175fe4af123d9",
+      "offeredAcrossFiveSeeds": 9535,
+      "verifiedConfigurations": 130,
+      "completeness": {
+        "UNRESOLVED": 130
+      },
+      "selectionReasons": {
+        "NO_ELIGIBLE_CONFIGURATION": 8
+      },
+      "identicalBamFillTriplets": 15
+    }
+  ]
+}

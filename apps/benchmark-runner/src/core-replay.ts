@@ -82,6 +82,10 @@ export class CoreReplay {
   private fair: FairState
   private score = initialScore()
   private cachedBatch: RegistryBatch | null = null
+  private dispatched = 0
+  private included = 0
+  private applied = 0
+  private stopped = false
   private previousOffer = -1
   private readonly refusalCounts: Record<string, number> = {}
   constructor(
@@ -110,6 +114,7 @@ export class CoreReplay {
     }
   }
   offer(record: VerifiedRecord, at: number) {
+    if (this.stopped) throw Error('OFFER_AFTER_STOP')
     if (
       at < this.previousOffer ||
       at >= this.plan.timeline.warmup + this.plan.timeline.steady
@@ -123,7 +128,26 @@ export class CoreReplay {
       stage: 'offer',
     })
   }
-  private advance(end: number) {
+  progress() {
+    return {
+      accepted: this.queue.used + this.applied,
+      refusalAttempts: Object.values(this.refusalCounts).reduce(
+        (a, b) => a + b,
+        0,
+      ),
+      dispatched: this.dispatched,
+      included: this.included,
+      finalized: this.applied,
+      applied: this.applied,
+      ...this.sender.outstanding(),
+    }
+  }
+  stop(at: number) {
+    this.advance(at - 1)
+    this.stopped = true
+    this.write('STOPPING', { at })
+  }
+  advance(end: number) {
     while (true) {
       const at = Math.min(
         this.tick,
@@ -153,6 +177,7 @@ export class CoreReplay {
         this.sender.observe(
           header,
           (tx) => {
+            this.included += tx.eventIds.length
             for (const id of tx.eventIds)
               this.queue.events.get(id)!.included = at
             this.write('INCLUDED', {
@@ -165,6 +190,7 @@ export class CoreReplay {
             })
           },
           (tx) => {
+            this.applied += tx.eventIds.length
             for (const id of tx.eventIds)
               this.queue.settle(this.queue.events.get(id)!, at)
             this.write('FINALIZED', {
@@ -186,6 +212,7 @@ export class CoreReplay {
         )
       }
       if (this.rpc?.rpcAt === at) {
+        this.dispatched += this.rpc.eventIds.length
         for (const id of this.rpc.eventIds) this.queue.events.get(id)!.rpc = at
         this.write('RPC_ACCEPTED', {
           at,
@@ -197,7 +224,7 @@ export class CoreReplay {
       const due = this.calendar.pop(at)
       let accepted = false
       for (const d of due) {
-        if (d.stage === 'offer') continue
+        if (this.stopped || d.stage === 'offer') continue
         if (d.stage === 'retry') d.event.retries++
         const e = d.event,
           reason = this.queue.admit(e, at)
@@ -239,13 +266,17 @@ export class CoreReplay {
           sequence: d.event.sequence,
           marginalBytes: d.event.marginalBytes,
         })
-        this.calendar.add({
-          at: at + this.model.admissionCommitDelayMs,
-          event: d.event,
-          stage: 'admit',
-        })
+        if (!this.stopped)
+          this.calendar.add({
+            at: at + this.model.admissionCommitDelayMs,
+            event: d.event,
+            stage: 'admit',
+          })
       }
-      if (tick || header?.observedAtMs === at || woken || accepted)
+      if (
+        !this.stopped &&
+        (tick || header?.observedAtMs === at || woken || accepted)
+      )
         this.decide(at)
     }
   }
@@ -434,7 +465,8 @@ export class CoreReplay {
     const completeness =
       outstanding.unmined || outstanding.provisional
         ? 'UNRESOLVED'
-        : [...this.queue.events.values()].some((e) => e.finalized === null)
+        : this.stopped ||
+            [...this.queue.events.values()].some((e) => e.finalized === null)
           ? 'CENSORED'
           : 'COMPLETE'
     return {

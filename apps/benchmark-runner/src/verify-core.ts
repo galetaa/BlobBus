@@ -7,6 +7,7 @@ import { createInterface } from 'node:readline'
 import { createGunzip } from 'node:zlib'
 import { z } from 'zod'
 import { coreModel, type Header, type Study } from './core-model.js'
+import { coreStatus, stopBoundary, type StopBoundary } from './core-stop.js'
 import { runCore } from './core-run.js'
 import { digest, study } from './plan.js'
 
@@ -83,11 +84,22 @@ async function auditLedger(
   trace: Header[],
   plan: Study,
   model: ReturnType<typeof coreModel>,
+  stop?: StopBoundary,
 ) {
   const blocks = new Map(trace.map((h) => [h.blockHash, h]))
   const families: Family[] = [],
     positions = new Map<string, Family>(),
     seen = new Set<string>()
+  let stopped = false
+  const counts = {
+    accepted: 0,
+    refusalAttempts: 0,
+    dispatched: 0,
+    included: 0,
+    finalized: 0,
+    applied: 0,
+  }
+
   let open: Family | null = null,
     finalizedWei = 0n,
     provisionalWei = 0n,
@@ -102,6 +114,24 @@ async function auditLedger(
     for await (const line of lines) {
       const row: unknown = JSON.parse(line),
         { kind } = z.object({ kind: key }).parse(row)
+      if (kind === 'REFUSAL') counts.refusalAttempts++
+      if (kind === 'STOPPING') {
+        check(
+          !stopped &&
+            !!stop &&
+            z.object({ at: nat }).parse(row).at === stop.atMs,
+          'STOP_BOUNDARY_MISMATCH',
+        )
+        stopped = true
+      }
+      if (
+        stop &&
+        ['ACCEPTED', 'REFUSAL', 'DECISION', 'PREPARED'].includes(kind)
+      )
+        check(
+          !stopped && z.object({ at: nat }).parse(row).at < stop.atMs,
+          'WORK_AFTER_STOP',
+        )
       if (kind === 'PREPARED') {
         const r = prepared.parse(row)
         const blobGas =
@@ -204,6 +234,11 @@ async function auditLedger(
             e.finalized === e.verifiedAvailable,
           'EVENT_LIFECYCLE_MISMATCH',
         )
+        if (e.accepted !== null) counts.accepted++
+        if (e.rpc !== null) counts.dispatched++
+        if (e.included !== null) counts.included++
+        if (e.finalized !== null) counts.finalized++
+        if (e.consumerApplied !== null) counts.applied++
         seen.add(e.id)
       }
     }
@@ -212,10 +247,16 @@ async function auditLedger(
     stream.destroy()
     unzip.destroy()
   }
+  check(stopped === !!stop, 'MISSING_STOP_BOUNDARY')
   for (const id of positions.keys()) check(seen.has(id), 'MISSING_EVENT')
   return {
     offered: seen.size,
-    transactions: families.length,
+    progress: {
+      ...counts,
+      unmined: open ? 1 : 0,
+      provisional: families.filter((f) => f.block !== null && f.final === null)
+        .length,
+    },
     finalizedWei,
     provisionalWei,
     upperReservedWei: reservedWei,
@@ -228,26 +269,45 @@ export async function verifyCore(dir: string) {
   const m = envelope.parse(JSON.parse(source.toString()))
   const result = z
     .object({
+      status: z.enum(['COMPLETED', 'STOPPED']),
+      stop: stopBoundary.optional(),
       reviewSha256: z
         .string()
         .regex(/^[a-f0-9]{64}$/)
         .optional(),
     })
     .parse(JSON.parse(await readFile(join(dir, 'result.json'), 'utf8')))
+  check((result.status === 'STOPPED') === !!result.stop, 'INVALID_RUN_STOP')
   const work = await mkdtemp(join(tmpdir(), 'blobbus-core-verify-'))
   try {
     const target = join(work, 'run')
-    const replay = await runCore([
-      m.scenario,
-      String(m.seed),
-      m.content,
-      m.fee,
-      m.mode ?? (m.presets.length === 1 ? m.presets[0]! : 'paired'),
-      target,
-      '--budget-wei',
-      m.resources.totalBudgetWei,
-      ...(result.reviewSha256 ? ['--review-sha256', result.reviewSha256] : []),
-    ])
+    const replay = await runCore(
+      [
+        m.scenario,
+        String(m.seed),
+        m.content,
+        m.fee,
+        m.mode ?? (m.presets.length === 1 ? m.presets[0]! : 'paired'),
+        target,
+        '--budget-wei',
+        m.resources.totalBudgetWei,
+        ...(result.reviewSha256
+          ? ['--review-sha256', result.reviewSha256]
+          : []),
+      ],
+      result.stop,
+    )
+    check(
+      (await shaFile(join(target, 'finish-or-stop'))) ===
+        (await shaFile(join(dir, 'finish-or-stop'))),
+      'CONTROL_DECISION_MISMATCH',
+    )
+    if (result.stop)
+      check(
+        (await shaFile(join(target, 'stop.json'))) ===
+          (await shaFile(join(dir, 'stop.json'))),
+        'STOP_REPLAY_MISMATCH',
+      )
     check(
       digest(source) === (await shaFile(join(target, 'manifest.json'))),
       'MANIFEST_REPLAY_MISMATCH',
@@ -274,12 +334,34 @@ export async function verifyCore(dir: string) {
         (await shaFile(join(dir, f.file))) === f.sha256,
         'JOURNAL_REPLAY_MISMATCH ' + f.file,
       )
+    const progress = coreStatus(dir).progress
+    const replayProgress = coreStatus(target).progress
+    check(
+      progress &&
+        replayProgress &&
+        progress.phase === 'WRITING' &&
+        progress.modelTimeMs === plan.censorAtMs &&
+        progress.offered === replay.offered &&
+        progress.plannedOffers === replayProgress.plannedOffers &&
+        progress.policies.length === replay.results.length,
+      'PROGRESS_MISMATCH',
+    )
     for (const r of replay.results) {
+      const journal = r.configuration?.journal ?? r.preset
       const a = await auditLedger(
-        join(dir, (r.configuration?.journal ?? r.preset) + '.jsonl.gz'),
+        join(dir, journal + '.jsonl.gz'),
         trace,
         plan,
         model,
+        result.stop,
+      )
+      const counters = progress.policies.find((p) => p.journal === journal)
+      check(
+        counters &&
+          Object.entries(a.progress).every(
+            ([k, v]) => counters[k as keyof typeof a.progress] === v,
+          ),
+        'PROGRESS_MISMATCH',
       )
       check(
         a.offered === replay.offered &&
@@ -292,6 +374,7 @@ export async function verifyCore(dir: string) {
     return {
       source: model.series,
       verified: true,
+      status: replay.status,
       resultSha256: replay.resultSha256,
       offered: replay.offered,
       presets: m.presets.length,

@@ -48,6 +48,7 @@ export async function* cohort(
   horizonMs = 1920000,
   options: {
     scenarioId?: string
+    stopGeneration?: () => boolean
     onVerifiedOffer?: (event: VerifiedRecord, atMs: number) => void
     onVerifiedPreload?: (event: VerifiedRecord) => void
     boundary?: BoundaryScenario
@@ -146,6 +147,14 @@ export async function* cohort(
     ? preloadedPoints(options.boundary)
     : offered(row, seed, horizonMs, version)
   for (const point of points) {
+    if (options.stopGeneration?.()) {
+      yield {
+        kind: 'stopped' as const,
+        offered: count,
+        offeredRowsSha256: hash.digest('hex'),
+      }
+      return
+    }
     if (pending && pending.offeredAtMs <= point.offeredAtMs) {
       yield track(pending)
       pending = undefined

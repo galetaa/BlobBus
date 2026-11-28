@@ -8,6 +8,16 @@ import { study } from './plan.js'
 async function main() {
   const args = process.argv.slice(2)
   if (args[0] === '--') args.shift()
+  if (args.length === 3 && args[0] === 'status' && args[1] === 'core') {
+    const { coreStatus } = await import('./core-stop.js')
+    console.log(JSON.stringify(coreStatus(args[2]!)))
+    return
+  }
+  if (args.length === 3 && args[0] === 'stop' && args[1] === 'core') {
+    const { requestCoreStop } = await import('./core-stop.js')
+    console.log(JSON.stringify(requestCoreStop(args[2]!)))
+    return
+  }
   if (args.length === 3 && args[0] === 'verify' && args[1] === 'core') {
     const { verifyCore } = await import('./verify-core.js')
     console.log(JSON.stringify(await verifyCore(args[2]!)))

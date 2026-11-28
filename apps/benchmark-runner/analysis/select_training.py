@@ -138,7 +138,8 @@ def training_cell(directories):
         encoded = (path / "result.json").read_bytes()
         result = json.loads(encoded)
         require(
-            verification["verified"]
+            result["status"] == "COMPLETED"
+            and verification["verified"]
             and verification["resultSha256"] == hashlib.sha256(encoded).hexdigest()
             and result["manifestSha256"] == manifest_sha,
             "result digest mismatch",

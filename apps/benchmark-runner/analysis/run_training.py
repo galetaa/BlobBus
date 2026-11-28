@@ -26,8 +26,13 @@ def run_cell(root, scenario, content, fee, seeds):
         for seed in seeds:
             path = cell / str(seed)
             paths.append(path)
-            if (path / "result.json").is_file():
-                continue
+            result = path / "result.json"
+            if result.is_file():
+                status = json.loads(result.read_bytes())["status"]
+                if status == "COMPLETED":
+                    continue
+                require(status == "STOPPED", "unexpected training run status")
+
             if path.exists():
                 # Preserve a stopped process's incomplete journals for diagnosis.
                 previous = cell / f"{seed}.incomplete.{uuid4().hex}"
@@ -49,6 +54,10 @@ def run_cell(root, scenario, content, fee, seeds):
                 stdout=subprocess.DEVNULL,
                 pass_fds=(lock.fileno(),),
                 check=True,
+            )
+            require(
+                json.loads(result.read_bytes())["status"] == "COMPLETED",
+                f"training stopped at {path}; partial run retained",
             )
         selection = training_cell(paths)
         require(

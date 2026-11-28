@@ -1,3 +1,10 @@
+import {
+  stopPending,
+  decideTerminal,
+  syncDirectory,
+  type StopBoundary,
+} from './core-stop.js'
+import { workerIdentity } from './core-worker.js'
 import { Journal } from './core-journal.js'
 import {
   mkdirSync,
@@ -22,8 +29,9 @@ function publish(dir: string, file: string, body: unknown) {
     flush: true,
   })
   renameSync(temp, join(dir, file))
+  syncDirectory(dir)
 }
-export async function runCore(args: string[]) {
+export async function runCore(args: string[], replayStop?: StopBoundary) {
   if (!args[5]) throw Error('MISSING_OUTPUT_DIRECTORY')
   const options = coreOptions(args.slice(6), true)
   const profile = await coreProfile(args.slice(0, 5), options.budgetLimitWei)
@@ -50,8 +58,10 @@ export async function runCore(args: string[]) {
       throw Error('INSUFFICIENT_STORAGE')
   }
   mkdirSync(dir, { mode: 0o700 })
+  syncDirectory(dirname(dir))
   const files: Journal[] = []
   try {
+    publish(dir, 'worker.json', workerIdentity())
     publish(dir, 'manifest.json', manifest)
     if (reviewed) publish(dir, 'dry-run.json', reviewed)
     const journal = (name: string) => {
@@ -62,7 +72,53 @@ export async function runCore(args: string[]) {
     const input = journal('cohort')
     const engines = new Map<string, CoreReplay>()
     let inputDigest = '',
-      offered = 0
+      offered = 0,
+      lastOfferAt = 0
+    const start = performance.now()
+    const startedAt = new Date().toISOString()
+    let lastSample = -Infinity
+    let phase: string | undefined
+    function progress(
+      next: 'GENERATING' | 'DRAINING' | 'RECONCILING' | 'WRITING',
+      atMs: number,
+    ) {
+      const now = performance.now()
+      if (phase === next && now - lastSample < 1000) return
+      phase = next
+      lastSample = now
+      publish(dir, 'progress.json', {
+        startedAt,
+        sampledAt: new Date().toISOString(),
+        elapsedMs: Math.floor(now - start),
+        phase,
+        modelTimeMs: atMs,
+        offered,
+        plannedOffers: reviewed?.workload.offered ?? null,
+        policies: [...engines].map(([journal, engine]) => ({
+          journal,
+          ...engine.progress(),
+        })),
+      })
+    }
+    let stop: StopBoundary | undefined
+    function shouldStop(phase: StopBoundary['phase'], atMs: number) {
+      if (stop) return true
+      const requested = replayStop
+        ? replayStop.phase === phase &&
+          replayStop.offered === offered &&
+          replayStop.atMs === atMs
+        : stopPending(dir)
+      if (requested) {
+        if (replayStop && !decideTerminal(dir, 'STOP'))
+          throw Error('RUN_ALREADY_FINISHING')
+        stop = { phase, atMs, offered }
+        // Keep the exact observed cut even if reconciliation later fails.
+        publish(dir, 'stop.json', stop)
+        for (const engine of engines.values()) engine.stop(atMs)
+        progress('RECONCILING', atMs)
+      }
+      return requested
+    }
     for await (const entry of cohort(
       row,
       seed,
@@ -70,8 +126,12 @@ export async function runCore(args: string[]) {
       plan.version,
       plan.timeline.warmup + plan.timeline.steady,
       {
+        stopGeneration: () => shouldStop('GENERATING', lastOfferAt),
         onVerifiedOffer(e, t) {
+          offered++
+          lastOfferAt = t
           for (const engine of engines.values()) engine.offer(e, t)
+          progress('GENERATING', t)
         },
       },
     )) {
@@ -104,26 +164,49 @@ export async function runCore(args: string[]) {
             ),
           )
         }
+        progress('GENERATING', 0)
       }
-      if (entry.kind === 'complete') {
+      if (entry.kind === 'complete' || entry.kind === 'stopped') {
         inputDigest = entry.offeredRowsSha256
-        offered = entry.offered
+        if (offered !== entry.offered) throw Error('OFFER_COUNT_MISMATCH')
       }
     }
     if (!inputDigest || engines.size !== configurations.length)
       throw Error('INCOMPLETE_SIMULATION_INPUT')
-    if (reviewed && reviewed.workload.offeredRowsSha256 !== inputDigest)
+    const truncated = stop?.phase === 'GENERATING'
+    if (
+      reviewed &&
+      !truncated &&
+      reviewed.workload.offeredRowsSha256 !== inputDigest
+    )
       throw Error('REVIEWED_WORKLOAD_CHANGED')
+    // During drain, each boundary precedes all work at that timestamp. Keep
+    // all policies on the same clock so that a stop can be replayed exactly.
+    for (let at = lastOfferAt; at < plan.censorAtMs; at += plan.fees.slotMs) {
+      shouldStop('DRAINING', at)
+      const end = Math.min(at + plan.fees.slotMs - 1, plan.censorAtMs - 1)
+      for (const engine of engines.values()) engine.advance(end)
+      progress(stop ? 'RECONCILING' : 'DRAINING', end)
+    }
+    if (!stop) {
+      const end = plan.censorAtMs
+      if (replayStop) {
+        if (!shouldStop('DRAINING', end))
+          throw Error('UNREACHABLE_STOP_BOUNDARY')
+      } else if (decideTerminal(dir, 'FINISH')) shouldStop('DRAINING', end)
+    }
     const results = configurations.map((config) => ({
       preset: config.preset,
       ...(grid && { configuration: config }),
       ...engines.get(config.journal)!.finish(),
     }))
+    progress('WRITING', plan.censorAtMs)
     for (const r of results)
       if (r.warmup.offered + r.steady.offered !== offered)
         throw Error('OFFER_COUNT_MISMATCH')
     const result = {
-      status: 'COMPLETED',
+      status: stop ? 'STOPPED' : 'COMPLETED',
+      ...(stop && { stop }),
       ...(reviewed && { reviewSha256: reviewed.reviewSha256 }),
       source: model.series,
       manifestSha256: digest(readFileSync(join(dir, 'manifest.json'))),
@@ -135,13 +218,16 @@ export async function runCore(args: string[]) {
     if (
       reviewed &&
       (result.manifestSha256 !== reviewed.manifestSha256 ||
-        result.files[0]?.sha256 !== reviewed.workload.cohortGzipSha256 ||
-        input.byteLength !== reviewed.workload.cohortGzipBytes)
+        (!truncated &&
+          (result.files[0]?.sha256 !== reviewed.workload.cohortGzipSha256 ||
+            input.byteLength !== reviewed.workload.cohortGzipBytes)))
     )
       throw Error('REVIEWED_WORKLOAD_CHANGED')
     publish(dir, 'result.json', result)
     return {
       directory: dir,
+      status: result.status,
+      ...(stop && { stop }),
       resultSha256: digest(readFileSync(join(dir, 'result.json'))),
       offered,
       results,

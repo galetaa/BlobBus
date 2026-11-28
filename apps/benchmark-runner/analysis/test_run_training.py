@@ -21,12 +21,12 @@ class CampaignTest(unittest.TestCase):
             (cell / "1001").mkdir(parents=True)
             (cell / "1001" / "manifest.json").write_text("partial")
             (cell / "1002").mkdir()
-            (cell / "1002" / "result.json").write_text("already completed")
+            (cell / "1002" / "result.json").write_text('{"status":"COMPLETED"}')
 
             def fake_run(cmd, **kwargs):
                 path = Path(cmd[-1])
                 path.mkdir()
-                (path / "result.json").write_text("completed")
+                (path / "result.json").write_text('{"status":"COMPLETED"}')
 
             sel = {"cell": {"scenario": "W1-01", "content": "zero80", "fee": "high"}}
             args = (root, "W1-01", "zero80", "high", [1001, 1002])
@@ -50,6 +50,40 @@ class CampaignTest(unittest.TestCase):
                     run_cell(*args)
                 self.assertEqual((cell / "selection.json").read_bytes(), first)
                 self.assertEqual(json.loads(first), sel)
+
+    def test_stop_ends_campaign_and_explicit_resume_preserves_stopped_seed(self):
+        with TemporaryDirectory() as temp, contextlib.redirect_stdout(
+            io.StringIO()
+        ), contextlib.redirect_stderr(io.StringIO()):
+            root = Path(temp)
+            cell = root / "W1-01" / "zero80" / "high"
+            statuses = iter(["STOPPED", "COMPLETED", "COMPLETED"])
+
+            def run_seed(cmd, **kwargs):
+                path = Path(cmd[-1])
+                path.mkdir()
+                (path / "result.json").write_text(
+                    json.dumps({"status": next(statuses)})
+                )
+
+            selection = {
+                "cell": {"scenario": "W1-01", "content": "zero80", "fee": "high"}
+            }
+            args = (root, "W1-01", "zero80", "high", [1001, 1002])
+            with patch("run_training.subprocess.run", side_effect=run_seed), patch(
+                "run_training.training_cell", return_value=selection
+            ) as verify:
+                with self.assertRaisesRegex(ValueError, "training stopped"):
+                    run_cell(*args)
+                verify.assert_not_called()
+                self.assertFalse((cell / "1002").exists())
+                run_cell(*args)
+                (previous,) = cell.glob("1001.incomplete.*/result.json")
+                self.assertEqual(json.loads(previous.read_bytes())["status"], "STOPPED")
+                self.assertEqual(
+                    json.loads((cell / "1001/result.json").read_bytes())["status"],
+                    "COMPLETED",
+                )
 
     def test_lock_rejects_concurrent_seed_writer(self):
         with TemporaryDirectory() as temp:

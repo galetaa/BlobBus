@@ -87,6 +87,7 @@ export async function coreProfile(args: string[], budgetLimitWei?: string) {
       resourceProfile: 'CUSTOM_BUDGET',
       designBudgetWei,
     }),
+    controlVersion: 1,
     version: model.version,
     source: model.series,
     ...fingerprint(),

@@ -14,3 +14,7 @@
 Чистая распаковка `ed0cbfd` на Linux x86_64, Node 22.21.1, pnpm 10.18.3 и встроенная SQLite 3.50.4 прошла frozen install, lint, typecheck, build, test:unit, test:integration, test:contracts и protocol:vectors. В ней прошли 17 модульных, 6 интеграционных и 6 Solidity-тестов. Дополнительный T-REL-002 из `456d2e2` прошёл на том же хосте. Интеграции запускаются командой `pnpm test:integration` в одноразовом PostgreSQL.
 
 Область этих измерений заканчивается на durable admission. Отправка очереди в Registry, независимое восстановление reader, применение consumer, показатели производительности и cloud acceptance требуют отдельных прогонов. Полный R1 и учебные gates открыты. [Инструкция запуска](../../apps/publisher/README.md)
+
+## Локальная проверка отказов
+
+Из корня репозитория запустите `pnpm test:fault`. Команда собирает четыре приложения и воспроизводит остановку SQLite producer и consumer на границах commit, потерю HTTP-ответа после внешнего изменения, SIGKILL publisher до и после commit, потерю ответа RPC, смену lease, reorg, выдачу DLQ и конфликт финализированной истории. PostgreSQL запускается во временных кластерах. Сетевые сценарии этого набора используют управляемые ответы RPC. Финальность в собственной сети и восстановление архива подтверждаются отдельными прогонами. [Внешний HTTP-эффект](external-effect.json) · [Повтор доставки в частной Electra](event-content/delivery-replay-electra.json)

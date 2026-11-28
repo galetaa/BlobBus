@@ -35,6 +35,16 @@ export const profileSchema = z.strictObject({
   gatewayPort: z.number().int().min(1).max(65535),
   minimumFreeMiB: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   admissionPolicy: path,
+  publisherSender: z
+    .strictObject({
+      payer: z.string().regex(/^0x[0-9a-f]{40}$/),
+      payerKeyFile: path,
+      initialNonce: z.string().regex(/^(0|[1-9][0-9]{0,19})$/),
+      totalBudgetWei: z.string().regex(/^[1-9][0-9]{0,77}$/),
+      feesFile: path,
+      feesSha256: digest,
+    })
+    .optional(),
   producerDelivery: z
     .strictObject({
       producer: z.string().regex(/^0x[0-9a-f]{40}$/),
@@ -65,7 +75,12 @@ export function jsonSchema() {
     ...z.toJSONSchema(profileSchema),
     allOf: [
       {
-        if: { required: ['producerDelivery'] },
+        if: {
+          anyOf: [
+            { required: ['producerDelivery'] },
+            { required: ['publisherSender'] },
+          ],
+        },
         then: {
           properties: {
             chain: { properties: { mode: { const: 'local-electra' } } },
@@ -125,6 +140,8 @@ export function loadProfile(
       throw new Failure(2, 'CHAIN_PROFILE_MISMATCH')
     if (config.producerDelivery && config.chain.mode !== 'local-electra')
       throw new Failure(2, 'PRODUCER_DELIVERY_REQUIRES_PRIVATE_CHAIN')
+    if (config.publisherSender && mode !== 'local-electra')
+      throw new Failure(2, 'SENDER_REQUIRES_PRIVATE_CHAIN')
     return { config, directory: dirname(file) }
   } catch (error) {
     if (error instanceof Failure) throw error

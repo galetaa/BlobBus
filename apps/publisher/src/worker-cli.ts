@@ -5,7 +5,9 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { privateKeyToAccount } from 'viem/accounts'
 import { z } from 'zod'
 import type { Pool } from 'pg'
-import { parseExactJson, type ApplicationManifest } from '@blobbus/config'
+import { readDispatchFees } from '@blobbus/config/dispatch-fees'
+import { workerLifecycle } from '@blobbus/config/worker-lifecycle'
+import type { ApplicationManifest } from '@blobbus/config'
 import { readBounded } from '@blobbus/config/files'
 import { address, bytes32, signature65, uint256 } from '@blobbus/protocol'
 import { qualifiedSources } from '@blobbus/chain'
@@ -15,16 +17,6 @@ import { dispatchTick } from './dispatch-worker.js'
 import { prepareReplacement } from './replacement.js'
 import { reconcileFamily } from './reconciliation.js'
 
-const u256 = z.string().transform((v) => BigInt(uint256(v)))
-const feeConfig = z.strictObject({
-  relayCheckpoints: z.boolean().default(false),
-  requiredTransport: z.enum(['CALLDATA', 'BLOB']).optional(),
-  maxFeePerGas: u256,
-  maxPriorityFeePerGas: u256,
-  maxFeePerBlobGas: u256,
-  maxGasLimit: u256,
-  gasMarginBps: u256,
-})
 function configuredNetwork(
   manifest: ApplicationManifest,
   env: (name: string) => string,
@@ -34,8 +26,9 @@ function configuredNetwork(
       readBounded(env('BB_PAYER_KEY_FILE'), 128).toString('ascii').trim(),
     ),
   )
-  const { requiredTransport, relayCheckpoints, ...fees } = feeConfig.parse(
-    parseExactJson(readBounded(env('BB_DISPATCH_FEES_FILE'), 8192), 8192),
+  const { requiredTransport, relayCheckpoints, ...fees } = readDispatchFees(
+    env('BB_DISPATCH_FEES_FILE'),
+    process.env.BB_DISPATCH_FEES_SHA256,
   )
   return {
     ...qualifiedSources(manifest, env),
@@ -84,14 +77,14 @@ export async function runDispatch(
     throw new Error('SENDER_CONFIGURATION_MISMATCH')
   const worker = randomUUID(),
     store = new DispatchStore(db, ctx, manifest, config.digest)
-  let stopping = false
-  const stop = () => {
-    stopping = true
-  }
-  process.once('SIGTERM', stop)
-  process.once('SIGINT', stop)
+  const lifecycle = workerLifecycle()
   try {
+    if (process.env.BB_SUPERVISED === '1') {
+      await network.checkDeployment()
+      lifecycle.ready()
+    }
     do {
+      if (lifecycle.stopping) break
       const started = Date.now()
       observer?.startTick()
       const lease = await claimSender(db, accountId, worker)
@@ -161,15 +154,14 @@ export async function runDispatch(
           )
         }
       } else if (action !== 'dispatch-worker') throw new Error('LEASE_BUSY')
-      if (action === 'dispatch-worker' && !stopping) {
+      if (action === 'dispatch-worker' && !lifecycle.stopping) {
         const delay = Math.max(0, 1000 - (Date.now() - started))
         if (observer) await observer.sleep(delay)
         else await sleep(delay)
       }
-    } while (action === 'dispatch-worker' && !stopping)
+    } while (action === 'dispatch-worker' && !lifecycle.stopping)
   } finally {
     observer?.close()
-    process.removeListener('SIGTERM', stop)
-    process.removeListener('SIGINT', stop)
+    lifecycle.close()
   }
 }

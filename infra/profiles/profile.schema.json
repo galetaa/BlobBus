@@ -33,6 +33,48 @@
       "minLength": 1,
       "maxLength": 4096
     },
+    "publisherSender": {
+      "type": "object",
+      "properties": {
+        "payer": {
+          "type": "string",
+          "pattern": "^0x[0-9a-f]{40}$"
+        },
+        "payerKeyFile": {
+          "pattern": "^[^\\x00]+$",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "initialNonce": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "totalBudgetWei": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,77}$"
+        },
+        "feesFile": {
+          "pattern": "^[^\\x00]+$",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "feesSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "payer",
+        "payerKeyFile",
+        "initialNonce",
+        "totalBudgetWei",
+        "feesFile",
+        "feesSha256"
+      ],
+      "additionalProperties": false
+    },
     "producerDelivery": {
       "type": "object",
       "properties": {
@@ -160,8 +202,17 @@
   "allOf": [
     {
       "if": {
-        "required": [
-          "producerDelivery"
+        "anyOf": [
+          {
+            "required": [
+              "producerDelivery"
+            ]
+          },
+          {
+            "required": [
+              "publisherSender"
+            ]
+          }
         ]
       },
       "then": {

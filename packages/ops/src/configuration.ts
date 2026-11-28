@@ -1,9 +1,12 @@
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { parseExactJson } from '@blobbus/config'
+import { readDispatchFees } from '@blobbus/config/dispatch-fees'
 import { admissionPolicy } from '@blobbus/config/admission-policy'
 import { readApplication, readBounded } from '@blobbus/config/files'
 import {
+  uint64,
+  uint256,
   MAX_BATCH_BYTES,
   MAX_PAYLOAD_BYTES,
   MAX_RECORDS,
@@ -84,7 +87,31 @@ export async function validateProfile({ config, directory }: Loaded) {
     )
   )
     throw new Failure(2, 'PRODUCER_NOT_IN_MANIFEST')
+  const sender = config.publisherSender
+  if (sender) {
+    if (manifest.domain.chainId !== 4311928n)
+      throw new Failure(2, 'UNQUALIFIED_LOCAL_SENDER_CHAIN')
+    if (manifest.lanes.some((lane) => lane.producer === sender.payer))
+      throw new Failure(2, 'PAYER_MUST_BE_SEPARATE')
+    try {
+      uint64(sender.initialNonce)
+      uint256(sender.totalBudgetWei)
+      readDispatchFees(resolve(directory, sender.feesFile), sender.feesSha256)
+    } catch {
+      throw new Failure(2, 'SENDER_CONFIGURATION_INVALID')
+    }
+  }
   const effective = {
+    ...(sender
+      ? {
+          publisherSender: {
+            payer: sender.payer,
+            initialNonce: sender.initialNonce,
+            totalBudgetWei: sender.totalBudgetWei,
+            feesSha256: sender.feesSha256,
+          },
+        }
+      : {}),
     version: config.version,
     ...(config.producerDelivery
       ? { outboxProducer: config.producerDelivery.producer }

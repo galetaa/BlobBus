@@ -1,0 +1,49 @@
+{
+  "chainId": "4311928",
+  "genesisHash": "0x3e9d3e4fa94c796a3ad3f805d925e74b369d044c7456dc8addb028076dd519b0",
+  "registry": "0x781894991fd1fb893ffdd593891ffd01bc097435",
+  "deploymentTx": "0x3b99f3651677309b187bfc820a3fdc0d222485599ec2f51e4ffea41b20c27551",
+  "firstScanBlock": "2",
+  "scanBlock": "10",
+  "services": [
+    "publisher",
+    "reader",
+    "reader-worker",
+    "publisher-sender",
+    "demo-producer",
+    "outbox-dispatch",
+    "event-signer",
+    "dashboard"
+  ],
+  "contextIdsPreserved": true,
+  "ownerSessionPreserved": true,
+  "draftPreserved": true,
+  "publication": {
+    "eventId": "0x96dcc983d81c1de9f2bcf10c161e0d7bdfcbabfc7e6f1fd9bd9177d93b632b96",
+    "outboxState": "ADMITTED",
+    "admission": {
+      "state": "QUEUED",
+      "accepted_at": "2026-11-28T10:56:34.862Z",
+      "deadline_at": "2026-11-28T10:57:34.862Z",
+      "policy_version": 1,
+      "signature_bytes": 65,
+      "crypto_result": "VALID"
+    },
+    "occurrence": {
+      "publicationId": "bd30ef96-21a4-4dd7-a9b8-9b5348d75a58",
+      "recordIndex": 0,
+      "transport": "BLOB",
+      "transactionHash": "0xcdaf38ce6859eee6da4950e3ff3c6bdf25eb7b54ad77d12a8dee1275ac7515a9",
+      "blockHash": "0xd3de38788b5fa61e2846ad8c95cb7163d70fe02724587dd2408cb5b2f064d618",
+      "blockNumber": "10",
+      "logIndex": 0,
+      "chainState": "INCLUDED",
+      "availability": "AVAILABLE",
+      "publisher": "0x3fc2fb0025fa2ea7cac140776dee9bc8680af8a9",
+      "observedAt": "2026-11-28T10:56:46.742Z"
+    }
+  },
+  "readerReady": 200,
+  "missingEventViaBff": 404,
+  "configSha256": "31c43a7c8c9280280ac354a195ad514c70ab7398d94b3cb56349bb89ecfe4bd3"
+}

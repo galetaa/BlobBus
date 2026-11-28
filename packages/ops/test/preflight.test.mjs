@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
 import process from 'node:process'
+import { readDispatchFees } from '@blobbus/config/dispatch-fees'
 import { jsonSchema, loadProfile, root } from '../src/profile.ts'
 
 const fixtures = resolve(root, 'fixtures/gpu-v1')
@@ -100,6 +101,17 @@ test('profile, duplicate fields, unknown fields and incompatible live modes fail
   await save()
   assert.throws(() => load(), /PRODUCER_DELIVERY_REQUIRES_PRIVATE_CHAIN/)
   delete config.producerDelivery
+  config.publisherSender = {
+    payer: '0x' + '2'.repeat(40),
+    payerKeyFile: 'payer',
+    initialNonce: '0',
+    totalBudgetWei: '1',
+    feesFile: 'fees',
+    feesSha256: '0'.repeat(64),
+  }
+  await save()
+  assert.throws(() => load(), /SENDER_REQUIRES_PRIVATE_CHAIN/)
+  delete config.publisherSender
   for (const profile of ['course-demo', 'prod-like', 'testnet', 'local-full']) {
     config.profile = profile
     await save()
@@ -245,4 +257,33 @@ test('live preflight checks both sources, rejects changed registry code and reda
   assert.equal(unavailable.status, 4)
   assert.equal(unavailable.report.retryable, true)
   assert.ok(!unavailable.text.includes(secret))
+})
+
+test('the payer reads the exact pinned fee file and rejects unrepresentable policy values', async (t) => {
+  const { directory } = await workspace(t)
+  const file = join(directory, 'fees.json')
+  const fees = {
+    maxFeePerGas: '2',
+    maxPriorityFeePerGas: '1',
+    maxFeePerBlobGas: '3',
+    maxGasLimit: '1000000',
+    gasMarginBps: '12000',
+  }
+  const bytes = JSON.stringify(fees)
+  await writeFile(file, bytes)
+  assert.equal(readDispatchFees(file, sha256(bytes)).maxFeePerGas, 2n)
+  await writeFile(file, bytes + '\n')
+  assert.throws(
+    () => readDispatchFees(file, sha256(bytes)),
+    /DISPATCH_FEE_PIN_MISMATCH/,
+  )
+  for (const changes of [
+    { maxPriorityFeePerGas: '3' },
+    { gasMarginBps: '9999' },
+    { maxGasLimit: (2n ** 256n).toString() },
+  ]) {
+    const invalid = JSON.stringify({ ...fees, ...changes })
+    await writeFile(file, invalid)
+    assert.throws(() => readDispatchFees(file, sha256(invalid)))
+  }
 })

@@ -30,8 +30,11 @@ test(
       liveProfile || resolve(root, 'infra/profiles/local-demo.json')
     const profile = JSON.parse(await readFile(profileFile))
     // Qualification only uses credentials created for this disposable installation.
+    delete profile.publisherSender
     delete profile.producerDelivery
     const pipeline = process.env.BB_TEST_LOCAL_PIPELINE === '1'
+    const broadcast = process.env.BB_TEST_LOCAL_BROADCAST === '1'
+    if (broadcast) assert.ok(pipeline)
     if (pipeline) assert.ok(liveProfile)
     const directory = dirname(resolve(profileFile))
     if (liveProfile) {
@@ -159,7 +162,11 @@ test(
       try {
         env.BB_READER_API_KEY_FILE = join(base, 'read.key')
         const keys = [
-          ['events:read', lane.serviceClasses[0], env.BB_READER_API_KEY_FILE],
+          [
+            'events:read',
+            pipeline ? 2 : lane.serviceClasses[0],
+            env.BB_READER_API_KEY_FILE,
+          ],
         ]
         if (pipeline)
           keys.push([
@@ -227,6 +234,7 @@ test(
                   'publisher',
                   'reader',
                   'reader-worker',
+                  ...(profile.publisherSender ? ['publisher-sender'] : []),
                   'demo-producer',
                   ...(pipeline ? ['outbox-dispatch', 'event-signer'] : []),
                   'dashboard',
@@ -280,7 +288,7 @@ test(
     const receipt = await response.json()
     const draftUrl = origin + '/bff/v1/jobs/drafts/' + receipt.draftId
     let publication
-    async function admission(contextId, eventId) {
+    async function admission(contextId, eventId, sending = false) {
       const db = new pg.Client({
         connectionString: await readFile(
           join(state.credentials, 'publisher.url'),
@@ -297,7 +305,12 @@ test(
         )
         assert.equal(result.rowCount, 1)
         const [row] = result.rows
-        assert.equal(row.state, 'QUEUED')
+        assert.ok(
+          (sending
+            ? ['QUEUED', 'RESERVED', 'DISPATCHED', 'SETTLED']
+            : ['QUEUED']
+          ).includes(row.state),
+        )
         assert.equal(row.signature_bytes, 65)
         assert.equal(row.crypto_result, 'VALID')
         assert.ok(row.policy_version > 0 && row.deadline_at >= row.accepted_at)
@@ -341,6 +354,26 @@ test(
       }
     }
     await stop()
+    if (broadcast) {
+      const fees = {
+        maxFeePerGas: '5000000000',
+        maxPriorityFeePerGas: '1000000000',
+        maxFeePerBlobGas: '1000000000',
+        maxGasLimit: '1000000',
+        gasMarginBps: '12000',
+      }
+      const raw = JSON.stringify(fees)
+      profile.publisherSender = {
+        payer: process.env.BB_TEST_LOCAL_PAYER_ADDRESS,
+        payerKeyFile: resolve(process.env.BB_TEST_LOCAL_PAYER_KEY_FILE),
+        initialNonce: '0',
+        totalBudgetWei: '10000000000000000',
+        feesFile: join(base, 'fees.json'),
+        feesSha256: createHash('sha256').update(raw).digest('hex'),
+      }
+      await writeFile(profile.publisherSender.feesFile, raw)
+      await writeFile(config, JSON.stringify(profile))
+    }
     const after = await start(true)
     const restored = await globalThis.fetch(
       origin + '/bff/v1/jobs/drafts/' + receipt.draftId,
@@ -356,10 +389,48 @@ test(
         restoredBody.publicationStatus.outboxState,
         publication.outboxState,
       )
-      assert.deepEqual(
-        await admission(after.publisherContextId, publication.eventId),
-        publication.admission,
+      const current = await admission(
+        after.publisherContextId,
+        publication.eventId,
+        broadcast,
       )
+      for (const field of [
+        'accepted_at',
+        'deadline_at',
+        'policy_version',
+        'signature_bytes',
+        'crypto_result',
+      ])
+        assert.deepEqual(current[field], publication.admission[field])
+      if (broadcast) {
+        const deadline = Date.now() + 120000
+        while (Date.now() < deadline) {
+          const event = await globalThis.fetch(
+            origin + '/bff/v1/events/' + publication.eventId,
+            { headers: { cookie } },
+          )
+          if (event.status === 200) {
+            const detail = await event.json()
+            const occurrence = detail.occurrences.find((o) =>
+              ['FINALIZED', 'INCLUDED'].includes(o.chainState),
+            )
+            if (
+              detail.verification === 'VALID' &&
+              occurrence?.availability === 'AVAILABLE'
+            ) {
+              assert.equal(detail.eventId, publication.eventId)
+              assert.equal(occurrence.publisher, profile.publisherSender.payer)
+              publication.occurrence = occurrence
+              break
+            }
+          } else assert.equal(event.status, 404)
+          await delay(400)
+        }
+        assert.ok(
+          publication.occurrence,
+          'Reader did not report an available canonical occurrence',
+        )
+      }
     }
     if (liveProfile) {
       assert.equal(before.readerContextId, after.readerContextId)

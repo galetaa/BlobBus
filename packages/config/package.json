@@ -43,6 +43,10 @@
     "./worker-lifecycle": {
       "types": "./dist/worker-lifecycle.d.ts",
       "import": "./dist/worker-lifecycle.js"
+    },
+    "./dispatch-fees": {
+      "types": "./dist/dispatch-fees.d.ts",
+      "import": "./dist/dispatch-fees.js"
     }
   },
   "scripts": {

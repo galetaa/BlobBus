@@ -11,16 +11,23 @@ const exec = promisify(execFile)
 const reader = resolve(root, 'apps/reader/dist/cli.js')
 const publisher = resolve(root, 'apps/publisher/dist/cli.js')
 
-async function provision(file: string, env: NodeJS.ProcessEnv, code: string) {
+async function provision(
+  file: string,
+  env: NodeJS.ProcessEnv,
+  code: string,
+  action: 'provision' | 'provision-sender' = 'provision',
+) {
   try {
-    const result = await exec(process.execPath, [file, 'provision'], {
+    const result = await exec(process.execPath, [file, action], {
       env,
       cwd: root,
       timeout: 45000,
       maxBuffer: 65536,
     })
-    return z.object({ contextId: z.uuid() }).parse(JSON.parse(result.stdout))
-      .contextId
+    const report: unknown = JSON.parse(result.stdout)
+    return action === 'provision'
+      ? z.object({ contextId: z.uuid() }).parse(report).contextId
+      : z.object({ accountId: z.uuid() }).parse(report).accountId
   } catch {
     throw new Failure(5, code)
   }
@@ -116,5 +123,34 @@ export async function startChainServices(
     ...readerEnv,
     ...archives,
   })
+  const sender = config.publisherSender
+  if (sender) {
+    const senderEnv = {
+      ...common,
+      BB_CONTEXT_ID: publisherContextId,
+      BB_ADMISSION_POLICY_FILE: policy,
+    }
+    const accountId = await provision(
+      publisher,
+      {
+        ...senderEnv,
+        BB_MIGRATION_DB_URL_FILE: owner,
+        BB_PAYER_ADDRESS: sender.payer,
+        BB_INITIAL_NONCE: sender.initialNonce,
+        BB_TOTAL_BUDGET_WEI: sender.totalBudgetWei,
+      },
+      'SENDER_PROVISION_FAILED',
+      'provision-sender',
+    )
+    await services.worker('publisher-sender', publisher, ['dispatch-worker'], {
+      ...senderEnv,
+      ...pins,
+      BB_PUBLISHER_DB_URL_FILE: await verifyRoleFile(state, 'publisher'),
+      BB_SIGNER_ACCOUNT_ID: accountId,
+      BB_PAYER_KEY_FILE: resolve(directory, sender.payerKeyFile),
+      BB_DISPATCH_FEES_FILE: resolve(directory, sender.feesFile),
+      BB_DISPATCH_FEES_SHA256: sender.feesSha256,
+    })
+  }
   return { publisherOrigin, readerOrigin, publisherContextId, readerContextId }
 }

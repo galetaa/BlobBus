@@ -243,6 +243,11 @@ export function dashboardServer(
     if (!policy) throw new AuthError(503, 'POLICY_SERVICE_UNAVAILABLE')
     return { session, client: policy }
   }
+  api.get('/bff/v1/sender-budget', async (r, reply) => {
+    const { session, client } = await policyAccess(r)
+    reply.header('Cache-Control', 'no-store')
+    return client.senderBudget(session)
+  })
   api.get('/bff/v1/scheduler/runtime', async (r, reply) => {
     const { session, client } = await policyAccess(r, 'runtime')
     reply.header('Cache-Control', 'no-store')

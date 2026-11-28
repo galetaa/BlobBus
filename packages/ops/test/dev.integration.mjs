@@ -141,7 +141,7 @@ test(
       scopes: ['jobs:read', 'jobs:write', 'events:read'],
       jobGrants: [],
     }
-    if (broadcast) owner.scopes.push('scheduler:operate')
+    if (broadcast) owner.scopes.push('scheduler:operate', 'config:read')
     if (pipeline) {
       owner.scopes.push('jobs:publish', 'events:publish')
       owner.jobGrants.push({
@@ -415,7 +415,7 @@ test(
       assert.equal(op.status, 'PENDING')
       flushId = op.operationId
     }
-    await stop()
+    let moneyCheck
     if (broadcast) {
       const fees = {
         maxFeePerGas: '5000000000',
@@ -434,6 +434,33 @@ test(
         feesSha256: createHash('sha256').update(raw).digest('hex'),
       }
       await writeFile(profile.publisherSender.feesFile, raw)
+      if (consume && process.env.BB_TEST_LOCAL_STALE_BACKUP !== '1') {
+        const { bindTestSender, policyQualification } = await import(
+          './policy-qualification.mjs'
+        )
+        await bindTestSender(
+          state,
+          before.publisherContextId,
+          profile.publisherSender,
+        )
+        moneyCheck = policyQualification(
+          origin,
+          cookie,
+          session.csrfToken,
+          application.appId,
+        )
+        publication.money = {
+          activated: await moneyCheck.activate({
+            totalBudgetWei: '9007199254740993',
+            maxFeePerGas: '4000000000',
+            maxPriorityFeePerGas: '600000000',
+            maxFeePerBlobGas: '700000000',
+          }),
+        }
+      }
+    }
+    await stop()
+    if (broadcast) {
       if (consume)
         profile.consumer = await provisionConsumer({
           state,
@@ -561,6 +588,23 @@ test(
         publication.occurrence.transactionHash,
         flushId,
       )
+      if (moneyCheck) {
+        const { limits } = publication.money.activated
+        const paid = publication.settlement
+        assert.equal(paid.budgetWei, limits.totalBudgetWei)
+        assert.equal(paid.signedFeeCap, limits.maxFeePerGas)
+        assert.equal(paid.signedTip, limits.maxPriorityFeePerGas)
+        if (publication.occurrence.transport === 'BLOB')
+          assert.equal(paid.signedBlobFeeCap, limits.maxFeePerBlobGas)
+        publication.money.afterSettlement = await moneyCheck.activate({
+          totalBudgetWei: '0',
+        })
+        assert.equal(
+          publication.money.afterSettlement.finalizedWei,
+          paid.finalizedWei,
+        )
+        assert.equal(publication.money.afterSettlement.overcommitted, true)
+      }
       publication.consumer = await verifyConsumer(
         state,
         readerDb,
@@ -570,6 +614,11 @@ test(
       )
       await stop()
       after = await start(true)
+      if (moneyCheck)
+        assert.deepEqual(
+          await moneyCheck.budget(),
+          publication.money.afterSettlement,
+        )
       assert.deepEqual(
         await verifyConsumer(
           state,

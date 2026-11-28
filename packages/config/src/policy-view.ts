@@ -3,8 +3,56 @@ import { z } from 'zod'
 const positive = z.number().int().positive().max(2147483647)
 // B7 uses a 2000 ms guard and a 1000 ms maximum tick interval (Appendix B).
 const duration = positive.min(3001)
+const uint256Max = (2n ** 256n - 1n).toString()
+const wei = z
+  .string()
+  .max(78)
+  .regex(/^(0|[1-9][0-9]*)$/)
+  .refine(
+    (v) =>
+      v.length < uint256Max.length ||
+      (v.length === uint256Max.length && v <= uint256Max),
+  )
+export const senderLimits = z
+  .strictObject({
+    totalBudgetWei: wei,
+    maxFeePerGas: wei,
+    maxPriorityFeePerGas: wei,
+    maxFeePerBlobGas: wei,
+    maxGasLimit: wei,
+  })
+  .refine(
+    (v) =>
+      v.maxPriorityFeePerGas.length < v.maxFeePerGas.length ||
+      (v.maxPriorityFeePerGas.length === v.maxFeePerGas.length &&
+        v.maxPriorityFeePerGas <= v.maxFeePerGas),
+  )
+export type SenderLimits = z.infer<typeof senderLimits>
+const budgetAmounts = z.strictObject({
+  reservedWei: wei,
+  finalizedWei: wei,
+  remainingWei: wei,
+  overcommitted: z.boolean(),
+})
+export const budgetPreview = budgetAmounts.extend({
+  payer: z.string().regex(/^0x[0-9a-f]{40}$/),
+  limits: senderLimits,
+  ledgerRevision: z.string().regex(/^[1-9][0-9]*$/),
+})
+export const senderBudgetView = budgetPreview
+  .extend({
+    appId: z.string().regex(/^0x[0-9a-f]{64}$/),
+    version: positive,
+    deployment: senderLimits,
+  })
+  .nullable()
+export const senderBudgetResponse = z.strictObject({
+  appId: z.string().regex(/^0x[0-9a-f]{64}$/),
+  budget: senderBudgetView,
+})
 export const policySchema = z.strictObject({
   version: positive,
+  money: senderLimits.optional(),
   scheduler: z
     .strictObject({
       algorithm: z.enum(['EDF_DRR', 'blobbus_v1']),
@@ -75,6 +123,7 @@ export const policyRequests = {
   activate: selection.extend({ expectedActiveVersion: positive }),
 }
 export const policyPreview = z.strictObject({
+  budget: budgetPreview.optional(),
   simulationWindow: simulationWindow.optional(),
   backlogEvents: z.number().int().nonnegative(),
   selectedEvents: z.number().int().nonnegative(),

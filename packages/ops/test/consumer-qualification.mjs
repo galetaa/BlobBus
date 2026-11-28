@@ -150,7 +150,7 @@ export async function verifyPaidSettlement(
     const deadline = Date.now() + 90000
     while (Date.now() < deadline) {
       const { rows } = await db.query(
-        `SELECT q.state, f.id AS family_id, f.resolution, r.gas_used,r.gas_price,r.blob_gas_used,r.blob_gas_price,r.actual_wei,
+        `SELECT q.state,t.max_fee,t.tip,t.blob_fee, f.id AS family_id, f.resolution, r.gas_used,r.gas_price,r.blob_gas_used,r.blob_gas_price,r.actual_wei,
         b.total_wei,b.reserved_wei,b.finalized_wei,
         (SELECT sum(l.amount_wei)::text FROM publisher.budget_ledger l WHERE l.family_id=f.id AND l.kind='ACTUAL') AS charged
         FROM publisher.queue_items q JOIN publisher.nonce_families f ON f.batch_id=q.batch_id
@@ -182,6 +182,9 @@ export async function verifyPaidSettlement(
           eventId,
           transactionHash,
           familyId: r.family_id,
+          signedFeeCap: r.max_fee,
+          signedTip: r.tip,
+          signedBlobFeeCap: r.blob_fee,
           state: r.state,
           resolution: r.resolution,
           budgetWei: r.total_wei,

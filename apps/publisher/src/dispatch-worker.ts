@@ -45,17 +45,31 @@ export interface WorkerNetwork {
 export async function dispatchTick(
   store: DispatchStore,
   lease: SenderLease,
-  network: WorkerNetwork,
+  configured: WorkerNetwork,
 ) {
   const {
     rows: [runtime],
   } = await store.db.query(
-    `SELECT a.dispatch_paused,f.id AS flush_id,a.runtime_revision=f.expected_revision+1 AS current
+    `SELECT l.active_fee,l.active_tip,l.active_blob_fee,l.active_gas_cap,a.dispatch_paused,f.id AS flush_id,a.runtime_revision=f.expected_revision+1 AS current
      FROM publisher.admission_counters a LEFT JOIN publisher.scheduler_flushes f ON f.context_id=a.context_id AND f.result IS NULL
+     LEFT JOIN publisher.active_sender_limits l ON l.context_id=a.context_id AND l.account_id=$2
      WHERE a.context_id=$1`,
-    [store.contextId],
+    [store.contextId, lease.accountId],
   )
   if (!runtime) throw new Error('CONTEXT_MISMATCH')
+  const network: WorkerNetwork =
+    runtime.active_fee === null
+      ? configured
+      : {
+          ...configured,
+          fees: {
+            ...configured.fees,
+            maxFeePerGas: BigInt(runtime.active_fee),
+            maxPriorityFeePerGas: BigInt(runtime.active_tip),
+            maxFeePerBlobGas: BigInt(runtime.active_blob_fee),
+            maxGasLimit: BigInt(runtime.active_gas_cap),
+          },
+        }
   const id: string | undefined = runtime.flush_id ?? undefined
   if (!id) return runDecision(store, lease, network, runtime.dispatch_paused)
   let result: FlushResult

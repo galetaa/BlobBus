@@ -1,3 +1,4 @@
+import type { EstimationPolicy } from '@blobbus/chain'
 import type { Pool, PoolClient } from 'pg'
 import { address, uint64, uint256, type Address } from '@blobbus/protocol'
 import { dbBytes, inTransaction } from '@blobbus/db/transaction'
@@ -10,12 +11,20 @@ export async function provisionSender(
   payer: Address,
   initialNonce: string,
   cap: string,
+  fees?: Pick<
+    EstimationPolicy,
+    'maxFeePerGas' | 'maxPriorityFeePerGas' | 'maxFeePerBlobGas' | 'maxGasLimit'
+  >,
 ) {
   address(payer)
   uint64(initialNonce)
   uint256(cap)
   return inTransaction(db, async (c) => {
     await c.query('SET LOCAL ROLE bb_migrator')
+    await c.query(
+      'SELECT 1 FROM publisher.admission_counters WHERE context_id=$1 FOR UPDATE',
+      [contextId],
+    )
     await c.query(
       `INSERT INTO publisher.signer_accounts(chain_id,address,initial_nonce,next_nonce)
       SELECT chain_id,$2,$3,$3 FROM publisher.contexts WHERE id=$1 ON CONFLICT DO NOTHING`,
@@ -33,15 +42,49 @@ export async function provisionSender(
       `INSERT INTO publisher.sender_budgets(context_id,account_id,chain_id,total_wei) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING`,
       [contextId, a.id, a.chain_id, cap],
     )
-    if (
-      !(
-        await c.query(
-          'SELECT 1 FROM publisher.sender_budgets WHERE context_id=$1 AND account_id=$2 AND total_wei=$3',
-          [contextId, a.id, cap],
-        )
-      ).rowCount
+    const {
+      rows: [budget],
+    } = await c.query(
+      `SELECT b.total_wei,p.deployment_budget,p.max_fee,p.priority_fee,p.blob_fee,p.gas_cap
+      FROM publisher.sender_budgets b LEFT JOIN publisher.sender_policy_bindings p USING(context_id,account_id)
+      WHERE b.context_id=$1 AND b.account_id=$2`,
+      [contextId, a.id],
     )
+    if ((budget.deployment_budget ?? budget.total_wei) !== cap)
       throw new Error('SENDER_CONFIGURATION_MISMATCH')
+    if (fees) {
+      const values = [
+        fees.maxFeePerGas,
+        fees.maxPriorityFeePerGas,
+        fees.maxFeePerBlobGas,
+        fees.maxGasLimit,
+      ].map((v) => uint256(String(v)))
+      if (budget.deployment_budget !== null) {
+        if (
+          [
+            budget.max_fee,
+            budget.priority_fee,
+            budget.blob_fee,
+            budget.gas_cap,
+          ].some((v, i) => v !== values[i])
+        )
+          throw new Error('SENDER_CONFIGURATION_MISMATCH')
+      } else {
+        const binding = await c.query(
+          'INSERT INTO publisher.sender_policy_bindings(context_id,account_id,deployment_budget,max_fee,priority_fee,blob_fee,gas_cap) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(context_id) DO NOTHING',
+          [contextId, a.id, cap, ...values],
+        )
+        if (!binding.rowCount) throw new Error('SENDER_CONFIGURATION_MISMATCH')
+        // A deployment may already pin a financial policy in its baseline.
+        await c.query(
+          `UPDATE publisher.sender_budgets b SET total_wei=(p.document->'money'->>'totalBudgetWei')::numeric,revision=b.revision+1
+          FROM publisher.admission_counters s JOIN publisher.policy_versions p ON p.context_id=s.context_id AND p.version=s.policy_version
+          WHERE b.context_id=$1 AND b.account_id=$2 AND s.context_id=b.context_id AND p.document->'money' IS NOT NULL
+          AND b.total_wei<>(p.document->'money'->>'totalBudgetWei')::numeric`,
+          [contextId, a.id],
+        )
+      }
+    }
     return String(a.id)
   })
 }

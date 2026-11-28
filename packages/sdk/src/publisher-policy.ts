@@ -1,4 +1,5 @@
 import {
+  senderBudgetResponse,
   flushOperation,
   flushRequest,
   runtimeView,
@@ -89,6 +90,7 @@ export class PublisherPolicyClient {
             'POLICY_IMMUTABLE',
             'IDEMPOTENCY_KEY_REUSED',
             'POLICY_INVALID',
+            'SENDER_POLICY_UNAVAILABLE',
             'FLUSH_PENDING',
             'INVALID_REQUEST',
             'POLICY_NOT_FOUND',
@@ -147,6 +149,19 @@ export class PublisherPolicyClient {
     if (v.appId !== this.appId || v.version !== version)
       throw new PolicyServiceFailure(503, 'POLICY_SERVICE_UNAVAILABLE')
     return v
+  }
+  async senderBudget(session: string) {
+    const result = await this.request(
+      session,
+      'sender-budget?appId=' + this.appId,
+      senderBudgetResponse,
+    )
+    if (
+      result.appId !== this.appId ||
+      (result.budget && result.budget.appId !== this.appId)
+    )
+      throw new PolicyServiceFailure(503, 'POLICY_SERVICE_UNAVAILABLE')
+    return result
   }
   async runtime(session: string) {
     const r = await this.request(

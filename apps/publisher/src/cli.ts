@@ -1,3 +1,4 @@
+import { readDispatchFees } from '@blobbus/config/dispatch-fees'
 import { waitForHttpShutdown } from '@blobbus/config/http-lifecycle'
 import { runArchive } from '@blobbus/archive/worker'
 import { publisherBlob } from './archive.js'
@@ -185,6 +186,12 @@ async function main() {
         address(env('BB_PAYER_ADDRESS')),
         env('BB_INITIAL_NONCE'),
         env('BB_TOTAL_BUDGET_WEI'),
+        process.env.BB_DISPATCH_FEES_FILE
+          ? readDispatchFees(
+              process.env.BB_DISPATCH_FEES_FILE,
+              process.env.BB_DISPATCH_FEES_SHA256,
+            )
+          : undefined,
       )
       console.log(JSON.stringify({ accountId }))
     } finally {

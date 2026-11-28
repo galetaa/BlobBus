@@ -2,7 +2,8 @@ import { SchedulerFlush } from './scheduler-flush'
 import { PolicyEditor, PolicyHistory } from './policy-editor'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
-import { policyView } from '@blobbus/config/policy-view'
+import { PolicyBudget } from './policy-budget'
+import { policyView, senderBudgetResponse } from '@blobbus/config/policy-view'
 import { call, useRead, type Session } from './api'
 import { Copy, ErrorBox, Heading, Loading } from './shared'
 
@@ -12,6 +13,10 @@ export function ActivePolicy({ s }: { s: Session }) {
   const current = useRead(
     () => call('policy-versions/current', policyView),
     'current',
+  )
+  const finances = useRead(
+    () => call('sender-budget', senderBudgetResponse),
+    s.userId,
   )
   const read = useRead(
     () =>
@@ -26,6 +31,7 @@ export function ActivePolicy({ s }: { s: Session }) {
   const view = selected ? read.data : current.data
   const refresh = () => {
     current.refresh()
+    finances.refreshMetadata()
     if (selected) read.refresh()
   }
   return (
@@ -145,6 +151,17 @@ export function ActivePolicy({ s }: { s: Session }) {
               ),
             )}
           </section>
+          <ErrorBox message={finances.error} />
+          {finances.data && (
+            <PolicyBudget
+              budget={finances.data.budget}
+              limits={view.document.money}
+              current={
+                view.state === 'ACTIVE' &&
+                view.version === finances.data.budget?.version
+              }
+            />
+          )}
           {current.data &&
             s.scopes.includes('scheduler:operate') &&
             ['owner', 'operator'].includes(s.role) && (
@@ -152,6 +169,7 @@ export function ActivePolicy({ s }: { s: Session }) {
                 key={view.version + '/' + view.revision}
                 s={s}
                 view={view}
+                deploymentLimits={finances.data?.budget?.deployment}
                 active={current.data.version}
                 refresh={refresh}
               />

@@ -1,3 +1,4 @@
+import { readSenderBudget, moneyAvailable } from './sender-limits.js'
 import { createHash } from 'node:crypto'
 import type { PoolClient, QueryResultRow } from 'pg'
 import { z } from 'zod'
@@ -119,9 +120,23 @@ async function check(
       currentRevision: source.revision,
       activeVersion: String(current.policy.version),
     })
+  const budget = await readSenderBudget(
+    c,
+    store.contextId,
+    store.manifest.appId,
+  )
+  if ('changes' in body && body.changes.money && !budget)
+    throw new IntakeError(422, 'SENDER_POLICY_UNAVAILABLE')
   const merged =
     'changes' in body
-      ? { ...source.document, ...body.changes, version }
+      ? {
+          ...source.document,
+          ...(budget && !source.document.money
+            ? { money: budget.deployment }
+            : {}),
+          ...body.changes,
+          version,
+        }
       : source.document
   const candidate = admissionPolicy(store.manifest, merged)
   const producers = new Set(store.manifest.lanes.map((l) => String(l.producer)))
@@ -131,12 +146,12 @@ async function check(
     )
   )
     throw new IntakeError(422, 'POLICY_INVALID')
-  return { source, candidate, current }
+  return { source, candidate, current, budget }
 }
 async function apply(store: AdmissionStore, c: PoolClient, r: QueryResultRow) {
   const action = r.action as PolicyAction
   const body = policyRequests[action].parse(r.body)
-  const { source, candidate, current } = await check(
+  const { source, candidate, current, budget } = await check(
     store,
     c,
     action,
@@ -178,9 +193,16 @@ async function apply(store: AdmissionStore, c: PoolClient, r: QueryResultRow) {
     const changedFields = Object.keys(candidate.policy).filter(
       (k) =>
         k !== 'version' &&
+        k !== 'money' &&
         JSON.stringify(sorted(Reflect.get(candidate.policy, k))) !==
           JSON.stringify(sorted(Reflect.get(current.policy, k))),
     )
+    const limits = candidate.policy.money ?? budget?.deployment
+    if (budget && limits)
+      for (const field of Object.keys(limits) as (keyof typeof limits)[]) {
+        if (limits[field] !== budget.limits[field])
+          changedFields.push('money.' + field)
+      }
     const window =
       'simulationWindow' in body ? body.simulationWindow : undefined
     const selected = window
@@ -193,6 +215,20 @@ async function apply(store: AdmissionStore, c: PoolClient, r: QueryResultRow) {
         ).rows[0].n
       : counts.global_count
     const preview = {
+      ...(budget && limits
+        ? {
+            budget: {
+              limits,
+              payer: budget.payer,
+              ledgerRevision: budget.ledgerRevision,
+              ...moneyAvailable(
+                limits,
+                budget.reservedWei,
+                budget.finalizedWei,
+              ),
+            },
+          }
+        : {}),
       backlogEvents: counts.global_count,
       selectedEvents: selected,
       ...(window ? { simulationWindow: window } : {}),

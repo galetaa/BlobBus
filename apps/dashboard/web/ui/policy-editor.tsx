@@ -1,8 +1,17 @@
+import {
+  limitFields,
+  amountUnit,
+  amountLabel,
+  inputAmount,
+  exactAmount,
+} from './policy-budget'
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { z } from 'zod'
 import {
+  senderLimits,
+  type SenderLimits,
   policyOperation,
   policyView,
   policyHistoryPage,
@@ -24,6 +33,13 @@ const fields = {
   globalBurst: 'Общий запас, байт',
   producerRate: 'Скорость производителя, байт/с',
   producerBurst: 'Запас производителя, байт',
+}
+const changeLabels: Record<string, string> = {
+  ...fields,
+  scheduler: 'Планировщик',
+  ...Object.fromEntries(
+    limitFields.map(([key, label]) => ['money.' + key, label]),
+  ),
 }
 const states = {
   DRAFT: 'Черновик',
@@ -97,13 +113,18 @@ export function PolicyEditor({
   s,
   view,
   active,
+  deploymentLimits,
   refresh,
 }: {
   s: Session
   view: View
   active: number
+  deploymentLimits?: SenderLimits | undefined
   refresh: () => void
 }) {
+  const [moneyEdits, setMoneyEdits] = useState<Partial<SenderLimits>>({})
+  const [scaled, setScaled] = useState(false)
+  const baseLimits = view.document.money ?? deploymentLimits
   const router = useRouter()
   const [reason, setReason] = useState(''),
     [values, setValues] = useState(() =>
@@ -240,7 +261,33 @@ export function PolicyEditor({
       )
         changes.scheduler = { algorithm, weights: w }
     }
+    if (baseLimits) {
+      const next = { ...baseLimits }
+      for (const [key] of limitFields)
+        if (moneyEdits[key] !== undefined)
+          next[key] = exactAmount(key, moneyEdits[key]!, scaled)
+      if (limitFields.some(([key]) => next[key] !== baseLimits[key]))
+        changes.money = senderLimits.parse(next)
+    }
     return changes
+  }
+  function switchUnits(next: boolean) {
+    try {
+      const converted: Partial<SenderLimits> = {}
+      for (const [key] of limitFields)
+        if (moneyEdits[key] !== undefined) {
+          converted[key] = inputAmount(
+            key,
+            exactAmount(key, moneyEdits[key]!, scaled),
+            next,
+          )
+        }
+      setMoneyEdits(converted)
+      setScaled(next)
+      setError('')
+    } catch (e) {
+      setError((e as Error).message)
+    }
   }
   function start(action: PolicyAction) {
     try {
@@ -294,6 +341,38 @@ export function PolicyEditor({
               />
             </Field>
           ))}
+          {baseLimits && (
+            <fieldset>
+              <legend>Бюджет и комиссии</legend>
+              <Field title="Единицы денежных сумм">
+                <select
+                  value={scaled ? 'scaled' : 'wei'}
+                  onChange={(e) => switchUnits(e.target.value === 'scaled')}
+                >
+                  <option value="wei">Wei</option>
+                  <option value="scaled">ETH и Gwei</option>
+                </select>
+              </Field>
+
+              {limitFields.map(([key, label]) => (
+                <Field key={key} title={amountLabel(key, label, scaled)}>
+                  <input
+                    inputMode={
+                      scaled && key !== 'maxGasLimit' ? 'decimal' : 'numeric'
+                    }
+                    maxLength={80}
+                    value={
+                      moneyEdits[key] ??
+                      inputAmount(key, baseLimits[key], scaled)
+                    }
+                    onChange={(e) =>
+                      setMoneyEdits({ ...moneyEdits, [key]: e.target.value })
+                    }
+                  />
+                </Field>
+              ))}
+            </fieldset>
+          )}
           <Field title="Алгоритм планировщика">
             <select
               value={algorithm}
@@ -324,6 +403,31 @@ export function PolicyEditor({
             Производителей сверх нового лимита:{' '}
             {view.validationReport.producersAboveCap}.
           </p>
+          {view.validationReport.budget && (
+            <dl className="facts">
+              <dt>Бюджет после активации, wei</dt>
+              <dd>{view.validationReport.budget.limits.totalBudgetWei}</dd>
+              <dt>Бюджет в ETH</dt>
+              <dd>
+                {amountUnit(
+                  'totalBudgetWei',
+                  view.validationReport.budget.limits.totalBudgetWei,
+                )}
+              </dd>
+              <dt>Зарезервировано на момент проверки, wei</dt>
+              <dd>{view.validationReport.budget.reservedWei}</dd>
+              <dt>Окончательно списано на момент проверки, wei</dt>
+              <dd>{view.validationReport.budget.finalizedWei}</dd>
+              <dt>Доступно по снимку, wei</dt>
+              <dd>{view.validationReport.budget.remainingWei}</dd>
+            </dl>
+          )}
+          {view.validationReport.budget?.overcommitted && (
+            <p role="status">
+              Новый бюджет ниже суммы резервов и окончательных списаний. Новые
+              отправки будут заблокированы.
+            </p>
+          )}
           {view.validationReport.globalCapExceeded && (
             <p role="status">
               Общий лимит ниже текущей очереди. Приём возобновится при
@@ -332,7 +436,10 @@ export function PolicyEditor({
           )}
           <p>
             Изменённые параметры:{' '}
-            {view.validationReport.changedFields.join(', ') || 'нет'}.
+            {view.validationReport.changedFields
+              .map((key) => changeLabels[key] ?? key)
+              .join(' · ') || 'нет'}
+            .
           </p>
         </>
       )}
@@ -379,6 +486,32 @@ export function PolicyEditor({
                 {server.document[k]}.
               </p>
             ))}
+          {baseLimits &&
+            limitFields
+              .filter(
+                ([k]) =>
+                  inputAmount(
+                    k,
+                    (server.document.money ?? deploymentLimits)?.[k] ??
+                      baseLimits[k],
+                    scaled,
+                  ) !==
+                  (moneyEdits[k] ?? inputAmount(k, baseLimits[k], scaled)),
+              )
+              .map(([k, title]) => (
+                <p key={k}>
+                  {amountLabel(k, title, scaled)} · В форме{' '}
+                  {moneyEdits[k] ?? inputAmount(k, baseLimits[k], scaled)}, на
+                  сервере{' '}
+                  {inputAmount(
+                    k,
+                    (server.document.money ?? deploymentLimits)?.[k] ??
+                      baseLimits[k],
+                    scaled,
+                  )}
+                  .
+                </p>
+              ))}
           <button onClick={refresh}>Перечитать версию</button>
         </div>
       )}

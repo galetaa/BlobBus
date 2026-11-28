@@ -1,3 +1,4 @@
+import { readSenderBudget } from './sender-limits.js'
 import { getRuntime, lookupFlush, submitFlush } from './scheduler-flush.js'
 import { policyHistory } from './policy-history.js'
 import { checkApiGrant } from '@blobbus/db/api-grant'
@@ -205,6 +206,17 @@ export function policyRoutes(
   mutation('edit', '/:version')
   mutation('validate', '/:version/validate')
   mutation('activate', '/:version/activate')
+  app.get('/v1/control/sender-budget', async (req, reply) => {
+    const q = appQuery.safeParse(req.query)
+    if (!q.success) throw new IntakeError(400, 'INVALID_REQUEST')
+    if (q.data.appId !== store.manifest.appId)
+      throw new IntakeError(403, 'SCOPE_DENIED')
+    reply.header('Cache-Control', 'no-store')
+    return withActor(req, 'read', async () => ({
+      appId: q.data.appId,
+      budget: await readSenderBudget(store.pool, store.contextId, q.data.appId),
+    }))
+  })
   app.get('/v1/control/runtime', async (req, reply) => {
     const q = appQuery.safeParse(req.query)
     if (!q.success) throw new IntakeError(400, 'INVALID_REQUEST')

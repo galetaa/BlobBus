@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+import pg from 'pg'
+import { readDispatchFees } from '@blobbus/config/dispatch-fees'
+import { provisionSender } from '../../../apps/publisher/dist/sender-account.js'
+
+export async function bindTestSender(state, context, sender) {
+  const owner = new pg.Pool({
+    connectionString: await readFile(
+      join(state.credentials, 'migrator.url'),
+      'utf8',
+    ),
+  })
+  try {
+    const fees = readDispatchFees(sender.feesFile, sender.feesSha256)
+    return await provisionSender(
+      owner,
+      context,
+      sender.payer,
+      sender.initialNonce,
+      sender.totalBudgetWei,
+      fees,
+    )
+  } finally {
+    await owner.end()
+  }
+}
+
+export function policyQualification(origin, cookie, csrf, appId) {
+  const read = async (path) => {
+    const r = await globalThis.fetch(origin + '/bff/v1/' + path, {
+      headers: { cookie },
+    })
+    assert.equal(r.status, 200, path)
+    return r.json()
+  }
+  async function command(path, body) {
+    const r = await globalThis.fetch(
+      origin + '/bff/v1/policy-versions' + path,
+      {
+        method: 'POST',
+        headers: {
+          origin,
+          cookie,
+          'content-type': 'application/json',
+          'x-csrf-token': csrf,
+          'idempotency-key': randomUUID(),
+        },
+        body: JSON.stringify({
+          appId,
+          reason: 'Проверка денежной политики в приватной сети',
+          ...body,
+        }),
+      },
+    )
+    assert.equal(r.status, 202, path)
+    const accepted = await r.json()
+    for (let i = 0; i < 100; i++) {
+      const op = await read('policy-operations/' + accepted.operationId)
+      if (op.status === 'SUCCEEDED') return op
+      assert.equal(op.status, 'PENDING')
+      await delay(100)
+    }
+    assert.fail('Policy operation did not complete')
+  }
+  const budget = async () => (await read('sender-budget')).budget
+  return {
+    budget,
+    async activate(changes) {
+      const before = await budget()
+      const current = await read('policy-versions/current')
+      const limits = { ...before.limits, ...changes }
+      const draft = await command('', {
+        baseVersion: current.version,
+        expectedRevision: current.revision,
+        changes: { money: limits },
+      })
+      const verified = await command('/' + draft.version + '/validate', {
+        expectedRevision: draft.revision,
+      })
+      const activated = await command('/' + draft.version + '/activate', {
+        expectedRevision: verified.revision,
+        expectedActiveVersion: current.version,
+      })
+      const active = await budget()
+      assert.deepEqual(active.limits, limits)
+      assert.equal(active.version, activated.version)
+      return active
+    },
+  }
+}

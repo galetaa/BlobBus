@@ -25,13 +25,19 @@ export async function prepareReplacement(
   for (const value of [...Object.values(fees), balance, perTxCeiling])
     uint256(String(value))
   return inTransaction(db, async (c) => {
+    const runtime = await c.query(
+      'SELECT dispatch_paused FROM publisher.admission_counters WHERE context_id=$1 FOR SHARE',
+      [ctx],
+    )
+    if (runtime.rows[0]?.dispatch_paused) throw new Error('DISPATCH_PAUSED')
     const a = await guardedAccount(c, lease)
     if (a.paused_reason) throw new Error(a.paused_reason)
     const {
       rows: [t],
     } = await c.query(
-      `SELECT t.*,f.gas_limit,f.resolution,b.transport,f.account_nonce FROM publisher.tx_attempts t
+      `SELECT t.*,f.gas_limit,f.resolution,b.transport,f.account_nonce,p.active_fee,p.active_tip,p.active_blob_fee,p.active_gas_cap FROM publisher.tx_attempts t
       JOIN publisher.nonce_families f ON f.id=t.family_id LEFT JOIN publisher.batches b ON b.id=f.batch_id
+      LEFT JOIN publisher.active_sender_limits p ON p.context_id=f.context_id AND p.account_id=f.signer_account_id
       WHERE f.context_id=$1 AND f.signer_account_id=$2 AND f.id=$3 ORDER BY t.generation DESC LIMIT 1 FOR UPDATE OF t,f`,
       [ctx, a.id, familyId],
     )
@@ -52,6 +58,16 @@ export async function prepareReplacement(
       ).rowCount
     )
       throw new Error('NONCE_RECONCILIATION_REQUIRED')
+    if (t.active_fee !== null) {
+      if (BigInt(t.gas_limit) > BigInt(t.active_gas_cap))
+        throw new Error('GAS_CAP')
+      if (
+        fees.maxFeePerGas > BigInt(t.active_fee) ||
+        fees.maxPriorityFeePerGas > BigInt(t.active_tip) ||
+        fees.maxFeePerBlobGas > BigInt(t.active_blob_fee)
+      )
+        throw new Error('FEE_CAP')
+    }
     const blob = t.transport === 'BLOB'
     if (
       fees.maxFeePerGas <= BigInt(t.max_fee) ||

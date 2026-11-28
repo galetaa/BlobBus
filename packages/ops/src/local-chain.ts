@@ -131,6 +131,8 @@ export async function startChainServices(
       ...common,
       BB_CONTEXT_ID: publisherContextId,
       BB_ADMISSION_POLICY_FILE: policy,
+      BB_DISPATCH_FEES_FILE: resolve(directory, sender.feesFile),
+      BB_DISPATCH_FEES_SHA256: sender.feesSha256,
     }
     const accountId = await provision(
       publisher,
@@ -150,8 +152,6 @@ export async function startChainServices(
       BB_PUBLISHER_DB_URL_FILE: await verifyRoleFile(state, 'publisher'),
       BB_SIGNER_ACCOUNT_ID: accountId,
       BB_PAYER_KEY_FILE: resolve(directory, sender.payerKeyFile),
-      BB_DISPATCH_FEES_FILE: resolve(directory, sender.feesFile),
-      BB_DISPATCH_FEES_SHA256: sender.feesSha256,
     })
   }
   return { publisherOrigin, readerOrigin, publisherContextId, readerContextId }

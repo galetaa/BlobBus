@@ -1,0 +1,112 @@
+{
+  "source": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+  "checkedAt": "2026-11-28T20:32:09.780Z",
+  "chainId": "4311928",
+  "genesisHash": "0xa7438ee9708d3e12ed0aed6739524a784fddbba19d5402815403ba303a6a5f88",
+  "registry": "0x901450dffd8314bd16ea4814e3bbc708ac02d045",
+  "deploymentTx": "0x7a4353832a657a7a2d479e9aff664be217a7ddb6a7b7ce25320035282467682a",
+  "firstScanBlock": "2",
+  "configSha256": "4b0b29150a8c7d89d8d68536bea74964e5c37560fc4bc9a2753101d57498f6de",
+  "contextIdsPreserved": true,
+  "qualificationResultSha256": "816316fe9cb636ba42dbff2741d36628d1ad4fc7b8bd1fb35e427af0586463be",
+  "money": {
+    "activated": {
+      "reservedWei": "0",
+      "finalizedWei": "0",
+      "remainingWei": "9007199254740993",
+      "overcommitted": false,
+      "payer": "0x5cf39b918cbd95e37e166a2f9a7f4af60ddcc30b",
+      "limits": {
+        "totalBudgetWei": "9007199254740993",
+        "maxFeePerGas": "4000000000",
+        "maxPriorityFeePerGas": "600000000",
+        "maxFeePerBlobGas": "700000000",
+        "maxGasLimit": "1000000"
+      },
+      "ledgerRevision": "2",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "version": 2,
+      "deployment": {
+        "totalBudgetWei": "10000000000000000",
+        "maxFeePerGas": "5000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "maxFeePerBlobGas": "1000000000",
+        "maxGasLimit": "1000000"
+      }
+    },
+    "afterSettlement": {
+      "reservedWei": "0",
+      "finalizedWei": "21728827058018",
+      "remainingWei": "0",
+      "overcommitted": true,
+      "payer": "0x5cf39b918cbd95e37e166a2f9a7f4af60ddcc30b",
+      "limits": {
+        "totalBudgetWei": "0",
+        "maxFeePerGas": "4000000000",
+        "maxPriorityFeePerGas": "600000000",
+        "maxFeePerBlobGas": "700000000",
+        "maxGasLimit": "1000000"
+      },
+      "ledgerRevision": "5",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "version": 3,
+      "deployment": {
+        "totalBudgetWei": "10000000000000000",
+        "maxFeePerGas": "5000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "maxFeePerBlobGas": "1000000000",
+        "maxGasLimit": "1000000"
+      }
+    }
+  },
+  "schedulerFlush": {
+    "operationId": "87bccae5-c7b8-4038-b052-5f04634f8066",
+    "result": {
+      "state": "PREPARED",
+      "familyId": "87bccae5-c7b8-4038-b052-5f04634f8066"
+    },
+    "recoveredAfterPublisherRestart": true
+  },
+  "occurrence": {
+    "publicationId": "5139fcd6-9e24-44bf-8c33-9702f4ff7d3e",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0xd963d185b05211af895f2a3302179e91569d06e77df0a4c0c80a0f4fd74e2390",
+    "blockHash": "0x9de1a14c058078e4bfa3955bdd95a7c220acd4d1a9ac39dcbe208ebe411518c1",
+    "blockNumber": "11",
+    "logIndex": 0,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "publisher": "0x5cf39b918cbd95e37e166a2f9a7f4af60ddcc30b",
+    "observedAt": "2026-11-28T20:20:28.399Z",
+    "finalizedAt": "2026-11-28T20:32:09.780Z",
+    "finalityAnchor": {
+      "blockHash": "0x44609107b04cffe3b756697c0240000c10b423b8d0834c3e02698f97606ec9b5",
+      "blockNumber": "64",
+      "sourceId": "local-electra"
+    }
+  },
+  "settlement": {
+    "eventId": "0xfcaf37a0ca1d088509b8f31642983a980ea2c64a236d318a92c05bcc7f5fb405",
+    "transactionHash": "0xd963d185b05211af895f2a3302179e91569d06e77df0a4c0c80a0f4fd74e2390",
+    "familyId": "87bccae5-c7b8-4038-b052-5f04634f8066",
+    "signedFeeCap": "4000000000",
+    "signedTip": "600000000",
+    "signedBlobFeeCap": "700000000",
+    "state": "SETTLED",
+    "resolution": "FINAL_SUCCESS",
+    "budgetWei": "9007199254740993",
+    "reservedWei": "0",
+    "executionWei": "21728826926946",
+    "blobWei": "131072",
+    "finalizedWei": "21728827058018"
+  },
+  "consumer": {
+    "eventId": "0xfcaf37a0ca1d088509b8f31642983a980ea2c64a236d318a92c05bcc7f5fb405",
+    "localCommitId": "3bbc1a92-4c2f-4373-a32e-6ee5a6115bd0",
+    "localCursor": "1",
+    "jobState": "CREATED",
+    "ackState": "ACKNOWLEDGED",
+    "remoteCursor": "1"
+  }
+}

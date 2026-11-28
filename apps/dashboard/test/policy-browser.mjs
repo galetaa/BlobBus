@@ -1,3 +1,4 @@
+import { checkPolicyMoney } from './policy-money.mjs'
 import { flushNetwork } from '../../publisher/test/flush-network.mjs'
 import {
   provisionSender,
@@ -75,7 +76,25 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
     'INSERT INTO publisher.admission_counters(context_id,urgency_tokens,refill_at,config_digest,policy_version) VALUES($1,200,now(),$2,1)',
     [ctx, Buffer.from(bootstrap.digest, 'hex')],
   )
-  const upgrade = await migrateStore(owner, 'publisher')
+  const beforeMoney = await migrateStore(owner, 'publisher', 15)
+  const oldBudget = await owner.query(
+    `WITH account AS (
+    INSERT INTO publisher.signer_accounts(chain_id,address,initial_nonce,next_nonce) VALUES($1,$2,0,0) RETURNING id,chain_id)
+    INSERT INTO publisher.sender_budgets(context_id,account_id,chain_id,total_wei)
+    SELECT $3,id,chain_id,1 FROM account RETURNING account_id`,
+    [
+      String(manifest.domain.chainId),
+      Buffer.from(signer.address.slice(2), 'hex'),
+      ctx,
+    ],
+  )
+  const moneyUpgrade = await migrateStore(owner, 'publisher')
+  const upgrade = {
+    previousVersion: beforeMoney.previousVersion,
+    version: moneyUpgrade.version,
+    applied: beforeMoney.applied + moneyUpgrade.applied,
+  }
+
   const store = new AdmissionStore(db, ctx, manifest, bootstrap)
   const before = await store.admit(envelope)
   assert.equal(before.policyVersion, 1)
@@ -197,6 +216,22 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
   await page
     .getByRole('heading', { name: 'Редактирование черновика' })
     .waitFor()
+  const budgetPath = '/v1/control/sender-budget?appId='
+  const readBudget = (appId, headers) =>
+    publisher.inject({ url: budgetPath + appId, headers })
+  assert.equal((await readBudget(manifest.appId, {})).statusCode, 401)
+  assert.equal(
+    (await readBudget('0x' + 'ff'.repeat(32), machine)).statusCode,
+    403,
+  )
+  const extraQuery = await readBudget(
+    manifest.appId + '&fields=raw_transaction',
+    serviceHeaders,
+  )
+  assert.equal(extraQuery.statusCode, 400)
+  const unbound = await readBudget(manifest.appId, machine)
+  assert.equal(unbound.statusCode, 200)
+  assert.deepEqual(unbound.json(), { appId: manifest.appId, budget: null })
   const oldPage = (
     await publisher.inject({ url: history, headers: serviceHeaders })
   ).json()
@@ -450,8 +485,17 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
   assert.equal(validated.validationReport.globalCapExceeded, true)
   assert.equal((await store.activePolicy()).policy.version, 2)
   const network = flushNetwork(manifest)
-  const payerId = await provisionSender(owner, ctx, network.payer, '0', '1')
+  network.payer = signer.address.toLowerCase()
+  const payerId = await provisionSender(
+    owner,
+    ctx,
+    network.payer,
+    '0',
+    '1',
+    network.fees,
+  )
   const lease = await claimSender(db, payerId, randomUUID(), 120000)
+  assert.equal(payerId, oldBudget.rows[0].account_id)
   await page.goto(base + '/streams/dispatch')
   const why = page.getByLabel('Причина проверки')
   await why.fill('Сверка с доступным бюджетом')
@@ -525,6 +569,24 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
       path: join(dir, 'scheduler-flush.png'),
       fullPage: true,
     })
+  await checkPolicyMoney({
+    base,
+    page,
+    store,
+    owner,
+    ctx,
+    db,
+    lease,
+    network,
+    payerId,
+    manifest,
+    signer,
+    next,
+    admitted,
+    completed,
+    submit,
+    dir,
+  })
   await migrateStore(owner, 'reader')
   const cli = fileURLToPath(
     new URL('../../../packages/ops/src/recovery-cli.ts', import.meta.url),
@@ -569,6 +631,8 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
           source: 'LOCAL_POSTGRESQL_PUBLISHER_BFF_CHROMIUM',
           checkedAt: new Date().toISOString(),
           upgrade,
+          moneyUpgrade,
+          legacySenderPreserved: true,
           initialDigest: bootstrap.digest,
           activatedDigest: data.configDigest,
           activeVersion: data.version,

@@ -73,6 +73,7 @@ export const empty = z.unknown()
 const messages: Record<string, string> = {
   POLICY_SERVICE_UNAVAILABLE: 'Сведения о политике publisher сейчас недоступны.',
   POLICY_IMMUTABLE: 'Эта версия зафиксирована. Создайте новый черновик для изменений.',
+  SENDER_POLICY_UNAVAILABLE: 'Для приложения ещё не настроен счёт отправителя.',
   POLICY_INVALID: 'Параметры политики не соответствуют установке.',
   POLICY_NOT_FOUND: 'Версия политики недоступна.',
   READER_CONTENT_NOT_FOUND: 'Reader не нашёл выбранное свидетельство.',

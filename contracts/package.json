@@ -6,7 +6,8 @@
     "test:contracts": "forge test",
     "vectors": "forge test --match-contract ReferenceVectorTest",
     "typecheck": "tsc --noEmit",
-    "deploy:devnet": "node scripts/deploy.mts"
+    "deploy:devnet": "node scripts/deploy.mts",
+    "verify:devnet": "node scripts/verify.mts"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.4.0",

@@ -1,0 +1,14 @@
+{
+  "commandKey": "0762af2a-6111-4c68-94a6-853db2475173",
+  "producer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+  "producerEpoch": "0",
+  "streamId": "0x8a736aae6748143d70c38bfc7ffeb4ec49abdc691f7f72e284614d2aaaa2e6d3",
+  "serviceClass": 2,
+  "eventType": 1,
+  "payload": {
+    "jobId": "sample-1",
+    "executorId": "gpu-1",
+    "taskDigest": "0x2323232323232323232323232323232323232323232323232323232323232323",
+    "requestedUnits": "2"
+  }
+}

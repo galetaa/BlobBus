@@ -21,10 +21,11 @@ import {
   hashPayload,
   uint256,
   type Bytes32,
+  type Domain,
 } from './values.js'
 
 export interface RecordPolicy {
-  authorizesProducer(fields: EventFields): boolean
+  authorizesProducer(fields: EventFields, domain: Domain): boolean
   acceptsSchema(fields: EventFields, payload: Uint8Array): boolean
 }
 
@@ -95,7 +96,7 @@ export async function verifyRecord(
   }
   if (!(await matchesProducer(eventId, record.signature, fields.producer)))
     return reject('INVALID_SIGNATURE', false)
-  if (!policy.authorizesProducer(fields))
+  if (!policy.authorizesProducer(fields, signingDomain))
     return reject('UNAUTHORIZED_PRODUCER', false)
   if (
     fields.producer === emptyAddress ||

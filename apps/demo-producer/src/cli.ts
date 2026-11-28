@@ -1,0 +1,89 @@
+import { parseArgs } from 'node:util'
+import { setTimeout as delay } from 'node:timers/promises'
+import { privateKeyToAccount } from 'viem/accounts'
+import { address, bytes32, uint64 } from '@blobbus/protocol'
+import { parseExactJson } from '@blobbus/config'
+import { migrateProducer, openProducer } from './database.js'
+import { ProducerStore } from './store.js'
+import { readApplication, readBounded } from './local-config.js'
+
+async function main() {
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: {
+      db: { type: 'string' },
+      manifest: { type: 'string' },
+      sha256: { type: 'string' },
+      schemas: { type: 'string' },
+      command: { type: 'string' },
+      'key-file': { type: 'string' },
+      'pending-limit': { type: 'string' },
+      'units-limit': { type: 'string' },
+    },
+  })
+  const [action, ...rest] = positionals
+  if (!values.db || rest.length) throw new Error('INVALID_ARGUMENTS')
+  if (action === 'migrate') {
+    migrateProducer(values.db)
+    return
+  }
+  if (
+    !values.manifest ||
+    !values.sha256 ||
+    !values.schemas ||
+    !values['pending-limit']
+  )
+    throw new Error('MISSING_CONFIGURATION')
+  const manifest = readApplication(
+    values.manifest,
+    values.sha256,
+    values.schemas,
+  )
+  const db = openProducer(values.db)
+  try {
+    const store = new ProducerStore(db, manifest, {
+      pendingSignatureLimit: Number(uint64(values['pending-limit'])),
+      requestedUnitsLimit: BigInt(
+        uint64(values['units-limit'] ?? '1000000000'),
+      ),
+    })
+    if (action === 'append' && values.command) {
+      console.log(
+        JSON.stringify({
+          eventId: store.append(
+            parseExactJson(readBounded(values.command, 32768), 32768),
+          ),
+        }),
+      )
+    } else if (
+      (action === 'sign-pending' || action === 'sign-worker') &&
+      values['key-file']
+    ) {
+      const key = bytes32(
+        readBounded(values['key-file'], 128).toString('ascii').trim(),
+      )
+      const account = privateKeyToAccount(key)
+      const producer = address(account.address.toLowerCase())
+      for (;;) {
+        const id = await store.signPending(producer, (hash) =>
+          account.sign({ hash }),
+        )
+        if (id)
+          console.log(JSON.stringify({ eventId: id, state: 'READY_TO_SEND' }))
+        else if (action === 'sign-worker') await delay(1000)
+        else break
+      }
+    } else throw new Error('INVALID_ARGUMENTS')
+  } finally {
+    db.close()
+  }
+}
+main().catch((err: unknown) => {
+  // Native binding/validation exceptions may carry SQL or caller-supplied text.
+  const message =
+    err instanceof Error && /^[A-Z][A-Z0-9_]{0,63}$/.test(err.message)
+      ? err.message
+      : 'PRODUCER_COMMAND_FAILED'
+  console.error(message)
+  process.exitCode = 1
+})

@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JobCompleted",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "jobId",
+    "executorId",
+    "resultDigest",
+    "finishedAtMs",
+    "consumedUnits"
+  ],
+  "properties": {
+    "jobId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "executorId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "resultDigest": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "finishedAtMs": {
+      "type": "string",
+      "format": "uint64-decimal"
+    },
+    "consumedUnits": {
+      "type": "string",
+      "format": "uint64-decimal"
+    }
+  }
+}

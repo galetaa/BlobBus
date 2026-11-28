@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JobCreated",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "jobId",
+    "executorId",
+    "taskDigest",
+    "requestedUnits"
+  ],
+  "properties": {
+    "jobId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "executorId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "taskDigest": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "requestedUnits": {
+      "type": "string",
+      "format": "positive-uint64-decimal"
+    }
+  }
+}

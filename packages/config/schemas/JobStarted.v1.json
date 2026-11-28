@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JobStarted",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "jobId",
+    "executorId",
+    "startedAtMs"
+  ],
+  "properties": {
+    "jobId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "executorId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "startedAtMs": {
+      "type": "string",
+      "format": "uint64-decimal"
+    }
+  }
+}

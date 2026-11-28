@@ -101,3 +101,7 @@ export function deriveStreamId(appId: Bytes32, name: string): Bytes32 {
     ),
   )
 }
+
+export function sequenceSort(sequence: Uint64String): string {
+  return uint64(sequence).padStart(20, '0')
+}

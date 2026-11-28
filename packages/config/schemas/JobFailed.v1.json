@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JobFailed",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "jobId",
+    "executorId",
+    "errorCode",
+    "finishedAtMs"
+  ],
+  "properties": {
+    "jobId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "executorId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "errorCode": {
+      "enum": [
+        "EXECUTION_FAILED",
+        "TIMEOUT",
+        "CANCELLED"
+      ]
+    },
+    "finishedAtMs": {
+      "type": "string",
+      "format": "uint64-decimal"
+    }
+  }
+}

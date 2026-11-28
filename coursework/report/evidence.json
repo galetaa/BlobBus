@@ -1,23 +1,23 @@
 {
   "status": "WORKING_DRAFT",
-  "asOf": "2026-11-28",
-  "evidenceTree": "289aa8f8ccbb6afc93af28e3642d59a070111b5a",
+  "asOf": "2026-11-29",
+  "evidenceTree": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
   "codeExcerptTree": "b2b5d280ffe4147ea2e7582eb490fc2564bd4710",
   "artifacts": [
     {
       "path": "BlobBus-working.docx",
-      "sha256": "2fa4248fc6bce9ffdd3224c0b650320582d417867da19827bad5dd89d425b281"
+      "sha256": "02daa010ece32b4c7ceecc715e46179b9ae1b0ad77e2dcf953554585583fa667"
     },
     {
       "path": "BlobBus-working.pdf",
-      "sha256": "c4bcb250f2ceff147aab8677e4faa008e209b0200378d2286e70c9cccd73c1e0"
+      "sha256": "2b02051981c3aeb577b8f09014c81544b604a396c52b0aa8dff9bb54cd4b8b9c"
     }
   ],
   "layout": {
-    "pages": 32,
-    "figures": 26,
+    "pages": 48,
+    "figures": 53,
     "tables": 5,
-    "tocLinksChecked": 21,
+    "tocLinksChecked": 22,
     "pageSize": "A4",
     "requestedBodyFont": "Times New Roman",
     "renderedBodyFont": "Liberation Serif"
@@ -66,9 +66,10 @@
     "3.4 Совместное редактирование": 23,
     "3.5 Эксперимент с пакетированием": 24,
     "3.6 Просмотр и экспорт эксперимента": 26,
-    "ЗАКЛЮЧЕНИЕ": 28,
-    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ": 29,
-    "ПРИЛОЖЕНИЕ А": 30
+    "3.7 Проверка системы на стенде": 28,
+    "ЗАКЛЮЧЕНИЕ": 44,
+    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ": 45,
+    "ПРИЛОЖЕНИЕ А": 46
   },
   "figures": [
     {
@@ -303,6 +304,260 @@
       "path": "infra/evidence/benchmark-export/mobile-download.png",
       "sha256": "f1329dbcc8bdb668df607d8e7d08b58dd557d6900865e80e6de446f93e31b323",
       "sourceFileCommit": "3821b4390d38f71a6b5ab8517b5fd2902b9397ee"
+    },
+    {
+      "number": 27,
+      "caption": "Карточка события и его включение в финализированный блок",
+      "path": "infra/evidence/dashboard/sc-018-reader-event.png",
+      "sha256": "6a01ebeba35bd26ae30cd076c00d05439c340f230496002f226588908da8bfbc",
+      "sourceFileCommit": "25668e464f1963d2d7bb58e0b8df432c9b4fd82b",
+      "screenshotId": "SC-018",
+      "captureManifest": "coursework/evidence/chain-screenshots.json",
+      "recordId": "0xfe2770b380f4f894484df846f019c9d6e4318de8ba2f6d72f9ed70c4adffbad0"
+    },
+    {
+      "number": 28,
+      "caption": "Приём второго задания до ожидания финальности",
+      "path": "coursework/evidence/local-finalized-ui/admission-receipt.png",
+      "sha256": "5f8e4a2b7649e58205cd078b1c6f61ade75ec725939de70dfc21b56f4914ecd0",
+      "sourceFileCommit": "34eb9721e69be3522a204e8e7b077adfcb1e31fb",
+      "screenshotId": "SC-019",
+      "captureManifest": "coursework/evidence/chain-screenshots.json",
+      "recordId": "0xc61639176116afa2fc37e97f5d8b75bf353b51e36f54286269884df5431d8cbb"
+    },
+    {
+      "number": 29,
+      "caption": "Граница непрерывной последовательности",
+      "path": "coursework/screenshots/operator/reader/SC-020.png",
+      "sha256": "ef1ee38079c0181a13c97356bce97beb10a6375442f0c0ea159748ea1eb234ae",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-020",
+      "captureManifest": "coursework/screenshots/operator/reader/manifest.json"
+    },
+    {
+      "number": 30,
+      "caption": "Проверка черновика на текущей очереди",
+      "path": "coursework/screenshots/operator/policy/SC-021.png",
+      "sha256": "a770446ef5bfc693ac1b4d14ae3e6bdb6a72e3c89b3e0175ec5bfd3e66c9ccbc",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-021",
+      "captureManifest": "coursework/screenshots/operator/policy/manifest.json"
+    },
+    {
+      "number": 31,
+      "caption": "Действующая версия политики после активации",
+      "path": "coursework/screenshots/operator/policy/SC-022.png",
+      "sha256": "dadf08617cbbcd6329bb3ee54eb5596dc473d638342900fdbd1dd71e5c10b86b",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-022",
+      "captureManifest": "coursework/screenshots/operator/policy/manifest.json"
+    },
+    {
+      "number": 32,
+      "caption": "Состояние операции при исчерпанном бюджете",
+      "path": "coursework/screenshots/operator/policy/SC-023.png",
+      "sha256": "28e4cfc8d9875b9134fa8b12938abce2afd98493cc463d761ab32a2cd0596de2",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-023",
+      "captureManifest": "coursework/screenshots/operator/policy/manifest.json"
+    },
+    {
+      "number": 33,
+      "caption": "Свидетельство конкретного включения через calldata",
+      "path": "coursework/screenshots/operator/reader/SC-024.png",
+      "sha256": "ead08f8925fbd17d5c18a4e0df670b1345f183eb26d2289de7f8e685aa1013e3",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-024",
+      "captureManifest": "coursework/screenshots/operator/reader/manifest.json",
+      "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350"
+    },
+    {
+      "number": 34,
+      "caption": "Две версии на одной позиции потока",
+      "path": "coursework/screenshots/operator/reader/SC-025.png",
+      "sha256": "23d03878a2884750ea03c97914e21ecd531a051b42622ffa81d847c9692a266d",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-025",
+      "captureManifest": "coursework/screenshots/operator/reader/manifest.json"
+    },
+    {
+      "number": 35,
+      "caption": "История получения и проверенный KZG commitment",
+      "path": "coursework/screenshots/operator/reader/SC-026.png",
+      "sha256": "990ea831fbdf1fad90c4daa656001c6099ae8b81ba4c6421f0bc78c2be8a11cf",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-026",
+      "captureManifest": "coursework/screenshots/operator/reader/manifest.json",
+      "operationId": "f10716f6-1082-4685-905d-45abb167538b"
+    },
+    {
+      "number": 36,
+      "caption": "Профиль участника выбранного пространства",
+      "path": "coursework/screenshots/workspace-local/SC-027.png",
+      "sha256": "c350518dee1ad6b8308750e56f0da334cac51362467c7617b537ea2f0fe1820a",
+      "sourceFileCommit": "1d3c2f41eb8ea7c76c4e0626574c3f128dbe5624",
+      "screenshotId": "SC-027",
+      "captureManifest": "coursework/screenshots/workspace-local/manifest.json"
+    },
+    {
+      "number": 37,
+      "caption": "Созданное общее представление",
+      "path": "coursework/screenshots/workspace-local/SC-028.png",
+      "sha256": "ee84e2b90490b36bd2301c40e7fbe5c025a9cb6330d4ae383d1eb3ef21655bef",
+      "sourceFileCommit": "1d3c2f41eb8ea7c76c4e0626574c3f128dbe5624",
+      "screenshotId": "SC-028",
+      "captureManifest": "coursework/screenshots/workspace-local/manifest.json",
+      "resourceId": "8bf72e5e-41f1-4257-8e7f-3d812fbdab2c",
+      "operationId": "73a983a6-ab04-4300-906e-80de5509531a"
+    },
+    {
+      "number": 38,
+      "caption": "Та же запись в мобильной сессии",
+      "path": "coursework/screenshots/workspace-local/SC-029.png",
+      "sha256": "1c83ca6c901f50a0177a0ad24a45e123a52e4b74eb64ea4937b1e037ee4a25d7",
+      "sourceFileCommit": "1d3c2f41eb8ea7c76c4e0626574c3f128dbe5624",
+      "screenshotId": "SC-029",
+      "captureManifest": "coursework/screenshots/workspace-local/manifest.json",
+      "resourceId": "8bf72e5e-41f1-4257-8e7f-3d812fbdab2c"
+    },
+    {
+      "number": 39,
+      "caption": "Введённое значение рядом с актуальной версией профиля",
+      "path": "coursework/screenshots/workspace-local/SC-030.png",
+      "sha256": "0d0dc5502773d89cacf2da4bf2fb78abc8241408191d93cc87e517a7093eee35",
+      "sourceFileCommit": "1d3c2f41eb8ea7c76c4e0626574c3f128dbe5624",
+      "screenshotId": "SC-030",
+      "captureManifest": "coursework/screenshots/workspace-local/manifest.json"
+    },
+    {
+      "number": 40,
+      "caption": "Ввод сохранён в форме, SQL-запись ожидает подтверждения",
+      "path": "coursework/screenshots/workspace-local/SC-031.png",
+      "sha256": "d961c4a1424844ac3a63df5f2649981f16514af9f489d2a14a20e15065650474",
+      "sourceFileCommit": "1d3c2f41eb8ea7c76c4e0626574c3f128dbe5624",
+      "screenshotId": "SC-031",
+      "captureManifest": "coursework/screenshots/workspace-local/manifest.json"
+    },
+    {
+      "number": 41,
+      "caption": "Параметры и бюджет локальной симуляции",
+      "path": "coursework/screenshots/operator/jobs/SC-032.png",
+      "sha256": "e280713adeff126e18bd9816f232d4a9810ce3a73ece198a4ce2da63bc070caa",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-032",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
+    },
+    {
+      "number": 42,
+      "caption": "Результат предварительной проверки параметров",
+      "path": "coursework/screenshots/operator/jobs/SC-033.png",
+      "sha256": "208486b84347ee97718c61bce445078ebb17a145b756ac7e790937e1a39610fe",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-033",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json",
+      "operationId": "c9faed15-c247-4fcb-9c86-deffb0c69463"
+    },
+    {
+      "number": 43,
+      "caption": "Прогресс запущенной симуляции",
+      "path": "coursework/screenshots/operator/jobs/SC-034.png",
+      "sha256": "f824005c33560d6888630d16468297debc75f9d1fb9f09b30c0b043a274f6219",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-034",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
+    },
+    {
+      "number": 44,
+      "caption": "Задержка, единицы и покрытие выборки",
+      "path": "coursework/screenshots/operator/jobs/SC-035.png",
+      "sha256": "424e0492c3940ea2a00d9e85695f9285612e8be0f144b47e0bf290c2f70271fc",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-035",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
+    },
+    {
+      "number": 45,
+      "caption": "Результаты восьми политик на одном наборе событий",
+      "path": "coursework/screenshots/operator/jobs/SC-036.png",
+      "sha256": "598790a81736f575149e85a0e34bb06197cc33f5b5e9feb7b5ec915669d487ef",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-036",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
+    },
+    {
+      "number": 46,
+      "caption": "Архив и контрольная сумма результата",
+      "path": "coursework/screenshots/operator/jobs/SC-037.png",
+      "sha256": "0369a992280368005602819beb484f50053805bf221ec971d2a505bf79fc8d85",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-037",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json",
+      "operationId": "efcc66aa-b330-4d12-82ec-715f56b88f8f"
+    },
+    {
+      "number": 47,
+      "caption": "Каталог заданий после возврата через мобильное меню",
+      "path": "coursework/screenshots/operator/jobs/SC-038.png",
+      "sha256": "3fbb52bcb62be5422ae951e970579d3e7adb6e1135323d4b63cc743c2cd95f15",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-038",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
+    },
+    {
+      "number": 48,
+      "caption": "Ошибка значения и фокус в поле формы",
+      "path": "coursework/screenshots/operator/jobs/SC-039.png",
+      "sha256": "414894c9c486a4f1816966e5b1edf9a76443919189db45ccc599574c7d6bbb25",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-039",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
+    },
+    {
+      "number": 49,
+      "caption": "Оператору закрыт список пользователей",
+      "path": "coursework/screenshots/operator/jobs/SC-040.png",
+      "sha256": "98d76aa5f242ac1b5e1b0ff6c0c99fa539b5a0aa197d2e55462cefd44cef1c9d",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-040",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
+    },
+    {
+      "number": 50,
+      "caption": "Форма повторного входа после истечения сессии",
+      "path": "coursework/screenshots/operator/jobs/SC-041.png",
+      "sha256": "e93379a32f914401c524d077a89020e0ce580f15305a250c0f16dee9bd6d4729",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-041",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
+    },
+    {
+      "number": 51,
+      "caption": "Проверенный префикс после восстановления reader",
+      "path": "coursework/screenshots/recovery/checkpoint-satisfied.png",
+      "sha256": "425c1c28605bebb8100a4e9c7b60e46987590aee87157c6703f8bf5f28a4014a",
+      "sourceFileCommit": "040e6e725594867c5ec3bc57a9abee33c1ee8466",
+      "screenshotId": "SC-042",
+      "captureManifest": "coursework/evidence/chain-screenshots.json",
+      "recordId": "0xdd2b0a264ff3d1cf46856d84c3e5f95c6cdb732bb9c7124c5cb89b78bb313595"
+    },
+    {
+      "number": 52,
+      "caption": "Редактируемая заметка со ссылкой на событие",
+      "path": "coursework/screenshots/workspace-local/SC-043.png",
+      "sha256": "2b6f7b1fa32d062d5d9c64ca05428a8cbfe1bbea5e4158a799be69564d8ad366",
+      "sourceFileCommit": "1d3c2f41eb8ea7c76c4e0626574c3f128dbe5624",
+      "screenshotId": "SC-043",
+      "captureManifest": "coursework/screenshots/workspace-local/manifest.json",
+      "eventId": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+    },
+    {
+      "number": 53,
+      "caption": "Пустая форма входа после подтверждённого выхода",
+      "path": "coursework/screenshots/operator/jobs/SC-044.png",
+      "sha256": "7498af4d1c608d4335396d75221d29fa0d5649ffc5604f483770cfc0ff4c5e8b",
+      "sourceFileCommit": "04eb7a96ffeebeb9dbab956b3fd98c5c164d50fa",
+      "screenshotId": "SC-044",
+      "captureManifest": "coursework/screenshots/operator/jobs/manifest.json"
     }
   ]
 }

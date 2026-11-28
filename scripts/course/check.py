@@ -46,9 +46,10 @@ def validate_screens():
         for row in re.findall(r"^\| (SC-\d{3}) \| [^\n]*? \| (\w+) \|$", plan, re.M)
     }
     recorded = {}
+    figures = {}
 
     def register(
-        identifier, directory, name, checksum, viewport, environment, full_page=False
+        identifier, directory, name, checksum, viewport, environment, manifest, full_page=False
     ):
         require(
             identifier in planned and identifier not in recorded,
@@ -64,6 +65,7 @@ def validate_screens():
             f"Screenshot dimensions {identifier}",
         )
         recorded[identifier] = environment
+        figures[identifier] = (artifact(directory, name), checksum, manifest)
 
     local = read(EVIDENCE / "local-crud-screenshots.json")
     for shot in local["screenshots"]:
@@ -74,6 +76,7 @@ def validate_screens():
             shot["sha256"],
             shot["viewport"],
             "local-crud",
+            EVIDENCE / "local-crud-screenshots.json",
             full_page=True,
         )
     workspace = COURSE / "screenshots/workspace-local"
@@ -87,6 +90,7 @@ def validate_screens():
             shot["sha256"],
             (viewport["width"], viewport["height"]),
             cloud["profile"],
+            workspace / "manifest.json",
         )
     for manifest in sorted((COURSE / "screenshots/operator").glob("*/manifest.json")):
         series = read(manifest)
@@ -99,6 +103,7 @@ def validate_screens():
                 shot["sha256"],
                 (bounds["width"], bounds["height"]),
                 series["environment"],
+                manifest,
             )
     chain = read(EVIDENCE / "chain-screenshots.json")
     for shot in chain["captures"]:
@@ -110,9 +115,10 @@ def validate_screens():
             shot["sha256"],
             shot["pixelSize"],
             chain["environment"],
+            EVIDENCE / "chain-screenshots.json",
         )
     optional = [k for k, state in planned.items() if state.startswith("OPTIONAL")]
-    return {
+    return figures, {
         "indexed": recorded,
         "withoutIndexedCapture": sorted(
             planned.keys() - recorded.keys() - set(optional)
@@ -121,7 +127,7 @@ def validate_screens():
     }
 
 
-def validate_documents():
+def validate_documents(screens):
     report = read(COURSE / "report/evidence.json")
     for item in report["artifacts"]:
         digest(COURSE / "report", item["path"], item["sha256"])
@@ -130,8 +136,21 @@ def validate_documents():
         == list(range(1, report["layout"]["figures"] + 1)),
         "Figure index mismatch",
     )
+    included = set()
     for figure in report["figures"]:
         digest(ROOT, figure["path"], figure["sha256"])
+        if identifier := figure.get("screenshotId"):
+            require(identifier not in included, f"Repeated guide screenshot {identifier}")
+            require(
+                screens.get(identifier) == (
+                    artifact(ROOT, figure["path"]),
+                    figure["sha256"],
+                    artifact(ROOT, figure["captureManifest"]),
+                ),
+                f"Guide figure and capture differ for {identifier}",
+            )
+            included.add(identifier)
+    require(included == screens.keys(), "Guide does not cover the indexed screenshots")
     for line in (COURSE / "uml/SHA256SUMS").read_text().splitlines():
         checksum, name = line.split(maxsplit=1)
         digest(COURSE / "uml", name, checksum)
@@ -152,6 +171,7 @@ def validate_documents():
     return {
         "reportStatus": report["status"],
         "reportFigures": len(report["figures"]),
+        "guideScreenshots": len(included),
         "slidesWithNotes": len(slides),
     }
 
@@ -216,7 +236,7 @@ def check():
     for record in crud:
         for item in record["artifacts"]:
             digest(EVIDENCE, item["path"], item["sha256"])
-    screens = validate_screens()
+    figures, screens = validate_screens()
     if records["C2"]["status"] == "PASS":
         require(
             not screens["withoutIndexedCapture"],
@@ -233,7 +253,7 @@ def check():
         },
         "missingConfirmedMetadata": missing,
         "screenshots": screens,
-        "documents": validate_documents(),
+        "documents": validate_documents(figures),
     }
 
 

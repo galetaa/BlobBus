@@ -1,0 +1,171 @@
+{
+  "format": "bb1-core-research-v1",
+  "implementationCommit": "3e67f47c1e472d8a6cf637dae1bba35530f40142",
+  "scope": "Default local CLI export, native Node core simulations only",
+  "requirements": [
+    "REQ-BENCH-004",
+    "REQ-BENCH-005",
+    "REQ-API-024",
+    "REQ-OPS-024"
+  ],
+  "tasks": [
+    "BB-052",
+    "BB-063"
+  ],
+  "archiveCount": 9,
+  "archives": [
+    {
+      "source": "infra/evidence/benchmark-core/W1-01/medium/1",
+      "sha256": "515cc9e9d48b9f3f798fcdda14fcf3a430b9b92f8514f8f04d036c4cea6d6a3f",
+      "byteLength": "804805",
+      "members": 37,
+      "resultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+      "status": "COMPLETED",
+      "requiresPayloadScope": false
+    },
+    {
+      "source": "infra/evidence/benchmark-core/W1-01/medium/1001",
+      "sha256": "d642b02b44f9a91f5e01a9ee5e4a8e285ceddd76f4d98737abed24d0850cd173",
+      "byteLength": "798158",
+      "members": 37,
+      "resultSha256": "e2aa3f55b05e28625ecceec6bc0a2db0e17da9dad2d16d2cc5689216495002ad",
+      "status": "COMPLETED",
+      "requiresPayloadScope": false
+    },
+    {
+      "source": "infra/evidence/benchmark-core/W1-01/medium/1002",
+      "sha256": "7b574a7abbc78a211e6cb0acefcf7f357b8e264279e68a04ff6c133b2652a145",
+      "byteLength": "777104",
+      "members": 37,
+      "resultSha256": "e54b68580342fb971bc5e18dbb0a17608cf2d9e6c444990fae006870c68957aa",
+      "status": "COMPLETED",
+      "requiresPayloadScope": false
+    },
+    {
+      "source": "infra/evidence/benchmark-core/W1-01/medium/1003",
+      "sha256": "67d8a2021572117cf1f3dc09e94ddad179ae47f4132828503fa4d948ce7134af",
+      "byteLength": "806275",
+      "members": 37,
+      "resultSha256": "f37ceef739aef461848a62b51dc8b86699694873e8eca1421f4147ec8e4b2c01",
+      "status": "COMPLETED",
+      "requiresPayloadScope": false
+    },
+    {
+      "source": "infra/evidence/benchmark-core/W1-01/medium/1004",
+      "sha256": "a0c9e89d691d038ae5c848229737e279251b6c2b4761ef888307d103c93fea8f",
+      "byteLength": "780211",
+      "members": 37,
+      "resultSha256": "aa75695b4a4599001914e80a2ea2c08d84cb949b05d890e824a1d1423dab7a58",
+      "status": "COMPLETED",
+      "requiresPayloadScope": false
+    },
+    {
+      "source": "infra/evidence/benchmark-core/W1-01/medium/1005",
+      "sha256": "39cf735be4269dc44ce0f2aeebe2fe2baab1be7363173b8f609e26f37133777c",
+      "byteLength": "820276",
+      "members": 37,
+      "resultSha256": "e5632e2f5f5cfecd01810db059a024b41a37ccb4b0cba2925f10470b0f3b25ef",
+      "status": "COMPLETED",
+      "requiresPayloadScope": false
+    },
+    {
+      "source": "infra/evidence/benchmark-core/W4-5-100/medium/1",
+      "sha256": "7ffa1843b71d4c3215ffc4729911ff00440226327a2d899d6aaf7af5bffcd701",
+      "byteLength": "24078364",
+      "members": 37,
+      "resultSha256": "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160",
+      "status": "COMPLETED",
+      "requiresPayloadScope": false
+    },
+    {
+      "source": "infra/evidence/benchmark-stop/run",
+      "sha256": "f8b5efc287aa1b2805fb11f7c1ce2ba30c3a35bb53a5e282b66280c5891707ce",
+      "byteLength": "819948",
+      "members": 38,
+      "resultSha256": "6372669038533ecae028d9b4f80bf33d11937d745e6ff6cf0f60428fc2450434",
+      "status": "STOPPED",
+      "requiresPayloadScope": false
+    },
+    {
+      "source": "infra/evidence/benchmark-preflight/run",
+      "sha256": "2e02d80c117d7f8ca7f934746d664541c0976e3194d72a26db1bf5651d5ee7f4",
+      "byteLength": "806200",
+      "members": 38,
+      "resultSha256": "c64d250bb718337157e5b5f983f3df2afab565d841035579a78842d04c0ee51b",
+      "status": "COMPLETED",
+      "requiresPayloadScope": false
+    }
+  ],
+  "sampleArchive": "stopped.zip",
+  "cleanOfflineInstall": true,
+  "cleanReproductions": [
+    {
+      "run": "old",
+      "sourceCommit": "bf9e8dd0cd621e26fcd4be653513c5f49781d98b",
+      "offered": 193,
+      "presets": 8,
+      "reproduced": true,
+      "resultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+      "status": "COMPLETED"
+    },
+    {
+      "run": "stopped",
+      "sourceCommit": "1a7f3682a7de8cb9cc83e36bf0edb362eeab28ab",
+      "offered": 276,
+      "presets": 8,
+      "reproduced": true,
+      "resultSha256": "6372669038533ecae028d9b4f80bf33d11937d745e6ff6cf0f60428fc2450434",
+      "status": "STOPPED"
+    },
+    {
+      "run": "reviewed",
+      "sourceCommit": "c2f1d6558354f4292bfcc15bbc7f742184d21cbc",
+      "offered": 193,
+      "presets": 8,
+      "reproduced": true,
+      "resultSha256": "c64d250bb718337157e5b5f983f3df2afab565d841035579a78842d04c0ee51b",
+      "status": "COMPLETED"
+    },
+    {
+      "run": "w4",
+      "sourceCommit": "bf9e8dd0cd621e26fcd4be653513c5f49781d98b",
+      "offered": 9640,
+      "presets": 8,
+      "reproduced": true,
+      "resultSha256": "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160",
+      "status": "COMPLETED"
+    }
+  ],
+  "interruptedPack": {
+    "retainedParts": 1,
+    "incompleteZipVisible": false,
+    "identicalAfterResume": true,
+    "sha256": "7ffa1843b71d4c3215ffc4729911ff00440226327a2d899d6aaf7af5bffcd701",
+    "byteLength": "24078364",
+    "members": 37,
+    "resultSha256": "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160",
+    "status": "COMPLETED",
+    "requiresPayloadScope": false
+  },
+  "qa": {
+    "runnerTestsPassed": 35,
+    "analysisTestsPassed": 10,
+    "lint": "PASS",
+    "localTrainingGrid": {
+      "verified": true,
+      "sha256": "305cfc066dc58322d3892083d2b615f61e9d6ed9d0dc8013706ea3271930ea71",
+      "members": 55,
+      "status": "COMPLETED",
+      "resultSha256": "00b542fde2de73a11f3ab04795e81168c65d13612447adbd90c240e5038ecefe"
+    },
+    "trainingConfigurations": 26,
+    "additionalAssertions": [
+      "concurrent duplicate export",
+      "existing different archive preserved",
+      "partial journal reused after source loss",
+      "changed cohort rejected",
+      "payload and signature omitted from default artifact",
+      "empty latency samples remain blank"
+    ]
+  }
+}

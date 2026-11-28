@@ -313,6 +313,21 @@ importers:
         specifier: 8.15.6
         version: 8.15.6
 
+  packages/ops:
+    dependencies:
+      '@blobbus/chain':
+        specifier: workspace:*
+        version: link:../chain
+      '@blobbus/config':
+        specifier: workspace:*
+        version: link:../config
+      '@blobbus/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+      zod:
+        specifier: 4.1.13
+        version: 4.1.13
+
   packages/protocol:
     dependencies:
       viem:

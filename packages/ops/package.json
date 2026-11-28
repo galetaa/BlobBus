@@ -1,0 +1,15 @@
+{
+  "name": "@blobbus/ops",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "pnpm --silent --filter @blobbus/chain run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@blobbus/chain": "workspace:*",
+    "@blobbus/config": "workspace:*",
+    "@blobbus/protocol": "workspace:*",
+    "zod": "4.1.13"
+  }
+}

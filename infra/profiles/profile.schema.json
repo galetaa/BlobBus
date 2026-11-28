@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "local-demo",
+        "ci",
+        "local-full",
+        "testnet",
+        "prod-like",
+        "course-demo"
+      ]
+    },
+    "gatewayPort": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "minimumFreeMiB": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "admissionPolicy": {
+      "pattern": "^[^\\x00]+$",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "application": {
+      "type": "object",
+      "properties": {
+        "manifest": {
+          "pattern": "^[^\\x00]+$",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "schemas": {
+          "pattern": "^[^\\x00]+$",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "manifest",
+        "sha256",
+        "schemas"
+      ],
+      "additionalProperties": false
+    },
+    "chain": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "const": "fixture"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "local-electra",
+                "testnet-electra"
+              ]
+            },
+            "deployment": {
+              "pattern": "^[^\\x00]+$",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "executionUrlFile": {
+              "pattern": "^[^\\x00]+$",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "beaconUrlFile": {
+              "pattern": "^[^\\x00]+$",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "mode",
+            "deployment",
+            "sha256",
+            "executionUrlFile",
+            "beaconUrlFile"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "profile",
+    "gatewayPort",
+    "minimumFreeMiB",
+    "admissionPolicy",
+    "application",
+    "chain"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "local-demo"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "chain": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "fixture",
+                  "local-electra"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "ci"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "chain": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "fixture"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "local-full"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "chain": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "local-electra"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "testnet"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "chain": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "testnet-electra"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "prod-like"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "chain": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "local-electra",
+                  "testnet-electra"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "course-demo"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "chain": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "local-electra",
+                  "testnet-electra"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

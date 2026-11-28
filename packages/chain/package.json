@@ -11,6 +11,10 @@
     "./observation": {
       "types": "./dist/observation.d.ts",
       "import": "./dist/observation.js"
+    },
+    "./sources": {
+      "types": "./dist/sources.d.ts",
+      "import": "./dist/sources.js"
     }
   },
   "scripts": {

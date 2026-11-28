@@ -1,28 +1,9 @@
-import { openSync, closeSync, fstatSync, readSync } from 'node:fs'
+import { readBounded } from './read-bounded.js'
+export { readBounded } from './read-bounded.js'
 import { join } from 'node:path'
 import { loadApplicationManifest, parseExactJson, sha256Hex } from './index.js'
 import { z } from 'zod'
 
-export function readBounded(path: string, limit: number) {
-  const fd = openSync(path, 'r')
-  try {
-    const stat = fstatSync(fd)
-    if (!stat.isFile() || stat.size > limit)
-      throw new Error('INVALID_FILE_SIZE')
-    const bytes = Buffer.alloc(stat.size)
-    let read = 0
-    while (read < bytes.length) {
-      const n = readSync(fd, bytes, read, bytes.length - read, null)
-      if (n === 0) throw new Error('FILE_CHANGED')
-      read += n
-    }
-    if (readSync(fd, Buffer.alloc(1), 0, 1, null) !== 0)
-      throw new Error('FILE_CHANGED')
-    return bytes
-  } finally {
-    closeSync(fd)
-  }
-}
 export function readApplication(
   path: string,
   expectedSha256: string,

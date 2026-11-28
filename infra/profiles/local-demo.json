@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "profile": "local-demo",
+  "gatewayPort": 3000,
+  "minimumFreeMiB": 0,
+  "application": {
+    "manifest": "../../fixtures/gpu-v1/application.json",
+    "sha256": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+    "schemas": "../../packages/config/schemas"
+  },
+  "chain": {
+    "mode": "fixture"
+  },
+  "admissionPolicy": "../../fixtures/gpu-v1/admission-policy.json"
+}

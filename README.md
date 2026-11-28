@@ -16,6 +16,16 @@
 
 ## С чего начать
 
+Для проверки рабочей копии установите зависимости и запустите две команды из корня репозитория.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run doctor -- --profile local-demo --json
+pnpm config:validate -- --profile local-demo --json
+```
+
+У pnpm 10.18.3 есть собственная команда `doctor`, поэтому для диагностики BlobBus требуется слово `run`. Поставляемый профиль `local-demo` использует fixture. Отчёт содержит выбранный режим сети и хеш проверенной конфигурации. Параметры для проверки живой сети описаны в [руководстве по профилям](infra/profiles/README.md).
+
 1. [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) — единый документ для последовательного чтения.
 2. [AGENTS.md](AGENTS.md) — инструкция разработчикам и coding agents по всему проекту.
 3. [CHANGELOG.md](CHANGELOG.md) — что изменено при адаптации, какие свойства сохранены.

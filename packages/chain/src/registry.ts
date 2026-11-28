@@ -1,7 +1,5 @@
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import kzg from 'c-kzg'
+import { initializeKzg } from './kzg.js'
 import {
   bytesToHex,
   encodeFunctionData,
@@ -22,24 +20,8 @@ export const publicationAbi = parseAbi([
   'function publishBlob(bytes32 appId,uint16 codecVersion,uint32 byteLength,uint32 messageCount,uint8 blobIndex) returns (bytes32)',
   'function publishCalldata(bytes32 appId,uint16 codecVersion,uint32 messageCount,bytes batchBytes) returns (bytes32)',
 ])
-const setupDigest =
-  'd39b9f2d047cc9dca2de58f264b6a09448ccd34db967881a6713eacacf0f26b7'
 const verifiedBatches = new WeakSet<object>()
 const boundSidecars = new WeakMap<object, string>()
-let initialized = false
-function initializeKzg() {
-  if (initialized) return
-  const path = createRequire(import.meta.url).resolve(
-    'c-kzg/deps/c-kzg/trusted_setup.txt',
-  )
-  if (
-    createHash('sha256').update(readFileSync(path)).digest('hex') !==
-    setupDigest
-  )
-    throw new Error('KZG_SETUP_MISMATCH')
-  kzg.loadTrustedSetup(0, path)
-  initialized = true
-}
 
 export function registryBatch(
   context: BatchContext,
@@ -76,7 +58,7 @@ export type RegistryBatch = ReturnType<typeof registryBatch>
 // Rebuild the KZG evidence from durable bytes. The caller binds the result to the signed intent.
 export function electraBlobMaterial(blob: Uint8Array) {
   if (blob.length !== 131072) throw new Error('INVALID_KZG_LENGTH')
-  initializeKzg()
+  const kzg = initializeKzg()
   const commitment = kzg.blobToKzgCommitment(blob)
   const proof = kzg.computeBlobKzgProof(blob, commitment)
   if (!kzg.verifyBlobKzgProof(blob, commitment, proof))
@@ -143,7 +125,7 @@ export function verifyElectraBlob(
   digest[0] = 1
   if (bytesToHex(digest) !== expectedHash)
     throw new Error('VERSIONED_HASH_MISMATCH')
-  initializeKzg()
+  const kzg = initializeKzg()
   if (!kzg.verifyBlobKzgProof(blob, commitment, proof))
     throw new Error('INVALID_BLOB_PROOF')
 }

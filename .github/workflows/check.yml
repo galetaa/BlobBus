@@ -20,6 +20,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
+      - run: pnpm run doctor -- --profile ci --json
+      - run: pnpm config:validate -- --profile ci --json
       - run: pnpm test:unit
       - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
         run: pnpm test:integration

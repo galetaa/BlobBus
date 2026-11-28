@@ -27,6 +27,10 @@
     "./checkpoint": {
       "types": "./dist/checkpoint.d.ts",
       "import": "./dist/checkpoint.js"
+    },
+    "./admission-policy": {
+      "types": "./dist/admission-policy.d.ts",
+      "import": "./dist/admission-policy.js"
     }
   },
   "scripts": {

@@ -1433,6 +1433,44 @@ test('Finalized audit pins every page, counts failed and unknown payments and ne
   assert.equal(first.nextPageNonce, '1')
   assert.equal(first.pageUnattributedWei, String(price * 21000n))
   tag = 5
+  const { RpcRequestError } = await import('viem')
+  const { locateMinedTransaction } = await import(
+    '../dist/nonce-investigation.js'
+  )
+  const scanned = []
+  const pruned = async (method, params) => {
+    if (method === 'eth_getTransactionCount')
+      throw new RpcRequestError({
+        body: { method, params },
+        url: 'http://localhost',
+        error: {
+          code: -32000,
+          message: 'historical state ' + 'ae'.repeat(32) + ' is not available',
+        },
+      })
+    if (method === 'eth_getBlockByNumber' && params[1]) scanned.push(params[0])
+    return rpc(method, params)
+  }
+  const fallback = await locateMinedTransaction(pruned, payer, 0n, 3n)
+  assert.equal(fallback.blockNumber, '1')
+  assert.deepEqual(scanned, ['0x3', '0x2', '0x1'])
+  const broken = async () => {
+    throw new Error('RPC_UNAVAILABLE')
+  }
+  await assert.rejects(
+    locateMinedTransaction(broken, payer, 0n, 3n),
+    /RPC_UNAVAILABLE/,
+  )
+  await assert.rejects(
+    locateMinedTransaction(
+      (m, p) =>
+        m === 'eth_getBlockByNumber' ? Promise.resolve(null) : pruned(m, p),
+      payer,
+      0n,
+      3n,
+    ),
+    /RECOVERY_BLOCK_UNAVAILABLE/,
+  )
   const pinned = {
     anchorHash: first.anchorHash,
     anchorNumber: first.anchorNumber,

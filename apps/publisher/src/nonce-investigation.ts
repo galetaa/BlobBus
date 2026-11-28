@@ -1,6 +1,12 @@
 import { dbBytes, inTransaction } from '@blobbus/db/transaction'
 import { z } from 'zod'
-import { keccak256, numberToHex, hexToBytes } from 'viem'
+import {
+  BaseError,
+  RpcRequestError,
+  keccak256,
+  numberToHex,
+  hexToBytes,
+} from 'viem'
 import { address, bytes32, uint64, type Address } from '@blobbus/protocol'
 import { minedAccountNonce, type CallRpc } from '@blobbus/chain'
 import type { Pool } from 'pg'
@@ -40,8 +46,48 @@ const receipt = z.object({
   blobGasPrice: quantity.optional(),
 })
 
-// Find the block whose post-state first includes the nonce. A pruned source
-// can fail the lookup; absence of a result never authorizes an allocation.
+async function historicCount(rpc: CallRpc, payer: Address, height: bigint) {
+  try {
+    return await minedAccountNonce(rpc, payer, numberToHex(height))
+  } catch (error) {
+    const cause =
+      error instanceof BaseError
+        ? error.walk((e) => e instanceof RpcRequestError)
+        : undefined
+    if (
+      cause instanceof RpcRequestError &&
+      cause.code === -32000 &&
+      /^historical state (?:0x)?[0-9a-f]{64} is not available$/.test(
+        cause.details,
+      )
+    )
+      return null
+    throw error
+  }
+}
+
+const fullBlock = recoveryHeader.extend({ transactions: z.array(z.unknown()) })
+async function matchInBlock(
+  rpc: CallRpc,
+  payer: Address,
+  nonce: bigint,
+  height: bigint,
+) {
+  const raw = await rpc('eth_getBlockByNumber', [numberToHex(height), true])
+  if (raw === null) throw new Error('RECOVERY_BLOCK_UNAVAILABLE')
+  const block = fullBlock.parse(raw)
+  if (block.number !== height) throw new Error('RPC_CONTRADICTION')
+  const matches = block.transactions.flatMap((item, index) => {
+    const identityFields = identity.parse(item)
+    return identityFields.from === payer && identityFields.nonce === nonce
+      ? [{ item, index }]
+      : []
+  })
+  if (matches.length > 1) throw new Error('RPC_CONTRADICTION')
+  const match = matches[0]
+  return match && { block, index: match.index, t: tx.parse(match.item) }
+}
+
 export async function locateMinedTransaction(
   rpc: CallRpc,
   payer: Address,
@@ -50,10 +96,11 @@ export async function locateMinedTransaction(
 ) {
   let hi = upper,
     lo = 0n
-  // A recent consumption should use recent state even on a pruned RPC.
   for (let distance = 1n; hi > 0n; distance *= 2n) {
     const probe = upper > distance ? upper - distance : 0n
-    if ((await minedAccountNonce(rpc, payer, numberToHex(probe))) <= nonce) {
+    const count = await historicCount(rpc, payer, probe)
+    if (count === null) break
+    if (count <= nonce) {
       lo = probe + 1n
       break
     }
@@ -61,33 +108,30 @@ export async function locateMinedTransaction(
   }
   while (lo < hi) {
     const mid = (lo + hi) / 2n
-    if ((await minedAccountNonce(rpc, payer, numberToHex(mid))) > nonce)
-      hi = mid
+    const count = await historicCount(rpc, payer, mid)
+    if (count === null) break
+    if (count > nonce) hi = mid
     else lo = mid + 1n
   }
-  const block = recoveryHeader
-    .extend({ transactions: z.array(z.unknown()) })
-    .parse(await rpc('eth_getBlockByNumber', [numberToHex(lo), true]))
-  if (block.number !== lo) throw new Error('RPC_CONTRADICTION')
-  const matches = block.transactions.flatMap((item, index) => {
-    const identityFields = identity.parse(item)
-    return identityFields.from === payer && identityFields.nonce === nonce
-      ? [{ item, index }]
-      : []
-  })
-  if (matches.length !== 1) throw new Error('CONSUMING_TRANSACTION_UNRESOLVED')
-  const { item, index } = matches[0]!,
-    t = tx.parse(item)
+  // Missing intermediate account state leaves an interval. Read canonical
+  // bodies one at a time until the sender and nonce identify the actual tx.
+  let found
+  for (let height = hi; height >= lo; height--) {
+    found = await matchInBlock(rpc, payer, nonce, height)
+    if (found) break
+  }
+  if (!found) throw new Error('CONSUMING_TRANSACTION_UNRESOLVED')
+  const { block, index, t } = found
   const r = receipt.parse(await rpc('eth_getTransactionReceipt', [t.hash]))
   if (
-    t.blockNumber !== lo ||
+    t.blockNumber !== block.number ||
     t.blockHash !== block.hash ||
     t.transactionIndex !== BigInt(index) ||
     r.from !== payer ||
     r.to !== t.to ||
     r.transactionHash !== t.hash ||
     r.blockHash !== block.hash ||
-    r.blockNumber !== lo ||
+    r.blockNumber !== block.number ||
     r.transactionIndex !== t.transactionIndex ||
     (r.blobGasPrice === undefined) !== (r.blobGasUsed === undefined) ||
     BigInt(t.blobVersionedHashes?.length ?? 0) * 131072n !==
@@ -98,7 +142,7 @@ export async function locateMinedTransaction(
   return {
     nonce: String(nonce),
     transactionHash: t.hash,
-    blockNumber: String(lo),
+    blockNumber: String(block.number),
     blockHash: block.hash,
     transactionIndex: String(t.transactionIndex),
     payer,

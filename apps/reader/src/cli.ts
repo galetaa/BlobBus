@@ -213,7 +213,14 @@ async function run() {
           )
           const projection = await projectNext(pool, ctx)
           const checkpointChanges = await evaluateCheckpoints(pool, ctx)
-          if (!notified && process.send && process.connected) {
+          // REWOUND only removed the abandoned suffix. A subsequent scan must
+          // check the surviving prefix and index the replacement before startup completes.
+          if (
+            scan.state !== 'REWOUND' &&
+            !notified &&
+            process.send &&
+            process.connected
+          ) {
             notified = true
             process.send({ state: 'RUNNING' }, (error: Error | null) => {
               if (error) stop()

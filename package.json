@@ -18,6 +18,7 @@
     "test:inventory": "node --test scripts/release/inventory.test.mjs",
     "release:inventory": "node scripts/release/inventory.mjs",
     "protocol:vectors": "pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors",
+    "test:restart:reader": "pnpm --silent --filter @blobbus/reader --filter @blobbus/demo-consumer run build && bash packages/db/test/postgres.sh ../../apps/reader/test/reader-restart.mjs",
     "test:restart:consumer": "pnpm --silent --filter @blobbus/reader --filter @blobbus/demo-consumer run build && bash packages/db/test/postgres.sh ../../apps/reader/test/consumer-restart.mjs",
     "test:fault": "bash scripts/fault.sh",
     "test:integration": "pnpm -r --if-present run test:integration",

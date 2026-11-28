@@ -7,3 +7,6 @@ node --test apps/demo-producer/test/store.test.mjs apps/demo-consumer/test/consu
 # Each service gets a fresh cluster. Independent suites can use the same fixed fixtures and roles.
 bash packages/db/test/postgres.sh ../../apps/publisher/test/admission.test.mjs
 bash packages/db/test/postgres.sh ../../apps/reader/test/scanner.test.mjs ../../apps/reader/test/projection.test.mjs
+# Both restart drills use the same pinned domain with different retained chain histories.
+bash packages/db/test/postgres.sh ../../apps/reader/test/consumer-restart.mjs
+bash packages/db/test/postgres.sh ../../apps/reader/test/reader-restart.mjs

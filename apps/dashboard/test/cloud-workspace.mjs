@@ -403,4 +403,69 @@ test('Workspace BFF with separate control/application databases checks current s
     404,
   )
   assert.equal((await a('PATCH', profile, winner, winningKey)).statusCode, 404)
+  // A local disable and re-enable run while the remote membership still says ACTIVE.
+  await admin.query(
+    "UPDATE bb_cloud.memberships SET status='ACTIVE' WHERE workspace_id=$1 AND local_user_id=$2",
+    [w, viewer],
+  )
+  const ownerIdentity = await auth.session(login.token, login.view.csrfToken)
+  const setStatus = async (status) => {
+    const {
+      rows: [row],
+    } = await local.query(
+      'SELECT revision::text FROM control.users WHERE id=$1',
+      [viewer],
+    )
+    return users.mutate(
+      login.token,
+      login.view.csrfToken,
+      'UPDATE',
+      viewer,
+      randomUUID(),
+      {
+        status,
+        expectedRevision: row.revision,
+        reason: 'Account lifecycle qualification',
+      },
+    )
+  }
+  await setStatus('DISABLED')
+  assert.equal((await a('GET', profile)).statusCode, 401)
+  await setStatus('ACTIVE')
+  const resumed = await client('viewer.ws', viewerPass)
+  assert.equal((await resumed('GET', profile)).statusCode, 404)
+  assert.equal((await resumed('GET', 'workspaces')).json().items.length, 0)
+  assert.equal(
+    (await resumed('GET', 'cloud-operations/' + first.operationId)).statusCode,
+    404,
+  )
+  assert.deepEqual(await members.cleanupPage(ownerIdentity, w, null), {
+    changed: 1,
+    next: null,
+  })
+  assert.deepEqual(await members.cleanupPage(ownerIdentity, w, null), {
+    changed: 0,
+    next: null,
+  })
+  assert.deepEqual(
+    (
+      await admin.query(
+        'SELECT status,local_epoch FROM bb_cloud.memberships WHERE workspace_id=$1 AND local_user_id=$2',
+        [w, viewer],
+      )
+    ).rows[0],
+    { status: 'DISABLED', local_epoch: 1 },
+  )
+  assert.equal((await owner('POST', memberPath, body, key)).statusCode, 409)
+  assert.equal((await owner('POST', memberPath, body)).statusCode, 200)
+  assert.equal((await resumed('GET', profile)).statusCode, 200)
+  // An explicit grant in the new epoch wins even if a previously scheduled cleanup runs later.
+  await setStatus('DISABLED')
+  await setStatus('ACTIVE')
+  assert.equal((await owner('POST', memberPath, body)).statusCode, 200)
+  assert.equal((await members.cleanupPage(ownerIdentity, w, null)).changed, 0)
+  assert.equal(
+    (await (await client('viewer.ws', viewerPass))('GET', profile)).statusCode,
+    200,
+  )
 })

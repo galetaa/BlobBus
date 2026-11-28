@@ -23,7 +23,7 @@ function tokenBytes(value: string | undefined) {
   const bytes = Buffer.from(value, 'base64url')
   return bytes.toString('base64url') === value ? bytes : null
 }
-const sessionUser = `u.id,u.login,u.display_name,u.role,u.scopes,u.auth_revision,u.job_grants,
+const sessionUser = `u.id,u.login,u.display_name,u.role,u.scopes,u.auth_revision,u.cloud_membership_epoch,u.job_grants,
  ARRAY(SELECT '0x'||encode(a,'hex') FROM unnest(u.app_ids) a) AS apps`
 export class DashboardAuth {
   readonly #key: Buffer
@@ -209,6 +209,7 @@ export class DashboardAuth {
       idleExpiresAt: times.rows[0].idle_expires_at.toISOString() as string,
       absoluteExpiresAt: row.absolute_expires_at.toISOString() as string,
       authRevision: user.authRevision,
+      membershipEpoch: row.cloud_membership_epoch as number,
     }
   }
   session(token: string | undefined, csrf?: string) {

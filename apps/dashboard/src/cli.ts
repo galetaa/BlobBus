@@ -76,7 +76,7 @@ async function main() {
             ),
         }
       : undefined
-    if (action === 'cloud-provision') {
+    if (action === 'cloud-provision' || action === 'cloud-reconcile') {
       if (!installation) throw new Error('CLOUD_DISABLED')
       const identity = await auth.session(
         file('CLOUD_OWNER_SESSION_FILE'),
@@ -84,6 +84,41 @@ async function main() {
       )
       const provision = cloudPool('provision')
       try {
+        if (action === 'cloud-reconcile') {
+          const { workspaceId } = z
+            .strictObject({ workspaceId: z.uuid() })
+            .parse(
+              parseExactJson(
+                readBounded(env('CLOUD_WORKSPACE_COMMAND_FILE'), 8192),
+                8192,
+              ),
+            )
+          const service = new CloudMembers(
+            pool,
+            provision,
+            installation,
+            Buffer.from(
+              z
+                .string()
+                .regex(/^[0-9a-f]{64}$/)
+                .parse(file('BB_CONTROL_DIGEST_KEY_FILE')),
+              'hex',
+            ),
+          )
+          let after: string | null = null,
+            disabled = 0
+          do {
+            const current = await auth.session(
+              file('CLOUD_OWNER_SESSION_FILE'),
+              file('CLOUD_OWNER_CSRF_FILE'),
+            )
+            const page = await service.cleanupPage(current, workspaceId, after)
+            disabled += page.changed
+            after = page.next
+          } while (after)
+          console.log(JSON.stringify({ workspaceId, disabled }))
+          return
+        }
         const { bootstrapWorkspace } = await import('./cloud-bootstrap.js')
         console.log(
           JSON.stringify(

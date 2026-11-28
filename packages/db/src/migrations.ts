@@ -7,6 +7,7 @@ const versions = {
     'cloud/001_workspace.sql',
     'cloud/002_document_limits.sql',
     'cloud/003_workspace_page.sql',
+    'cloud/004_membership_epoch.sql',
   ],
   publisher: [
     'common/001_types.sql',
@@ -46,6 +47,7 @@ const versions = {
     'control/008_checkpoint_grants.sql',
     'control/009_cloud_provisioning.sql',
     'control/010_cloud_write_limits.sql',
+    'control/011_cloud_membership_epoch.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

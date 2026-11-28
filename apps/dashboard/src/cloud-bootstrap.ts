@@ -68,8 +68,8 @@ export async function bootstrapWorkspace(
           [installation.id, w, Buffer.from(id.slice(2), 'hex')],
         )
       await c.query(
-        "INSERT INTO bb_cloud.memberships(installation_id,workspace_id,local_user_id,status) VALUES($1,$2,$3,'ACTIVE')",
-        [installation.id, w, actor.userId],
+        "INSERT INTO bb_cloud.memberships(installation_id,workspace_id,local_user_id,status,local_epoch) VALUES($1,$2,$3,'ACTIVE',$4)",
+        [installation.id, w, actor.userId, actor.membershipEpoch ?? 0],
       )
       await c.query(
         "INSERT INTO bb_cloud.profiles(workspace_id,local_user_id,display_name,locale,timezone) VALUES($1,$2,$3,'ru','UTC')",

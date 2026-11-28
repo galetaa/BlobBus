@@ -24,6 +24,74 @@ export class CloudMembers {
     readonly installation: CloudInstallation,
     private readonly digestKey: Buffer,
   ) {}
+  async cleanupPage(
+    actor: CloudIdentity,
+    workspace: string,
+    after: string | null,
+  ) {
+    if (
+      actor.role !== 'owner' ||
+      !this.installation.moderationWorkspaceIds.includes(workspace)
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (!this.installation.appIds.some((a) => actor.appIds.includes(a)))
+      throw new AuthError(403, 'SCOPE_DENIED')
+    const { rows } = await this.local.query<{
+      id: string
+      cloud_membership_epoch: number
+    }>(
+      `SELECT id,cloud_membership_epoch FROM control.users WHERE cloud_membership_epoch>0 AND ($1::uuid IS NULL OR id>$1)
+        ORDER BY id LIMIT 101`,
+      [after],
+    )
+    const page = rows.slice(0, 100)
+    const changed = await cloudTransaction(
+      this.remote,
+      this.installation,
+      actor,
+      workspace,
+      async (c) => {
+        const result = await c.query(
+          `UPDATE bb_cloud.memberships m SET status='DISABLED',local_epoch=t.epoch
+         FROM unnest($3::uuid[],$4::integer[]) t(id,epoch)
+         WHERE m.installation_id=$1 AND m.workspace_id=$2 AND m.local_user_id=t.id AND m.local_epoch<t.epoch RETURNING m.local_user_id,m.local_epoch`,
+          [
+            this.installation.id,
+            workspace,
+            page.map((r) => r.id),
+            page.map((r) => r.cloud_membership_epoch),
+          ],
+        )
+        for (const r of result.rows) {
+          const digest = createHmac('sha256', this.digestKey)
+            .update(
+              JSON.stringify([
+                'LOCAL_ACCOUNT_DISABLED',
+                this.installation.id,
+                workspace,
+                r.local_user_id,
+                r.local_epoch,
+              ]),
+            )
+            .digest()
+          await c.query(
+            "INSERT INTO bb_cloud.audit(id,installation_id,workspace_id,actor_id,operation,resource_id,summary_hash) VALUES($1,$2,$3,$4,'MEMBERSHIP_DISABLE',$5,$6)",
+            [
+              randomUUID(),
+              this.installation.id,
+              workspace,
+              actor.userId,
+              r.local_user_id,
+              digest,
+            ],
+          )
+        }
+        return result.rowCount ?? 0
+      },
+      'provision',
+    )
+    return { changed, next: rows.length > 100 ? page[99]!.id : null }
+  }
   async add(
     actor: CloudIdentity,
     workspace: string,
@@ -51,7 +119,7 @@ export class CloudMembers {
     const command = await inTransaction(this.local, async (c) => {
       const user = (
         await c.query(
-          "SELECT display_name FROM control.users WHERE id=$1 AND status='ACTIVE' AND EXISTS(SELECT 1 FROM unnest(app_ids) app WHERE app=ANY($2::bytea[]))",
+          "SELECT display_name,cloud_membership_epoch FROM control.users WHERE id=$1 AND status='ACTIVE' AND EXISTS(SELECT 1 FROM unnest(app_ids) app WHERE app=ANY($2::bytea[]))",
           [
             target,
             this.installation.appIds
@@ -62,18 +130,32 @@ export class CloudMembers {
       ).rows[0]
       if (!user) throw new AuthError(404, 'USER_NOT_FOUND')
       await c.query(
-        `INSERT INTO control.cloud_provisioning(actor_id,target_id,installation_id,workspace_id,idempotency_key,request_digest,state) VALUES($1,$2,$3,$4,$5,$6,'PENDING') ON CONFLICT(actor_id,idempotency_key) DO NOTHING`,
-        [actor.userId, target, installation, workspace, key, digest],
+        `INSERT INTO control.cloud_provisioning(actor_id,target_id,installation_id,workspace_id,idempotency_key,request_digest,state,target_epoch) VALUES($1,$2,$3,$4,$5,$6,'PENDING',$7) ON CONFLICT(actor_id,idempotency_key) DO NOTHING`,
+        [
+          actor.userId,
+          target,
+          installation,
+          workspace,
+          key,
+          digest,
+          user.cloud_membership_epoch,
+        ],
       )
       const row = (
         await c.query(
-          'SELECT id,request_digest FROM control.cloud_provisioning WHERE actor_id=$1 AND idempotency_key=$2',
+          'SELECT id,request_digest,target_epoch FROM control.cloud_provisioning WHERE actor_id=$1 AND idempotency_key=$2',
           [actor.userId, key],
         )
       ).rows[0]
       if (!timingSafeEqual(row.request_digest, digest))
         throw new AuthError(409, 'IDEMPOTENCY_KEY_MISMATCH')
-      return { id: row.id, displayName: user.display_name }
+      if (row.target_epoch !== user.cloud_membership_epoch)
+        throw new AuthError(409, 'MEMBERSHIP_EPOCH_CHANGED')
+      return {
+        id: row.id,
+        displayName: user.display_name,
+        epoch: row.target_epoch,
+      }
     })
     let result
     try {
@@ -102,10 +184,12 @@ export class CloudMembers {
               provisioningStatus: 'APPLIED',
             }
           }
-          await c.query(
-            "INSERT INTO bb_cloud.memberships(installation_id,workspace_id,local_user_id,status) VALUES($1,$2,$3,'ACTIVE') ON CONFLICT(workspace_id,local_user_id) DO UPDATE SET status='ACTIVE'",
-            [installation, workspace, target],
+          const provisioned = await c.query(
+            "INSERT INTO bb_cloud.memberships(installation_id,workspace_id,local_user_id,status,local_epoch) VALUES($1,$2,$3,'ACTIVE',$4) ON CONFLICT(workspace_id,local_user_id) DO UPDATE SET status='ACTIVE',local_epoch=excluded.local_epoch WHERE memberships.local_epoch<=excluded.local_epoch",
+            [installation, workspace, target, command.epoch],
           )
+          if (!provisioned.rowCount)
+            throw new AuthError(409, 'MEMBERSHIP_EPOCH_CHANGED')
           await c.query(
             "INSERT INTO bb_cloud.profiles(workspace_id,local_user_id,display_name,locale,timezone) VALUES($1,$2,$3,'ru','UTC') ON CONFLICT DO NOTHING",
             [workspace, target, command.displayName],

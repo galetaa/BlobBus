@@ -65,6 +65,7 @@ export function cloudPool(
 }
 
 export interface CloudIdentity {
+  membershipEpoch?: number
   userId: string
   appIds: readonly string[]
   role: 'owner' | 'operator' | 'viewer' | 'benchmark_runner'
@@ -105,7 +106,7 @@ export async function cloudTransaction<T>(
     if (!granted.rowCount) throw new Error('CLOUD_ROLE_MISMATCH')
     await c.query(
       `SELECT set_config('bb.actor',$1,true),set_config('bb.installation',$2,true),set_config('bb.allowed_apps',$3,true),
-      set_config('bb.local_role',$4,true),set_config('bb.moderation_workspace',$5,true),set_config('bb.chain_id',$6,true),set_config('bb.registry',$7,true)`,
+      set_config('bb.local_role',$4,true),set_config('bb.moderation_workspace',$5,true),set_config('bb.chain_id',$6,true),set_config('bb.registry',$7,true),set_config('bb.membership_epoch',$8,true)`,
       [
         identity.userId,
         installation.id,
@@ -114,6 +115,7 @@ export async function cloudTransaction<T>(
         moderation,
         installation.chainId,
         installation.registry,
+        String(identity.membershipEpoch ?? 0),
       ],
     )
     if (
@@ -121,7 +123,7 @@ export async function cloudTransaction<T>(
       workspace &&
       !(
         await c.query(
-          "SELECT 1 FROM bb_cloud.memberships WHERE workspace_id=$1 AND local_user_id=$2 AND installation_id=$3 AND status='ACTIVE'",
+          "SELECT 1 FROM bb_cloud.memberships WHERE workspace_id=$1 AND local_user_id=$2 AND installation_id=$3 AND status='ACTIVE' AND local_epoch::text=current_setting('bb.membership_epoch',true)",
           [workspace, identity.userId, installation.id],
         )
       ).rowCount

@@ -1,0 +1,323 @@
+{
+  "source": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+  "applicationRunSha256": "89d9724ebaaa251ade0c3c92d5075da6ab29c9e9071f15a05fad5516c2c86ad2",
+  "deploymentQualification": {
+    "profile": "local-full",
+    "mode": "local-electra",
+    "chainId": "4311928",
+    "genesisHash": "0x9b8dc86a077cd8dfd07c26f253bbbe4b675c49eadb49aded67a628829a5d568c",
+    "registry": "0xe5f3a439aa09586af93eafb48c86f34bda8bb61b",
+    "deploymentTx": "0xd55b873891c8c29487a06ef15823fe71b377029ffd2902cbd6fd52aa4b1a1b06",
+    "deploymentBlock": "2",
+    "deploymentBlockHash": "0x9f2424f9e5e843a0792109a6f0b7fa99be992f920241136b3036ee170c377a62",
+    "runtimeBytecodeHash": "0x2e588e9a99bbf8e7043d5a7a5aa16161a10779343df8137a9ed64ae46b34563a",
+    "deploymentSha256": "bc7005d6a8adc2f6c71e7a660edc3fab17c0fc6ddb5c69a11e52369a774f53aa",
+    "applicationSha256": "060df681a67a93c6d431216606b7cdfdcf4a6ed8a1a96686accf2e0b94ea4740",
+    "configSha256": "786e0834f589b66becff2dfa1a3e37704e87ca316421e5ceb92adf11c9de2595",
+    "verifiedExit": 0,
+    "changedRuntimeExit": 6,
+    "changedRuntimeCode": "CHAIN_VERIFICATION_FAILED"
+  },
+  "includedReaderDetail": {
+    "publicationId": "664c58f4-4546-4114-8112-242c3737ab68",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "chainId": "4311928",
+    "registry": "0xe5f3a439aa09586af93eafb48c86f34bda8bb61b",
+    "transport": "BLOB",
+    "publisher": "0x2b955b56b807489790e47302edae886fde258731",
+    "transactionHash": "0xe1b6dac9e15cb869380c8e24ac6f19b26e15508edb8c439efe9e10e038f570db",
+    "transactionIndex": "0",
+    "blockNumber": "12",
+    "blockHash": "0x69139b3c7f08637f3b5c7bbde7beddaae46366e5d0fa462e5b17148228252c1a",
+    "logIndex": "0",
+    "observedAt": "2026-11-28T21:59:40.461Z",
+    "directCall": true,
+    "chainState": "INCLUDED",
+    "availability": "AVAILABLE",
+    "verificationPending": false,
+    "verifiedAt": "2026-11-28T21:59:43.517Z",
+    "batchStatus": "VALID",
+    "batchHash": "0x602882c0afbc297a9768342b362e9ab967861bd05a0cb58829f75b2ff2900539",
+    "lastOperationId": "0f738394-b3e3-4dd6-9540-4d73b4bd34f6",
+    "announcedVersionedHash": "0x01c716d5ebe3c88ff3b285126159211f288ee84511a30196df7585e00a9a6082",
+    "verifiedKzg": {
+      "versionedHash": "0x01c716d5ebe3c88ff3b285126159211f288ee84511a30196df7585e00a9a6082",
+      "commitment": "0x8af40c86aa8be098fa2f9feb9497e20b7d92dd29ae50e1c66febd88754e29742bb5348cca7dfc0087b3315ebc2130394",
+      "slot": "12",
+      "blockBlobIndex": "0"
+    },
+    "archiveCopy": {
+      "state": "PENDING",
+      "attempts": "0"
+    },
+    "records": [
+      {
+        "recordIndex": 0,
+        "eventId": "0x6938408110ea33f2e118b9ded8d00a8915c3cfa1218fcc4ad7a80cc648ff1d48",
+        "laneId": "0x54ec1b0157959f902d0134bb0f4dddd27d57f087fb1cd5fed7f7031684f2e7b7",
+        "sequence": "1",
+        "result": "VALID",
+        "authenticAuthorized": true
+      }
+    ],
+    "retrieval": {
+      "state": "DONE",
+      "generation": "2"
+    },
+    "observations": [
+      {
+        "generation": "2",
+        "sourceOrder": 0,
+        "source": "network",
+        "sourceId": "local-electra",
+        "outcome": "AVAILABLE",
+        "observedAt": "2026-11-28T21:59:43.516Z",
+        "sha256": "1c97bcfc34b2d74d9689b1a2d4e63e494c498d8864f94befcb8f224ef2fb10e1"
+      },
+      {
+        "generation": "1",
+        "sourceOrder": 0,
+        "source": "network",
+        "sourceId": "local-electra",
+        "outcome": "UNAVAILABLE",
+        "observedAt": "2026-11-28T21:59:40.481Z",
+        "reason": "SIDECAR_UNAVAILABLE"
+      }
+    ],
+    "observationsTruncated": false,
+    "requestId": "14eafcd4-2c1d-4949-98d4-91d23cb50e19"
+  },
+  "finalizedBffDetail": {
+    "publicationId": "664c58f4-4546-4114-8112-242c3737ab68",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "chainId": "4311928",
+    "registry": "0xe5f3a439aa09586af93eafb48c86f34bda8bb61b",
+    "transport": "BLOB",
+    "publisher": "0x2b955b56b807489790e47302edae886fde258731",
+    "transactionHash": "0xe1b6dac9e15cb869380c8e24ac6f19b26e15508edb8c439efe9e10e038f570db",
+    "transactionIndex": "0",
+    "blockNumber": "12",
+    "blockHash": "0x69139b3c7f08637f3b5c7bbde7beddaae46366e5d0fa462e5b17148228252c1a",
+    "logIndex": "0",
+    "observedAt": "2026-11-28T21:59:40.461Z",
+    "directCall": true,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "verificationPending": false,
+    "verifiedAt": "2026-11-28T21:59:43.517Z",
+    "batchStatus": "VALID",
+    "batchHash": "0x602882c0afbc297a9768342b362e9ab967861bd05a0cb58829f75b2ff2900539",
+    "lastOperationId": "0f738394-b3e3-4dd6-9540-4d73b4bd34f6",
+    "announcedVersionedHash": "0x01c716d5ebe3c88ff3b285126159211f288ee84511a30196df7585e00a9a6082",
+    "verifiedKzg": {
+      "versionedHash": "0x01c716d5ebe3c88ff3b285126159211f288ee84511a30196df7585e00a9a6082",
+      "commitment": "0x8af40c86aa8be098fa2f9feb9497e20b7d92dd29ae50e1c66febd88754e29742bb5348cca7dfc0087b3315ebc2130394",
+      "slot": "12",
+      "blockBlobIndex": "0"
+    },
+    "archiveCopy": {
+      "state": "PENDING",
+      "attempts": "0"
+    },
+    "records": [
+      {
+        "recordIndex": 0,
+        "eventId": "0x6938408110ea33f2e118b9ded8d00a8915c3cfa1218fcc4ad7a80cc648ff1d48",
+        "laneId": "0x54ec1b0157959f902d0134bb0f4dddd27d57f087fb1cd5fed7f7031684f2e7b7",
+        "sequence": "1",
+        "result": "VALID",
+        "authenticAuthorized": true
+      }
+    ],
+    "retrieval": {
+      "state": "DONE",
+      "generation": "2"
+    },
+    "observations": [
+      {
+        "generation": "2",
+        "sourceOrder": 0,
+        "source": "network",
+        "sourceId": "local-electra",
+        "outcome": "AVAILABLE",
+        "observedAt": "2026-11-28T21:59:43.516Z",
+        "sha256": "1c97bcfc34b2d74d9689b1a2d4e63e494c498d8864f94befcb8f224ef2fb10e1"
+      },
+      {
+        "generation": "1",
+        "sourceOrder": 0,
+        "source": "network",
+        "sourceId": "local-electra",
+        "outcome": "UNAVAILABLE",
+        "observedAt": "2026-11-28T21:59:40.481Z",
+        "reason": "SIDECAR_UNAVAILABLE"
+      }
+    ],
+    "observationsTruncated": false,
+    "requestId": "e0d5e8a3-f6d0-406a-a1e7-b60a6f1d5208"
+  },
+  "readerOccurrence": {
+    "publicationId": "664c58f4-4546-4114-8112-242c3737ab68",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0xe1b6dac9e15cb869380c8e24ac6f19b26e15508edb8c439efe9e10e038f570db",
+    "blockHash": "0x69139b3c7f08637f3b5c7bbde7beddaae46366e5d0fa462e5b17148228252c1a",
+    "blockNumber": "12",
+    "logIndex": 0,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "publisher": "0x2b955b56b807489790e47302edae886fde258731",
+    "observedAt": "2026-11-28T21:59:40.461Z",
+    "finalizedAt": "2026-11-28T22:11:16.054Z",
+    "finalityAnchor": {
+      "blockHash": "0x0a031ab38fe75d16bb604bd51cdf3e1ba6ea07d265a6224876dd8ea4c8514e27",
+      "blockNumber": "64",
+      "sourceId": "local-electra"
+    }
+  },
+  "consumer": {
+    "eventId": "0x6938408110ea33f2e118b9ded8d00a8915c3cfa1218fcc4ad7a80cc648ff1d48",
+    "localCommitId": "530237b7-0c07-48dd-93ee-cb655129fd7a",
+    "localCursor": "1",
+    "jobState": "CREATED",
+    "ackState": "ACKNOWLEDGED",
+    "remoteCursor": "1"
+  },
+  "retrievalRetry": {
+    "withheldSidecarRequests": 1,
+    "before": {
+      "publicationId": "664c58f4-4546-4114-8112-242c3737ab68",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "chainId": "4311928",
+      "registry": "0xe5f3a439aa09586af93eafb48c86f34bda8bb61b",
+      "transport": "BLOB",
+      "publisher": "0x2b955b56b807489790e47302edae886fde258731",
+      "transactionHash": "0xe1b6dac9e15cb869380c8e24ac6f19b26e15508edb8c439efe9e10e038f570db",
+      "transactionIndex": "0",
+      "blockNumber": "12",
+      "blockHash": "0x69139b3c7f08637f3b5c7bbde7beddaae46366e5d0fa462e5b17148228252c1a",
+      "logIndex": "0",
+      "observedAt": "2026-11-28T21:59:40.461Z",
+      "directCall": true,
+      "chainState": "INCLUDED",
+      "availability": "UNAVAILABLE",
+      "verificationPending": true,
+      "retrySources": [
+        "network"
+      ],
+      "announcedVersionedHash": "0x01c716d5ebe3c88ff3b285126159211f288ee84511a30196df7585e00a9a6082",
+      "records": [],
+      "retrieval": {
+        "state": "RETRY",
+        "generation": "1",
+        "reason": "SIDECAR_UNAVAILABLE",
+        "nextAttemptAt": "2026-11-28T21:59:42.483Z"
+      },
+      "observations": [
+        {
+          "generation": "1",
+          "sourceOrder": 0,
+          "source": "network",
+          "sourceId": "local-electra",
+          "outcome": "UNAVAILABLE",
+          "observedAt": "2026-11-28T21:59:40.481Z",
+          "reason": "SIDECAR_UNAVAILABLE"
+        }
+      ],
+      "observationsTruncated": false,
+      "requestId": "832cd48a-e2a7-426b-b691-dd2485d297b4"
+    },
+    "operation": {
+      "operationId": "0f738394-b3e3-4dd6-9540-4d73b4bd34f6",
+      "action": "RETRY_RETRIEVAL",
+      "actorId": "b33789f5-8d84-4e80-a328-299f14fd9d96",
+      "publicationId": "664c58f4-4546-4114-8112-242c3737ab68",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "source": "network",
+      "reason": "Восстановление из Lighthouse после недоступности sidecar",
+      "status": "SUCCEEDED",
+      "submittedAt": "2026-11-28T21:59:40.942Z",
+      "expiresAt": "2026-11-28T22:04:40.942Z",
+      "startedAt": "2026-11-28T21:59:41.510Z",
+      "finishedAt": "2026-11-28T21:59:43.524Z",
+      "generation": "2",
+      "statusUrl": "/bff/v1/retrieval-operations/0f738394-b3e3-4dd6-9540-4d73b4bd34f6",
+      "result": {
+        "outcome": "RETRIEVED",
+        "availability": "AVAILABLE",
+        "generation": "2",
+        "batchStatus": "VALID"
+      },
+      "requestId": "cbfe5609-e0cf-4d82-a540-fe42bd0ce29f"
+    },
+    "after": {
+      "publicationId": "664c58f4-4546-4114-8112-242c3737ab68",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "chainId": "4311928",
+      "registry": "0xe5f3a439aa09586af93eafb48c86f34bda8bb61b",
+      "transport": "BLOB",
+      "publisher": "0x2b955b56b807489790e47302edae886fde258731",
+      "transactionHash": "0xe1b6dac9e15cb869380c8e24ac6f19b26e15508edb8c439efe9e10e038f570db",
+      "transactionIndex": "0",
+      "blockNumber": "12",
+      "blockHash": "0x69139b3c7f08637f3b5c7bbde7beddaae46366e5d0fa462e5b17148228252c1a",
+      "logIndex": "0",
+      "observedAt": "2026-11-28T21:59:40.461Z",
+      "directCall": true,
+      "chainState": "INCLUDED",
+      "availability": "AVAILABLE",
+      "verificationPending": false,
+      "verifiedAt": "2026-11-28T21:59:43.517Z",
+      "batchStatus": "VALID",
+      "batchHash": "0x602882c0afbc297a9768342b362e9ab967861bd05a0cb58829f75b2ff2900539",
+      "lastOperationId": "0f738394-b3e3-4dd6-9540-4d73b4bd34f6",
+      "announcedVersionedHash": "0x01c716d5ebe3c88ff3b285126159211f288ee84511a30196df7585e00a9a6082",
+      "verifiedKzg": {
+        "versionedHash": "0x01c716d5ebe3c88ff3b285126159211f288ee84511a30196df7585e00a9a6082",
+        "commitment": "0x8af40c86aa8be098fa2f9feb9497e20b7d92dd29ae50e1c66febd88754e29742bb5348cca7dfc0087b3315ebc2130394",
+        "slot": "12",
+        "blockBlobIndex": "0"
+      },
+      "archiveCopy": {
+        "state": "PENDING",
+        "attempts": "0"
+      },
+      "records": [
+        {
+          "recordIndex": 0,
+          "eventId": "0x6938408110ea33f2e118b9ded8d00a8915c3cfa1218fcc4ad7a80cc648ff1d48",
+          "laneId": "0x54ec1b0157959f902d0134bb0f4dddd27d57f087fb1cd5fed7f7031684f2e7b7",
+          "sequence": "1",
+          "result": "VALID",
+          "authenticAuthorized": true
+        }
+      ],
+      "retrieval": {
+        "state": "DONE",
+        "generation": "2"
+      },
+      "observations": [
+        {
+          "generation": "2",
+          "sourceOrder": 0,
+          "source": "network",
+          "sourceId": "local-electra",
+          "outcome": "AVAILABLE",
+          "observedAt": "2026-11-28T21:59:43.516Z",
+          "sha256": "1c97bcfc34b2d74d9689b1a2d4e63e494c498d8864f94befcb8f224ef2fb10e1"
+        },
+        {
+          "generation": "1",
+          "sourceOrder": 0,
+          "source": "network",
+          "sourceId": "local-electra",
+          "outcome": "UNAVAILABLE",
+          "observedAt": "2026-11-28T21:59:40.481Z",
+          "reason": "SIDECAR_UNAVAILABLE"
+        }
+      ],
+      "observationsTruncated": false,
+      "requestId": "567c56b1-109c-475f-99db-bee7037dd696"
+    }
+  }
+}

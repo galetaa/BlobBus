@@ -1,0 +1,46 @@
+{
+  "source": "LOCAL_POSTGRESQL_PUBLISHER_BFF_CHROMIUM",
+  "checkedAt": "2026-11-28T19:49:48.274Z",
+  "upgrade": {
+    "previousVersion": 13,
+    "version": 14,
+    "applied": 1
+  },
+  "initialDigest": "9c96f05d5d63598331f5bfad12095b8b34745174a1ad3a7b6b250564e9b61e50",
+  "activatedDigest": "57b82ea5ddd08fd5cc424bad66ad85b277a06a4c7c02170558aa60e3b1e3c698",
+  "activeVersion": 2,
+  "oldEventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+  "oldAcceptedAt": "2026-11-28T19:49:41.370Z",
+  "oldDeadline": "2026-11-28T19:50:41.370Z",
+  "duplicatePreserved": true,
+  "newEventId": "0x654b9a78ef2d133a1a864ffaf0b6457962cde179f6bd81486de57cdedb093ef7",
+  "newDeadlineMs": 91000,
+  "validatedBeforeActivation": 1,
+  "historyPreserved": true,
+  "concurrentEditStatuses": [
+    202,
+    409
+  ],
+  "preview": {
+    "simulationWindow": {
+      "from": "2000-01-01T00:00:00Z",
+      "to": "2000-01-02T00:00:00Z"
+    },
+    "backlogEvents": 2,
+    "selectedEvents": 0,
+    "producersAboveCap": 0,
+    "globalCapExceeded": true,
+    "changedFields": [
+      "globalCap",
+      "urgentMs"
+    ],
+    "source": "QUEUE_SNAPSHOT"
+  },
+  "restoredLogicalSha256": "de7ce3196197225e6ef50d0dc6678400ac7edcd7382c17e1aa5126f58506a11f",
+  "lostActivationRecoveredAfterReload": true,
+  "staleActiveVersionStatus": 409,
+  "immutableValidated": true,
+  "revokedSessionStatus": 401,
+  "deniedScopeStatus": 403,
+  "viewportWidth": 360
+}

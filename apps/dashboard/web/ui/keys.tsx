@@ -39,6 +39,7 @@ const actions = [
   'events:publish',
   'payload:read',
   'checkpoints:publish',
+  'config:read',
 ]
 export function Keys({
   s,

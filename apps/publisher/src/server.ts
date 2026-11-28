@@ -1,3 +1,4 @@
+import { policyRoutes } from './policy-control.js'
 import { NotificationHub } from '@blobbus/db/notifications'
 import { notificationRoute } from '@blobbus/observability/notifications'
 import { checkpointRoutes } from './checkpoints.js'
@@ -14,6 +15,7 @@ export function publisherServer(
   store: AdmissionStore,
   auth: ApiKeyAuth,
   requestsPerSecond: number,
+  policyServiceKey?: string,
 ) {
   if (!Number.isSafeInteger(requestsPerSecond) || requestsPerSecond < 1)
     throw new RangeError('Invalid request rate')
@@ -98,15 +100,8 @@ export function publisherServer(
     await auth.pool.query(
       'SELECT key_id FROM control.active_intake_keys LIMIT 0',
     )
-    const {
-      rows: [c],
-    } = await store.pool.query(
-      'SELECT config_digest,paused FROM publisher.admission_counters WHERE context_id=$1',
-      [store.contextId],
-    )
-    if (!c || !Buffer.from(store.config.digest, 'hex').equals(c.config_digest))
-      throw new IntakeError(503, 'DEPENDENCY_UNAVAILABLE', true)
-    return { state: 'READY', intakePaused: c.paused }
+    const current = await store.activePolicy()
+    return { state: 'READY', intakePaused: current.paused }
   })
   app.get('/v1/protocol', async (req) => {
     const manifest = store.manifest
@@ -117,7 +112,7 @@ export function publisherServer(
       chainId: String(manifest.domain.chainId),
       registry: manifest.domain.verifyingContract,
       apps: [{ appId: manifest.appId, manifestDigest: manifest.digest }],
-      policyVersion: store.config.policy.version,
+      policyVersion: (await store.activePolicy()).policy.version,
       limits: {
         maxPayloadBytes: 8192,
         maxRecords: 256,
@@ -157,6 +152,7 @@ export function publisherServer(
       .header('Location', result.statusUrl)
       .send({ ...result, requestId: req.id })
   })
+  policyRoutes(app, store, auth.pool, policyServiceKey)
   notificationRoute(
     app,
     new NotificationHub(store.pool, auth.pool, 'publisher', store.contextId, store.manifest.appId),

@@ -1,0 +1,204 @@
+import { policyHistory } from './policy-history.js'
+import { checkApiGrant } from '@blobbus/db/api-grant'
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
+import type { Pool } from 'pg'
+import type { FastifyInstance, FastifyRequest } from 'fastify'
+import { z } from 'zod'
+import {
+  activePolicyView,
+  type PolicyAction,
+} from '@blobbus/config/policy-view'
+import { dbBytes, inTransaction } from '@blobbus/db/transaction'
+import { IntakeError, type AdmissionStore } from './admission.js'
+import {
+  policyDetail,
+  policyOperationById,
+  processPolicyCommands,
+  submitPolicy,
+} from './policy-commands.js'
+
+const appQuery = z.strictObject({ appId: activePolicyView.shape.appId })
+function parameter(req: FastifyRequest, key: 'id' | 'version') {
+  const obj = req.params as Record<string, string>
+  const value = obj[key]
+  if (
+    key === 'id'
+      ? !z.uuid().safeParse(value).success
+      : !(
+          value &&
+          /^[1-9][0-9]{0,9}$/.test(value) &&
+          Number(value) <= 2147483647
+        )
+  )
+    throw new IntakeError(400, 'INVALID_REQUEST')
+  return value!
+}
+export function policyRoutes(
+  app: FastifyInstance,
+  store: AdmissionStore,
+  control: Pool,
+  serviceKey?: string,
+) {
+  const secret =
+    serviceKey === undefined
+      ? undefined
+      : Buffer.from(
+          z
+            .string()
+            .regex(/^[a-f0-9]{64}$/)
+            .parse(serviceKey),
+          'hex',
+        )
+  const historyKey = secret ?? randomBytes(32)
+  async function withActor<T>(
+    req: FastifyRequest,
+    write: boolean,
+    work: (id: string, apiKey: boolean) => Promise<T>,
+  ) {
+    if (req.headers.authorization?.startsWith('Bearer bbk_')) {
+      const principal = await checkApiGrant(
+        control,
+        req.headers.authorization,
+        store.manifest.appId,
+        undefined,
+        'config:read',
+      )
+      if (principal.error)
+        throw new IntakeError(
+          principal.error === 'SCOPE_DENIED' ? 403 : 401,
+          principal.error,
+        )
+      if (write || req.headers['x-bb-session'] !== undefined)
+        throw new IntakeError(403, 'SCOPE_DENIED')
+      return work(principal.id, true)
+    }
+    if (!secret) throw new IntakeError(503, 'POLICY_SERVICE_UNAVAILABLE', true)
+    const bearer = /^Bearer ([a-f0-9]{64})$/.exec(
+      req.headers.authorization ?? '',
+    )
+    if (!bearer || !timingSafeEqual(secret, Buffer.from(bearer[1]!, 'hex')))
+      throw new IntakeError(401, 'INVALID_SERVICE_CREDENTIAL')
+    const token = req.headers['x-bb-session']
+    if (
+      typeof token !== 'string' ||
+      !/^[A-Za-z0-9_-]{43}$/.test(token) ||
+      Buffer.from(token, 'base64url').toString('base64url') !== token
+    )
+      throw new IntakeError(401, 'SESSION_INVALID')
+    return inTransaction(control, async (c) => {
+      const digest = createHash('sha256')
+        .update(Buffer.from(token, 'base64url'))
+        .digest()
+      const {
+        rows: [access],
+      } = await c.query('SELECT * FROM control.policy_actor($1,$2)', [
+        digest,
+        dbBytes(store.manifest.appId),
+      ])
+      if (!access) throw new IntakeError(401, 'SESSION_INVALID')
+      if (!access.can_read || (write && !access.can_operate))
+        throw new IntakeError(403, 'SCOPE_DENIED')
+      return work(access.actor_id, false)
+    })
+  }
+  const path = '/v1/control/policy-versions'
+  app.get(path, async (req, reply) => {
+    reply.header('Cache-Control', 'no-store')
+    return withActor(req, false, (actor, apiKey) =>
+      policyHistory(store, actor, historyKey, req.query, apiKey),
+    )
+  })
+  for (const current of [true, false]) {
+    app.get(path + (current ? '/current' : '/:version'), async (req, reply) => {
+      const query = appQuery.safeParse(req.query)
+      if (!query.success) throw new IntakeError(400, 'INVALID_REQUEST')
+      if (query.data.appId !== store.manifest.appId)
+        throw new IntakeError(403, 'SCOPE_DENIED')
+      reply.header('Cache-Control', 'no-store')
+      return withActor(req, false, async (_actor, apiKey) => {
+        if (!current) {
+          const v = await policyDetail(store, Number(parameter(req, 'version')))
+          if (apiKey && v.state !== 'ACTIVE' && v.state !== 'RETIRED')
+            throw new IntakeError(404, 'POLICY_NOT_FOUND')
+          return v
+        }
+        const source = await store.activePolicy()
+        return activePolicyView.parse({
+          appId: query.data.appId,
+          version: source.policy.version,
+          state: 'ACTIVE',
+          document: source.policy,
+          configDigest: source.digest,
+          baseVersion: source.baseVersion,
+          revision: source.revision,
+          activatedBy: source.activatedBy,
+          activatedAt: source.activatedAt,
+          reason: source.reason,
+        })
+      })
+    })
+  }
+  let running: Promise<void> | undefined
+  const tick = () => {
+    if (!running)
+      running = processPolicyCommands(store)
+        .catch(() => {
+          app.log.error('Policy command processing unavailable')
+        })
+        .finally(() => {
+          running = undefined
+        })
+  }
+  let timer: ReturnType<typeof setInterval>
+  app.addHook('onReady', async () => {
+    timer = setInterval(tick, 1000)
+    timer.unref()
+  })
+  app.addHook('onClose', async () => {
+    clearInterval(timer)
+    await running
+  })
+  function mutation(action: PolicyAction, suffix: string) {
+    app.route({
+      method: action === 'edit' ? 'PATCH' : 'POST',
+      url: path + suffix,
+      handler: async (req, reply) => {
+        if (Object.keys(req.query as object).length)
+          throw new IntakeError(400, 'INVALID_REQUEST')
+        const key = z.uuid().safeParse(req.headers['idempotency-key'])
+        if (!key.success) throw new IntakeError(400, 'INVALID_REQUEST')
+        const target =
+          action === 'create' ? undefined : Number(parameter(req, 'version'))
+        const op = await withActor(req, true, (actor) =>
+          submitPolicy(
+            store,
+            actor,
+            action,
+            target,
+            key.data,
+            req.body,
+            req.id,
+          ),
+        )
+        if (op.status === 'PENDING') setImmediate(tick)
+        return reply
+          .header('Location', op.statusUrl)
+          .code(op.status === 'PENDING' ? 202 : 200)
+          .send({ ...op, requestId: req.id })
+      },
+    })
+  }
+  mutation('create', '')
+  mutation('edit', '/:version')
+  mutation('validate', '/:version/validate')
+  mutation('activate', '/:version/activate')
+  app.get('/v1/control/operations/:id', async (req, reply) => {
+    if (Object.keys(req.query as object).length)
+      throw new IntakeError(400, 'INVALID_REQUEST')
+    reply.header('Cache-Control', 'no-store')
+    return withActor(req, false, (id, apiKey) => {
+      if (apiKey) throw new IntakeError(403, 'SCOPE_DENIED')
+      return policyOperationById(store, id, parameter(req, 'id'))
+    })
+  })
+}

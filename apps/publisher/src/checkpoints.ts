@@ -48,8 +48,7 @@ export function checkpointRoutes(
     if (idem !== undefined && idem !== id)
       throw new IntakeError(409, 'IDEMPOTENCY_KEY_MISMATCH')
     const ctx = store.contextId,
-      digest = dbBytes(id),
-      policy = store.config.policy
+      digest = dbBytes(id)
     const receipt = await inTransaction(store.pool, async (c) => {
       const state = (
         await c.query(
@@ -60,13 +59,12 @@ export function checkpointRoutes(
       ).rows[0]
       if (
         !state ||
-        state.config_digest.toString('hex') !== store.config.digest ||
-        state.policy_version !== policy.version ||
         state.chain_id !== cp.chainId ||
         !state.app_id.equals(dbBytes(cp.appId)) ||
         !state.registry.equals(dbBytes(cp.registry))
       )
         throw new IntakeError(503, 'DEPENDENCY_UNAVAILABLE', true)
+      const { policy } = await store.activePolicy(c)
       const previous = (
         await c.query(
           'SELECT id FROM publisher.checkpoint_relay_jobs WHERE context_id=$1 AND checkpoint_id=$2',

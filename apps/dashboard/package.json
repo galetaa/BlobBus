@@ -9,8 +9,9 @@
     "bff": "node dist/cli.js",
     "test:integration": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/auth.test.mjs",
     "test:jobs-browser": "pnpm run build && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/browser.test.mjs",
+    "test:policy": "pnpm run build && pnpm --filter @blobbus/demo-producer --filter @blobbus/publisher run build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/policy-browser.mjs",
     "test:event-content": "pnpm run build && pnpm --filter @blobbus/reader --filter @blobbus/demo-producer run build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/event-content.mjs",
-    "test:e2e": "pnpm run test:jobs-browser && pnpm --filter @blobbus/reader build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/event-content.mjs && BB_TEST_CLOUD_BROWSER=1 bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs",
+    "test:e2e": "pnpm run test:jobs-browser && pnpm --filter @blobbus/reader --filter @blobbus/publisher run build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/policy-browser.mjs && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/event-content.mjs && BB_TEST_CLOUD_BROWSER=1 bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs",
     "test:cloud": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs"
   },
   "dependencies": {

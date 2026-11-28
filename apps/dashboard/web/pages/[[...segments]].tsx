@@ -1,3 +1,4 @@
+import { ActivePolicy } from '../ui/active-policy'
 import { LaneCatalogue } from '../ui/lane-catalogue'
 import { LaneDetail } from '../ui/lane'
 import { BenchmarkList, BenchmarkResult } from '../ui/benchmarks'
@@ -132,9 +133,14 @@ function Workspace({
     [section = 'jobs', id, mode] =
       typeof segments === 'string' ? [segments] : segments
   const eventPage = section === 'events' && s.scopes.includes('events:read')
+  const policyPage =
+    section === 'streams' && id === 'policy' && s.scopes.includes('config:read')
   const c = useRead(
-      () => (eventPage ? Promise.resolve(null) : call('jobs/catalog', catalog)),
-      s.userId + String(eventPage),
+      () =>
+        eventPage || policyPage
+          ? Promise.resolve(null)
+          : call('jobs/catalog', catalog),
+      s.userId + String(eventPage || policyPage),
     ),
     [nav, setNav] = useState(false),
     [error, setError] = useState('')
@@ -142,6 +148,9 @@ function Workspace({
     ['jobs', 'Задания'],
     ['workspaces', 'Рабочие пространства'],
     ['streams', 'Потоки'],
+    ...(s.scopes.includes('config:read')
+      ? [['streams/policy', 'Действующая политика']]
+      : []),
     ...(s.scopes.includes('benchmarks:read')
       ? [['benchmarks', 'Benchmark Lab']]
       : []),
@@ -156,7 +165,8 @@ function Workspace({
       : []),
     ['profile', 'Профиль'],
   ]
-  const label = links.find((x) => x[0] === section)?.[1] ?? 'Страница'
+  const navigationPath = policyPage ? 'streams/policy' : section
+  const label = links.find((x) => x[0] === navigationPath)?.[1] ?? 'Страница'
   return (
     <div className="shell">
       <a className="skip" href="#content">
@@ -178,7 +188,7 @@ function Workspace({
             <Link
               key={path}
               href={'/' + path}
-              aria-current={section === path ? 'page' : undefined}
+              aria-current={navigationPath === path ? 'page' : undefined}
               onClick={() => setNav(false)}
             >
               {name}
@@ -221,7 +231,13 @@ function Workspace({
         </header>
         <div className="workspace">
           <ErrorBox message={error} />
-          {section === 'api-keys' && s.role === 'owner' ? (
+          {section === 'streams' && id === 'policy' ? (
+            policyPage ? (
+              <ActivePolicy s={s} />
+            ) : (
+              <ErrorBox message="Для просмотра политики требуется право config:read." />
+            )
+          ) : section === 'api-keys' && s.role === 'owner' ? (
             <Keys
               localDemo={environment.profile === 'local-demo'}
               s={s}

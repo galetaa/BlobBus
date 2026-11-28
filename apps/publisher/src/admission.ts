@@ -8,7 +8,7 @@ import {
   type PublishEventRequest,
   type ApplicationManifest,
 } from '@blobbus/config'
-import type { AdmissionPolicy } from './policy.js'
+import { loadRuntimePolicy, type AdmissionPolicy } from './policy.js'
 
 export class IntakeError extends Error {
   constructor(
@@ -167,6 +167,9 @@ export class AdmissionStore {
     readonly manifest: ApplicationManifest,
     readonly config: AdmissionPolicy,
   ) {}
+  activePolicy(db: Pool | PoolClient = this.pool) {
+    return loadRuntimePolicy(db, this.contextId, this.manifest, this.config)
+  }
   async admit(input: unknown, key?: string): Promise<Receipt> {
     let e: PublishEventRequest
     try {
@@ -241,7 +244,6 @@ export class AdmissionStore {
   ): Promise<Receipt | IntakeError> {
     const ctx = this.contextId,
       e = a.e,
-      p = this.config.policy,
       producer = blob(e.producer)
     const {
       rows: [global],
@@ -251,13 +253,12 @@ export class AdmissionStore {
     )
     if (
       !global ||
-      !global.config_digest.equals(Buffer.from(this.config.digest, 'hex')) ||
-      global.policy_version !== p.version ||
       global.chain_id !== e.chainId ||
       !global.registry.equals(blob(e.registry)) ||
       !global.app_id.equals(blob(e.appId))
     )
       throw new IntakeError(503, 'DEPENDENCY_UNAVAILABLE', true)
+    const { policy: p } = await this.activePolicy(c)
     await c.query(
       `INSERT INTO publisher.producer_counters(context_id,producer,urgency_tokens,refill_at)
       VALUES ($1,$2,$3,transaction_timestamp()) ON CONFLICT DO NOTHING`,

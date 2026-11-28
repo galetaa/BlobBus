@@ -1,32 +1,6 @@
 import { sha256Hex, type ApplicationManifest } from './index.js'
-import { z } from 'zod'
+import { policySchema } from './policy-view.js'
 
-const positive = z.number().int().positive().max(2147483647)
-// B7 uses a 2000 ms guard and a 1000 ms maximum tick interval (Appendix B).
-const duration = positive.min(3001)
-const policySchema = z.strictObject({
-  version: positive,
-  scheduler: z
-    .strictObject({
-      algorithm: z.enum(['EDF_DRR', 'blobbus_v1']),
-      weights: z
-        .record(
-          z.string().regex(/^0x[0-9a-f]{40}$/),
-          z.number().int().min(1).max(100),
-        )
-        .default({}),
-    })
-    .optional(),
-  globalCap: positive,
-  producerCap: positive,
-  urgentMs: duration,
-  standardMs: duration,
-  bulkMs: duration,
-  producerRate: positive,
-  producerBurst: positive,
-  globalRate: positive,
-  globalBurst: positive,
-})
 export const defaultPolicy = Object.freeze({
   version: 1,
   globalCap: 100000,

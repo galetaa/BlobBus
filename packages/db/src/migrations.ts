@@ -23,6 +23,7 @@ const versions = {
     'publisher/011_scheduler_waits.sql',
     'publisher/012_recovery_observations.sql',
     'publisher/013_notifications.sql',
+    'publisher/014_policy_versions.sql',
   ],
   reader: [
     'common/001_types.sql',
@@ -62,6 +63,7 @@ const versions = {
     'control/017_benchmark_export_targets.sql',
     'control/018_benchmark_analysis.sql',
     'control/019_benchmark_recovered_analysis.sql',
+    'control/020_policy_access.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

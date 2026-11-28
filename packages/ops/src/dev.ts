@@ -147,6 +147,10 @@ async function launch(loaded: Loaded) {
     BB_JOB_SERVICE_KEY_FILE: serviceFile,
     BB_DRAFT_CURSOR_KEY_FILE: await serviceKey(runtime, 'draft-cursor.key'),
   }
+  const policyKey =
+    config.chain.mode === 'fixture'
+      ? undefined
+      : await serviceKey(runtime, 'policy-service.key')
   const receiptKey = await serviceKey(runtime, 'control-digest.key')
   const db = join(runtime, 'producer.sqlite')
   await exec(process.execPath, [producer, 'migrate', '--db', db], {
@@ -161,6 +165,7 @@ async function launch(loaded: Loaded) {
       common,
       services,
       checked.firstScanBlock,
+      policyKey,
     )
     if (chain && optional.BB_READER_API_KEY_FILE && !optional.BB_READER_ORIGIN)
       optional.BB_READER_ORIGIN = chain.readerOrigin
@@ -239,6 +244,7 @@ async function launch(loaded: Loaded) {
           ? 'Локальный стенд · данные fixture'
           : 'Локальный стенд · Electra',
       BB_BENCHMARK_RUN_DIR: join(runtime, 'benchmark-runs'),
+      ...(chain && policyKey ? { BB_POLICY_ORIGIN: chain.publisherOrigin, BB_POLICY_SERVICE_KEY_FILE: policyKey } : {}),
       BB_JOB_ORIGIN: jobOrigin,
       BB_JOB_SERVICE_KEY_FILE: serviceFile,
       BB_CONTROL_DIGEST_KEY_FILE: receiptKey,

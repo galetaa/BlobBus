@@ -1,3 +1,4 @@
+import { PublisherPolicyClient } from '@blobbus/sdk/publisher-policy'
 import { CloudMembers } from './cloud-members.js'
 import { WorkspaceCloud } from './cloud.js'
 import { cloudPool } from '@blobbus/db/cloud'
@@ -205,6 +206,13 @@ async function main() {
       reader,
       remote,
       members,
+      process.env.BB_POLICY_ORIGIN
+        ? new PublisherPolicyClient(
+            env('BB_POLICY_ORIGIN'),
+            file('BB_POLICY_SERVICE_KEY_FILE'),
+            auth.manifest.appId,
+          )
+        : undefined,
     )
     if (members) api.addHook('onClose', async () => members.remote.end())
     if (remote) api.addHook('onClose', async () => remote.db.end())

@@ -215,6 +215,11 @@ async function main() {
       new AdmissionStore(db, ctx, manifest, config),
       new ApiKeyAuth(auth),
       Number(env('BB_REQUESTS_PER_SECOND')),
+      process.env.BB_POLICY_SERVICE_KEY_FILE
+        ? readBounded(env('BB_POLICY_SERVICE_KEY_FILE'), 128)
+            .toString('ascii')
+            .trim()
+        : undefined,
     )
     const port = z.coerce
       .number()

@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "exports": {
+    "./policy-view": {
+      "types": "./dist/policy-view.d.ts",
+      "import": "./dist/policy-view.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"

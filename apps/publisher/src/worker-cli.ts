@@ -1,5 +1,5 @@
 import { ArrivalObserver } from './arrival-observer.js'
-import type { AdmissionPolicy } from './policy.js'
+import { loadRuntimePolicy, type AdmissionPolicy } from './policy.js'
 import { randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { privateKeyToAccount } from 'viem/accounts'
@@ -48,20 +48,9 @@ export async function runDispatch(
   action: string,
   env: (name: string) => string,
 ) {
-  const observer =
-    config.policy.scheduler?.algorithm === 'blobbus_v1'
-      ? new ArrivalObserver(db, ctx)
-      : undefined
-  const network = {
-      ...(observer
-        ? { adaptive: { observer, globalCap: config.policy.globalCap } }
-        : {}),
-      ...configuredNetwork(manifest, env),
-      ...(config.policy.scheduler
-        ? { fairWeights: config.policy.scheduler.weights }
-        : {}),
-    },
-    accountId = z.uuid().parse(env('BB_SIGNER_ACCOUNT_ID'))
+  let observer: ArrivalObserver | undefined
+  const network = configuredNetwork(manifest, env)
+  const accountId = z.uuid().parse(env('BB_SIGNER_ACCOUNT_ID'))
   const {
     rows: [a],
   } = await db.query(
@@ -75,8 +64,7 @@ export async function runDispatch(
     BigInt(a.chain_id) !== manifest.domain.chainId
   )
     throw new Error('SENDER_CONFIGURATION_MISMATCH')
-  const worker = randomUUID(),
-    store = new DispatchStore(db, ctx, manifest, config.digest)
+  const worker = randomUUID()
   const lifecycle = workerLifecycle()
   try {
     if (process.env.BB_SUPERVISED === '1') {
@@ -95,7 +83,6 @@ export async function runDispatch(
           })
         }, 5000)
         try {
-          if (observer) await observer.connect()
           if (action === 'replace-fees') {
             await network.checkDeployment()
             const family = z.uuid().parse(env('BB_FAMILY_ID'))
@@ -135,10 +122,34 @@ export async function runDispatch(
                 attemptId: id,
               }),
             )
-          } else
+          } else {
+            const current = await loadRuntimePolicy(db, ctx, manifest, config)
+            const scheduler = current.policy.scheduler
+            if (scheduler?.algorithm === 'blobbus_v1') {
+              observer ??= new ArrivalObserver(db, ctx)
+              await observer.connect()
+            } else if (observer) {
+              observer.close()
+              observer = undefined
+            }
+            const store = new DispatchStore(db, ctx, manifest, current.digest)
             console.log(
-              JSON.stringify(await dispatchTick(store, lease, network)),
+              JSON.stringify(
+                await dispatchTick(store, lease, {
+                  ...network,
+                  ...(scheduler ? { fairWeights: scheduler.weights } : {}),
+                  ...(observer
+                    ? {
+                        adaptive: {
+                          observer,
+                          globalCap: current.policy.globalCap,
+                        },
+                      }
+                    : {}),
+                }),
+              ),
             )
+          }
         } catch (error) {
           if (action !== 'dispatch-worker') throw error
           console.error(

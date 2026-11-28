@@ -1,0 +1,514 @@
+import test from 'node:test'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { setTimeout as delay } from 'node:timers/promises'
+import { fileURLToPath, URL } from 'node:url'
+import assert from 'node:assert/strict'
+import { randomBytes, randomUUID } from 'node:crypto'
+import { Buffer } from 'node:buffer'
+import { createServer } from 'node:net'
+import { once } from 'node:events'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import process from 'node:process'
+import pg from 'pg'
+import { chromium } from 'playwright-core'
+import { migrateStore } from '@blobbus/db/migrations'
+import {
+  admissionPolicy,
+  defaultPolicy,
+} from '@blobbus/config/admission-policy'
+import { formatApiKey } from '@blobbus/config/api-key'
+import { createHash } from 'node:crypto'
+import { JobDraftClient } from '@blobbus/sdk/job-drafts'
+import { PublisherPolicyClient } from '@blobbus/sdk/publisher-policy'
+import {
+  manifest,
+  envelope,
+  signer,
+} from '../../demo-producer/test/support.mjs'
+import {
+  hashEvent,
+  hashPayload,
+} from '../../../packages/protocol/dist/index.js'
+import { AdmissionStore } from '../../publisher/dist/admission.js'
+import {
+  provisionContext,
+  loadRuntimePolicy,
+} from '../../publisher/dist/policy.js'
+import { publisherServer } from '../../publisher/dist/server.js'
+import { ApiKeyAuth } from '../../publisher/dist/auth.js'
+import { DashboardAuth } from '../dist/auth.js'
+import { OwnerUsers } from '../dist/users.js'
+import { Passwords } from '../dist/password.js'
+import { dashboardServer } from '../dist/server.js'
+import { mountWeb } from '../dist/web.js'
+
+test('Migrated policy, live admissions, scoped current-policy API and mobile browser', async (t) => {
+  const owner = new pg.Pool({ user: 'bb_test_migrator' }),
+    db = new pg.Pool({ user: 'bb_test_publisher' }),
+    control = new pg.Pool({ user: 'bb_test_control' }),
+    intake = new pg.Pool({ user: 'bb_test_intake_auth' })
+  t.after(() => Promise.all([owner, db, intake, control].map((p) => p.end())))
+  await migrateStore(owner, 'control')
+  await migrateStore(owner, 'publisher', 13)
+  const bootstrap = admissionPolicy(manifest, defaultPolicy)
+  const args = [
+    String(manifest.domain.chainId),
+    Buffer.from(manifest.domain.verifyingContract.slice(2), 'hex'),
+    Buffer.from(manifest.appId.slice(2), 'hex'),
+  ]
+  const ctx = (
+    await owner.query(
+      'INSERT INTO publisher.contexts(chain_id,registry,app_id,deployment_start_block,protocol_version) VALUES($1,$2,$3,0,1) RETURNING id',
+      args,
+    )
+  ).rows[0].id
+  await owner.query(
+    'INSERT INTO publisher.admission_counters(context_id,urgency_tokens,refill_at,config_digest,policy_version) VALUES($1,200,now(),$2,1)',
+    [ctx, Buffer.from(bootstrap.digest, 'hex')],
+  )
+  const upgrade = await migrateStore(owner, 'publisher')
+  const store = new AdmissionStore(db, ctx, manifest, bootstrap)
+  const before = await store.admit(envelope)
+  assert.equal(before.policyVersion, 1)
+  const candidate = admissionPolicy(manifest, {
+    ...defaultPolicy,
+    version: 2,
+    standardMs: 91000,
+  })
+  await assert.rejects(
+    provisionContext(owner, manifest, candidate, '0'),
+    /DEPLOYMENT_POLICY_MISMATCH/,
+  )
+  assert.equal(await provisionContext(owner, manifest, bootstrap, '0'), ctx)
+  const key = randomBytes(32).toString('hex')
+  const publisher = publisherServer(store, new ApiKeyAuth(intake), 100, key)
+  const upstream = await publisher.listen({ host: '127.0.0.1', port: 0 })
+  t.after(() => publisher.close())
+  const route = '/v1/control/policy-versions/current?appId=' + manifest.appId
+  assert.equal((await publisher.inject({ url: route })).statusCode, 401)
+  const auth = new DashboardAuth(
+    control,
+    await Passwords.create(),
+    randomBytes(32),
+    manifest,
+  )
+  const password = randomBytes(24).toString('hex')
+  const actorId = await auth.bootstrap(
+    {
+      login: 'policy.reader',
+      displayName: 'Оператор политики',
+      appIds: [manifest.appId],
+      scopes: ['config:read', 'scheduler:operate'],
+    },
+    password,
+  )
+  const keyId = randomUUID(),
+    machineSecret = randomBytes(32)
+  await owner.query(
+    "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$3,'policy read','local-demo')",
+    [keyId, createHash('sha256').update(machineSecret).digest(), actorId],
+  )
+  const machine = {
+    authorization: 'Bearer ' + formatApiKey(keyId, machineSecret),
+  }
+  assert.equal(
+    (await publisher.inject({ url: route, headers: machine })).statusCode,
+    403,
+  )
+  await owner.query(
+    "INSERT INTO control.principal_grants VALUES($1,$2,'config:read',$3,$4,$5)",
+    [
+      keyId,
+      args[2],
+      Buffer.from(envelope.producer.slice(2), 'hex'),
+      envelope.producerEpoch,
+      envelope.serviceClass,
+    ],
+  )
+  assert.equal(
+    (await publisher.inject({ url: route, headers: machine })).statusCode,
+    200,
+  )
+  const actor = await auth.login(
+    'policy.reader',
+    password,
+    '127.0.0.1',
+    undefined,
+  )
+  const serviceHeaders = {
+    authorization: 'Bearer ' + key,
+    'x-bb-session': actor.token,
+  }
+  assert.equal(
+    (await publisher.inject({ url: route, headers: serviceHeaders }))
+      .statusCode,
+    200,
+  )
+  const reserve = createServer().listen(0, '127.0.0.1')
+  await once(reserve, 'listening')
+  const port = reserve.address().port
+  await new Promise((r) => reserve.close(r))
+  const base = 'http://127.0.0.1:' + port
+  const gateway = dashboardServer(
+    auth,
+    new JobDraftClient('http://127.0.0.1:1', randomBytes(32).toString('hex')),
+    base,
+    new OwnerUsers(auth, randomBytes(32)),
+    true,
+    undefined,
+    undefined,
+    undefined,
+    new PublisherPolicyClient(upstream, key, manifest.appId),
+  )
+  await mountWeb(gateway, 'local-demo', 'Проверка политики', true)
+  await gateway.listen({ host: '127.0.0.1', port })
+  t.after(() => gateway.close())
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.BB_CHROMIUM_PATH
+      ? { executablePath: process.env.BB_CHROMIUM_PATH }
+      : {}),
+  })
+  t.after(() => browser.close())
+  const page = await browser.newPage({
+    viewport: { width: 360, height: 800 },
+    locale: 'ru-RU',
+  })
+  await page.goto(base + '/streams/policy')
+  await page.getByLabel('Логин', { exact: true }).fill('policy.reader')
+  await page.getByLabel('Пароль', { exact: true }).fill(password)
+  await page.getByRole('button', { name: 'Войти', exact: true }).click()
+  await page.getByRole('heading', { name: 'Версия 1', exact: true }).waitFor()
+  const history =
+    '/v1/control/policy-versions?appId=' + manifest.appId + '&limit=1'
+  const reason = page.getByLabel('Причина изменения', { exact: true })
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  await reason.fill('Подготовка изменения срока')
+  await button('Создать черновик на основе версии 1').click()
+  await page
+    .getByRole('heading', { name: 'Редактирование черновика' })
+    .waitFor()
+  const oldPage = (
+    await publisher.inject({ url: history, headers: serviceHeaders })
+  ).json()
+  assert.equal(oldPage.items[0].state, 'DRAFT')
+  assert(oldPage.nextCursor)
+  assert.equal(
+    (await publisher.inject({ url: history, headers: machine })).json()
+      .totalMatched,
+    '1',
+  )
+  assert.equal(
+    (
+      await publisher.inject({
+        url: '/v1/control/policy-versions/2?appId=' + manifest.appId,
+        headers: machine,
+      })
+    ).statusCode,
+    404,
+  )
+  await page.getByLabel('Стандартный срок, мс', { exact: true }).fill('91000')
+  await reason.fill('Стандартный срок 91 секунда')
+  const saved = page.waitForResponse(
+    (r) =>
+      r.url().endsWith('/bff/v1/policy-versions/2') &&
+      r.request().method() === 'PATCH',
+  )
+  await button('Сохранить черновик').click()
+  const edited = await saved
+  assert.equal(edited.status(), 202)
+  const editKey = edited.request().headers()['idempotency-key'],
+    editBody = edited.request().postDataJSON()
+  const patch = async (payload, key) =>
+    publisher.inject({
+      method: 'PATCH',
+      url: '/v1/control/policy-versions/2',
+      headers: { ...serviceHeaders, 'idempotency-key': key },
+      payload,
+    })
+  await page.getByText('2', { exact: true }).first().waitFor()
+  assert.equal(
+    (
+      await patch(
+        {
+          ...editBody,
+          changes: { registry: manifest.domain.verifyingContract },
+        },
+        randomUUID(),
+      )
+    ).statusCode,
+    400,
+  )
+  assert.equal(
+    (await patch({ ...editBody, reason: 'Другой запрос' }, editKey)).statusCode,
+    409,
+  )
+  assert.equal(
+    (await patch({ ...editBody, reason: 'Устаревшая ревизия' }, randomUUID()))
+      .statusCode,
+    409,
+  )
+  const replay = await patch(editBody, editKey)
+  assert.equal(replay.statusCode, 200)
+  assert.equal(replay.json().operationId, (await edited.json()).operationId)
+  await reason.fill('Проверка на текущей очереди')
+  await button('Проверить политику').click()
+  await page.getByRole('heading', { name: 'Проверка очереди' }).waitFor()
+  assert.equal((await store.activePolicy()).policy.version, 1)
+  assert.equal(
+    (await patch({ ...editBody, expectedRevision: '3' }, randomUUID())).json()
+      .error.code,
+    'POLICY_IMMUTABLE',
+  )
+  const stale = await publisher.inject({
+    method: 'POST',
+    url: '/v1/control/policy-versions/2/activate',
+    headers: { ...serviceHeaders, 'idempotency-key': randomUUID() },
+    payload: {
+      appId: manifest.appId,
+      expectedRevision: '3',
+      expectedActiveVersion: 999,
+      reason: 'Проверка конфликта',
+    },
+  })
+  assert.equal(stale.statusCode, 409)
+  const dir = process.env.BB_POLICY_EVIDENCE
+  if (dir) {
+    await mkdir(dir, { recursive: true })
+    await page.screenshot({ path: join(dir, 'validation.png'), fullPage: true })
+  }
+  await reason.fill('Проверка смены срока')
+  let issued
+  await page.route(
+    '**/bff/v1/policy-versions/2/activate',
+    async (route) => {
+      issued = (await (await route.fetch()).json()).operationId
+      await route.abort('failed')
+    },
+    { times: 1 },
+  )
+  await button('Активировать версию 2').click()
+  await button('Повторить прежнюю команду').waitFor()
+  await page.reload()
+  await button('Повторить прежнюю команду').click()
+  await page.getByText('Действует', { exact: true }).waitFor()
+  assert(issued)
+  assert.equal(
+    (
+      await db.query(
+        "SELECT count(*)::int AS n FROM publisher.policy_commands WHERE action='activate' AND context_id=$1",
+        [ctx],
+      )
+    ).rows[0].n,
+    1,
+  )
+  const oldNext = await publisher.inject({
+    url: '/v1/control/policy-versions?cursor=' + oldPage.nextCursor,
+    headers: serviceHeaders,
+  })
+  assert.equal(oldNext.statusCode, 200)
+  assert.equal(oldNext.json().items[0].state, 'ACTIVE')
+  assert.equal(
+    (await publisher.inject({ url: history, headers: serviceHeaders })).json()
+      .items[0].state,
+    'ACTIVE',
+  )
+  assert.equal(
+    (await publisher.inject({ url: '/health/ready' })).statusCode,
+    200,
+  )
+  await assert.rejects(
+    db.query(
+      'UPDATE publisher.policy_versions SET document=$1 WHERE context_id=$2',
+      [JSON.stringify(defaultPolicy), ctx],
+    ),
+    /permission denied/,
+  )
+  assert.equal(await provisionContext(owner, manifest, bootstrap, '0'), ctx)
+  await assert.rejects(
+    loadRuntimePolicy(db, ctx, manifest, candidate),
+    /CONTEXT_MISMATCH/,
+  )
+  const repeated = await store.admit(envelope)
+  assert.deepEqual(repeated, { ...before, result: 'DUPLICATE' })
+  const next = {
+    ...envelope,
+    sequence: '2',
+    previousEventId: before.eventId,
+    serviceClass: 2,
+  }
+  next.expectedEventId = hashEvent(manifest.domain, {
+    ...next,
+    producerEpoch: BigInt(next.producerEpoch),
+    createdAtMs: BigInt(next.createdAtMs),
+    sequence: 2n,
+    payloadHash: hashPayload(Buffer.from(next.payload.slice(2), 'hex')),
+  })
+  next.signature = await signer.sign({ hash: next.expectedEventId })
+  const admitted = await store.admit(next)
+  assert.equal(admitted.policyVersion, 2)
+  assert.equal(
+    Date.parse(admitted.deadlineAt) - Date.parse(admitted.acceptedAt),
+    91000,
+  )
+  await page.getByRole('button', { name: 'Обновить', exact: true }).click()
+  await page.getByRole('heading', { name: 'Версия 2', exact: true }).waitFor()
+  await page.getByText('91000 мс', { exact: true }).waitFor()
+  const data = await (
+    await page.request.get(base + '/bff/v1/policy-versions/current')
+  ).json()
+  assert.equal(data.configDigest, candidate.digest)
+  assert.equal(data.revision, '4')
+  assert(
+    await page.evaluate(
+      () =>
+        globalThis.document.documentElement.scrollWidth <=
+        globalThis.innerWidth,
+    ),
+  )
+  if (dir) {
+    await mkdir(dir, { recursive: true })
+    await page.screenshot({
+      path: join(dir, 'current-policy.png'),
+      fullPage: true,
+    })
+  }
+  const submit = (method, url, body) =>
+    publisher.inject({
+      method,
+      url: '/v1/control/policy-versions' + url,
+      headers: { ...serviceHeaders, 'idempotency-key': randomUUID() },
+      payload: {
+        appId: manifest.appId,
+        reason: 'Проверка конкуренции',
+        ...body,
+      },
+    })
+  async function completed(res) {
+    assert.equal(res.statusCode, 202)
+    for (let i = 0; i < 100; i++) {
+      const status = await publisher.inject({
+        url: res.json().statusUrl,
+        headers: serviceHeaders,
+      })
+      assert.equal(status.statusCode, 200)
+      if (status.json().status !== 'PENDING') {
+        assert.equal(status.json().status, 'SUCCEEDED')
+        return status.json()
+      }
+      await delay(50)
+    }
+    assert.fail('Policy command remained pending')
+  }
+  const third = await completed(
+    await submit('POST', '', {
+      baseVersion: 2,
+      expectedRevision: '4',
+      changes: { globalCap: 1 },
+    }),
+  )
+  const competing = await Promise.all(
+    [10000, 11000].map((urgentMs) =>
+      submit('PATCH', '/' + third.version, {
+        expectedRevision: '1',
+        changes: { urgentMs },
+      }),
+    ),
+  )
+  assert.deepEqual(competing.map((r) => r.statusCode).sort(), [202, 409])
+  await completed(competing.find((r) => r.statusCode === 202))
+  await completed(
+    await submit('POST', '/' + third.version + '/validate', {
+      expectedRevision: '2',
+      simulationWindow: {
+        from: '2000-01-01T00:00:00Z',
+        to: '2000-01-02T00:00:00Z',
+      },
+    }),
+  )
+  const validated = (
+    await publisher.inject({
+      url:
+        '/v1/control/policy-versions/' +
+        third.version +
+        '?appId=' +
+        manifest.appId,
+      headers: serviceHeaders,
+    })
+  ).json()
+  assert.equal(validated.validationReport.backlogEvents, 2)
+  assert.equal(validated.validationReport.selectedEvents, 0)
+  assert.equal(validated.validationReport.globalCapExceeded, true)
+  assert.equal((await store.activePolicy()).policy.version, 2)
+  await migrateStore(owner, 'reader')
+  const cli = fileURLToPath(
+    new URL('../../../packages/ops/src/recovery-cli.ts', import.meta.url),
+  )
+  const restored = JSON.parse(
+    (
+      await promisify(execFile)(process.execPath, [cli, 'postgres', 'drill'], {
+        env: { ...process.env, PGUSER: 'bb_test_migrator' },
+        timeout: 60000,
+      })
+    ).stdout,
+  )
+  assert.equal(restored.state, 'PASSED')
+  await owner.query("UPDATE control.users SET scopes='{}' WHERE id=$1", [
+    actorId,
+  ])
+  assert.equal(
+    (await publisher.inject({ url: route, headers: serviceHeaders }))
+      .statusCode,
+    401,
+  )
+  const denied = await auth.login(
+    'policy.reader',
+    password,
+    '127.0.0.1',
+    undefined,
+  )
+  assert.equal(
+    (
+      await publisher.inject({
+        url: route,
+        headers: { ...serviceHeaders, 'x-bb-session': denied.token },
+      })
+    ).statusCode,
+    403,
+  )
+  if (dir)
+    await writeFile(
+      join(dir, 'current-policy.json'),
+      JSON.stringify(
+        {
+          source: 'LOCAL_POSTGRESQL_PUBLISHER_BFF_CHROMIUM',
+          checkedAt: new Date().toISOString(),
+          upgrade,
+          initialDigest: bootstrap.digest,
+          activatedDigest: data.configDigest,
+          activeVersion: data.version,
+          oldEventId: before.eventId,
+          oldAcceptedAt: before.acceptedAt,
+          oldDeadline: before.deadlineAt,
+          duplicatePreserved: true,
+          newEventId: admitted.eventId,
+          newDeadlineMs: 91000,
+          validatedBeforeActivation: 1,
+          historyPreserved: true,
+          concurrentEditStatuses: [202, 409],
+          preview: validated.validationReport,
+          restoredLogicalSha256: restored.logicalSha256,
+          lostActivationRecoveredAfterReload: true,
+          staleActiveVersionStatus: stale.statusCode,
+          immutableValidated: true,
+          revokedSessionStatus: 401,
+          deniedScopeStatus: 403,
+          viewportWidth: 360,
+        },
+        null,
+        2,
+      ) + '\n',
+    )
+})

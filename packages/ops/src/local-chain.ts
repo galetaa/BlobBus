@@ -56,6 +56,7 @@ export async function startChainServices(
   common: NodeJS.ProcessEnv,
   services: LocalProcesses,
   firstScanBlock: string | null,
+  policyKey?: string,
 ) {
   if (config.chain.mode === 'fixture') return
   if (config.chain.mode !== 'local-electra' || firstScanBlock === null)
@@ -90,6 +91,7 @@ export async function startChainServices(
       BB_INTAKE_AUTH_DB_URL_FILE: auth,
       BB_CONTEXT_ID: publisherContextId,
       BB_ADMISSION_POLICY_FILE: policy,
+      ...(policyKey ? { BB_POLICY_SERVICE_KEY_FILE: policyKey } : {}),
       BB_REQUESTS_PER_SECOND: '100',
     },
   )

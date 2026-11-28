@@ -1,3 +1,5 @@
+import { policyRequests,type PolicyAction } from '@blobbus/config/policy-view'
+import { PolicyServiceFailure, type PublisherPolicyClient } from '@blobbus/sdk/publisher-policy'
 import { dashboardNotifications } from './notifications.js'
 import {
   evidenceFilters,
@@ -74,6 +76,7 @@ export function dashboardServer(
   reader?: ReaderEventClient,
   cloud?: WorkspaceCloud,
   members?: CloudMembers,
+  policy?: PublisherPolicyClient,
 ) {
   const profile = browserOrigin(origin, local)
   const api = Fastify({
@@ -148,13 +151,13 @@ export function dashboardServer(
     if (
       e instanceof AuthError ||
       e instanceof JobRequestError ||
-      e instanceof ReaderEventFailure
+      e instanceof ReaderEventFailure || e instanceof PolicyServiceFailure
     ) {
       status = e.status
       code = e.code
       if (e instanceof CloudRevisionConflict)
         details = { currentRevision: e.currentRevision }
-      if (e instanceof JobRequestError) details = e.details ?? {}
+      if (e instanceof JobRequestError || e instanceof PolicyServiceFailure) details = e.details ?? {}
     } else if (e instanceof z.ZodError) {
       status = 400
       code = 'INVALID_REQUEST'
@@ -214,6 +217,93 @@ export function dashboardServer(
     cookies(reply, '')
     return reply.code(204).send()
   })
+  async function policyAccess(
+    r: FastifyRequest,
+    mutation = false,
+    list = false,
+  ) {
+    if (!list) empty.parse(r.query)
+    const session = token(r)
+    if (!session) throw new AuthError(401, 'SESSION_INVALID')
+    const actor = await auth.session(session, mutation ? csrf(r) : undefined)
+    if (
+      !actor.scopes.includes('config:read') ||
+      !actor.appIds.includes(auth.manifest.appId) ||
+      actor.role === 'benchmark_runner' ||
+      (mutation &&
+        (!['owner', 'operator'].includes(actor.role) ||
+          !actor.scopes.includes('scheduler:operate')))
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (!policy) throw new AuthError(503, 'POLICY_SERVICE_UNAVAILABLE')
+    return { session, client: policy }
+  }
+  const policyPath = '/bff/v1/policy-versions'
+  const versionParam = (r: FastifyRequest) =>
+    z
+      .strictObject({
+        version: z
+          .string()
+          .regex(/^[1-9][0-9]{0,9}$/)
+          .transform(Number)
+          .pipe(z.number().max(2147483647)),
+      })
+      .parse(r.params).version
+  api.get(policyPath, async (r, reply) => {
+    const q = z
+      .strictObject({
+        limit: z.string().optional(),
+        cursor: z.string().max(240).optional(),
+      })
+      .parse(r.query)
+    const { session, client } = await policyAccess(r, false, true)
+    reply.header('Cache-Control', 'no-store')
+    return client.history(session, q.limit, q.cursor)
+  })
+  api.get(policyPath + '/current', async (r, reply) => {
+    const { session, client } = await policyAccess(r)
+    reply.header('Cache-Control', 'no-store')
+    return client.current(session)
+  })
+  api.get(policyPath + '/:version', async (r, reply) => {
+    const { session, client } = await policyAccess(r)
+    reply.header('Cache-Control', 'no-store')
+    return client.detail(session, versionParam(r))
+  })
+  api.get('/bff/v1/policy-operations/:id', async (r, reply) => {
+    const { session, client } = await policyAccess(r)
+    reply.header('Cache-Control', 'no-store')
+    return client.operation(
+      session,
+      z.strictObject({ id: z.uuid() }).parse(r.params).id,
+    )
+  })
+  const policyMutation = (action: PolicyAction, suffix: string) =>
+    api.route({
+      method: action === 'edit' ? 'PATCH' : 'POST',
+      url: policyPath + suffix,
+      handler: async (r, reply) => {
+        const { session, client } = await policyAccess(r, true)
+        const body = policyRequests[action].parse(r.body)
+        if (body.appId !== auth.manifest.appId)
+          throw new AuthError(403, 'SCOPE_DENIED')
+        const op = await client.command(
+          session,
+          action,
+          action === 'create' ? undefined : versionParam(r),
+          z.uuid().parse(header(r, 'idempotency-key')),
+          body,
+        )
+        return reply
+          .header('Location', '/bff/v1/policy-operations/' + op.operationId)
+          .code(op.status === 'PENDING' ? 202 : 200)
+          .send(op)
+      },
+    })
+  policyMutation('create', '')
+  policyMutation('edit', '/:version')
+  policyMutation('validate', '/:version/validate')
+  policyMutation('activate', '/:version/activate')
   const drafts = '/bff/v1/jobs/drafts'
   async function authorize(
     r: FastifyRequest,

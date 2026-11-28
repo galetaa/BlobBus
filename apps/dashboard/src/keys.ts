@@ -21,6 +21,7 @@ const action = z.enum([
   'events:read',
   'payload:read',
   'checkpoints:publish',
+  'config:read',
 ])
 const serviceClass = z.union([z.literal(1), z.literal(2), z.literal(3)])
 const unique = <T extends z.ZodType>(item: T) =>

@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "exports": {
+    "./publisher-policy": {
+      "types": "./dist/publisher-policy.d.ts",
+      "import": "./dist/publisher-policy.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"

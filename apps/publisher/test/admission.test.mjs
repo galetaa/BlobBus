@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
-import { URL } from 'node:url'
+import { URL, fileURLToPath } from 'node:url'
+import { fork } from 'node:child_process'
+import { once } from 'node:events'
+import { writeFileSync } from 'node:fs'
 import { readFileSync } from 'node:fs'
 import pg from 'pg'
 import { privateKeyToAccount } from 'viem/accounts'
@@ -60,7 +63,7 @@ async function setup(t, index, policy = {}) {
       signature: await signer.sign({ hash: digest }),
     }
   }
-  return { pool, ctx, store, signed, owner }
+  return { pool, ctx, store, signed, owner, raw }
 }
 
 test('Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit', async (t) => {
@@ -208,7 +211,7 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
     { join } = await import('node:path'),
     { mkdtempSync, rmSync } = await import('node:fs')
   const { setTimeout: wait } = await import('node:timers/promises')
-  const { store, ctx, pool, owner } = await setup(t, 30)
+  const { store, ctx, pool, owner, raw, signed } = await setup(t, 30)
   await migrateStore(owner, 'control')
   const authPool = new pg.Pool({ user: 'bb_test_intake_auth' })
   const app = publisherServer(store, new ApiKeyAuth(authPool), 100)
@@ -377,6 +380,62 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
     assert.equal(
       (await (await get('/content')).json()).signature,
       local.signedEnvelope(first).signature,
+    )
+    await t.test(
+      'T-REL-002 kill publisher before commit and after commit before reply',
+      async (t) => {
+        const manifestPath = join(directory, 'application.json')
+        writeFileSync(manifestPath, raw)
+        const next = await signed({ sequence: '3', previousEventId: second })
+        const idBytes = Buffer.from(next.expectedEventId.slice(2), 'hex')
+        for (const phase of ['before', 'after']) {
+          const child = fork(
+            new URL('./crash-worker.mjs', import.meta.url),
+            [],
+            { stdio: ['ignore', 'ignore', 'inherit', 'ipc'] },
+          )
+          t.after(() => {
+            if (child.exitCode === null && child.signalCode === null)
+              child.kill('SIGKILL')
+          })
+          const exit = once(child, 'exit')
+          const ready = once(child, 'message', {
+            signal: globalThis.AbortSignal.timeout(10000),
+          })
+          child.send({
+            phase,
+            contextId: ctx,
+            path: manifestPath,
+            pin: store.manifest.digest,
+            schemas: fileURLToPath(
+              new URL('../../../packages/config/schemas/', import.meta.url),
+            ),
+          })
+          const [url] = await ready
+          await assert.rejects(
+            new PublisherClient(url, bearer, store.manifest).submit(next),
+            { code: 'OUTCOME_UNKNOWN', retryable: true },
+          )
+          assert.deepEqual(await exit, [null, 'SIGKILL'])
+          const {
+            rows: [state],
+          } = await pool.query(
+            `SELECT
+           EXISTS(SELECT FROM publisher.event_contents WHERE context_id=$1 AND event_id=$2) AS content,
+           EXISTS(SELECT FROM publisher.queue_items WHERE context_id=$1 AND event_id=$2) AS receipt,
+           global_count FROM publisher.admission_counters WHERE context_id=$1`,
+            [ctx, idBytes],
+          )
+          assert.deepEqual(state, {
+            content: phase === 'after',
+            receipt: phase === 'after',
+            global_count: phase === 'after' ? 3 : 2,
+          })
+        }
+        const replay = await client.submit(next)
+        assert.equal(replay.result, 'DUPLICATE')
+        assert.equal(replay.eventId, next.expectedEventId)
+      },
     )
     await owner.query(
       'UPDATE control.api_keys SET revoked_at=clock_timestamp() WHERE key_id=$1',

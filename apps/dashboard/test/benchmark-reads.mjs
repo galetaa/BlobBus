@@ -9,6 +9,7 @@ export async function verifyBenchmarks({
   publicOrigin,
   manifest,
   control,
+  owner,
 }) {
   const path = '/v1/control/benchmark-runs',
     mutation = '/bff/v1/benchmark-runs/reference-imports'
@@ -109,5 +110,37 @@ export async function verifyBenchmarks({
     control.query("UPDATE control.benchmark_runs SET status='COMPLETED'"),
     (e) => e.code === '42501',
   )
+  const badBytes = Buffer.from(
+    JSON.stringify({
+      ...detail.report,
+      resultSha256: createHash('sha256')
+        .update(Buffer.from(detail.report.resultSha256, 'hex'))
+        .digest('hex'),
+      extra: 'UNEXPECTED_STORED_CONTENT',
+    }),
+  )
+  const corrupt = (
+    await control.query(
+      `INSERT INTO control.benchmark_runs(app_id,stand_digest,result_digest,imported_by,status,completeness,summary,report,artifact_digest)
+   SELECT app_id,stand_digest,sha256(result_digest),imported_by,status,completeness,summary,$2,sha256($2)
+   FROM control.benchmark_runs WHERE id=$1 RETURNING id,artifact_id`,
+      [detail.run.runId, badBytes],
+    )
+  ).rows[0]
+  try {
+    for (const suffix of [
+      '',
+      '/artifacts/' + corrupt.artifact_id + '/download',
+    ]) {
+      const response = await get(path + '/' + corrupt.id + suffix)
+      assert.equal(response.statusCode, 503)
+      assert.equal(response.json().error.code, 'BENCHMARK_REPORT_INVALID')
+      assert.doesNotMatch(response.body, /UNEXPECTED_STORED_CONTENT/)
+    }
+  } finally {
+    await owner.query('DELETE FROM control.benchmark_runs WHERE id=$1', [
+      corrupt.id,
+    ])
+  }
   return artifact.downloadUrl
 }

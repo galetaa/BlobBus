@@ -71,6 +71,10 @@ export const receipt = z.object({
 })
 export const empty = z.unknown()
 const messages: Record<string, string> = {
+  BENCHMARK_REPORT_INVALID:
+    'Содержимое отчёта не прошло проверку. Обратитесь к владельцу установки.',
+  BENCHMARK_REFERENCE_UNAVAILABLE:
+    'Контрольная серия недоступна. Проверьте файлы поставки и повторите импорт.',
   BENCHMARK_NOT_FOUND: 'Прогон или отчёт недоступен в текущем стенде.',
   CLOUD_DISABLED: 'Облачные функции отключены в этой установке.',
   CLOUD_UNAVAILABLE:

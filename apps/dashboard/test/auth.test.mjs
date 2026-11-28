@@ -197,6 +197,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     publicOrigin,
     manifest,
     control,
+    owner,
   })
   const oldCookie = cookie
   r = await request('POST', '/auth/login', login)

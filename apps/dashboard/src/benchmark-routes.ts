@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from 'node:util'
+import { parseExactJson } from '@blobbus/config'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import {
@@ -20,6 +22,18 @@ const listQuery = z.strictObject({
 const rowSql = `summary || jsonb_build_object('runId',id,'appId','0x'||encode(app_id,'hex'),
  'createdAt',to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))`
 const ids = z.strictObject({ runId: z.uuid() })
+// A stored download must still contain only fields allowed by the report schema.
+function readReport(bytes: Buffer, resultSha: string) {
+  try {
+    const raw = parseExactJson(bytes, 131072)
+    const report = benchmarkReport.parse(raw)
+    if (report.resultSha256 === resultSha && isDeepStrictEqual(raw, report))
+      return report
+  } catch {
+    /* Return the same safe error for malformed and unrecognized artifacts. */
+  }
+  throw new AuthError(503, 'BENCHMARK_REPORT_INVALID')
+}
 export function benchmarkRoutes(
   api: FastifyInstance,
   auth: DashboardAuth,
@@ -77,7 +91,7 @@ export function benchmarkRoutes(
         empty.parse(r.query)
         const { runId } = ids.parse(r.params)
         const { rows } = await c.query(
-          `SELECT ${rowSql} metadata,artifact_id,report,encode(artifact_digest,'hex') sha FROM control.benchmark_runs WHERE app_id=$1 AND stand_digest=$2 AND id=$3`,
+          `SELECT ${rowSql} metadata,artifact_id,report,encode(artifact_digest,'hex') sha,encode(result_digest,'hex') source_sha FROM control.benchmark_runs WHERE app_id=$1 AND stand_digest=$2 AND id=$3`,
           [...args, runId],
         )
         const row = rows[0]
@@ -100,9 +114,7 @@ export function benchmarkRoutes(
         })
         return {
           run,
-          report: benchmarkReport.parse(
-            JSON.parse(row.report.toString('utf8')),
-          ),
+          report: readReport(row.report, row.source_sha),
           artifacts: [artifact],
         }
       })
@@ -122,10 +134,11 @@ export function benchmarkRoutes(
             .extend({ artifactId: z.uuid() })
             .parse(r.params)
           const { rows } = await c.query(
-            `SELECT report,encode(artifact_digest,'hex') sha FROM control.benchmark_runs WHERE app_id=$1 AND stand_digest=$2 AND id=$3 AND artifact_id=$4`,
+            `SELECT report,encode(artifact_digest,'hex') sha,encode(result_digest,'hex') source_sha FROM control.benchmark_runs WHERE app_id=$1 AND stand_digest=$2 AND id=$3 AND artifact_id=$4`,
             [...args, runId, artifactId],
           )
           if (!rows.length) throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
+          readReport(rows[0].report, rows[0].source_sha)
           return {
             bytes: rows[0].report as Buffer,
             sha: rows[0].sha as string,

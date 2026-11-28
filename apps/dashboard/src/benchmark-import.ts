@@ -177,7 +177,9 @@ export async function importReferenceRuns(
     return receipt(c, user.userId)
   })
   if (previous) return previous
-  const reports = await referenceReports()
+  const reports = await referenceReports().catch(() => {
+    throw new AuthError(503, 'BENCHMARK_REFERENCE_UNAVAILABLE')
+  })
   return auth.asOwner(token, csrf, async (c, user) => {
     allowed(user)
     const concurrent = await receipt(c, user.userId)

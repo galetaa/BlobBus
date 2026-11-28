@@ -278,6 +278,26 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
       [tip],
     )
     if (Number(state.n) === laneCount) {
+      // The earlier calldata already establishes every prefix. A later blob
+      // creates fresh projection work even when the six tip values stay equal.
+      if (direct) {
+        const {
+          rows: [progress],
+        } = await reader.query(
+          `SELECT (SELECT count(*) FROM reader.event_occurrences o
+               JOIN reader.publications p ON p.id=o.publication_id
+               JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
+               WHERE o.context_id=$1 AND b.canonical AND b.finalized AND o.record_result='VALID') AS occurrences,
+            EXISTS(SELECT 1 FROM reader.projection_work w JOIN reader.lanes l ON l.id=w.lane_pk
+               WHERE l.context_id=$1) AS pending`,
+          [ctx],
+        )
+        if (
+          Number(progress.occurrences) < 2 * expectedEvents ||
+          progress.pending
+        )
+          continue
+      }
       if (!checkpointSource) break
       checkpoints = (
         await reader.query(
@@ -292,14 +312,20 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     }
     if (result.scan.state === 'IDLE' && !result.projection) await sleep(2000)
   }
+  const deliveryDeadline = Date.now() + 120000
   let processes = 0
-  while (processes++ < 32) {
+  for (;;) {
+    processes++
     const step = JSON.parse(await cli(consumerEntry, 'tick', runtime))
     assert.equal(step.rejected, 0)
     const localCount = db
       .prepare("SELECT count(*) n FROM ack_outbox WHERE state='ACKNOWLEDGED'")
       .get().n
     if (localCount === expectedEvents && confirmedRetry) break
+    assert(
+      Date.now() < deliveryDeadline,
+      `delivery timeout after ${localCount} acknowledged events`,
+    )
     if (!step.received) await sleep(200)
   }
   assert(

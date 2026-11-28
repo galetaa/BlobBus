@@ -68,6 +68,9 @@ assert.equal(consumer.genesis, publisher.genesis)
 assert.equal(consumer.manifestDigest, publisher.applicationDigest)
 assert.equal(consumer.applied, 60)
 assert.equal(consumer.businessSha256, expected.businessSha256)
+assert.equal(consumer.jobsCreated, expected.created)
+assert.equal(consumer.jobsCompleted, expected.completed)
+assert.equal(consumer.consumedUnits, expected.consumedUnits)
 assert.equal(consumer.cursors.length, 6)
 assert(consumer.cursors.every((c) => String(c.sequence) === '10'))
 assert.equal(new Set(publisher.eventIds).size, 60)
@@ -77,6 +80,21 @@ assert.notEqual(fallback.payer, publisher.payer)
 assert.equal(fallback.transport, 'CALLDATA')
 const normal = new Map(consumer.events.map((e) => [e.event_id, e])),
   direct = new Map(consumer.directOccurrences.map((e) => [e.event_id, e]))
+assert.equal(consumer.events.length, expected.uniqueEvents)
+assert.equal(consumer.directOccurrences.length, expected.uniqueEvents)
+assert(
+  consumer.events.some((e) => e.delivery_id === consumer.recoveredAckDelivery),
+)
+for (const cursor of consumer.cursors) {
+  const tip = normal.get(cursor.tip)
+  assert(
+    tip && tip.lane_id === cursor.lane_id && tip.sequence === cursor.sequence,
+  )
+}
+assert.equal(
+  new Set(consumer.cursors.map((c) => c.lane_id)).size,
+  expected.laneCount,
+)
 for (const items of [normal, direct]) assert.equal(items.size, 60)
 assert.equal(new Set(consumer.events.map((e) => e.local_commit_id)).size, 60)
 assert.equal(new Set(consumer.events.map((e) => e.delivery_id)).size, 60)
@@ -103,6 +121,18 @@ for (const [i, r] of receipts.entries()) {
   assert.equal('0x' + tx.block_hash, r.blockHash)
   assert.equal(tx.number, r.blockNumber)
   assert.equal(tx.transport, transport)
+  assert.equal(
+    r.txHash,
+    i ? '0x' + publisher.transactions[i - 1].tx_hash : fallback.txHash,
+  )
+  assert.equal(
+    '0x' + tx.batch_hash,
+    i ? '0x' + publisher.transactions[i - 1].batch_hash : fallback.batchHash,
+  )
+  assert.equal(
+    r.blockNumber,
+    i ? publisher.transactions[i - 1].block_number : fallback.blockNumber,
+  )
   assert(BigInt(r.finalizedAnchor.number) >= BigInt(r.blockNumber))
   assert.equal(BigInt(r.blobGasUsed), i ? 131072n : 0n)
   const cost =

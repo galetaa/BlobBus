@@ -58,7 +58,7 @@ async function main() {
   const manifest = readApplication(
     env('BB_APP_MANIFEST_FILE'),
     env('BB_APP_MANIFEST_SHA256'),
-    env('BB_SCHEMAS_DIR'),
+    process.env.BB_SCHEMA_DIR ?? env('BB_SCHEMAS_DIR'),
   )
   const config = settings.parse(jsonFile('BB_DIRECT_SETTINGS_FILE'))
   if (

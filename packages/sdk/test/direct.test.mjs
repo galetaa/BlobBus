@@ -151,10 +151,10 @@ function setup(t) {
       },
     },
   }
-  const service = () =>
+  const service = (application = manifest) =>
     new DirectPublisher(
       journal,
-      manifest,
+      application,
       network,
       clients.publisher,
       clients.reader,
@@ -200,6 +200,16 @@ function setup(t) {
     account: () => journal.account(),
   }
 }
+test('direct payer cannot be a producer on another authorized lane', (t) => {
+  const f = setup(t)
+  const application = {
+    ...manifest,
+    lanes: [...manifest.lanes, { ...manifest.lanes[0], producer: payer }],
+  }
+  assert.throws(() => f.service(application), /DIRECT_SIGNER_NOT_SEPARATE/)
+  assert.equal(f.chain.signed, 0)
+})
+
 test('direct calldata preserves the signed event, survives restart after send and charges exactly one finalized fee across replacements', async (t) => {
   const f = setup(t),
     { req, policy, chain } = f

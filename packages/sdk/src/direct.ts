@@ -85,15 +85,14 @@ export class DirectPublisher {
       a.app_id !== manifest.appId
     )
       throw new Error('DIRECT_CONTEXT_MISMATCH')
+    if (manifest.lanes.some((lane) => lane.producer === a.payer))
+      throw new Error('DIRECT_SIGNER_NOT_SEPARATE')
   }
   private async verified(events: readonly unknown[]) {
     const records: VerifiedRecord[] = []
-    const payer = this.journal.account().payer
     for (const e of events) {
       const r = await verifyEnvelope(e, this.manifest)
       if (!r.valid) throw new Error(r.reason)
-      if (r.event.record.producer.toLowerCase() === payer)
-        throw new Error('DIRECT_SIGNER_NOT_SEPARATE')
       records.push(r.event)
     }
     return { records, batch: registryBatch(records[0]!.context, records) }

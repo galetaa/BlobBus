@@ -41,7 +41,6 @@ export async function qualifyDirect({
   const operationId = '92000000-0000-4000-8000-000000000001'
   const local = {
     ...env,
-    BB_SCHEMAS_DIR: env.BB_SCHEMA_DIR,
     BB_EL_URL_FILE: write('fallback-el', process.env.M0_EL),
     BB_DIRECT_SETTINGS_FILE: write(
       'direct-settings.json',

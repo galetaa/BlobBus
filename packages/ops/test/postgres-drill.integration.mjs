@@ -191,6 +191,18 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     VALUES (31337,decode(repeat('3a',20),'hex'),17,18,'UNKNOWN_CONSUMED_NONCE')`)
   await pool.query(`INSERT INTO reader.chain_blocks(chain_id,block_hash,number,parent_hash,timestamp,source_id,canonical,finalized)
     VALUES (31337,decode(repeat('4a',32),'hex'),1,decode(repeat('00',32),'hex'),1,'fixture',TRUE,TRUE)`)
+  // The restore fingerprint covers both the forensic bytes and the restricted column grants.
+  await pool.query(`WITH ctx AS (
+    INSERT INTO reader.contexts(chain_id,registry,app_id,deployment_start_block,protocol_version)
+    VALUES(31337,decode(repeat('3a',20),'hex'),decode(repeat('7c',32),'hex'),1,1) RETURNING id
+  ), pub AS (
+    INSERT INTO reader.publications(context_id,chain_id,block_hash,tx_hash,transaction_index,log_index,transport,publisher,topics,log_data,advertised,receipt_status,direct_call)
+    SELECT id,31337,decode(repeat('4a',32),'hex'),sha256('fixture-tx'::bytea),0,0,'BLOB',decode(repeat('3a',20),'hex'),'{}','','{}',true,true FROM ctx RETURNING id
+  ), object AS (
+    INSERT INTO reader.quarantine_objects(publication_id,kind,object_sha256,raw_bytes)
+    SELECT id,'MANIFEST',sha256('invalid-json'::bytea),'invalid-json'::bytea FROM pub RETURNING id,publication_id,object_sha256
+  ) INSERT INTO reader.retrieval_observations(publication_id,generation,source_order,source_id,outcome,reason,observed_sha256,quarantine_id)
+    SELECT publication_id,1,0,'archive/s3','CORRUPT','ARCHIVE_CORRUPT',object_sha256,id FROM object`)
   await pool.query(`WITH ctx AS (INSERT INTO publisher.contexts(chain_id,registry,app_id,deployment_start_block,protocol_version)
     VALUES(31337,decode(repeat('3a',20),'hex'),decode(repeat('7c',32),'hex'),1,1) RETURNING id)
     INSERT INTO publisher.scheduler_waits(context_id,policy_version,base_revision,wake_at,decision)

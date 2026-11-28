@@ -14,7 +14,11 @@ import {
   type RecordResult,
 } from '@blobbus/protocol'
 import { sha256Hex, type ApplicationManifest } from '@blobbus/config'
-import { ArchiveError, type BlobArchive } from '@blobbus/archive'
+import {
+  ArchiveError,
+  type BlobArchive,
+  type QuarantineMaterial,
+} from '@blobbus/archive'
 import { addr, hash, header, hexData, quantity } from './wire.js'
 export type Beacon = (path: string) => Promise<unknown>
 export interface Publication {
@@ -28,12 +32,19 @@ export interface Publication {
   advertised: unknown
 }
 export class RetrievalFailure extends Error {
+  readonly #material: QuarantineMaterial | undefined
+  get material() {
+    return this.#material
+  }
+
   constructor(
     readonly code: string,
     readonly availability: 'UNAVAILABLE' | 'CORRUPT' = 'UNAVAILABLE',
     readonly observedSha256?: string,
+    material?: QuarantineMaterial,
   ) {
     super(code)
+    this.#material = material
   }
 }
 const advertised = z.object({
@@ -158,11 +169,19 @@ async function electraSidecar(
   const sidecar = data.find((s) => s.index === BigInt(index))
   if (!sidecar) throw new RetrievalFailure('SIDECAR_UNAVAILABLE')
   const blob = hexToBytes(sidecar.blob)
+  const material: QuarantineMaterial = {
+    kind: 'BLOB',
+    bytes: blob,
+    commitment: sidecar.kzg_commitment,
+    proof: sidecar.kzg_proof,
+    ...(commitment ? { beaconCommitment: commitment } : {}),
+  }
   if (sidecar.kzg_commitment !== commitment)
     throw new RetrievalFailure(
       'COMMITMENT_MISMATCH',
       'CORRUPT',
       sha256Hex(blob),
+      material,
     )
   try {
     verifyElectraBlob(
@@ -172,7 +191,12 @@ async function electraSidecar(
       expectedHash,
     )
   } catch {
-    throw new RetrievalFailure('INVALID_BLOB_PROOF', 'CORRUPT', sha256Hex(blob))
+    throw new RetrievalFailure(
+      'INVALID_BLOB_PROOF',
+      'CORRUPT',
+      sha256Hex(blob),
+      material,
+    )
   }
   return {
     blob,
@@ -196,6 +220,7 @@ export interface SourceObservation {
   outcome: 'UNAVAILABLE' | 'CORRUPT' | 'AVAILABLE'
   reason: string | null
   sha256: string | null
+  material?: QuarantineMaterial
 }
 async function readBlob(
   sources: readonly BlobSource[],
@@ -240,6 +265,7 @@ async function readBlob(
                 e.code,
                 e.code === 'ARCHIVE_CORRUPT' ? 'CORRUPT' : 'UNAVAILABLE',
                 e.observedSha256,
+                e.material,
               )
             : new RetrievalFailure(
                 source.name === 'network'
@@ -251,6 +277,7 @@ async function readBlob(
         outcome: failed.availability,
         reason: failed.code,
         sha256: failed.observedSha256 ?? null,
+        ...(failed.material ? { material: failed.material } : {}),
       })
       if (failed.availability === 'CORRUPT') corrupt = failed
       else unavailable = failed
@@ -306,6 +333,7 @@ export async function retrievePublication(
         'BATCH_HASH_MISMATCH',
         'CORRUPT',
         sha256Hex(bytes),
+        { kind: 'CALLDATA', bytes },
       )
     if (call.args[2] !== meta.messageCount || bytes.length !== meta.byteLength)
       return invalid()

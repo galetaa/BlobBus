@@ -155,6 +155,12 @@ export function PublicationDetail({ id, session }: { id: string; session: Sessio
                       {o.observedAt} · {o.sourceId ?? o.source} · {o.outcome}
                       {o.reason && ' · ' + o.reason}
                     </p>
+                    {o.quarantine && (
+                      <p>
+                        Карантин · {o.quarantine.kind}{' '}
+                        <Copy value={o.quarantine.id} />
+                      </p>
+                    )}
                     {o.sha256 && (
                       <>
                         <span>Наблюдаемый SHA-256</span>

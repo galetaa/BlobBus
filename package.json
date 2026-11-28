@@ -18,7 +18,7 @@
     "test:integration": "pnpm -r --if-present run test:integration",
     "test:app": "pnpm --filter @blobbus/demo-producer test:unit && pnpm --filter @blobbus/demo-producer --filter @blobbus/dashboard run test:integration && pnpm --filter @blobbus/dashboard test:jobs-browser",
     "test:e2e": "pnpm --filter @blobbus/dashboard test:e2e",
-    "test:archive": "pnpm --filter @blobbus/archive build && pnpm --filter @blobbus/db build && node packages/archive/test/with-minio.mjs bash packages/db/test/postgres.sh ../archive/test/minio.test.mjs ../archive/test/queue.mjs",
+    "test:archive": "pnpm --filter @blobbus/reader... run build && node packages/archive/test/with-minio.mjs bash packages/db/test/postgres.sh ../archive/test/minio.test.mjs ../archive/test/queue.mjs",
     "cloud:reconcile": "pnpm --filter @blobbus/dashboard bff cloud-reconcile",
     "cloud:provision": "pnpm --filter @blobbus/dashboard bff cloud-provision",
     "db:migrate:cloud": "pnpm --filter @blobbus/db migrate:cloud",

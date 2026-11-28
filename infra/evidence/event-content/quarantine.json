@@ -1,0 +1,39 @@
+{
+  "source": "LOCAL_POSTGRESQL_BFF_CHROMIUM_FIXTURE_EL_CL_REAL_KZG",
+  "publicationId": "18206c4d-1677-4fd6-8f85-9e85cdde91d8",
+  "quarantined": [
+    {
+      "generation": "24",
+      "sourceOrder": 0,
+      "source": "network",
+      "sourceId": "qualified-test-el-cl",
+      "outcome": "CORRUPT",
+      "observedAt": "2026-11-28T22:07:44.691Z",
+      "reason": "INVALID_BLOB_PROOF",
+      "sha256": "d104afd32a92c058c111f9b14efcba8f7012099fdc16be05fab7cd7170d7e12d",
+      "quarantine": {
+        "id": "4da9fcc1-4bcc-4eee-b56e-21ee37a65966",
+        "kind": "BLOB"
+      }
+    },
+    {
+      "generation": "25",
+      "sourceOrder": 0,
+      "source": "network",
+      "sourceId": "qualified-test-el-cl",
+      "outcome": "CORRUPT",
+      "observedAt": "2026-11-28T22:07:44.728Z",
+      "reason": "INVALID_BLOB_PROOF",
+      "sha256": "d104afd32a92c058c111f9b14efcba8f7012099fdc16be05fab7cd7170d7e12d",
+      "quarantine": {
+        "id": "4da9fcc1-4bcc-4eee-b56e-21ee37a65966",
+        "kind": "BLOB"
+      }
+    }
+  ],
+  "preservedBytes": 131072,
+  "sha256": "d104afd32a92c058c111f9b14efcba8f7012099fdc16be05fab7cd7170d7e12d",
+  "distinctSuppliedProofs": 2,
+  "replacementAvailability": "AVAILABLE",
+  "readerRawReadDenied": true
+}

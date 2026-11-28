@@ -131,8 +131,9 @@ export function publicationReadRoute(
             ).rows[0]
           : undefined
       const { rows: observations } = await c.query(
-        `SELECT generation,source_order,source_id,outcome,reason,observed_at,observed_sha256
-        FROM reader.retrieval_observations WHERE publication_id=$1 ORDER BY generation DESC,source_order DESC LIMIT 21`,
+        `SELECT o.generation,o.source_order,o.source_id,o.outcome,o.reason,o.observed_at,o.observed_sha256,o.quarantine_id,q.kind
+        FROM reader.retrieval_observations o LEFT JOIN reader.quarantine_objects q ON q.id=o.quarantine_id
+        WHERE o.publication_id=$1 ORDER BY generation DESC,source_order DESC LIMIT 21`,
         [id],
       )
       return readerPublication.parse({
@@ -218,6 +219,9 @@ export function publicationReadRoute(
         observationsTruncated: observations.length > 20,
         observations: observations.slice(0, 20).map((o) => ({
           generation: o.generation,
+          quarantine: o.quarantine_id
+            ? { id: o.quarantine_id, kind: o.kind }
+            : undefined,
           sourceOrder: o.source_order,
           source: ['archive/s3', 'archive/secondary'].includes(o.source_id)
             ? o.source_id

@@ -49,7 +49,7 @@ export async function controlledRetention(t, origin, baseline, reader) {
       const {
         rows: [bad],
       } = await reader.query(
-        `SELECT p.id AS publication, o.reason, pc.availability, o.generation,encode(o.observed_sha256,'hex') AS corrupted_sha256,
+        `SELECT p.id AS publication, o.reason, pc.availability, o.generation,o.quarantine_id,encode(o.observed_sha256,'hex') AS corrupted_sha256,
         (SELECT count(*) FROM reader.event_occurrences WHERE publication_id=p.id) records
         FROM reader.retrieval_observations o JOIN reader.publications p ON p.id=o.publication_id
         JOIN reader.publication_contents pc ON pc.publication_id=p.id
@@ -58,6 +58,7 @@ export async function controlledRetention(t, origin, baseline, reader) {
       )
       if (!bad) return
       assert.equal(bad.records, '0')
+      assert.match(bad.quarantine_id, /^[a-f0-9-]{36}$/)
       assert.match(bad.corrupted_sha256, /^[a-f0-9]{64}$/)
       assert.equal(bad.availability, 'CORRUPT')
       corrupt = bad

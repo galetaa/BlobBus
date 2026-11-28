@@ -310,6 +310,8 @@ export async function checkRetrievalRetry({
   }
   let onSidecar = async () => {},
     archiveReads = 0
+  let suppliedBlob = fixture.sidecar.blob,
+    suppliedProof = fixture.sidecar.proof
   const beacon = async (path) => {
     if (path === '/eth/v1/beacon/genesis')
       return { data: { genesis_time: '4' } }
@@ -334,9 +336,9 @@ export async function checkRetrievalRetry({
       data: [
         {
           index: '0',
-          blob: fixture.sidecar.blob,
+          blob: suppliedBlob,
           kzg_commitment: fixture.commitment,
-          kzg_proof: fixture.sidecar.proof,
+          kzg_proof: suppliedProof,
         },
       ],
     }
@@ -369,6 +371,65 @@ export async function checkRetrievalRetry({
   assert.equal((await detail()).availability, 'CORRUPT')
   assert.equal((await events()).at(-1).outcome, 'AVAILABLE')
   onSidecar = async () => {}
+  const corruptBytes = Buffer.from(fixture.sidecar.blob.slice(2), 'hex')
+  corruptBytes[corruptBytes.length - 1] ^= 1
+  suppliedBlob = '0x' + corruptBytes.toString('hex')
+  const sha256 = createHash('sha256').update(corruptBytes).digest('hex')
+  const quarantined = []
+  for (const proof of [fixture.sidecar.proof, '0x' + '00'.repeat(48)]) {
+    suppliedProof = proof
+    const command = await post(operator, owner.csrfToken, corrupt, body)
+    assert.equal(command.status(), 202)
+    assert.equal((await verify()).state, 'CORRUPT')
+    const op = await readOp(await command.json())
+    assert.equal(op.error, 'INVALID_BLOB_PROOF')
+    const metadata = await detail()
+    assert.equal(metadata.verifiedKzg, undefined)
+    assert.equal(metadata.availability, 'CORRUPT')
+    const row = metadata.observations.find(
+      (o) => o.generation === op.generation,
+    )
+    assert.equal(row.quarantine.kind, 'BLOB')
+    assert.equal(row.sha256, sha256)
+    assert(!JSON.stringify(metadata).includes(suppliedBlob.slice(0, 256)))
+    assert(!Object.hasOwn(row, 'raw_bytes'))
+    quarantined.push(row)
+  }
+  assert.equal(quarantined[0].quarantine.id, quarantined[1].quarantine.id)
+  const objectId = quarantined[0].quarantine.id
+  const stored = await admin.query(
+    'SELECT raw_bytes,kind FROM reader.quarantine_objects WHERE id=$1',
+    [objectId],
+  )
+  assert.deepEqual(stored.rows[0].raw_bytes, corruptBytes)
+  const witness = await admin.query(
+    'SELECT supplied_proof,beacon_commitment FROM reader.retrieval_observations WHERE quarantine_id=$1 ORDER BY generation',
+    [objectId],
+  )
+  assert.deepEqual(
+    witness.rows.map((r) => r.supplied_proof.toString('hex')),
+    [fixture.sidecar.proof.slice(2), '00'.repeat(48)],
+  )
+  assert(
+    witness.rows.every(
+      (r) =>
+        r.beacon_commitment.toString('hex') === fixture.commitment.slice(2),
+    ),
+  )
+  await assert.rejects(
+    db.query('SELECT raw_bytes FROM reader.quarantine_objects WHERE id=$1', [
+      objectId,
+    ]),
+    (e) => e.code === '42501',
+  )
+  await assert.rejects(
+    db.query("UPDATE reader.quarantine_objects SET raw_bytes='' WHERE id=$1", [
+      objectId,
+    ]),
+    (e) => e.code === '42501',
+  )
+  suppliedBlob = fixture.sidecar.blob
+  suppliedProof = fixture.sidecar.proof
   const secondKey = randomUUID()
   const concurrent = await Promise.all(
     Array.from({ length: 3 }, () =>
@@ -387,7 +448,7 @@ export async function checkRetrievalRetry({
   await assert.rejects(verify, /TEST_TERMINAL_WRITE_FAILURE/)
   assert.equal((await detail()).availability, 'CORRUPT')
   assert.equal((await readOp(queued)).status, 'RUNNING')
-  assert.equal((await events()).length, before.length + 1)
+  assert.equal((await events()).length, before.length + 3)
   await admin.query(
     'DROP TRIGGER test_retry_completion ON reader.retrieval_retries',
   )
@@ -411,7 +472,7 @@ export async function checkRetrievalRetry({
   assert.deepEqual(await terminal.json(), succeeded)
   const after = await events()
   assert.deepEqual(after.slice(0, before.length), before)
-  assert.equal(after.length, before.length + 2)
+  assert.equal(after.length, before.length + 4)
   assert.equal(archiveReads, 0)
   assert.equal((await detail()).verifiedKzg.commitment, fixture.commitment)
   await assert.rejects(
@@ -426,6 +487,28 @@ export async function checkRetrievalRetry({
   await operator
     .getByText('Проверенный KZG commitment', { exact: true })
     .waitFor()
+  await operator
+    .getByText('Карантин · BLOB', { exact: false })
+    .first()
+    .waitFor()
+  if (evidence)
+    await writeFile(
+      join(evidence, 'quarantine.json'),
+      JSON.stringify(
+        {
+          source: 'LOCAL_POSTGRESQL_BFF_CHROMIUM_FIXTURE_EL_CL_REAL_KZG',
+          publicationId: corrupt,
+          quarantined,
+          preservedBytes: corruptBytes.length,
+          sha256,
+          distinctSuppliedProofs: witness.rowCount,
+          replacementAvailability: (await detail()).availability,
+          readerRawReadDenied: true,
+        },
+        null,
+        2,
+      ) + '\n',
+    )
   if (evidence)
     await writeFile(
       join(evidence, 'retrieval-retry.json'),

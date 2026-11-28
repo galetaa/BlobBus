@@ -29,15 +29,29 @@ const manifest = z.strictObject({
 })
 type Manifest = z.infer<typeof manifest>
 export type ArchiveContext = z.infer<typeof context>
+export interface QuarantineMaterial {
+  kind: 'BLOB' | 'MANIFEST' | 'CALLDATA'
+  bytes: Uint8Array
+  commitment?: string
+  proof?: string
+  beaconCommitment?: string
+}
 export class ArchiveError extends Error {
+  readonly #material: QuarantineMaterial | undefined
+  get material() {
+    return this.#material
+  }
+
   constructor(
     readonly code:
       | 'ARCHIVE_UNAVAILABLE'
       | 'ARCHIVE_CORRUPT'
       | 'ARCHIVE_MISSING',
     readonly observedSha256?: string,
+    material?: QuarantineMaterial,
   ) {
     super(code)
+    this.#material = material
   }
 }
 const settings = z.strictObject({
@@ -54,10 +68,28 @@ const keys = z.strictObject({
   secretAccessKey: z.string().min(1).max(512),
   sessionToken: z.string().min(1).max(12288).optional(),
 })
+function corruptBlob(
+  bytes: Uint8Array,
+  m: Manifest,
+  digest = sha256Hex(bytes),
+) {
+  return new ArchiveError('ARCHIVE_CORRUPT', digest, {
+    kind: 'BLOB',
+    bytes,
+    commitment: m.commitment,
+    proof: m.proof,
+  })
+}
+function corruptManifest(bytes: Uint8Array) {
+  return new ArchiveError('ARCHIVE_CORRUPT', sha256Hex(bytes), {
+    kind: 'MANIFEST',
+    bytes,
+  })
+}
 function digestOK(bytes: Uint8Array, m: Manifest) {
   const actual = sha256Hex(bytes)
   if (bytes.length !== m.byteLength || actual !== m.sha256)
-    throw new ArchiveError('ARCHIVE_CORRUPT', actual)
+    throw corruptBlob(bytes, m, actual)
 }
 function bindingOK(bytes: Uint8Array, m: Manifest) {
   try {
@@ -68,7 +100,7 @@ function bindingOK(bytes: Uint8Array, m: Manifest) {
       m.versionedHash,
     )
   } catch {
-    throw new ArchiveError('ARCHIVE_CORRUPT')
+    throw corruptBlob(bytes, m)
   }
 }
 // Keys are derived locally. Manifests and application payloads cannot choose an endpoint or an object path.
@@ -220,7 +252,7 @@ export class BlobArchive {
     try {
       m = manifest.parse(parseExactJson(raw, 2048))
     } catch {
-      throw new ArchiveError('ARCHIVE_CORRUPT')
+      throw corruptManifest(raw)
     }
     if (
       m.versionedHash !== id ||
@@ -228,7 +260,7 @@ export class BlobArchive {
       m.context.registry !== this.identity.registry ||
       m.context.appId !== this.identity.appId
     )
-      throw new ArchiveError('ARCHIVE_CORRUPT')
+      throw corruptManifest(raw)
     const bytes = await this.get('objects/' + m.sha256, m.byteLength)
     digestOK(bytes, m)
     bindingOK(bytes, m)

@@ -447,6 +447,12 @@ export const readerPublication = z
           observedAt: z.iso.datetime(),
           reason: retrievalReason.optional(),
           sha256: sha256Digest.optional(),
+          quarantine: z
+            .strictObject({
+              id: z.uuid(),
+              kind: z.enum(['BLOB', 'MANIFEST', 'CALLDATA']),
+            })
+            .optional(),
         }),
       )
       .max(20),

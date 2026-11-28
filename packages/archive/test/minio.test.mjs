@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import process from 'node:process'
 import { Buffer } from 'node:buffer'
+import { checkArchiveQuarantine } from '../../../apps/reader/test/archive-quarantine.mjs'
 import { BlobArchive } from '../dist/index.js'
 import { readApplication } from '@blobbus/config/files'
 import { verifyEnvelope, sha256Hex } from '@blobbus/config'
@@ -28,10 +29,8 @@ test('MinIO commit manifest, compare-and-create, incomplete copy, wrong context 
     app,
   )
   assert(verified.valid)
-  const { sidecar, versionedHash } = createElectraSidecar(
-    registryBatch(verified.event.context, [verified.event]),
-    'electra',
-  )
+  const batch = registryBatch(verified.event.context, [verified.event])
+  const { sidecar, versionedHash } = createElectraSidecar(batch, 'electra')
   const config = JSON.parse(readFileSync(process.env.BB_ARCHIVE_CONFIG_FILE)),
     credentials = JSON.parse(
       readFileSync(process.env.BB_ARCHIVE_CREDENTIAL_FILE),
@@ -128,27 +127,53 @@ test('MinIO commit manifest, compare-and-create, incomplete copy, wrong context 
   )
   const changed = Buffer.from(bytes)
   changed[3] ^= 1
+  const expectMaterial = (kind, bytes) => (error) => {
+    assert.equal(error.code, 'ARCHIVE_CORRUPT')
+    assert.equal(error.observedSha256, sha256Hex(bytes))
+    assert.equal(error.material.kind, kind)
+    assert.deepEqual(Buffer.from(error.material.bytes), bytes)
+    assert(!Object.keys(error).includes('material'))
+    return true
+  }
   await put(rawKey, changed)
-  await assert.rejects(reader.getBlob(versionedHash), {
-    code: 'ARCHIVE_CORRUPT',
-  })
+  await assert.rejects(
+    reader.getBlob(versionedHash),
+    expectMaterial('BLOB', changed),
+  )
   await assert.rejects(publish(), { code: 'ARCHIVE_CORRUPT' })
-  await put(rawKey, bytes)
-  await put(
-    'manifests/' + versionedHash + '.json',
+  await checkArchiveQuarantine(t, {
+    app,
+    batch,
+    event: verified.event,
+    versionedHash,
+    reader,
+    damaged: changed,
+    restore: () => put(rawKey, bytes),
+  })
+  const foreign = Buffer.from(
     JSON.stringify({
       ...first,
       context: { ...context, appId: '0x' + 'ff'.repeat(32) },
     }),
   )
-  await assert.rejects(reader.getBlob(versionedHash), {
-    code: 'ARCHIVE_CORRUPT',
+  const manifestKey = 'manifests/' + versionedHash + '.json'
+  for (const invalid of [foreign, Buffer.from('{'), Buffer.alloc(2048, 32)]) {
+    await put(manifestKey, invalid)
+    await assert.rejects(
+      reader.getBlob(versionedHash),
+      expectMaterial('MANIFEST', invalid),
+    )
+  }
+  const proof = '0x' + 'ff'.repeat(48)
+  await put(manifestKey, JSON.stringify({ ...first, proof }))
+  await assert.rejects(reader.getBlob(versionedHash), (e) => {
+    expectMaterial('BLOB', bytes)(e)
+    assert.equal(e.material.proof, proof)
+    return true
   })
-  await put(
-    'manifests/' + versionedHash + '.json',
-    JSON.stringify({ ...first, proof: '0x' + 'ff'.repeat(48) }),
+  await put(manifestKey, Buffer.alloc(2049, 32))
+  await assert.rejects(
+    reader.getBlob(versionedHash),
+    (e) => e.code === 'ARCHIVE_CORRUPT' && e.material === undefined,
   )
-  await assert.rejects(reader.getBlob(versionedHash), {
-    code: 'ARCHIVE_CORRUPT',
-  })
 })

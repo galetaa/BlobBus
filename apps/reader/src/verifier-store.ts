@@ -2,6 +2,7 @@ import {
   finishRetrievalRetry,
   settleRetrievalRetries,
 } from './retrieval-retries.js'
+import { retainQuarantine } from './quarantine.js'
 import { sha256Hex } from '@blobbus/config'
 import type { BlobSource, SourceObservation } from './retrieve.js'
 import { retrieveCheckpoint, saveCheckpoint } from './checkpoints.js'
@@ -229,6 +230,7 @@ export async function verifyNext(
           outcome: o.outcome,
           reason: o.reason,
           sha256: o.sha256,
+          material: o.material,
         }))
       : fail?.code === 'SOURCE_NOT_CONFIGURED'
         ? []
@@ -237,14 +239,25 @@ export async function verifyNext(
               id: sourceId,
               outcome: bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
               reason: fail?.code ?? null,
+              material: fail?.material,
               sha256: bundle?.bytes
                 ? sha256Hex(bundle.bytes)
                 : (fail?.observedSha256 ?? null),
             },
           ]
     for (const [order, observation] of attempts.entries()) {
+      const digest = observation.sha256
+        ? Buffer.from(observation.sha256, 'hex')
+        : null
+      const material = observation.material
+      if (material && (!digest || observation.outcome !== 'CORRUPT'))
+        throw new Error('QUARANTINE_OBSERVATION_MISMATCH')
+      const quarantine = material
+        ? await retainQuarantine(c, p.id, digest!, material)
+        : null
       await c.query(
-        'INSERT INTO reader.retrieval_observations(publication_id,generation,source_order,source_id,outcome,reason,observed_sha256) VALUES($1,$2,$3,$4,$5,$6,$7)',
+        `INSERT INTO reader.retrieval_observations(publication_id,generation,source_order,source_id,outcome,reason,observed_sha256,
+         quarantine_id,supplied_commitment,supplied_proof,beacon_commitment) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
         [
           p.id,
           p.generation,
@@ -252,7 +265,13 @@ export async function verifyNext(
           observation.id,
           observation.outcome,
           observation.reason,
-          observation.sha256 ? Buffer.from(observation.sha256, 'hex') : null,
+          digest,
+          quarantine,
+          material?.commitment ? dbBytes(material.commitment) : null,
+          material?.proof ? dbBytes(material.proof) : null,
+          material?.beaconCommitment
+            ? dbBytes(material.beaconCommitment)
+            : null,
         ],
       )
     }

@@ -119,7 +119,18 @@ test('Missing and damaged sources preserve distinct observations through success
       assert.equal(result.structure, 'VALID')
       assert.equal(result.records[0].result.event.eventId, event.eventId)
     }
-    assert.deepEqual(observations.at(-1), {
+    const { material, ...metadata } = observations.at(-1)
+    if (expected && observed) {
+      assert.equal(material.kind, 'BLOB')
+      assert.deepEqual(
+        Buffer.from(material.bytes),
+        Buffer.from(data[0].blob.slice(2), 'hex'),
+      )
+      assert.equal(material.commitment, data[0].kzg_commitment)
+      assert.equal(material.proof, data[0].kzg_proof)
+      assert.equal(material.beaconCommitment, sidecar.commitment)
+    } else assert.equal(material, undefined)
+    assert.deepEqual(metadata, {
       source: 'network',
       outcome: expected ? (observed ? 'CORRUPT' : 'UNAVAILABLE') : 'AVAILABLE',
       reason: expected,
@@ -143,6 +154,10 @@ test('Missing and damaged sources preserve distinct observations through success
       ),
     (e) =>
       e.code === 'BATCH_HASH_MISMATCH' &&
-      e.observedSha256 === digest(batch.bytes),
+      e.observedSha256 === digest(batch.bytes) &&
+      e.material.kind === 'CALLDATA' &&
+      Buffer.from(e.material.bytes).equals(
+        Buffer.from(batch.bytes.slice(2), 'hex'),
+      ),
   )
 })

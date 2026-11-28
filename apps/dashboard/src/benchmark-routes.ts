@@ -1,3 +1,9 @@
+import {
+  bundleViews,
+  downloadBundle,
+  exportWorker,
+} from './benchmark-bundles.js'
+import { exportRoutes } from './benchmark-export-routes.js'
 import { isDeepStrictEqual } from 'node:util'
 import { parseExactJson } from '@blobbus/config'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
@@ -53,6 +59,14 @@ export function benchmarkRoutes(
     )
       throw new AuthError(403, 'SCOPE_DENIED')
   }
+  exportRoutes(
+    api,
+    auth,
+    token,
+    args,
+    authorize,
+    exportWorker(api, auth.pool, args),
+  )
   api.post('/bff/v1/benchmark-runs/reference-imports', async (r) => {
     empty.parse(r.query)
     empty.parse(r.body)
@@ -115,7 +129,14 @@ export function benchmarkRoutes(
         return {
           run,
           report: readReport(row.report, row.source_sha),
-          artifacts: [artifact],
+          artifacts: [
+            artifact,
+            ...(await bundleViews(
+              c,
+              runId,
+              user.scopes.includes('payload:read'),
+            )),
+          ],
         }
       })
     }
@@ -137,26 +158,34 @@ export function benchmarkRoutes(
             `SELECT report,encode(artifact_digest,'hex') sha,encode(result_digest,'hex') source_sha FROM control.benchmark_runs WHERE app_id=$1 AND stand_digest=$2 AND id=$3 AND artifact_id=$4`,
             [...args, runId, artifactId],
           )
-          if (!rows.length) throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
+          if (!rows.length)
+            return downloadBundle(c, auth.pool, args, runId, artifactId, user)
           readReport(rows[0].report, rows[0].source_sha)
           return {
-            bytes: rows[0].report as Buffer,
+            body: rows[0].report as Buffer,
+            size: rows[0].report.length as number,
             sha: rows[0].sha as string,
             id: artifactId,
+            extension: 'json',
+            mediaType: 'application/json',
           }
         })
         return reply
-          .type('application/json')
+          .type(file.mediaType)
           .header(
             'Content-Disposition',
-            'attachment; filename="benchmark-' + file.id + '.json"',
+            'attachment; filename="benchmark-' +
+              file.id +
+              '.' +
+              file.extension +
+              '"',
           )
-          .header('Content-Length', file.bytes.length)
+          .header('Content-Length', file.size)
           .header(
             'Content-Digest',
             'sha-256=:' + Buffer.from(file.sha, 'hex').toString('base64') + ':',
           )
-          .send(file.bytes)
+          .send(file.body)
       },
     )
   }

@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import { verifyBenchmarks } from './benchmark-reads.mjs'
 import test from 'node:test'
 import { verifyKeys } from './managed-keys.mjs'
@@ -48,6 +49,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
       'events:publish',
       'benchmarks:read',
       'benchmarks:import',
+      'payload:read',
     ],
     appIds: actor.appIds,
     jobGrants: actor.jobGrants,
@@ -190,7 +192,14 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   csrf = r.body.csrfToken
   assert(!JSON.stringify(r.body).includes(cookie.split('=')[1]))
   assert.equal(r.body.userId, id)
-  const downloadUrl = await verifyBenchmarks({
+  const {
+    downloadUrl,
+    privateUrl,
+    privateOperation,
+    defaultUrl,
+    exportsUrl,
+    exportBody,
+  } = await verifyBenchmarks({
     api,
     cookie,
     csrf,
@@ -215,6 +224,10 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     401,
   )
   await api.close()
+  const abandoned = (
+    await owner.query(`INSERT INTO control.benchmark_exports(actor_id,run_id,idempotency_key,request_digest,reason,includes_payload,status,started_at)
+    SELECT actor_id,run_id,gen_random_uuid(),request_digest,reason,false,'RUNNING',now() FROM control.benchmark_exports WHERE NOT includes_payload LIMIT 1 RETURNING id`)
+  ).rows[0].id
   api = dashboardServer(
     new DashboardAuth(control, passwords, key, manifest),
     client,
@@ -223,6 +236,19 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   )
   base = await api.listen({ host: '127.0.0.1', port: 0 })
   assert.equal((await request('GET', '/auth/session')).body.csrfToken, csrf)
+  let recovered
+  for (let i = 0; i < 100; i++) {
+    recovered = (
+      await api.inject({
+        url: '/v1/control/operations/' + abandoned,
+        headers: { cookie },
+      })
+    ).json()
+    if (recovered.status === 'SUCCEEDED') break
+    await delay(50)
+  }
+  assert.equal(recovered.status, 'SUCCEEDED')
+  assert.ok(defaultUrl.includes(recovered.result.artifactId))
   await verifyKeys(request, id, manifest, control)
   const memberPass = randomBytes(16).toString('hex'),
     newUser = {
@@ -441,11 +467,37 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     csrf = r.body.csrfToken
   }
   await relogin()
-  await control.query("UPDATE control.users SET role='viewer' WHERE id=$1", [
-    id,
-  ])
+  await control.query(
+    "UPDATE control.users SET role='viewer',scopes=array_remove(scopes,'payload:read') WHERE id=$1",
+    [id],
+  )
   assert.equal((await request('GET', '/auth/session')).status, 401)
   await relogin()
+  const scopedGet = (url) => api.inject({ url, headers: { cookie } })
+  assert.equal((await scopedGet(defaultUrl)).statusCode, 200)
+  assert.equal((await scopedGet(privateUrl)).statusCode, 403)
+  assert.equal((await scopedGet(privateOperation)).statusCode, 404)
+  const visible = (
+    await scopedGet(exportsUrl.replace(/exports$/, 'artifacts'))
+  ).json()
+  assert.equal(
+    visible.some((x) => x.requiresPayloadScope),
+    false,
+  )
+  const scopedExport = (body) =>
+    api.inject({
+      method: 'POST',
+      url: exportsUrl,
+      headers: {
+        cookie,
+        origin: publicOrigin,
+        'x-csrf-token': csrf,
+        'idempotency-key': randomUUID(),
+      },
+      payload: body,
+    })
+  assert.equal((await scopedExport(exportBody)).statusCode, 403)
+
   assert.equal(
     (await api.inject({ url: downloadUrl, headers: { cookie } })).statusCode,
     200,
@@ -470,6 +522,11 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     401,
   )
   await relogin()
+  assert.equal(
+    (await scopedExport({ ...exportBody, includePayload: true })).statusCode,
+    403,
+  )
+  assert.equal((await scopedExport(exportBody)).statusCode, 202)
   assert.equal((await request('GET', '/benchmark-runs')).body.items.length, 7)
   assert.equal(
     (

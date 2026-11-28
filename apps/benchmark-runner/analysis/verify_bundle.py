@@ -40,6 +40,8 @@ def verify(path, expected):
                     if hashlib.file_digest(file, "sha256").hexdigest() != sha:
                         raise ValueError("member digest mismatch: " + name)
             bundle = json.loads(arc.read("bundle.json"))
+            if bundle["includesPayload"] is not ("fixtures/payloads.jsonl" in sums):
+                raise ValueError("payload declaration mismatch")
             result = json.loads(arc.read("result.json"))
             if (
                 bundle["resultSha256"] != sums["result.json"]

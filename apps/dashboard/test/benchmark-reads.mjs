@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import { createHash, randomUUID } from 'node:crypto'
@@ -59,6 +60,100 @@ export async function verifyBenchmarks({
   assert.equal(detail.run.appId, manifest.appId)
   assert.notEqual(detail.report.workloadAppId, detail.run.appId)
   const [artifact] = (await get(run + '/artifacts')).json()
+  let privateUrl, privateOperation, defaultUrl
+  const exportBody = {
+    format: 'research-bundle',
+    reason: 'Воспроизведение симуляции',
+  }
+  const exportZip = (key, body, headers = {}) =>
+    api.inject({
+      method: 'POST',
+      url: run + '/exports',
+      headers: {
+        cookie,
+        origin: publicOrigin,
+        'x-csrf-token': csrf,
+        'idempotency-key': key,
+        ...headers,
+      },
+      payload: body,
+    })
+  assert.equal(
+    (await exportZip(randomUUID(), exportBody, { 'x-csrf-token': '' }))
+      .statusCode,
+    403,
+  )
+  assert.equal(
+    (await exportZip(randomUUID(), { ...exportBody, path: '/data' }))
+      .statusCode,
+    400,
+  )
+  for (const [includePayload, expected, size] of [
+    [
+      false,
+      '515cc9e9d48b9f3f798fcdda14fcf3a430b9b92f8514f8f04d036c4cea6d6a3f',
+      804805,
+    ],
+    [
+      true,
+      '02c8c56847260e7dd1ae14f4ea9961186c35c64ce13cc23fc577db6b40cb8033',
+      870108,
+    ],
+  ]) {
+    const key = randomUUID(),
+      body = { ...exportBody, includePayload }
+    const initial = await exportZip(key, body)
+    assert.equal(initial.statusCode, 202, initial.body)
+    const op = initial.json()
+    assert.equal(op.status, 'PENDING')
+    assert.equal(initial.headers.location, op.statusUrl)
+    assert.equal(
+      (await exportZip(key, body)).json().operationId,
+      op.operationId,
+    )
+    assert.equal(
+      (await exportZip(key, { ...body, reason: 'changed' })).statusCode,
+      409,
+    )
+    let current
+    for (let i = 0; i < 200; i++) {
+      current = (await get(op.statusUrl)).json()
+      if (!['PENDING', 'RUNNING'].includes(current.status)) break
+      await delay(100)
+    }
+    assert.equal(current.status, 'SUCCEEDED', JSON.stringify(current))
+    const replay = await exportZip(key, body)
+    assert.equal(replay.statusCode, 200)
+    assert.deepEqual(replay.json().result, current.result)
+    const a = (await get(run + '/artifacts'))
+      .json()
+      .find((x) => x.id === current.result.artifactId)
+    assert.equal(a.requiresPayloadScope, includePayload)
+    const zip = await get(a.downloadUrl)
+    assert.equal(zip.statusCode, 200, zip.headers['content-type'])
+    assert.equal(zip.headers['content-type'], 'application/zip')
+    assert.equal(zip.rawPayload.length, size)
+    assert.equal(a.sha256, expected)
+    assert.equal(
+      createHash('sha256').update(zip.rawPayload).digest('hex'),
+      expected,
+    )
+    if (includePayload) {
+      assert.equal(
+        (
+          await owner.query(
+            'SELECT count(*) FROM control.benchmark_payload_downloads WHERE artifact_id=$1',
+            [a.id],
+          )
+        ).rows[0].count,
+        '1',
+      )
+      privateUrl = a.downloadUrl
+      privateOperation = op.statusUrl
+    } else {
+      defaultUrl = a.downloadUrl
+    }
+  }
   const file = await get(artifact.downloadUrl)
   assert.equal(file.statusCode, 200)
   assert.equal(String(file.rawPayload.length), artifact.byteLength)
@@ -142,5 +237,12 @@ export async function verifyBenchmarks({
       corrupt.id,
     ])
   }
-  return artifact.downloadUrl
+  return {
+    downloadUrl: artifact.downloadUrl,
+    privateUrl,
+    privateOperation,
+    defaultUrl,
+    exportsUrl: run + '/exports',
+    exportBody,
+  }
 }

@@ -68,7 +68,7 @@ export async function verifyKeys(request, ownerId, manifest, control) {
       await request(
         'POST',
         route,
-        { ...create, scopes: ['payload:read'] },
+        { ...create, scopes: ['events:read'] },
         header(),
       )
     ).status,

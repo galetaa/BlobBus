@@ -221,7 +221,7 @@ function Workspace({
           ) : section === 'benchmarks' &&
             s.scopes.includes('benchmarks:read') ? (
             id ? (
-              <BenchmarkResult key={id} id={id} />
+              <BenchmarkResult key={s.userId + id} id={id} s={s} />
             ) : (
               <BenchmarkList s={s} />
             )

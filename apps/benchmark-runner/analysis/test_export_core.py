@@ -17,6 +17,34 @@ NORMAL = ROOT / "infra/evidence/benchmark-core/W1-01/medium/1"
 
 
 class ResearchBundleTest(unittest.TestCase):
+    def test_payload_export_contains_only_fixture_payload_and_identity(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "payload.zip"
+            receipt = export_core(NORMAL, out, include_payload=True)
+            self.assertTrue(receipt["requiresPayloadScope"])
+            self.assertTrue(verify(out, receipt["sha256"])["verified"])
+            with gzip.open(NORMAL / "cohort.jsonl.gz", "rt") as src:
+                offered = [
+                    r["envelope"]
+                    for line in src
+                    if (r := json.loads(line))["kind"] == "offered"
+                ]
+            with zipfile.ZipFile(out) as archive:
+                self.assertTrue(
+                    json.loads(archive.read("bundle.json"))["includesPayload"]
+                )
+                rows = [
+                    json.loads(line)
+                    for line in archive.read("fixtures/payloads.jsonl").splitlines()
+                ]
+                self.assertEqual(
+                    rows,
+                    [
+                        {"eventId": e["expectedEventId"], "payload": e["payload"]}
+                        for e in offered
+                    ],
+                )
+
     def test_concurrent_retry_keeps_one_identical_archive_with_scoped_data(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / "report.zip"

@@ -1,4 +1,4 @@
-"""Build an atomic, reproducible, payload-free research ZIP from one terminal core run."""
+"""Build an atomic, reproducible, research ZIP from one terminal core run."""
 
 import argparse
 import fcntl
@@ -211,7 +211,27 @@ def write_zip(path, members, expected):
     return sums
 
 
-def assemble(run, output, cache):
+def write_payloads(run, entry, output):
+    with (run / "cohort.jsonl.gz").open("rb") as raw, output.open("wb") as out:
+        reader = HashingReader(raw)
+        with gzip.GzipFile(fileobj=reader) as src:
+            for row in json_lines(src):
+                if row["kind"] == "offered":
+                    event = row["envelope"]
+                    payload = event["payload"]
+                    require(
+                        re.fullmatch(r"0x(?:[a-f0-9]{2}){0,8192}", payload),
+                        "invalid fixture payload",
+                    )
+                    out.write(
+                        encoded(
+                            {"eventId": event["expectedEventId"], "payload": payload}
+                        )
+                    )
+        require(reader.hash.hexdigest() == entry["sha256"], "cohort digest mismatch")
+
+
+def assemble(run, output, cache, include_payload):
     # Authenticate terminal metrics before using any names or metadata from the run.
     result_sha = sha256_file(run / "result.json")
     commit, verification = provenance(run, result_sha)
@@ -277,6 +297,10 @@ def assemble(run, output, cache):
         expected[key] = entry["sha256"]
     projected = cache / "offers.tmp"
     domain = offered_metadata(run, files["cohort.jsonl.gz"], result, projected)
+    if include_payload:
+        payloads = cache / "payloads.tmp"
+        write_payloads(run, files["cohort.jsonl.gz"], payloads)
+        members["fixtures/payloads.jsonl"] = payloads
     members["fixtures/offers.jsonl"] = projected
     members["fixtures/application.json"] = encoded(domain)
     (schema,) = domain["schemas"]
@@ -293,7 +317,7 @@ def assemble(run, output, cache):
             "sourceCommit": commit,
             "inputVerification": verification,
             "resultSha256": result_sha,
-            "includesPayload": False,
+            "includesPayload": include_payload,
             "includesSignatures": False,
             "replications": 1,
             "externalReceipts": "NOT_APPLICABLE_SIMULATION",
@@ -341,11 +365,11 @@ def assemble(run, output, cache):
         "members": len(sums) + 1,
         "resultSha256": result_sha,
         "status": result["status"],
-        "requiresPayloadScope": False,
+        "requiresPayloadScope": include_payload,
     }
 
 
-def export_core(run, output):
+def export_core(run, output, include_payload=False):
     run = run.resolve()
     require(
         not output.resolve().is_relative_to(run),
@@ -358,11 +382,14 @@ def export_core(run, output):
         fcntl.flock(fd, fcntl.LOCK_EX)
         # Fixed private scratch names allow a process killed during ZIP writing
         # to resume without retaining a second, unreachable partial archive.
-        scratch = [cache / name for name in ("journal.tmp", "offers.tmp", "bundle.tmp")]
+        scratch = [
+            cache / name
+            for name in ("journal.tmp", "offers.tmp", "bundle.tmp", "payloads.tmp")
+        ]
         for path in scratch:
             path.unlink(missing_ok=True)
         try:
-            result = assemble(run, output, cache)
+            result = assemble(run, output, cache, include_payload)
         finally:
             for path in scratch:
                 path.unlink(missing_ok=True)
@@ -378,9 +405,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--include-payload", action="store_true")
     args = parser.parse_args()
     try:
-        print(json.dumps(export_core(args.run, args.output)))
+        print(json.dumps(export_core(args.run, args.output, args.include_payload)))
     except (
         OSError,
         ValueError,

@@ -224,9 +224,10 @@ export class DashboardAuth {
       c: PoolClient,
       user: Awaited<ReturnType<DashboardAuth['session']>>,
     ) => Promise<T>,
+    csrf?: string,
   ) {
     return inTransaction(this.pool, async (c) =>
-      work(c, await this.active(c, token)),
+      work(c, await this.active(c, token, csrf)),
     )
   }
   asOwner<T>(

@@ -51,6 +51,7 @@ const versions = {
     'control/011_cloud_membership_epoch.sql',
     'control/012_managed_keys.sql',
     'control/013_benchmark_runs.sql',
+    'control/014_benchmark_exports.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

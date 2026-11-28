@@ -109,19 +109,34 @@ export const benchmarkReport = z.object({
   }),
   policies: z.array(benchmarkPolicy).min(1).max(8),
 })
-export const benchmarkArtifact = z.object({
+const artifactFields = z.object({
   id: z.uuid(),
-  kind: z.literal('SIMULATION_SUMMARY'),
   sha256: fingerprint,
   byteLength: decimal,
-  mediaType: z.literal('application/json'),
-  requiresPayloadScope: z.literal(false),
   createdAt: z.iso.datetime(),
   downloadUrl: z
     .string()
     .regex(
       /^\/v1\/control\/benchmark-runs\/[0-9a-f-]{36}\/artifacts\/[0-9a-f-]{36}\/download$/,
     ),
+})
+export const benchmarkArtifact = z.discriminatedUnion('kind', [
+  artifactFields.extend({
+    kind: z.literal('SIMULATION_SUMMARY'),
+    mediaType: z.literal('application/json'),
+    requiresPayloadScope: z.literal(false),
+  }),
+  artifactFields.extend({
+    kind: z.literal('RESEARCH_BUNDLE'),
+    mediaType: z.literal('application/zip'),
+    requiresPayloadScope: z.boolean(),
+  }),
+])
+export const benchmarkExportOperation = z.object({
+  operationId: z.uuid(),
+  status: z.enum(['PENDING', 'RUNNING', 'SUCCEEDED', 'FAILED']),
+  target: z.object({ runId: z.uuid() }),
+  result: z.object({ artifactId: z.uuid() }).nullable(),
 })
 export const benchmarkDetail = z.object({
   run: benchmarkRow,

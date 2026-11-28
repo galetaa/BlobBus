@@ -42,6 +42,27 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
       report,
     ],
   )
+  const work = await mkdtemp(join(tmpdir(), 'bb-restore-export-'))
+  t.after(() => rm(work, { recursive: true, force: true }))
+  const source = fileURLToPath(new URL('../../../', import.meta.url))
+  const bundleFile = join(work, 'run.zip')
+  await exec('python3', [
+    '-B',
+    join(source, 'apps/benchmark-runner/analysis/export_core.py'),
+    join(source, 'infra/evidence/benchmark-core/W1-01/medium/1'),
+    bundleFile,
+    '--include-payload',
+  ])
+  await pool.query(
+    `WITH bundle AS (
+    INSERT INTO control.benchmark_bundles(run_id,includes_payload,content,digest)
+    SELECT id,true,$1,sha256($1) FROM control.benchmark_runs RETURNING id,run_id),
+    completed AS (INSERT INTO control.benchmark_exports(actor_id,run_id,idempotency_key,request_digest,includes_payload,reason,status,started_at,finished_at,artifact_id)
+    SELECT r.imported_by,r.id,gen_random_uuid(),sha256('drill'::bytea),true,'Restore drill','SUCCEEDED',now(),now(),b.id FROM bundle b JOIN control.benchmark_runs r ON r.id=b.run_id
+    RETURNING actor_id,artifact_id)
+    INSERT INTO control.benchmark_payload_downloads(actor_id,artifact_id) SELECT actor_id,artifact_id FROM completed`,
+    [await readFile(bundleFile)],
+  )
   await pool.query(`INSERT INTO publisher.signer_accounts(chain_id,address,initial_nonce,next_nonce,paused_reason)
     VALUES (31337,decode(repeat('3a',20),'hex'),17,18,'UNKNOWN_CONSUMED_NONCE')`)
   await pool.query(`INSERT INTO reader.chain_blocks(chain_id,block_hash,number,parent_hash,timestamp,source_id,canonical,finalized)

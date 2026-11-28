@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BenchmarkExport } from './benchmark-export'
 import { useState } from 'react'
 import { z } from 'zod'
 import { benchmarkDetail, benchmarkPage } from '@blobbus/config/benchmark-view'
@@ -113,7 +114,7 @@ export function BenchmarkList({ s }: { s: Session }) {
     </>
   )
 }
-export function BenchmarkResult({ id }: { id: string }) {
+export function BenchmarkResult({ id, s }: { id: string; s: Session }) {
   const [selected, setSelected] = useState('blobbus_v1'),
     [phase, setPhase] = useState<'steady' | 'warmup'>('steady')
   const read = useRead(
@@ -262,11 +263,27 @@ export function BenchmarkResult({ id }: { id: string }) {
           <dd>{report.resultSha256}</dd>
         </dl>
         {data.artifacts.map((a) => (
-          <a key={a.id} href={a.downloadUrl} download>
-            Скачать агрегаты JSON ({whole(a.byteLength)} байт)
-          </a>
+          <div key={a.id}>
+            <a href={a.downloadUrl} download>
+              {a.kind === 'RESEARCH_BUNDLE'
+                ? a.requiresPayloadScope
+                  ? 'Скачать ZIP с содержимым событий'
+                  : 'Скачать исследовательский ZIP'
+                : 'Скачать агрегаты JSON'}{' '}
+              ({whole(a.byteLength)} байт)
+            </a>
+            {a.kind === 'RESEARCH_BUNDLE' && (
+              <dl className="bench-values">
+                <dt>SHA-256 архива</dt>
+                <dd>{a.sha256}</dd>
+              </dl>
+            )}
+          </div>
         ))}
       </section>
+      {['owner', 'operator', 'benchmark_runner'].includes(s.role) && (
+        <BenchmarkExport id={id} s={s} refresh={read.refresh} />
+      )}
     </>
   )
 }

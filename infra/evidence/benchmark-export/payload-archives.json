@@ -1,0 +1,65 @@
+[
+  {
+    "source": "infra/evidence/benchmark-core/W1-01/medium/1",
+    "sha256": "02c8c56847260e7dd1ae14f4ea9961186c35c64ce13cc23fc577db6b40cb8033",
+    "byteLength": "870108",
+    "members": 38,
+    "resultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+    "status": "COMPLETED",
+    "requiresPayloadScope": true
+  },
+  {
+    "source": "infra/evidence/benchmark-core/W1-01/medium/1001",
+    "sha256": "662a3b2b8fa78d33987b452bc8aaf76b94fcb067581b24cd4e5cf3e0dabb9267",
+    "byteLength": "862151",
+    "members": 38,
+    "resultSha256": "e2aa3f55b05e28625ecceec6bc0a2db0e17da9dad2d16d2cc5689216495002ad",
+    "status": "COMPLETED",
+    "requiresPayloadScope": true
+  },
+  {
+    "source": "infra/evidence/benchmark-core/W1-01/medium/1002",
+    "sha256": "9d6b8d4f3855dbd91c1a8eb2ccd4a7dd1edc271db1bf5716e24ef3e593b76186",
+    "byteLength": "839391",
+    "members": 38,
+    "resultSha256": "e54b68580342fb971bc5e18dbb0a17608cf2d9e6c444990fae006870c68957aa",
+    "status": "COMPLETED",
+    "requiresPayloadScope": true
+  },
+  {
+    "source": "infra/evidence/benchmark-core/W1-01/medium/1003",
+    "sha256": "320a08b4c794ffa8fb6d7fe5ba191541519e41490bec1cea018ba7b7d96bb1b6",
+    "byteLength": "870981",
+    "members": 38,
+    "resultSha256": "f37ceef739aef461848a62b51dc8b86699694873e8eca1421f4147ec8e4b2c01",
+    "status": "COMPLETED",
+    "requiresPayloadScope": true
+  },
+  {
+    "source": "infra/evidence/benchmark-core/W1-01/medium/1004",
+    "sha256": "301e4beba74e8c99a067601f260fa94de4f6234971d252887b9c5ac171379214",
+    "byteLength": "841514",
+    "members": 38,
+    "resultSha256": "aa75695b4a4599001914e80a2ea2c08d84cb949b05d890e824a1d1423dab7a58",
+    "status": "COMPLETED",
+    "requiresPayloadScope": true
+  },
+  {
+    "source": "infra/evidence/benchmark-core/W1-01/medium/1005",
+    "sha256": "6edd9b30c97f12ecee47b7d8a0152217bc250db7071396a447fffd8192fec3a8",
+    "byteLength": "887945",
+    "members": 38,
+    "resultSha256": "e5632e2f5f5cfecd01810db059a024b41a37ccb4b0cba2925f10470b0f3b25ef",
+    "status": "COMPLETED",
+    "requiresPayloadScope": true
+  },
+  {
+    "source": "infra/evidence/benchmark-core/W4-5-100/medium/1",
+    "sha256": "9529a482cc5cbd0e737a8e7147541c6f1a0c5692384e67cd69b43539ba1d76ea",
+    "byteLength": "35747775",
+    "members": 38,
+    "resultSha256": "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160",
+    "status": "COMPLETED",
+    "requiresPayloadScope": true
+  }
+]

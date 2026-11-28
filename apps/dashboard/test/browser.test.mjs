@@ -218,6 +218,47 @@ test(
       'benchmark reflows at 360px',
     )
     await shot('benchmark-mobile')
+    const exportRoute = '**/bff/v1/benchmark-runs/*/exports'
+    const exportAttempts = []
+    await page.route(exportRoute, async (route) => {
+      const response = await route.fetch()
+      exportAttempts.push([
+        route.request().headers()['idempotency-key'],
+        (await response.json()).operationId,
+      ])
+      if (exportAttempts.length === 1) await route.abort('failed')
+      else await route.fulfill({ response })
+    })
+    await page.getByLabel('Причина экспорта').fill('Повторить исследование')
+    await button('Собрать ZIP').click()
+    await button('Повторить запрос архива').waitFor()
+    await page.reload()
+    await button('Повторить запрос архива').click()
+    const bundle = page.getByRole('link', {
+      name: /Скачать исследовательский ZIP/,
+    })
+    await bundle.waitFor()
+    await page.waitForFunction(
+      () =>
+        !globalThis.sessionStorage.length ||
+        !Object.keys(globalThis.sessionStorage).some((k) =>
+          k.startsWith('bb-export/'),
+        ),
+    )
+    assert.deepEqual(exportAttempts[0], exportAttempts[1])
+    if (dir)
+      await page
+        .getByRole('heading', { name: 'Происхождение и отчёт' })
+        .locator('..')
+        .screenshot({ path: join(dir, 'research-zip-mobile.png') })
+    const saved = page.waitForEvent('download')
+    await bundle.click()
+    const archive = await saved
+    assert.match(archive.suggestedFilename(), /^benchmark-.*\.zip$/)
+    assert.equal(
+      sha256Hex(await readFile(await archive.path())).replace(/^0x/, ''),
+      '515cc9e9d48b9f3f798fcdda14fcf3a430b9b92f8514f8f04d036c4cea6d6a3f',
+    )
     const dl = page.waitForEvent('download')
     await page.getByRole('link', { name: /Скачать агрегаты JSON/ }).click()
     const download = await dl

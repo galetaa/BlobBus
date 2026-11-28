@@ -1,0 +1,133 @@
+{
+  "environment": "local-demo / Geth + Lighthouse Electra",
+  "device": "Linux x64, desktop Chromium and emulated mobile viewport",
+  "browser": "Chromium 145.0.7632.6 headless (Playwright 1.58.2)",
+  "publicationSource": "9e34aa1",
+  "readerViewSource": "0d6d62ab2195f68654588c8b7aeb482d47d9109d",
+  "manifestSha256": "3c19126194f3de43bb1583e823894d5ff49b49f4f014cdc4eac90992af5874cf",
+  "publishedDraftId": "fd2529b3-8ba1-4b51-ac1a-0874338d4d69",
+  "eventId": "0xfe2770b380f4f894484df846f019c9d6e4318de8ba2f6d72f9ed70c4adffbad0",
+  "redactionNote": "Синтетические учётные записи и задания. Скриншоты сделаны до ввода или после закрытия формы пароля.",
+  "screenshots": [
+    {
+      "screenshotId": "sc-001-login",
+      "path": "sc-001-login.png",
+      "caption": "Форма входа на учебной установке",
+      "role": "гость",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:09:49.473+00:00",
+      "sha256": "ad7a7bac1a29cd19ea537f410a92af4e56ca3c1d6a44ad7fbb13be166bdcbc5a"
+    },
+    {
+      "screenshotId": "sc-004-user",
+      "path": "sc-004-user.png",
+      "caption": "Список пользователей после создания оператора",
+      "role": "owner",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:09:50.417+00:00",
+      "sha256": "9ed87f008e761b798805fb5c0befe522ad37b84c0f7a21a590a6952451cdd43f"
+    },
+    {
+      "screenshotId": "sc-012-conflict",
+      "path": "sc-012-conflict.png",
+      "caption": "Параллельное изменение подняло revision до 2. Редактор сохранил введённое название и показывает подтверждение новой версии",
+      "role": "operator",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:09:51.321+00:00",
+      "sha256": "a6be5258d5f5a3cf2960dc19c6a788e287f36441619528cb8b34d6b641bbcf90"
+    },
+    {
+      "screenshotId": "sc-013-reread",
+      "path": "sc-013-reread.png",
+      "caption": "После сохранения и перезагрузки карточка показывает новое название",
+      "role": "operator",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:09:51.585+00:00",
+      "sha256": "fd55fbf37525c9991223c1a4e1160fc7f07b9a26c979f7011f96091e1dfcb4d5"
+    },
+    {
+      "screenshotId": "sc-014-delete-review",
+      "path": "sc-014-delete-review.png",
+      "caption": "Подтверждение удаления первого черновика. Тест проверил отсутствие его строки в SQLite",
+      "role": "operator",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:09:51.693+00:00",
+      "sha256": "76d54df96fa6bd6340b19f5a712a6b18557d556482e475eaafe38de7d23720c1"
+    },
+    {
+      "screenshotId": "sc-016-publication",
+      "path": "sc-016-publication.png",
+      "caption": "Предпросмотр публикации второго черновика",
+      "role": "operator",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:09:52.237+00:00",
+      "sha256": "c4b58612e824efafe7e9283dc88a28022abfe4a0787d2fc8bad996f824fbc573"
+    },
+    {
+      "screenshotId": "sc-017-published",
+      "path": "sc-017-published.png",
+      "caption": "Локально опубликованный черновик с eventId после потери ответа и повтора команды",
+      "role": "operator",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:09:52.469+00:00",
+      "sha256": "dc9c5f5c4e4872a4f7f98cb4ddc43ee4566d295a6f8f43df2cf40f9cecf3315c"
+    },
+    {
+      "screenshotId": "jobs-mobile",
+      "path": "jobs-mobile.png",
+      "caption": "Рабочий каталог после возврата из профиля на мобильной ширине",
+      "role": "operator",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "capturedAt": "2026-11-28T07:09:52.721+00:00",
+      "sha256": "3ca3c0bdc39af378220d2cf57f07418d5fb51566ccb62d530158fb1c6562d0e6"
+    },
+    {
+      "screenshotId": "sc-041-session-expired",
+      "path": "sc-041-session-expired.png",
+      "caption": "Новый вход после серверного отзыва сессии оператора",
+      "role": "гость",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "capturedAt": "2026-11-28T07:09:52.841+00:00",
+      "sha256": "1708ae8f1ed233b2493636b5712146445149e645ba8e003c411cff06167412ee"
+    },
+    {
+      "screenshotId": "sc-018-reader-event",
+      "path": "sc-018-reader-event.png",
+      "caption": "Тот же eventId в независимом reader после финализации и применения у consumer",
+      "role": "viewer",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capturedAt": "2026-11-28T07:21:34.737+00:00",
+      "sha256": "6a01ebeba35bd26ae30cd076c00d05439c340f230496002f226588908da8bfbc"
+    }
+  ]
+}

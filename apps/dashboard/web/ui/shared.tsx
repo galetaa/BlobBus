@@ -17,15 +17,31 @@ export function Loading() {
 export function Field({
   title,
   children,
+  error,
 }: {
   title: string
-  children: ReactElement<{ id?: string }>
+  error?: string
+  children: ReactElement<{
+    id?: string
+    'aria-invalid'?: boolean
+    'aria-describedby'?: string
+  }>
 }) {
   const id = useId()
   return (
     <div className="field">
       <label htmlFor={id}>{title}</label>
-      {cloneElement(children, { id })}
+      {cloneElement(children, {
+        id,
+        ...(error
+          ? { 'aria-invalid': true, 'aria-describedby': id + '-error' }
+          : {}),
+      })}
+      {error && (
+        <p className="err" id={id + '-error'}>
+          {error}
+        </p>
+      )}
     </div>
   )
 }

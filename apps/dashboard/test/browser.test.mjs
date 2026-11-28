@@ -1,3 +1,4 @@
+import { courseCaptures } from './course-captures.mjs'
 import { draftProcess } from './producer-process.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
@@ -151,6 +152,7 @@ test(
           fullPage: true,
         })
     }
+    const course = courseCaptures('jobs', browser, manifest)
     const button = (name) => page.getByRole('button', { name, exact: true })
     const link = (name) => page.getByRole('link', { name, exact: true })
     async function login(who, pass) {
@@ -171,6 +173,12 @@ test(
       .getByText('В этом стенде пока нет сохранённых прогонов.')
       .waitFor()
     await page.getByText('Подготовить прогон', { exact: true }).click()
+    await course.step(
+      'SC-032',
+      'owner',
+      button('Проверить параметры'),
+      'Параметры воспроизводимой симуляции перед проверкой.',
+    )
     const checks = []
     const capture = async (id, name) => {
       if (!dir) return
@@ -201,6 +209,13 @@ test(
     assert.deepEqual(checks[0], checks[1])
     const outcome = page.getByRole('region', { name: 'Результат проверки' })
     assert.match(await outcome.innerText(), /193.*17.*176/)
+    await course.step(
+      'SC-033',
+      'owner',
+      outcome,
+      'Проверка параметров завершилась. Видны профиль и размер входной нагрузки.',
+      { operationId: checks[1][1] },
+    )
     await capture(checks[1][1], 'preflight-allowed')
     if (dir)
       await outcome.screenshot({ path: join(dir, 'preflight-allowed.png') })
@@ -273,6 +288,13 @@ test(
         JSON.stringify(imported) + '\n',
       )
     }
+    await course.step(
+      'SC-035',
+      'owner',
+      p99,
+      'Распределение времени до финальности с числом измерений и предупреждением для p99.',
+      { benchmarkRunId: page.url().split('/').at(-1) },
+    )
     const publication = page.getByRole('region', {
       name: 'Публикации и производители',
     })
@@ -308,6 +330,13 @@ test(
       /17/,
     )
     await page.getByLabel('Интервал наблюдения').selectOption('steady')
+    await course.step(
+      'SC-036',
+      'owner',
+      page.locator('.bench-table'),
+      'Сравнение восьми политик на одной нагрузке и временном интервале.',
+      { benchmarkRunId: page.url().split('/').at(-1) },
+    )
     await shot('benchmark-desktop')
     await page.setViewportSize({ width: 360, height: 800 })
     assert.ok(
@@ -339,6 +368,13 @@ test(
       name: /Скачать исследовательский ZIP/,
     })
     await bundle.waitFor()
+    await course.step(
+      'SC-037',
+      'owner',
+      bundle,
+      'Готовый исследовательский архив и сведения о его происхождении.',
+      { operationId: exportAttempts[0][1] },
+    )
     await page.waitForFunction(
       () =>
         !globalThis.sessionStorage.length ||
@@ -399,7 +435,15 @@ test(
     assert.deepEqual(starts[0], starts[1])
     assert.equal(page.url().split('/').at(-1), starts[0][2])
     await page.unroute(listRoute)
-    await page.getByText(/^Создано событий [1-9]/).waitFor({ timeout: 60000 })
+    const progress = page.getByText(/^Создано событий [1-9]/)
+    await progress.waitFor({ timeout: 60000 })
+    await course.step(
+      'SC-034',
+      'owner',
+      progress,
+      'Счётчики запущенной симуляции до команды остановки.',
+      { benchmarkRunId: starts[0][2] },
+    )
     await button('Остановить прогон').click()
     await page
       .getByRole('heading', { name: 'Локальная симуляция · Остановлен' })
@@ -627,6 +671,21 @@ test(
     await link('Профиль').click()
     await page.getByRole('heading', { name: 'Изменить пароль' }).waitFor()
     await shot('sc-007-profile')
+    await page.goto(base + '/users')
+    const unavailable = page.getByRole('heading', {
+      name: 'Страница недоступна',
+    })
+    await unavailable.waitFor()
+    const denied = await page.request.get(base + '/bff/v1/control/users')
+    assert.equal(denied.status(), 403)
+    assert(!JSON.stringify(await denied.json()).includes('studio.owner'))
+    await course.step(
+      'SC-040',
+      'operator',
+      unavailable,
+      'Оператор открыл управление пользователями по прямому адресу. API отклонил чтение списка.',
+      { httpStatus: 403 },
+    )
     await link('Задания').click()
     async function create(id, title) {
       await link('Создать черновик').click()
@@ -640,6 +699,35 @@ test(
       await page.getByLabel('Хеш входного задания').fill('0x' + 'f1'.repeat(32))
       await page.getByLabel('Единицы работы').fill('12')
       await page.getByLabel('Класс обслуживания').selectOption('2')
+      if (id === 'gpu-research-012') {
+        const units = page.getByLabel('Единицы работы')
+        await units.fill('0')
+        await button('Сохранить черновик').focus()
+        await page.keyboard.press('Enter')
+        const invalid = page.getByText(
+          'Введите целое положительное число без начальных нулей.',
+          { exact: true },
+        )
+        await invalid.waitFor()
+        assert.equal(
+          await units.evaluate(
+            (el) => el === globalThis.document.activeElement,
+          ),
+          true,
+        )
+        assert.equal(
+          await units.getAttribute('aria-describedby'),
+          await invalid.getAttribute('id'),
+        )
+        await course.step(
+          'SC-039',
+          'operator',
+          units,
+          'После отправки с клавиатуры фокус вернулся в ошибочное поле, связанное с пояснением.',
+        )
+        await units.fill('12')
+        assert.equal(await invalid.count(), 0)
+      }
       await button('Сохранить черновик').click()
       await page.getByRole('heading', { name: 'Карточка задания' }).waitFor()
     }
@@ -822,6 +910,12 @@ test(
     await link('Задания').click()
     await page.getByRole('link', { name: /Синтетический расчёт GPU/ }).waitFor()
     await shot('jobs-mobile')
+    await course.step(
+      'SC-038',
+      'operator',
+      page.getByRole('link', { name: /Синтетический расчёт GPU/ }),
+      'Каталог заданий после перехода через мобильное меню.',
+    )
     for (const width of [390, 360]) {
       await page.setViewportSize({ width, height: 844 })
       assert(
@@ -833,11 +927,47 @@ test(
       )
     }
     await control.query(
-      'UPDATE control.sessions SET revoked_at=clock_timestamp() WHERE revoked_at IS NULL',
+      "UPDATE control.sessions SET idle_expires_at=statement_timestamp()-interval '1 second' WHERE user_id=(SELECT id FROM control.users WHERE normalized_login='demo.operator') AND revoked_at IS NULL",
+    )
+    const expired = page.waitForResponse(
+      (r) => r.status() === 401 && r.url().includes('/bff/v1/'),
     )
     await button('Обновить').click()
+    await expired
     await button('Войти').waitFor()
     await shot('sc-041-session-expired')
+    const expiredMessage = page.getByText(
+      'Сессия завершилась. Войдите, чтобы продолжить работу.',
+    )
+    await expiredMessage.waitFor()
+    assert.equal(await page.getByRole('navigation').count(), 0)
+    await course.step(
+      'SC-041',
+      'operator',
+      expiredMessage,
+      'Истёк срок бездействия на сервере. Для защищённого чтения требуется новый вход.',
+      { httpStatus: 401 },
+    )
+    await login('demo.operator', updatedPassword)
+    await button('Меню').click()
+    const loggedOut = page.waitForResponse(
+      (r) => r.url() === base + '/bff/v1/auth/logout',
+    )
+    await button('Выйти').click()
+    assert.equal((await loggedOut).status(), 204)
+    await button('Войти').waitFor()
+    assert.equal(
+      (await page.request.get(base + '/bff/v1/auth/session')).status(),
+      401,
+    )
+    assert.equal(await page.getByRole('navigation').count(), 0)
+    await course.step(
+      'SC-044',
+      'гость',
+      button('Войти'),
+      'После выхода защищённая сессия недоступна. Отображается пустая форма входа.',
+      { logoutStatus: 204, sessionStatus: 401 },
+    )
     if (net) {
       const evidence = db
         .prepare(
@@ -859,5 +989,6 @@ test(
       )
     }
     assert.deepEqual(errs, [])
+    await course.finish()
   },
 )

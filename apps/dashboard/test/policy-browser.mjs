@@ -1,3 +1,4 @@
+import { courseCaptures } from './course-captures.mjs'
 import { checkPolicyMoney } from './policy-money.mjs'
 import { flushNetwork } from '../../publisher/test/flush-network.mjs'
 import {
@@ -341,6 +342,14 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
     },
   })
   assert.equal(stale.statusCode, 409)
+  const course = courseCaptures('policy', browser, manifest)
+  await course.step(
+    'SC-021',
+    'owner',
+    page.getByRole('heading', { name: 'Проверка очереди' }),
+    'Проверка новой версии политики на очереди до её активации.',
+    { policyVersion: 2 },
+  )
   const dir = process.env.BB_POLICY_EVIDENCE
   if (dir) {
     await mkdir(dir, { recursive: true })
@@ -428,6 +437,13 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
   ).json()
   assert.equal(data.configDigest, candidate.digest)
   assert.equal(data.revision, '4')
+  await course.step(
+    'SC-022',
+    'owner',
+    page.getByRole('heading', { name: 'Версия 2', exact: true }),
+    'После активации стандартный срок новой версии равен 91 секунде. Ранее принятое событие сохраняет свой срок.',
+    { policyVersion: 2, revision: data.revision },
+  )
   assert(
     await page.evaluate(
       () =>
@@ -555,6 +571,13 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
   await page
     .getByText(/Отправка заблокирована. Исчерпан доступный бюджет/)
     .waitFor()
+  await course.step(
+    'SC-023',
+    'owner',
+    page.getByText(/Отправка заблокирована. Исчерпан доступный бюджет/),
+    'Повторная проверка отправки завершилась с указанием причины. Бюджет исчерпан.',
+    { result: 'BLOCKED', reason: 'BUDGET_EXHAUSTED' },
+  )
   const durable = (
     await db.query(
       'SELECT id,result FROM publisher.scheduler_flushes WHERE context_id=$1',
@@ -869,4 +892,5 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
         2,
       ) + '\n',
     )
+  await course.finish()
 })

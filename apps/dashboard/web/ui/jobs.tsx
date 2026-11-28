@@ -180,6 +180,11 @@ export function JobForm({
   const [base, setBase] = useState(d?.revision),
     [current, setCurrent] = useState<Draft>(),
     [conflictError, setConflictError] = useState('')
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof typeof text, string>>
+  >({})
+  const identifierHint =
+    'Используйте латинские буквы, цифры, точку, двоеточие, дефис или подчёркивание.'
   const edit = d && !copy
   if (!mayWrite(s) || !l)
     return (
@@ -189,13 +194,25 @@ export function JobForm({
     k: keyof typeof text,
     label: string,
     props: { pattern?: string; maxLength?: number; placeholder?: string } = {},
+    hint?: string,
   ) {
+    function validate(field: HTMLInputElement) {
+      let message = field.validationMessage
+      if (field.validity.valueMissing)
+        message = 'Заполните поле «' + label + '».'
+      if (field.validity.patternMismatch) message = hint ?? message
+      setErrors((previous) => ({ ...previous, [k]: message }))
+    }
     return (
-      <Field title={label}>
+      <Field title={label} error={errors[k]}>
         <input
           required
           value={text[k]}
-          onChange={(e) => set({ ...text, [k]: e.target.value })}
+          onInvalid={(e) => validate(e.currentTarget)}
+          onChange={(e) => {
+            set({ ...text, [k]: e.target.value })
+            if (errors[k]) validate(e.currentTarget)
+          }}
           {...props}
         />
       </Field>
@@ -232,23 +249,43 @@ export function JobForm({
           <legend>Параметры задания</legend>
           {input('title', 'Название', { maxLength: 240 })}
           <div className="pair">
-            {input('jobId', 'Job ID', {
-              maxLength: 64,
-              pattern: '[A-Za-z0-9._:\\-]+',
-            })}
-            {input('executorId', 'Исполнитель', {
-              maxLength: 64,
-              pattern: '[A-Za-z0-9._:\\-]+',
-            })}
+            {input(
+              'jobId',
+              'Job ID',
+              {
+                maxLength: 64,
+                pattern: '[A-Za-z0-9._:\\-]+',
+              },
+              identifierHint,
+            )}
+            {input(
+              'executorId',
+              'Исполнитель',
+              {
+                maxLength: 64,
+                pattern: '[A-Za-z0-9._:\\-]+',
+              },
+              identifierHint,
+            )}
           </div>
-          {input('taskDigest', 'Хеш входного задания', {
-            pattern: '0x[0-9a-f]{64}',
-            placeholder: '0x и 64 шестнадцатеричных символа',
-          })}
-          {input('requestedUnits', 'Единицы работы', {
-            pattern: '[1-9][0-9]{0,19}',
-            maxLength: 20,
-          })}
+          {input(
+            'taskDigest',
+            'Хеш входного задания',
+            {
+              pattern: '0x[0-9a-f]{64}',
+              placeholder: '0x и 64 шестнадцатеричных символа',
+            },
+            'Введите 0x и 64 шестнадцатеричных символа в нижнем регистре.',
+          )}
+          {input(
+            'requestedUnits',
+            'Единицы работы',
+            {
+              pattern: '[1-9][0-9]{0,19}',
+              maxLength: 20,
+            },
+            'Введите целое положительное число без начальных нулей.',
+          )}
           <Field title="Поток">
             <select
               value={lane}

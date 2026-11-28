@@ -24,6 +24,7 @@ import {
 const hex = (s) => Buffer.from(s.slice(2), 'hex')
 
 export async function checkLane({
+  course,
   t, db,
   admin,
   ctx,
@@ -336,6 +337,7 @@ export async function checkLane({
     .getByRole('link', { name: 'Непрерывные позиции и конфликты lane' })
     .click()
   await view.getByText('Первый пропуск', { exact: true }).waitFor()
+  await course.step('SC-020','viewer',view.getByText('Первый пропуск',{exact:true}),'Позиции и первый пропуск показаны в границах выбранного потока.',{laneId:id})
   await view
     .getByRole('link', { name: 'Полнота подтверждена до позиции 1' })
     .click()
@@ -472,6 +474,7 @@ export async function checkLane({
       })
       .screenshot({ path: join(evidence, 'lane-conflict.png') })
   }
+  await course.step('SC-025','viewer',view.getByRole('heading',{name:'Конфликты подписанных событий'}),'Две подписанные версии одной позиции остановили продвижение потока.',{laneId:id,candidateIds:[third.id,competing.id]})
   for (const candidate of [third, competing]) {
     const detail = view.waitForResponse(
       (r) => r.url() === base + '/bff/v1/events/' + candidate.id,

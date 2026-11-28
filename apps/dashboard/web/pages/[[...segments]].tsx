@@ -107,7 +107,7 @@ export default function Dashboard(environment: Environment) {
           )}
           <div hidden={expired}>
             <Workspace
-              key={s.userId}
+              key={s.userId + s.authRevision}
               sessionActive={!expired}
               s={s}
               exit={() => {

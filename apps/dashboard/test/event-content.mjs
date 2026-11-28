@@ -1,3 +1,4 @@
+import { courseCaptures } from './course-captures.mjs'
 import { checkRetrievalRetry, recoveryFixture } from './retrieval-retry.mjs'
 import { checkPublication } from './publication-read.mjs'
 // The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
@@ -354,6 +355,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
       .waitFor()
     return page
   }
+  const course = courseCaptures('reader',browser,manifest)
   const view = await login('metadata.viewer', viewerPass, known.id)
   await view.getByText('Для просмотра требуется право payload:read.').waitFor()
   const path = '/bff/v1/events/' + known.id
@@ -378,6 +380,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
     .click()
   await view.getByRole('heading', { name: 'Публикация в сети' }).waitFor()
   await view.getByText('Запись 0 · VALID').waitFor()
+  await course.step('SC-024','viewer',view.getByRole('heading',{name:'Публикация в сети'}),'Из истории события открыта конкретная публикация, привязанная к блоку и транзакции.',{eventId:known.id,publicationId})
   const validPublication = await (
     await view.request.get(base + '/bff/v1/publications/' + publicationId)
   ).json()
@@ -482,6 +485,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
       JSON.stringify(pagination, null, 2) + '\n',
     )
   await checkLane({
+    course,
     t,
     db,
     admin,
@@ -601,6 +605,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
     const operator = await login('evidence.owner', pass, known.id)
     try {
       await checkRetrievalRetry({
+        course,
         fixture,
         targets,
         operator,
@@ -620,4 +625,5 @@ test('explicit evidence read, binary download, signed identity and intersected g
   } finally {
     await publicationViewer.close()
   }
+  await course.finish()
 })

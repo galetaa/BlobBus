@@ -31,6 +31,7 @@ export async function recoveryFixture(manifest, envelope) {
 }
 
 export async function checkRetrievalRetry({
+  course,
   fixture,
   targets,
   operator,
@@ -491,6 +492,17 @@ export async function checkRetrievalRetry({
     .getByText('Карантин · BLOB', { exact: false })
     .first()
     .waitFor()
+  await course.step(
+    'SC-026',
+    'owner',
+    operator.getByText('Проверенный KZG commitment', { exact: true }),
+    'После управляемого повтора reader проверил KZG, исход повреждённого получения сохранился в истории.',
+    {
+      operationId: succeeded.operationId,
+      publicationId: corrupt,
+      result: succeeded.result.outcome,
+    },
+  )
   if (evidence)
     await writeFile(
       join(evidence, 'quarantine.json'),

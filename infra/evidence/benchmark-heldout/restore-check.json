@@ -1,0 +1,43 @@
+{
+  "cell": [
+    "W1-01",
+    "pseudorandom",
+    "medium"
+  ],
+  "registrySha256": "b6f84097343f6b1850d41a19eda77ffe51b23c37fd05a1f9203af1cf9c009a5f",
+  "comparisonSha256": "939fe421d3aae502fbda8b8352c78c9f5af4ad89e22c3a419dd56ce07c0198f4",
+  "restoredGroups": 20,
+  "restoredSeed2001": {
+    "source": "SIMULATED_EXOGENOUS",
+    "verified": true,
+    "resultSha256": "1167be79829408388222b296cf84b60210a577be600d903b2ad5f85f7a6357fc",
+    "offered": 185,
+    "presets": 8
+  },
+  "resume": {
+    "retainedCompletedSeeds": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "retainedPartialSeed": 2020,
+    "regeneratedSeed": 2020,
+    "resultSha256": "60a1f12af4e7525a6326607cf48dfdfdf1b68c37a3bec2d194f41d1d00672f47"
+  }
+}

@@ -1,0 +1,901 @@
+{
+  "registrySha256": "b6f84097343f6b1850d41a19eda77ffe51b23c37fd05a1f9203af1cf9c009a5f",
+  "cells": [
+    {
+      "cell": [
+        "W1-01",
+        "pseudorandom",
+        "high"
+      ],
+      "comparisonSha256": "e8533d54e2a706e1199e9c7390ccab5bcfe472d241ff526f7afa4376eb98e3ad",
+      "archives": [
+        {
+          "file": "2001-2005.tar.zst",
+          "sha256": "17f778efae201e605659f0de27094ffb140782d20712fdf9aa87a31a025d2cb9",
+          "bytes": 3257657,
+          "members": 55,
+          "seeds": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
+          ]
+        },
+        {
+          "file": "2006-2010.tar.zst",
+          "sha256": "9a241209b5843e05cad442a9f59401896aac59d9eeaf34bee6b6e6738726dc88",
+          "bytes": 3284997,
+          "members": 55,
+          "seeds": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
+          ]
+        },
+        {
+          "file": "2011-2015.tar.zst",
+          "sha256": "7674778067195606e38568720e3dc0b7dbbe9d795b488fb0fa639681c9f27f56",
+          "bytes": 3362576,
+          "members": 55,
+          "seeds": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ]
+        },
+        {
+          "file": "2016-2020.tar.zst",
+          "sha256": "47bf12befd167beb3b8ae5a83a9ec3f94acafc405ce28a25e4dfa836e91b665e",
+          "bytes": 3219239,
+          "members": 55,
+          "seeds": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        }
+      ],
+      "seedCount": 20,
+      "presets": 8,
+      "steadyOffers": 3586,
+      "primaryBaseline": "edf_drr_auto_v1",
+      "primaryIntervals": {
+        "steadyCoverageFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "343",
+            "denominator": "29406"
+          },
+          "percentile95": [
+            {
+              "numerator": "265",
+              "denominator": "32732"
+            },
+            {
+              "numerator": "3",
+              "denominator": "169"
+            }
+          ]
+        },
+        "steadyMissFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "percentile95": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ]
+        },
+        "steadyConditionalP95Ms": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "-86893",
+            "denominator": "2"
+          },
+          "percentile95": [
+            {
+              "numerator": "-89897",
+              "denominator": "2"
+            },
+            {
+              "numerator": "-42657",
+              "denominator": "1"
+            }
+          ]
+        },
+        "wholeRunFinalCostWeiAtEqualCoverage": {
+          "pairs": 20,
+          "definedPairs": 0,
+          "medianPairedDifference": null,
+          "percentile95": null
+        }
+      }
+    },
+    {
+      "cell": [
+        "W1-01",
+        "pseudorandom",
+        "low"
+      ],
+      "comparisonSha256": "3f8734ffe0f0b87b73386ef1d4fed1de3e1880152019e9e6fcf8576298bf0e40",
+      "archives": [
+        {
+          "file": "2001-2005.tar.zst",
+          "sha256": "36c28c748cd013a4ea21e246bc3c9493a6616c529c800f3a3a19a04720eee7e3",
+          "bytes": 3032752,
+          "members": 55,
+          "seeds": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
+          ]
+        },
+        {
+          "file": "2006-2010.tar.zst",
+          "sha256": "39bec118ed101cffdf88079d957f3284090910a6d5e9999e4272da656a9a40d7",
+          "bytes": 2997305,
+          "members": 55,
+          "seeds": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
+          ]
+        },
+        {
+          "file": "2011-2015.tar.zst",
+          "sha256": "f15f37d5d9b7840648ae330d28e3e380d0b0fef9ce6335fd45a8d72698a499a4",
+          "bytes": 3085605,
+          "members": 55,
+          "seeds": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ]
+        },
+        {
+          "file": "2016-2020.tar.zst",
+          "sha256": "f10d78171c0edb16d085c800d6e2ee7133c59d718713b2395106c2ada7cf7066",
+          "bytes": 2950951,
+          "members": 55,
+          "seeds": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        }
+      ],
+      "seedCount": 20,
+      "presets": 8,
+      "steadyOffers": 3586,
+      "primaryBaseline": "edf_drr_auto_v1",
+      "primaryIntervals": {
+        "steadyCoverageFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "337",
+            "denominator": "56784"
+          },
+          "percentile95": [
+            {
+              "numerator": "377",
+              "denominator": "70952"
+            },
+            {
+              "numerator": "283",
+              "denominator": "19840"
+            }
+          ]
+        },
+        "steadyMissFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "percentile95": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ]
+        },
+        "steadyConditionalP95Ms": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "-67821",
+            "denominator": "2"
+          },
+          "percentile95": [
+            {
+              "numerator": "-69465",
+              "denominator": "2"
+            },
+            {
+              "numerator": "-64813",
+              "denominator": "2"
+            }
+          ]
+        },
+        "wholeRunFinalCostWeiAtEqualCoverage": {
+          "pairs": 20,
+          "definedPairs": 0,
+          "medianPairedDifference": null,
+          "percentile95": null
+        }
+      }
+    },
+    {
+      "cell": [
+        "W1-01",
+        "pseudorandom",
+        "medium"
+      ],
+      "comparisonSha256": "939fe421d3aae502fbda8b8352c78c9f5af4ad89e22c3a419dd56ce07c0198f4",
+      "archives": [
+        {
+          "file": "2001-2005.tar.zst",
+          "sha256": "d93b154eafd528ca1b7954301b5a4f2bcc8a711b244d579ddae517ede48d0b53",
+          "bytes": 3039346,
+          "members": 55,
+          "seeds": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
+          ]
+        },
+        {
+          "file": "2006-2010.tar.zst",
+          "sha256": "3bacfc5b8b2ac116dd7c09515746d930f8b90f0f86095ebcf5c3b9cc81b1ac09",
+          "bytes": 3023267,
+          "members": 55,
+          "seeds": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
+          ]
+        },
+        {
+          "file": "2011-2015.tar.zst",
+          "sha256": "99178258442e3bcfa603a4f03c92bf1ae48ec8ebc0611416ba896c9ca4591b36",
+          "bytes": 3080399,
+          "members": 55,
+          "seeds": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ]
+        },
+        {
+          "file": "2016-2020.tar.zst",
+          "sha256": "d9f98954bd9846e6638da1ff2cbc3245f6f16eb64bdc68c720781ee4ade9cc82",
+          "bytes": 2924189,
+          "members": 55,
+          "seeds": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        }
+      ],
+      "seedCount": 20,
+      "presets": 8,
+      "steadyOffers": 3586,
+      "primaryBaseline": "edf_drr_auto_v1",
+      "primaryIntervals": {
+        "steadyCoverageFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "251",
+            "denominator": "29760"
+          },
+          "percentile95": [
+            {
+              "numerator": "343",
+              "denominator": "58812"
+            },
+            {
+              "numerator": "1309",
+              "denominator": "69094"
+            }
+          ]
+        },
+        "steadyMissFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "percentile95": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "1",
+              "denominator": "384"
+            }
+          ]
+        },
+        "steadyConditionalP95Ms": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "-62311",
+            "denominator": "2"
+          },
+          "percentile95": [
+            {
+              "numerator": "-32286",
+              "denominator": "1"
+            },
+            {
+              "numerator": "-29714",
+              "denominator": "1"
+            }
+          ]
+        },
+        "wholeRunFinalCostWeiAtEqualCoverage": {
+          "pairs": 20,
+          "definedPairs": 0,
+          "medianPairedDifference": null,
+          "percentile95": null
+        }
+      }
+    },
+    {
+      "cell": [
+        "W1-01",
+        "zero80",
+        "high"
+      ],
+      "comparisonSha256": "370f5a52c73b7bd31423392d6226ab915bc79bf17ae16c637113a19d875da889",
+      "archives": [
+        {
+          "file": "2001-2005.tar.zst",
+          "sha256": "f74d7c3bc28c436ea155cb1e1a4d756fdcff72fe185fa12c0fa8dee018723bcf",
+          "bytes": 2813498,
+          "members": 55,
+          "seeds": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
+          ]
+        },
+        {
+          "file": "2006-2010.tar.zst",
+          "sha256": "77f149458a0f7758d6671082ad2e7a7e12101a0d3ed2334b4d51ece1c0efdae7",
+          "bytes": 2982808,
+          "members": 55,
+          "seeds": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
+          ]
+        },
+        {
+          "file": "2011-2015.tar.zst",
+          "sha256": "1701e30e0e5e4ec2a19e75c9d9806a3e281e3bb0f1d79459e664522c27b114b2",
+          "bytes": 2880951,
+          "members": 55,
+          "seeds": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ]
+        },
+        {
+          "file": "2016-2020.tar.zst",
+          "sha256": "c5d107b540969a109df09cf6348990bf9a45bef7b9ae3a7e20cbbe1a8827b3a5",
+          "bytes": 2789006,
+          "members": 55,
+          "seeds": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        }
+      ],
+      "seedCount": 20,
+      "presets": 8,
+      "steadyOffers": 3586,
+      "primaryBaseline": "edf_drr_auto_v1",
+      "primaryIntervals": {
+        "steadyCoverageFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "343",
+            "denominator": "29406"
+          },
+          "percentile95": [
+            {
+              "numerator": "265",
+              "denominator": "32732"
+            },
+            {
+              "numerator": "3",
+              "denominator": "169"
+            }
+          ]
+        },
+        "steadyMissFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "percentile95": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ]
+        },
+        "steadyConditionalP95Ms": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "-43752",
+            "denominator": "1"
+          },
+          "percentile95": [
+            {
+              "numerator": "-89897",
+              "denominator": "2"
+            },
+            {
+              "numerator": "-85565",
+              "denominator": "2"
+            }
+          ]
+        },
+        "wholeRunFinalCostWeiAtEqualCoverage": {
+          "pairs": 20,
+          "definedPairs": 0,
+          "medianPairedDifference": null,
+          "percentile95": null
+        }
+      }
+    },
+    {
+      "cell": [
+        "W1-01",
+        "zero80",
+        "low"
+      ],
+      "comparisonSha256": "bd10b818099a44740b9a0dd9b51dc90bc3137a690ee0fe51ba567a47ba5ce3b0",
+      "archives": [
+        {
+          "file": "2001-2005.tar.zst",
+          "sha256": "ab0fc135f91183cd38a41874773c0b0f25741e158a35e6f7df86ca61c6089a40",
+          "bytes": 2904410,
+          "members": 55,
+          "seeds": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
+          ]
+        },
+        {
+          "file": "2006-2010.tar.zst",
+          "sha256": "6ebb58c8fef06d8c112a0976f0d79fadfed2e1bedbcf7259a384f1acb50187c6",
+          "bytes": 2827686,
+          "members": 55,
+          "seeds": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
+          ]
+        },
+        {
+          "file": "2011-2015.tar.zst",
+          "sha256": "448228e17760184df1a27bd621753f6a1827a74712f37051841b43ad10b55b15",
+          "bytes": 2936334,
+          "members": 55,
+          "seeds": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ]
+        },
+        {
+          "file": "2016-2020.tar.zst",
+          "sha256": "731e60d39328d2ab3710b34246f45e030435972a84fccb528364fa95a0288a1b",
+          "bytes": 2809156,
+          "members": 55,
+          "seeds": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        }
+      ],
+      "seedCount": 20,
+      "presets": 8,
+      "steadyOffers": 3586,
+      "primaryBaseline": "edf_drr_auto_v1",
+      "primaryIntervals": {
+        "steadyCoverageFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "337",
+            "denominator": "56784"
+          },
+          "percentile95": [
+            {
+              "numerator": "377",
+              "denominator": "70952"
+            },
+            {
+              "numerator": "283",
+              "denominator": "19840"
+            }
+          ]
+        },
+        "steadyMissFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "percentile95": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ]
+        },
+        "steadyConditionalP95Ms": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "-67821",
+            "denominator": "2"
+          },
+          "percentile95": [
+            {
+              "numerator": "-69465",
+              "denominator": "2"
+            },
+            {
+              "numerator": "-64813",
+              "denominator": "2"
+            }
+          ]
+        },
+        "wholeRunFinalCostWeiAtEqualCoverage": {
+          "pairs": 20,
+          "definedPairs": 0,
+          "medianPairedDifference": null,
+          "percentile95": null
+        }
+      }
+    },
+    {
+      "cell": [
+        "W1-01",
+        "zero80",
+        "medium"
+      ],
+      "comparisonSha256": "b0376c13c697734de70bf0675a8e0540144ca05173d17ab51473a375f37de249",
+      "archives": [
+        {
+          "file": "2001-2005.tar.zst",
+          "sha256": "bc51b7397e9112a1e00750b0682de5fc510458a008c8577de01210479382bff6",
+          "bytes": 2889703,
+          "members": 55,
+          "seeds": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
+          ]
+        },
+        {
+          "file": "2006-2010.tar.zst",
+          "sha256": "93a350a99e3726859a5d9c5a9fe7a853ac07070481e26c9e2e58470f28815ae4",
+          "bytes": 2874727,
+          "members": 55,
+          "seeds": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
+          ]
+        },
+        {
+          "file": "2011-2015.tar.zst",
+          "sha256": "d25f34af10488492e50d511e3d8cff5464e2d9b01fc9cda8bf020334a3773a5a",
+          "bytes": 2910304,
+          "members": 55,
+          "seeds": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ]
+        },
+        {
+          "file": "2016-2020.tar.zst",
+          "sha256": "48045d659e527aadbe666ab32b34d84177e0ecc2a20a751737a3909a1d5b5a25",
+          "bytes": 2765325,
+          "members": 55,
+          "seeds": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        }
+      ],
+      "seedCount": 20,
+      "presets": 8,
+      "steadyOffers": 3586,
+      "primaryBaseline": "edf_drr_auto_v1",
+      "primaryIntervals": {
+        "steadyCoverageFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "251",
+            "denominator": "29760"
+          },
+          "percentile95": [
+            {
+              "numerator": "343",
+              "denominator": "58812"
+            },
+            {
+              "numerator": "1309",
+              "denominator": "69094"
+            }
+          ]
+        },
+        "steadyMissFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "percentile95": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "1",
+              "denominator": "384"
+            }
+          ]
+        },
+        "steadyConditionalP95Ms": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "-62311",
+            "denominator": "2"
+          },
+          "percentile95": [
+            {
+              "numerator": "-32286",
+              "denominator": "1"
+            },
+            {
+              "numerator": "-29714",
+              "denominator": "1"
+            }
+          ]
+        },
+        "wholeRunFinalCostWeiAtEqualCoverage": {
+          "pairs": 20,
+          "definedPairs": 0,
+          "medianPairedDifference": null,
+          "percentile95": null
+        }
+      }
+    },
+    {
+      "cell": [
+        "W1-1",
+        "zero80",
+        "high"
+      ],
+      "comparisonSha256": "5dcbdc8413a19b876774de390b9787ce6fd7564e6705e910a1bc5b02ebae71f6",
+      "archives": [
+        {
+          "file": "2001-2005.tar.zst",
+          "sha256": "785b3e0dca682935b50eeb0a61e1343cb74a280bb066891d83b6ae46f0348dea",
+          "bytes": 20545949,
+          "members": 55,
+          "seeds": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
+          ]
+        },
+        {
+          "file": "2006-2010.tar.zst",
+          "sha256": "1bd2e08599a93d25cd16b259cff23b533e62b8d332c9352673ac0b0c51b84f9c",
+          "bytes": 20005298,
+          "members": 55,
+          "seeds": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
+          ]
+        },
+        {
+          "file": "2011-2015.tar.zst",
+          "sha256": "6b8b8955143301a66f437e49b6aba022abb47051e9a559b14ba98a5b62093d2a",
+          "bytes": 20944842,
+          "members": 55,
+          "seeds": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ]
+        },
+        {
+          "file": "2016-2020.tar.zst",
+          "sha256": "7668d2977fceb6e46d6c91710179788c4da5e8629e9b5314acddc0c98d46010e",
+          "bytes": 20631417,
+          "members": 55,
+          "seeds": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        }
+      ],
+      "seedCount": 20,
+      "presets": 8,
+      "steadyOffers": 35878,
+      "primaryBaseline": "edf_drr_auto_v1",
+      "primaryIntervals": {
+        "steadyCoverageFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "percentile95": [
+            {
+              "numerator": "-1757",
+              "denominator": "3086725"
+            },
+            {
+              "numerator": "5387",
+              "denominator": "748800"
+            }
+          ]
+        },
+        "steadyMissFraction": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "-61",
+            "denominator": "6590220"
+          },
+          "percentile95": [
+            {
+              "numerator": "-519",
+              "denominator": "266861"
+            },
+            {
+              "numerator": "9001",
+              "denominator": "6402998"
+            }
+          ]
+        },
+        "steadyConditionalP95Ms": {
+          "pairs": 20,
+          "definedPairs": 20,
+          "medianPairedDifference": {
+            "numerator": "-6565",
+            "denominator": "2"
+          },
+          "percentile95": [
+            {
+              "numerator": "-9147",
+              "denominator": "2"
+            },
+            {
+              "numerator": "-2118",
+              "denominator": "1"
+            }
+          ]
+        },
+        "wholeRunFinalCostWeiAtEqualCoverage": {
+          "pairs": 20,
+          "definedPairs": 0,
+          "medianPairedDifference": null,
+          "percentile95": null
+        }
+      }
+    }
+  ]
+}

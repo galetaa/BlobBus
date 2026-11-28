@@ -140,3 +140,22 @@ export async function quoteIsFresh(
     header.parse(canonical).hash === source.hash
   )
 }
+
+export async function finalizedBlock(rpc: CallRpc): Promise<unknown> {
+  try {
+    return await rpc('eth_getBlockByNumber', ['finalized', false])
+  } catch (error) {
+    // Geth returns this before the first finalized checkpoint on a fresh Electra genesis.
+    const response =
+      error instanceof BaseError
+        ? error.walk((cause) => cause instanceof RpcRequestError)
+        : undefined
+    if (
+      response instanceof RpcRequestError &&
+      response.code === -32000 &&
+      response.details === 'finalized block not found'
+    )
+      return null
+    throw error
+  }
+}

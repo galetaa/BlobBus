@@ -1,6 +1,6 @@
 import { numberToHex, type Hex } from 'viem'
 import { address, bytes32, type Bytes32, type Address } from '@blobbus/protocol'
-import type { CallRpc } from '@blobbus/chain'
+import { finalizedBlock, type CallRpc } from '@blobbus/chain'
 import { z } from 'zod'
 
 const quantity = z
@@ -123,11 +123,20 @@ export async function observeFamily(
         : (r.blobGasUsed ?? 0n) !== 0n || (r.blobGasPrice ?? 0n) !== 0n)
     )
       throw new Error('RPC_CONTRADICTION')
-    const finalizedRaw = await rpc('eth_getBlockByNumber', ['finalized', false])
-    const finalized =
-      finalizedRaw === null
-        ? false
-        : summary.parse(finalizedRaw).number >= r.blockNumber
+    const finalizedRaw = await finalizedBlock(rpc)
+    const tag = finalizedRaw === null ? null : summary.parse(finalizedRaw)
+    const finalized = tag !== null && tag.number >= r.blockNumber
+    if (tag && finalized) {
+      const canonicalAnchor = summary.parse(
+        await rpc('eth_getBlockByNumber', [numberToHex(tag.number), false]),
+      )
+      if (
+        tag.hash !== canonicalAnchor.hash ||
+        tag.number !== canonicalAnchor.number ||
+        tag.number > head.number
+      )
+        throw new Error('FINALITY_SOURCE_MISMATCH')
+    }
     const gas = r.blobGasUsed ?? 0n,
       price = r.blobGasPrice ?? 0n
     mined = {

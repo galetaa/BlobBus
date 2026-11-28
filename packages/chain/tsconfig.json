@@ -6,6 +6,13 @@
     "composite": true,
     "types": ["node"]
   },
-  "references": [{ "path": "../protocol" }],
+  "references": [
+    {
+      "path": "../protocol"
+    },
+    {
+      "path": "../config"
+    }
+  ],
   "include": ["src/**/*.ts"]
 }

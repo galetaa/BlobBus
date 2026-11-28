@@ -1,0 +1,271 @@
+import {
+  decodeFunctionData,
+  encodeFunctionData,
+  hexToBytes,
+  keccak256,
+} from 'viem'
+import { z } from 'zod'
+import { publicationAbi, verifyElectraBlob, type CallRpc } from '@blobbus/chain'
+import {
+  decodeCanonicalBatch,
+  unpackBlob,
+  verifyRecord,
+  type RawRecord,
+  type RecordResult,
+} from '@blobbus/protocol'
+import type { ApplicationManifest } from '@blobbus/config'
+import { addr, hash, header, hexData, quantity } from './wire.js'
+export type Beacon = (path: string) => Promise<unknown>
+export interface Publication {
+  id: string
+  transport: 'BLOB' | 'CALLDATA'
+  actor: string
+  txHash: string
+  txIndex: bigint
+  blockHash: string
+  blockNumber: bigint
+  advertised: unknown
+}
+export class RetrievalFailure extends Error {
+  constructor(
+    readonly code: string,
+    readonly availability: 'UNAVAILABLE' | 'CORRUPT' = 'UNAVAILABLE',
+  ) {
+    super(code)
+  }
+}
+const advertised = z.object({
+  appId: hash,
+  codecVersion: z.number().int(),
+  byteLength: z.number().int().positive(),
+  messageCount: z.number().int().positive(),
+  blobIndex: z.number().optional(),
+  versionedHash: hash.optional(),
+  batchHash: hash.optional(),
+})
+const tx = z.object({
+  hash,
+  from: addr,
+  to: addr,
+  input: hexData(262144),
+  blockHash: hash,
+  blockNumber: quantity,
+  transactionIndex: quantity,
+  blobVersionedHashes: z.array(hash).max(64).optional(),
+})
+const block = header.extend({
+  transactions: z.array(
+    z.object({ hash, blobVersionedHashes: z.array(hash).max(64).optional() }),
+  ),
+})
+const hex48 = z
+  .string()
+  .regex(/^0x[0-9a-f]{96}$/)
+  .transform((v) => v as `0x${string}`)
+const dec = z
+  .string()
+  .regex(/^(0|[1-9][0-9]{0,19})$/)
+  .transform(BigInt)
+const beaconBlock = z.object({
+  version: z.literal('electra'),
+  data: z.object({
+    message: z.object({
+      slot: dec,
+      body: z.object({
+        execution_payload: z.object({ block_hash: hash }),
+        blob_kzg_commitments: z.array(hex48).max(64),
+      }),
+    }),
+  }),
+})
+export interface RetrievedBatch {
+  availability: 'AVAILABLE'
+  structure: 'STRUCTURE_INVALID' | 'VALID' | 'PARTIALLY_VALID'
+  bytes: Uint8Array | null
+  blob: Uint8Array | null
+  proof: Record<string, string>
+  records: { raw: RawRecord; result: RecordResult }[]
+}
+export async function retrievePublication(
+  pub: Publication,
+  manifest: ApplicationManifest,
+  rpc: CallRpc,
+  beacon: Beacon,
+): Promise<RetrievedBatch> {
+  const meta = advertised.parse(pub.advertised)
+  const rawTx = await rpc('eth_getTransactionByHash', [pub.txHash])
+  if (!rawTx) throw new RetrievalFailure('TRANSACTION_UNAVAILABLE')
+  const t = tx.parse(rawTx)
+  if (
+    t.hash !== pub.txHash ||
+    t.blockHash !== pub.blockHash ||
+    t.transactionIndex !== pub.txIndex ||
+    t.blockNumber !== pub.blockNumber ||
+    t.to !== manifest.domain.verifyingContract ||
+    t.from !== pub.actor ||
+    meta.appId !== manifest.appId
+  )
+    throw new RetrievalFailure('TX_BINDING_MISMATCH', 'CORRUPT')
+  const proof: Record<string, string> = {
+    blockHash: pub.blockHash,
+    txHash: t.hash,
+  }
+  let bytes: Uint8Array | null = null,
+    blob: Uint8Array | null = null
+  const invalid = (): RetrievedBatch => ({
+    availability: 'AVAILABLE',
+    structure: 'STRUCTURE_INVALID',
+    bytes,
+    blob,
+    proof,
+    records: [],
+  })
+  let call: ReturnType<typeof decodeFunctionData<typeof publicationAbi>>
+  try {
+    call = decodeFunctionData({ abi: publicationAbi, data: t.input })
+    if (encodeFunctionData({ abi: publicationAbi, ...call }) !== t.input)
+      return invalid()
+  } catch {
+    return invalid()
+  }
+  if (
+    call.args[0] !== meta.appId ||
+    call.args[1] !== 1 ||
+    meta.codecVersion !== 1
+  )
+    return invalid()
+  if (pub.transport === 'CALLDATA') {
+    if (call.functionName !== 'publishCalldata') return invalid()
+    bytes = hexToBytes(call.args[3])
+    if (keccak256(bytes) !== meta.batchHash)
+      throw new RetrievalFailure('BATCH_HASH_MISMATCH', 'CORRUPT')
+    if (call.args[2] !== meta.messageCount || bytes.length !== meta.byteLength)
+      return invalid()
+  } else {
+    if (
+      call.functionName !== 'publishBlob' ||
+      call.args[2] !== meta.byteLength ||
+      call.args[3] !== meta.messageCount ||
+      call.args[4] !== 0 ||
+      meta.blobIndex !== 0 ||
+      !meta.versionedHash ||
+      t.blobVersionedHashes?.length !== 1 ||
+      t.blobVersionedHashes[0] !== meta.versionedHash
+    )
+      return invalid()
+    const full = block.parse(
+      await rpc('eth_getBlockByHash', [pub.blockHash, true]),
+    )
+    if (
+      full.hash !== pub.blockHash ||
+      full.number !== pub.blockNumber ||
+      pub.txIndex >= BigInt(full.transactions.length) ||
+      full.transactions[Number(pub.txIndex)]?.hash !== t.hash ||
+      full.transactions[Number(pub.txIndex)]?.blobVersionedHashes?.[0] !==
+        meta.versionedHash
+    )
+      throw new RetrievalFailure('BLOCK_BINDING_MISMATCH', 'CORRUPT')
+    const index = full.transactions
+      .slice(0, Number(pub.txIndex))
+      .reduce((n, other) => n + (other.blobVersionedHashes?.length ?? 0), 0)
+    const [g, s] = await Promise.all([
+      beacon('/eth/v1/beacon/genesis'),
+      beacon('/eth/v1/config/spec'),
+    ])
+    const genesis = z.object({ data: z.object({ genesis_time: dec }) }).parse(g)
+      .data.genesis_time
+    const seconds = z
+      .object({ data: z.object({ SECONDS_PER_SLOT: dec }) })
+      .parse(s).data.SECONDS_PER_SLOT
+    if (
+      seconds <= 0n ||
+      full.timestamp < genesis ||
+      (full.timestamp - genesis) % seconds !== 0n
+    )
+      throw new RetrievalFailure('SLOT_BINDING_MISMATCH', 'CORRUPT')
+    const slot = (full.timestamp - genesis) / seconds
+    const b = beaconBlock.parse(await beacon('/eth/v2/beacon/blocks/' + slot))
+    if (
+      b.data.message.slot !== slot ||
+      b.data.message.body.execution_payload.block_hash !== pub.blockHash
+    )
+      throw new RetrievalFailure('BEACON_BRANCH_UNAVAILABLE')
+    const commitment = b.data.message.body.blob_kzg_commitments[index]
+    const { data } = z
+      .object({
+        data: z
+          .array(
+            z.object({
+              index: dec,
+              blob: hexData(131072),
+              kzg_commitment: hex48,
+              kzg_proof: hex48,
+            }),
+          )
+          .max(64),
+      })
+      .parse(
+        await beacon(
+          '/eth/v1/beacon/blob_sidecars/' + slot + '?indices=' + index,
+        ),
+      )
+    const sidecar = data.find((s) => s.index === BigInt(index))
+    if (!sidecar) throw new RetrievalFailure('SIDECAR_UNAVAILABLE')
+    if (sidecar.kzg_commitment !== commitment)
+      throw new RetrievalFailure('COMMITMENT_MISMATCH', 'CORRUPT')
+    blob = hexToBytes(sidecar.blob)
+    try {
+      verifyElectraBlob(
+        blob,
+        hexToBytes(commitment),
+        hexToBytes(sidecar.kzg_proof),
+        meta.versionedHash,
+      )
+    } catch {
+      throw new RetrievalFailure('INVALID_BLOB_PROOF', 'CORRUPT')
+    }
+    Object.assign(proof, {
+      slot: String(slot),
+      blockBlobIndex: String(index),
+      commitment,
+      proof: sidecar.kzg_proof,
+      versionedHash: meta.versionedHash,
+    })
+    try {
+      bytes = unpackBlob(blob)
+    } catch {
+      return invalid()
+    }
+  }
+  const context = {
+    chainId: manifest.domain.chainId,
+    registry: manifest.domain.verifyingContract,
+    appId: manifest.appId,
+  }
+  let decoded
+  try {
+    decoded = decodeCanonicalBatch(bytes, {
+      ...context,
+      messageCount: meta.messageCount,
+      byteLength: meta.byteLength,
+    })
+  } catch {
+    return invalid()
+  }
+  const records = []
+  for (const raw of decoded.records)
+    records.push({
+      raw,
+      result: await verifyRecord(context, raw, manifest.policy),
+    })
+  return {
+    availability: 'AVAILABLE',
+    structure: records.every((r) => r.result.valid)
+      ? 'VALID'
+      : 'PARTIALLY_VALID',
+    records,
+    bytes,
+    blob,
+    proof,
+  }
+}

@@ -1,0 +1,235 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { Buffer } from 'node:buffer'
+import { readFileSync } from 'node:fs'
+import { URL, fileURLToPath } from 'node:url'
+import pg from 'pg'
+import {
+  bytesToHex,
+  encodeAbiParameters,
+  encodeEventTopics,
+  encodeFunctionData,
+  keccak256,
+  numberToHex,
+} from 'viem'
+import { privateKeyToAccount } from 'viem/accounts'
+import { readApplication } from '@blobbus/config/files'
+import { verifyEnvelope } from '@blobbus/config'
+import { reencodeDecodedBatch, hashEvent } from '@blobbus/protocol'
+import { publicationAbi, publicationEvents } from '@blobbus/chain'
+import { migrateStore } from '@blobbus/db/migrations'
+import { HeaderScanner, provisionReader } from '../dist/scanner.js'
+import { verifyNext } from '../dist/verifier-store.js'
+const fixtures = new URL('../../../fixtures/gpu-v1/', import.meta.url)
+const app = readApplication(
+  fileURLToPath(new URL('application.json', fixtures)),
+  readFileSync(new URL('application.sha256', fixtures), 'utf8').trim(),
+  fileURLToPath(new URL('../../../packages/config/schemas/', import.meta.url)),
+)
+const wire = JSON.parse(readFileSync(new URL('event.json', fixtures)))
+const hash = (n) => '0x' + n.toString(16).padStart(64, '0')
+const actor = wire.producer
+test('Range retry commits logs with cursor, preserves orphaned evidence, retains mixed record verdicts and halts on finalized contradiction', async (t) => {
+  const owner = new pg.Pool({ user: 'bb_test_migrator' }),
+    db = new pg.Pool({ user: 'bb_test_reader' })
+  t.after(() => Promise.all([owner.end(), db.end()]))
+  await migrateStore(owner, 'reader')
+  const ctx = await provisionReader(owner, app, '1')
+  const check = await verifyEnvelope(wire, app)
+  assert(check.valid)
+  const { record, context } = check.event
+  const signer = privateKeyToAccount('0x' + '1'.padStart(64, '0'))
+  const invalid = { ...record, payload: bytesToHex(Buffer.from('{}')) }
+  const badId = hashEvent(app.domain, {
+    ...invalid,
+    appId: app.appId,
+    payloadHash: keccak256(invalid.payload),
+  })
+  invalid.signature = await signer.sign({ hash: badId })
+  const blocks = [hash(0), hash(1), hash(2)],
+    parent0 = hash(255)
+  const quantities = (x) => ({
+    number: numberToHex(x),
+    hash: blocks[x],
+    parentHash: blocks[x - 1] ?? parent0,
+    timestamp: numberToHex(100 + x),
+  })
+  let tip = 2,
+    finalHeight = 0,
+    wideFailures = 0,
+    breakReceipt = true
+  const txs = new Map()
+  function publish(height, txHash, records) {
+    const bytes = bytesToHex(reencodeDecodedBatch({ ...context, records }))
+    const length = (bytes.length - 2) / 2,
+      batchHash = keccak256(bytes)
+    const data = encodeAbiParameters(
+      [{ type: 'uint16' }, { type: 'uint32' }, { type: 'uint32' }],
+      [1, length, records.length],
+    )
+    const topics = encodeEventTopics({
+      abi: publicationEvents,
+      eventName: 'CalldataBatchPublished',
+      args: { appId: app.appId, batchHash, publisher: actor },
+    })
+    const log = {
+      address: wire.registry,
+      topics,
+      data,
+      removed: false,
+      transactionHash: txHash,
+      blockHash: blocks[height],
+      blockNumber: numberToHex(height),
+      transactionIndex: '0x0',
+      logIndex: '0x0',
+    }
+    const input = encodeFunctionData({
+      abi: publicationAbi,
+      functionName: 'publishCalldata',
+      args: [app.appId, 1, records.length, bytes],
+    })
+    txs.set(txHash, {
+      log,
+      tx: {
+        hash: txHash,
+        input,
+        from: actor,
+        to: wire.registry,
+        blockHash: log.blockHash,
+        blockNumber: log.blockNumber,
+        transactionIndex: '0x0',
+      },
+    })
+  }
+  publish(1, hash(99), [record])
+  publish(2, hash(100), [record])
+  async function rpc(method, params) {
+    if (method === 'eth_chainId') return numberToHex(app.domain.chainId)
+    if (method === 'eth_getBlockByNumber')
+      return quantities(
+        params[0] === 'finalized'
+          ? finalHeight
+          : params[0] === 'latest'
+            ? tip
+            : Number(BigInt(params[0])),
+      )
+    if (method === 'eth_getLogs') {
+      const { fromBlock, toBlock } = params[0],
+        from = Number(BigInt(fromBlock)),
+        to = Number(BigInt(toBlock))
+      if (to > from) {
+        wideFailures++
+        throw Error('range limit')
+      }
+      return [...txs.values()]
+        .map((x) => x.log)
+        .filter(
+          (l) =>
+            Number(BigInt(l.blockNumber)) === from &&
+            l.blockHash === blocks[from],
+        )
+    }
+    const entry = txs.get(params[0])
+    if (method === 'eth_getTransactionReceipt')
+      return {
+        ...entry.log,
+        transactionHash: params[0],
+        from: actor,
+        to: wire.registry,
+        status: '0x1',
+        logs: breakReceipt ? [] : [entry.log],
+      }
+    if (method === 'eth_getTransactionByHash') return entry.tx
+    throw Error('unexpected RPC')
+  }
+  const scan = new HeaderScanner(db, ctx, app, rpc, 'test-branch')
+  const verify = () =>
+    verifyNext(
+      db,
+      ctx,
+      app,
+      rpc,
+      async () => {
+        throw Error('unexpected CL for calldata')
+      },
+      'test-branch',
+    )
+  await assert.rejects(scan.scan(2), /RECEIPT_LOG_MISMATCH/)
+  assert.equal(
+    (
+      await db.query(
+        'SELECT last_number FROM reader.scan_cursors WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0].last_number,
+    null,
+  )
+  assert.equal(
+    (await db.query('SELECT count(*) AS n FROM reader.publications')).rows[0].n,
+    '0',
+  )
+  breakReceipt = false
+  await scan.scan(2)
+  await scan.scan(2)
+  assert(wideFailures >= 2)
+  assert.equal((await verify()).state, 'VALID')
+  assert.equal((await verify()).state, 'VALID')
+  assert.equal((await verify()).state, 'IDLE')
+  assert.equal(
+    (await db.query('SELECT count(*) n FROM reader.event_contents')).rows[0].n,
+    '1',
+  )
+  assert.equal(
+    (await db.query('SELECT count(*) n FROM reader.event_occurrences')).rows[0]
+      .n,
+    '2',
+  )
+  blocks[2] = hash(22)
+  publish(2, hash(101), [
+    { ...record, signature: record.signature.slice(0, -2) },
+    invalid,
+    record,
+  ])
+  assert.equal((await scan.scan(2)).state, 'REWOUND')
+  await scan.scan(2)
+  assert.equal((await verify()).state, 'PARTIALLY_VALID')
+  const histories = await db.query(
+    'SELECT b.canonical,count(*) n FROM reader.event_occurrences o JOIN reader.publications p ON p.id=o.publication_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash GROUP BY b.canonical ORDER BY b.canonical',
+  )
+  assert.deepEqual(histories.rows, [
+    { canonical: false, n: '1' },
+    { canonical: true, n: '4' },
+  ])
+  assert.equal(
+    (await db.query('SELECT count(*) n FROM reader.conflict_evidence')).rows[0]
+      .n,
+    '1',
+  )
+  assert.equal(
+    (
+      await db.query(
+        "SELECT count(*) n FROM reader.event_validation WHERE verification='CONFLICT'",
+      )
+    ).rows[0].n,
+    '2',
+  )
+  finalHeight = 2
+  await scan.scan()
+  assert.equal(
+    (
+      await db.query(
+        'SELECT finalized_number FROM reader.scan_cursors WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0].finalized_number,
+    '2',
+  )
+  blocks[2] = hash(23)
+  assert.equal((await scan.scan()).state, 'HALT')
+  assert.equal((await scan.scan()).state, 'HALT')
+  assert.equal(
+    (await db.query('SELECT count(*) n FROM reader.event_occurrences')).rows[0]
+      .n,
+    '5',
+  )
+})

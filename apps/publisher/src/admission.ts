@@ -1,3 +1,4 @@
+import { recordPosition } from '@blobbus/db/positions'
 import type { Pool, PoolClient } from 'pg'
 import { keccak256 } from 'viem'
 import { encodedBatchSize, type Bytes32 } from '@blobbus/protocol'
@@ -130,39 +131,8 @@ async function positions(
 ) {
   const seq = a.e.sequence,
     id = blob(a.id)
-  await c.query(
-    `INSERT INTO publisher.lane_positions(lane_pk,sequence,context_id,first_authentic_event_id) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING`,
-    [lane, seq, ctx, id],
-  )
-  await c.query(
-    'INSERT INTO publisher.position_candidates(lane_pk,sequence,context_id,event_id) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',
-    [lane, seq, ctx, id],
-  )
-  // Deterministic pair ordering makes redelivery idempotent. Each candidate is already authenticated.
-  const conflict = await c.query(
-    `WITH candidates AS (
-    SELECT p.sequence,p.event_id,e.previous_event_id,
-      (SELECT s.id FROM publisher.event_signatures s WHERE s.context_id=e.context_id AND s.event_id=e.event_id AND s.crypto_result='VALID' ORDER BY s.checked_at,s.id LIMIT 1) AS sig
-    FROM publisher.position_candidates p JOIN publisher.event_contents e USING(context_id,event_id)
-    WHERE p.lane_pk=$1 AND p.sequence BETWEEN $2::numeric-1 AND $2::numeric+1
-  ), pairs AS (
-    SELECT x.sequence AS sa,x.event_id AS ea,x.sig AS siga,y.sequence AS sb,y.event_id AS eb,y.sig AS sigb,
-    CASE WHEN x.sequence=y.sequence THEN 'SAME_POSITION' ELSE 'PREDECESSOR_MISMATCH' END AS kind
-    FROM candidates x JOIN candidates y ON
-      (x.sequence=y.sequence AND x.event_id<y.event_id) OR (x.sequence+1=y.sequence AND x.event_id<>y.previous_event_id)
-    WHERE x.event_id=$3 OR y.event_id=$3
-  ), inserted AS (
-    INSERT INTO publisher.conflict_evidence(context_id,lane_pk,sequence,kind,sequence_a,event_a,signature_a_id,sequence_b,event_b,signature_b_id,source_ref)
-    SELECT $4,$1,sb,kind,sa,ea,siga,sb,eb,sigb,'intake' FROM pairs ON CONFLICT DO NOTHING RETURNING id
-  ) SELECT kind,sb FROM pairs ORDER BY sb,kind LIMIT 1`,
-    [lane, seq, id, ctx],
-  )
-  if (!conflict.rowCount) return
-  await c.query(
-    `UPDATE publisher.lane_positions p SET disputed=true WHERE p.lane_pk=$1 AND EXISTS
-    (SELECT 1 FROM publisher.conflict_evidence e WHERE e.lane_pk=p.lane_pk AND e.sequence=p.sequence)`,
-    [lane],
-  )
+  if (!(await recordPosition(c, 'publisher', ctx, lane, seq, id, 'intake')))
+    return
   await c.query(
     "UPDATE publisher.lane_admission_state SET blocked_reason='CONFLICT',revision=revision+1 WHERE lane_pk=$1 AND blocked_reason IS NULL",
     [lane],
@@ -170,13 +140,6 @@ async function positions(
   await c.query(
     "UPDATE publisher.queue_items SET state='BLOCKED',revision=revision+1 WHERE lane_pk=$1 AND state='QUEUED'",
     [lane],
-  )
-  await c.query(
-    `UPDATE publisher.event_validation v SET verification='CONFLICT',
-    reason_codes=array_append(reason_codes,'SEQUENCE_CONFLICT'), revision=revision+1, checked_at=clock_timestamp()
-    WHERE v.context_id=$1 AND v.verification<>'CONFLICT' AND EXISTS
-      (SELECT 1 FROM publisher.conflict_evidence ce WHERE ce.lane_pk=$2 AND (ce.event_a=v.event_id OR ce.event_b=v.event_id))`,
-    [ctx, lane],
   )
   return blockedLane(c, lane, id)
 }

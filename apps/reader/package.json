@@ -1,0 +1,23 @@
+{
+  "name": "@blobbus/reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test:integration": "pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/*.test.mjs"
+  },
+  "dependencies": {
+    "@blobbus/chain": "workspace:*",
+    "@blobbus/config": "workspace:*",
+    "@blobbus/protocol": "workspace:*",
+    "@blobbus/db": "workspace:*",
+    "pg": "8.16.3",
+    "viem": "2.58.8",
+    "zod": "4.1.13"
+  },
+  "devDependencies": {
+    "@types/pg": "8.15.6"
+  }
+}

@@ -123,3 +123,20 @@ export function registryCall(
     blobVersionedHashes: [material.versionedHash] as [Hex],
   })
 }
+
+export function verifyElectraBlob(
+  blob: Uint8Array,
+  commitment: Uint8Array,
+  proof: Uint8Array,
+  expectedHash: string,
+) {
+  if (blob.length !== 131072 || commitment.length !== 48 || proof.length !== 48)
+    throw new Error('INVALID_KZG_LENGTH')
+  const digest = createHash('sha256').update(commitment).digest()
+  digest[0] = 1
+  if (bytesToHex(digest) !== expectedHash)
+    throw new Error('VERSIONED_HASH_MISMATCH')
+  initializeKzg()
+  if (!kzg.verifyBlobKzgProof(blob, commitment, proof))
+    throw new Error('INVALID_BLOB_PROOF')
+}

@@ -83,6 +83,9 @@ const req=JSON.parse(process.argv[1]); await runCore(req.args,req.stop);"""
             )
             if sha(out / file) != expected:
                 raise ValueError("replay differs: " + file)
+        for key, file in (("stop", "stop.json"), ("reviewSha256", "dry-run.json")):
+            if key in result and sha(out / file) != sha(bundle / file):
+                raise ValueError("replayed control evidence differs: " + file)
         projection = Path(temp) / "offers.jsonl"
         with gzip.open(out / "cohort.jsonl.gz", "rb") as src, projection.open(
             "wb"

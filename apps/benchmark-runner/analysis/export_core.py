@@ -55,9 +55,10 @@ def pinned(path, expected, maximum=4 * 1024 * 1024):
 
 def provenance(run, result_sha):
     for name, pin in RELEASES.items():
-        index = json.loads(
-            pinned(ROOT / "infra/evidence" / name / "verification.json", pin)
-        )
+        path = ROOT / "infra/evidence" / name / "verification.json"
+        if not path.exists():
+            continue
+        index = json.loads(pinned(path, pin))
         if name == "benchmark-core":
             if any(
                 r["verified"] and r["resultSha256"] == result_sha
@@ -88,6 +89,8 @@ def provenance(run, result_sha):
         "packages/scheduler",
         "pnpm-lock.yaml",
     ]
+    if shutil.which("git") is None:
+        return commit, "local-replay"
     status = subprocess.run(
         ["git", "status", "--porcelain", "--", *tracked], cwd=ROOT, capture_output=True
     )
@@ -241,6 +244,22 @@ def assemble(run, output, cache):
     members.update(
         {"manifest.json": manifest, "result.json": result_bytes, **reports(m, result)}
     )
+    if "stop" in result:
+        stop = encoded(result["stop"])
+        members["stop.json"] = pinned(run / "stop.json", digest(stop))
+    if "reviewSha256" in result:
+        # The approval binds the compact report without its trailing digest field.
+        with (run / "dry-run.json").open("rb") as src:
+            raw = src.read(131073)
+        require(len(raw) <= 131072, "oversized dry run")
+        review = json.loads(raw)
+        pin = review.pop("reviewSha256")
+        require(
+            pin == result["reviewSha256"] == digest(encoded(review)[:-1]),
+            "review digest mismatch",
+        )
+        require(raw == encoded({**review, "reviewSha256": pin}), "noncanonical dry run")
+        members["dry-run.json"] = raw
     for script in ("bundle_report.py", "bundle_fixture.py", "reproduce_core.py"):
         members["analysis/" + script] = (HERE / script).read_bytes()
     expected = {}

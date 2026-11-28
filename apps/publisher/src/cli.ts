@@ -1,3 +1,4 @@
+import { waitForHttpShutdown } from '@blobbus/config/http-lifecycle'
 import { runArchive } from '@blobbus/archive/worker'
 import { publisherBlob } from './archive.js'
 import pg from 'pg'
@@ -114,18 +115,20 @@ async function main() {
       new ApiKeyAuth(auth),
       Number(env('BB_REQUESTS_PER_SECOND')),
     )
-    app.addHook('onClose', async () => {
-      await Promise.all([db.end(), auth.end()])
-    })
-    const port = z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT'))
-    await app.listen({ host: env('BB_BIND_HOST'), port })
-    for (const signal of ['SIGINT', 'SIGTERM'] as const)
-      process.once(signal, () => {
-        void app.close()
-      })
-  } catch (error) {
+    const port = z.coerce
+      .number()
+      .int()
+      .min(process.send ? 0 : 1)
+      .max(65535)
+      .parse(env('BB_PORT'))
+    try {
+      await app.listen({ host: env('BB_BIND_HOST'), port })
+      await waitForHttpShutdown(app.server, () => app.close())
+    } finally {
+      await app.close()
+    }
+  } finally {
     await Promise.all([db.end(), auth.end()])
-    throw error
   }
 }
 main().catch((error: unknown) => {

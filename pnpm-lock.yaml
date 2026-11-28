@@ -345,6 +345,10 @@ importers:
       zod:
         specifier: 4.1.13
         version: 4.1.13
+    devDependencies:
+      pg:
+        specifier: 8.16.3
+        version: 8.16.3
 
   packages/protocol:
     dependencies:

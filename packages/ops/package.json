@@ -13,5 +13,8 @@
     "@blobbus/protocol": "workspace:*",
     "zod": "4.1.13",
     "@blobbus/db": "workspace:*"
+  },
+  "devDependencies": {
+    "pg": "8.16.3"
   }
 }

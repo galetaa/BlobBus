@@ -151,7 +151,7 @@ async function main() {
       throw new Error('INVALID_COMMAND')
     const origin = env('BB_PUBLIC_ORIGIN'),
       profile = z
-        .enum(['local-demo', 'prod-like', 'course-demo'])
+        .enum(['local-demo', 'local-full', 'prod-like', 'course-demo'])
         .parse(env('BB_PROFILE')),
       host = env('BB_BIND_HOST'),
       local = gatewayTransport(

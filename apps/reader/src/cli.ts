@@ -5,7 +5,7 @@ import { readerArchives } from './archive.js'
 import pg from 'pg'
 import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod'
-import { once } from 'node:events'
+import { waitForHttpShutdown } from '@blobbus/config/http-lifecycle'
 import { parseExactJson } from '@blobbus/config'
 import { deliveryServer } from './delivery-api.js'
 import { createSubscription } from './subscriptions.js'
@@ -87,20 +87,18 @@ async function run() {
         await qualifiedSources(manifest, env).checkDeployment()
       })
       const app = deliveryServer(pool, auth, ctx, manifest.appId, ready)
-      const stop = () => {
-        void app.close()
-      }
       try {
         await app.listen({
           host: env('BB_BIND_HOST'),
-          port: z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT')),
+          port: z.coerce
+            .number()
+            .int()
+            .min(process.send ? 0 : 1)
+            .max(65535)
+            .parse(env('BB_PORT')),
         })
-        process.once('SIGTERM', stop)
-        process.once('SIGINT', stop)
-        await once(app.server, 'close')
+        await waitForHttpShutdown(app.server, () => app.close())
       } finally {
-        process.removeListener('SIGTERM', stop)
-        process.removeListener('SIGINT', stop)
         await app.close()
         await auth.end()
       }
@@ -152,14 +150,17 @@ async function run() {
       },
       process.env,
     )
-    let stopping = false
+    let notified = false
+    let stopping = process.env.BB_SUPERVISED === '1' && !process.connected
     const stop = () => {
       stopping = true
     }
+    process.once('disconnect', stop)
     process.once('SIGTERM', stop)
     process.once('SIGINT', stop)
     try {
       do {
+        if (stopping) break
         try {
           await source.checkDeployment()
           const scan = await scanner.scan()
@@ -179,6 +180,12 @@ async function run() {
           )
           const projection = await projectNext(pool, ctx)
           const checkpointChanges = await evaluateCheckpoints(pool, ctx)
+          if (!notified && process.send && process.connected) {
+            notified = true
+            process.send({ state: 'RUNNING' }, (error: Error | null) => {
+              if (error) stop()
+            })
+          }
           console.log(
             JSON.stringify({
               scan,
@@ -200,6 +207,7 @@ async function run() {
       } while (action === 'worker' && !stopping)
     } finally {
       archives.close()
+      process.removeListener('disconnect', stop)
       process.removeListener('SIGINT', stop)
       process.removeListener('SIGTERM', stop)
     }

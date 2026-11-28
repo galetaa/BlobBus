@@ -11,6 +11,19 @@ import {
 import { qualifiedSources } from '@blobbus/chain/sources'
 import { Failure, type Loaded } from './profile.ts'
 
+export function chainEnvironment(
+  chain: Exclude<Loaded['config']['chain'], { mode: 'fixture' }>,
+  directory: string,
+  sourceId: string,
+): Record<string, string> {
+  return {
+    BB_DEPLOYMENT_MANIFEST_FILE: resolve(directory, chain.deployment),
+    BB_DEPLOYMENT_MANIFEST_SHA256: chain.sha256,
+    BB_EL_URL_FILE: resolve(directory, chain.executionUrlFile),
+    BB_CL_URL_FILE: resolve(directory, chain.beaconUrlFile),
+    BB_RPC_SOURCE_ID: sourceId,
+  }
+}
 export async function validateProfile({ config, directory }: Loaded) {
   const { application, chain } = config
   let manifest
@@ -34,15 +47,10 @@ export async function validateProfile({ config, directory }: Loaded) {
       throw new Failure(4, 'ADMISSION_FILE_UNAVAILABLE')
     throw new Failure(2, 'ADMISSION_POLICY_INVALID')
   }
+  let firstScanBlock: string | null = null
   let deploymentSha256: string | null = null
   if (chain.mode !== 'fixture') {
-    const env: Record<string, string> = {
-      BB_DEPLOYMENT_MANIFEST_FILE: resolve(directory, chain.deployment),
-      BB_DEPLOYMENT_MANIFEST_SHA256: chain.sha256,
-      BB_EL_URL_FILE: resolve(directory, chain.executionUrlFile),
-      BB_CL_URL_FILE: resolve(directory, chain.beaconUrlFile),
-      BB_RPC_SOURCE_ID: 'preflight',
-    }
+    const env = chainEnvironment(chain, directory, 'preflight')
     let sources
     try {
       sources = qualifiedSources(manifest, (key) => {
@@ -66,6 +74,7 @@ export async function validateProfile({ config, directory }: Loaded) {
         throw new Failure(6, 'CHAIN_VERIFICATION_FAILED')
       throw new Failure(4, 'CHAIN_SOURCE_UNAVAILABLE')
     }
+    firstScanBlock = sources.firstScanBlock
     deploymentSha256 = chain.sha256
   }
   const effective = {
@@ -88,5 +97,5 @@ export async function validateProfile({ config, directory }: Loaded) {
   const sha256 = createHash('sha256')
     .update(JSON.stringify(effective))
     .digest('hex')
-  return { status: 0 as const, data: { effective, sha256 } }
+  return { status: 0 as const, firstScanBlock, data: { effective, sha256 } }
 }

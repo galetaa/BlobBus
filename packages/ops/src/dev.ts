@@ -1,10 +1,12 @@
-import { execFile, fork, type ChildProcess } from 'node:child_process'
+import { execFile } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { link, lstat, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
 import { gatewayTransport } from '@blobbus/config/gateway'
+import { LocalProcesses } from './local-processes.ts'
+import { startChainServices } from './local-chain.ts'
 import { validateProfile } from './configuration.ts'
 import { Failure, root, run, type Loaded } from './profile.ts'
 import { storage, verifyRoleFile } from './storage.ts'
@@ -14,11 +16,6 @@ const producer = resolve(root, 'apps/demo-producer/dist/cli.js')
 const dashboard = resolve(root, 'apps/dashboard/dist/cli.js')
 const action = process.argv.splice(2, 1)[0]
 const host = '127.0.0.1'
-const startup = z.strictObject({
-  state: z.literal('LISTENING'),
-  port: z.number().int().min(1).max(65535),
-})
-
 async function serviceKey(directory: string, name: string) {
   const file = join(directory, name)
   try {
@@ -52,51 +49,10 @@ async function serviceKey(directory: string, name: string) {
   return file
 }
 
-function service(
-  file: string,
-  args: string[],
-  env: NodeJS.ProcessEnv,
-  name: string,
-) {
-  const child = fork(file, args, {
-    env: { ...env, BB_SUPERVISED: '1' },
-    cwd: root,
-    execArgv: [],
-    stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
-  })
-  const ended = new Promise<void>((accept) => {
-    child.once('error', () => accept())
-    child.once('exit', () => accept())
-  })
-  let timer: NodeJS.Timeout
-  const ready = new Promise<number>((accept, reject) => {
-    timer = setTimeout(
-      () => reject(new Failure(4, name + '_START_TIMEOUT')),
-      60000,
-    )
-    child.once('message', (message) => {
-      const parsed = startup.safeParse(message)
-      if (parsed.success) accept(parsed.data.port)
-      else reject(new Failure(6, name + '_INVALID_STARTUP_RESPONSE'))
-    })
-    void ended.then(() => reject(new Failure(4, name + '_EXITED')))
-  }).finally(() => clearTimeout(timer))
-  return { child, ended, ready, name }
-}
-async function stopChild(child: ChildProcess, ended: Promise<void>) {
-  if (child.exitCode !== null || child.signalCode !== null) return
-  child.kill('SIGTERM')
-  const timer = setTimeout(() => child.kill('SIGKILL'), 10000)
-  try {
-    await ended
-  } finally {
-    clearTimeout(timer)
-  }
-}
 async function launch(loaded: Loaded) {
   const { config, directory } = loaded
-  if (config.profile !== 'local-demo')
-    throw new Failure(2, 'LOCAL_DEMO_PROFILE_REQUIRED')
+  if (!['local-demo', 'local-full'].includes(config.profile))
+    throw new Failure(2, 'LOCAL_PROFILE_REQUIRED')
   const checked = await validateProfile(loaded)
   const state = storage(config.profile)
   const control = await verifyRoleFile(state, 'control')
@@ -174,8 +130,10 @@ async function launch(loaded: Loaded) {
       optional[key] = key.endsWith('_FILE') ? resolve(value) : value
   }
   if (
-    Boolean(optional.BB_READER_ORIGIN) !==
-    Boolean(optional.BB_READER_API_KEY_FILE)
+    (optional.BB_READER_ORIGIN && !optional.BB_READER_API_KEY_FILE) ||
+    (config.chain.mode === 'fixture' &&
+      optional.BB_READER_API_KEY_FILE &&
+      !optional.BB_READER_ORIGIN)
   )
     throw new Failure(2, 'READER_ORIGIN_AND_KEY_REQUIRED')
   const jobs = await verifyRoleFile(state, 'job_auth')
@@ -194,20 +152,19 @@ async function launch(loaded: Loaded) {
     env: common,
     timeout: 30000,
   })
-  const children: ReturnType<typeof service>[] = []
-  const controller = new AbortController()
-  const stop = () => controller.abort()
-  const stopped = new Promise<never>((_, reject) =>
-    controller.signal.addEventListener(
-      'abort',
-      () => reject(new Failure(5, 'STOP_REQUESTED')),
-      { once: true },
-    ),
-  )
-  process.once('SIGINT', stop)
-  process.once('SIGTERM', stop)
+  const services = new LocalProcesses()
   try {
-    const drafts = service(
+    const chain = await startChainServices(
+      loaded,
+      state,
+      common,
+      services,
+      checked.firstScanBlock,
+    )
+    if (chain && optional.BB_READER_API_KEY_FILE && !optional.BB_READER_ORIGIN)
+      optional.BB_READER_ORIGIN = chain.readerOrigin
+    const jobOrigin = await services.http(
+      'demo-producer',
       producer,
       [
         'serve',
@@ -223,49 +180,34 @@ async function launch(loaded: Loaded) {
         '64',
       ],
       producerEnv,
-      'PRODUCER',
     )
-    children.push(drafts)
-    const port = await Promise.race([drafts.ready, stopped])
-    const bff = service(
-      dashboard,
-      ['serve-ui'],
-      {
-        ...gateway,
-        ...optional,
-        BB_PROFILE: config.profile,
-        BB_PORT: String(config.gatewayPort),
-        BB_PUBLIC_ORIGIN: origin,
-        BB_ALLOW_LOCAL_HTTP: httpFlag,
-        BB_DEPLOYMENT_NAME:
-          config.chain.mode === 'fixture'
-            ? 'Локальный стенд · данные fixture'
-            : 'Локальный стенд · Electra',
-        BB_JOB_ORIGIN: 'http://' + host + ':' + port,
-        BB_JOB_SERVICE_KEY_FILE: serviceFile,
-        BB_CONTROL_DIGEST_KEY_FILE: receiptKey,
-      },
-      'DASHBOARD',
-    )
-    children.push(bff)
-    const exit = drafts.ended.then(() => {
-      throw new Failure(4, 'PRODUCER_EXITED')
+    await services.http('dashboard', dashboard, ['serve-ui'], {
+      ...gateway,
+      ...optional,
+      BB_PROFILE: config.profile,
+      BB_PORT: String(config.gatewayPort),
+      BB_PUBLIC_ORIGIN: origin,
+      BB_ALLOW_LOCAL_HTTP: httpFlag,
+      BB_DEPLOYMENT_NAME:
+        config.chain.mode === 'fixture'
+          ? 'Локальный стенд · данные fixture'
+          : 'Локальный стенд · Electra',
+      BB_JOB_ORIGIN: jobOrigin,
+      BB_JOB_SERVICE_KEY_FILE: serviceFile,
+      BB_CONTROL_DIGEST_KEY_FILE: receiptKey,
     })
-    await Promise.race([bff.ready, exit, stopped])
-    const health = await Promise.race([
+    const health = await services.wait(
       fetch('http://' + host + ':' + config.gatewayPort + '/health/ready', {
         redirect: 'error',
         signal: AbortSignal.timeout(6500),
       }),
-      exit,
-      stopped,
-    ])
-    const state = await health.json()
+    )
+    const report = await health.json()
     if (
       health.status !== 200 ||
       !z
         .object({ role: z.literal('dashboard'), state: z.literal('READY') })
-        .safeParse(state).success
+        .safeParse(report).success
     )
       throw new Failure(4, 'DASHBOARD_UNREADY')
     process.stdout.write(
@@ -275,24 +217,17 @@ async function launch(loaded: Loaded) {
         profile: config.profile,
         origin,
         chainMode: config.chain.mode,
-        services: ['demo-producer', 'dashboard'],
+        services: services.names,
+        ...chain,
         configSha256: checked.data.sha256,
       }) + '\n',
     )
-    await Promise.race([
-      stopped,
-      exit,
-      bff.ended.then(() => {
-        throw new Failure(4, 'DASHBOARD_EXITED')
-      }),
-    ])
+    await services.untilStopped()
   } catch (error) {
-    if (!controller.signal.aborted) throw error
+    if (!(error instanceof Failure && error.message === 'STOP_REQUESTED'))
+      throw error
   } finally {
-    for (const entry of children.reverse())
-      await stopChild(entry.child, entry.ended)
-    process.off('SIGINT', stop)
-    process.off('SIGTERM', stop)
+    await services.close()
   }
   return { status: 0 as const, data: { stopped: true } }
 }

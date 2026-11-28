@@ -2,3 +2,5 @@ packages:
   - 'packages/*'
   - 'apps/*'
   - 'contracts'
+onlyBuiltDependencies:
+  - c-kzg

@@ -1,0 +1,131 @@
+import { numberToHex, type Hex } from 'viem'
+import { address, bytes32, uint256, type Address } from '@blobbus/protocol'
+import { priceTransports, type Funds, type GasEstimate } from './cost.js'
+import {
+  registryCall,
+  type ElectraSidecar,
+  type RegistryBatch,
+} from './registry.js'
+import { z } from 'zod'
+
+const quantity = z
+  .string()
+  .regex(/^0x(?:0|[1-9a-f][0-9a-f]{0,63})$/)
+  .transform((v) => BigInt(v))
+const header = z.object({
+  number: quantity,
+  hash: z.string().transform(bytes32),
+  gasLimit: quantity,
+  baseFeePerGas: quantity,
+})
+export type CallRpc = (method: string, params: unknown[]) => Promise<unknown>
+export interface EstimationPolicy {
+  readonly maxFeePerGas: bigint
+  readonly maxPriorityFeePerGas: bigint
+  readonly maxFeePerBlobGas: bigint
+  readonly maxGasLimit: bigint
+  readonly gasMarginBps: bigint
+}
+export async function estimateRegistryBatch(
+  rpc: CallRpc,
+  batch: RegistryBatch,
+  material: ElectraSidecar,
+  payer: Address,
+  policy: EstimationPolicy,
+  budget: Omit<Funds, 'balance'>,
+) {
+  for (const value of Object.values(policy)) uint256(value.toString())
+  if (
+    policy.gasMarginBps < 10000n ||
+    policy.maxPriorityFeePerGas > policy.maxFeePerGas
+  )
+    throw new RangeError('INVALID_FEE_POLICY')
+  if (quantity.parse(await rpc('eth_chainId', [])) !== batch.chainId)
+    throw new Error('DOMAIN_MISMATCH')
+  const head = header.parse(
+    await rpc('eth_getBlockByNumber', ['latest', false]),
+  )
+  const block = numberToHex(head.number)
+  const at = { blockHash: head.hash, requireCanonical: true }
+  const simulate = async (
+    type: 'CALLDATA' | 'BLOB',
+  ): Promise<GasEstimate | null> => {
+    const call = registryCall(batch, type, material)
+    const tx = {
+      from: address(payer),
+      to: call.to,
+      value: '0x0',
+      data: call.data,
+      ...(call.type === 'eip4844'
+        ? {
+            type: '0x3',
+            blobVersionedHashes: call.blobVersionedHashes,
+            maxFeePerBlobGas: numberToHex(policy.maxFeePerBlobGas),
+          }
+        : { type: '0x2' }),
+    }
+    let raw: unknown
+    try {
+      raw = await rpc('eth_estimateGas', [tx, at])
+    } catch (error) {
+      if (error instanceof EstimateRejected) return null
+      throw error
+    }
+    const gasEstimate = quantity.parse(raw)
+    return {
+      gasEstimate,
+      gasLimit: (gasEstimate * policy.gasMarginBps + 9999n) / 10000n,
+    }
+  }
+  const [calldata, blob, balanceRaw, historyRaw] = await Promise.all([
+    simulate('CALLDATA'),
+    simulate('BLOB'),
+    rpc('eth_getBalance', [payer, at]),
+    rpc('eth_feeHistory', ['0x1', block, []]),
+  ])
+  const history = z
+    .object({
+      oldestBlock: quantity,
+      baseFeePerBlobGas: z.tuple([quantity, quantity]),
+    })
+    .parse(historyRaw)
+  if (history.oldestBlock !== head.number)
+    throw new Error('FEE_HISTORY_MISMATCH')
+  if (!(await quoteIsFresh(rpc, head))) throw new Error('STALE_QUOTE')
+  const quote = {
+    executionPrice: head.baseFeePerGas + policy.maxPriorityFeePerGas,
+    maxFeePerGas: policy.maxFeePerGas,
+    blobBaseFee: history.baseFeePerBlobGas[0],
+    maxFeePerBlobGas: policy.maxFeePerBlobGas,
+    blobGasPerBlob: 131072n,
+    networkGasCap:
+      head.gasLimit < policy.maxGasLimit ? head.gasLimit : policy.maxGasLimit,
+  }
+  const balance = quantity.parse(balanceRaw)
+  return {
+    head,
+    batchHash: batch.hash,
+    calldata,
+    blob,
+    balance,
+    quote,
+    prices: priceTransports(quote, { ...budget, balance }, calldata, blob),
+  }
+}
+export class EstimateRejected extends Error {}
+export async function quoteIsFresh(
+  rpc: CallRpc,
+  source: { number: bigint; hash: Hex },
+) {
+  const [current, canonical] = await Promise.all([
+    rpc('eth_blockNumber', []),
+    rpc('eth_getBlockByNumber', [numberToHex(source.number), false]),
+  ])
+  const height = quantity.parse(current)
+  return (
+    height >= source.number &&
+    height <= source.number + 2n &&
+    canonical !== null &&
+    header.parse(canonical).hash === source.hash
+  )
+}

@@ -17,6 +17,7 @@ import {
   hashEvent,
   hashPayload,
   schemaIdFromExactBytes,
+  type VerifiedRecord,
 } from '@blobbus/protocol'
 import {
   offered,
@@ -47,6 +48,7 @@ export async function* cohort(
   horizonMs = 1920000,
   options: {
     scenarioId?: string
+    onVerifiedPreload?: (event: VerifiedRecord) => void
     boundary?: BoundaryScenario
     adversarial?: AdversarialScenario
   } = {},
@@ -198,6 +200,7 @@ export async function* cohort(
     if (!checked.valid || checked.event.eventId !== id)
       throw Error('GENERATED_EVENT_VERIFICATION_FAILED')
     if (options.boundary) {
+      options.onVerifiedPreload?.(checked.event)
       tips.set(grant.streamId, { sequence: fields.sequence, id })
       yield track({
         kind: 'preloaded' as const,

@@ -11,6 +11,15 @@ async function main() {
   if (
     args.length === 2 &&
     args[0] === 'report' &&
+    args[1] === 'saturated-fairness'
+  ) {
+    const { saturatedFairness } = await import('./saturated-fairness.js')
+    console.log(JSON.stringify(await saturatedFairness()))
+    return
+  }
+  if (
+    args.length === 2 &&
+    args[0] === 'report' &&
     args[1] === 'paid-receipts'
   ) {
     const { paidFixture } = await import('./paid-fixture.js')

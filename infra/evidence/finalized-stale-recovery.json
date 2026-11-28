@@ -1,0 +1,408 @@
+{
+  "requirements": [
+    "REQ-REL-015",
+    "REQ-OPS-039",
+    "REQ-NFR-004"
+  ],
+  "acceptance": [
+    "T-DATA-006",
+    "T-REL-015"
+  ],
+  "backlog": [
+    "BB-056"
+  ],
+  "launchCommit": "c39808de14c2d8a50bc2bf17ff88eaafe1b1eb11",
+  "recoveryCommit": "dd01a7267ccbcc6735979039e881e16a1217c9da",
+  "provenance": "The clean clone started the private Electra deployment at launchCommit. Before restoring the old database the checkout advanced to recoveryCommit and rebuilt publisher. The loaded launcher and drill were identical in both commits.",
+  "command": "BB_TEST_DR_FINALIZED=1 pnpm test:dr:electra",
+  "checks": [
+    {
+      "command": "pnpm install --frozen-lockfile --offline",
+      "exit": 0,
+      "elapsedMs": 2816
+    },
+    {
+      "command": "pnpm --dir infra/m0 install --frozen-lockfile --offline",
+      "exit": 0,
+      "elapsedMs": 684
+    },
+    {
+      "command": "pnpm build",
+      "exit": 0,
+      "elapsedMs": 25901
+    },
+    {
+      "command": "BB_TEST_DR_FINALIZED=1 pnpm test:dr:electra",
+      "exit": 0,
+      "elapsedMs": 836951
+    },
+    {
+      "command": "pnpm lint",
+      "exit": 0,
+      "elapsedMs": 3146
+    },
+    {
+      "command": "pnpm typecheck",
+      "exit": 0,
+      "elapsedMs": 6187
+    },
+    {
+      "command": "pnpm test:integration",
+      "exit": 0,
+      "elapsedMs": 17868
+    }
+  ],
+  "lockfileSha256": "15d16b9210d2ff5df04f1a00098f1f25be21ab327eb90ba26cfca1f328f94a2b",
+  "qualification": {
+    "profile": "local-full",
+    "mode": "local-electra",
+    "chainId": "4311928",
+    "genesisHash": "0x974560bb54efb95bc1f9d197cae6ea8aa11bb956af88cd0dccde9cbc64e4bf39",
+    "registry": "0xfa5fb956c05925cedd82cf1589bc86fe94994533",
+    "deploymentTx": "0xbbd22de52af0e49273a2767b4839569c5a04c9ace7780792f68e622bc92c79c3",
+    "deploymentBlock": "2",
+    "deploymentBlockHash": "0x6f3c759a67477955c1965f56693fd27668e43e661fec7ab2ecba4e48e0f9b7b6",
+    "runtimeBytecodeHash": "0xe0b8623d1108bc75d4b6da909237159c7986ab55cf3c0dae82bf0cb93fe054d6",
+    "deploymentSha256": "31083974c8dd3e4dfaefa8731c612a59ffca70ffc14020c870dfd639ee5330f7",
+    "applicationSha256": "8fb6e6c6bfc66b134feb228e54030ed8b281ccf9e9104a8884da3024c4f1a432",
+    "configSha256": "88de5d86a9c74492084d8981c111ce66426c5bc815bf65808ff275a197c85139",
+    "verifiedExit": 0,
+    "changedRuntimeExit": 6,
+    "changedRuntimeCode": "CHAIN_VERIFICATION_FAILED"
+  },
+  "eventId": "0x3ebecefd5cb160851e6a89370141b7694e1deeebb7107b655ab26fddb888312a",
+  "originalOccurrence": {
+    "publicationId": "76d95cb5-d113-419c-a80f-cb8159d355c0",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0x0c3899d1de2523cbfe6fd3be02541da8742da545f677a1053f869f80f47571bf",
+    "blockHash": "0x1f083b1ca19db626f47b4466cffe86f0f0589498ce6295a84df73f2eae94f836",
+    "blockNumber": "10",
+    "logIndex": 0,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "publisher": "0xdcbeb6e6ac81f123a829e944f9694c648c43ec34",
+    "observedAt": "2026-11-28T12:34:43.004Z",
+    "finalizedAt": "2026-11-28T12:46:30.695Z",
+    "finalityAnchor": {
+      "blockHash": "0x4a6f28a04a80af572f1abb9977bbd4a01e0a588ead5c855af2939496b0f736f1",
+      "blockNumber": "64",
+      "sourceId": "local-electra"
+    }
+  },
+  "originalSettlement": {
+    "eventId": "0x3ebecefd5cb160851e6a89370141b7694e1deeebb7107b655ab26fddb888312a",
+    "transactionHash": "0x0c3899d1de2523cbfe6fd3be02541da8742da545f677a1053f869f80f47571bf",
+    "state": "SETTLED",
+    "resolution": "FINAL_SUCCESS",
+    "budgetWei": "10000000000000000",
+    "reservedWei": "0",
+    "executionWei": "33041459341350",
+    "blobWei": "131072",
+    "finalizedWei": "33041459472422"
+  },
+  "originalConsumer": {
+    "eventId": "0x3ebecefd5cb160851e6a89370141b7694e1deeebb7107b655ab26fddb888312a",
+    "localCommitId": "98adc2d1-baac-4376-8e3e-d578c6a8f8e9",
+    "localCursor": "1",
+    "jobState": "CREATED",
+    "ackState": "ACKNOWLEDGED",
+    "remoteCursor": "1"
+  },
+  "recovery": {
+    "reader": {
+      "consumerRedelivery": {
+        "backupManifestSha256": "a3ee756f964d61903bb9d4c37f22d1f187b584c13c692250fcd8477f84c4910e",
+        "cutoff": "2026-11-28T12:46:42.873Z",
+        "subscriptionId": "4ff5da82-b1b0-404c-bf9e-1685bcf30293",
+        "eventId": "0x3ebecefd5cb160851e6a89370141b7694e1deeebb7107b655ab26fddb888312a",
+        "originalDeliveryId": "322c65f3-3050-4037-881c-e40dd91f0acd",
+        "recoveredDeliveryId": "226e7602-8bfa-4220-8cc9-58035cb5db13",
+        "localCommitId": "98adc2d1-baac-4376-8e3e-d578c6a8f8e9",
+        "jobState": "CREATED",
+        "localCursor": "1",
+        "cursorRevision": 1,
+        "remoteCursor": "1",
+        "first": {
+          "received": 1,
+          "applied": 0,
+          "duplicates": 1,
+          "rejected": 0,
+          "recovered": {
+            "acknowledged": 0,
+            "stale": 0,
+            "pending": 0
+          },
+          "sent": {
+            "acknowledged": 1,
+            "stale": 0,
+            "pending": 0
+          }
+        },
+        "second": {
+          "received": 0,
+          "applied": 0,
+          "duplicates": 0,
+          "rejected": 0,
+          "recovered": {
+            "acknowledged": 0,
+            "stale": 0,
+            "pending": 0
+          },
+          "sent": {
+            "acknowledged": 0,
+            "stale": 0,
+            "pending": 0
+          }
+        }
+      },
+      "scanBefore": "7",
+      "scanAfter": "39",
+      "occurrence": {
+        "eventId": "0x3ebecefd5cb160851e6a89370141b7694e1deeebb7107b655ab26fddb888312a",
+        "transactionHash": "0x0c3899d1de2523cbfe6fd3be02541da8742da545f677a1053f869f80f47571bf",
+        "blockHash": "0x1f083b1ca19db626f47b4466cffe86f0f0589498ce6295a84df73f2eae94f836",
+        "blockNumber": "10",
+        "canonical": true,
+        "finalized": true,
+        "availability": "AVAILABLE",
+        "structure": "VALID",
+        "authorized": true,
+        "signature": "VALID",
+        "versionedHash": "0x01471ac2818b7083ebab02f7cd68cd1becce6197731abe5fbb1b718f470d715b",
+        "payloadHash": "0xcd1dfd80a1564877293c1fa251818a31ded878c57a54f6eefb792afbb49de966"
+      }
+    },
+    "budgetAudit": {
+      "chainId": "4311928",
+      "registry": "0xfa5fb956c05925cedd82cf1589bc86fe94994533",
+      "payer": "0xdcbeb6e6ac81f123a829e944f9694c648c43ec34",
+      "accountId": "fb6836d5-e979-4af0-9fc3-01fe47b2448f",
+      "contextId": "c70167c1-1327-43ec-bb27-41397490a0c1",
+      "anchorNumber": "64",
+      "anchorHash": "0x4a6f28a04a80af572f1abb9977bbd4a01e0a588ead5c855af2939496b0f736f1",
+      "finalizedNonce": "1",
+      "initialNonce": "0",
+      "restoredNextNonce": "0",
+      "pausedReason": "UNEXPECTED_NONCE_CONSUMED",
+      "fromNonce": "0",
+      "nextPageNonce": null,
+      "entries": [
+        {
+          "nonce": "0",
+          "transactionHash": "0x0c3899d1de2523cbfe6fd3be02541da8742da545f677a1053f869f80f47571bf",
+          "blockNumber": "10",
+          "blockHash": "0x1f083b1ca19db626f47b4466cffe86f0f0589498ce6295a84df73f2eae94f836",
+          "transactionIndex": "0",
+          "payer": "0xdcbeb6e6ac81f123a829e944f9694c648c43ec34",
+          "destination": "0xfa5fb956c05925cedd82cf1589bc86fe94994533",
+          "inputKeccak256": "0x5dbd582c5fe91406858a5f498f62ee64aa7dfccde786079aceaa574adc9a3ec9",
+          "inputBytes": 164,
+          "blobVersionedHashes": [
+            "0x01471ac2818b7083ebab02f7cd68cd1becce6197731abe5fbb1b718f470d715b"
+          ],
+          "receiptStatus": "SUCCESS",
+          "actualWei": "33041459472422",
+          "status": "UNKNOWN_TRANSACTION",
+          "signedContextId": null
+        }
+      ],
+      "pagePaidWei": "33041459472422",
+      "pageUnattributedWei": "33041459472422",
+      "pageMatchedContextWei": "0",
+      "budget": {
+        "revision": "1",
+        "capWei": "10000000000000000",
+        "finalizedWei": "0",
+        "reservedWei": "0",
+        "ledgerFinalizedWei": "0",
+        "ledgerReservedWei": "0",
+        "countersMatch": true
+      },
+      "history": {
+        "finalReceiptOutsideNonceRange": false,
+        "debitWithoutFinalReceipt": false,
+        "localFinalityAheadOfSource": false
+      },
+      "needsReview": true,
+      "sourceId": "isolated-stale-backup",
+      "genesisHash": "0x974560bb54efb95bc1f9d197cae6ea8aa11bb956af88cd0dccde9cbc64e4bf39"
+    },
+    "originalBudgetAudit": {
+      "chainId": "4311928",
+      "registry": "0xfa5fb956c05925cedd82cf1589bc86fe94994533",
+      "payer": "0xdcbeb6e6ac81f123a829e944f9694c648c43ec34",
+      "accountId": "fb6836d5-e979-4af0-9fc3-01fe47b2448f",
+      "contextId": "c70167c1-1327-43ec-bb27-41397490a0c1",
+      "anchorNumber": "64",
+      "anchorHash": "0x4a6f28a04a80af572f1abb9977bbd4a01e0a588ead5c855af2939496b0f736f1",
+      "finalizedNonce": "1",
+      "initialNonce": "0",
+      "restoredNextNonce": "1",
+      "pausedReason": null,
+      "fromNonce": "0",
+      "nextPageNonce": null,
+      "entries": [
+        {
+          "nonce": "0",
+          "transactionHash": "0x0c3899d1de2523cbfe6fd3be02541da8742da545f677a1053f869f80f47571bf",
+          "blockNumber": "10",
+          "blockHash": "0x1f083b1ca19db626f47b4466cffe86f0f0589498ce6295a84df73f2eae94f836",
+          "transactionIndex": "0",
+          "payer": "0xdcbeb6e6ac81f123a829e944f9694c648c43ec34",
+          "destination": "0xfa5fb956c05925cedd82cf1589bc86fe94994533",
+          "inputKeccak256": "0x5dbd582c5fe91406858a5f498f62ee64aa7dfccde786079aceaa574adc9a3ec9",
+          "inputBytes": 164,
+          "blobVersionedHashes": [
+            "0x01471ac2818b7083ebab02f7cd68cd1becce6197731abe5fbb1b718f470d715b"
+          ],
+          "receiptStatus": "SUCCESS",
+          "actualWei": "33041459472422",
+          "status": "MATCHED",
+          "signedContextId": "c70167c1-1327-43ec-bb27-41397490a0c1"
+        }
+      ],
+      "pagePaidWei": "33041459472422",
+      "pageUnattributedWei": "0",
+      "pageMatchedContextWei": "33041459472422",
+      "budget": {
+        "revision": "3",
+        "capWei": "10000000000000000",
+        "finalizedWei": "33041459472422",
+        "reservedWei": "0",
+        "ledgerFinalizedWei": "33041459472422",
+        "ledgerReservedWei": "0",
+        "countersMatch": true
+      },
+      "history": {
+        "finalReceiptOutsideNonceRange": false,
+        "debitWithoutFinalReceipt": false,
+        "localFinalityAheadOfSource": false
+      },
+      "needsReview": false,
+      "sourceId": "isolated-stale-backup",
+      "genesisHash": "0x974560bb54efb95bc1f9d197cae6ea8aa11bb956af88cd0dccde9cbc64e4bf39"
+    },
+    "completeAudit": {
+      "kind": "END",
+      "pages": "1",
+      "entries": "1",
+      "pagesSha256": "0362ec440226dd724c6b0538d306c94bea8c09e081b0487fb6af03d1fefa4baa",
+      "chainId": "4311928",
+      "registry": "0xfa5fb956c05925cedd82cf1589bc86fe94994533",
+      "accountId": "fb6836d5-e979-4af0-9fc3-01fe47b2448f",
+      "contextId": "c70167c1-1327-43ec-bb27-41397490a0c1",
+      "payer": "0xdcbeb6e6ac81f123a829e944f9694c648c43ec34",
+      "initialNonce": "0",
+      "finalizedNonce": "1",
+      "anchorHash": "0x4a6f28a04a80af572f1abb9977bbd4a01e0a588ead5c855af2939496b0f736f1",
+      "anchorNumber": "64",
+      "pausedReason": "UNEXPECTED_NONCE_CONSUMED",
+      "paidWei": "33041459472422",
+      "unattributedWei": "33041459472422",
+      "matchedContextWei": "0",
+      "budget": {
+        "revision": "1",
+        "capWei": "10000000000000000",
+        "finalizedWei": "0",
+        "reservedWei": "0",
+        "ledgerFinalizedWei": "0",
+        "ledgerReservedWei": "0",
+        "countersMatch": true
+      },
+      "history": {
+        "finalReceiptOutsideNonceRange": false,
+        "debitWithoutFinalReceipt": false,
+        "localFinalityAheadOfSource": false
+      },
+      "needsReview": true,
+      "sourceId": "isolated-stale-backup",
+      "genesisHash": "0x974560bb54efb95bc1f9d197cae6ea8aa11bb956af88cd0dccde9cbc64e4bf39"
+    },
+    "backupManifestSha256": "42be21549298291f57bfa554448827da221147fc6be36b6a1546827f374b4a7b",
+    "cutoff": "2026-11-28T12:34:30.033Z",
+    "incidentAt": "2026-11-28T12:46:37.896Z",
+    "recoveryPointAgeMs": 727863,
+    "restoreAndInvestigateMs": 7501,
+    "local": {
+      "next_nonce": "0",
+      "paused_reason": "UNEXPECTED_NONCE_CONSUMED",
+      "evidence_rows": "1",
+      "attempts": "0",
+      "ledger_entries": "0"
+    },
+    "report": {
+      "chainId": "4311928",
+      "registry": "0xfa5fb956c05925cedd82cf1589bc86fe94994533",
+      "payer": "0xdcbeb6e6ac81f123a829e944f9694c648c43ec34",
+      "accountId": "fb6836d5-e979-4af0-9fc3-01fe47b2448f",
+      "contextId": "c70167c1-1327-43ec-bb27-41397490a0c1",
+      "restoredNextNonce": "0",
+      "minedNonce": "1",
+      "observedBlock": "129",
+      "observedBlockHash": "0x40064575be5dfe7e0565acfb23e4c1aa8d3eae5df9bd90a756cc088e5397c652",
+      "pausedReason": "UNEXPECTED_NONCE_CONSUMED",
+      "state": "UNEXPECTED_NONCE_CONSUMED",
+      "evidence": {
+        "nonce": "0",
+        "transactionHash": "0x0c3899d1de2523cbfe6fd3be02541da8742da545f677a1053f869f80f47571bf",
+        "blockNumber": "10",
+        "blockHash": "0x1f083b1ca19db626f47b4466cffe86f0f0589498ce6295a84df73f2eae94f836",
+        "transactionIndex": "0",
+        "payer": "0xdcbeb6e6ac81f123a829e944f9694c648c43ec34",
+        "destination": "0xfa5fb956c05925cedd82cf1589bc86fe94994533",
+        "inputKeccak256": "0x5dbd582c5fe91406858a5f498f62ee64aa7dfccde786079aceaa574adc9a3ec9",
+        "inputBytes": 164,
+        "blobVersionedHashes": [
+          "0x01471ac2818b7083ebab02f7cd68cd1becce6197731abe5fbb1b718f470d715b"
+        ],
+        "receiptStatus": "SUCCESS",
+        "actualWei": "33041459472422"
+      },
+      "record": {
+        "recordedAt": "2026-11-28T12:46:40.034Z",
+        "firstSourceId": "isolated-stale-backup",
+        "pausedReason": "UNEXPECTED_NONCE_CONSUMED"
+      },
+      "genesisHash": "0x974560bb54efb95bc1f9d197cae6ea8aa11bb956af88cd0dccde9cbc64e4bf39",
+      "sourceId": "isolated-stale-backup"
+    }
+  },
+  "realPrunedIntermediateState": {
+    "genesisHash": "0xb7b8a96047f7b8c74457591e9f9cec87a59930ab9a0c39970b9cee990af7a35f",
+    "registry": "0x331b8BD105dD5ECf29a3252E43d701aBF0F10eEF",
+    "payer": "0xf66c5745bd7c0414ddb92b283edd292d4fd56f01",
+    "anchorNumber": "64",
+    "anchorHash": "0xd9fa404e6b8aaa494b6a78889d3a628584b1f8d2cb6b2bc8794c86a4e1e79f38",
+    "prunedIntermediateHeights": [
+      "0"
+    ],
+    "entry": {
+      "nonce": "0",
+      "transactionHash": "0x0ec64bbaf585dc2b278bd8396fa88d1293a0f549c1819ffae388976c21cfe794",
+      "blockNumber": "10",
+      "blockHash": "0x1abd33c64df331e5a3202bf5665cab24416edfd5b2f3fd210025fa2bddc1214c",
+      "transactionIndex": "0",
+      "payer": "0xf66c5745bd7c0414ddb92b283edd292d4fd56f01",
+      "destination": "0x331b8bd105dd5ecf29a3252e43d701abf0f10eef",
+      "inputKeccak256": "0x5dbd582c5fe91406858a5f498f62ee64aa7dfccde786079aceaa574adc9a3ec9",
+      "inputBytes": 164,
+      "blobVersionedHashes": [
+        "0x01723ededc685e20d041c25ffe12f7840ef5b4f75d94b5fa6be63e6276cc339b"
+      ],
+      "receiptStatus": "SUCCESS",
+      "actualWei": "33041459472422"
+    }
+  },
+  "sourceArtifacts": {
+    "application.json": "df5ced0b98e3f3b6ad3ac6d9f3505404267e6f8b6233530dbd9340944f39e0ef",
+    "result.json": "0f761bf962ef9f3a6824d68493f2abf4d172f702e2fa74f8fa20f72ff3d64ccf",
+    "deployment.json": "31083974c8dd3e4dfaefa8731c612a59ffca70ffc14020c870dfd639ee5330f7",
+    "application.tap": "0b6e00dc3a01e124e8da43f15d7401ff63578501d114373808de3c35875c5caa"
+  },
+  "scope": "Private Electra. PostgreSQL lost the transaction and ACK. SQLite recovered from a verified snapshot of the surviving downstream consumer after its first ACK. The publisher remained halted with the fee identified but unattributed in its restored ledger. Timing ends after receipt reconciliation, surviving consumer redelivery and budget verification, before any writer cutover.",
+  "sourceArchive": {
+    "file": "finalized-stale-recovery.tar.gz",
+    "sha256": "ad88af785d785bba3bf16c856c4fdfee694064cb894a8acf5691be0d059bac45"
+  }
+}

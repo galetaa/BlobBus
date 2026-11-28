@@ -1,0 +1,20 @@
+{
+  "id": "saturated-normal-service-v1",
+  "source": "SYNTHETIC_PRELOADED",
+  "seed": 1,
+  "content": "pseudorandom",
+  "producers": 20,
+  "perProducer": 512,
+  "payloadBytesCycle": [31, 32, 33, 8191, 8192],
+  "decisionStartMs": 1000,
+  "decisionIntervalMs": 3000,
+  "decisions": 12,
+  "acceptedAtMs": "sequence - 1 for each lane",
+  "deadlineFromAcceptanceMs": 60000,
+  "guardMs": 2000,
+  "normalReservePercent": 20,
+  "weightCycles": [[1], [1, 2, 4]],
+  "starvationDefinition": "Continuously eligible producer with zero selected marginal bytes across all 12 opportunities",
+  "waitDefinition": "Conditional selected-record wait from synthetic acceptance to its selection opportunity; unselected records remain censored at the last opportunity.",
+  "scope": "Time and opportunities are synthetic. Each opportunity runs the actual packer. Commit a nonempty triggered candidate as a scheduler selection. Network cost, sender delay, finality, delivery and admission are outside this microbenchmark."
+}

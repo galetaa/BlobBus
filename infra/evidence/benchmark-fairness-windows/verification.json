@@ -1,0 +1,535 @@
+{
+  "w5": {
+    "scenario": "W5-10-124",
+    "seed": 1,
+    "journal": "blobbus_v1",
+    "resultSha256": "a9ff5f1984baa9c6658d97fbd5cfd22f4095de3bfc9b2945d7b6538433849f17",
+    "journalSha256": "30984ae0e122152d10dd6ed2e86c02ce9fc7ea10f733a683068a39f71192fc65",
+    "reportSha256": "c70a8274689e6c17b1cd2bdf6b877ae5e231a943596b957cb95c293dee077ab6",
+    "verifiedAgainstPublicationLedger": true,
+    "infeasibleQuotesOnBlockedDecisions": {
+      "calldata": {},
+      "blob": {}
+    },
+    "series": {
+      "all": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 820,
+        "definedPreparedJainWindows": 41,
+        "definedFinalizedJainWindows": 29,
+        "totals": {
+          "prepared": {
+            "observedBytes": 21831264,
+            "zeroServiceWindows": 0,
+            "zeroServiceFraction": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          },
+          "finalized": {
+            "observedBytes": 14932064,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "drr": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 111328,
+            "zeroServiceWindows": 40,
+            "zeroServiceFraction": {
+              "numerator": "20",
+              "denominator": "21"
+            }
+          },
+          "finalized": {
+            "observedBytes": 111328,
+            "zeroServiceWindows": 40,
+            "zeroServiceFraction": {
+              "numerator": "20",
+              "denominator": "21"
+            }
+          }
+        }
+      },
+      "reserved": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 111328,
+            "zeroServiceWindows": 40,
+            "zeroServiceFraction": {
+              "numerator": "20",
+              "denominator": "21"
+            }
+          },
+          "finalized": {
+            "observedBytes": 111328,
+            "zeroServiceWindows": 40,
+            "zeroServiceFraction": {
+              "numerator": "20",
+              "denominator": "21"
+            }
+          }
+        }
+      }
+    }
+  },
+  "w4": {
+    "scenario": "W4-5-100",
+    "seed": 1,
+    "journal": "blobbus_v1",
+    "resultSha256": "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160",
+    "journalSha256": "ffaf05b46d371867805209cf07232603494cc50a5b713fe1c88a7fb8ffa40430",
+    "reportSha256": "8aa7e4eb3ab79732acff3d563f5129591d70e1944c0d4404ed3267beb52db065",
+    "verifiedAgainstPublicationLedger": true,
+    "infeasibleQuotesOnBlockedDecisions": {
+      "calldata": {},
+      "blob": {}
+    },
+    "series": {
+      "all": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 15115520,
+            "zeroServiceWindows": 9,
+            "zeroServiceFraction": {
+              "numerator": "3",
+              "denominator": "14"
+            }
+          },
+          "finalized": {
+            "observedBytes": 13575744,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "drr": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 14759584,
+            "zeroServiceWindows": 9,
+            "zeroServiceFraction": {
+              "numerator": "3",
+              "denominator": "14"
+            }
+          },
+          "finalized": {
+            "observedBytes": 13235488,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "reserved": {
+        "status": "UNAVAILABLE",
+        "reason": "DRR_PHASE_ABSENT_FROM_JOURNAL"
+      }
+    }
+  },
+  "w4b0": {
+    "scenario": "W4-5-100",
+    "seed": 1,
+    "journal": "calldata_immediate_v1",
+    "resultSha256": "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160",
+    "journalSha256": "5c84142438f277602d9405abd0f6371e7b9afd6eec95d082c77c3cb51069af34",
+    "reportSha256": "02086677c8621e4efd96d2ef1b36706d815009493ee0eed0b24f3de1cb986fb6",
+    "verifiedAgainstPublicationLedger": true,
+    "infeasibleQuotesOnBlockedDecisions": {
+      "calldata": {},
+      "blob": {}
+    },
+    "series": {
+      "all": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 820,
+        "definedPreparedJainWindows": 41,
+        "definedFinalizedJainWindows": 29,
+        "totals": {
+          "prepared": {
+            "observedBytes": 329280,
+            "zeroServiceWindows": 0,
+            "zeroServiceFraction": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          },
+          "finalized": {
+            "observedBytes": 227360,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "drr": {
+        "status": "NOT_APPLICABLE",
+        "reason": "PRESET_WITHOUT_DRR"
+      },
+      "reserved": {
+        "status": "NOT_APPLICABLE",
+        "reason": "PRESET_WITHOUT_DRR"
+      }
+    }
+  },
+  "w1": {
+    "scenario": "W1-01",
+    "seed": 1,
+    "journal": "blobbus_v1",
+    "resultSha256": "5e6ec2f15e223a8411cb16bd71426f45798834c2d9e0d41ab642059c94305886",
+    "journalSha256": "131237343d0eb306e48f5782690a147dc2549d5b326da619da9945864188e524",
+    "reportSha256": "4f4d1607c0a1155d09d3ca22f344bc2266097f9ea41f20355521ba62c1ed4890",
+    "verifiedAgainstPublicationLedger": true,
+    "infeasibleQuotesOnBlockedDecisions": {
+      "calldata": {},
+      "blob": {}
+    },
+    "series": {
+      "all": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 154400,
+            "zeroServiceWindows": 9,
+            "zeroServiceFraction": {
+              "numerator": "3",
+              "denominator": "14"
+            }
+          },
+          "finalized": {
+            "observedBytes": 141600,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "drr": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 153600,
+            "zeroServiceWindows": 9,
+            "zeroServiceFraction": {
+              "numerator": "3",
+              "denominator": "14"
+            }
+          },
+          "finalized": {
+            "observedBytes": 140800,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "reserved": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 153600,
+            "zeroServiceWindows": 9,
+            "zeroServiceFraction": {
+              "numerator": "3",
+              "denominator": "14"
+            }
+          },
+          "finalized": {
+            "observedBytes": 140800,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      }
+    }
+  },
+  "stop": {
+    "scenario": "W1-1",
+    "seed": 1,
+    "journal": "blobbus_v1",
+    "resultSha256": "6372669038533ecae028d9b4f80bf33d11937d745e6ff6cf0f60428fc2450434",
+    "journalSha256": "e6dbfbdcc0560b641a36090a32e0ed6b2484ef14517ba63e6ca1ebb236ee6fbf",
+    "reportSha256": "bb6b9354f0c4cf4784c7bfcb12be48f959203dd703ba26fe4842e76a59148ba9",
+    "verifiedAgainstPublicationLedger": true,
+    "infeasibleQuotesOnBlockedDecisions": {
+      "calldata": {},
+      "blob": {}
+    },
+    "series": {
+      "all": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 216800,
+            "zeroServiceWindows": 37,
+            "zeroServiceFraction": {
+              "numerator": "37",
+              "denominator": "42"
+            }
+          },
+          "finalized": {
+            "observedBytes": 216800,
+            "zeroServiceWindows": 37,
+            "zeroServiceFraction": {
+              "numerator": "37",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "drr": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 216800,
+            "zeroServiceWindows": 37,
+            "zeroServiceFraction": {
+              "numerator": "37",
+              "denominator": "42"
+            }
+          },
+          "finalized": {
+            "observedBytes": 216800,
+            "zeroServiceWindows": 37,
+            "zeroServiceFraction": {
+              "numerator": "37",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "reserved": {
+        "status": "UNAVAILABLE",
+        "reason": "DRR_PHASE_ABSENT_FROM_JOURNAL"
+      }
+    }
+  },
+  "budget": {
+    "scenario": "W1-01",
+    "seed": 1,
+    "journal": "blobbus_v1",
+    "resultSha256": "c4e9f59f7b82ef7f3bb3319baa11aa65c2879f5c064aecb0c406b8d7ca59cac3",
+    "journalSha256": "a17ee13341cf4347dca23a83be570fb7caea5c7f83f24bd956862d8110d1f611",
+    "reportSha256": "f4ec6fb9c51f4a3af08e448445687f9eda81891d1a2c7da029dd84993b642b90",
+    "verifiedAgainstPublicationLedger": true,
+    "infeasibleQuotesOnBlockedDecisions": {
+      "calldata": {
+        "BUDGET_EXHAUSTED": 2903
+      },
+      "blob": {
+        "BUDGET_EXHAUSTED": 2903
+      }
+    },
+    "series": {
+      "all": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 727,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 800,
+            "zeroServiceWindows": 41,
+            "zeroServiceFraction": {
+              "numerator": "41",
+              "denominator": "42"
+            }
+          },
+          "finalized": {
+            "observedBytes": 800,
+            "zeroServiceWindows": 41,
+            "zeroServiceFraction": {
+              "numerator": "41",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "drr": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 14,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 800,
+            "zeroServiceWindows": 41,
+            "zeroServiceFraction": {
+              "numerator": "41",
+              "denominator": "42"
+            }
+          },
+          "finalized": {
+            "observedBytes": 800,
+            "zeroServiceWindows": 41,
+            "zeroServiceFraction": {
+              "numerator": "41",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "reserved": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 14,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 800,
+            "zeroServiceWindows": 41,
+            "zeroServiceFraction": {
+              "numerator": "41",
+              "denominator": "42"
+            }
+          },
+          "finalized": {
+            "observedBytes": 800,
+            "zeroServiceWindows": 41,
+            "zeroServiceFraction": {
+              "numerator": "41",
+              "denominator": "42"
+            }
+          }
+        }
+      }
+    }
+  },
+  "w4-current": {
+    "scenario": "W4-5-100",
+    "seed": 1,
+    "journal": "blobbus_v1",
+    "resultSha256": "2ac9e02e853dd0c2c4a90f2d3cf4b705e25168d15f61eddd704896cf4d67ec79",
+    "journalSha256": "cd0c19641bbb1561cd39b8d35bb0de0ee081b9ce2183e3ecc40d98f960aeecb9",
+    "reportSha256": "1c2e71fc6e6f3440966242ba047e8eeaace433b66cbc1de6fa5990e79867d041",
+    "verifiedAgainstPublicationLedger": true,
+    "infeasibleQuotesOnBlockedDecisions": {
+      "calldata": {},
+      "blob": {}
+    },
+    "series": {
+      "all": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 15115520,
+            "zeroServiceWindows": 9,
+            "zeroServiceFraction": {
+              "numerator": "3",
+              "denominator": "14"
+            }
+          },
+          "finalized": {
+            "observedBytes": 13575744,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "drr": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 14759584,
+            "zeroServiceWindows": 9,
+            "zeroServiceFraction": {
+              "numerator": "3",
+              "denominator": "14"
+            }
+          },
+          "finalized": {
+            "observedBytes": 13235488,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      },
+      "reserved": {
+        "status": "AVAILABLE",
+        "qualifiedProducerWindows": 0,
+        "definedPreparedJainWindows": 0,
+        "definedFinalizedJainWindows": 0,
+        "totals": {
+          "prepared": {
+            "observedBytes": 3546816,
+            "zeroServiceWindows": 9,
+            "zeroServiceFraction": {
+              "numerator": "3",
+              "denominator": "14"
+            }
+          },
+          "finalized": {
+            "observedBytes": 3173632,
+            "zeroServiceWindows": 13,
+            "zeroServiceFraction": {
+              "numerator": "13",
+              "denominator": "42"
+            }
+          }
+        }
+      }
+    }
+  }
+}

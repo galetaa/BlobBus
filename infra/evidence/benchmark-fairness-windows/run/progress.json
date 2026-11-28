@@ -1,0 +1,1 @@
+{"startedAt":"2026-11-28T15:42:54.188Z","sampledAt":"2026-11-28T15:44:37.828Z","elapsedMs":103640,"phase":"WRITING","modelTimeMs":2520000,"offered":38593,"plannedOffers":null,"policies":[{"journal":"blobbus_v1","accepted":38593,"refusalAttempts":0,"dispatched":13923,"included":13843,"finalized":9523,"applied":9523,"unmined":1,"provisional":54}]}

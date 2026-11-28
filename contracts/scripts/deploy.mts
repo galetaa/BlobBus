@@ -278,7 +278,7 @@ async function run() {
     const domain = {
       name: 'BlobBus',
       version: '1',
-      chainId: chain.id,
+      chainId: BigInt(chain.id),
       verifyingContract: registry,
     }
     const separator = await client.readContract({

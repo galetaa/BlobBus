@@ -1,0 +1,50 @@
+{
+  "source": "LOCAL_EL_CL",
+  "genesis": "0x086cabd730426195db731cf59a48f4f56be3d9689e77410af5b00314119147c4",
+  "registry": "0x0F85B6E6b89d97982B6eDFA1BbdFC0E87018225d",
+  "completeness": "COMPLETE",
+  "paidTransactions": 2,
+  "uniqueFinalized": 60,
+  "uniquePayloadBytes": "7962",
+  "unknownPayloadLengths": 0,
+  "costPerPayloadByte": {
+    "numeratorWei": "1072662320265086",
+    "denominatorBytes": "7962"
+  },
+  "finalizedWei": "1072662320265086",
+  "provisionalWei": "0",
+  "unresolvedFamilies": 0,
+  "orphaned": 0,
+  "partialDuplicateTransactions": 0,
+  "paidWithoutVerifiedEvents": 0,
+  "costPerUnique": {
+    "numeratorWei": "1072662320265086",
+    "denominator": 60
+  },
+  "subtotalsWei": {
+    "data": "1046260801069080",
+    "checkpoint": "0",
+    "revert": "0",
+    "duplicate": "26401519196006"
+  },
+  "transportWei": {
+    "CALLDATA": "1046260801069080",
+    "BLOB": "26401519196006"
+  },
+  "entries": [
+    {
+      "txHash": "0x41c23f7cd9162377f16dcd0983c86ecab8464377ffc8721e45ede3aed65edc44",
+      "purpose": "data",
+      "newEvents": 60,
+      "duplicateOccurrences": 0,
+      "actualWei": "1046260801069080"
+    },
+    {
+      "txHash": "0xa3fdeb41bac51c1e106277e887d96fc5e73f074cc3d5103a0778ef35f5105763",
+      "purpose": "duplicate",
+      "newEvents": 0,
+      "duplicateOccurrences": 60,
+      "actualWei": "26401519196006"
+    }
+  ]
+}

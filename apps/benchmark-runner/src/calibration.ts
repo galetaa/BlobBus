@@ -275,3 +275,17 @@ export async function calibration() {
     comparisons,
   }
 }
+
+export async function directFixturePayloadLengths() {
+  const read = verifyCalibrationInputs()
+  const s = inputs(read).find((v) =>
+    v.rows.some((r) => r.id === 'late-publisher'),
+  )!
+  const records = await restored(s, read)
+  return new Map(
+    [...records.values()].map((r) => [
+      r.eventId,
+      (r.record.payload.length - 2) / 2,
+    ]),
+  )
+}

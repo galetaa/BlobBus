@@ -11,6 +11,15 @@ async function main() {
   if (
     args.length === 2 &&
     args[0] === 'report' &&
+    args[1] === 'paid-receipts'
+  ) {
+    const { paidFixture } = await import('./paid-fixture.js')
+    console.log(JSON.stringify(await paidFixture()))
+    return
+  }
+  if (
+    args.length === 2 &&
+    args[0] === 'report' &&
     args[1] === 'gas-calibration'
   ) {
     const { calibration } = await import('./calibration.js')

@@ -21,4 +21,24 @@ node "$producer" append --db "$run_dir/producer.sqlite" \
 
 Fixture `gpu-v1` использует синтетический domain 31337 и публичный учебный signer из приложения C. Эталонное время в `event.json` фиксировано для теста. CLI при новой бизнес-команде использует фактическое время. Для JobFailed схема v1 принимает `EXECUTION_FAILED`, `TIMEOUT` и `CANCELLED`. Идентификатор схемы вычисляется из точных bytes файла. [Подписанный пример](../../fixtures/gpu-v1/event.json)
 
-`pnpm --filter @blobbus/demo-producer test:unit` проверяет восстановление после SIGKILL, параллельных writers, повтор ключа, переходы состояния, конкурирующих signers, WAL backup и открытие восстановленной БД. Для schema v1 миграция поддерживает пустое хранилище и проверенный повтор по checksum. Версии, которые приложение не распознаёт, требуют отдельной миграции.
+`pnpm --filter @blobbus/demo-producer test:unit` проверяет восстановление после SIGKILL, параллельных writers, повтор ключа, переходы состояния, конкурирующих signers, WAL backup и открытие восстановленной БД. Миграция поддерживает пустое хранилище и проверенный повтор по checksum. Версии, которые приложение не распознаёт, требуют отдельной миграции.
+
+## Каталог черновиков JobDraft
+
+Команда `migrate` открывает пустую БД или переносит producer v1 на v2. Она проверяет SHA-256 каждого ранее применённого SQL, переносит действующие резервации и восстанавливает пропущенные по таблице business jobs. Противоречие откатывает всю миграцию. До обновления сохраните отдельную резервную копию через SQLite online backup. Для восстановления откройте копию в отдельном каталоге, проверьте `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, квитанции команд и головы lane. Пример восстановления есть в тестах. [Миграция](migrations/002_drafts.sql) · [Проверки](test/drafts.test.mjs)
+
+Для HTTP API нужны локальная control PostgreSQL со схемой пользователей и сессий и SQLite конкретного каталога. В ранее созданном кластере администратор однократно применяет [скрипт роли bb_job_auth](../../infra/postgres/job-auth-role.sql) перед миграцией control 005. Новый bootstrap включает этот шаг. Миграции применяет отдельная роль. Пример запуска из корня после создания producer DB выше:
+
+```sh
+BB_MIGRATION_DB_URL_FILE=/run/secrets/control_migration_url pnpm --filter @blobbus/db migrate control
+BB_BIND_HOST=127.0.0.1 BB_PORT=8401 \
+BB_DRAFT_CURSOR_KEY_FILE=/run/secrets/draft_cursor_key BB_JOB_SERVICE_KEY_FILE=/run/secrets/job_service_key \
+BB_JOB_AUTH_DB_URL_FILE=/run/secrets/job_auth_url BB_JOB_SERVICE_SCOPES=jobs:read,jobs:write,jobs:publish \
+node "$producer" serve --db "$run_dir/producer.sqlite" \
+  --manifest fixtures/gpu-v1/application.json --sha256 "$(cat fixtures/gpu-v1/application.sha256)" \
+  --schemas packages/config/schemas --pending-limit 64
+```
+
+Файл URL для runtime указывает на отдельный login в группе bb_job_auth с правом выполнения `control.lock_job_actor`. Файлы ключа курсора и служебного токена содержат два разных случайных 32-байтных значения в lowercase hex. BFF обращается к приватному адресу через серверный клиент `JobDraftClient` из `@blobbus/sdk/job-drafts` и передаёт текущую сессию пользователя. Все команды изменения требуют UUID idempotency key. При обрыве ответа повторите ту же команду с исходным ключом. Квитанция содержит идентификаторы, revision и результат операции. Актуальные поля задания доступны через отдельный GET. [Контракт HTTP](../../docs/24_LOCAL_CRUD_AND_CLOUD.md)
+
+Список использует зафиксированный на пять минут снимок и возвращает его время. После удаления отдельный GET отвечает 404, просмотр ранее открытой страницы показывает её прежнее содержимое. После публикации ответ 202 содержит eventId и начальное состояние outbox. Поле `currentOutboxState` показывает состояние при чтении квитанции. За подпись и отправку отвечают `sign-worker` и `dispatch-worker`. [HTTP и SQLite в интеграционном тесте](test/integration/draft-api.test.mjs)

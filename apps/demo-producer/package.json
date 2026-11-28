@@ -13,14 +13,20 @@
     "build": "tsc -b",
     "typecheck": "tsc -b",
     "test:unit": "pnpm run build && node --test test/*.test.mjs",
-    "producer": "node dist/cli.js"
+    "producer": "node dist/cli.js",
+    "test:integration": "pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/demo-producer/test/integration/*.test.mjs"
   },
   "dependencies": {
     "@blobbus/config": "workspace:*",
+    "@blobbus/db": "workspace:*",
     "@blobbus/protocol": "workspace:*",
-    "viem": "2.58.8",
-    "zod": "4.1.13",
     "@blobbus/sdk": "workspace:*",
-    "@blobbus/db": "workspace:*"
+    "fastify": "5.6.2",
+    "pg": "8.16.3",
+    "viem": "2.58.8",
+    "zod": "4.1.13"
+  },
+  "devDependencies": {
+    "@types/pg": "8.15.6"
   }
 }

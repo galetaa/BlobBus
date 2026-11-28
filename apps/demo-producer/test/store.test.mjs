@@ -10,7 +10,8 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { randomUUID } from 'node:crypto'
 import { verifyEnvelope } from '@blobbus/config'
-import { migrateProducer, transaction } from '../dist/index.js'
+import { actor, fields } from './draft-support.mjs'
+import { migrateProducer, transaction, DraftCatalog } from '../dist/index.js'
 import { openStore, manifest, command, envelope, signer } from './support.mjs'
 
 const harness = fileURLToPath(new URL('./process.mjs', import.meta.url))
@@ -176,9 +177,10 @@ test('Business transition, reservation conflict, quota and caller rollback keep 
     () => store.append(transition(2, { startedAtMs: '102' })),
     /INVALID_JOB_TRANSITION/,
   )
-  store.db
-    .prepare('INSERT INTO job_identity_reservations VALUES(?,?,?,NULL)')
-    .run(Buffer.from(envelope.appId.slice(2), 'hex'), 'held', randomUUID())
+  new DraftCatalog(store).mutate(actor, 'CREATE', null, randomUUID(), {
+    ...fields(),
+    jobId: 'held',
+  })
   assert.throws(
     () =>
       store.append({

@@ -155,8 +155,17 @@ export function loadApplicationManifest(
     domain: signingDomain,
     appId: app.appId,
     policy,
-    authorizesLane(producer: string, epoch: string, streamId: string) {
-      return grants.has(laneKey(producer, epoch, streamId))
+    authorizesLane(
+      producer: string,
+      epoch: string,
+      streamId: string,
+      serviceClass?: number,
+    ) {
+      const allowed = grants.get(laneKey(producer, epoch, streamId))
+      return (
+        allowed !== undefined &&
+        (serviceClass === undefined || allowed.has(serviceClass))
+      )
     },
     schemaId(eventType: number) {
       const entry = schemas.get(eventType)

@@ -19,6 +19,7 @@ CREATE ROLE bb_test_reader LOGIN IN ROLE bb_reader;
 CREATE ROLE bb_test_publisher LOGIN IN ROLE bb_publisher;
 CREATE ROLE bb_test_control LOGIN IN ROLE bb_control;
 CREATE ROLE bb_test_intake_auth LOGIN IN ROLE bb_intake_auth;
+CREATE ROLE bb_test_job_auth LOGIN IN ROLE bb_job_auth;
 SQL
 if (($#)); then
   node --test "$@"

@@ -5,7 +5,13 @@ export function transaction<T>(db: DatabaseSync, work: () => T): T {
   db.exec('BEGIN IMMEDIATE')
   try {
     const value = work()
-    db.exec('COMMIT')
+    try {
+      db.exec('COMMIT')
+    } catch (error) {
+      if (!db.isTransaction)
+        throw new Error('COMMIT_OUTCOME_UNKNOWN', { cause: error })
+      throw error
+    }
     return value
   } catch (error) {
     if (db.isTransaction) db.exec('ROLLBACK')
@@ -36,19 +42,35 @@ function connect(path: string) {
 export function localStore(
   owner: number,
   table: 'producer_migrations' | 'consumer_migrations',
-  migration: Buffer,
+  migration: Buffer | readonly Buffer[],
   missing: string,
 ) {
-  const checksum = createHash('sha256').update(migration).digest('hex')
-  function verify(db: DatabaseSync) {
+  const files = Buffer.isBuffer(migration) ? [migration] : migration
+  if (!files.length) throw new Error('Empty SQLite migration set')
+  const checksums = files.map((file) =>
+    createHash('sha256').update(file).digest('hex'),
+  )
+  function version(db: DatabaseSync) {
+    return Number(db.prepare('PRAGMA user_version').get()?.user_version)
+  }
+  function verify(db: DatabaseSync, expected = files.length) {
     if (
       db.prepare('PRAGMA application_id').get()?.application_id !== owner ||
-      db.prepare('PRAGMA user_version').get()?.user_version !== 1 ||
-      db.prepare(`SELECT digest FROM ${table} WHERE version=1`).get()
-        ?.digest !== checksum
-    ) {
+      version(db) !== expected ||
+      expected < 1 ||
+      expected > files.length
+    )
       throw new Error('Unsupported SQLite database or migration checksum')
-    }
+    const rows = db
+      .prepare(`SELECT version,digest FROM ${table} ORDER BY version`)
+      .all()
+    if (
+      rows.length !== expected ||
+      rows.some(
+        (row, i) => row.version !== i + 1 || row.digest !== checksums[i],
+      )
+    )
+      throw new Error('Unsupported SQLite database or migration checksum')
   }
   function migrate(path: string) {
     // Create a private file before SQLite opens it. The SQLite WAL inherits its permissions.
@@ -63,7 +85,8 @@ export function localStore(
     const db = connect(path)
     try {
       transaction(db, () => {
-        if (db.prepare('PRAGMA user_version').get()?.user_version === 0) {
+        const current = version(db)
+        if (current === 0) {
           if (
             db.prepare('PRAGMA application_id').get()?.application_id !== 0 ||
             db
@@ -76,9 +99,15 @@ export function localStore(
           db.exec(
             `CREATE TABLE ${table}(version INTEGER PRIMARY KEY,digest TEXT NOT NULL) STRICT`,
           )
-          db.exec(migration.toString('utf8'))
-          db.prepare(`INSERT INTO ${table} VALUES (1,?)`).run(checksum)
-          db.exec('PRAGMA application_id=' + owner + '; PRAGMA user_version=1')
+          db.exec('PRAGMA application_id=' + owner)
+        } else verify(db, current)
+        for (let i = current; i < files.length; i++) {
+          db.exec(files[i]!.toString('utf8'))
+          db.prepare(`INSERT INTO ${table} VALUES(?,?)`).run(
+            i + 1,
+            checksums[i]!,
+          )
+          db.exec('PRAGMA user_version=' + String(i + 1))
         }
         verify(db)
       })

@@ -27,6 +27,7 @@ const versions = {
     'control/002_accounts.sql',
     'control/003_api_keys.sql',
     'control/004_delivery_grants.sql',
+    'control/005_job_sessions.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

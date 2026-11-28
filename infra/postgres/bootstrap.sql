@@ -13,3 +13,4 @@ GRANT USAGE ON SCHEMA reader TO bb_reader;
 GRANT USAGE ON SCHEMA control TO bb_control;
 CREATE ROLE bb_intake_auth NOLOGIN;
 GRANT USAGE ON SCHEMA control TO bb_intake_auth;
+\ir job-auth-role.sql

@@ -7,6 +7,9 @@ const migration = readFileSync(
 export const { migrate: migrateProducer, open: openProducer } = localStore(
   0x42425031,
   'producer_migrations',
-  migration,
+  [
+    migration,
+    readFileSync(new URL('../migrations/002_drafts.sql', import.meta.url)),
+  ],
   'PRODUCER_MIGRATION_REQUIRED',
 )

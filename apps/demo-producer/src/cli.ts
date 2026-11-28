@@ -1,3 +1,4 @@
+import { serveDrafts } from './draft-service.js'
 import { PublisherClient } from '@blobbus/sdk'
 import { dispatchNext } from './dispatch.js'
 import { parseArgs } from 'node:util'
@@ -52,7 +53,8 @@ async function main() {
         uint64(values['units-limit'] ?? '1000000000'),
       ),
     })
-    if (action === 'append' && values.command) {
+    if (action === 'serve') await serveDrafts(store)
+    else if (action === 'append' && values.command) {
       console.log(
         JSON.stringify({
           eventId: store.append(

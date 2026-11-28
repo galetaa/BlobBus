@@ -11,6 +11,10 @@
     "./files": {
       "types": "./dist/files.d.ts",
       "import": "./dist/files.js"
+    },
+    "./job-drafts": {
+      "types": "./dist/job-drafts.d.ts",
+      "import": "./dist/job-drafts.js"
     }
   },
   "scripts": {

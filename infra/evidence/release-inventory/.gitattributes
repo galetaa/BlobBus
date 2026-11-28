@@ -1,0 +1,2 @@
+# Preserve the original newlines in redistributed notices and their release digest.
+third-party-notices.txt -text

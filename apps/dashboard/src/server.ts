@@ -1,3 +1,4 @@
+import { evidenceFilters } from '@blobbus/config/reader-view'
 import { benchmarkRoutes } from './benchmark-routes.js'
 import { healthRoutes } from '@blobbus/observability/health'
 import { verifyStore } from '@blobbus/db/migrations'
@@ -5,7 +6,7 @@ import { CloudDocuments } from './cloud-documents.js'
 import { CloudMembers, newMember } from './cloud-members.js'
 import { WorkspaceCloud, profilePatch, CloudRevisionConflict } from './cloud.js'
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify'
-import { randomUUID } from 'node:crypto'
+import { randomUUID, timingSafeEqual } from 'node:crypto'
 import { z } from 'zod'
 import { parseExactJson } from '@blobbus/config'
 import {
@@ -163,6 +164,8 @@ export function dashboardServer(
         code = 'UNSUPPORTED_MEDIA_TYPE'
       }
     }
+    if (code === 'SNAPSHOT_LIMIT' || code === 'SNAPSHOT_BUILD_BUSY')
+      reply.header('Retry-After', '1')
     return reply.code(status).send({
       error: {
         code,
@@ -462,10 +465,65 @@ export function dashboardServer(
     )
       throw new AuthError(403, 'SCOPE_DENIED')
     if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
-    return reader
+    return { client: reader, actor: u }
   }
+  for (const resource of ['signatures', 'occurrences'] as const)
+    api.get('/bff/v1/events/:id/' + resource, async (r) => {
+      const { client, actor } = await eventReader(r)
+      const { id } = z.strictObject({ id: fields.shape.appId }).parse(r.params)
+      const {
+        cursor: wrapped,
+        limit,
+        ...filters
+      } = evidenceFilters[resource]
+        .extend({
+          limit: z
+            .string()
+            .regex(/^[1-9][0-9]{0,2}$/)
+            .transform(Number)
+            .pipe(z.number().max(500))
+            .optional(),
+          cursor: z.string().min(1).max(256).optional(),
+        })
+        .parse(r.query)
+      const scope = auth.evidencePageScope(actor.userId, actor.authRevision)
+      let cursor: string | undefined
+      if (wrapped) {
+        const parts =
+          /^([^~]{1,180})~([A-Za-z0-9_-]{43})~([A-Za-z0-9_-]{43})$/.exec(
+            wrapped,
+          )
+        if (!parts) throw new AuthError(400, 'INVALID_CURSOR')
+        cursor = parts[1]!
+        const expected = auth.evidencePageTag(parts[2]!, cursor)
+        if (!timingSafeEqual(Buffer.from(expected), Buffer.from(parts[3]!)))
+          throw new AuthError(400, 'INVALID_CURSOR')
+        if (scope !== parts[2])
+          throw new AuthError(409, 'CURSOR_CONTEXT_MISMATCH')
+      }
+      const result = await client.getEvidencePage(
+        id,
+        resource,
+        limit,
+        cursor,
+        filters,
+      )
+      return {
+        ...result,
+        ...(result.nextCursor
+          ? {
+              nextCursor: [
+                result.nextCursor,
+                scope,
+                auth.evidencePageTag(scope, result.nextCursor),
+              ].join('~'),
+            }
+          : {}),
+        requestId: r.id,
+      }
+    })
   api.get('/bff/v1/events/:id/content', async (r) => {
-    const client = await eventReader(r, true)
+    const { client } = await eventReader(r, true)
     const params = z.strictObject({ id: fields.shape.appId }).parse(r.params)
     const q = z
       .strictObject({ signatureHash: fields.shape.appId.optional() })
@@ -476,7 +534,7 @@ export function dashboardServer(
   for (const resource of ['events', 'checkpoints'] as const)
     api.get('/bff/v1/' + resource + '/:id', async (r) => {
       empty.parse(r.query)
-      const client = await eventReader(r)
+      const { client } = await eventReader(r)
       const params = z.strictObject({ id: fields.shape.appId }).parse(r.params)
       const detail =
         resource === 'events'

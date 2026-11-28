@@ -1,7 +1,12 @@
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { EventContent } from './event-content'
-import { readerEvent } from '@blobbus/config/reader-view'
+import { PageControls, useEventPage } from './event-page'
+import {
+  readerEvent,
+  signaturePage,
+  occurrencePage,
+} from '@blobbus/config/reader-view'
 import { call, short, useRead } from './api'
 import { Copy, ErrorBox, Field, Heading, Loading } from './shared'
 export function EventSearch() {
@@ -53,7 +58,11 @@ export function EventDetail({
     () => call('events/' + encodeURIComponent(id), readerEvent),
     id,
   )
+  const signatures = useEventPage(id, 'signatures', signaturePage)
+  const occurrences = useEventPage(id, 'occurrences', occurrencePage)
   const e = r.data
+  const shownSignatures = signatures.page?.items ?? e?.signatureEvidence ?? []
+  const shownOccurrences = occurrences.page?.items ?? e?.occurrences ?? []
   return (
     <>
       <Link href="/events">Поиск событий</Link>
@@ -81,7 +90,10 @@ export function EventDetail({
                 ['Класс обслуживания', e.metadata.serviceClass],
                 ['Количество подписей', e.signatureEvidenceCount],
                 ['Схема payload', e.schemaResult ?? 'Нет сведений'],
-                ['Полномочия производителя', e.authorizationResult ?? 'Нет сведений'],
+                [
+                  'Полномочия производителя',
+                  e.authorizationResult ?? 'Нет сведений',
+                ],
                 ...(e.reasonCodes.length
                   ? [['Причины результата проверки', e.reasonCodes.join(', ')]]
                   : []),
@@ -120,42 +132,69 @@ export function EventDetail({
                 Сеть {e.metadata.chainId} · Эпоха {e.metadata.producerEpoch}
               </p>
               <p>
-                Протокол {e.metadata.protocolVersion} · Тип события {e.metadata.eventType}
+                Протокол {e.metadata.protocolVersion} · Тип события{' '}
+                {e.metadata.eventType}
               </p>
               <p>
                 Версия манифеста {e.manifestVersion} · Верификатор{' '}
                 {e.verifierVersion} · Ревизия проверки {e.validationRevision}
               </p>
               <p>
-                Время создания по часам производителя, мс Unix (недоверенное): {e.metadata.createdAtMs}
+                Время создания по часам производителя, мс Unix (недоверенное):{' '}
+                {e.metadata.createdAtMs}
               </p>
               <p>
-                Первое наблюдение reader: <time dateTime={e.firstSeenAt}>{e.firstSeenAt}</time>
+                Первое наблюдение reader:{' '}
+                <time dateTime={e.firstSeenAt}>{e.firstSeenAt}</time>
               </p>
               <p>
-                Обновление данных reader: <time dateTime={e.updatedAt}>{e.updatedAt}</time>
+                Обновление данных reader:{' '}
+                <time dateTime={e.updatedAt}>{e.updatedAt}</time>
               </p>
             </details>
             <details>
-              <summary>Результаты проверки подписей ({e.signatureEvidenceCount})</summary>
-              {!e.signatureEvidence.length && <p>Reader ещё не сохранил подписей.</p>}
-              {e.signatureEvidence.map((s) => (
+              <summary>
+                Результаты проверки подписей ({e.signatureEvidenceCount})
+              </summary>
+              {!shownSignatures.length && (
+                <p>
+                  {signatures.page
+                    ? 'По фильтру подписей ничего не найдено.'
+                    : 'Reader ещё не сохранил подписей.'}
+                </p>
+              )}
+              {shownSignatures.map((s) => (
                 <div key={s.signatureHash}>
                   <h3>{s.cryptoResult}</h3>
                   <Copy value={s.signatureHash} />
                 </div>
               ))}
-              {e.signatureEvidenceTruncated && <p>Показаны первые 20 свидетельств.</p>}
+              {(e.signatureEvidenceTruncated || signatures.page) && (
+                <PageControls state={signatures} label="Открыть все подписи" />
+              )}
             </details>
           </>
         )}
       </section>
-      {e && <EventContent event={e} allowed={canReadContent} />}
+      {e && (
+        <EventContent
+          key={(signatures.page?.snapshot.id ?? '') + '/' + signatures.index}
+          event={e}
+          signatures={shownSignatures}
+          allowed={canReadContent}
+        />
+      )}
       {e && (
         <section className="panel form">
           <h2>Включения в цепочку</h2>
-          {!e.occurrences.length && <p>Reader ещё не обнаружил включений.</p>}
-          {e.occurrences.map((o) => (
+          {!shownOccurrences.length && (
+            <p>
+              {occurrences.page
+                ? 'По фильтру включений ничего не найдено.'
+                : 'Reader ещё не обнаружил включений.'}
+            </p>
+          )}
+          {shownOccurrences.map((o) => (
             <article
               className="publication"
               key={o.publicationId + '/' + o.recordIndex}
@@ -187,7 +226,9 @@ export function EventDetail({
               <Copy value={o.transactionHash} />
             </article>
           ))}
-          {e.occurrencesTruncated && <p>Показаны первые 20 включений.</p>}
+          {(e.occurrencesTruncated || occurrences.page) && (
+            <PageControls state={occurrences} label="Открыть все включения" />
+          )}
         </section>
       )}
     </>

@@ -104,6 +104,10 @@ const messages: Record<string, string> = {
   KEY_NOT_FOUND: 'Ключ недоступен в текущем приложении.',
   READER_EVENT_NOT_FOUND:
     'Reader ещё не обнаружил это событие в доступном контексте.',
+  CURSOR_CONTEXT_MISMATCH: 'Эта страница относится к другому снимку или пользователю.',
+  SNAPSHOT_BUILD_BUSY: 'Reader не успел подготовить снимок. Повторите запрос.',
+  FILTER_TOO_BROAD: 'Более 100 000 записей. Сузьте фильтр и повторите запрос.',
+  SNAPSHOT_LIMIT: 'Достигнут лимит активных снимков. Повторите после окончания их срока.',
   READER_UNAVAILABLE: 'Источник данных reader временно недоступен.',
   INVALID_CREDENTIALS: 'Проверьте логин и пароль.',
   SESSION_INVALID: 'Срок действия сессии истёк. Войдите снова.',

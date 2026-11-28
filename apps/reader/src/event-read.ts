@@ -123,12 +123,8 @@ export function readerEventRoutes(
         ).rows
         const occurrences = (
           await c.query(
-            `SELECT p.id,p.transport,p.tx_hash,p.block_hash,p.log_index,p.publisher,p.first_seen_at,b.number,b.canonical,b.finalized,
-      pc.availability,o.record_index,anchor.number anchor_number,anchor.block_hash anchor_hash,anchor.source_id,anchor.observed_at
-      FROM reader.event_occurrences o JOIN reader.publications p ON p.id=o.publication_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
-      JOIN reader.publication_contents pc ON pc.publication_id=p.id LEFT JOIN LATERAL(SELECT * FROM reader.finality_anchors a WHERE a.context_id=p.context_id
-        AND b.canonical AND b.finalized AND a.number>=b.number ORDER BY a.number LIMIT 1) anchor ON true
-      WHERE o.context_id=$1 AND o.event_id=$2 ORDER BY b.number,p.log_index,o.record_index,p.id LIMIT 21`,
+            `SELECT metadata FROM reader.occurrence_metadata WHERE context_id=$1 AND event_id=$2
+             ORDER BY number,log_index,record_index,id LIMIT 21`,
             args,
           )
         ).rows
@@ -186,35 +182,7 @@ export function readerEventRoutes(
           signatureEvidenceCount: String(sigs[0]?.total ?? 0),
           signatureEvidenceTruncated: Number(sigs[0]?.total ?? 0) > 20,
           occurrencesTruncated: occurrences.length > 20,
-          occurrences: occurrences
-            .slice(0, 20)
-            .map((o) => ({
-              publicationId: o.id,
-              recordIndex: o.record_index,
-              transport: o.transport,
-              transactionHash: dbHex(o.tx_hash),
-              blockHash: dbHex(o.block_hash),
-              blockNumber: String(o.number),
-              logIndex: Number(o.log_index),
-              chainState: !o.canonical
-                ? 'ORPHANED'
-                : o.finalized
-                  ? 'FINALIZED'
-                  : 'INCLUDED',
-              availability: o.availability,
-              publisher: dbHex(o.publisher),
-              observedAt: o.first_seen_at.toISOString(),
-              ...(o.anchor_hash
-                ? {
-                    finalizedAt: o.observed_at.toISOString(),
-                    finalityAnchor: {
-                      blockHash: dbHex(o.anchor_hash),
-                      blockNumber: String(o.anchor_number),
-                      sourceId: o.source_id,
-                    },
-                  }
-                : {}),
-            })),
+          occurrences: occurrences.slice(0, 20).map((o) => o.metadata),
           requestId: r.id,
         }
       })

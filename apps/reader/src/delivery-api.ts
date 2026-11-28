@@ -1,5 +1,6 @@
 import { healthRoutes, type Unready } from '@blobbus/observability/health'
 import { checkpointReadRoute } from './checkpoint-read.js'
+import { eventPageRoutes } from './event-pages.js'
 import { readerEventRoutes } from './event-read.js'
 import { parseApiBearer } from '@blobbus/config/api-key'
 import { randomUUID, timingSafeEqual } from 'node:crypto'
@@ -42,6 +43,13 @@ async function authorize(
 }
 const statusCodes: Record<string, number> = {
   NOT_FOUND: 404,
+  UNSUPPORTED_FILTER: 400,
+  INVALID_CURSOR: 400,
+  CURSOR_CONTEXT_MISMATCH: 409,
+  CURSOR_EXPIRED: 410,
+  FILTER_TOO_BROAD: 422,
+  SNAPSHOT_LIMIT: 429,
+  SNAPSHOT_BUILD_BUSY: 503,
   AUTHENTICATION_REQUIRED: 401,
   INVALID_API_KEY: 401,
   SCOPE_DENIED: 403,
@@ -112,13 +120,13 @@ export function deliveryServer(
     )
       code = 'REQUEST_TOO_LARGE'
     const status = statusCodes[code] ?? 503
-    if (status === 503) reply.header('Retry-After', '1')
+    if (status === 503 || status === 429) reply.header('Retry-After', '1')
     return reply.code(status).send({
       error: {
         code,
         message: code,
         requestId: req.id,
-        retryable: status === 503,
+        retryable: status === 503 || status === 429,
         details: {},
       },
     })
@@ -162,5 +170,6 @@ export function deliveryServer(
   }
   checkpointReadRoute(app, db, auth, ctx, appId)
   readerEventRoutes(app, db, auth, ctx, appId)
+  eventPageRoutes(app, db, auth, ctx, appId)
   return app
 }

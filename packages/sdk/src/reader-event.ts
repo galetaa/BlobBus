@@ -3,11 +3,15 @@ import {
   checkpointIdentity,
   checkpointMessage,
 } from '@blobbus/config/checkpoint'
+import { z } from 'zod'
 import { clientApiKey } from '@blobbus/config/api-key'
 import {
   readerEvent,
   readerCheckpoint,
   readerRecordContent,
+  evidenceFilters,
+  signaturePage,
+  occurrencePage,
 } from '@blobbus/config/reader-view'
 import type { ApplicationManifest } from '@blobbus/config'
 import {
@@ -37,7 +41,11 @@ export class ReaderEventClient {
     this.#origin = serviceOrigin(origin, key, 10000)
     this.#key = clientApiKey(key)
   }
-  private async read(path: string, missing: string, content = false) {
+  private async read(
+    path: string,
+    missing: string,
+    mode: 'metadata' | 'content' | 'page' = 'metadata',
+  ) {
     let r: Response
     try {
       r = await fetch(this.#origin + path, {
@@ -49,13 +57,71 @@ export class ReaderEventClient {
       throw new ReaderEventFailure(503, 'READER_UNAVAILABLE')
     }
     if (!r.ok) {
+      if (mode === 'page') {
+        const expected: Record<string, number> = {
+          INVALID_REQUEST: 400,
+          UNSUPPORTED_FILTER: 400,
+          INVALID_CURSOR: 400,
+          CURSOR_CONTEXT_MISMATCH: 409,
+          CURSOR_EXPIRED: 410,
+          FILTER_TOO_BROAD: 422,
+          SNAPSHOT_LIMIT: 429,
+          SNAPSHOT_BUILD_BUSY: 503,
+          SCOPE_DENIED: 403,
+        }
+        const body = await readJson(r, 4096).catch(() => undefined)
+        const code = z
+          .object({ error: z.object({ code: z.string() }) })
+          .safeParse(body).data?.error.code
+        if (
+          code &&
+          Object.hasOwn(expected, code) &&
+          expected[code] === r.status
+        )
+          throw new ReaderEventFailure(r.status, code)
+        if (r.status === 404) throw new ReaderEventFailure(404, missing)
+        throw new ReaderEventFailure(503, 'READER_UNAVAILABLE')
+      }
       await r.body?.cancel()
-      if (content && r.status === 403)
+      if (mode !== 'metadata' && r.status === 403)
         throw new ReaderEventFailure(403, 'SCOPE_DENIED')
       if (r.status === 404) throw new ReaderEventFailure(404, missing)
       throw new ReaderEventFailure(503, 'READER_UNAVAILABLE')
     }
-    return readJson(r, content ? 2 * 126972 + 8192 : 128 * 1024)
+    return readJson(
+      r,
+      mode === 'page'
+        ? 1024 * 1024
+        : mode === 'content'
+          ? 2 * 126972 + 8192
+          : 128 * 1024,
+    )
+  }
+  async getEvidencePage(
+    id: string,
+    resource: 'signatures' | 'occurrences',
+    limit?: number,
+    cursor?: string,
+    filters: Record<string, string | undefined> = {},
+  ) {
+    z.enum(['signatures', 'occurrences']).parse(resource)
+    z.number().int().min(1).max(500).optional().parse(limit)
+    z.string().min(1).max(180).optional().parse(cursor)
+    const params = new URLSearchParams({ appId: this.manifest.appId })
+    for (const [name, value] of Object.entries(
+      evidenceFilters[resource].parse(filters),
+    ))
+      if (value !== undefined) params.set(name, value)
+    if (limit !== undefined) params.set('limit', String(limit))
+    if (cursor !== undefined) params.set('cursor', cursor)
+    const result = await this.read(
+      '/v1/events/' + bytes32(id) + '/' + resource + '?' + params,
+      'READER_EVENT_NOT_FOUND',
+      'page',
+    )
+    return (resource === 'signatures' ? signaturePage : occurrencePage).parse(
+      result,
+    )
   }
   async getCheckpoint(id: string) {
     const checkpointId = bytes32(id)
@@ -87,7 +153,7 @@ export class ReaderEventClient {
       await this.read(
         '/v1/events/' + eventId + '/content' + target,
         'READER_CONTENT_NOT_FOUND',
-        true,
+        'content',
       ),
     )
     if (!result.success)
@@ -119,7 +185,8 @@ export class ReaderEventClient {
       hashEvent(domain, fields) !== eventId ||
       deriveLaneId(domain, fields) !== view.laneId ||
       fields.payloadHash !== view.payloadHash ||
-      hashPayload(Buffer.from(view.signature.slice(2), 'hex')) !== view.signatureHash ||
+      hashPayload(Buffer.from(view.signature.slice(2), 'hex')) !==
+        view.signatureHash ||
       (signatureHash !== undefined && signatureHash !== view.signatureHash)
     )
       throw new ReaderEventFailure(503, 'READER_CONTENT_MISMATCH')

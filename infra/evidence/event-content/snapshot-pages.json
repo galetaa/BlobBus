@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-11-28T18:18:02.382Z",
+  "finishedAt": "2026-11-28T18:18:11.642Z",
+  "source": "POSTGRESQL_READER_BFF_CHROMIUM",
+  "readerMigration": "012 -> 013",
+  "signatureRowsAtSnapshot": 23,
+  "signatureRowsAfterInsert": 24,
+  "occurrenceRowsAtSnapshot": 23,
+  "laterPageAvailability": "AVAILABLE",
+  "newSnapshotAvailability": "UNAVAILABLE",
+  "foreignSessionStatus": 409,
+  "revokedScopeStatus": 403,
+  "expiredStatus": 410,
+  "successfulConcurrentAllocations": 3,
+  "quotaStatus": 429,
+  "buildTimeoutStatus": 503,
+  "tooBroadStatus": 422,
+  "maximumRows": "100000",
+  "maximumPageSize": 500,
+  "narrowedBySignatureHashInBrowser": 1,
+  "emptyOccurrenceFilterInBrowser": true
+}

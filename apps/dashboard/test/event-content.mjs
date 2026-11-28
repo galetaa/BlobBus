@@ -1,5 +1,6 @@
 // The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
 import test from 'node:test'
+import { checkEventPages } from './event-pages.mjs'
 import { Buffer } from 'node:buffer'
 import process from 'node:process'
 import assert from 'node:assert/strict'
@@ -146,7 +147,8 @@ test('explicit evidence read, binary download, signed identity and intersected g
   t.after(() =>
     Promise.all([admin, owner, db, control, grants].map((p) => p.end())),
   )
-  for (const store of ['reader', 'control']) await migrateStore(owner, store)
+  await migrateStore(owner, 'reader', 12)
+  await migrateStore(owner, 'control')
   const ctx = await provisionReader(owner, manifest, '1')
   const known = await retain(
     db, ctx, hex(envelope.payload), 1, envelope.previousEventId,
@@ -154,6 +156,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
   assert.equal(known.id, envelope.expectedEventId)
   const orphan = await retainOccurrence(db, ctx, known, false)
   const finalized = await retainOccurrence(db, ctx, known, true)
+  await migrateStore(owner, 'reader')
   const note = '<b>Сохранённая строка</b>'
   const prefix = Buffer.concat([
     Buffer.from(note),
@@ -358,6 +361,16 @@ test('explicit evidence read, binary download, signed identity and intersected g
       })
       .screenshot({ path: join(evidence, 'record-content.png') })
   }
+  const pagination = await checkEventPages({
+    admin, db, page, viewer: view, base, upstream,
+    appId: manifest.appId, ctx, event: known,
+    bearer: formatApiKey(keyId, secret), grant, keyId, evidence,
+  })
+  if (evidence)
+    await writeFile(
+      join(evidence, 'snapshot-pages.json'),
+      JSON.stringify(pagination, null, 2) + '\n',
+    )
   await page.goto(base + '/events/' + bin.id)
   await opened.click()
   await page.getByRole('heading', { name: 'Содержимое · Hex' }).waitFor()

@@ -138,9 +138,11 @@ function ContentActions({
 
 export function EventContent({
   event,
+  signatures,
   allowed,
 }: {
   event: z.infer<typeof readerEvent>
+  signatures: z.infer<typeof readerEvent>['signatureEvidence']
   allowed: boolean
 }) {
   const [hash, select] = useState('')
@@ -157,14 +159,14 @@ export function EventContent({
         <p>Для просмотра требуется право payload:read.</p>
       ) : (
         <>
-          {event.signatureEvidence.length > 1 && (
+          {(signatures.length > 1 || event.signatureEvidenceTruncated) && (
             <Field title="Версия подписи">
               <select
                 value={hash}
                 onChange={(e) => select(e.currentTarget.value)}
               >
                 <option value="">По выбору reader</option>
-                {event.signatureEvidence.map((s) => (
+                {signatures.map((s) => (
                   <option key={s.signatureHash} value={s.signatureHash}>
                     {s.cryptoResult} · {s.signatureHash}
                   </option>
@@ -173,7 +175,9 @@ export function EventContent({
             </Field>
           )}
           {event.signatureEvidenceTruncated && (
-            <p>Показаны первые 20 свидетельств подписи.</p>
+            <p>
+              Другие подписи доступны в разделе «Результаты проверки подписей».
+            </p>
           )}
           <ContentActions key={hash} id={event.eventId} signatureHash={hash} />
         </>

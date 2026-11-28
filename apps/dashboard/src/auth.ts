@@ -215,6 +215,17 @@ export class DashboardAuth {
   session(token: string | undefined, csrf?: string) {
     return inTransaction(this.pool, (c) => this.active(c, token, csrf))
   }
+  evidencePageScope(userId: string, revision: number) {
+    return this.hmac(
+      'reader-page-scope',
+      JSON.stringify([userId, revision]),
+    ).toString('base64url')
+  }
+  evidencePageTag(scope: string, cursor: string) {
+    return this.hmac('reader-page', JSON.stringify([scope, cursor])).toString(
+      'base64url',
+    )
+  }
   signPage(value: string) {
     return this.hmac('benchmark-page', value)
   }

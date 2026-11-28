@@ -32,3 +32,25 @@ Reader хранит собственный scan cursor, блоки, Registry log
 Для `CheckpointPublished` reader фильтрует appId по второму indexed argument и читает `publishCheckpoint` из транзакции. Он сверяет вызов с Registry log, повторно вычисляет EIP-712 digest и проверяет подпись и разрешение producer для полной lane. Каждый вызов хранится как отдельная occurrence. Миграция 009 ставит в очередь повторное чтение checkpoint logs от deployment block до прежней верхней границы. При обработке диапазона worker использует сохранённые финальные блоки. Основной scan cursor и ACK consumer сохраняются.
 
 Текущая оценка доступна в `reader.checkpoint_status`, а изменения сохраняются в `reader.checkpoint_evaluations`. Подтверждение `SATISFIED` относится к указанным sequence и eventId. Пустой подписанный checkpoint может подтвердить пустой prefix. Для положительной sequence требуется проверенная непрерывная финальная цепочка до того же eventId. Несовместимые подлинные утверждения сохраняют `CONFLICT`, включая ранее наблюдавшуюся подпись из orphaned блока. [Проверки накопления доказательств](test/checkpoints.test.mjs)
+
+## Страницы свидетельств события
+
+После миграции reader 013 доступны `GET /v1/events/{eventId}/signatures` и `GET /v1/events/{eventId}/occurrences`. Первый запрос принимает `appId` установки и `limit` от 1 до 500, по умолчанию 100. Reader проверяет `events:read` для app, producer, epoch и serviceClass при каждом запросе. Ответ содержит `items`, `snapshot.id`, `snapshot.createdAt`, `snapshot.expiresAt`, `totalMatched`, `hasMore` и, если есть продолжение, `nextCursor`. Передайте его в `cursor` того же endpoint. Допускается повтор исходных параметров. [Контракт API, §8.6](../../docs/08_API.md)
+
+| Коллекция | Параметры отбора | Порядок строк |
+|---|---|---|
+| `signatures` | `signatureHash`, `cryptoResult` | `checkedAt,id` |
+| `occurrences` | `txHash`, `transport`, `blockFrom`, `blockTo`, `chainState`, `availability` | `blockNumber,logIndex,recordIndex,publicationId` |
+
+Границы блоков включительные. Все поля ответа фиксируются в одной транзакции PostgreSQL уровня REPEATABLE READ. Позднее включение или смена статуса видны в новом снимке. Для каждого ключа reader отводит до четырёх активных снимков на 300 секунд. Одностраничная выборка сразу освобождает место. В таблицах снимков хранятся метаданные. Содержимое записи читается отдельным запросом с соответствующими правами. Восстановление базы reader переносит ключ MAC вместе со схемой. Срок действия курсора отсчитывается от исходной даты создания.
+
+| Ответ | Действие клиента |
+|---|---|
+| 400 INVALID_CURSOR / UNSUPPORTED_FILTER | Проверить параметры и использовать курсор, выданный reader |
+| 409 CURSOR_CONTEXT_MISMATCH | Открыть новый снимок для изменившегося контекста |
+| 410 CURSOR_EXPIRED | Повторить первый запрос |
+| 422 FILTER_TOO_BROAD | Сузить выборку до 100 000 строк |
+| 429 SNAPSHOT_LIMIT | Дождаться освобождения места |
+| 503 SNAPSHOT_BUILD_BUSY | Повторить запрос с задержкой. Reader ограничивает построение тремя секундами |
+
+[Граничные и браузерные проверки](../../infra/evidence/event-content/README.md)

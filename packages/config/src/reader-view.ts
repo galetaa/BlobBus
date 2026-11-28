@@ -76,6 +76,46 @@ export const readerEvent = z.strictObject({
   requestId: z.string().min(1).max(128),
 })
 
+export const signatureEvidence = readerEvent.shape.signatureEvidence.element
+export const evidenceFilters = {
+  signatures: z.strictObject({
+    signatureHash: hash.optional(),
+    cryptoResult: signatureEvidence.shape.cryptoResult.optional(),
+  }),
+  occurrences: z.strictObject({
+    txHash: hash.optional(),
+    transport: occurrence.shape.transport.optional(),
+    blockFrom: uint64.optional(),
+    blockTo: uint64.optional(),
+    chainState: occurrence.shape.chainState.optional(),
+    availability: occurrence.shape.availability.optional(),
+  }),
+}
+
+function evidencePage<T extends z.ZodType>(item: T) {
+  return z
+    .strictObject({
+      items: z.array(item).max(500),
+      snapshot: z.strictObject({
+        id: z.uuid(),
+        createdAt: z.iso.datetime(),
+        expiresAt: z.iso.datetime(),
+      }),
+      totalMatched: uint64,
+      hasMore: z.boolean(),
+      nextCursor: z.string().min(1).max(256).optional(),
+      requestId: z.string().min(1).max(128),
+    })
+    .refine(
+      (page) =>
+        page.hasMore === (page.nextCursor !== undefined) &&
+        (!page.hasMore || page.items.length > 0) &&
+        BigInt(page.totalMatched) >= BigInt(page.items.length),
+    )
+}
+export const signaturePage = evidencePage(signatureEvidence)
+export const occurrencePage = evidencePage(occurrence)
+
 // Diagnostic content can carry canonically encoded records that failed validation.
 const retainedBytes = z
   .string()

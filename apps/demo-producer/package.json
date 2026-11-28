@@ -19,6 +19,7 @@
     "@blobbus/config": "workspace:*",
     "@blobbus/protocol": "workspace:*",
     "viem": "2.58.8",
-    "zod": "4.1.13"
+    "zod": "4.1.13",
+    "@blobbus/sdk": "workspace:*"
   }
 }

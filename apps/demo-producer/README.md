@@ -15,7 +15,9 @@ node "$producer" append --db "$run_dir/producer.sqlite" \
   --schemas packages/config/schemas --pending-limit 64 --command fixtures/gpu-v1/create.json
 ```
 
-Повтор `append` с тем же ключом и командой возвращает исходный eventId. Для своего deployment закрепите доверенный SHA-256 manifest отдельно от загружаемого файла, укажите свой test producer в grant и защищённый файл его ключа для `sign-pending` либо `sign-worker`. Команды signer принимают те же параметры db/manifest/sha256/schemas/pending-limit. `sign-pending` завершится после обработки накопленных записей. `sign-worker` проверяет очередь непрерывно. Публикация через publisher относится к следующей стадии outbox.
+Повтор `append` с тем же ключом и командой возвращает исходный eventId. Для своего deployment закрепите доверенный SHA-256 manifest отдельно от загружаемого файла, укажите свой test producer в grant и защищённый файл его ключа для `sign-pending` либо `sign-worker`. Команды signer принимают те же параметры db/manifest/sha256/schemas/pending-limit. `sign-pending` завершится после обработки накопленных записей. `sign-worker` проверяет очередь непрерывно.
+
+Для отправки подписанной очереди запустите `dispatch-pending` или непрерывный `dispatch-worker` с теми же db/manifest/sha256/schemas/pending-limit и параметрами `--publisher URL --credential-file PATH`. После неизвестного результата worker повторяет исходные bytes. Команда `status` с этими же параметрами и `--event-id 0x…` проверяет metadata и читает состояние события у publisher. Для отправки нужен grant `events:publish`, для статуса — `events:read`. После приёма outbox хранит квитанцию и подписанный envelope в состоянии `ADMITTED`. [Запуск publisher](../publisher/README.md)
 
 Fixture `gpu-v1` использует синтетический domain 31337 и публичный учебный signer из приложения C. Эталонное время в `event.json` фиксировано для теста. CLI при новой бизнес-команде использует фактическое время. Для JobFailed схема v1 принимает `EXECUTION_FAILED`, `TIMEOUT` и `CANCELLED`. Идентификатор схемы вычисляется из точных bytes файла. [Подписанный пример](../../fixtures/gpu-v1/event.json)
 

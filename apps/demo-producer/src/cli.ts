@@ -1,3 +1,5 @@
+import { PublisherClient } from '@blobbus/sdk'
+import { dispatchNext } from './dispatch.js'
 import { parseArgs } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
 import { privateKeyToAccount } from 'viem/accounts'
@@ -5,7 +7,7 @@ import { address, bytes32, uint64 } from '@blobbus/protocol'
 import { parseExactJson } from '@blobbus/config'
 import { migrateProducer, openProducer } from './database.js'
 import { ProducerStore } from './store.js'
-import { readApplication, readBounded } from './local-config.js'
+import { readApplication, readBounded } from '@blobbus/config/files'
 
 async function main() {
   const { positionals, values } = parseArgs({
@@ -16,6 +18,9 @@ async function main() {
       sha256: { type: 'string' },
       schemas: { type: 'string' },
       command: { type: 'string' },
+      publisher: { type: 'string' },
+      'event-id': { type: 'string' },
+      'credential-file': { type: 'string' },
       'key-file': { type: 'string' },
       'pending-limit': { type: 'string' },
       'units-limit': { type: 'string' },
@@ -71,6 +76,30 @@ async function main() {
         if (id)
           console.log(JSON.stringify({ eventId: id, state: 'READY_TO_SEND' }))
         else if (action === 'sign-worker') await delay(1000)
+        else break
+      }
+    } else if (
+      (action === 'dispatch-pending' ||
+        action === 'dispatch-worker' ||
+        action === 'status') &&
+      values.publisher &&
+      values['credential-file']
+    ) {
+      const client = new PublisherClient(
+        values.publisher,
+        readBounded(values['credential-file'], 1024).toString('ascii').trim(),
+        manifest,
+      )
+      if (action === 'status') {
+        const id = bytes32(values['event-id'])
+        store.signedEnvelope(id)
+        console.log(JSON.stringify(await client.getStatus(id)))
+        return
+      }
+      for (;;) {
+        const result = await dispatchNext(store, client)
+        if (result) console.log(JSON.stringify(result))
+        else if (action === 'dispatch-worker') await delay(1000)
         else break
       }
     } else throw new Error('INVALID_ARGUMENTS')

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "globalCap": 100000,
+  "producerCap": 5000,
+  "urgentMs": 15000,
+  "standardMs": 60000,
+  "bulkMs": 300000,
+  "producerRate": 8192,
+  "producerBurst": 32768,
+  "globalRate": 16384,
+  "globalBurst": 126972
+}

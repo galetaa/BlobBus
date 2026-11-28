@@ -19,6 +19,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm build
       - run: pnpm test:unit
+      - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
+        run: pnpm test:integration
       - run: pnpm test:contracts
       - run: pnpm protocol:vectors
       - name: Package contract ABI and compiled protocol

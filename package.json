@@ -12,7 +12,8 @@
     "lint": "eslint packages apps",
     "test:unit": "pnpm -r --if-present run test:unit",
     "test:contracts": "pnpm --filter @blobbus/contracts run test:contracts",
-    "protocol:vectors": "pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors"
+    "protocol:vectors": "pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors",
+    "test:integration": "pnpm -r --if-present run test:integration"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

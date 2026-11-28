@@ -41,6 +41,7 @@ const schemaRef = z.strictObject({
   file: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,95}\.json$/),
 })
 const application = z.strictObject({
+  manifestVersion: z.number().int().positive().default(1),
   protocolVersion: z.literal(1),
   codecVersion: z.literal(1),
   domainName: z.literal('BlobBus'),
@@ -150,6 +151,7 @@ export function loadApplicationManifest(
   })
   return Object.freeze({
     digest: expectedSha256,
+    manifestVersion: app.manifestVersion,
     domain: signingDomain,
     appId: app.appId,
     policy,

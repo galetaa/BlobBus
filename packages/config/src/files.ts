@@ -1,10 +1,6 @@
 import { openSync, closeSync, fstatSync, readSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-  loadApplicationManifest,
-  parseExactJson,
-  sha256Hex,
-} from '@blobbus/config'
+import { loadApplicationManifest, parseExactJson, sha256Hex } from './index.js'
 import { z } from 'zod'
 
 export function readBounded(path: string, limit: number) {

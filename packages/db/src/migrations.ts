@@ -1,0 +1,120 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import type { Pool, PoolClient } from 'pg'
+
+const versions = {
+  publisher: [
+    'common/001_types.sql',
+    'common/002_events.sql',
+    'publisher/003_admission.sql',
+    'common/004_validation.sql',
+    'publisher/005_validation_grants.sql',
+  ],
+  reader: [
+    'common/001_types.sql',
+    'common/002_events.sql',
+    'reader/003_evidence.sql',
+    'common/004_validation.sql',
+    'reader/005_validation_grants.sql',
+  ],
+  control: [
+    'common/001_types.sql',
+    'control/002_accounts.sql',
+    'control/003_api_keys.sql',
+  ],
+} as const
+export type StoreName = keyof typeof versions
+function migrations(store: StoreName) {
+  if (!Object.hasOwn(versions, store)) throw new Error('Unknown database owner')
+  return versions[store].map((name, i) => {
+    const sql = readFileSync(
+      new URL('../migrations/' + name, import.meta.url),
+      'utf8',
+    )
+    return {
+      version: i + 1,
+      name,
+      sql,
+      digest: createHash('sha256').update(sql).digest('hex'),
+    }
+  })
+}
+async function checkedVersion(
+  client: PoolClient,
+  store: StoreName,
+  expected: ReturnType<typeof migrations>,
+) {
+  const records = await client.query<{
+    version: number
+    name: string
+    digest: string
+  }>(
+    `SELECT version,name,digest FROM ${store}.schema_migrations ORDER BY version`,
+  )
+  for (let i = 0; i < records.rows.length; i++) {
+    const saved = records.rows[i],
+      file = expected[i]
+    if (
+      !file ||
+      saved?.version !== file.version ||
+      saved.name !== file.name ||
+      saved.digest !== file.digest
+    )
+      throw new Error('MIGRATION_INCOMPATIBLE')
+  }
+  return records.rows.length
+}
+
+// The same checked-out client holds both the advisory lock and the DDL transaction.
+export async function migrateStore(
+  pool: Pool,
+  store: StoreName,
+  through?: number,
+) {
+  const files = migrations(store)
+  const target = through ?? files.length
+  if (!Number.isInteger(target) || target < 1 || target > files.length)
+    throw new RangeError('Unknown migration version')
+  const client = await pool.connect()
+  let discard = false
+  try {
+    await client.query('BEGIN')
+    await client.query('SET LOCAL ROLE bb_migrator')
+    await client.query(
+      'SELECT pg_advisory_xact_lock(hashtext(current_database()),hashtext($1))',
+      ['blobbus/' + store],
+    )
+    await client.query(`SET LOCAL search_path TO ${store}, pg_catalog, pg_temp`)
+    await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations(
+      version integer PRIMARY KEY, name text NOT NULL, digest text NOT NULL, applied_at timestamptz NOT NULL DEFAULT transaction_timestamp())`)
+    const current = await checkedVersion(client, store, files)
+    if (current > target) throw new Error('MIGRATION_DOWNGRADE_UNSUPPORTED')
+    for (const file of files.slice(current, target)) {
+      await client.query(file.sql)
+      await client.query(
+        'INSERT INTO schema_migrations(version,name,digest) VALUES($1,$2,$3)',
+        [file.version, file.name, file.digest],
+      )
+    }
+    await client.query('COMMIT')
+  } catch (error) {
+    try {
+      await client.query('ROLLBACK')
+    } catch {
+      discard = true
+    }
+    throw error
+  } finally {
+    client.release(discard)
+  }
+}
+export async function verifyStore(pool: Pool, store: StoreName) {
+  const files = migrations(store)
+  const client = await pool.connect()
+  try {
+    if ((await checkedVersion(client, store, files)) !== files.length)
+      throw new Error('MIGRATION_REQUIRED')
+  } finally {
+    client.release()
+  }
+}

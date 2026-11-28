@@ -41,7 +41,7 @@ function connect(path: string) {
 
 export function localStore(
   owner: number,
-  table: 'producer_migrations' | 'consumer_migrations',
+  table: 'producer_migrations' | 'consumer_migrations' | 'direct_migrations',
   migration: Buffer | readonly Buffer[],
   missing: string,
 ) {

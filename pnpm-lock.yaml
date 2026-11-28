@@ -96,6 +96,9 @@ importers:
 
   apps/demo-producer:
     dependencies:
+      '@blobbus/chain':
+        specifier: workspace:*
+        version: link:../../packages/chain
       '@blobbus/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -306,15 +309,25 @@ importers:
 
   packages/sdk:
     dependencies:
+      '@blobbus/chain':
+        specifier: workspace:*
+        version: link:../chain
       '@blobbus/config':
         specifier: workspace:*
         version: link:../config
+      '@blobbus/db':
+        specifier: workspace:*
+        version: link:../db
       '@blobbus/protocol':
         specifier: workspace:*
         version: link:../protocol
       zod:
         specifier: 4.1.13
         version: 4.1.13
+    devDependencies:
+      viem:
+        specifier: 2.58.8
+        version: 2.58.8(typescript@5.9.3)(zod@4.1.13)
 
 packages:
 

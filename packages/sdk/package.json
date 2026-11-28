@@ -15,15 +15,25 @@
     "./reader-event": {
       "types": "./dist/reader-event.d.ts",
       "import": "./dist/reader-event.js"
+    },
+    "./direct": {
+      "types": "./dist/direct.d.ts",
+      "import": "./dist/direct.js"
     }
   },
   "scripts": {
     "build": "tsc -b",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "test:unit": "pnpm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@blobbus/config": "workspace:*",
     "@blobbus/protocol": "workspace:*",
-    "zod": "4.1.13"
+    "zod": "4.1.13",
+    "@blobbus/chain": "workspace:*",
+    "@blobbus/db": "workspace:*"
+  },
+  "devDependencies": {
+    "viem": "2.58.8"
   }
 }

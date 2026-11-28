@@ -205,8 +205,13 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
   const { publisherServer } = await import('../dist/server.js')
   const { ApiKeyAuth } = await import('../dist/auth.js')
   const { PublisherClient } = await import('@blobbus/sdk')
-  const { migrateProducer, openProducer, ProducerStore, dispatchNext } =
-    await import('../../demo-producer/dist/index.js')
+  const {
+    migrateProducer,
+    openProducer,
+    ProducerStore,
+    ProducerCheckpoints,
+    dispatchNext,
+  } = await import('../../demo-producer/dist/index.js')
   const { randomUUID, randomBytes, createHash } = await import('node:crypto')
   const { tmpdir } = await import('node:os'),
     { join } = await import('node:path'),
@@ -328,6 +333,56 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
         .get().n,
       2,
     )
+    const snapshots = new ProducerCheckpoints(local)
+    const commandKey = randomUUID()
+    const checkpointId = snapshots.prepare({
+      commandKey,
+      producer: command.producer,
+      producerEpoch: command.producerEpoch,
+      streamId: command.streamId,
+    })
+    const cp = await snapshots.sign(commandKey, command.producer, (hash) =>
+      signer.sign({ hash }),
+    )
+    const headers = { authorization: 'Bearer ' + bearer }
+    const post = async (payload, extra = {}) =>
+      app.inject({
+        method: 'POST',
+        url: '/v1/checkpoints',
+        headers: { ...headers, ...extra },
+        payload,
+      })
+    assert.equal((await post(cp)).statusCode, 403)
+    await owner.query(
+      'INSERT INTO control.checkpoint_grants VALUES($1,$2,$3,$4,$5)',
+      [...grant.slice(0, 4), Buffer.from(command.streamId.slice(2), 'hex')],
+    )
+    for (const [bad, extra, status] of [
+      [{ ...cp, serviceClass: 2 }, {}, 400],
+      [{ ...cp, streamId: '0x' + '66'.repeat(32) }, {}, 403],
+      [{ ...cp, expectedCheckpointId: first }, {}, 409],
+      [{ ...cp, lastSequence: '0' }, {}, 400],
+      [{ ...cp, signature: local.signedEnvelope(second).signature }, {}, 422],
+      [cp, { 'idempotency-key': second }, 409],
+    ])
+      assert.equal((await post(bad, extra)).statusCode, status)
+    const receipts = await Promise.all([post(cp), post(cp)])
+    assert.deepEqual(receipts.map((r) => r.statusCode).sort(), [200, 202])
+    const cpReceipt = await snapshots.submit(
+      commandKey,
+      new PublisherClient(origin, bearer, store.manifest),
+    )
+    assert.equal(cpReceipt.result, 'DUPLICATE')
+    assert.equal(cpReceipt.checkpointId, checkpointId)
+    assert(
+      receipts.every(
+        (r) => r.json().relayOperationId === cpReceipt.relayOperationId,
+      ),
+    )
+    const relay = await app.inject({ url: cpReceipt.statusUrl, headers })
+    assert.equal(relay.json().relayState, 'QUEUED')
+    assert(!relay.body.includes(cp.signature))
+    assert.equal(cp.lastEventId, second)
     const wire = local.signedEnvelope(second)
     for (const [body, extra, status] of [
       [JSON.stringify(wire), { authorization: 'Bearer invalid' }, 401],

@@ -70,8 +70,40 @@ function validate(p, r) {
     )
     assert.equal(t.transport, 'BLOB')
   }
+  if (p.relayReceipts || r.checkpoints) {
+    assert.equal(p.relayReceipts.length, 6)
+    assert.equal(r.checkpoints.length, 6)
+    assert.equal(
+      new Set(p.relayReceipts.map((c) => c.relay_operation_id)).size,
+      6,
+    )
+    assert.equal(new Set(p.relayReceipts.map((c) => c.account_nonce)).size, 6)
+    assert.equal(new Set(r.checkpoints.map((c) => c.checkpoint_id)).size, 6)
+    assert.deepEqual(
+      r.checkpoints.map((c) => ({
+        lane_id: c.lane_id,
+        sequence: c.verified_through,
+        tip: c.tip,
+      })),
+      r.cursors,
+    )
+    for (const cp of r.checkpoints) {
+      assert.equal(cp.evidence_state, 'SATISFIED')
+      assert.equal(cp.last_sequence, '10')
+      const receipt = p.relayReceipts.find(
+        (x) => x.checkpoint_id === cp.checkpoint_id,
+      )
+      assert.equal(receipt.tx_hash, cp.tx_hash)
+      assert.equal(receipt.block_number, cp.block_number)
+      assert(BigInt(receipt.actual_wei) > 0n)
+      assert(BigInt(r.anchor.finalized_number) >= BigInt(cp.block_number))
+    }
+  }
   assert.equal(
-    p.transactions.reduce((n, t) => n + BigInt(t.actual_wei), 0n),
+    [...p.transactions, ...(p.relayReceipts ?? [])].reduce(
+      (n, t) => n + BigInt(t.actual_wei),
+      0n,
+    ),
     BigInt(p.finalizedWei),
   )
 }

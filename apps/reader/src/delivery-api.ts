@@ -1,3 +1,4 @@
+import { checkpointReadRoute } from './checkpoint-read.js'
 import { readerEventRoutes } from './event-read.js'
 import { parseApiBearer } from '@blobbus/config/api-key'
 import { randomUUID, timingSafeEqual } from 'node:crypto'
@@ -155,6 +156,7 @@ export function deliveryServer(
       return { ...outcome, requestId: req.id }
     })
   }
+  checkpointReadRoute(app, db, auth, ctx, appId)
   readerEventRoutes(app, db, auth, ctx, appId)
   return app
 }

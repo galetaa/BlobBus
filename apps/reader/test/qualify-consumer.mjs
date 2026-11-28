@@ -1,3 +1,4 @@
+import { interruptBlobSources, observeOutage } from './archive-outage.mjs'
 import { formatApiKey } from '@blobbus/config/api-key'
 // Run in a fresh PostgreSQL instance created by packages/db/test/postgres.sh.
 // Only the orchestrator receives the devnet path. Each service gets its own allowlisted environment.
@@ -66,6 +67,17 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
   const archiveBaseline = isArchive
     ? JSON.parse(read(join(net, 'consumer-a2.json')))
     : undefined
+  const checkpointSource =
+    process.env.BB_QUALIFY_SCENARIO === 'CHECKPOINTS' ||
+    archiveBaseline?.checkpoints
+      ? JSON.parse(read(join(net, 'publisher-a2.json'))).relayReceipts
+      : undefined
+  if (
+    process.env.BB_QUALIFY_SCENARIO === 'CHECKPOINTS' ||
+    archiveBaseline?.checkpoints
+  )
+    assert.equal(checkpointSource.length, 6)
+  let checkpoints = []
   const retention = isArchive
     ? await (
         await import('./archive-recovery.mjs')
@@ -125,27 +137,6 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     reader.query('SELECT * FROM publisher.queue_items'),
     (err) => ['42P01', '42501'].includes(err.code),
   )
-  const deadline = Date.now() + 18 * 60000
-  for (;;) {
-    assert(Date.now() < deadline, 'finality timeout')
-    let result
-    try {
-      result = JSON.parse(await cli(readerEntry, 'tick', scan))
-    } catch (e) {
-      if (e.message.endsWith('HEAD_CHANGED')) continue
-      throw e
-    }
-    assert.notEqual(result.scan.state, 'HALT')
-    await retention?.check()
-    const {
-      rows: [state],
-    } = await reader.query(
-      'SELECT count(*) n FROM reader.lane_projections WHERE finalized_sequence=$1',
-      [tip],
-    )
-    if (Number(state.n) === laneCount) break
-    if (result.scan.state === 'IDLE' && !result.projection) await sleep(2000)
-  }
   await migrateStore(owner, 'control')
   const sub = await createSubscription(reader, ctx, {
       appId,
@@ -225,6 +216,81 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
   })
   const db = openConsumer(local)
   t.after(() => db.close())
+  let outage, checkRecoveredView
+  const interrupted =
+    isArchive && checkpointSource
+      ? await interruptBlobSources(t, scan, file)
+      : undefined
+  if (interrupted) {
+    for (const grant of JSON.parse(read(app)).allowedProducerEpochs)
+      await owner.query(
+        "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,$5) ON CONFLICT DO NOTHING",
+        [
+          key,
+          Buffer.from(appId.slice(2), 'hex'),
+          Buffer.from(grant.producer.slice(2), 'hex'),
+          grant.producerEpoch,
+          grant.serviceClasses[0],
+        ],
+      )
+  }
+  const deadline = Date.now() + 18 * 60000
+  for (;;) {
+    assert(Date.now() < deadline, 'finality timeout')
+    let result
+    try {
+      result = JSON.parse(await cli(readerEntry, 'tick', scan))
+    } catch (e) {
+      if (e.message.endsWith('HEAD_CHANGED')) continue
+      throw e
+    }
+    assert.notEqual(result.scan.state, 'HALT')
+    if (interrupted && !outage) {
+      outage = await observeOutage({
+        reader,
+        ctx,
+        api,
+        bearer: formatApiKey(key, secret),
+        baseline: archiveBaseline,
+        consume: async () =>
+          JSON.parse(await cli(consumerEntry, 'tick', runtime)),
+        local: db,
+        counts: interrupted.counts,
+      })
+      if (outage) {
+        const { checkPrefixInBrowser } = await import(
+          '../../dashboard/test/qualified-event-view.mjs'
+        )
+        checkRecoveredView = await checkPrefixInBrowser(t, {
+          net,
+          readerBase: base,
+          owner,
+          baseline: archiveBaseline,
+        })
+        interrupted.restore()
+      }
+    } else await retention?.check()
+    const {
+      rows: [state],
+    } = await reader.query(
+      'SELECT count(*) n FROM reader.lane_projections WHERE finalized_sequence=$1',
+      [tip],
+    )
+    if (Number(state.n) === laneCount) {
+      if (!checkpointSource) break
+      checkpoints = (
+        await reader.query(
+          `SELECT '0x'||encode(cp.checkpoint_id,'hex') checkpoint_id,'0x'||encode(l.lane_id,'hex') lane_id,cp.last_sequence,encode(cp.last_event_id,'hex') tip,cp.evidence_state,cp.verified_through,
+        '0x'||encode(p.tx_hash,'hex') tx_hash,b.number block_number FROM reader.checkpoint_status cp JOIN reader.lanes l ON l.id=cp.lane_pk JOIN reader.checkpoint_occurrences o ON o.context_id=cp.context_id AND o.checkpoint_id=cp.checkpoint_id
+        JOIN reader.publications p ON p.id=o.publication_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
+        WHERE cp.context_id=$1 AND cp.evidence_state='SATISFIED' AND cp.authorized AND b.canonical AND b.finalized ORDER BY l.lane_id`,
+          [ctx],
+        )
+      ).rows
+      if (checkpoints.length === laneCount) break
+    }
+    if (result.scan.state === 'IDLE' && !result.projection) await sleep(2000)
+  }
   let processes = 0
   while (processes++ < 32) {
     const step = JSON.parse(await cli(consumerEntry, 'tick', runtime))
@@ -274,6 +340,24 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     "SELECT '0x'||encode(l.lane_id,'hex') lane_id,u.last_acked_sequence sequence,encode(u.last_acked_event_id,'hex') tip FROM reader.subscription_lane_cursors u JOIN reader.lanes l ON l.id=u.lane_pk WHERE u.subscription_id=$1 ORDER BY l.lane_id",
     [sub],
   )
+  if (checkpointSource) {
+    assert.deepEqual(
+      checkpoints.map((c) => ({
+        lane_id: c.lane_id,
+        sequence: c.verified_through,
+        tip: c.tip,
+      })),
+      cursors,
+    )
+    assert.deepEqual(
+      checkpoints
+        .map((c) => [c.checkpoint_id, c.tx_hash, c.block_number])
+        .sort(),
+      checkpointSource
+        .map((c) => [c.checkpoint_id, c.tx_hash, c.block_number])
+        .sort(),
+    )
+  }
   assert.equal(cursors.length, laneCount)
   for (const c of cursors) {
     assert.equal(c.sequence, tip)
@@ -328,6 +412,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
           cursors,
           jobs,
           recoveredAck: lost,
+          ...(checkpointSource ? { checkpoints } : {}),
           consumerProcessCount: processes,
         },
         null,
@@ -386,6 +471,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     consumedUnits: '18',
     businessSha256: projectionDigest(jobs),
     recoveredAckDelivery: lost,
+    ...(checkpointSource ? { checkpoints } : {}),
     consumerProcessCount: processes,
     anchor,
     publications,
@@ -400,6 +486,10 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
       archiveBaseline.events.map((e) => e.event_id),
     )
     assert(result.publications.every((p) => p.proof.source === 'archive'))
+    if (checkpointSource) {
+      assert(outage)
+      await checkRecoveredView()
+    }
     const evidence = await retention.evidence()
     const writes = []
     const writer = {
@@ -415,8 +505,14 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     assert.equal(writes.length, publications.length)
     writeFileSync(
       join(net, 'consumer-archive.json'),
-      JSON.stringify({ ...result, archive: { ...evidence, writes } }, null, 2) +
-        '\n',
+      JSON.stringify(
+        {
+          ...result,
+          archive: { ...evidence, writes, ...(outage ? { outage } : {}) },
+        },
+        null,
+        2,
+      ) + '\n',
     )
     return
   }

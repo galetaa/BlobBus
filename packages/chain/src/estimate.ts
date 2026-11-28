@@ -1,3 +1,5 @@
+import { checkpointCall } from './sign.js'
+import type { SignedCheckpoint } from '@blobbus/config/checkpoint'
 import { BaseError, RpcRequestError, numberToHex, type Hex } from 'viem'
 import { address, bytes32, uint256, type Address } from '@blobbus/protocol'
 import { priceTransports, type Funds, type GasEstimate } from './cost.js'
@@ -130,6 +132,56 @@ export async function estimateRegistryBatch(
       blob,
       requiredTransport,
     ),
+  }
+}
+export async function estimateCheckpoint(
+  rpc: CallRpc,
+  cp: SignedCheckpoint,
+  payer: Address,
+  policy: EstimationPolicy,
+) {
+  for (const value of Object.values(policy)) uint256(value.toString())
+  if (
+    policy.gasMarginBps < 10000n ||
+    policy.maxPriorityFeePerGas > policy.maxFeePerGas
+  )
+    throw new Error('INVALID_FEE_POLICY')
+  const call = checkpointCall(cp)
+  if (quantity.parse(await rpc('eth_chainId', [])) !== call.chainId)
+    throw new Error('DOMAIN_MISMATCH')
+  const head = header.parse(
+    await rpc('eth_getBlockByNumber', ['latest', false]),
+  )
+  const at = { blockHash: head.hash, requireCanonical: true }
+  const tx = {
+    type: '0x2',
+    from: payer,
+    to: call.to,
+    data: call.data,
+    value: '0x0',
+    maxFeePerGas: numberToHex(policy.maxFeePerGas),
+    maxPriorityFeePerGas: numberToHex(policy.maxPriorityFeePerGas),
+  }
+  const [gasRaw, balanceRaw] = await Promise.all([
+    rpc('eth_estimateGas', [tx, at]),
+    rpc('eth_getBalance', [payer, at]),
+  ])
+  const gasLimit =
+    (quantity.parse(gasRaw) * policy.gasMarginBps + 9999n) / 10000n
+  if (head.baseFeePerGas + policy.maxPriorityFeePerGas > policy.maxFeePerGas)
+    throw new Error('FEE_CAP')
+  if (
+    gasLimit <= 0n ||
+    gasLimit > policy.maxGasLimit ||
+    gasLimit > head.gasLimit
+  )
+    throw new Error('GAS_CAP')
+  return {
+    head,
+    gasLimit,
+    balance: quantity.parse(balanceRaw),
+    maxFee: policy.maxFeePerGas,
+    tip: policy.maxPriorityFeePerGas,
   }
 }
 export async function quoteIsFresh(

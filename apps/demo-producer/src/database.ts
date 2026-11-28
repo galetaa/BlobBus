@@ -10,6 +10,7 @@ export const { migrate: migrateProducer, open: openProducer } = localStore(
   [
     migration,
     readFileSync(new URL('../migrations/002_drafts.sql', import.meta.url)),
+    readFileSync(new URL('../migrations/003_checkpoints.sql', import.meta.url)),
   ],
   'PRODUCER_MIGRATION_REQUIRED',
 )

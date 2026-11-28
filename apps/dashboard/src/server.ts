@@ -299,18 +299,23 @@ export function dashboardServer(
     )
     return reply.code(202).send({ ...receipt, requestId: r.id })
   })
-  api.get('/bff/v1/events/:id', async (r) => {
-    empty.parse(r.query)
-    const u = await auth.session(token(r))
-    if (
-      !u.scopes.includes('events:read') ||
-      !u.appIds.includes(auth.manifest.appId)
-    )
-      throw new AuthError(403, 'SCOPE_DENIED')
-    if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
-    const params = z.strictObject({ id: fields.shape.appId }).parse(r.params)
-    return { ...(await reader.get(params.id)), requestId: r.id }
-  })
+  for (const resource of ['events', 'checkpoints'] as const)
+    api.get('/bff/v1/' + resource + '/:id', async (r) => {
+      empty.parse(r.query)
+      const u = await auth.session(token(r))
+      if (
+        !u.scopes.includes('events:read') ||
+        !u.appIds.includes(auth.manifest.appId)
+      )
+        throw new AuthError(403, 'SCOPE_DENIED')
+      if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
+      const params = z.strictObject({ id: fields.shape.appId }).parse(r.params)
+      const detail =
+        resource === 'events'
+          ? await reader.get(params.id)
+          : await reader.getCheckpoint(params.id)
+      return { ...detail, requestId: r.id }
+    })
   const accounts = '/bff/v1/control/users'
   api.get(accounts, async (r) => ({
     ...(await users.list(token(r), r.query)),

@@ -1,6 +1,10 @@
-import { checkApiGrant } from '@blobbus/db/api-grant'
+import {
+  checkApiGrant,
+  type EventGrant,
+  type LaneGrant,
+  type ApiAction,
+} from '@blobbus/db/api-grant'
 import type { Pool } from 'pg'
-import type { PublishEventRequest } from '@blobbus/config'
 import { IntakeError } from './admission.js'
 
 export class ApiKeyAuth {
@@ -8,13 +12,8 @@ export class ApiKeyAuth {
   async check(
     bearer: string | undefined,
     appId: string,
-    e?: Pick<
-      PublishEventRequest,
-      'producer' | 'producerEpoch' | 'serviceClass'
-    >,
-    action: 'events:publish' | 'events:read' | 'payload:read' | 'protocol' = e
-      ? 'events:publish'
-      : 'protocol',
+    e?: EventGrant | LaneGrant,
+    action: ApiAction = e ? 'events:publish' : 'protocol',
   ): Promise<string> {
     const result = await checkApiGrant(this.pool, bearer, appId, e, action)
     if (result.error)

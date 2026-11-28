@@ -70,3 +70,51 @@ export const readerEvent = z.strictObject({
   conflictId: z.uuid().optional(),
   requestId: z.string().min(1).max(128),
 })
+
+export const readerCheckpoint = z.strictObject({
+  checkpointId: hash,
+  laneId: hash,
+  statement: z.strictObject({
+    protocolVersion: z.literal(1),
+    chainId: decimal.max(78),
+    registry: addr,
+    appId: hash,
+    streamId: hash,
+    producer: addr,
+    producerEpoch: uint64,
+    lastSequence: uint64,
+    lastEventId: hash,
+    issuedAtMs: uint64,
+  }),
+  authorization: z.enum(['AUTHORIZED', 'DENIED']),
+  evidenceState: z.enum([
+    'OBSERVED',
+    'FINALIZED_UNRESOLVED',
+    'SATISFIED',
+    'CONFLICT',
+    'ORPHANED',
+  ]),
+  chainState: occurrence.shape.chainState,
+  verifiedThroughSequence: uint64,
+  reasonCodes: z.array(z.string().max(64)).max(32),
+  missingPositionRanges: z
+    .array(z.strictObject({ firstSequence: uint64, lastSequence: uint64 }))
+    .max(20),
+  missingPositionRangesTruncated: z.boolean(),
+  occurrences: z
+    .array(
+      occurrence
+        .pick({
+          publicationId: true,
+          transactionHash: true,
+          blockHash: true,
+          blockNumber: true,
+          logIndex: true,
+          chainState: true,
+        })
+        .extend({ relayer: addr }),
+    )
+    .max(20),
+  occurrencesTruncated: z.boolean(),
+  requestId: z.string().min(1).max(128),
+})

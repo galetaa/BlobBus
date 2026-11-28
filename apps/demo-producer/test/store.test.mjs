@@ -11,7 +11,12 @@ import { tmpdir } from 'node:os'
 import { randomUUID } from 'node:crypto'
 import { verifyEnvelope } from '@blobbus/config'
 import { actor, fields } from './draft-support.mjs'
-import { migrateProducer, transaction, DraftCatalog } from '../dist/index.js'
+import {
+  migrateProducer,
+  transaction,
+  DraftCatalog,
+  ProducerCheckpoints,
+} from '../dist/index.js'
 import { openStore, manifest, command, envelope, signer } from './support.mjs'
 
 const harness = fileURLToPath(new URL('./process.mjs', import.meta.url))
@@ -214,5 +219,79 @@ test('SQLite backup restores committed outbox, lane and command outcome', async 
   assert.equal(
     copy.db.prepare('PRAGMA integrity_check').get().integrity_check,
     'ok',
+  )
+})
+
+test('Checkpoint signing and replay pin the original SQLite outbox prefix across restart', async (t) => {
+  const path = database(t)
+  let store = openStore(path)
+  const key = randomUUID(),
+    input = {
+      commandKey: key,
+      producer: command.producer,
+      producerEpoch: command.producerEpoch,
+      streamId: command.streamId,
+    }
+  let checkpoints = new ProducerCheckpoints(store)
+  const sign = (id) => signer.sign({ hash: id })
+  const empty = checkpoints.prepare(input, () => 1n)
+  assert.throws(
+    () =>
+      checkpoints.prepare({
+        ...input,
+        commandKey: randomUUID(),
+        lastSequence: '1',
+      }),
+    /PREFIX_UNAVAILABLE/,
+  )
+  await assert.rejects(checkpoints.envelope(key), /PENDING_SIGNATURE/)
+  await assert.rejects(
+    checkpoints.sign(key, '0x' + '11'.repeat(20), sign),
+    /WRONG_CHECKPOINT_SIGNER/,
+  )
+  const tip = store.append(command)
+  store.db.close()
+  store = openStore(path)
+  t.after(() => store.db.close())
+  checkpoints = new ProducerCheckpoints(store)
+  assert.equal(
+    checkpoints.prepare(input, () => {
+      throw Error('clock used on retry')
+    }),
+    empty,
+  )
+  const old = await checkpoints.sign(key, command.producer, sign)
+  assert.equal(old.lastSequence, '0')
+  assert.equal(old.lastEventId, '0x' + '00'.repeat(32))
+  assert.throws(
+    () => checkpoints.prepare({ ...input, lastSequence: '0' }),
+    /IDEMPOTENCY_KEY_REUSED/,
+  )
+  const current = { ...input, commandKey: randomUUID() }
+  checkpoints.prepare(current, () => 2n)
+  await assert.rejects(
+    checkpoints.sign(
+      current.commandKey,
+      command.producer,
+      async () => old.signature,
+    ),
+    /INVALID_SIGNATURE/,
+  )
+  const [one, two] = await Promise.all(
+    [0, 1].map(() =>
+      checkpoints.sign(current.commandKey, command.producer, sign),
+    ),
+  )
+  assert.deepEqual(one, two)
+  assert.equal(one.lastSequence, '1')
+  assert.equal(one.lastEventId, tip)
+  assert.equal(one.issuedAtMs, '2')
+  assert.throws(
+    () => store.db.exec("UPDATE producer_checkpoints SET statement='{}'"),
+    /immutable/,
+  )
+  assert.throws(
+    () => store.db.exec('DELETE FROM producer_checkpoints'),
+    /immutable/,
   )
 })

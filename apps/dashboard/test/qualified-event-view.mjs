@@ -5,20 +5,21 @@ import { createServer } from 'node:net'
 import { once } from 'node:events'
 import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { Buffer } from 'node:buffer'
 import process from 'node:process'
 import pg from 'pg'
 import { chromium } from 'playwright-core'
 import { readApplication } from '@blobbus/config/files'
 import { formatApiKey } from '@blobbus/config/api-key'
-import { readerEvent } from '@blobbus/config/reader-view'
+import { readerEvent, readerCheckpoint } from '@blobbus/config/reader-view'
 import { ReaderEventClient } from '@blobbus/sdk/reader-event'
 import { JobDraftClient } from '@blobbus/sdk/job-drafts'
 import {
   DraftCatalog,
   ProducerStore,
   openProducer,
+  migrateProducer,
   DraftPages,
   JobServiceAuth,
   draftServer,
@@ -28,13 +29,13 @@ import { DashboardAuth } from '../dist/auth.js'
 import { OwnerUsers } from '../dist/users.js'
 import { dashboardServer } from '../dist/server.js'
 import { mountWeb } from '../dist/web.js'
-export async function readPublishedJob(
+async function viewerPage(
   t,
-  { net, readerBase, owner, origin, receipt },
+  { net, readerBase, owner, manifestDigest, catalogPath, initialPath },
 ) {
   const app = readApplication(
     join(net, 'dispatch-app.json'),
-    origin.manifestDigest,
+    manifestDigest,
     fileURLToPath(
       new URL('../../../packages/config/schemas/', import.meta.url),
     ),
@@ -89,22 +90,21 @@ export async function readPublishedJob(
     "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$3,'reader metadata','local-demo')",
     [key, createHash('sha256').update(secret).digest(), actor],
   )
-  const lane = app.lanes[0]
-  await owner.query(
-    "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,2)",
-    [
-      key,
-      Buffer.from(app.appId.slice(2), 'hex'),
-      Buffer.from(lane.producer.slice(2), 'hex'),
-      lane.producerEpoch,
-    ],
-  )
+  for (const lane of app.lanes)
+    await owner.query(
+      "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,2) ON CONFLICT DO NOTHING",
+      [
+        key,
+        Buffer.from(app.appId.slice(2), 'hex'),
+        Buffer.from(lane.producer.slice(2), 'hex'),
+        lane.producerEpoch,
+      ],
+    )
   const catalog = new DraftCatalog(
-    new ProducerStore(
-      openProducer(join(net, 'dispatch-producer.sqlite')),
-      app,
-      { pendingSignatureLimit: 64, requestedUnitsLimit: 1000000000n },
-    ),
+    new ProducerStore(openProducer(catalogPath), app, {
+      pendingSignatureLimit: 64,
+      requestedUnitsLimit: 1000000000n,
+    }),
   )
   const token = randomBytes(32).toString('hex'),
     producer = draftServer(
@@ -146,10 +146,24 @@ export async function readPublishedJob(
     locale: 'ru-RU',
   })
   page.setDefaultTimeout(10000)
-  await page.goto(base + '/jobs')
+  await page.goto(base + initialPath)
   await page.getByLabel('Логин', { exact: true }).fill('evidence.viewer')
   await page.getByLabel('Пароль', { exact: true }).fill(pass)
   await page.getByRole('button', { name: 'Войти', exact: true }).click()
+  return { page, base }
+}
+export async function readPublishedJob(
+  t,
+  { net, readerBase, owner, origin, receipt },
+) {
+  const { page, base } = await viewerPage(t, {
+    net,
+    readerBase,
+    owner,
+    manifestDigest: origin.manifestDigest,
+    catalogPath: join(net, 'dispatch-producer.sqlite'),
+    initialPath: '/jobs',
+  })
   await page.getByRole('link', { name: /Синтетический расчёт GPU/ }).click()
   const pending = page.waitForResponse(
     (r) => r.url() === base + '/bff/v1/events/' + origin.eventId,
@@ -186,4 +200,57 @@ export async function readPublishedJob(
       2,
     ) + '\n',
   )
+}
+
+export async function checkPrefixInBrowser(
+  t,
+  { net, readerBase, owner, baseline },
+) {
+  const catalogPath = join(process.env.PGHOST, 'empty-catalog.sqlite')
+  migrateProducer(catalogPath)
+  const { page, base } = await viewerPage(t, {
+    net,
+    readerBase,
+    owner,
+    manifestDigest: baseline.manifestDigest,
+    catalogPath,
+    initialPath: '/events',
+  })
+  const id = baseline.checkpoints[0].checkpoint_id
+  await page.getByLabel('Checkpoint ID', { exact: true }).fill(id)
+  await mkdir(join(net, 'screens'), { recursive: true })
+  async function capture(action, state, file) {
+    const response = page.waitForResponse(
+      (r) => r.url() === base + '/bff/v1/checkpoints/' + id,
+    )
+    await action()
+    const r = await response
+    assert.equal(r.status(), 200)
+    const cp = readerCheckpoint.parse(await r.json())
+    assert.equal(cp.checkpointId, id)
+    assert.equal(cp.evidenceState, state)
+    if (state === 'FINALIZED_UNRESOLVED') {
+      assert.equal(cp.verifiedThroughSequence, '0')
+      await page.getByText('С 1 по 10', { exact: true }).waitFor()
+    } else {
+      assert.equal(cp.verifiedThroughSequence, '10')
+      await page
+        .getByText('Полнота подтверждена до подписанной позиции', {
+          exact: true,
+        })
+        .waitFor()
+    }
+    await page.screenshot({ path: join(net, 'screens', file), fullPage: true })
+  }
+  await capture(
+    () => page.getByRole('button', { name: 'Проверить границу' }).click(),
+    'FINALIZED_UNRESOLVED',
+    'checkpoint-gap.png',
+  )
+  return () =>
+    capture(
+      () => page.getByRole('button', { name: 'Обновить', exact: true }).click(),
+      'SATISFIED',
+      'checkpoint-satisfied.png',
+    )
 }

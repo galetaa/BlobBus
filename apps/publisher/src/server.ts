@@ -1,3 +1,4 @@
+import { checkpointRoutes } from './checkpoints.js'
 import { eventRoutes } from './event-view.js'
 import Fastify from 'fastify'
 import { randomUUID } from 'node:crypto'
@@ -154,6 +155,7 @@ export function publisherServer(
       .header('Location', result.statusUrl)
       .send({ ...result, requestId: req.id })
   })
+  checkpointRoutes(app, store, auth, rate)
   eventRoutes(app, store, auth)
   return app
 }

@@ -1,8 +1,11 @@
+import { signedCheckpoint, verifyCheckpoint } from '@blobbus/config/checkpoint'
+import { dbHex } from '@blobbus/db/transaction'
 import { randomUUID } from 'node:crypto'
 import type { Address, Bytes32, Signature65 } from '@blobbus/protocol'
 import {
   createElectraSidecar,
   estimateRegistryBatch,
+  estimateCheckpoint,
   quoteIsFresh,
   type CallRpc,
   type EstimationPolicy,
@@ -15,6 +18,7 @@ import { cancelPrepared, reconcileFamily } from './reconciliation.js'
 import type { SenderLease } from './sender-account.js'
 
 export interface WorkerNetwork {
+  relayCheckpoints?: boolean
   requiredTransport?: 'CALLDATA' | 'BLOB' | undefined
   rpc: CallRpc
   checkDeployment: () => Promise<void>
@@ -92,6 +96,38 @@ export async function dispatchTick(
     return { state: check.state, familyId: family.id }
   }
   const ids = await discoverQueue(db, ctx, new Date())
+  if (network.relayCheckpoints) {
+    // Pick the oldest eligible event or checkpoint when both queues have work.
+    const job = (
+      await db.query(
+        `SELECT j.id,j.statement,j.checkpoint_id FROM publisher.checkpoint_relay_jobs j
+      WHERE j.context_id=$1 AND NOT EXISTS(SELECT 1 FROM publisher.nonce_families f WHERE f.checkpoint_operation_id=j.id AND f.resolution<>'CANCELLED')
+      AND NOT EXISTS(SELECT 1 FROM publisher.queue_items q WHERE q.context_id=j.context_id AND q.event_id=ANY($2::bytea[]) AND q.accepted_at<j.accepted_at)
+      ORDER BY j.accepted_at,j.id LIMIT 1`,
+        [ctx, ids.map((id) => Buffer.from(id.slice(2), 'hex'))],
+      )
+    ).rows[0]
+    if (job) {
+      const cp = signedCheckpoint.parse(job.statement)
+      if (
+        (await verifyCheckpoint(cp, store.manifest)) !==
+        dbHex(job.checkpoint_id)
+      )
+        throw new Error('CHECKPOINT_ID_MISMATCH')
+      const estimate = await estimateCheckpoint(rpc, cp, payer, fees)
+      const nonces = await accountNonces(rpc, payer)
+      if (!(await quoteIsFresh(rpc, estimate.head)))
+        return { state: 'STALE_QUOTE' }
+      const familyId = await store.prepareCheckpoint(
+        lease,
+        job.id,
+        estimate,
+        nonces,
+        payer,
+      )
+      return { state: 'PREPARED', familyId }
+    }
+  }
   if (!ids.length) return { state: 'EMPTY' }
   const plan = await loadQueuePlan(db, ctx, store.manifest, ids)
   const sidecar = createElectraSidecar(plan.batch, 'electra')

@@ -1,3 +1,8 @@
+import {
+  checkpointReceipt,
+  signedCheckpoint,
+  verifyCheckpoint,
+} from '@blobbus/config/checkpoint'
 import { clientApiKey } from '@blobbus/config/api-key'
 import { readJson, BodyReadFailure, serviceOrigin } from './transport.js'
 import { z } from 'zod'
@@ -135,6 +140,29 @@ export class PublisherClient {
       )
     }
     return { status: response.status, body }
+  }
+  async submitCheckpoint(input: unknown, signal?: AbortSignal) {
+    const cp = signedCheckpoint.parse(input),
+      id = await verifyCheckpoint(cp, this.manifest)
+    await this.preflight(signal)
+    const reply = await this.request(
+      '/v1/checkpoints',
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'idempotency-key': id },
+        body: JSON.stringify(cp),
+      },
+      signal,
+    )
+    const result = checkpointReceipt.safeParse(reply.body)
+    if (
+      !result.success ||
+      result.data.checkpointId !== id ||
+      result.data.statusUrl !== '/v1/checkpoints/' + id ||
+      reply.status !== (result.data.result === 'ACCEPTED' ? 202 : 200)
+    )
+      throw new SubmissionFailure('INVALID_PUBLISHER_RESPONSE', false)
+    return result.data
   }
   async preflight(signal?: AbortSignal) {
     const { body } = await this.request(

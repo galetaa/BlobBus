@@ -1,3 +1,4 @@
+import { CheckpointDetail } from '../ui/checkpoints'
 import { EventSearch, EventDetail } from '../ui/events'
 import Head from 'next/head'
 import Link from 'next/link'
@@ -217,7 +218,9 @@ function Workspace({
           ) : section === 'users' && s.role === 'owner' ? (
             <Users s={s} c={c.data} />
           ) : section === 'events' && s.scopes.includes('events:read') ? (
-            id ? (
+            id === 'checkpoint' && mode ? (
+              <CheckpointDetail id={mode} />
+            ) : id ? (
               <EventDetail id={id} />
             ) : (
               <EventSearch />

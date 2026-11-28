@@ -1,3 +1,4 @@
+import { signedCheckpoint, verifyCheckpoint } from '@blobbus/config/checkpoint'
 import { randomUUID } from 'node:crypto'
 import type { Pool, PoolClient } from 'pg'
 import {
@@ -14,6 +15,8 @@ import {
   createElectraSidecar,
   registryBatch,
   signRegistryTransaction,
+  signCheckpointTransaction,
+  type estimateCheckpoint,
   priceTransports,
   type estimateRegistryBatch,
 } from '@blobbus/chain'
@@ -84,6 +87,79 @@ async function lockContext(c: PoolClient, ctx: string) {
   return r
 }
 
+async function senderAllocation(
+  c: PoolClient,
+  ctx: string,
+  accountId: string,
+  nextNonce: string,
+  pausedReason: string | null,
+  nonces: NonceObservation,
+) {
+  if (pausedReason) throw new Error(pausedReason)
+  if (
+    (
+      await c.query(
+        "SELECT 1 FROM publisher.nonce_families WHERE signer_account_id=$1 AND resolution='OPEN' LIMIT 1",
+        [accountId],
+      )
+    ).rowCount
+  )
+    throw new Error('SENDER_BUSY')
+  const nonce = BigInt(nextNonce)
+  if (nonces.latest > nonce) {
+    await c.query(
+      "UPDATE publisher.signer_accounts SET paused_reason='UNEXPECTED_NONCE_CONSUMED' WHERE id=$1",
+      [accountId],
+    )
+    return null
+  }
+  if (nonces.latest !== nonce || nonces.pending !== nonce)
+    throw new Error('NONCE_RECONCILIATION_REQUIRED')
+  const {
+    rows: [funds],
+  } = await c.query(
+    'SELECT * FROM publisher.sender_budgets WHERE context_id=$1 AND account_id=$2 FOR UPDATE',
+    [ctx, accountId],
+  )
+  if (!funds) throw new Error('SENDER_CONFIGURATION_MISMATCH')
+  return { nonce, funds }
+}
+async function reserveAttempt(
+  c: PoolClient,
+  ctx: string,
+  lease: SenderLease,
+  familyId: string,
+  attemptId: string,
+  maxFee: bigint,
+  tip: bigint,
+  blobFee: bigint,
+  upper: bigint,
+) {
+  await c.query(
+    `INSERT INTO publisher.tx_attempts(id,family_id,generation,state,max_fee,tip,blob_fee,fence_at_write) VALUES($1,$2,0,'PREPARED',$3,$4,$5,$6)`,
+    [
+      attemptId,
+      familyId,
+      String(maxFee),
+      String(tip),
+      String(blobFee),
+      lease.token,
+    ],
+  )
+  await c.query(
+    "INSERT INTO publisher.budget_ledger(context_id,account_id,family_id,attempt_id,kind,amount_wei) VALUES($1,$2,$3,$4,'RESERVE',$5)",
+    [ctx, lease.accountId, familyId, attemptId, String(upper)],
+  )
+  await c.query(
+    'UPDATE publisher.sender_budgets SET reserved_wei=reserved_wei+$3,revision=revision+1 WHERE context_id=$1 AND account_id=$2',
+    [ctx, lease.accountId, String(upper)],
+  )
+  await guardedAccount(c, lease)
+  await c.query(
+    'UPDATE publisher.signer_accounts SET next_nonce=next_nonce+1 WHERE id=$1',
+    [lease.accountId],
+  )
+}
 export class DispatchStore {
   constructor(
     readonly db: Pool,
@@ -146,33 +222,16 @@ export class DispatchStore {
           throw new Error('OPERATION_MISMATCH')
         return { familyId: input.operationId }
       }
-      if (a.paused_reason) throw new Error(a.paused_reason)
-      if (
-        (
-          await c.query(
-            "SELECT 1 FROM publisher.nonce_families WHERE signer_account_id=$1 AND resolution='OPEN' LIMIT 1",
-            [a.id],
-          )
-        ).rowCount
+      const allocation = await senderAllocation(
+        c,
+        ctx,
+        a.id,
+        a.next_nonce,
+        a.paused_reason,
+        nonces,
       )
-        throw new Error('SENDER_BUSY')
-      const nonce = BigInt(a.next_nonce)
-      if (nonces.latest > nonce) {
-        await c.query(
-          "UPDATE publisher.signer_accounts SET paused_reason='UNEXPECTED_NONCE_CONSUMED' WHERE id=$1",
-          [a.id],
-        )
-        return { error: 'UNEXPECTED_NONCE_CONSUMED' }
-      }
-      if (nonces.latest !== nonce || nonces.pending !== nonce)
-        throw new Error('NONCE_RECONCILIATION_REQUIRED')
-      const {
-        rows: [funds],
-      } = await c.query(
-        'SELECT * FROM publisher.sender_budgets WHERE context_id=$1 AND account_id=$2 FOR UPDATE',
-        [ctx, a.id],
-      )
-      if (!funds) throw new Error('SENDER_CONFIGURATION_MISMATCH')
+      if (!allocation) return { error: 'UNEXPECTED_NONCE_CONSUMED' }
+      const { nonce, funds } = allocation
       const prices = priceTransports(
         estimate.quote,
         {
@@ -263,29 +322,94 @@ export class DispatchStore {
           material ? dbBytes(material.versionedHash) : null,
         ],
       )
+      await reserveAttempt(
+        c,
+        ctx,
+        lease,
+        familyId,
+        attemptId,
+        estimate.quote.maxFeePerGas,
+        input.tip,
+        material ? estimate.quote.maxFeePerBlobGas : 0n,
+        price.upperWei,
+      )
+      return { familyId }
+    })
+    if (result.error) throw new Error(result.error)
+    return result.familyId!
+  }
+
+  async prepareCheckpoint(
+    lease: SenderLease,
+    operationId: string,
+    estimate: Awaited<ReturnType<typeof estimateCheckpoint>>,
+    nonces: NonceObservation,
+    payer: string,
+  ) {
+    const ctx = this.contextId
+    const result = await inTransaction(this.db, async (c) => {
+      const policy = await lockContext(c, ctx)
+      const a = await guardedAccount(c, lease)
+      if (policy.config_digest.toString('hex') !== this.policyDigest)
+        throw new Error('POLICY_CHANGED')
+      if (
+        dbHex(a.address) !== payer ||
+        BigInt(a.chain_id) !== this.manifest.domain.chainId
+      )
+        throw new Error('SENDER_CONFIGURATION_MISMATCH')
+      const job = (
+        await c.query(
+          'SELECT id FROM publisher.checkpoint_relay_jobs WHERE id=$1 AND context_id=$2',
+          [operationId, ctx],
+        )
+      ).rows[0]
+      if (!job) throw new Error('CHECKPOINT_NOT_FOUND')
+      const existing = (
+        await c.query(
+          "SELECT id FROM publisher.nonce_families WHERE checkpoint_operation_id=$1 AND resolution<>'CANCELLED'",
+          [operationId],
+        )
+      ).rows[0]
+      if (existing) return { familyId: String(existing.id) }
+      const allocation = await senderAllocation(
+        c,
+        ctx,
+        a.id,
+        a.next_nonce,
+        a.paused_reason,
+        nonces,
+      )
+      if (!allocation) return { error: 'UNEXPECTED_NONCE_CONSUMED' }
+      const { nonce, funds } = allocation,
+        upper = estimate.gasLimit * estimate.maxFee
+      if (
+        BigInt(funds.reserved_wei) + BigInt(funds.finalized_wei) + upper >
+        BigInt(funds.total_wei)
+      )
+        throw new Error('BUDGET_EXHAUSTED')
+      if (upper > estimate.balance) throw new Error('INSUFFICIENT_BALANCE')
+      const familyId = randomUUID()
       await c.query(
-        `INSERT INTO publisher.tx_attempts(id,family_id,generation,state,max_fee,tip,blob_fee,fence_at_write) VALUES($1,$2,0,'PREPARED',$3,$4,$5,$6)`,
+        'INSERT INTO publisher.nonce_families(id,context_id,signer_account_id,account_nonce,checkpoint_operation_id,gas_limit) VALUES($1,$2,$3,$4,$5,$6)',
         [
-          attemptId,
           familyId,
-          String(estimate.quote.maxFeePerGas),
-          String(input.tip),
-          String(material ? estimate.quote.maxFeePerBlobGas : 0n),
-          lease.token,
+          ctx,
+          a.id,
+          String(nonce),
+          operationId,
+          String(estimate.gasLimit),
         ],
       )
-      await c.query(
-        "INSERT INTO publisher.budget_ledger(context_id,account_id,family_id,attempt_id,kind,amount_wei) VALUES($1,$2,$3,$4,'RESERVE',$5)",
-        [ctx, a.id, familyId, attemptId, String(price.upperWei)],
-      )
-      await c.query(
-        'UPDATE publisher.sender_budgets SET reserved_wei=reserved_wei+$3,revision=revision+1 WHERE context_id=$1 AND account_id=$2',
-        [ctx, a.id, String(price.upperWei)],
-      )
-      await guardedAccount(c, lease)
-      await c.query(
-        'UPDATE publisher.signer_accounts SET next_nonce=next_nonce+1 WHERE id=$1',
-        [a.id],
+      await reserveAttempt(
+        c,
+        ctx,
+        lease,
+        familyId,
+        randomUUID(),
+        estimate.maxFee,
+        estimate.tip,
+        0n,
+        upper,
       )
       return { familyId }
     })
@@ -298,8 +422,8 @@ export class DispatchStore {
       rows: [r],
     } = await this.db.query(
       `SELECT t.*,f.account_nonce,f.gas_limit,f.blob_versioned_hash,b.batch_bytes,b.batch_hash,b.message_count,b.transport,
-      a.address,b.id AS batch_id FROM publisher.nonce_families f JOIN publisher.tx_attempts t ON t.family_id=f.id
-      JOIN publisher.batches b ON b.id=f.batch_id JOIN publisher.signer_accounts a ON a.id=f.signer_account_id
+      a.address,b.id AS batch_id,j.statement,j.checkpoint_id FROM publisher.nonce_families f JOIN publisher.tx_attempts t ON t.family_id=f.id
+      LEFT JOIN publisher.checkpoint_relay_jobs j ON j.id=f.checkpoint_operation_id LEFT JOIN publisher.batches b ON b.id=f.batch_id JOIN publisher.signer_accounts a ON a.id=f.signer_account_id
       WHERE f.id=$1 AND f.context_id=$2 AND a.id=$3 ORDER BY t.generation DESC LIMIT 1`,
       [familyId, this.contextId, accountId],
     )
@@ -321,6 +445,7 @@ export class DispatchStore {
       if (account.paused_reason) throw new Error(account.paused_reason)
       if (policy.config_digest.toString('hex') !== this.policyDigest)
         throw new Error('POLICY_CHANGED')
+      if (row.checkpoint_id) return
       const {
         rows: [ok],
       } = await c.query(
@@ -334,49 +459,63 @@ export class DispatchStore {
       if (!ok || ok.eligible !== ok.message_count) throw new Error('STALE_PLAN')
     }
     await inTransaction(this.db, checkSigning)
-    const context = {
-      chainId: this.manifest.domain.chainId,
-      registry: this.manifest.domain.verifyingContract,
-      appId: this.manifest.appId,
+    const terms = {
+      nonce: BigInt(row.account_nonce),
+      gasLimit: BigInt(row.gas_limit),
+      maxFeePerGas: BigInt(row.max_fee),
+      maxPriorityFeePerGas: BigInt(row.tip),
+      maxFeePerBlobGas: BigInt(row.blob_fee),
     }
-    const decoded = decodeCanonicalBatch(row.batch_bytes, {
-      ...context,
-      byteLength: row.batch_bytes.length,
-      messageCount: row.message_count,
-    })
-    const records = []
-    for (const record of decoded.records) {
-      const check = await verifyRecord(context, record, this.manifest.policy)
-      if (!check.valid) throw new Error('INVALID_STORED_EVENT')
-      records.push(check.event)
+    const payer = address(dbHex(row.address))
+    const signIntent = async () => {
+      if (row.checkpoint_id) {
+        const cp = signedCheckpoint.parse(row.statement)
+        if (
+          (await verifyCheckpoint(cp, this.manifest)) !==
+          dbHex(row.checkpoint_id)
+        )
+          throw new Error('CHECKPOINT_ID_MISMATCH')
+        return signCheckpointTransaction(cp, terms, payer, signDigest)
+      }
+      const context = {
+        chainId: this.manifest.domain.chainId,
+        registry: this.manifest.domain.verifyingContract,
+        appId: this.manifest.appId,
+      }
+      const decoded = decodeCanonicalBatch(row.batch_bytes, {
+        ...context,
+        byteLength: row.batch_bytes.length,
+        messageCount: row.message_count,
+      })
+      const records = []
+      for (const record of decoded.records) {
+        const check = await verifyRecord(context, record, this.manifest.policy)
+        if (!check.valid) throw new Error('INVALID_STORED_EVENT')
+        records.push(check.event)
+      }
+      const batch = registryBatch(context, records)
+      if (batch.hash !== dbHex(row.batch_hash))
+        throw new Error('BATCH_HASH_MISMATCH')
+      const material =
+        row.transport === 'BLOB'
+          ? createElectraSidecar(batch, 'electra')
+          : undefined
+      if (
+        material &&
+        (!row.blob_versioned_hash ||
+          dbHex(row.blob_versioned_hash) !== material.versionedHash)
+      )
+        throw new Error('SIDECAR_BATCH_MISMATCH')
+      return signRegistryTransaction(
+        batch,
+        row.transport,
+        material,
+        terms,
+        payer,
+        signDigest,
+      )
     }
-    const batch = registryBatch(context, records)
-    if (batch.hash !== dbHex(row.batch_hash))
-      throw new Error('BATCH_HASH_MISMATCH')
-    const material =
-      row.transport === 'BLOB'
-        ? createElectraSidecar(batch, 'electra')
-        : undefined
-    if (
-      material &&
-      (!row.blob_versioned_hash ||
-        dbHex(row.blob_versioned_hash) !== material.versionedHash)
-    )
-      throw new Error('SIDECAR_BATCH_MISMATCH')
-    const signed = await signRegistryTransaction(
-      batch,
-      row.transport,
-      material,
-      {
-        nonce: BigInt(row.account_nonce),
-        gasLimit: BigInt(row.gas_limit),
-        maxFeePerGas: BigInt(row.max_fee),
-        maxPriorityFeePerGas: BigInt(row.tip),
-        maxFeePerBlobGas: BigInt(row.blob_fee),
-      },
-      address(dbHex(row.address)),
-      signDigest,
-    )
+    const signed = await signIntent()
     return inTransaction(this.db, async (c) => {
       await checkSigning(c)
       const result = await c.query(
@@ -392,7 +531,7 @@ export class DispatchStore {
         ],
       )
       if (!result.rowCount) throw new Error('ATTEMPT_STATE_CHANGED')
-      if (material)
+      if (row.transport === 'BLOB')
         await c.query(
           'INSERT INTO publisher.archive_jobs(content_id,context_id) SELECT batch_id,context_id FROM publisher.nonce_families WHERE id=$1 ON CONFLICT DO NOTHING',
           [row.family_id],

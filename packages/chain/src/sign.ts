@@ -1,4 +1,16 @@
-import { concatHex, keccak256, numberToHex, toRlp, type Hex } from 'viem'
+import { checkpointAbi } from './publication.js'
+import {
+  checkpointMessage,
+  type SignedCheckpoint,
+} from '@blobbus/config/checkpoint'
+import {
+  encodeFunctionData,
+  concatHex,
+  keccak256,
+  numberToHex,
+  toRlp,
+  type Hex,
+} from 'viem'
 import {
   bytes32,
   matchesProducer,
@@ -34,14 +46,49 @@ export async function signRegistryTransaction(
   payer: Address,
   signDigest: (digest: Bytes32) => Promise<Signature65>,
 ) {
+  return signCall(
+    registryCall(batch, transport, material),
+    material,
+    terms,
+    payer,
+    signDigest,
+  )
+}
+export function checkpointCall(cp: SignedCheckpoint) {
+  return {
+    type: 'eip1559' as const,
+    value: 0n,
+    chainId: BigInt(cp.chainId),
+    to: cp.registry,
+    data: encodeFunctionData({
+      abi: checkpointAbi,
+      functionName: 'publishCheckpoint',
+      args: [checkpointMessage(cp), cp.signature],
+    }),
+  }
+}
+export function signCheckpointTransaction(
+  cp: SignedCheckpoint,
+  terms: SendTerms,
+  payer: Address,
+  signDigest: (digest: Bytes32) => Promise<Signature65>,
+) {
+  return signCall(checkpointCall(cp), undefined, terms, payer, signDigest)
+}
+async function signCall(
+  call: ReturnType<typeof registryCall>,
+  material: ElectraSidecar | undefined,
+  terms: SendTerms,
+  payer: Address,
+  signDigest: (digest: Bytes32) => Promise<Signature65>,
+) {
   uint64(terms.nonce.toString())
   if (
     terms.gasLimit <= 0n ||
     terms.maxPriorityFeePerGas > terms.maxFeePerGas ||
-    (transport === 'CALLDATA' && terms.maxFeePerBlobGas !== 0n)
+    (call.type === 'eip1559' && terms.maxFeePerBlobGas !== 0n)
   )
     throw new RangeError('INVALID_FEE_TERMS')
-  const call = registryCall(batch, transport, material)
   const type = call.type === 'eip1559' ? '0x02' : '0x03'
   // Keep full-width chainId and nonce through RLP encoding.
   const fields: (Hex | readonly Hex[])[] = [

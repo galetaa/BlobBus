@@ -53,6 +53,41 @@ function verify(p) {
   assert(objects.some((o) => BigInt(o.attempts) >= 2n))
   assert(objects.every((o) => o.state === 'AVAILABLE' && o.verifiedAt))
   const fault = replay.archive
+  if (publisher.relayReceipts) {
+    const outage = fault.outage
+    assert.equal(outage.inbox, 0)
+    assert.equal(outage.received, 0)
+    assert.equal(outage.archiveHttp503.length, 2)
+    assert(outage.archiveHttp503.every((n) => n > 0))
+    assert.equal(outage.bounds.length, 6)
+    assert.deepEqual(
+      outage.bounds.map((cp) => cp.checkpointId).sort(),
+      direct.checkpoints.map((cp) => cp.checkpoint_id).sort(),
+    )
+    for (const bound of outage.bounds) {
+      assert.equal(bound.verifiedThroughSequence, '0')
+      assert.equal(bound.evidenceState, 'FINALIZED_UNRESOLVED')
+      assert.deepEqual(bound.missingPositionRanges, [
+        { firstSequence: '1', lastSequence: '10' },
+      ])
+    }
+    for (const pub of direct.publications) {
+      const sources = outage.publications.filter(
+        (p) => p.tx_hash === pub.tx_hash,
+      )
+      assert(
+        sources.every(
+          (p) =>
+            p.outcome === 'UNAVAILABLE' && p.availability === 'UNAVAILABLE',
+        ),
+      )
+      assert.deepEqual(
+        sources.map((p) => p.source_id),
+        ['a2-independent', 'archive/s3', 'archive/secondary'],
+      )
+    }
+    assert.deepEqual(direct.checkpoints, replay.checkpoints)
+  }
   assert.equal(fault.corrupt.availability, 'CORRUPT')
   assert.equal(fault.corrupt.records, '0')
   assert(fault.sidecarHttp410 >= replay.publications.length)

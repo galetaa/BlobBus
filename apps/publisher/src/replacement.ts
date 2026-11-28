@@ -31,7 +31,7 @@ export async function prepareReplacement(
       rows: [t],
     } = await c.query(
       `SELECT t.*,f.gas_limit,f.resolution,b.transport,f.account_nonce FROM publisher.tx_attempts t
-      JOIN publisher.nonce_families f ON f.id=t.family_id JOIN publisher.batches b ON b.id=f.batch_id
+      JOIN publisher.nonce_families f ON f.id=t.family_id LEFT JOIN publisher.batches b ON b.id=f.batch_id
       WHERE f.context_id=$1 AND f.signer_account_id=$2 AND f.id=$3 ORDER BY t.generation DESC LIMIT 1 FOR UPDATE OF t,f`,
       [ctx, a.id, familyId],
     )

@@ -15,6 +15,7 @@ import { reconcileFamily } from './reconciliation.js'
 
 const u256 = z.string().transform((v) => BigInt(uint256(v)))
 const feeConfig = z.strictObject({
+  relayCheckpoints: z.boolean().default(false),
   requiredTransport: z.enum(['CALLDATA', 'BLOB']).optional(),
   maxFeePerGas: u256,
   maxPriorityFeePerGas: u256,
@@ -31,13 +32,14 @@ function configuredNetwork(
       readBounded(env('BB_PAYER_KEY_FILE'), 128).toString('ascii').trim(),
     ),
   )
-  const { requiredTransport, ...fees } = feeConfig.parse(
+  const { requiredTransport, relayCheckpoints, ...fees } = feeConfig.parse(
     parseExactJson(readBounded(env('BB_DISPATCH_FEES_FILE'), 8192), 8192),
   )
   return {
     ...qualifiedSources(manifest, env),
     payer: address(account.address.toLowerCase()),
     fees,
+    relayCheckpoints,
     requiredTransport,
     sign: async (digest: ReturnType<typeof bytes32>) =>
       signature65(await account.sign({ hash: digest })),

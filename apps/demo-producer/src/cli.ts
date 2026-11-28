@@ -1,10 +1,11 @@
+import { ProducerCheckpoints } from './checkpoints.js'
 import { serveDrafts } from './draft-service.js'
 import { PublisherClient } from '@blobbus/sdk'
 import { dispatchNext } from './dispatch.js'
 import { parseArgs } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
 import { privateKeyToAccount } from 'viem/accounts'
-import { address, bytes32, uint64 } from '@blobbus/protocol'
+import { address, bytes32, signature65, uint64 } from '@blobbus/protocol'
 import { parseExactJson } from '@blobbus/config'
 import { migrateProducer, openProducer } from './database.js'
 import { ProducerStore } from './store.js'
@@ -21,6 +22,7 @@ async function main() {
       command: { type: 'string' },
       publisher: { type: 'string' },
       'event-id': { type: 'string' },
+      'command-key': { type: 'string' },
       'credential-file': { type: 'string' },
       'key-file': { type: 'string' },
       'pending-limit': { type: 'string' },
@@ -53,7 +55,49 @@ async function main() {
         uint64(values['units-limit'] ?? '1000000000'),
       ),
     })
-    if (action === 'serve') await serveDrafts(store)
+    const checkpoints = new ProducerCheckpoints(store)
+    if (action === 'prepare-checkpoint' && values.command) {
+      console.log(
+        JSON.stringify({
+          checkpointId: checkpoints.prepare(
+            parseExactJson(readBounded(values.command, 8192), 8192),
+          ),
+        }),
+      )
+    } else if (
+      action === 'sign-checkpoint' &&
+      values['command-key'] &&
+      values['key-file']
+    ) {
+      const account = privateKeyToAccount(
+        bytes32(readBounded(values['key-file'], 128).toString('ascii').trim()),
+      )
+      const envelope = await checkpoints.sign(
+        values['command-key'],
+        account.address.toLowerCase(),
+        async (hash) => signature65(await account.sign({ hash })),
+      )
+      console.log(
+        JSON.stringify({
+          checkpointId: envelope.expectedCheckpointId,
+          state: 'READY_TO_SEND',
+        }),
+      )
+    } else if (
+      action === 'submit-checkpoint' &&
+      values['command-key'] &&
+      values.publisher &&
+      values['credential-file']
+    ) {
+      const client = new PublisherClient(
+        values.publisher,
+        readBounded(values['credential-file'], 1024).toString('ascii').trim(),
+        manifest,
+      )
+      console.log(
+        JSON.stringify(await checkpoints.submit(values['command-key'], client)),
+      )
+    } else if (action === 'serve') await serveDrafts(store)
     else if (action === 'append' && values.command) {
       console.log(
         JSON.stringify({

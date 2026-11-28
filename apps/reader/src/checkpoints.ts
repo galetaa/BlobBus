@@ -147,6 +147,9 @@ export async function saveCheckpoint(
     [pub, dbBytes(result.raw)],
   )
 }
+export const checkpointReason = `CASE WHEN NOT cp.authorized THEN 'DENIED' WHEN cp.evidence_state='CONFLICT' THEN 'SIGNED_CONTRADICTION'
+        WHEN NOT cp.canonical THEN 'ORPHANED' WHEN NOT cp.finalized THEN 'PENDING_FINALITY' WHEN cp.halted_reason IS NOT NULL THEN 'READER_HALTED'
+        WHEN cp.evidence_state='SATISFIED' THEN 'SIGNED_PREFIX_VERIFIED' WHEN cp.dirty THEN 'PROJECTION_PENDING' ELSE 'PREFIX_MISSING' END`
 export async function evaluateCheckpoints(db: Pool, ctx: string) {
   return inTransaction(db, async (c) => {
     await c.query(
@@ -155,9 +158,7 @@ export async function evaluateCheckpoints(db: Pool, ctx: string) {
     )
     const result = await c.query(
       `WITH current AS (
-      SELECT cp.*,CASE WHEN NOT cp.authorized THEN 'DENIED' WHEN cp.evidence_state='CONFLICT' THEN 'SIGNED_CONTRADICTION'
-        WHEN NOT cp.canonical THEN 'ORPHANED' WHEN NOT cp.finalized THEN 'PENDING_FINALITY' WHEN cp.halted_reason IS NOT NULL THEN 'READER_HALTED'
-        WHEN cp.evidence_state='SATISFIED' THEN 'SIGNED_PREFIX_VERIFIED' WHEN cp.dirty THEN 'PROJECTION_PENDING' ELSE 'PREFIX_MISSING' END AS reason
+      SELECT cp.*,${checkpointReason} AS reason
       FROM reader.checkpoint_status cp WHERE cp.context_id=$1
     ) INSERT INTO reader.checkpoint_evaluations(context_id,checkpoint_id,revision,status,verified_through,reason)
     SELECT q.context_id,q.checkpoint_id,coalesce(old.revision,0)+1,q.evidence_state,q.verified_through,q.reason FROM current q

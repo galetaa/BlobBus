@@ -8,26 +8,36 @@ export function EventSearch() {
   return (
     <>
       <Heading title="События и восстановление" />
-      <form
-        className="panel form"
-        onSubmit={(e) => {
-          e.preventDefault()
-          const id = new FormData(e.currentTarget).get('eventId')
-          void router.push('/events/' + id)
-        }}
-      >
-        <h2>Найти событие</h2>
-        <Field title="Event ID">
-          <input
-            name="eventId"
-            autoComplete="off"
-            placeholder="0x и 64 шестнадцатеричных символа"
-            pattern="0x[0-9a-f]{64}"
-            required
-          />
-        </Field>
-        <button className="primary">Открыть событие</button>
-      </form>
+      {['event', 'checkpoint'].map((kind) => {
+        const event = kind === 'event'
+        return (
+          <form
+            key={kind}
+            className="panel form"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const id = new FormData(e.currentTarget).get(kind + 'Id')
+              void router.push(
+                (event ? '/events/' : '/events/checkpoint/') + id,
+              )
+            }}
+          >
+            <h2>{event ? 'Найти событие' : 'Проверить полноту потока'}</h2>
+            <Field title={event ? 'Event ID' : 'Checkpoint ID'}>
+              <input
+                name={kind + 'Id'}
+                autoComplete="off"
+                placeholder="0x и 64 шестнадцатеричных символа"
+                pattern="0x[0-9a-f]{64}"
+                required
+              />
+            </Field>
+            <button className="primary">
+              {event ? 'Открыть событие' : 'Проверить границу'}
+            </button>
+          </form>
+        )
+      })}
     </>
   )
 }

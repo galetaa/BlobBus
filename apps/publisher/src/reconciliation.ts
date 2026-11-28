@@ -117,7 +117,7 @@ export async function cancelPrepared(
       "UPDATE publisher.nonce_families SET resolution='CANCELLED' WHERE id=$1",
       [familyId],
     )
-    await resolveQueue(c, ctx, f.batch_id, false)
+    if (f.batch_id) await resolveQueue(c, ctx, f.batch_id, false)
     await releaseBudget(c, ctx, a.id, familyId, f.attempt_id, null)
     await c.query(
       'UPDATE publisher.signer_accounts SET next_nonce=$2 WHERE id=$1',
@@ -142,7 +142,7 @@ export async function reconcileFamily(
     `SELECT t.id,t.generation,t.revision,t.tx_hash,t.state,t.max_fee,t.blob_fee,f.account_nonce,f.gas_limit,f.resolution,f.batch_id,
     a.address,b.transport,x.chain_id,x.registry,r.block_hash,r.block_number,r.finalized
     FROM publisher.tx_attempts t JOIN publisher.nonce_families f ON f.id=t.family_id JOIN publisher.signer_accounts a ON a.id=f.signer_account_id
-    JOIN publisher.batches b ON b.id=f.batch_id JOIN publisher.contexts x ON x.id=f.context_id
+    LEFT JOIN publisher.batches b ON b.id=f.batch_id JOIN publisher.contexts x ON x.id=f.context_id
     LEFT JOIN publisher.receipt_observations r ON r.attempt_id=t.id AND r.canonical
     WHERE f.id=$1 AND f.context_id=$2 AND a.id=$3 ORDER BY generation`,
     [familyId, ctx, lease.accountId],
@@ -261,7 +261,7 @@ export async function reconcileFamily(
         ],
       )
       if (r.finalized) {
-        await resolveQueue(c, ctx, f.batch_id, r.success)
+        if (f.batch_id) await resolveQueue(c, ctx, f.batch_id, r.success)
         await releaseBudget(
           c,
           ctx,

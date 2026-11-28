@@ -23,6 +23,10 @@
     "./reader-view": {
       "types": "./dist/reader-view.d.ts",
       "import": "./dist/reader-view.js"
+    },
+    "./checkpoint": {
+      "types": "./dist/checkpoint.d.ts",
+      "import": "./dist/checkpoint.js"
     }
   },
   "scripts": {

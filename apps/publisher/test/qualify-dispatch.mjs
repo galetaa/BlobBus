@@ -21,6 +21,7 @@ import { migrateStore } from '@blobbus/db/migrations'
 import { PublisherClient } from '@blobbus/sdk'
 import {
   ProducerStore,
+  ProducerCheckpoints,
   openProducer,
   migrateProducer,
   dispatchNext,
@@ -41,7 +42,8 @@ import {
 import { ApiKeyAuth } from '../dist/auth.js'
 const run = promisify(execFile)
 const a3 = process.env.BB_QUALIFY_SCENARIO === 'A3'
-const a2 = a3 || process.env.BB_QUALIFY_SCENARIO === 'A2'
+const checkpoints = process.env.BB_QUALIFY_SCENARIO === 'CHECKPOINTS'
+const a2 = checkpoints || a3 || process.env.BB_QUALIFY_SCENARIO === 'A2'
 const browserDraft = process.env.BB_QUALIFY_SCENARIO === 'JOB'
 const dir = process.env.BB_DEVNET_DIR
 const path = (name) => join(dir, name)
@@ -202,6 +204,42 @@ async function main() {
         await sleep(15)
       }
 
+      if (checkpoints) {
+        const tips = new Map(
+          commands.map(({ cmd }) => [cmd.producer + cmd.streamId, cmd]),
+        )
+        const source = new ProducerCheckpoints(local)
+        for (const [index, cmd] of [...tips.values()].entries()) {
+          await owner.query(
+            'INSERT INTO control.checkpoint_grants VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING',
+            [
+              identity.key,
+              Buffer.from(manifest.appId.slice(2), 'hex'),
+              Buffer.from(cmd.producer.slice(2), 'hex'),
+              cmd.producerEpoch,
+              Buffer.from(cmd.streamId.slice(2), 'hex'),
+            ],
+          )
+          const commandKey =
+            '91000000-0000-4000-8000-' + String(index + 1).padStart(12, '0')
+          source.prepare({
+            commandKey,
+            producer: cmd.producer,
+            producerEpoch: cmd.producerEpoch,
+            streamId: cmd.streamId,
+          })
+          const statement = await source.sign(
+            commandKey,
+            cmd.producer,
+            (hash) => signFixture(cmd.producer, hash),
+          )
+          assert.equal(statement.lastSequence, '10')
+          const receipt = await source.submit(commandKey, client)
+          const duplicate = await source.submit(commandKey, client)
+          assert.equal(duplicate.result, 'DUPLICATE')
+          assert.equal(duplicate.relayOperationId, receipt.relayOperationId)
+        }
+      }
       if (a2)
         write(
           'signed-envelopes.json',
@@ -275,6 +313,7 @@ async function main() {
           maxGasLimit: a3 ? '5000000' : '1000000',
           ...(a3 ? { requiredTransport: 'CALLDATA' } : {}),
           gasMarginBps: '12000',
+          relayCheckpoints: checkpoints,
         }),
       ),
     }
@@ -322,6 +361,19 @@ async function main() {
           [ctx],
         )
         if (Number(settled.rows[0].count) === ids.length) {
+          const relayReceipts = (
+            await pool.query(
+              `SELECT '0x'||encode(j.checkpoint_id,'hex') AS checkpoint_id,j.id AS relay_operation_id,
+            f.account_nonce,'0x'||encode(t.tx_hash,'hex') tx_hash,r.block_number,r.actual_wei
+            FROM publisher.checkpoint_relay_jobs j JOIN publisher.nonce_families f ON f.checkpoint_operation_id=j.id JOIN publisher.tx_attempts t ON t.family_id=f.id
+            JOIN publisher.receipt_observations r ON r.attempt_id=t.id WHERE j.context_id=$1 AND r.canonical AND r.finalized AND f.resolution='FINAL_SUCCESS' ORDER BY f.account_nonce`,
+              [ctx],
+            )
+          ).rows
+          if (checkpoints && relayReceipts.length !== 6) {
+            await sleep(1000)
+            continue
+          }
           const { rows: transactions } = await pool.query(
             `SELECT b.transport,b.message_count AS record_count,r.block_number,encode(tx.tx_hash,'hex') tx_hash,
             encode(b.batch_hash,'hex') batch_hash,r.actual_wei FROM publisher.batches b JOIN publisher.nonce_families n ON n.batch_id=b.id
@@ -346,7 +398,10 @@ async function main() {
           )
           assert.equal(budget.reserved_wei, '0')
           assert.equal(
-            transactions.reduce((n, t) => n + BigInt(t.actual_wei), 0n),
+            [...transactions, ...relayReceipts].reduce(
+              (n, t) => n + BigInt(t.actual_wei),
+              0n,
+            ),
             BigInt(budget.finalized_wei),
           )
           write(
@@ -360,6 +415,7 @@ async function main() {
               admissionCount: ids.length,
               eventIds: ids,
               transactions,
+              ...(checkpoints ? { relayReceipts } : {}),
               finalizedWei: budget.finalized_wei,
             }),
           )

@@ -1,3 +1,6 @@
+import { formatApiKey } from '@blobbus/config/api-key'
+import { randomBytes, randomUUID, createHash } from 'node:crypto'
+import { deliveryServer } from '../dist/delivery-api.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -270,12 +273,57 @@ test('Registry checkpoints use the deployed topic layout, bounded historical rec
   tip = final = 3
   await scan.scan()
   await drain()
+  await migrateStore(owner, 'control')
+  const auth = new pg.Pool({ user: 'bb_test_intake_auth' }),
+    api = deliveryServer(db, auth, ctx, spec.appId)
+  t.after(async () => {
+    await api.close()
+    await auth.end()
+  })
+  const key = randomUUID(),
+    secret = randomBytes(32)
+  await owner.query(
+    "INSERT INTO control.users(id,login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES($1::uuid,$1::uuid::text,$1::uuid::text,'reader','unused','{}','viewer','ACTIVE')",
+    [key],
+  )
+  await owner.query(
+    "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$1,'reader','local-demo')",
+    [key, createHash('sha256').update(secret).digest()],
+  )
+  const headers = { authorization: 'Bearer ' + formatApiKey(key, secret) }
+  const read = (id) => api.inject({ url: '/v1/checkpoints/' + id, headers })
+  assert.equal((await read(one)).statusCode, 403)
+  await owner.query(
+    "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,$5)",
+    [
+      key,
+      Buffer.from(spec.appId.slice(2), 'hex'),
+      Buffer.from(signed.producer.slice(2), 'hex'),
+      signed.producerEpoch,
+      signed.serviceClass,
+    ],
+  )
+  assert.equal((await read(denied)).statusCode, 404)
+  const detail = (await read(one)).json()
+  assert.equal(detail.statement.lastEventId, digest)
+  assert.equal(detail.chainState, 'FINALIZED')
+  assert.equal(detail.evidenceState, 'SATISFIED')
+  assert.equal(detail.authorization, 'AUTHORIZED')
+  assert.equal(detail.verifiedThroughSequence, '1')
+  assert.deepEqual(detail.reasonCodes, ['SIGNED_PREFIX_VERIFIED'])
+  assert.equal(detail.occurrences[0].chainState, 'FINALIZED')
+  assert(!JSON.stringify(detail).includes('signature'))
   await check(one, 'SATISFIED')
   tip = final = 5
   await scan.scan()
   await drain()
   await check(one, 'SATISFIED')
   await check(older, 'SATISFIED')
+  const gap = (await read(future)).json()
+  assert.deepEqual(gap.missingPositionRanges, [
+    { firstSequence: '2', lastSequence: gap.statement.lastSequence },
+  ])
+  assert.equal(gap.missingPositionRangesTruncated, false)
   await check(future, 'FINALIZED_UNRESOLVED')
   tip = 6
   await scan.scan()

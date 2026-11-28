@@ -50,7 +50,7 @@ export async function archiveTick(
   }
   const state = sha ? 'AVAILABLE' : 'RETRY'
   const saved = await db.query(
-    `UPDATE ${table} SET state=$4,object_sha256=$5,verified_at=CASE WHEN $5::bytea IS NOT NULL THEN clock_timestamp() END,
+    `UPDATE ${table} SET state=$4,object_sha256=$5::bytea,verified_at=CASE WHEN $5::bytea IS NOT NULL THEN clock_timestamp() END,
     last_reason=$6,lease_until=NULL,lease_owner=NULL,next_attempt_at=clock_timestamp()+least(300,1<<least(9,attempts)::integer)*interval '1 second'
     WHERE content_id=$1 AND lease_owner=$2 AND attempts=$3 AND lease_until>clock_timestamp()`,
     [job.content_id, worker, job.attempts, state, sha, reason],

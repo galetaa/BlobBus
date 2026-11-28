@@ -14,3 +14,5 @@ BB_SCHEDULER_PROFILE_FILE=/tmp/blobbus-queue-measurement.json bash packages/db/t
 ```
 
 Укажите свободное имя файла. Скрипт создаёт временный PostgreSQL cluster и удаляет его по завершении.
+
+Второй независимый прогон той же очереди дал p95 58,79 мс и тот же SHA-256 последовательности выбранных событий за 600 итераций. После подключения предиктора чистая сборка 7cb7229 прошла frozen install, lint, typecheck, build, unit, integration, cloud, archive, browser, Solidity tests и protocol vectors. В тесте PostgreSQL две конкурирующие транзакции с одной revision зафиксировали один progress-only результат. При WAIT отдельный журнал сохранил прогноз, а DRR credits, nonce и денежная reservation сохранили прежние значения. Новое срочное событие между прогнозом и commit запретило ожидание. После reorg тест подтвердил повторный warmup. Источником комиссий этого сценария служили контролируемые ответы RPC. [Транзакционные проверки publisher](../../apps/publisher/test/admission.test.mjs) · [Границы прогноза](../../packages/scheduler/test/predictor.test.mjs)

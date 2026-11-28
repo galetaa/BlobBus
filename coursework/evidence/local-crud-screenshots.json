@@ -1,0 +1,265 @@
+{
+  "releaseCommit": "80c0386fee8a9b585cff12cfc45edbdbec3d6e0c",
+  "configHash": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+  "environment": "local-demo / gpu-v1 / chainId 31337",
+  "device": "Linux x64 desktop, Chromium headless",
+  "browser": "Chromium 145.0.7632.6",
+  "redactionNote": "Синтетические данные. Поля ввода пароля пусты на всех изображениях с формами входа.",
+  "screenshots": [
+    {
+      "screenshotId": "SC-001",
+      "path": "../screenshots/local-crud/sc-001-login.png",
+      "sha256": "ad7a7bac1a29cd19ea537f410a92af4e56ca3c1d6a44ad7fbb13be166bdcbc5a",
+      "step": 1,
+      "role": "гость",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:45.277+00:00",
+      "recordId": null,
+      "caption": "Пустая форма входа",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-002",
+      "path": "../screenshots/local-crud/sc-002-users.png",
+      "sha256": "0025cc8aea6c14774ff61b513b9b3f413ad356f171af243921f5e71dfb268877",
+      "step": 2,
+      "role": "owner",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:45.601+00:00",
+      "recordId": null,
+      "caption": "Владелец открыл раздел управления пользователями",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-003",
+      "path": "../screenshots/local-crud/sc-003-new-account.png",
+      "sha256": "81dfeded31c00867444423e7ca78c164348d45ea8771040eaa13c3b737f46e14",
+      "step": 3,
+      "role": "owner",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:45.717+00:00",
+      "recordId": null,
+      "caption": "Форма создания пользователя до ввода пароля",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-004",
+      "path": "../screenshots/local-crud/sc-004-user.png",
+      "sha256": "c9f67a1a2701632dcb2288539bc330e06aedb83039fd2e0778a77ba7ebe6f743",
+      "step": 4,
+      "role": "owner",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:46.141+00:00",
+      "recordId": null,
+      "caption": "Сохранённый оператор в списке пользователей",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-005",
+      "path": "../screenshots/local-crud/sc-005-first-login.png",
+      "sha256": "13e301adfbc78df4a5d47dc6a48d04bc93cec90d215db631346d045802f9dcff",
+      "step": 5,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:46.521+00:00",
+      "recordId": null,
+      "caption": "Новый оператор вошёл и получил доступ к каталогу",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-006",
+      "path": "../screenshots/local-crud/sc-006-password-changed.png",
+      "sha256": "ad7a7bac1a29cd19ea537f410a92af4e56ca3c1d6a44ad7fbb13be166bdcbc5a",
+      "step": 6,
+      "role": "гость",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:46.937+00:00",
+      "recordId": null,
+      "caption": "Форма повторного входа после подтверждения смены пароля",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-007",
+      "path": "../screenshots/local-crud/sc-007-profile.png",
+      "sha256": "739269baed4d62a86114047b436580b4c8162795f891407d30ae1a1cb3249cec",
+      "step": 7,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:47.217+00:00",
+      "recordId": null,
+      "caption": "Профиль оператора после входа с новым паролем и кнопка выхода",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-008",
+      "path": "../screenshots/local-crud/sc-008-jobs.png",
+      "sha256": "2f92faad07515a4d91199947e8be1183ee40672ffb3a89b2d91bbe4eb8938c21",
+      "step": 8,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:47.849+00:00",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "caption": "Каталог с первым сохранённым черновиком",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-009",
+      "path": "../screenshots/local-crud/sc-009-new-draft.png",
+      "sha256": "3161c1248f0c8851138cb0c525a6254e7f76a916df7fb659ef18fde175cd8090",
+      "step": 9,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:47.437+00:00",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "caption": "Поля нового черновика",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-010",
+      "path": "../screenshots/local-crud/sc-010-created.png",
+      "sha256": "a4d54dbdea7b651fed033883292cb4d7a596561e9e6b11951cd685f526cb64d6",
+      "step": 10,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:47.625+00:00",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "caption": "Сохранённая карточка первого черновика",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-011",
+      "path": "../screenshots/local-crud/sc-011-reread.png",
+      "sha256": "a4d54dbdea7b651fed033883292cb4d7a596561e9e6b11951cd685f526cb64d6",
+      "step": 11,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:47.753+00:00",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "caption": "Чтение первого черновика после обновления страницы",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-012",
+      "path": "../screenshots/local-crud/sc-012-updated.png",
+      "sha256": "2fe16eed7218a9f9d0bdf6a05f93522e28379bf592e6d4527b7a000284465561",
+      "step": 12,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:48.369+00:00",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "caption": "Подтверждённое изменение после разрешения конфликта revision",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-013",
+      "path": "../screenshots/local-crud/sc-013-reread.png",
+      "sha256": "2fe16eed7218a9f9d0bdf6a05f93522e28379bf592e6d4527b7a000284465561",
+      "step": 13,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:48.521+00:00",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "caption": "Повторное чтение изменённого названия",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-014",
+      "path": "../screenshots/local-crud/sc-014-delete-review.png",
+      "sha256": "768c476dc6dd9cc66b777ba8bc609c272de0906182d8c22506c8d4b31c48f59b",
+      "step": 14,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:48.629+00:00",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "caption": "Подтверждение удаления первого черновика",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-015",
+      "path": "../screenshots/local-crud/sc-015-absent-after-restart.png",
+      "sha256": "13e301adfbc78df4a5d47dc6a48d04bc93cec90d215db631346d045802f9dcff",
+      "step": 15,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:49.333+00:00",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "caption": "Пустой каталог после остановки и запуска нового процесса producer",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-016",
+      "path": "../screenshots/local-crud/sc-016-publication.png",
+      "sha256": "fb60d79daf6d6b16f6da5900e603b179f64631cebebf672bb497fe9b68b139bb",
+      "step": 16,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:49.629+00:00",
+      "recordId": "e285bfe3-405b-4896-ac2d-a2feaf88d424",
+      "caption": "Предпросмотр публикации второго задания",
+      "reportFigureNumber": null
+    },
+    {
+      "screenshotId": "SC-017",
+      "path": "../screenshots/local-crud/sc-017-published.png",
+      "sha256": "bb5ad271b5d69366d9dd6be730cc47ed23ddb4ab4887fc681e0b98e8daeb8282",
+      "step": 17,
+      "role": "operator",
+      "viewport": [
+        1366,
+        768
+      ],
+      "capturedAt": "2026-11-28T07:44:49.825+00:00",
+      "recordId": "e285bfe3-405b-4896-ac2d-a2feaf88d424",
+      "caption": "Зафиксированная публикация с eventId",
+      "reportFigureNumber": null
+    }
+  ]
+}

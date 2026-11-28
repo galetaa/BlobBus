@@ -1,0 +1,15 @@
+{
+  "manifestDigest": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+  "deletedDraftId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+  "readAfterProducerRestart": 404,
+  "publishedDraftId": "e285bfe3-405b-4896-ac2d-a2feaf88d424",
+  "revision": "2",
+  "eventId": "0x41c0b9756b2ee9e7340da2f128eddb958fcf034b6d7fbd16659035124ca5cde7",
+  "payloadHash": "0x46382ca7261930f664dd764fe68498fac46219819b258cbaac9deabb5f950287",
+  "rowsInOutbox": 1,
+  "outboxState": "PENDING_SIGNATURE",
+  "editAfterPublish": 409,
+  "deleteAfterPublish": 409,
+  "passwordChangeStatus": 204,
+  "capturedAt": "2026-11-28T07:44:49.843Z"
+}

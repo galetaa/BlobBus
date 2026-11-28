@@ -56,6 +56,8 @@
 | EV-COURSE-028 | Optional обученный AI | Model/provider version, разрешённый input, фактический output, source metrics, ограничения и безопасный отказ | REQ-COURSE-020; optional scenario SC-045 | OPTIONAL_NOT_IMPLEMENTED |
 | EV-COURSE-029 | Финальный integrity bundle | File manifest с checksums, release/evidence links, отсутствие секретов, воспроизводимый комплект для проверяющего | REQ-COURSE-001, REQ-COURSE-020; C3 | PLANNED |
 
+Текущий T-COURSE-010 прошёл на чистой сборке `80c0386`. В EV-COURSE-017 зафиксировано чтение после перезапуска процесса producer, в EV-COURSE-018 — отказы изменения и удаления после публикации. Для SC-001…SC-017 доступны точные файлы, подписи, checksum, release и параметры съёмки. [Квитанции EV-COURSE-017/018](../coursework/evidence/local-crud-acceptance.json) · [Индекс кадров](../coursework/evidence/local-crud-screenshots.json) · [Реквизиты и состояние C0](../coursework/evidence/course-metadata.json)
+
 ## F.3. Формат evidence record
 
 Будущая реализация может хранить запись в JSON/YAML или таблице с теми же полями. Строки `TO_BE_FILLED` ниже являются примером структуры и не должны остаться в сдаваемом evidence.

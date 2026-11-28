@@ -1,0 +1,76 @@
+[
+  {
+    "evidenceId": "EV-COURSE-017",
+    "status": "PASS",
+    "requirementIds": [
+      "REQ-COURSE-012"
+    ],
+    "testIds": [
+      "T-COURSE-010"
+    ],
+    "releaseCommit": "80c0386fee8a9b585cff12cfc45edbdbec3d6e0c",
+    "buildDigest": "c5ef6ad3f4eb6974b6bf1d371c7af18ea112d58525787d8def256f6f948c1bce",
+    "configurationHash": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+    "environment": "Локальные Chromium, Fastify, Next.js, PostgreSQL и SQLite",
+    "fixtureId": "gpu-v1",
+    "capturedAt": "2026-11-28T07:44:49.843Z",
+    "performedBy": "Codex, автоматический тест",
+    "reviewedBy": "Codex, та же рабочая сессия",
+    "observation": "Оператор создал, прочитал, изменил и удалил черновик через браузер. После SIGTERM и запуска нового CLI producer на том же SQLite-файле каталог был пуст и GET по исходному ID вернул 404.",
+    "artifacts": [
+      {
+        "path": "local-crud-build.sha256",
+        "sha256": "c5ef6ad3f4eb6974b6bf1d371c7af18ea112d58525787d8def256f6f948c1bce"
+      },
+      {
+        "path": "local-crud-run.json",
+        "sha256": "62209d6928739438fe4b10e8e0b84aa58211826efea3493be60dad7c819d6ae3"
+      },
+      {
+        "path": "local-crud-screenshots.json",
+        "sha256": "4bb788fb2d8acb267329d48bebb30d7430a5aa078d2e24de8a3dabc72e37944a"
+      }
+    ],
+    "limitations": [
+      "Локальный профиль использует loopback HTTP и синтетические данные. Сетевой статус Ethereum проверен отдельным прогоном."
+    ],
+    "defectIds": []
+  },
+  {
+    "evidenceId": "EV-COURSE-018",
+    "status": "PASS",
+    "requirementIds": [
+      "REQ-COURSE-012"
+    ],
+    "testIds": [
+      "T-COURSE-010"
+    ],
+    "releaseCommit": "80c0386fee8a9b585cff12cfc45edbdbec3d6e0c",
+    "buildDigest": "c5ef6ad3f4eb6974b6bf1d371c7af18ea112d58525787d8def256f6f948c1bce",
+    "configurationHash": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+    "environment": "Локальные Chromium, Fastify, Next.js, PostgreSQL и SQLite",
+    "fixtureId": "gpu-v1",
+    "capturedAt": "2026-11-28T07:44:49.843Z",
+    "performedBy": "Codex, автоматический тест",
+    "reviewedBy": "Codex, та же рабочая сессия",
+    "observation": "Вторая команда публикации после потери ответа сохранила один outbox. Сервер отклонил последующие PATCH и DELETE статусом 409, исходные eventId, payloadHash и состояние outbox сохранились.",
+    "artifacts": [
+      {
+        "path": "local-crud-build.sha256",
+        "sha256": "c5ef6ad3f4eb6974b6bf1d371c7af18ea112d58525787d8def256f6f948c1bce"
+      },
+      {
+        "path": "local-crud-run.json",
+        "sha256": "62209d6928739438fe4b10e8e0b84aa58211826efea3493be60dad7c819d6ae3"
+      },
+      {
+        "path": "local-crud-screenshots.json",
+        "sha256": "4bb788fb2d8acb267329d48bebb30d7430a5aa078d2e24de8a3dabc72e37944a"
+      }
+    ],
+    "limitations": [
+      "Локальный профиль использует loopback HTTP и синтетические данные. Сетевой статус Ethereum проверен отдельным прогоном."
+    ],
+    "defectIds": []
+  }
+]

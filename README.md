@@ -8,6 +8,8 @@
 
 Через панель владелец создаёт пользователя и выдаёт права, оператор управляет черновиками в SQLite и публикует задание. В приватной Electra проверен путь от браузера через подпись и blob-транзакцию до независимого reader и локального применения у consumer. [Запуск панели](apps/dashboard/README.md) · [Сетевой прогон и снимки](infra/evidence/dashboard.md) · [Повтор доставки через два транспорта](infra/evidence/a3-calldata.md)
 
+[Восстановление из MinIO при недоступном sidecar](infra/evidence/a8-archive.md) · [Курсовая проверка локального CRUD и защиты опубликованного задания](coursework/evidence/local-crud-acceptance.json)
+
 ## С чего начать
 
 1. [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) — единый документ для последовательного чтения.

@@ -1,3 +1,4 @@
+import { qualifyReplayCli } from './ops-replay.mjs'
 import { qualifyDeliveryReplay } from './delivery-replay.mjs'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
@@ -24,7 +25,7 @@ import {
 const hex = (s) => Buffer.from(s.slice(2), 'hex')
 
 export async function checkLane({
-  course,
+  course, account,
   t, db,
   admin,
   ctx,
@@ -328,6 +329,7 @@ export async function checkLane({
     sqlite,
     manifest,
   })
+  await qualifyReplayCli({db,admin,ctx,subscription:subs[0].id,base,account,temp,view,keyId,appId:hex(manifest.appId),evidence})
   await admin.query(
     'DELETE FROM control.delivery_grants WHERE principal_id=$1 AND subscription_id=$2',
     [keyId, dlqSub],

@@ -360,6 +360,10 @@ pnpm ops -- deliveries replay --subscription '<subscriptionId>' --delivery '<del
 pnpm ops -- deliveries replay --subscription '<subscriptionId>' --delivery '<deliveryId>' --apply --expected-revision '<revision>' --reason '<incidentId>'
 ```
 
+Для CLI задайте профиль через `--profile` или `BB_ENV` и путь к файлу сессии через `BB_OPS_SESSION_FILE`. При внешнем HTTPS задайте `BB_PUBLIC_ORIGIN` для этого deployment. Команда `pnpm ops -- session login --credentials-file <path>` читает закрытый JSON-файл текущего пользователя с полями `origin`, `login`, `password`. Выбирайте новое имя файла сессии. Оба файла должны быть доступны только владельцу. При изменённом origin команда прекращает работу до отправки секрета.
+
+Preview возвращает `commandDigest`, actor/app scope, `expectedRevision` (поколение), текущую блокировку и метаданные доставки. При выполнении reader повторно проверяет состояние под транзакционной блокировкой. Одинаковые аргументы apply у того же оператора дают один ключ и одну операцию, включая повтор после неизвестного ответа. По умолчанию CLI ждёт результата. Флаг `--no-wait` возвращает код 7 для PENDING. Читайте состояние через `pnpm ops -- operation get --id <operationId> --json`. Завершите сеанс командой `pnpm ops -- session logout`.
+
 ### Проверка
 
 8. В одной локальной transaction должны появиться inbox APPLIED, business update и новый contiguous cursor; ACK отправляется после commit. Crash между commit и ACK приводит к повторной доставке с dedup, не повторному business update.

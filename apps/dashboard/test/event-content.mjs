@@ -485,6 +485,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
       JSON.stringify(pagination, null, 2) + '\n',
     )
   await checkLane({
+    account: {login: 'evidence.owner', password: pass},
     course,
     t,
     db,

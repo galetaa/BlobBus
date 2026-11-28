@@ -218,6 +218,10 @@ NFR ориентиры R1 на явно описанном reference host 4 vCPU
 *Модульный источник: [CHANGELOG.md](CHANGELOG.md).*
 
 
+## Команды оператора для повторной доставки
+
+Добавлены диагностика отдельной доставки, предварительная проверка и повтор с ожидаемым поколением. CLI использует сессию оператора и позволяет прочитать сохранённую квитанцию. [Порядок восстановления RB-12](docs/15_RUNBOOKS.md#rb-12-retry-и-dlq-consumer)
+
 ## Повтор доставки из DLQ
 
 После исправления обработчика оператор может повторно выдать исходное событие. Reader сохраняет причину, прежнее и новое поколение. При потере ответа команда восстанавливается после перезагрузки вкладки. [Проверка одного бизнес-эффекта после потери ACK](infra/evidence/event-content/README.md#повтор-доставки-после-потери-ack)
@@ -1915,6 +1919,8 @@ Mutable DRAFT допускает физическое удаление чере�
 
 Каскадное удаление от drafts/views/notes к events/outbox/inbox/occurrences/benchmark runs запрещено. Backup/restore проверяет обе базы отдельно и соответствие identity mapping; наличие облачных notes не закрывает восстановление reader.
 
+Реестр reader `delivery_replays` связывает команду с actor/key, подпиской, доставкой и фактическим поколением DLQ. Nullable `requested_generation` хранит переданное клиентом предусловие. Миграция сохраняет NULL у старых команд. Отдельный unique index запрещает две незавершённые команды для одной доставки. Worker фиксирует результат операции и аудит выдачи нового поколения одной транзакцией.
+
 
 ---
 
@@ -2274,7 +2280,8 @@ Control routes являются модулями существующих publis
 | `POST /v1/control/attempts/{attemptId}/reconcile` | Publisher; operator/owner | без event overrides | Запускает штатную проверку nonce/hash, не force success |
 | `POST /v1/control/publications/{publicationId}/retrieval-retries` | Reader; operator/owner | optional allowed source selector | Сохраняет первоначальную evidence |
 | `POST /v1/control/scans` | Reader; operator/owner | `fromBlock`, `toBlock` decimal strings | Bounded range, без переписывания finalized anchor |
-| `POST /v1/control/subscriptions/{subscriptionId}/dlq/{deliveryId}/replays` | Reader; operator/owner | без sequence overrides | Только после проверки текущих блокировок |
+| `GET /v1/control/subscriptions/{subscriptionId}/dlq/{deliveryId}/replay-preview` | Reader; operator/owner, делегированный `deliveries:read` для подписки | Возвращает поколение, позицию, последнюю ошибку и текущую блокировку | Диагностика без изменения доставки |
+| `POST /v1/control/subscriptions/{subscriptionId}/dlq/{deliveryId}/replays` | Reader; operator/owner | без sequence overrides | Только после проверки текущих блокировок. Необязательный `expectedGeneration` привязывает команду к показанному поколению. При несовпадении возвращается 409 REVISION_CONFLICT. |
 | `POST /v1/control/benchmark-runs` | Publisher control; benchmark_runner/operator/owner | `profileId`, `seed`, `dryRun`, `budgetLimitWei` | Разрешенный профиль/окружение; dryRun без chain spend |
 | `POST /v1/control/benchmark-runs/{runId}/stop` | Publisher control; benchmark_runner/operator/owner | без произвольной команды | Safe stop новых admissions; reconcile отправленного |
 | `POST /v1/control/benchmark-runs/{runId}/exports` | Publisher control; benchmark_runner/operator/owner | `format:"research-bundle"` | Без secrets, сохраняет run manifest |
@@ -4213,6 +4220,10 @@ pnpm ops -- deliveries inspect --subscription '<subscriptionId>' --delivery '<de
 pnpm ops -- deliveries replay --subscription '<subscriptionId>' --delivery '<deliveryId>' --dry-run --reason '<incidentId>'
 pnpm ops -- deliveries replay --subscription '<subscriptionId>' --delivery '<deliveryId>' --apply --expected-revision '<revision>' --reason '<incidentId>'
 ```
+
+Для CLI задайте профиль через `--profile` или `BB_ENV` и путь к файлу сессии через `BB_OPS_SESSION_FILE`. При внешнем HTTPS задайте `BB_PUBLIC_ORIGIN` для этого deployment. Команда `pnpm ops -- session login --credentials-file <path>` читает закрытый JSON-файл текущего пользователя с полями `origin`, `login`, `password`. Выбирайте новое имя файла сессии. Оба файла должны быть доступны только владельцу. При изменённом origin команда прекращает работу до отправки секрета.
+
+Preview возвращает `commandDigest`, actor/app scope, `expectedRevision` (поколение), текущую блокировку и метаданные доставки. При выполнении reader повторно проверяет состояние под транзакционной блокировкой. Одинаковые аргументы apply у того же оператора дают один ключ и одну операцию, включая повтор после неизвестного ответа. По умолчанию CLI ждёт результата. Флаг `--no-wait` возвращает код 7 для PENDING. Читайте состояние через `pnpm ops -- operation get --id <operationId> --json`. Завершите сеанс командой `pnpm ops -- session logout`.
 
 ### Проверка
 

@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "exports": {
+    "./transport": {
+      "types": "./dist/transport.d.ts",
+      "import": "./dist/transport.js"
+    },
     "./publisher-policy": {
       "types": "./dist/publisher-policy.d.ts",
       "import": "./dist/publisher-policy.js"

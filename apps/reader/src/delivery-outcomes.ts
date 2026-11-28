@@ -189,7 +189,7 @@ export async function rejectDelivery(
   })
 }
 
-export async function lockReplayHead(
+export async function inspectReplayHead(
   c: PoolClient,
   ctx: string,
   sub: string,
@@ -199,7 +199,9 @@ export async function lockReplayHead(
   const {
     rows: [head],
   } = await c.query(
-    `SELECT d.replay_generation,sc.halted_reason,
+    `SELECT d.replay_generation,d.state,d.total_attempts,sc.halted_reason,
+      (SELECT reason_code FROM reader.delivery_failures f WHERE f.delivery_id=d.id ORDER BY lease_generation DESC LIMIT 1) AS last_failure,
+      EXISTS (SELECT 1 FROM reader.delivery_replays r WHERE r.delivery_id=d.id AND r.finished_at IS NULL) AS pending,
       d.state='DLQ' AND u.last_acked_sequence+1=d.sequence AND u.last_acked_event_id=$2
       AND EXISTS(SELECT 1 FROM reader.lane_projections p WHERE p.lane_pk=d.lane_pk AND p.finalized_sequence>=d.sequence)
       AND NOT EXISTS(SELECT 1 FROM reader.projection_work WHERE lane_pk=d.lane_pk)
@@ -208,15 +210,37 @@ export async function lockReplayHead(
       JOIN reader.scan_cursors sc ON sc.context_id=d.context_id WHERE d.id=$1 FOR SHARE OF sc`,
     [id, delivery.previous_event_id],
   )
-  if (head?.halted_reason) throw new Error('READER_HALTED')
-  if (!head?.eligible) throw new Error('REPLAY_BLOCKED')
+  if (!head) throw new Error('REPLAY_BLOCKED')
   return {
     deliveryId: id,
     eventId: dbHex(delivery.event_id),
     laneId: dbHex(delivery.lane_id),
     sequence: String(delivery.sequence),
     generation: Number(head.replay_generation),
+    state: head.state,
+    totalAttempts: String(head.total_attempts),
+    lastFailure: head.last_failure,
+    blocker: head.halted_reason
+      ? 'READER_HALTED'
+      : !head.eligible
+        ? 'REPLAY_BLOCKED'
+        : head.pending
+          ? 'REPLAY_PENDING'
+          : null,
   }
+}
+
+export async function lockReplayHead(
+  c: PoolClient,
+  ctx: string,
+  sub: string,
+  id: string,
+) {
+  const head = await inspectReplayHead(c, ctx, sub, id)
+  // The worker inspects the head while its own command is still pending.
+  if (head.blocker && head.blocker !== 'REPLAY_PENDING')
+    throw new Error(head.blocker)
+  return head
 }
 
 export async function replayInTransaction(

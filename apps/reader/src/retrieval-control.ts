@@ -1,3 +1,5 @@
+import { authorizeSubscription } from './subscription-access.js'
+import { inspectReplayHead } from './delivery-outcomes.js'
 import {
   readDeliveryReplay,
   runDeliveryReplay,
@@ -7,7 +9,10 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { Pool } from 'pg'
 import { z } from 'zod'
-import { retrievalSource } from '@blobbus/config/reader-view'
+import {
+  deliveryReplayPreview,
+  retrievalSource,
+} from '@blobbus/config/reader-view'
 import { dbBytes, inTransaction } from '@blobbus/db/transaction'
 import {
   readRetrievalRetry,
@@ -123,12 +128,38 @@ export function retrievalControl(
         .send(op)
     },
   )
+  const deliveryParams = z.strictObject({
+    subscription: id.shape.id,
+    delivery: id.shape.id,
+  })
+  api.get(
+    '/v1/control/subscriptions/:subscription/dlq/:delivery/replay-preview',
+    async (r) => {
+      const { subscription, delivery } = deliveryParams.parse(r.params)
+      empty.parse(r.query)
+      const credential = r.headers['x-bb-subscription-authorization']
+      await authorizeSubscription(
+        auth,
+        typeof credential === 'string' ? credential : undefined,
+        appId,
+        subscription,
+        'read',
+      )
+      return withActor(r, true, () =>
+        inTransaction(db, async (c) =>
+          deliveryReplayPreview.parse({
+            appId,
+            subscriptionId: subscription,
+            ...(await inspectReplayHead(c, ctx, subscription, delivery)),
+          }),
+        ),
+      )
+    },
+  )
   api.post(
     '/v1/control/subscriptions/:subscription/dlq/:delivery/replays',
     async (r, reply) => {
-      const { subscription, delivery } = z
-        .strictObject({ subscription: id.shape.id, delivery: id.shape.id })
-        .parse(r.params)
+      const { subscription, delivery } = deliveryParams.parse(r.params)
       empty.parse(r.query)
       const key = z.uuid().parse(r.headers['idempotency-key']).toLowerCase()
       const op = await withActor(r, true, (actor) =>

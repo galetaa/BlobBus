@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { clientApiKey } from '@blobbus/config/api-key'
 import {
   deliveryReplayRequest,
+  deliveryReplayPreview,
   deliveryReplayOperation,
   dlqFilters,
   dlqPage,
@@ -312,11 +313,17 @@ export class ReaderEventClient {
       throw new ReaderEventFailure(503, 'READER_CONTROL_UNAVAILABLE')
     return op
   }
+  async previewReplay(session: string, subscription: string, delivery: string) {
+    const sub = z.uuid().parse(subscription).toLowerCase(), id = z.uuid().parse(delivery).toLowerCase()
+    const head = await this.readerControl(deliveryReplayPreview, session, 'subscriptions/'+sub+'/dlq/'+id+'/replay-preview', undefined, true)
+    if (head.subscriptionId !== sub || head.deliveryId !== id) throw new ReaderEventFailure(503,'READER_CONTROL_UNAVAILABLE')
+    return head
+  }
   async replayDelivery(session:string, subscription:string, delivery:string, key:string, body:unknown) {
     const sub=z.uuid().parse(subscription).toLowerCase(), id=z.uuid().parse(delivery).toLowerCase()
     const request=deliveryReplayRequest.parse(body)
     const op=await this.readerControl(deliveryReplayOperation,session,'subscriptions/'+sub+'/dlq/'+id+'/replays',{key:z.uuid().parse(key), body:request})
-    if(op.subscriptionId!==sub || op.deliveryId!==id || op.reason!==request.reason) throw new ReaderEventFailure(503,'OUTCOME_UNKNOWN')
+    if(op.subscriptionId!==sub || op.deliveryId!==id || op.reason!==request.reason || (request.expectedGeneration !== undefined && op.previousGeneration !== request.expectedGeneration)) throw new ReaderEventFailure(503,'OUTCOME_UNKNOWN')
     return op
   }
   async deliveryOperation(session:string, id:string) {
@@ -325,10 +332,11 @@ export class ReaderEventClient {
     if(op.operationId!==operation) throw new ReaderEventFailure(503,'READER_CONTROL_UNAVAILABLE')
     return op
   }
-  private async readerControl<T extends {appId:string;statusUrl:string;operationId:string}>(
+  private async readerControl<T extends {appId:string;statusUrl?:string;operationId?:string}>(
     schema:z.ZodType<T>, session: string,
     path: string,
-    command?: { key: string; body: z.infer<typeof retrievalRetryRequest> },
+    command?: { key: string; body: z.infer<typeof retrievalRetryRequest> | z.infer<typeof deliveryReplayRequest> },
+    subscriptionRead = false,
   ) {
     if (!this.#controlKey)
       throw new ReaderEventFailure(503, 'READER_CONTROL_UNAVAILABLE')
@@ -341,6 +349,7 @@ export class ReaderEventClient {
         headers: {
           authorization: 'Bearer ' + this.#controlKey,
           'x-bb-session': session,
+          ...(subscriptionRead ? { 'x-bb-subscription-authorization': 'Bearer ' + this.#key } : {}),
           ...(command
             ? {
                 'idempotency-key': command.key,
@@ -363,6 +372,7 @@ export class ReaderEventClient {
           READER_HALTED: 503,
           DELIVERY_NOT_FOUND: 404,
           REPLAY_PENDING: 409,
+          REVISION_CONFLICT: 409,
           REPLAY_BLOCKED: 409,
           RETRIEVAL_NOT_ELIGIBLE: 409,
           RETRIEVAL_RETRY_PENDING: 409,
@@ -380,7 +390,7 @@ export class ReaderEventClient {
       const op = schema.parse(body)
       if (
         op.appId !== this.manifest.appId ||
-        op.statusUrl !== '/v1/control/operations/' + op.operationId
+        (op.operationId !== undefined && op.statusUrl !== '/v1/control/operations/' + op.operationId)
       )
         throw new ReaderEventFailure(503, failure)
       return op

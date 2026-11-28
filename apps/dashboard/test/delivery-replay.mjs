@@ -76,6 +76,7 @@ export async function qualifyDeliveryReplay({
     ).status(),
     409,
   )
+  assert.equal((await post(owner,a.csrfToken,{reason,expectedGeneration:0},key)).status(),409)
   const receipt = await post(owner, a.csrfToken, { reason }, key)
   assert.equal(receipt.status(), 200)
   const result = await receipt.json()

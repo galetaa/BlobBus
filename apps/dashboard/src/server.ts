@@ -830,6 +830,13 @@ export function dashboardServer(
     if (!reader) throw new AuthError(503, 'READER_CONTROL_UNAVAILABLE')
     return { session, reader }
   }
+  api.get('/bff/v1/subscriptions/:subscription/dlq/:delivery/replay-preview', async r => {
+    const { actor, client } = await deliveryReader(r)
+    if (actor.role !== 'owner' && actor.role !== 'operator') throw new AuthError(403, 'SCOPE_DENIED')
+    empty.parse(r.query)
+    const { subscription, delivery } = z.strictObject({subscription:z.uuid(), delivery:z.uuid()}).parse(r.params)
+    return client.previewReplay(token(r)!, subscription, delivery)
+  })
   api.post(
     '/bff/v1/subscriptions/:subscription/dlq/:delivery/replays',
     async (r, reply) => {

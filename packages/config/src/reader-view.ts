@@ -549,7 +549,16 @@ export const retrievalRetryOperation = z.strictObject({
   requestId: readerEvent.shape.requestId,
 })
 
+export const replayGeneration = z.number().int().min(0).max(2147483647)
+export const deliveryReplayPreview = z.strictObject({
+  appId: hash, subscriptionId: z.uuid(), deliveryId: z.uuid(), eventId: hash,
+  laneId: hash, sequence: uint64, generation: replayGeneration, totalAttempts: uint64,
+  state: z.enum(['LEASED','RETRY','DLQ','APPLIED']),
+  lastFailure: deliveryFailure.shape.reasonCode.nullable(),
+  blocker: z.enum(['READER_HALTED','REPLAY_BLOCKED','REPLAY_PENDING']).nullable(),
+})
 export const deliveryReplayRequest = z.strictObject({
+  expectedGeneration: replayGeneration.optional(),
   reason: z.string().refine((v) => v.trim().length > 0 && [...v].length <= 500),
 })
 export const deliveryReplayOperation = z

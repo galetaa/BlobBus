@@ -10,9 +10,10 @@
   "dependencies": {
     "@blobbus/chain": "workspace:*",
     "@blobbus/config": "workspace:*",
+    "@blobbus/db": "workspace:*",
     "@blobbus/protocol": "workspace:*",
-    "zod": "4.1.13",
-    "@blobbus/db": "workspace:*"
+    "@blobbus/sdk": "workspace:*",
+    "zod": "4.1.13"
   },
   "devDependencies": {
     "pg": "8.16.3"

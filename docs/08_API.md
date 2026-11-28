@@ -349,7 +349,8 @@ Control routes являются модулями существующих publis
 | `POST /v1/control/attempts/{attemptId}/reconcile` | Publisher; operator/owner | без event overrides | Запускает штатную проверку nonce/hash, не force success |
 | `POST /v1/control/publications/{publicationId}/retrieval-retries` | Reader; operator/owner | optional allowed source selector | Сохраняет первоначальную evidence |
 | `POST /v1/control/scans` | Reader; operator/owner | `fromBlock`, `toBlock` decimal strings | Bounded range, без переписывания finalized anchor |
-| `POST /v1/control/subscriptions/{subscriptionId}/dlq/{deliveryId}/replays` | Reader; operator/owner | без sequence overrides | Только после проверки текущих блокировок |
+| `GET /v1/control/subscriptions/{subscriptionId}/dlq/{deliveryId}/replay-preview` | Reader; operator/owner, делегированный `deliveries:read` для подписки | Возвращает поколение, позицию, последнюю ошибку и текущую блокировку | Диагностика без изменения доставки |
+| `POST /v1/control/subscriptions/{subscriptionId}/dlq/{deliveryId}/replays` | Reader; operator/owner | без sequence overrides | Только после проверки текущих блокировок. Необязательный `expectedGeneration` привязывает команду к показанному поколению. При несовпадении возвращается 409 REVISION_CONFLICT. |
 | `POST /v1/control/benchmark-runs` | Publisher control; benchmark_runner/operator/owner | `profileId`, `seed`, `dryRun`, `budgetLimitWei` | Разрешенный профиль/окружение; dryRun без chain spend |
 | `POST /v1/control/benchmark-runs/{runId}/stop` | Publisher control; benchmark_runner/operator/owner | без произвольной команды | Safe stop новых admissions; reconcile отправленного |
 | `POST /v1/control/benchmark-runs/{runId}/exports` | Publisher control; benchmark_runner/operator/owner | `format:"research-bundle"` | Без secrets, сохраняет run manifest |

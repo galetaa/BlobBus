@@ -27,6 +27,7 @@
     "db:migrate:cloud": "pnpm --filter @blobbus/db migrate:cloud",
     "test:cloud": "pnpm --filter @blobbus/db test:cloud && pnpm --filter @blobbus/dashboard test:cloud",
     "bench": "pnpm --silent --filter @blobbus/benchmark-runner run build && sh scripts/benchmark.sh",
+    "ops": "pnpm --silent --filter @blobbus/sdk build >&2 && node packages/ops/src/operations-cli.ts",
     "doctor": "node packages/ops/src/doctor.ts",
     "config:validate": "pnpm --silent --filter @blobbus/chain run build && node packages/ops/src/validate.ts",
     "db:migrate": "pnpm --silent --filter @blobbus/db run build && node packages/ops/src/migrate.ts",

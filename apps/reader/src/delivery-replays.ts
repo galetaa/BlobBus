@@ -62,7 +62,7 @@ export async function submitDeliveryReplay(
   body: unknown,
   requestId: string,
 ) {
-  const { reason } = deliveryReplayRequest.parse(body)
+  const { reason, expectedGeneration } = deliveryReplayRequest.parse(body)
   return inTransaction(db, async (c) => {
     await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [
       'reader.replay/' + actor + '/' + key,
@@ -79,18 +79,34 @@ export async function submitDeliveryReplay(
         prior.context_id !== ctx ||
         prior.subscription_id !== sub ||
         prior.delivery_id !== delivery ||
+        prior.requested_generation !== (expectedGeneration ?? null) ||
         prior.reason !== reason
       )
         throw new Error('IDEMPOTENCY_KEY_REUSED')
       operation = prior.id
     } else {
       const head = await lockReplayHead(c, ctx, sub, delivery)
+      if (
+        expectedGeneration !== undefined &&
+        expectedGeneration !== head.generation
+      )
+        throw new Error('REVISION_CONFLICT')
       const {
         rows: [row],
       } = await c.query(
-        `INSERT INTO reader.delivery_replays(context_id,subscription_id,delivery_id,expected_generation,actor_id,command_key,reason,request_id)
-         VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING RETURNING id`,
-        [ctx, sub, delivery, head.generation, actor, key, reason, requestId],
+        `INSERT INTO reader.delivery_replays(context_id,subscription_id,delivery_id,expected_generation,actor_id,command_key,reason,request_id,requested_generation)
+         VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING RETURNING id`,
+        [
+          ctx,
+          sub,
+          delivery,
+          head.generation,
+          actor,
+          key,
+          reason,
+          requestId,
+          expectedGeneration ?? null,
+        ],
       )
       if (!row) throw new Error('REPLAY_PENDING')
       operation = row.id

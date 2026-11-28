@@ -1,4 +1,7 @@
 // Inventory the installed pnpm workspace, including its development and native dependencies.
+import { Buffer } from 'node:buffer'
+import console from 'node:console'
+import { TextDecoder } from 'node:util'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
@@ -13,7 +16,7 @@ import {
   writeFile,
 } from 'node:fs/promises'
 import { basename, dirname, join, relative, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, URL } from 'node:url'
 import process from 'node:process'
 import { load as parseYaml } from 'js-yaml'
 

@@ -9,7 +9,7 @@
   "scripts": {
     "build": "pnpm -r --if-present run build",
     "typecheck": "pnpm -r --if-present run typecheck",
-    "lint": "eslint packages apps",
+    "lint": "eslint packages apps scripts",
     "test:unit": "pnpm -r --if-present run test:unit",
     "test:contracts": "pnpm --filter @blobbus/contracts run test:contracts",
     "test:inventory": "node --test scripts/release/inventory.test.mjs",

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
 import test from 'node:test'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, URL } from 'node:url'
 import { promisify } from 'node:util'
 const exec = promisify(execFile),
   root = fileURLToPath(new URL('../../', import.meta.url))

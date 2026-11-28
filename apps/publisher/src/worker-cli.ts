@@ -1,3 +1,4 @@
+import { ArrivalObserver } from './arrival-observer.js'
 import type { AdmissionPolicy } from './policy.js'
 import { randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -54,7 +55,14 @@ export async function runDispatch(
   action: string,
   env: (name: string) => string,
 ) {
+  const observer =
+    config.policy.scheduler?.algorithm === 'blobbus_v1'
+      ? new ArrivalObserver(db, ctx)
+      : undefined
   const network = {
+      ...(observer
+        ? { adaptive: { observer, globalCap: config.policy.globalCap } }
+        : {}),
       ...configuredNetwork(manifest, env),
       ...(config.policy.scheduler
         ? { fairWeights: config.policy.scheduler.weights }
@@ -84,6 +92,8 @@ export async function runDispatch(
   process.once('SIGINT', stop)
   try {
     do {
+      const started = Date.now()
+      observer?.startTick()
       const lease = await claimSender(db, accountId, worker)
       if (lease) {
         const timer = setInterval(() => {
@@ -92,6 +102,7 @@ export async function runDispatch(
           })
         }, 5000)
         try {
+          if (observer) await observer.connect()
           if (action === 'replace-fees') {
             await network.checkDeployment()
             const family = z.uuid().parse(env('BB_FAMILY_ID'))
@@ -150,9 +161,14 @@ export async function runDispatch(
           )
         }
       } else if (action !== 'dispatch-worker') throw new Error('LEASE_BUSY')
-      if (action === 'dispatch-worker' && !stopping) await sleep(1000)
+      if (action === 'dispatch-worker' && !stopping) {
+        const delay = Math.max(0, 1000 - (Date.now() - started))
+        if (observer) await observer.sleep(delay)
+        else await sleep(delay)
+      }
     } while (action === 'dispatch-worker' && !stopping)
   } finally {
+    observer?.close()
     process.removeListener('SIGTERM', stop)
     process.removeListener('SIGINT', stop)
   }

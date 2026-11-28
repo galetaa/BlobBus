@@ -19,6 +19,7 @@
     "c-kzg": "4.1.0",
     "viem": "2.58.8",
     "zod": "4.1.13",
-    "@blobbus/config": "workspace:*"
+    "@blobbus/config": "workspace:*",
+    "@blobbus/scheduler": "workspace:*"
   }
 }

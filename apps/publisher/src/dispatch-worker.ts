@@ -1,3 +1,7 @@
+import { decideWait } from '@blobbus/scheduler'
+import { BATCH_OVERHEAD_BYTES, MAX_RECORDS } from '@blobbus/protocol'
+import type { ArrivalObserver } from './arrival-observer.js'
+import type { DispatchPrediction } from './dispatch-store.js'
 import { signedCheckpoint, verifyCheckpoint } from '@blobbus/config/checkpoint'
 import { dbHex } from '@blobbus/db/transaction'
 import { randomUUID } from 'node:crypto'
@@ -23,6 +27,7 @@ import type { SenderLease } from './sender-account.js'
 
 export interface WorkerNetwork {
   fairWeights?: Readonly<Record<string, number>>
+  adaptive?: { observer: ArrivalObserver; globalCap: number }
   relayCheckpoints?: boolean
   requiredTransport?: 'CALLDATA' | 'BLOB' | undefined
   rpc: CallRpc
@@ -167,8 +172,43 @@ export async function dispatchTick(
     }
   const nonces = await accountNonces(rpc, payer)
   if (!(await quoteIsFresh(rpc, estimate.head))) return { state: 'STALE_QUOTE' }
+  let prediction: DispatchPrediction | undefined
+  if (network.adaptive && fair) {
+    const { observer, globalCap } = network.adaptive
+    const state = await observer.sample(
+      estimate.head,
+      estimate.quote.executionPrice,
+      estimate.quote.blobBaseFee,
+      rpc,
+    )
+    const input = {
+      nowMs: Date.now(),
+      guardMs: fair.guardMs,
+      globalMinimumDeadlineMs: fair.globalMinimumDeadlineMs,
+      marginalBytes: plan.batch.byteLength - BATCH_OVERHEAD_BYTES,
+      recordLimitReached:
+        ids.length >= MAX_RECORDS || fair.result.capacityDeferred > 0,
+      quoteFresh: await quoteIsFresh(rpc, estimate.head),
+      flush: false,
+      highWatermark: fair.queueCount * 5 >= globalCap * 4,
+      quote: estimate.quote,
+      funds: { ...funds, balance: estimate.balance },
+      calldata: estimate.calldata,
+      blob: estimate.blob,
+      requiredTransport: network.requiredTransport,
+    }
+    const decision = decideWait(state, input)
+    prediction = { version: 'ewma-v1', state, input, decision }
+    if (decision.action === 'WAIT') {
+      if (await store.recordWait(lease, fair, prediction, globalCap))
+        return { state: 'WAIT', wakeAtMs: decision.wakeAtMs }
+      return { state: 'STALE_PLAN' }
+    }
+    if (decision.action !== 'PUBLISH') return { state: decision.reason }
+  }
   const familyId = await store.prepare(lease, {
     operationId: randomUUID(),
+    ...(prediction ? { prediction } : {}),
     ...(selection ? { selection } : {}),
     ...(fair ? { fair } : {}),
     plan,

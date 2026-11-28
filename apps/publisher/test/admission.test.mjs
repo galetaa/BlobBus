@@ -994,3 +994,127 @@ test('A bounded DRR tick commits only earned progress and competing retries cann
   )
   assert.equal((await store.admit(e)).admissionState, 'QUEUED')
 })
+
+test('PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits', async (t) => {
+  const { randomUUID } = await import('node:crypto')
+  const { claimSender, provisionSender } = await import(
+    '../dist/sender-account.js'
+  )
+  const { DispatchStore } = await import('../dist/dispatch-store.js')
+  const { ArrivalObserver } = await import('../dist/arrival-observer.js')
+  const { discoverWeightedPlan } = await import('../dist/queue-plan.js')
+  const { decideWait } = await import('@blobbus/scheduler')
+  const { pool, owner, ctx, store, signed } = await setup(t, 55, {
+    scheduler: { algorithm: 'blobbus_v1', weights: {} },
+  })
+  const account = await provisionSender(
+    owner,
+    ctx,
+    '0x' + '34'.repeat(20),
+    '0',
+    '1000000000',
+  )
+  const lease = await claimSender(pool, account, randomUUID())
+  const sender = new DispatchStore(
+    pool,
+    ctx,
+    store.manifest,
+    store.config.digest,
+  )
+  let clock = 0
+  const observer = new ArrivalObserver(pool, ctx, () => clock)
+  await observer.connect()
+  try {
+    const header = (n) => ({
+      number: BigInt(n),
+      hash: '0x' + n.toString(16).padStart(64, '0'),
+    })
+    const canonical = async (_method, [height]) =>
+      header(Number(BigInt(height)))
+    let previous = '0x' + '00'.repeat(32),
+      state
+    for (let bin = 0; bin < 5; bin++) {
+      const e = await signed({
+        sequence: String(bin + 1),
+        previousEventId: previous,
+      })
+      observer.startTick()
+      await store.admit(e)
+      await observer.sleep(1000)
+      assert.equal((await store.admit(e)).result, 'DUPLICATE')
+      previous = e.expectedEventId
+      clock += 1000
+      state = await observer.sample(header(bin + 1), 100n, 10n, canonical)
+    }
+    assert.equal(state.bins, 5)
+    assert.equal(state.feeSamples, 3)
+    assert.equal(state.rate, 704n)
+    const snapshot = await discoverWeightedPlan(pool, ctx, new Date(), {})
+    const input = {
+      nowMs: Date.now(),
+      guardMs: 2000,
+      globalMinimumDeadlineMs: snapshot.globalMinimumDeadlineMs,
+      marginalBytes: snapshot.result.encodedBytes - 224,
+      recordLimitReached: false,
+      quoteFresh: true,
+      flush: false,
+      highWatermark: false,
+      quote: {
+        executionPrice: 100n,
+        maxFeePerGas: 120n,
+        blobBaseFee: 10n,
+        maxFeePerBlobGas: 15n,
+        networkGasCap: 1000000n,
+        blobGasPerBlob: 131072n,
+      },
+      funds: { ...(await sender.funds(account)), balance: 1000000000n },
+      calldata: { gasEstimate: 100000n, gasLimit: 120000n },
+      blob: { gasEstimate: 30000n, gasLimit: 35000n },
+    }
+    const decision = decideWait(state, input),
+      prediction = { version: 'ewma-v1', state, input, decision }
+    assert.equal(decision.action, 'WAIT')
+    assert.equal(
+      await sender.recordWait(lease, snapshot, prediction, 100000),
+      true,
+    )
+    await assert.rejects(
+      sender.recordWait(lease, snapshot, prediction, 100000),
+      /STALE_SCHEDULER_STATE/,
+    )
+    const next = await discoverWeightedPlan(pool, ctx, new Date(), {})
+    assert.deepEqual(next.base, snapshot.base)
+    assert.equal(
+      (
+        await pool.query(
+          'SELECT * FROM publisher.nonce_families WHERE context_id=$1',
+          [ctx],
+        )
+      ).rowCount,
+      0,
+    )
+    assert.equal((await sender.funds(account)).activeUpperReservations, 0n)
+    const logged = await pool.query(
+      'SELECT decision FROM publisher.scheduler_waits WHERE context_id=$1',
+      [ctx],
+    )
+    assert.equal(logged.rowCount, 1)
+    assert.equal(
+      logged.rows[0].decision.prediction.decision.reason,
+      'EXPECTED_SAVINGS',
+    )
+    await owner.query(
+      'UPDATE publisher.queue_items SET deadline_at=accepted_at WHERE context_id=$1 AND sequence=5',
+      [ctx],
+    )
+    assert.equal(
+      await sender.recordWait(lease, next, prediction, 100000),
+      false,
+    )
+    const reorg = await observer.sample(header(2), 50n, 5n, async () => null)
+    assert.equal(reorg.bins, 0)
+    assert.equal(reorg.feeSamples, 1)
+  } finally {
+    observer.close()
+  }
+})

@@ -1,3 +1,4 @@
+import type { decideWait, Predictor, WaitInput } from '@blobbus/scheduler'
 import { applyFairProgress } from './fair-state.js'
 import { signedCheckpoint, verifyCheckpoint } from '@blobbus/config/checkpoint'
 import { randomUUID } from 'node:crypto'
@@ -39,7 +40,14 @@ export interface NonceObservation {
   latest: bigint
   pending: bigint
 }
+export interface DispatchPrediction {
+  version: 'ewma-v1'
+  state: Predictor
+  input: WaitInput
+  decision: ReturnType<typeof decideWait>
+}
 export interface PrepareInput {
+  prediction?: DispatchPrediction
   operationId: string
   fair?: Awaited<ReturnType<typeof discoverWeightedPlan>>
   selection?: Awaited<ReturnType<typeof discoverFifoPlan>>
@@ -87,7 +95,7 @@ async function lockContext(c: PoolClient, ctx: string) {
   const {
     rows: [r],
   } = await c.query(
-    'SELECT config_digest,policy_version FROM publisher.admission_counters WHERE context_id=$1 FOR UPDATE',
+    'SELECT config_digest,policy_version,global_count FROM publisher.admission_counters WHERE context_id=$1 FOR UPDATE',
     [ctx],
   )
   if (!r) throw new Error('CONTEXT_MISMATCH')
@@ -187,6 +195,75 @@ export class DispatchStore {
       activeUpperReservations: BigInt(r.reserved_wei),
       finalizedDebits: BigInt(r.finalized_wei),
     }
+  }
+  async recordWait(
+    lease: SenderLease,
+    fair: Awaited<ReturnType<typeof discoverWeightedPlan>>,
+    prediction: DispatchPrediction,
+    globalCap: number,
+  ) {
+    const { decision } = prediction
+    if (decision.action !== 'WAIT') throw new Error('INVALID_WAIT')
+    const ctx = this.contextId
+    return inTransaction(this.db, async (c) => {
+      const policy = await lockContext(c, ctx)
+      if (policy.config_digest.toString('hex') !== this.policyDigest)
+        throw new Error('POLICY_CHANGED')
+      const sender = await guardedAccount(c, lease)
+      if (
+        sender.paused_reason ||
+        (
+          await c.query(
+            "SELECT 1 FROM publisher.nonce_families WHERE signer_account_id=$1 AND resolution='OPEN'",
+            [sender.id],
+          )
+        ).rowCount
+      )
+        throw new Error('SENDER_BUSY')
+      const balances = (
+        await c.query(
+          'SELECT total_wei,reserved_wei,finalized_wei FROM publisher.sender_budgets WHERE context_id=$1 AND account_id=$2',
+          [ctx, sender.id],
+        )
+      ).rows[0]
+      if (
+        !balances ||
+        BigInt(balances.total_wei) !== prediction.input.funds.totalBudget ||
+        BigInt(balances.reserved_wei) !==
+          prediction.input.funds.activeUpperReservations ||
+        BigInt(balances.finalized_wei) !==
+          prediction.input.funds.finalizedDebits
+      )
+        return false
+      if (policy.global_count * 5 >= globalCap * 4) return false
+      const safe = await c.query(
+        `SELECT 1 WHERE clock_timestamp()< $2::timestamptz AND
+        (SELECT min(effective_deadline) FROM publisher.lane_queue_heads WHERE context_id=$1 AND not_before<=clock_timestamp())>
+        $2::timestamptz + $3::int*interval '1 millisecond'`,
+        [ctx, new Date(decision.wakeAtMs), prediction.input.guardMs],
+      )
+      if (!safe.rowCount) return false
+      const cas = await c.query(
+        'UPDATE publisher.scheduler_state SET lane_cursor=$3,revision=revision+1 WHERE context_id=$1 AND revision=$2',
+        [ctx, fair.revision, fair.nextLane ? dbBytes(fair.nextLane) : null],
+      )
+      if (!cas.rowCount) throw new Error('STALE_SCHEDULER_STATE')
+      await c.query(
+        'INSERT INTO publisher.scheduler_waits(context_id,policy_version,base_revision,wake_at,decision) VALUES($1,$2,$3,$4,$5)',
+        [
+          ctx,
+          policy.policy_version,
+          fair.revision,
+          new Date(decision.wakeAtMs),
+          asJson({
+            prediction,
+            selection: fair,
+            policyDigest: this.policyDigest,
+          }),
+        ],
+      )
+      return true
+    })
   }
   async recordFairProgress(
     lease: SenderLease,
@@ -322,7 +399,12 @@ export class DispatchStore {
           transport,
           policy.policy_version,
           asJson({
-            algorithm: fair ? 'EDF_DRR' : 'FIFO_GUARD',
+            algorithm: input.prediction
+              ? 'blobbus_v1'
+              : fair
+                ? 'EDF_DRR'
+                : 'FIFO_GUARD',
+            prediction: input.prediction,
             selection: input.fair ?? input.selection,
             estimate,
             budgetRevision: funds.revision,

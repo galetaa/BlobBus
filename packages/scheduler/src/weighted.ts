@@ -44,6 +44,7 @@ export interface WeightedPlan {
   reserveUsed: number
   visits: number
   visitLimitReached: boolean
+  capacityDeferred: number
   headsExamined: number
   earned: { producer: Address; bytes: number }[]
   state: FairState
@@ -218,6 +219,9 @@ export function* selectWeighted(
     visits,
     visitLimitReached,
     headsExamined,
+    capacityDeferred: [...pending.values()].filter(
+      (h) => bytes + h.marginalBytes > MAX_BATCH_BYTES,
+    ).length,
     earned: [...earned]
       .sort(([a], [b]) => (a < b ? -1 : 1))
       .map(([producer, bytes]) => ({ producer, bytes })),

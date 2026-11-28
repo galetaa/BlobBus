@@ -8,7 +8,7 @@ const policySchema = z.strictObject({
   version: positive,
   scheduler: z
     .strictObject({
-      algorithm: z.literal('EDF_DRR'),
+      algorithm: z.enum(['EDF_DRR', 'blobbus_v1']),
       weights: z
         .record(
           z.string().regex(/^0x[0-9a-f]{40}$/),

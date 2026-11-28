@@ -171,6 +171,13 @@ export function discoverWeightedPlan(
   return inTransaction(db, async (c) => {
     await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
     const cursor = await loadFairCursor(c, ctx)
+    const counter = (
+      await c.query(
+        'SELECT global_count FROM publisher.admission_counters WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0]
+
     const guardMs = 2000,
       guard = new Date(now.getTime() + guardMs)
     const earliest = await c.query<DiscoveryRow>(
@@ -227,6 +234,7 @@ export function discoverWeightedPlan(
     const last = page.at(-1)
     return {
       revision: cursor.revision,
+      queueCount: Number(counter?.global_count ?? 0),
       globalMinimumDeadlineMs:
         globalMinimum?.effective_deadline.getTime() ?? null,
       base,

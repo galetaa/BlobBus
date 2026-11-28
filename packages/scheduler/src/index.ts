@@ -107,3 +107,4 @@ export function replayFifo(snapshot: FifoSnapshot): PrefixPlan {
   if (successors.size) throw new Error('INVALID_QUEUE_PREFIX')
   return step.value
 }
+export * from './predictor.js'

@@ -12,7 +12,8 @@
     },
     {
       "path": "../config"
-    }
+    },
+    {"path": "../scheduler"}
   ],
   "include": ["src/**/*.ts"]
 }

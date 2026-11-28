@@ -1,0 +1,15 @@
+{
+  "name": "@blobbus/contracts",
+  "private": true,
+  "scripts": {
+    "build": "forge build",
+    "test:contracts": "forge test",
+    "vectors": "forge test --match-contract ReferenceVectorTest"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0"
+  },
+  "devDependencies": {
+    "@foundry-rs/forge-linux-amd64": "1.7.1"
+  }
+}

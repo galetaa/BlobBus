@@ -1,0 +1,7 @@
+[profile.default]
+solc_version = "0.8.30"
+evm_version = "prague"
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "none"
+remappings = ["@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/"]

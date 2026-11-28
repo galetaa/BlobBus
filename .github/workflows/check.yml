@@ -1,0 +1,36 @@
+name: BlobBus checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  protocol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test:unit
+      - run: pnpm test:contracts
+      - run: pnpm protocol:vectors
+      - name: Package contract ABI and compiled protocol
+        run: |
+          mkdir artifacts
+          cp contracts/out/BlobBusRegistry.sol/BlobBusRegistry.json artifacts/
+          tar -czf artifacts/protocol.tar.gz -C packages/protocol dist
+          cd artifacts
+          sha256sum BlobBusRegistry.json protocol.tar.gz > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: protocol-and-registry
+          path: artifacts/
+          if-no-files-found: error

@@ -26,6 +26,9 @@ importers:
 
   apps/benchmark-runner:
     dependencies:
+      '@blobbus/chain':
+        specifier: workspace:*
+        version: link:../../packages/chain
       '@blobbus/config':
         specifier: workspace:*
         version: link:../../packages/config

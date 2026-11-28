@@ -117,3 +117,34 @@ export function payloadBytes(
   }
   return data
 }
+
+export interface BoundaryScenario {
+  id: string
+  preloadedEvents: number
+  producers: number
+  perProducer: number
+  payloadBytesCycle: number[]
+  cases: string[]
+}
+
+// Deliberately bypass modeled admission in W8. Position zero is a loaded
+// queue snapshot and has no offered-throughput or admission-latency sample.
+export function* preloadedPoints(b: BoundaryScenario) {
+  if (b.preloadedEvents !== b.producers * b.perProducer)
+    throw Error('INVALID_PRELOAD_SIZE')
+  for (let i = 0; i < b.preloadedEvents; i++) {
+    const producerIndex = i % b.producers,
+      sequenceIndex = Math.floor(i / b.producers)
+    yield {
+      ordinal: i + 1,
+      offeredAtMs: 0,
+      producerIndex,
+      laneIndex: 0,
+      serviceClass: 2,
+      payloadBytes:
+        b.payloadBytesCycle[
+          (sequenceIndex + producerIndex) % b.payloadBytesCycle.length
+        ]!,
+    }
+  }
+}

@@ -242,3 +242,28 @@ test('eight selectors replay the signed manifest against the exact common ABI', 
   )
   assert.deepEqual(await fixtureReplay(), expected)
 })
+
+test('receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment', async () => {
+  const { calibration } = await import('../dist/calibration.js'),
+    { readFileSync } = await import('node:fs'),
+    { URL } = await import('node:url')
+  const result = await calibration()
+  const artifact = JSON.parse(
+    readFileSync(
+      new URL(
+        '../../../infra/evidence/benchmark-gas-electra.json',
+        import.meta.url,
+      ),
+    ),
+  )
+  assert.deepEqual(result, artifact)
+  assert.equal(result.comparisons.filter((r) => r.role === 'fit').length, 1)
+  assert.equal(new Set(result.comparisons.map((r) => r.genesis)).size, 3)
+  for (const row of result.comparisons) {
+    assert.equal(
+      BigInt(row.modeledGas) - BigInt(row.receiptGas),
+      BigInt(row.errorGas),
+    )
+    assert(BigInt(row.modeledGas) >= BigInt(row.floorGas))
+  }
+})

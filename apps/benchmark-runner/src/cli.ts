@@ -1,4 +1,5 @@
 import { once } from 'node:events'
+import { failureTimeline } from './faults.js'
 import { verifyCohort } from './verify-cohort.js'
 import { cohort } from './cohort.js'
 import { fixtureReplay } from './fixture.js'
@@ -7,26 +8,68 @@ import { study } from './plan.js'
 async function main() {
   const args = process.argv.slice(2)
   if (args[0] === '--') args.shift()
-  if (args.length === 3 && args[0] === 'verify' && args[1] === 'cohort') {
-    console.log(JSON.stringify(await verifyCohort(args[2]!)))
+  if (
+    args.length === 2 &&
+    args[0] === 'report' &&
+    args[1] === 'gas-calibration'
+  ) {
+    const { calibration } = await import('./calibration.js')
+    console.log(JSON.stringify(await calibration()))
+    return
+  }
+  if (
+    args.length === 3 &&
+    args[0] === 'dry-run' &&
+    args[1] === 'failures' &&
+    args[2] === 'W7-outages'
+  ) {
+    const plan = study()
+    console.log(
+      JSON.stringify({
+        source: 'SIMULATED_FAILURES',
+        freezeSha256: plan.freezeSha256,
+        scenario: plan.availability.id,
+        base: plan.availability.base,
+        observations: failureTimeline(plan.availability),
+      }),
+    )
+    return
+  }
+  if (
+    args.length === 3 &&
+    (args[0] === 'verify' || args[0] === 'report') &&
+    args[1] === 'cohort'
+  ) {
+    console.log(
+      JSON.stringify(await verifyCohort(args[2]!, args[0] === 'report')),
+    )
     return
   }
   if (args[0] === 'dry-run' && args[1] === 'cohort') {
     const [, , scenario, seedText, content] = args
     const plan = study(),
-      row = plan.core.find((r) => r.id === scenario)
+      selected = plan.offeredScenario(scenario)
     const seed = Number(seedText)
     if (
       args.length !== 5 ||
-      !row ||
+      !selected ||
+      ((selected.boundary || selected.scenarioId !== selected.row.id) &&
+        content !== 'pseudorandom') ||
       String(seed) !== seedText ||
       !Object.values(plan.seeds).flat().includes(seed) ||
       (content !== 'zero80' && content !== 'pseudorandom')
     )
       throw Error(
-        'Usage: bench -- dry-run cohort CORE_SCENARIO SEED pseudorandom|zero80',
+        'Usage: bench -- dry-run cohort OFFERED_SCENARIO SEED pseudorandom|zero80',
       )
-    for await (const record of cohort(row, seed, content, plan.version)) {
+    for await (const record of cohort(
+      selected.row,
+      seed,
+      content,
+      plan.version,
+      1920000,
+      selected,
+    )) {
       if (!process.stdout.write(JSON.stringify(record) + '\n'))
         await once(process.stdout, 'drain')
     }

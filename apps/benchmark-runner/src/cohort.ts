@@ -1,3 +1,5 @@
+import type { AdversarialScenario } from './faults.js'
+import { randomStream } from './random.js'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { bytesToHex } from 'viem'
@@ -20,6 +22,8 @@ import {
   offered,
   payloadBytes,
   type CoreRow,
+  type BoundaryScenario,
+  preloadedPoints,
   type Content,
 } from './workload.js'
 
@@ -41,6 +45,11 @@ export async function* cohort(
   content: Content,
   version: string,
   horizonMs = 1920000,
+  options: {
+    scenarioId?: string
+    boundary?: BoundaryScenario
+    adversarial?: AdversarialScenario
+  } = {},
 ) {
   if (!Number.isSafeInteger(horizonMs) || horizonMs < 1 || horizonMs > 1920000)
     throw Error('INVALID_OFFERED_HORIZON')
@@ -87,12 +96,18 @@ export async function* cohort(
   )
   yield {
     kind: 'manifest' as const,
-    source: 'SYNTHETIC_OFFERED',
-    scenario: row.id,
+    source: options.boundary ? 'SYNTHETIC_PRELOADED' : 'SYNTHETIC_OFFERED',
+    scenario: options.scenarioId ?? row.id,
     version,
     seed,
     content,
-    offeredHorizonMs: horizonMs,
+    ...(options.boundary
+      ? {
+          preloadedEvents: options.boundary.preloadedEvents,
+          admission: 'bypassed',
+          cases: options.boundary.cases,
+        }
+      : { offeredHorizonMs: horizonMs }),
     signingDomain: 'public-test-fixture',
     application,
     manifestSha256: manifest.digest,
@@ -100,8 +115,41 @@ export async function* cohort(
   }
   const tips = new Map<string, { sequence: bigint; id: typeof zero }>(),
     hash = createHash('sha256')
+  const faults = options.adversarial
+  const chooseDuplicate = randomStream(version, seed, row.id, 'fault-duplicate')
+  const chooseInvalid = randomStream(
+    version,
+    seed,
+    row.id,
+    'fault-invalid-signature',
+  )
+  type Held = {
+    kind: 'offered'
+    ordinal: number
+    offeredAtMs: number
+    cohort: string
+    envelope: { producer: string; streamId: string }
+    injection: string
+    generatedAtMs: number
+  }
+  let pending: Held | undefined
   let count = 0
-  for (const point of offered(row, seed, horizonMs, version)) {
+  function track<T>(record: T) {
+    hash.update(JSON.stringify(record) + '\n')
+    count++
+    return record
+  }
+  const points = options.boundary
+    ? preloadedPoints(options.boundary)
+    : offered(row, seed, horizonMs, version)
+  for (const point of points) {
+    if (pending && pending.offeredAtMs <= point.offeredAtMs) {
+      yield track(pending)
+      pending = undefined
+    }
+    const injection = faults?.injections.find(
+      (v) => v.offeredOrdinal === point.ordinal,
+    )
     const grant = lanes[point.producerIndex]![point.laneIndex]!,
       tip = tips.get(grant.streamId)
     const payload = payloadBytes(
@@ -109,7 +157,9 @@ export async function* cohort(
       row.id,
       seed,
       point.ordinal,
-      point.payloadBytes,
+      injection?.kind === 'max-size'
+        ? injection.payloadBytes
+        : point.payloadBytes,
       content,
     )
     const fields = {
@@ -147,6 +197,16 @@ export async function* cohort(
     const checked = await verifyEnvelope(envelope, manifest)
     if (!checked.valid || checked.event.eventId !== id)
       throw Error('GENERATED_EVENT_VERIFICATION_FAILED')
+    if (options.boundary) {
+      tips.set(grant.streamId, { sequence: fields.sequence, id })
+      yield track({
+        kind: 'preloaded' as const,
+        ordinal: point.ordinal,
+        queueAtMs: 0,
+        envelope,
+      })
+      continue
+    }
     const record = {
       kind: 'offered' as const,
       ordinal: point.ordinal,
@@ -154,10 +214,80 @@ export async function* cohort(
       cohort: point.offeredAtMs < 120000 ? 'warmup' : 'steady',
       envelope,
     }
-    hash.update(JSON.stringify(record) + '\n')
-    count++
     tips.set(grant.streamId, { sequence: fields.sequence, id })
-    yield record
+    if (!faults) {
+      yield track(record)
+      continue
+    }
+    const invalid = chooseInvalid.below(100) < faults.invalidSignaturePercent
+    const duplicate = chooseDuplicate.below(100) < faults.duplicatePercent
+    if (injection?.kind === 'withhold-predecessor') {
+      if (pending) throw Error('OVERLAPPING_WITHHELD_PREDECESSORS')
+      pending = {
+        ...record,
+        generatedAtMs: record.offeredAtMs,
+        offeredAtMs: record.offeredAtMs + injection.releaseAfterMs,
+        injection: 'RELEASE_WITHHELD',
+      }
+      continue
+    }
+    if (invalid && !injection) {
+      const broken = { ...envelope, signature: '0x' + '00'.repeat(65) }
+      const result = await verifyEnvelope(broken, manifest)
+      if (
+        result.valid ||
+        result.reason !== 'INVALID_SIGNATURE' ||
+        result.authenticAuthorized
+      )
+        throw Error('INVALID_SIGNATURE_FIXTURE_FAILED')
+      yield track({
+        ...record,
+        envelope: broken,
+        injection: 'INVALID_SIGNATURE',
+      })
+      continue
+    }
+    yield track(
+      injection?.kind === 'max-size'
+        ? { ...record, injection: 'MAX_PAYLOAD' }
+        : record,
+    )
+    if (injection?.kind === 'authorized-conflict') {
+      const divergent = payload.slice()
+      divergent[0] = divergent[0]! ^ 1
+      const otherId = hashEvent(manifest.domain, {
+        ...fields,
+        payloadHash: hashPayload(divergent),
+      })
+      const other = {
+        ...envelope,
+        payload: bytesToHex(divergent),
+        expectedEventId: otherId,
+        signature: await accounts[point.producerIndex]!.sign({ hash: otherId }),
+      }
+      const result = await verifyEnvelope(other, manifest)
+      if (
+        !result.valid ||
+        result.event.eventId === id ||
+        result.event.laneId !== checked.event.laneId
+      )
+        throw Error('AUTHENTIC_CONFLICT_FIXTURE_FAILED')
+      yield track({
+        ...record,
+        envelope: other,
+        injection: 'AUTHORIZED_CONFLICT',
+      })
+    }
+    if (duplicate) yield track({ ...record, injection: 'DUPLICATE' })
+  }
+  if (pending) yield track(pending)
+  if (options.boundary) {
+    yield {
+      kind: 'preload-complete' as const,
+      preloaded: count,
+      preloadedRowsSha256: hash.digest('hex'),
+    }
+    return
   }
   yield {
     kind: 'complete' as const,

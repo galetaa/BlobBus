@@ -1,0 +1,53 @@
+[
+  {
+    "scenario": "W4-5-100",
+    "seed": 1,
+    "content": "pseudorandom",
+    "offered": 9640,
+    "offeredRowsSha256": "b5ba5ba2eca30d3c00113734e2328f73b6392d92ebf0bd1826143147cffc9aed",
+    "fileSha256": "8cca733ba0ba2db06df6db74de4f0634b09e18925a8cf2edd9a54fc20df75f20",
+    "freezeSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+    "warmup": 600,
+    "steady": 9040,
+    "producers": 20,
+    "lanes": 119,
+    "firstProducerEvents": 7727,
+    "injections": {}
+  },
+  {
+    "scenario": "W6-duplicates-10",
+    "seed": 1,
+    "content": "pseudorandom",
+    "offered": 2121,
+    "offeredRowsSha256": "426eef28de2c7868f24ef0e602286a35f473b572f31db745ba8fc9993bf52e2d",
+    "fileSha256": "fc96151db9a06478bcf44690c54f2c5c725340943ca7a0d524548386be399f40",
+    "freezeSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+    "warmup": 138,
+    "steady": 1983,
+    "producers": 20,
+    "lanes": 20,
+    "firstProducerEvents": 113,
+    "injections": {
+      "AUTHORIZED_CONFLICT": 1,
+      "DUPLICATE": 181,
+      "INVALID_SIGNATURE": 21,
+      "MAX_PAYLOAD": 1,
+      "RELEASE_WITHHELD": 1
+    }
+  },
+  {
+    "scenario": "W7-outages",
+    "seed": 1,
+    "content": "pseudorandom",
+    "offered": 1939,
+    "offeredRowsSha256": "e1ee47456b0ed590bbd9d9e663ffa0d34a8968d2f6e73546cdf21cbf09dfcba7",
+    "fileSha256": "f90a37c2f6cde36ac8af0fd9df151bf1f42dc103f13ce1d967319a4b20041a5a",
+    "freezeSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+    "warmup": 127,
+    "steady": 1812,
+    "producers": 20,
+    "lanes": 20,
+    "firstProducerEvents": 104,
+    "injections": {}
+  }
+]

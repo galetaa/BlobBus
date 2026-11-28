@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { CoreRow } from './workload.js'
+import type { FailureScenario, AdversarialScenario } from './faults.js'
+import type { CoreRow, BoundaryScenario } from './workload.js'
 import type { Preset } from './presets.js'
 import { feeTrace, type FeeDesign } from './fees.js'
 
@@ -63,8 +64,39 @@ export function study() {
   const workloads: {
     defaults: { content: string[] }
     core: CoreRow[]
-    faults: { id: string }[]
+    faults: (
+      | { id: string }
+      | FailureScenario
+      | AdversarialScenario
+      | BoundaryScenario
+    )[]
   } = JSON.parse(input('workloads.json'))
+  const availability = workloads.faults.find(
+    (s): s is FailureScenario => 'faults' in s && s.id === 'W7-outages',
+  )
+  if (!availability) throw Error('W7_MISSING')
+  function offeredScenario(id: unknown) {
+    const direct = workloads.core.find((r) => r.id === id)
+    if (direct) return { row: direct, scenarioId: direct.id }
+    const fault = workloads.faults.find((v) => v.id === id)
+    if (fault && 'preloadedEvents' in fault) {
+      const row: CoreRow = {
+        id: fault.id,
+        arrivalsPerSecond: '0',
+        producerCount: fault.producers,
+        payloadBytes: 0,
+      }
+      return { row, scenarioId: fault.id, boundary: fault }
+    }
+    if (!fault || !('base' in fault)) return undefined
+    const row = workloads.core.find((v) => v.id === fault.base)
+    if (!row) throw Error('MISSING_BASE_WORKLOAD')
+    return {
+      row,
+      scenarioId: fault.id,
+      ...('injections' in fault ? { adversarial: fault } : {}),
+    }
+  }
   const fees: FeeDesign = JSON.parse(input('fees.json'))
   const traceHashes: Record<string, string> = {}
   for (const profile of fees.profiles) {
@@ -118,6 +150,8 @@ export function study() {
   return {
     version: design.version,
     core: workloads.core,
+    offeredScenario,
+    availability,
     seeds: design.seeds,
     presets: design.presets,
     freezeSha256,

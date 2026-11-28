@@ -40,11 +40,10 @@ interface Authentic {
   schemaValid: boolean
   reason: string
 }
-async function receipt(
+async function duplicateReceipt(
   c: PoolClient,
   ctx: string,
   a: Authentic,
-  result: Receipt['result'],
 ): Promise<Receipt | undefined> {
   const {
     rows: [q],
@@ -60,7 +59,7 @@ async function receipt(
       eventId: a.id,
       laneId: a.laneId,
       sequence: a.e.sequence,
-      result,
+      result: 'DUPLICATE',
       acceptedAt: q.accepted_at.toISOString(),
       deadlineAt: q.deadline_at.toISOString(),
       policyVersion: q.policy_version,
@@ -90,36 +89,44 @@ async function saveContent(
     blob(keccak256(e.payload)),
     blob(e.payload),
   ]
-  await c.query(
-    `INSERT INTO publisher.event_contents(context_id,event_id,lane_pk,sequence,previous_event_id,schema_id,event_type,created_at_ms,service_class,payload_hash,payload)
-    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT DO NOTHING`,
-    args,
-  )
-  const same = await c.query(
-    `SELECT 1 FROM publisher.event_contents WHERE (context_id,event_id,lane_pk,sequence,previous_event_id,schema_id,event_type,created_at_ms,service_class,payload_hash,payload)
-    =($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
-    args,
-  )
-  if (!same.rowCount)
-    throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
   const sigArgs = [
     ctx,
     blob(a.id),
     blob(keccak256(e.signature)),
     blob(e.signature),
   ]
-  await c.query(
-    `INSERT INTO publisher.event_signatures(context_id,event_id,signature_hash,signature,crypto_result,verifier_version,source_ref)
-    VALUES($1,$2,$3,$4,'VALID','BB-1','intake') ON CONFLICT DO NOTHING`,
-    sigArgs,
-  )
   const {
-    rows: [sig],
+    rows: [inserted],
   } = await c.query(
-    'SELECT id FROM publisher.event_signatures WHERE (context_id,event_id,signature_hash,signature)=($1,$2,$3,$4)',
-    sigArgs,
+    `WITH content AS (
+       INSERT INTO publisher.event_contents(context_id,event_id,lane_pk,sequence,previous_event_id,schema_id,event_type,created_at_ms,service_class,payload_hash,payload)
+       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT DO NOTHING RETURNING 1
+     ), signature AS (
+       INSERT INTO publisher.event_signatures(context_id,event_id,signature_hash,signature,crypto_result,verifier_version,source_ref)
+       VALUES($1,$2,$12,$13,'VALID','BB-1','intake') ON CONFLICT DO NOTHING RETURNING 1
+     ) SELECT EXISTS(SELECT FROM content) AS content, EXISTS(SELECT FROM signature) AS signature`,
+    [...args, sigArgs[2], sigArgs[3]],
   )
-  if (!sig) throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
+  // A successful INSERT already stored the supplied bytes. On collision compare the
+  // complete immutable row in a fresh statement snapshot before accepting a retry.
+  if (!inserted.content) {
+    const same = await c.query(
+      `SELECT 1 FROM publisher.event_contents WHERE (context_id,event_id,lane_pk,sequence,previous_event_id,schema_id,event_type,created_at_ms,service_class,payload_hash,payload)
+       =($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+      args,
+    )
+    if (!same.rowCount)
+      throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
+  }
+  if (!inserted.signature) {
+    const same = await c.query(
+      'SELECT 1 FROM publisher.event_signatures WHERE (context_id,event_id,signature_hash,signature)=($1,$2,$3,$4)',
+      sigArgs,
+    )
+    if (!same.rowCount)
+      throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
+  }
+  return Boolean(inserted.content)
 }
 
 // Inspect both neighbors. A successor may already exist as forensic GAP evidence.
@@ -259,17 +266,6 @@ export class AdmissionStore {
     )
       throw new IntakeError(503, 'DEPENDENCY_UNAVAILABLE', true)
     const { policy: p } = await this.activePolicy(c)
-    await c.query(
-      `INSERT INTO publisher.producer_counters(context_id,producer,urgency_tokens,refill_at)
-      VALUES ($1,$2,$3,transaction_timestamp()) ON CONFLICT DO NOTHING`,
-      [ctx, producer, p.producerBurst],
-    )
-    const {
-      rows: [counter],
-    } = await c.query(
-      'SELECT queued_count FROM publisher.producer_counters WHERE context_id=$1 AND producer=$2 FOR UPDATE',
-      [ctx, producer],
-    )
     const laneArgs = [
       blob(a.laneId),
       ctx,
@@ -277,29 +273,37 @@ export class AdmissionStore {
       e.producerEpoch,
       blob(e.streamId),
     ]
-    await c.query(
-      'INSERT INTO publisher.lanes(lane_id,context_id,producer,producer_epoch,stream_id) VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING',
-      laneArgs,
-    )
-    const {
-      rows: [lane],
-    } = await c.query(
-      'SELECT id FROM publisher.lanes WHERE (lane_id,context_id,producer,producer_epoch,stream_id)=($1,$2,$3,$4,$5)',
-      laneArgs,
-    )
-    if (!lane)
-      throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
-    await c.query(
-      'INSERT INTO publisher.lane_admission_state(lane_pk) VALUES($1) ON CONFLICT DO NOTHING',
-      [lane.id],
-    )
-    const {
-      rows: [head],
-    } = await c.query(
-      'SELECT * FROM publisher.lane_admission_state WHERE lane_pk=$1 FOR UPDATE',
-      [lane.id],
-    )
-    await saveContent(c, ctx, lane.id, a)
+    // The context lock serializes creation. Existing lanes need only the locked
+    // counter and head, with the complete immutable tuple checked on every call.
+    const readLane = () =>
+      c.query(
+        `SELECT l.id,p.queued_count,h.blocked_reason,h.contiguous_known_sequence,h.contiguous_known_event_id
+       FROM publisher.lanes l JOIN publisher.lane_admission_state h ON h.lane_pk=l.id
+       JOIN publisher.producer_counters p ON p.context_id=l.context_id AND p.producer=l.producer
+       WHERE (l.lane_id,l.context_id,l.producer,l.producer_epoch,l.stream_id)=($1,$2,$3,$4,$5)
+       FOR UPDATE OF h,p`,
+        laneArgs,
+      )
+    let lane = (await readLane()).rows[0]
+    if (!lane) {
+      await c.query(
+        `WITH fresh AS (
+           INSERT INTO publisher.lanes(lane_id,context_id,producer,producer_epoch,stream_id)
+           VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING RETURNING id
+         ), counters AS (
+           INSERT INTO publisher.producer_counters(context_id,producer,urgency_tokens,refill_at)
+           VALUES($2,$3,$6,transaction_timestamp()) ON CONFLICT DO NOTHING
+         ) INSERT INTO publisher.lane_admission_state(lane_pk)
+           SELECT id FROM fresh UNION ALL SELECT id FROM publisher.lanes
+           WHERE (lane_id,context_id,producer,producer_epoch,stream_id)=($1,$2,$3,$4,$5)
+           ON CONFLICT DO NOTHING`,
+        [...laneArgs, p.producerBurst],
+      )
+      lane = (await readLane()).rows[0]
+      if (!lane)
+        throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
+    }
+    const newContent = await saveContent(c, ctx, lane.id, a)
     await c.query(
       `INSERT INTO publisher.event_validation(context_id,event_id,verification,reason_codes,schema_result,authorization_result,manifest_version)
       VALUES($1,$2,$3,$4,$5,'AUTHORIZED',$6) ON CONFLICT DO NOTHING`,
@@ -316,11 +320,13 @@ export class AdmissionStore {
         this.manifest.manifestVersion,
       ],
     )
-    const duplicate = await receipt(c, ctx, a, 'DUPLICATE')
-    if (duplicate) return duplicate
+    if (!newContent) {
+      const duplicate = await duplicateReceipt(c, ctx, a)
+      if (duplicate) return duplicate
+    }
     const conflict = await positions(c, ctx, lane.id, a)
     if (conflict) return conflict
-    if (head.blocked_reason) return blockedLane(c, lane.id)
+    if (lane.blocked_reason) return blockedLane(c, lane.id)
     if (!a.schemaValid)
       return new IntakeError(
         422,
@@ -328,13 +334,13 @@ export class AdmissionStore {
       )
     if (global.paused) return new IntakeError(503, 'INTAKE_PAUSED', true)
     if (
-      BigInt(e.sequence) !== BigInt(head.contiguous_known_sequence) + 1n ||
-      !head.contiguous_known_event_id.equals(blob(e.previousEventId))
+      BigInt(e.sequence) !== BigInt(lane.contiguous_known_sequence) + 1n ||
+      !lane.contiguous_known_event_id.equals(blob(e.previousEventId))
     )
       return new IntakeError(409, 'PREDECESSOR_UNKNOWN', true)
     if (global.global_count >= p.globalCap)
       return new IntakeError(503, 'GLOBAL_BACKLOG_FULL', true)
-    if (counter.queued_count >= p.producerCap)
+    if (lane.queued_count >= p.producerCap)
       return new IntakeError(429, 'PRODUCER_BACKLOG_FULL', true)
     const size = encodedBatchSize([(e.payload.length - 2) / 2]) - 224
     const urgent = e.serviceClass === 1
@@ -363,30 +369,49 @@ export class AdmissionStore {
     )
       return new IntakeError(429, 'URGENT_QUOTA_EXCEEDED', true)
     const cost = urgent ? size : 0
-    await c.query(
-      'UPDATE publisher.admission_counters SET global_count=global_count+1,urgency_tokens=$2::numeric-$3,refill_at=greatest(refill_at,transaction_timestamp()),revision=revision+1 WHERE context_id=$1',
-      [ctx, tokens.g, cost],
-    )
-    await c.query(
-      'UPDATE publisher.producer_counters SET queued_count=queued_count+1,urgency_tokens=$3::numeric-$4,refill_at=greatest(refill_at,transaction_timestamp()),revision=revision+1 WHERE context_id=$1 AND producer=$2',
-      [ctx, producer, tokens.p, cost],
-    )
     const duration = urgent
       ? p.urgentMs
       : e.serviceClass === 2
         ? p.standardMs
         : p.bulkMs
-    await c.query(
-      `INSERT INTO publisher.queue_items(context_id,event_id,lane_pk,sequence,accepted_at,deadline_at,policy_version,admission_size,state,not_before)
-      VALUES($1,$2,$3,$4,transaction_timestamp(),transaction_timestamp()+$5::int * interval '1 millisecond',$6,$7,'QUEUED',transaction_timestamp())`,
-      [ctx, blob(a.id), lane.id, e.sequence, duration, p.version, size],
+    const {
+      rows: [accepted],
+    } = await c.query(
+      `WITH global_update AS (
+         UPDATE publisher.admission_counters SET global_count=global_count+1,urgency_tokens=$8::numeric-$10::numeric,
+         refill_at=greatest(refill_at,transaction_timestamp()),revision=revision+1 WHERE context_id=$1
+       ), producer_update AS (
+         UPDATE publisher.producer_counters SET queued_count=queued_count+1,urgency_tokens=$9::numeric-$10::numeric,
+         refill_at=greatest(refill_at,transaction_timestamp()),revision=revision+1 WHERE context_id=$1 AND producer=$11
+       ), head_update AS (
+         UPDATE publisher.lane_admission_state SET contiguous_known_sequence=$4,contiguous_known_event_id=$2,revision=revision+1 WHERE lane_pk=$3
+       ) INSERT INTO publisher.queue_items(context_id,event_id,lane_pk,sequence,accepted_at,deadline_at,policy_version,admission_size,state,not_before)
+         VALUES($1,$2,$3,$4,transaction_timestamp(),transaction_timestamp()+$5::int * interval '1 millisecond',$6,$7,'QUEUED',transaction_timestamp())
+         RETURNING accepted_at,deadline_at`,
+      [
+        ctx,
+        blob(a.id),
+        lane.id,
+        e.sequence,
+        duration,
+        p.version,
+        size,
+        tokens.g,
+        tokens.p,
+        cost,
+        producer,
+      ],
     )
-    await c.query(
-      'UPDATE publisher.lane_admission_state SET contiguous_known_sequence=$2,contiguous_known_event_id=$3,revision=revision+1 WHERE lane_pk=$1',
-      [lane.id, e.sequence, blob(a.id)],
-    )
-    const accepted = await receipt(c, ctx, a, 'ACCEPTED')
-    if (!accepted) throw new Error('Missing admission receipt')
-    return accepted
+    return {
+      eventId: a.id,
+      laneId: a.laneId,
+      sequence: e.sequence,
+      result: 'ACCEPTED',
+      acceptedAt: accepted.accepted_at.toISOString(),
+      deadlineAt: accepted.deadline_at.toISOString(),
+      policyVersion: p.version,
+      admissionState: 'QUEUED',
+      statusUrl: '/v1/events/' + a.id,
+    }
   }
 }

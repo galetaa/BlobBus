@@ -10,6 +10,13 @@ cleanup() {
 }
 trap cleanup EXIT
 "$bin/initdb" -D "$run_dir/data" -U bb_test_admin --no-locale --encoding=UTF8 --auth-local=trust --auth-host=scram-sha-256 >/dev/null
+if [[ ${BB_TEST_PG_PROFILE:-0} == 1 ]]; then
+  cat >> "$run_dir/data/postgresql.conf" <<'PROFILE'
+shared_preload_libraries = 'pg_stat_statements'
+pg_stat_statements.track = 'all'
+pg_stat_statements.track_planning = on
+PROFILE
+fi
 listen_addresses=''
 export PGPORT=5432
 if [[ ${BB_TEST_CLOUD_TLS:-0} == 1 ]]; then source test/cloud-tls.sh; fi

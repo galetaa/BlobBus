@@ -12,7 +12,7 @@ const quantity = z
   .string()
   .regex(/^0x(?:0|[1-9a-f][0-9a-f]{0,63})$/)
   .transform((v) => BigInt(v))
-const header = z.object({ number: quantity, hash })
+export const recoveryHeader = z.object({ number: quantity, hash })
 const identity = z.object({ from: addr, nonce: quantity })
 const tx = identity.extend({
   hash,
@@ -42,7 +42,7 @@ const receipt = z.object({
 
 // Find the block whose post-state first includes the nonce. A pruned source
 // can fail the lookup; absence of a result never authorizes an allocation.
-async function locate(
+export async function locateMinedTransaction(
   rpc: CallRpc,
   payer: Address,
   nonce: bigint,
@@ -65,7 +65,7 @@ async function locate(
       hi = mid
     else lo = mid + 1n
   }
-  const block = header
+  const block = recoveryHeader
     .extend({ transactions: z.array(z.unknown()) })
     .parse(await rpc('eth_getBlockByNumber', [numberToHex(lo), true]))
   if (block.number !== lo) throw new Error('RPC_CONTRADICTION')
@@ -114,19 +114,17 @@ async function locate(
   }
 }
 
-export async function investigateNonce(
-  db: Pool,
-  rpc: CallRpc,
+export async function recoveryAccount(
+  db: Pick<Pool, 'query'>,
   manifest: ApplicationManifest,
   contextId: string,
   accountId: string,
   startBlock: string,
-  requested?: string,
 ) {
   const {
     rows: [account],
   } = await db.query(
-    `SELECT encode(a.address,'hex') AS payer,a.initial_nonce,a.next_nonce,a.paused_reason
+    `SELECT encode(a.address,'hex') AS payer,a.initial_nonce,a.next_nonce,a.paused_reason,b.total_wei,b.finalized_wei,b.reserved_wei,b.revision
     FROM publisher.signer_accounts a JOIN publisher.sender_budgets b ON b.account_id=a.id AND b.chain_id=a.chain_id
     JOIN publisher.contexts x ON x.id=b.context_id WHERE a.id=$1 AND x.id=$2 AND x.chain_id=$3
     AND x.registry=decode($4,'hex') AND x.app_id=decode($5,'hex') AND x.deployment_start_block=$6`,
@@ -140,9 +138,28 @@ export async function investigateNonce(
     ],
   )
   if (!account) throw new Error('SENDER_CONFIGURATION_MISMATCH')
+  return account
+}
+
+export async function investigateNonce(
+  db: Pool,
+  rpc: CallRpc,
+  manifest: ApplicationManifest,
+  contextId: string,
+  accountId: string,
+  startBlock: string,
+  requested?: string,
+) {
+  const account = await recoveryAccount(
+    db,
+    manifest,
+    contextId,
+    accountId,
+    startBlock,
+  )
   const payer = address('0x' + account.payer),
     next = BigInt(uint64(account.next_nonce))
-  const head = header.parse(
+  const head = recoveryHeader.parse(
     await rpc('eth_getBlockByNumber', ['latest', false]),
   )
   const latest = await minedAccountNonce(rpc, payer, numberToHex(head.number))
@@ -176,7 +193,7 @@ export async function investigateNonce(
   const evidence =
     selected === undefined
       ? null
-      : await locate(rpc, payer, selected, head.number)
+      : await locateMinedTransaction(rpc, payer, selected, head.number)
   let known = false
   if (evidence) {
     const matching = await db.query(
@@ -186,7 +203,7 @@ export async function investigateNonce(
     )
     known = Boolean(matching.rowCount)
   }
-  const stable = header.parse(
+  const stable = recoveryHeader.parse(
     await rpc('eth_getBlockByNumber', [numberToHex(head.number), false]),
   )
   if (stable.number !== head.number || stable.hash !== head.hash)

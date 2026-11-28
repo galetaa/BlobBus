@@ -102,7 +102,10 @@ async function qualify() {
               BB_TEST_LOCAL_PIPELINE: '1',
               BB_TEST_LOCAL_BROADCAST: '1',
               BB_TEST_LOCAL_CONSUMER:
-                process.argv[2] === '--applications' ? '1' : '0',
+                process.argv[2] === '--applications' ||
+                process.env.BB_TEST_DR_FINALIZED === '1'
+                  ? '1'
+                  : '0',
               BB_TEST_LOCAL_STALE_BACKUP:
                 process.argv[2] === '--sender-recovery' ? '1' : '0',
               BB_TEST_LOCAL_UI: '1',

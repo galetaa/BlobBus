@@ -6,6 +6,10 @@ import { address } from '@blobbus/protocol'
 import { provisionSender } from './sender-account.js'
 import { qualifiedSources } from '@blobbus/chain'
 import { investigateNonce, recordNonceEvidence } from './nonce-investigation.js'
+import {
+  auditAllRecoveryCosts,
+  auditRecoveryBudget,
+} from './recovery-budget.js'
 import { runDispatch } from './worker-cli.js'
 import { readApplication, readBounded } from '@blobbus/config/files'
 import { parseExactJson } from '@blobbus/config'
@@ -54,18 +58,73 @@ async function main() {
     }
     return
   }
-  if (action === 'investigate-nonce' || action === 'record-nonce-evidence') {
+  if (
+    [
+      'investigate-nonce',
+      'record-nonce-evidence',
+      'audit-recovery-budget',
+      'audit-recovery-budget-all',
+    ].includes(action ?? '')
+  ) {
     const db = pool('BB_PUBLISHER_DB_URL_FILE')
     try {
       await verifyStore(db, 'publisher')
       const source = qualifiedSources(manifest, env)
       await source.checkDeployment()
+      const contextId = z.uuid().parse(env('BB_CONTEXT_ID'))
+      const accountId = z.uuid().parse(env('BB_SIGNER_ACCOUNT_ID'))
+      if (
+        action === 'audit-recovery-budget' ||
+        action === 'audit-recovery-budget-all'
+      ) {
+        const options = {
+          from: process.env.BB_AUDIT_FROM_NONCE,
+          limit: process.env.BB_AUDIT_PAGE_SIZE,
+          anchorHash: process.env.BB_AUDIT_BLOCK_HASH,
+          anchorNumber: process.env.BB_AUDIT_BLOCK_NUMBER,
+        }
+        const audit =
+          action === 'audit-recovery-budget'
+            ? await auditRecoveryBudget(
+                db,
+                source.rpc,
+                manifest,
+                contextId,
+                accountId,
+                source.firstScanBlock,
+                options,
+              )
+            : await auditAllRecoveryCosts(
+                db,
+                source.rpc,
+                manifest,
+                contextId,
+                accountId,
+                source.firstScanBlock,
+                options,
+                (line) =>
+                  new Promise<void>((resolve, reject) =>
+                    process.stdout.write(line, (err) =>
+                      err ? reject(err) : resolve(),
+                    ),
+                  ),
+              )
+        console.log(
+          JSON.stringify({
+            ...audit,
+            sourceId: source.sourceId,
+            genesisHash: source.genesisHash,
+          }),
+        )
+        if (audit.needsReview || audit.pausedReason) process.exitCode = 6
+        return
+      }
       const result = await investigateNonce(
         db,
         source.rpc,
         manifest,
-        z.uuid().parse(env('BB_CONTEXT_ID')),
-        z.uuid().parse(env('BB_SIGNER_ACCOUNT_ID')),
+        contextId,
+        accountId,
         source.firstScanBlock,
         process.env.BB_INVESTIGATE_NONCE,
       )

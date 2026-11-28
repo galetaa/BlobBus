@@ -1214,7 +1214,7 @@ test('Investigation distinguishes a missing generation at a reserved nonce, reje
       return n >= 98n ? '0x12' : '0x11'
     }
     if (method === 'eth_getBlockByNumber') {
-      if (params[0] === 'latest' || params[0] === '0x64')
+      if (['latest', 'finalized', '0x64'].includes(params[0]))
         return {
           number: '0x64',
           hash: headChanged && params[0] !== 'latest' ? genesis : headHash,
@@ -1300,4 +1300,230 @@ test('Investigation distinguishes a missing generation at a reserved nonce, reje
     'DELETE FROM publisher.recovery_nonce_observations',
   ])
     await assert.rejects(pool.query(sql), { code: '42501' })
+  const { auditRecoveryBudget } = await import('../dist/recovery-budget.js')
+  const audit = () =>
+    auditRecoveryBudget(pool, rpc, store.manifest, ctx, account, '0', {})
+  const unbooked = await audit()
+  assert.equal(unbooked.entries[0].status, 'AWAITING_SETTLEMENT')
+  assert.equal(unbooked.entries[0].signedContextId, ctx)
+  assert.equal(unbooked.pageUnattributedWei, '0')
+  assert.equal(unbooked.needsReview, true)
+  await owner.query(
+    `INSERT INTO publisher.receipt_observations(attempt_id,block_hash,block_number,success,gas_used,gas_price,blob_gas_used,blob_gas_price,actual_wei,canonical,finalized)
+    VALUES($1,$2,98,false,21000,3,0,0,63000,true,true)`,
+    [attempt, Buffer.from(blockHash.slice(2), 'hex')],
+  )
+  await owner.query(
+    "UPDATE publisher.nonce_families SET resolution='FINAL_REVERT' WHERE id=$1",
+    [family],
+  )
+  assert.equal((await audit()).entries[0].status, 'LEDGER_MISMATCH')
+  await owner.query(
+    `INSERT INTO publisher.budget_ledger(context_id,account_id,family_id,attempt_id,kind,amount_wei)
+     SELECT $1,$2,$3,$4,kind,amount FROM (VALUES ('RESERVE',70000),('RELEASE',70000),('ACTUAL',63000)) AS charges(kind,amount)`,
+    [ctx, account, family, attempt],
+  )
+  const unsynced = await audit()
+  assert.equal(unsynced.entries[0].status, 'MATCHED')
+  assert.equal(unsynced.budget.countersMatch, false)
+  assert.equal(unsynced.needsReview, true)
+  await owner.query(
+    'UPDATE publisher.sender_budgets SET finalized_wei=63000 WHERE context_id=$1 AND account_id=$2',
+    [ctx, account],
+  )
+  const matched = await audit()
+  assert.equal(matched.pagePaidWei, '63000')
+  assert.equal(matched.pageMatchedContextWei, '63000')
+  assert.equal(matched.needsReview, false)
+  assert.equal(matched.pausedReason, 'UNEXPECTED_NONCE_CONSUMED')
+  blockHash = genesis
+  const disputed = await audit()
+  assert.equal(disputed.entries[0].status, 'FINALIZED_HISTORY_CONFLICT')
+  assert.equal(disputed.needsReview, true)
+  assert.equal(disputed.pageMatchedContextWei, '0')
+  await owner.query(
+    'UPDATE publisher.receipt_observations SET finalized=false WHERE attempt_id=$1',
+    [attempt],
+  )
+  assert.equal((await audit()).history.debitWithoutFinalReceipt, true)
+  await owner.query(
+    'UPDATE publisher.receipt_observations SET finalized=true WHERE attempt_id=$1',
+    [attempt],
+  )
+  const shortChain = (method, params) =>
+    method === 'eth_getTransactionCount' ? '0x11' : rpc(method, params)
+  const missing = await auditRecoveryBudget(
+    pool,
+    shortChain,
+    store.manifest,
+    ctx,
+    account,
+    '0',
+    {},
+  )
+  assert.equal(missing.entries.length, 0)
+  assert.equal(missing.history.finalReceiptOutsideNonceRange, true)
+  assert.equal(missing.needsReview, true)
+})
+
+test('Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app', async (t) => {
+  const { provisionSender } = await import('../dist/sender-account.js')
+  const { auditRecoveryBudget, auditAllRecoveryCosts } = await import(
+    '../dist/recovery-budget.js'
+  )
+  const { createHash } = await import('node:crypto')
+  const { owner, pool, ctx, store } = await setup(t, 242)
+  const payer = '0x' + '49'.repeat(20)
+  const account = await provisionSender(owner, ctx, payer, '0', '80000')
+  const hex = (n) => '0x' + n.toString(16)
+  const hash = (n) => '0x' + n.toString(16).padStart(64, '0')
+  let tag = 3,
+    unavailable = false,
+    disputed = false
+  const price = 10000000000000001n
+  const rpc = async (method, params) => {
+    if (method === 'eth_getTransactionCount')
+      return hex(Math.min(Number(BigInt(params[1])), 3))
+    if (method === 'eth_getTransactionReceipt') {
+      const height = Number(BigInt(params[0])) - 100
+      return {
+        from: payer,
+        to: null,
+        transactionHash: params[0],
+        blockNumber: hex(height),
+        blockHash: hash(height),
+        transactionIndex: '0x0',
+        status: height === 2 ? '0x0' : '0x1',
+        gasUsed: '0x5208',
+        effectiveGasPrice: hex(price),
+      }
+    }
+    assert.equal(method, 'eth_getBlockByNumber')
+    if (params[0] === 'finalized' && unavailable) return null
+    const height = params[0] === 'finalized' ? tag : Number(BigInt(params[0]))
+    return {
+      number: hex(height),
+      hash: disputed && params[0] === '0x3' ? hash(99) : hash(height),
+      transactions: params[1]
+        ? [
+            {
+              from: payer,
+              to: null,
+              transactionIndex: '0x0',
+              nonce: hex(height - 1),
+              input: '0x',
+              hash: hash(height + 100),
+              blockHash: hash(height),
+              blockNumber: hex(height),
+            },
+          ]
+        : [],
+    }
+  }
+  const audit = (options) =>
+    auditRecoveryBudget(pool, rpc, store.manifest, ctx, account, '0', options)
+  await assert.rejects(audit({ from: '1' }), /AUDIT_ANCHOR_REQUIRED/)
+  await assert.rejects(audit({ limit: '129' }), /AUDIT_PAGE_LIMIT/)
+  unavailable = true
+  await assert.rejects(audit({}), /FINALITY_UNAVAILABLE/)
+  unavailable = false
+  const first = await audit({ limit: '1' })
+  assert.equal(first.entries[0].status, 'UNKNOWN_TRANSACTION')
+  assert.equal(first.entries[0].signedContextId, null)
+  assert.equal(first.nextPageNonce, '1')
+  assert.equal(first.pageUnattributedWei, String(price * 21000n))
+  tag = 5
+  const pinned = {
+    anchorHash: first.anchorHash,
+    anchorNumber: first.anchorNumber,
+  }
+  const last = await audit({ ...pinned, from: first.nextPageNonce })
+  assert.equal(last.nextPageNonce, null)
+  assert.deepEqual(
+    last.entries.map((e) => e.nonce),
+    ['1', '2'],
+  )
+  assert.equal(last.entries[0].receiptStatus, 'REVERT')
+  assert.equal(last.pagePaidWei, String(price * 42000n))
+  assert.equal(last.pageMatchedContextWei, '0')
+  assert.equal(last.budget.finalizedWei, '0')
+  await assert.rejects(
+    audit({ ...pinned, from: '4' }),
+    /AUDIT_NONCE_OUT_OF_RANGE/,
+  )
+  await assert.rejects(
+    audit({ ...pinned, anchorNumber: '6' }),
+    /AUDIT_ANCHOR_NOT_FINALIZED/,
+  )
+  disputed = true
+  await assert.rejects(audit(pinned), /FINALITY_SOURCE_MISMATCH/)
+  disputed = false
+  const lines = []
+  const full = await auditAllRecoveryCosts(
+    pool,
+    rpc,
+    store.manifest,
+    ctx,
+    account,
+    '0',
+    { ...pinned, limit: '1' },
+    async (line) => {
+      lines.push(line)
+      if (lines.length === 1) {
+        await owner.query(
+          'UPDATE publisher.sender_budgets SET reserved_wei=42,revision=revision+1 WHERE context_id=$1 AND account_id=$2',
+          [ctx, account],
+        )
+      }
+    },
+  )
+  assert.equal(full.kind, 'END')
+  assert.equal(full.pages, '3')
+  assert.equal(full.entries, '3')
+  assert.equal(full.paidWei, String(price * 63000n))
+  assert.equal(full.unattributedWei, full.paidWei)
+  assert.equal(full.needsReview, true)
+  assert.equal(
+    full.pagesSha256,
+    createHash('sha256').update(lines.join('')).digest('hex'),
+  )
+  assert.deepEqual(
+    lines.map((line) => JSON.parse(line).page.budget.reservedWei),
+    ['0', '0', '0'],
+  )
+  assert.equal((await audit({ ...pinned })).budget.reservedWei, '42')
+  await assert.rejects(
+    auditAllRecoveryCosts(
+      pool,
+      rpc,
+      store.manifest,
+      ctx,
+      account,
+      '0',
+      { ...pinned, from: '1' },
+      async () => {},
+    ),
+    /FULL_AUDIT_REQUIRES_INITIAL_NONCE/,
+  )
+  const partial = []
+  await assert.rejects(
+    auditAllRecoveryCosts(
+      pool,
+      rpc,
+      store.manifest,
+      ctx,
+      account,
+      '0',
+      { ...pinned, limit: '1' },
+      async (line) => {
+        partial.push(JSON.parse(line))
+        disputed = true
+      },
+    ),
+    /FINALITY_SOURCE_MISMATCH/,
+  )
+  assert.deepEqual(
+    partial.map((record) => record.kind),
+    ['PAGE'],
+  )
 })

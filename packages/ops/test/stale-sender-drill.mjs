@@ -76,7 +76,12 @@ export async function backupBeforeDispatch(state, base, profile, ctx) {
     PGDATABASE: 'blobbus',
     PGPASSFILE: pass,
   })
-  return { copy, key, account }
+  return {
+    copy,
+    key,
+    account,
+    originalPublisherDsnFile: join(state.credentials, 'publisher.url'),
+  }
 }
 export async function inspectAfterInclusion(
   early,
@@ -273,8 +278,56 @@ export async function inspectAfterInclusion(
         report,
         publication,
       )
+      let budgetAudit, originalBudgetAudit
+      if (process.env.BB_TEST_DR_FINALIZED === '1') {
+        budgetAudit = await halted('audit-recovery-budget')
+        assert.equal(budgetAudit.initialNonce, '0')
+        assert.equal(budgetAudit.finalizedNonce, '1')
+        assert.equal(budgetAudit.nextPageNonce, null)
+        assert.equal(budgetAudit.entries.length, 1)
+        const [entry] = budgetAudit.entries
+        assert.equal(entry.status, 'UNKNOWN_TRANSACTION')
+        assert.equal(entry.transactionHash, report.evidence.transactionHash)
+        assert.equal(entry.blockHash, reader.occurrence.blockHash)
+        assert.equal(entry.actualWei, publication.settlement.finalizedWei)
+        assert.equal(budgetAudit.pageUnattributedWei, entry.actualWei)
+        assert.equal(budgetAudit.budget.finalizedWei, '0')
+        assert.equal(budgetAudit.budget.reservedWei, '0')
+        assert.equal(budgetAudit.budget.countersMatch, true)
+        assert.equal(budgetAudit.needsReview, true)
+        assert.equal(reader.occurrence.finalized, true)
+        originalBudgetAudit = JSON.parse(
+          (
+            await exec(
+              process.execPath,
+              [
+                join(root, 'apps/publisher/dist/cli.js'),
+                'audit-recovery-budget',
+              ],
+              {
+                env: {
+                  ...env,
+                  BB_PUBLISHER_DB_URL_FILE: early.originalPublisherDsnFile,
+                  BB_AUDIT_BLOCK_NUMBER: budgetAudit.anchorNumber,
+                  BB_AUDIT_BLOCK_HASH: budgetAudit.anchorHash,
+                },
+                timeout: 30000,
+              },
+            )
+          ).stdout,
+        )
+        assert.equal(originalBudgetAudit.entries[0].status, 'MATCHED')
+        assert.equal(originalBudgetAudit.entries[0].signedContextId, ctx)
+        assert.equal(
+          originalBudgetAudit.pageMatchedContextWei,
+          publication.settlement.finalizedWei,
+        )
+        assert.equal(originalBudgetAudit.needsReview, false)
+      }
       return {
         reader,
+        budgetAudit,
+        originalBudgetAudit,
         backupManifestSha256: early.copy.sha256,
         cutoff: early.copy.cutoff,
         incidentAt: new Date(started).toISOString(),

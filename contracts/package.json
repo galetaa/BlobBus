@@ -4,10 +4,14 @@
   "scripts": {
     "build": "forge build",
     "test:contracts": "forge test",
-    "vectors": "forge test --match-contract ReferenceVectorTest"
+    "vectors": "forge test --match-contract ReferenceVectorTest",
+    "typecheck": "tsc --noEmit",
+    "deploy:devnet": "node scripts/deploy.mts"
   },
   "dependencies": {
-    "@openzeppelin/contracts": "5.4.0"
+    "@openzeppelin/contracts": "5.4.0",
+    "viem": "2.58.8",
+    "zod": "4.1.13"
   },
   "devDependencies": {
     "@foundry-rs/forge-linux-amd64": "1.7.1"

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import {
   createPublicClient,
@@ -40,6 +41,7 @@ const artifactSchema = z.object({
     ),
   }),
   metadata: z.object({
+    sources: z.record(z.string(), z.object({ keccak256: hash })),
     compiler: z.object({ version: z.string() }),
     settings: z.object({
       evmVersion: z.string(),
@@ -144,6 +146,33 @@ async function run() {
     new URL('../out/BlobBusRegistry.sol/BlobBusRegistry.json', import.meta.url),
   )
   const artifact = artifactSchema.parse(JSON.parse(artifactBytes.toString()))
+  const contractRoot = fileURLToPath(new URL('../', import.meta.url))
+  const sourcePaths = [
+    'src',
+    'foundry.toml',
+    'package.json',
+    '../pnpm-lock.yaml',
+  ]
+  execFileSync('git', ['diff', '--quiet', 'HEAD', '--', ...sourcePaths], {
+    cwd: contractRoot,
+  })
+  const sourceCommit = execFileSync(
+    'git',
+    ['log', '-1', '--format=%H', '--', ...sourcePaths],
+    { cwd: contractRoot, encoding: 'utf8' },
+  ).trim()
+  assert(/^[0-9a-f]{40}$/.test(sourceCommit))
+  for (const [path, source] of Object.entries(artifact.metadata.sources)) {
+    assert(
+      !path.split('/').includes('..') &&
+        (path.startsWith('src/') ||
+          path.startsWith('node_modules/@openzeppelin/contracts/')),
+    )
+    assert.equal(
+      keccak256(readFileSync(join(contractRoot, path))),
+      source.keccak256,
+    )
+  }
   const creation = artifact.bytecode.object
   const payer = privateKeyToAccount(
     bytes.parse(readFileSync(join(runDir, 'payer'), 'utf8').trim()),
@@ -290,9 +319,6 @@ async function run() {
     assert.equal(separator, hashDomain({ domain, types: { EIP712Domain } }))
     const sha256 = (data: Buffer | string) =>
       createHash('sha256').update(data).digest('hex')
-    const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
-      encoding: 'utf8',
-    }).trim()
     return {
       chainId: String(chain.id),
       chainName: chain.name,

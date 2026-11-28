@@ -508,7 +508,10 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
 
 test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs', async (t) => {
   const { DispatchStore } = await import('../dist/dispatch-store.js')
-  const { discoverQueue, loadQueuePlan } = await import('../dist/queue-plan.js')
+  const { discoverQueue, discoverFifoPlan, loadQueuePlan } = await import(
+    '../dist/queue-plan.js'
+  )
+  const { replayFifo } = await import('@blobbus/scheduler')
   const { claimSender, provisionSender } = await import(
     '../dist/sender-account.js'
   )
@@ -543,7 +546,14 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
     store.manifest,
     store.config.digest,
   )
-  const ids = await discoverQueue(pool, ctx, new Date())
+  const witness = await discoverFifoPlan(pool, ctx, new Date())
+  const ids = witness.plan.eventIds
+  const persisted = JSON.parse(
+    JSON.stringify(witness, (_key, v) =>
+      typeof v === 'bigint' ? String(v) : v,
+    ),
+  )
+  assert.deepEqual(replayFifo(persisted), witness.plan)
   assert.deepEqual(ids, [first.expectedEventId, second.expectedEventId])
   const quote = {
     executionPrice: 2n,

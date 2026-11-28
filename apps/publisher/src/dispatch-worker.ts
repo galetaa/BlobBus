@@ -11,7 +11,7 @@ import {
   type EstimationPolicy,
 } from '@blobbus/chain'
 import { DispatchStore } from './dispatch-store.js'
-import { discoverQueue, loadQueuePlan } from './queue-plan.js'
+import { discoverFifoPlan, loadQueuePlan } from './queue-plan.js'
 import { accountNonces } from './chain-observation.js'
 import { broadcast } from './broadcast.js'
 import { cancelPrepared, reconcileFamily } from './reconciliation.js'
@@ -95,7 +95,8 @@ export async function dispatchTick(
     }
     return { state: check.state, familyId: family.id }
   }
-  const ids = await discoverQueue(db, ctx, new Date())
+  const selection = await discoverFifoPlan(db, ctx, new Date())
+  const ids = selection.plan.eventIds
   if (network.relayCheckpoints) {
     // Pick the oldest eligible event or checkpoint when both queues have work.
     const job = (
@@ -151,6 +152,7 @@ export async function dispatchTick(
   if (!(await quoteIsFresh(rpc, estimate.head))) return { state: 'STALE_QUOTE' }
   const familyId = await store.prepare(lease, {
     operationId: randomUUID(),
+    selection,
     plan,
     estimate,
     tip: fees.maxPriorityFeePerGas,

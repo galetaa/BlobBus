@@ -1,0 +1,20 @@
+{
+  "name": "@blobbus/scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test:unit": "pnpm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@blobbus/protocol": "workspace:*"
+  }
+}

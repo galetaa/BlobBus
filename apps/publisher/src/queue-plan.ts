@@ -1,7 +1,10 @@
+import { inTransaction } from '@blobbus/db/transaction'
+import { selectFifo, type QueueHead } from '@blobbus/scheduler'
 import type { Pool } from 'pg'
 import {
+  address,
   bytes32,
-  MAX_BATCH_BYTES,
+  BATCH_OVERHEAD_BYTES,
   MAX_RECORDS,
   type Bytes32,
   type VerifiedRecord,
@@ -83,7 +86,10 @@ export async function loadQueuePlan(
     })
   }
   const batch = registryBatch(records[0]!.context, records)
-  if (224 + members.reduce((n, m) => n + m.marginal, 0) !== batch.byteLength)
+  if (
+    BATCH_OVERHEAD_BYTES + members.reduce((n, m) => n + m.marginal, 0) !==
+    batch.byteLength
+  )
     throw new Error('ENCODE_SIZE_MISMATCH')
   return { batch, members }
 }
@@ -97,47 +103,86 @@ export async function discoverQueue(
   now: Date,
   guardMs = 2000,
 ) {
+  return (await discoverFifoPlan(db, ctx, now, guardMs)).plan.eventIds
+}
+export async function discoverFifoPlan(
+  db: Pool,
+  ctx: string,
+  now: Date,
+  guardMs = 2000,
+) {
   const guard = new Date(now.getTime() + guardMs)
-  const { rows: heads } = await db.query(
-    `SELECT r.*,d.effective_deadline FROM publisher.lanes l
-    JOIN publisher.lane_admission_state a ON a.lane_pk=l.id AND a.blocked_reason IS NULL
-    JOIN LATERAL (SELECT event_id,accepted_at,sequence,lane_pk,admission_size,not_before FROM publisher.queue_items
-      WHERE lane_pk=l.id AND state='QUEUED' ORDER BY sequence LIMIT 1) r ON true
-    JOIN LATERAL (SELECT min(deadline_at) effective_deadline FROM publisher.queue_items WHERE lane_pk=l.id AND state='QUEUED') d ON true
-    WHERE l.context_id=$1 AND r.not_before<=$2 AND (r.sequence=1 OR EXISTS(
-      SELECT FROM publisher.queue_items p JOIN publisher.nonce_families f ON f.batch_id=p.batch_id
-      WHERE p.lane_pk=l.id AND p.sequence=r.sequence-1 AND f.resolution IN ('MINED_SUCCESS','FINAL_SUCCESS')))
-    ORDER BY CASE WHEN d.effective_deadline<=$3 THEN d.effective_deadline END NULLS LAST,r.accepted_at,r.event_id LIMIT 256`,
-    [ctx, now, guard],
-  )
-  const selected: Bytes32[] = []
-  let bytes = 224
-  function priority(a: (typeof heads)[number], b: (typeof heads)[number]) {
-    const ad =
-      a.effective_deadline <= guard ? Number(a.effective_deadline) : Infinity
-    const bd =
-      b.effective_deadline <= guard ? Number(b.effective_deadline) : Infinity
-    return (
-      (ad < bd ? -1 : ad > bd ? 1 : 0) ||
-      Number(a.accepted_at) - Number(b.accepted_at) ||
-      Buffer.compare(a.event_id, b.event_id)
+  return inTransaction(db, async (c) => {
+    await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+    const { rows } = await c.query<DiscoveryRow>(
+      `SELECT r.*,l.producer,l.lane_id,e.previous_event_id,d.effective_deadline FROM publisher.lanes l
+      JOIN publisher.lane_admission_state a ON a.lane_pk=l.id AND a.blocked_reason IS NULL
+      JOIN LATERAL (SELECT event_id,accepted_at,sequence,lane_pk,admission_size,not_before FROM publisher.queue_items
+        WHERE lane_pk=l.id AND state='QUEUED' ORDER BY sequence LIMIT 1) r ON true
+      JOIN publisher.event_contents e ON e.context_id=l.context_id AND e.event_id=r.event_id
+      JOIN LATERAL (SELECT min(deadline_at) effective_deadline FROM publisher.queue_items WHERE lane_pk=l.id AND state='QUEUED') d ON true
+      WHERE l.context_id=$1 AND r.not_before<=$2 AND (r.sequence=1 OR EXISTS(
+        SELECT FROM publisher.queue_items p JOIN publisher.nonce_families f ON f.batch_id=p.batch_id
+        WHERE p.lane_pk=l.id AND p.sequence=r.sequence-1 AND p.event_id=e.previous_event_id AND f.resolution IN ('MINED_SUCCESS','FINAL_SUCCESS')))
+      ORDER BY CASE WHEN d.effective_deadline<=$3 THEN d.effective_deadline END NULLS LAST,r.accepted_at,l.producer,l.lane_id,r.sequence,r.event_id LIMIT 256`,
+      [ctx, now, guard],
     )
+    const lanePks = new Map(rows.map((r) => [dbHex(r.lane_id), r.lane_pk]))
+    const initial = rows.map(discoveryHead)
+    const selection = selectFifo(initial, now.getTime(), guardMs)
+    const successors: QueueHead[] = []
+    let step = selection.next()
+    while (!step.done) {
+      const h = step.value
+      const {
+        rows: [next],
+      } = await c.query<RecordRow>(
+        `SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id,
+          (SELECT min(deadline_at) FROM publisher.queue_items d WHERE d.lane_pk=q.lane_pk AND d.sequence>=q.sequence AND d.state='QUEUED') AS effective_deadline
+        FROM publisher.queue_items q JOIN publisher.event_contents e USING(context_id,event_id)
+        WHERE q.lane_pk=$1 AND q.sequence=$2::numeric+1 AND q.state='QUEUED' AND q.not_before<=$3`,
+        [lanePks.get(h.laneId), h.sequence.toString(), now],
+      )
+      const successor = next ? { ...h, ...recordHead(next) } : undefined
+      if (successor) successors.push(successor)
+      step = selection.next(successor)
+    }
+    return {
+      plan: step.value,
+      initial,
+      successors,
+      nowMs: now.getTime(),
+      guardMs,
+    }
+  })
+}
+interface RecordRow {
+  event_id: Buffer
+  previous_event_id: Buffer
+  sequence: string
+  effective_deadline: Date
+  accepted_at: Date
+  admission_size: number
+}
+interface DiscoveryRow extends RecordRow {
+  producer: Buffer
+  lane_id: Buffer
+  lane_pk: string
+}
+function recordHead(row: RecordRow) {
+  return {
+    eventId: bytes32(dbHex(row.event_id)),
+    previousEventId: bytes32(dbHex(row.previous_event_id)),
+    sequence: BigInt(row.sequence),
+    effectiveDeadlineMs: row.effective_deadline.getTime(),
+    acceptedAtMs: row.accepted_at.getTime(),
+    marginalBytes: row.admission_size,
   }
-  while (heads.length && selected.length < MAX_RECORDS) {
-    heads.sort(priority)
-    const r = heads.shift()!
-    if (bytes + r.admission_size > MAX_BATCH_BYTES) continue
-    selected.push(bytes32(dbHex(r.event_id)))
-    bytes += r.admission_size
-    const {
-      rows: [next],
-    } = await db.query(
-      `SELECT q.lane_pk,q.event_id,q.sequence,q.accepted_at,q.admission_size,
-      (SELECT min(deadline_at) FROM publisher.queue_items d WHERE d.lane_pk=q.lane_pk AND d.sequence>=q.sequence AND d.state='QUEUED') effective_deadline
-      FROM publisher.queue_items q WHERE q.lane_pk=$1 AND q.sequence=$2::numeric+1 AND q.state='QUEUED' AND q.not_before<=$3`,
-      [r.lane_pk, r.sequence, now],
-    )
-    if (next) heads.push(next)
+}
+function discoveryHead(row: DiscoveryRow): QueueHead {
+  return {
+    ...recordHead(row),
+    laneId: bytes32(dbHex(row.lane_id)),
+    producer: address(dbHex(row.producer)),
   }
-  return selected
 }

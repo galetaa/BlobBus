@@ -27,7 +27,7 @@ import {
   inTransaction,
   type SenderLease,
 } from './sender-account.js'
-import type { QueuePlan } from './queue-plan.js'
+import type { QueuePlan, discoverFifoPlan } from './queue-plan.js'
 
 type Estimate = Awaited<ReturnType<typeof estimateRegistryBatch>>
 export interface NonceObservation {
@@ -36,6 +36,7 @@ export interface NonceObservation {
 }
 export interface PrepareInput {
   operationId: string
+  selection?: Awaited<ReturnType<typeof discoverFifoPlan>>
   plan: QueuePlan
   estimate: Estimate
   tip: bigint
@@ -186,6 +187,12 @@ export class DispatchStore {
       ctx = this.contextId
     const { batch, members } = plan
     if (
+      (input.selection &&
+        (input.selection.plan.encodedBytes !== batch.byteLength ||
+          input.selection.plan.eventIds.length !== batch.eventIds.length ||
+          input.selection.plan.eventIds.some(
+            (id, i) => id !== batch.eventIds[i],
+          ))) ||
       estimate.batchHash !== batch.hash ||
       batch.chainId !== this.manifest.domain.chainId ||
       batch.registry !== this.manifest.domain.verifyingContract ||
@@ -269,6 +276,7 @@ export class DispatchStore {
           policy.policy_version,
           asJson({
             algorithm: 'FIFO_GUARD',
+            selection: input.selection,
             estimate,
             budgetRevision: funds.revision,
             policyDigest: this.policyDigest,

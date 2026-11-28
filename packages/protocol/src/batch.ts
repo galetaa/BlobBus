@@ -10,6 +10,7 @@ import {
   type Hex,
 } from 'viem'
 
+export const BATCH_OVERHEAD_BYTES = 224
 export const MAX_BATCH_BYTES = 126972
 export const MAX_PAYLOAD_BYTES = 8192
 export const MAX_RECORDS = 256
@@ -59,7 +60,7 @@ export function reencodeDecodedBatch(batch: DecodedBatch): Uint8Array {
 export function encodedBatchSize(payloadLengths: readonly number[]): number {
   if (payloadLengths.length < 1 || payloadLengths.length > MAX_RECORDS)
     throw new RangeError('Invalid record count')
-  let size = 224
+  let size = BATCH_OVERHEAD_BYTES
   for (const length of payloadLengths) {
     if (!Number.isInteger(length) || length < 0 || length > MAX_PAYLOAD_BYTES)
       throw new RangeError('Invalid payload size')

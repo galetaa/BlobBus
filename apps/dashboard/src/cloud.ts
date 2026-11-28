@@ -1,3 +1,4 @@
+import { CloudPage, pageQuery, updatedTime } from './cloud-page.js'
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
@@ -91,19 +92,35 @@ export class WorkspaceCloud {
       await c.query('SELECT id FROM bb_cloud.workspaces LIMIT 0')
     })
   }
-  workspaces(identity: CloudIdentity) {
-    return this.scoped(identity, null, async (c) => ({
-      items: (
-        await c.query(
-          'SELECT id,name,revision::text FROM bb_cloud.workspaces ORDER BY id',
-        )
-      ).rows.map((r) => ({
-        ...r,
-        canProvision:
-          identity.role === 'owner' &&
-          this.installation.moderationWorkspaceIds.includes(r.id),
-      })),
-    }))
+  workspaces(identity: CloudIdentity, input: unknown) {
+    const { cursor, limit = 50 } = pageQuery.parse(input)
+    const page = new CloudPage(
+      ['workspaces', this.installation.id, identity.userId],
+      (value) => this.metadataDigest(value),
+    )
+    const after = page.after(cursor)
+    return this.scoped(identity, null, async (c) => {
+      const { rows } = await c.query<{
+        id: string
+        name: string
+        revision: string
+        updatedAt: string
+      }>(
+        `SELECT id,name,revision::text,${updatedTime} AS "updatedAt" FROM bb_cloud.workspaces
+         WHERE ($1::timestamptz IS NULL OR (updated_at,id)<($1,$2::uuid))
+         ORDER BY updated_at DESC,id DESC LIMIT $3`,
+        [after?.[0] ?? null, after?.[1] ?? null, limit + 1],
+      )
+      return page.result(
+        rows.map((r) => ({
+          ...r,
+          canProvision:
+            identity.role === 'owner' &&
+            this.installation.moderationWorkspaceIds.includes(r.id),
+        })),
+        limit,
+      )
+    })
   }
   profile(identity: CloudIdentity, w: string) {
     return this.scoped(identity, w, async (c) => {

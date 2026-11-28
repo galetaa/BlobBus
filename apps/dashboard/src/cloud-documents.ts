@@ -1,3 +1,4 @@
+import { CloudPage, pageQuery, stable, updatedTime } from './cloud-page.js'
 import { randomUUID, timingSafeEqual } from 'node:crypto'
 import type { PoolClient } from 'pg'
 import { z } from 'zod'
@@ -91,13 +92,7 @@ const query = z.strictObject({
   chainId: chain.optional(),
   registry: addr.optional(),
   eventId: hash.optional(),
-  limit: z
-    .string()
-    .regex(/^[1-9][0-9]{0,2}$/)
-    .transform(Number)
-    .refine((n) => n <= 200)
-    .optional(),
-  cursor: z.string().max(1400).optional(),
+  ...pageQuery.shape,
 })
 const bytes = (s: string) => Buffer.from(s.slice(2), 'hex')
 type Kind = 'views' | 'notes'
@@ -113,7 +108,7 @@ function publicFields(kind: Kind) {
       ? `name,view_kind AS "viewKind",filters,visibility,owner_user_id AS "ownerUserId"`
       : `body,'0x'||encode(event_id,'hex') AS "eventId",author_user_id AS "authorUserId"`
   return `id,workspace_id AS "workspaceId",chain_id::text AS "chainId",'0x'||encode(registry,'hex') AS registry,'0x'||encode(app_id,'hex') AS "appId",revision::text AS revision,
-  to_char(updated_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "updatedAt",created_at AS "createdAt",${content}`
+  ${updatedTime} AS "updatedAt",created_at AS "createdAt",${content}`
 }
 function checkedFilters(
   filters: Record<string, unknown>,
@@ -139,16 +134,6 @@ function checkedFilters(
   )
     throw new AuthError(400, 'INVALID_SAVED_FILTER')
   return result.data
-}
-function stable(input: unknown): unknown {
-  if (Array.isArray(input)) return input.map(stable)
-  if (input && typeof input === 'object')
-    return Object.fromEntries(
-      Object.entries(input)
-        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-        .map(([k, v]) => [k, stable(v)]),
-    )
-  return input
 }
 export class CloudDocuments {
   constructor(
@@ -179,42 +164,14 @@ export class CloudDocuments {
       throw new AuthError(400, 'UNSUPPORTED_FILTER')
     if (f.appId && !actor.appIds.includes(f.appId))
       throw new AuthError(403, 'APP_SCOPE_DENIED')
-    const scope = [
-        'list',
-        this.cloud.installation.id,
-        w,
-        actor.userId,
-        kind,
-        f,
-      ],
-      claims = z.tuple([
-        z.string().regex(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{6}Z$/),
-        z.uuid(),
-      ])
-    let after: [string, string] | undefined
-    if (cursor) {
-      try {
-        const [raw, mac, ...extra] = cursor.split('.')
-        if (
-          !raw ||
-          !mac ||
-          extra.length ||
-          !timingSafeEqual(
-            this.mac([...scope, raw]),
-            Buffer.from(mac, 'base64url'),
-          )
-        )
-          throw Error()
-        after = claims.parse(
-          JSON.parse(Buffer.from(raw, 'base64url').toString()),
-        )
-      } catch {
-        throw new AuthError(400, 'INVALID_CURSOR')
-      }
-    }
+    const page = new CloudPage(
+      ['list', this.cloud.installation.id, w, actor.userId, kind, f],
+      (value) => this.cloud.metadataDigest(value),
+    )
+    const after = page.after(cursor)
     return this.cloud.scoped(actor, w, async (c) => {
       const rows = (
-        await c.query(
+        await c.query<{ id: string; updatedAt: string }>(
           `SELECT ${publicFields(kind)} FROM ${tables[kind]}
         WHERE workspace_id=$1 AND ($2::bytea IS NULL OR app_id=$2) AND ($3::numeric IS NULL OR chain_id=$3) AND ($4::bytea IS NULL OR registry=$4)
         AND ($5::timestamptz IS NULL OR (updated_at,id)<($5,$6::uuid)) ${kind === 'notes' ? 'AND ($8::bytea IS NULL OR event_id=$8)' : ''} ORDER BY updated_at DESC,id DESC LIMIT $7`,
@@ -230,19 +187,7 @@ export class CloudDocuments {
           ],
         )
       ).rows
-      const items = rows.slice(0, limit)
-      const last = rows[limit - 1]
-      if (rows.length <= limit)
-        return { items, consistency: 'LIVE', hasMore: false }
-      const raw = Buffer.from(
-        JSON.stringify([last.updatedAt, last.id]),
-      ).toString('base64url')
-      return {
-        items,
-        consistency: 'LIVE',
-        hasMore: true,
-        nextCursor: raw + '.' + this.mac([...scope, raw]).toString('base64url'),
-      }
+      return page.result(rows, limit)
     })
   }
   get(actor: Actor, w: string, kind: Kind, id: string) {

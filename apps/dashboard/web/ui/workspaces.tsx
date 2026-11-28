@@ -1,20 +1,10 @@
+import { useWorkspaceList } from './workspace-list'
 import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { z } from 'zod'
-import {
-  call,
-  short,
-  useRead,
-  useWrite,
-  type Session,
-  type Catalog,
-} from './api'
+import { call, short, useWrite, type Session, type Catalog } from './api'
 import { ErrorBox, Field, Heading, Loading } from './shared'
-const scopeList = z.object({
-  items: z.array(
-    z.object({ id: z.uuid(), name: z.string(), canProvision: z.boolean() }),
-  ),
-})
+
 const common = z.object({
   id: z.uuid(),
   revision: z.string(),
@@ -59,7 +49,7 @@ export function Workspaces({
   c: Catalog
   eventId?: string
 }) {
-  const spaces = useRead(() => call('workspaces', scopeList), s.userId)
+  const spaces = useWorkspaceList(s.userId)
   const [chosen, choose] = useState(''),
     [kind, setKind] = useState<Kind>(eventId ? 'notes' : 'views')
   const workspace =
@@ -69,6 +59,15 @@ export function Workspaces({
       <Heading title="Рабочие пространства" />
       <section className="panel form">
         <ErrorBox message={spaces.error} />
+        {spaces.data?.hasMore && (
+          <button
+            type="button"
+            disabled={spaces.loading}
+            onClick={() => void spaces.more()}
+          >
+            Загрузить ещё пространства
+          </button>
+        )}
         {spaces.error && (
           <button onClick={spaces.refresh}>Повторить подключение</button>
         )}

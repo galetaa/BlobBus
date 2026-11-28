@@ -198,6 +198,34 @@ test('Workspace BFF with separate control/application databases checks current s
     created.json().operationId,
   )
   assert.equal((await a('GET', 'workspaces')).json().items.length, 1)
+  const otherWorkspace = randomUUID()
+  await admin.query(
+    "INSERT INTO bb_cloud.workspaces(id,installation_id,name,updated_at) VALUES($1,$2,'Архивная группа','2000-01-01Z')",
+    [otherWorkspace, ctx.id],
+  )
+  await admin.query(
+    "INSERT INTO bb_cloud.memberships(installation_id,workspace_id,local_user_id,status) VALUES($1,$2,$3,'ACTIVE')",
+    [ctx.id, otherWorkspace, viewer],
+  )
+  const firstSpace = (await a('GET', 'workspaces?limit=1')).json()
+  assert.equal(firstSpace.consistency, 'LIVE')
+  assert.equal(firstSpace.items[0].id, w)
+  assert(firstSpace.hasMore && firstSpace.nextCursor)
+  const remainingSpaces = (
+    await b('GET', 'workspaces?limit=1&cursor=' + firstSpace.nextCursor)
+  ).json()
+  assert.deepEqual(
+    remainingSpaces.items.map((s) => s.id),
+    [otherWorkspace],
+  )
+  assert.equal(remainingSpaces.hasMore, false)
+  assert.equal(
+    (await owner('GET', 'workspaces?cursor=' + firstSpace.nextCursor))
+      .statusCode,
+    400,
+  )
+  assert.equal((await a('GET', 'workspaces?limit=201')).statusCode, 400)
+
   assert.equal((await b('GET', profile)).json().revision, '1')
   const patch = {
       expectedRevision: '1',

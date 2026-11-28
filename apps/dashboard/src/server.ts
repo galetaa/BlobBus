@@ -322,9 +322,11 @@ export function dashboardServer(
     }
   })
   api.get('/bff/v1/workspaces', async (r) => {
-    empty.parse(r.query)
     const identity = await auth.session(token(r))
-    return { ...(await workspaceStore().workspaces(identity)), requestId: r.id }
+    return {
+      ...(await workspaceStore().workspaces(identity, r.query)),
+      requestId: r.id,
+    }
   })
   api.get('/bff/v1/workspaces/:workspaceId/profile', async (r) => {
     empty.parse(r.query)

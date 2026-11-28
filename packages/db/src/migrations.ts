@@ -3,7 +3,11 @@ import { readFileSync } from 'node:fs'
 import type { Pool, PoolClient } from 'pg'
 
 const versions = {
-  bb_cloud: ['cloud/001_workspace.sql', 'cloud/002_document_limits.sql'],
+  bb_cloud: [
+    'cloud/001_workspace.sql',
+    'cloud/002_document_limits.sql',
+    'cloud/003_workspace_page.sql',
+  ],
   publisher: [
     'common/001_types.sql',
     'common/002_events.sql',

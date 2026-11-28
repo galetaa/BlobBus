@@ -1,13 +1,9 @@
+import { useWorkspaceList } from './workspace-list'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
 import { call, useRead, useWrite, type Session } from './api'
 import { ErrorBox, Field, Loading } from './shared'
 
-const workspaces = z.object({
-  items: z.array(
-    z.object({ id: z.uuid(), name: z.string(), canProvision: z.boolean() }),
-  ),
-})
 const health = z.object({
   state: z.enum(['DISABLED', 'AVAILABLE', 'UNAVAILABLE']),
 })
@@ -46,12 +42,21 @@ export function CloudProfile({ session }: { session: Session }) {
   )
 }
 function WorkspaceSelect({ session }: { session: Session }) {
-  const list = useRead(() => call('workspaces', workspaces), session.userId),
+  const list = useWorkspaceList(session.userId),
     [chosen, choose] = useState('')
   const id = chosen || list.data?.items[0]?.id
   return (
     <>
       <ErrorBox message={list.error} />
+      {list.data?.hasMore && (
+        <button
+          type="button"
+          disabled={list.loading}
+          onClick={() => void list.more()}
+        >
+          Загрузить ещё пространства
+        </button>
+      )}
       {!list.data && !list.error && <Loading />}
       {list.data &&
         (list.data.items.length ? (
@@ -208,7 +213,7 @@ function MemberCommand({
   session: Session
   userId: string
 }) {
-  const list = useRead(() => call('workspaces', workspaces), session.userId),
+  const list = useWorkspaceList(session.userId),
     w = useWrite(session.csrfToken)
   const [selected, choose] = useState(''),
     [reason, setReason] = useState(''),
@@ -235,6 +240,15 @@ function MemberCommand({
     >
       <h2>Доступ к рабочему пространству</h2>
       <ErrorBox message={list.error} />
+      {list.data?.hasMore && (
+        <button
+          type="button"
+          disabled={list.loading}
+          onClick={() => void list.more()}
+        >
+          Загрузить ещё пространства
+        </button>
+      )}
       {id ? (
         <>
           <fieldset disabled={w.busy || w.uncertain}>

@@ -27,6 +27,10 @@
     "./cloud": {
       "types": "./dist/cloud.d.ts",
       "import": "./dist/cloud.js"
+    },
+    "./local-migration": {
+      "types": "./dist/local-migration.d.ts",
+      "import": "./dist/local-migration.js"
     }
   },
   "scripts": {

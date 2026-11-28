@@ -127,7 +127,14 @@ export async function migrateStore(
         [file.version, file.name, file.digest],
       )
     }
+    if ((await checkedVersion(client, store, files)) !== target)
+      throw new Error('MIGRATION_INCOMPATIBLE')
     await client.query('COMMIT')
+    return {
+      previousVersion: current,
+      version: target,
+      applied: target - current,
+    }
   } catch (error) {
     try {
       await client.query('ROLLBACK')

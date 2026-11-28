@@ -321,6 +321,9 @@ importers:
       '@blobbus/config':
         specifier: workspace:*
         version: link:../config
+      '@blobbus/db':
+        specifier: workspace:*
+        version: link:../db
       '@blobbus/protocol':
         specifier: workspace:*
         version: link:../protocol

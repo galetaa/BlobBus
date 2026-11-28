@@ -22,7 +22,8 @@
     "test:cloud": "pnpm --filter @blobbus/db test:cloud && pnpm --filter @blobbus/dashboard test:cloud",
     "bench": "pnpm --silent --filter @blobbus/benchmark-runner run build && node apps/benchmark-runner/dist/cli.js",
     "doctor": "node packages/ops/src/doctor.ts",
-    "config:validate": "pnpm --silent --filter @blobbus/chain run build && node packages/ops/src/validate.ts"
+    "config:validate": "pnpm --silent --filter @blobbus/chain run build && node packages/ops/src/validate.ts",
+    "db:migrate": "pnpm --silent --filter @blobbus/db run build && node packages/ops/src/migrate.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

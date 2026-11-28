@@ -18,6 +18,7 @@ import {
   deriveLaneId,
   hashEvent,
   hashPayload,
+  verifyRecord,
 } from '../../../packages/protocol/dist/index.js'
 import {
   manifest,
@@ -33,12 +34,13 @@ import { dashboardServer } from '../dist/server.js'
 import { mountWeb } from '../dist/web.js'
 
 const hex = (s) => Buffer.from(s.slice(2), 'hex')
-async function retain(pool, ctx, bytes, sequence, validSchema) {
+async function retain(pool, ctx, bytes, sequence, previousEventId) {
   const m = {
     ...envelope,
     producerEpoch: BigInt(envelope.producerEpoch),
     createdAtMs: BigInt(envelope.createdAtMs),
     sequence: BigInt(sequence),
+    previousEventId,
     payloadHash: hashPayload(bytes),
   }
   const id = hashEvent(manifest.domain, m),
@@ -71,18 +73,68 @@ async function retain(pool, ctx, bytes, sequence, validSchema) {
     VALUES ($1,$2,$3,$4,$5,'BB-1','ui-fixture')`,
       [ctx, hex(id), hex(hashPayload(hex(s))), hex(s), verdict],
     )
+  const checked = await verifyRecord(
+    {
+      chainId: manifest.domain.chainId,
+      registry: manifest.domain.verifyingContract,
+      appId: manifest.appId,
+    },
+    { ...m, signature: sig, payload: '0x' + bytes.toString('hex') },
+    manifest.policy,
+  )
+  assert(checked.valid || checked.authenticAuthorized)
   await addSignature(sig, 'VALID')
   await pool.query(
     `INSERT INTO reader.event_validation(context_id,event_id,verification,reason_codes,schema_result,authorization_result,manifest_version)
-    VALUES ($1,$2,$3,$4,$3,'AUTHORIZED',1)`,
+    VALUES ($1,$2,$3,$4,$5,'AUTHORIZED',1)`,
     [
       ctx,
       hex(id),
-      validSchema ? 'VALID' : 'INVALID',
-      validSchema ? [] : ['SCHEMA_INVALID'],
+      checked.valid ? 'VALID' : 'INVALID',
+      checked.valid ? [] : [checked.reason],
+      checked.valid
+        ? 'VALID'
+        : checked.reason === 'INVALID_SCHEMA'
+          ? 'INVALID'
+          : 'UNCHECKED',
     ],
   )
   return { id, sig, addSignature }
+}
+
+async function retainOccurrence(pool, ctx, record, canonical) {
+  const block = Buffer.alloc(32, canonical ? 2 : 1)
+  const tx = Buffer.alloc(32, 3)
+  const pub = randomUUID()
+  await pool.query(
+    `INSERT INTO reader.chain_blocks(chain_id,block_hash,number,parent_hash,timestamp,source_id,canonical,finalized)
+     VALUES($1,$2,42,$3,100,'ui-fixture',$4,$4)`,
+    [manifest.domain.chainId, block, Buffer.alloc(32), canonical],
+  )
+  if (canonical)
+    await pool.query(
+      `INSERT INTO reader.finality_anchors(context_id,number,block_hash,source_id)
+       VALUES($1,42,$2,'ui-fixture')`,
+      [ctx, block],
+    )
+  await pool.query(
+    `INSERT INTO reader.publications(id,context_id,chain_id,block_hash,tx_hash,transaction_index,log_index,transport,
+       publisher,topics,log_data,advertised,receipt_status,direct_call)
+     VALUES($1,$2,$3,$4,$5,0,6,'CALLDATA',$6,'{}','','{}',true,true)`,
+    [pub, ctx, manifest.domain.chainId, block, tx, hex(envelope.producer)],
+  )
+  await pool.query(
+    `INSERT INTO reader.publication_contents(publication_id,availability,structure_status)
+     VALUES($1,'AVAILABLE','VALID')`,
+    [pub],
+  )
+  await pool.query(
+    `INSERT INTO reader.event_occurrences(publication_id,record_index,context_id,event_id,signature_id,record_result,authentic_authorized)
+     SELECT $1,0,context_id,event_id,id,'VALID',true FROM reader.event_signatures
+     WHERE context_id=$2 AND event_id=$3 AND signature_hash=$4`,
+    [pub, ctx, hex(record.id), hex(hashPayload(hex(record.sig)))],
+  )
+  return '0x' + block.toString('hex')
 }
 
 test('explicit evidence read, binary download, signed identity and intersected grants at mobile width', async (t) => {
@@ -96,19 +148,23 @@ test('explicit evidence read, binary download, signed identity and intersected g
   )
   for (const store of ['reader', 'control']) await migrateStore(owner, store)
   const ctx = await provisionReader(owner, manifest, '1')
-  const known = await retain(db, ctx, hex(envelope.payload), 1, true)
+  const known = await retain(
+    db, ctx, hex(envelope.payload), 1, envelope.previousEventId,
+  )
   assert.equal(known.id, envelope.expectedEventId)
+  const orphan = await retainOccurrence(db, ctx, known, false)
+  const finalized = await retainOccurrence(db, ctx, known, true)
   const note = '<b>Сохранённая строка</b>'
   const prefix = Buffer.concat([
     Buffer.from(note),
     Buffer.alloc(4095 - Buffer.byteLength(note), 0x61),
   ])
   const utf8 = Buffer.concat([prefix, Buffer.from('Ж-end')])
-  const text = await retain(db, ctx, utf8, 2, false)
+  const text = await retain(db, ctx, utf8, 2, known.id)
   const alt = '0x010203'
   await text.addSignature(alt, 'INVALID')
   const binary = Buffer.alloc(8193, 0xff)
-  const bin = await retain(db, ctx, binary, 3, false)
+  const bin = await retain(db, ctx, binary, 3, text.id)
   const auth = new DashboardAuth(
     control,
     await Passwords.create(),
@@ -224,6 +280,16 @@ test('explicit evidence read, binary download, signed identity and intersected g
   const path = '/bff/v1/events/' + known.id
   const meta = await (await view.request.get(base + path)).json()
   assert.equal(meta.payloadBytes, hex(envelope.payload).length)
+  for (const [block, state] of [[orphan, 'ORPHANED'], [finalized, 'FINALIZED']]) {
+    const article = view.locator('article').filter({ hasText: block })
+    await article.getByText(state, { exact: true }).waitFor()
+    assert.equal(await article.getByText('6', { exact: true }).count(), 1)
+    assert.equal(await article.getByText('Финальность подтверждена reader').count(), state === 'FINALIZED' ? 1 : 0)
+  }
+  assert.equal(meta.schemaResult, 'VALID')
+  assert.equal(meta.authorizationResult, 'AUTHORIZED')
+  await view.getByText('Результаты проверки подписей (1)').click()
+  await view.getByRole('heading', { name: 'VALID', exact: true }).waitFor()
   assert(!('payload' in meta) && !('signature' in meta))
   const metadataOnlyStatus = (
     await view.request.get(base + path + '/content')
@@ -232,6 +298,17 @@ test('explicit evidence read, binary download, signed identity and intersected g
   assert.equal(reads, 0)
   const page = await login('evidence.owner', pass, text.id)
   const opened = page.getByRole('button', { name: 'Открыть payload и подпись' })
+  await page.getByText('Подписанные поля и проверка').click()
+  assert.equal(
+    await page.getByRole('link', { name: 'Открыть предшественника' }).getAttribute('href'),
+    '/events/' + known.id,
+  )
+  await page.getByText('Время создания по часам производителя', { exact: false }).waitFor()
+  await page.getByText('Первое наблюдение reader', { exact: false }).waitFor()
+  await page.getByText('INVALID_SCHEMA', { exact: true }).waitFor()
+  await page.getByText('Результаты проверки подписей (2)').click()
+  for (const verdict of ['VALID', 'INVALID'])
+    await page.getByRole('heading', { name: verdict, exact: true }).waitFor()
   const automaticContentRequests = reads
   assert.equal(automaticContentRequests, 0)
   await opened.click()
@@ -330,6 +407,11 @@ test('explicit evidence read, binary download, signed identity and intersected g
           knownEventId: known.id,
           metadataPayloadBytes: meta.payloadBytes,
           metadataOnlyStatus,
+          fixtureOccurrenceStates: meta.occurrences.map((o) => o.chainState).sort(),
+          knownSchemaResult: meta.schemaResult,
+          knownProducerAuthorization: meta.authorizationResult,
+          previousEventId: known.id,
+          textValidationReason: 'INVALID_SCHEMA',
           automaticContentRequests,
           textBytes: utf8.length,
           utf8PreviewBytes: prefix.length,

@@ -54,6 +54,10 @@ export const readerEvent = z.strictObject({
   occurrencesTruncated: z.boolean(),
   contentAvailable: z.boolean(),
   payloadBytes: z.number().int().min(0).max(126972).optional(),
+  schemaResult: z.enum(['UNCHECKED', 'VALID', 'INVALID']).optional(),
+  authorizationResult: z
+    .enum(['UNCHECKED', 'AUTHORIZED', 'UNAUTHORIZED'])
+    .optional(),
   signatureEvidence: z
     .array(
       z.strictObject({

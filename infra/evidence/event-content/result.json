@@ -4,6 +4,14 @@
   "knownEventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
   "metadataPayloadBytes": 144,
   "metadataOnlyStatus": 403,
+  "fixtureOccurrenceStates": [
+    "FINALIZED",
+    "ORPHANED"
+  ],
+  "knownSchemaResult": "VALID",
+  "knownProducerAuthorization": "AUTHORIZED",
+  "previousEventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+  "textValidationReason": "INVALID_SCHEMA",
   "automaticContentRequests": 0,
   "textBytes": 4101,
   "utf8PreviewBytes": 4095,

@@ -2,7 +2,7 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { EventContent } from './event-content'
 import { readerEvent } from '@blobbus/config/reader-view'
-import { call, date, short, useRead } from './api'
+import { call, short, useRead } from './api'
 import { Copy, ErrorBox, Field, Heading, Loading } from './shared'
 export function EventSearch() {
   const router = useRouter()
@@ -80,6 +80,11 @@ export function EventDetail({
                 ['Последовательность', e.metadata.sequence],
                 ['Класс обслуживания', e.metadata.serviceClass],
                 ['Количество подписей', e.signatureEvidenceCount],
+                ['Схема payload', e.schemaResult ?? 'Нет сведений'],
+                ['Полномочия производителя', e.authorizationResult ?? 'Нет сведений'],
+                ...(e.reasonCodes.length
+                  ? [['Причины результата проверки', e.reasonCodes.join(', ')]]
+                  : []),
                 ...(e.payloadBytes === undefined
                   ? []
                   : [['Размер payload, байт', e.payloadBytes]]),
@@ -95,6 +100,7 @@ export function EventDetail({
               <summary>Подписанные поля и проверка</summary>
               {[
                 ['Lane ID', e.laneId],
+                ['Поток', e.metadata.streamId],
                 ['Производитель', e.metadata.producer],
                 ['Приложение', e.metadata.appId],
                 ['Registry', e.metadata.registry],
@@ -105,12 +111,41 @@ export function EventDetail({
                   <Copy value={v} />
                 </div>
               ))}
+              {e.metadata.previousEventId !== '0x' + '0'.repeat(64) && (
+                <Link href={'/events/' + e.metadata.previousEventId}>
+                  Открыть предшественника
+                </Link>
+              )}
               <p>
                 Сеть {e.metadata.chainId} · Эпоха {e.metadata.producerEpoch}
               </p>
               <p>
-                Версия проверки {e.validationRevision} · {date(e.updatedAt)}
+                Протокол {e.metadata.protocolVersion} · Тип события {e.metadata.eventType}
               </p>
+              <p>
+                Версия манифеста {e.manifestVersion} · Верификатор{' '}
+                {e.verifierVersion} · Ревизия проверки {e.validationRevision}
+              </p>
+              <p>
+                Время создания по часам производителя, мс Unix (недоверенное): {e.metadata.createdAtMs}
+              </p>
+              <p>
+                Первое наблюдение reader: <time dateTime={e.firstSeenAt}>{e.firstSeenAt}</time>
+              </p>
+              <p>
+                Обновление данных reader: <time dateTime={e.updatedAt}>{e.updatedAt}</time>
+              </p>
+            </details>
+            <details>
+              <summary>Результаты проверки подписей ({e.signatureEvidenceCount})</summary>
+              {!e.signatureEvidence.length && <p>Reader ещё не сохранил подписей.</p>}
+              {e.signatureEvidence.map((s) => (
+                <div key={s.signatureHash}>
+                  <h3>{s.cryptoResult}</h3>
+                  <Copy value={s.signatureHash} />
+                </div>
+              ))}
+              {e.signatureEvidenceTruncated && <p>Показаны первые 20 свидетельств.</p>}
             </details>
           </>
         )}
@@ -132,7 +167,12 @@ export function EventDetail({
                 {[
                   ['Состояние цепочки', o.chainState],
                   ['Доступность', o.availability],
+                  ['Индекс лога', o.logIndex],
                   ['Индекс записи', o.recordIndex],
+                  ['Впервые обнаружено reader', o.observedAt],
+                  ...(o.finalizedAt
+                    ? [['Финальность подтверждена reader', o.finalizedAt]]
+                    : []),
                   ['Плательщик', short(o.publisher)],
                 ].map(([k, v]) => (
                   <div key={k}>
@@ -141,6 +181,8 @@ export function EventDetail({
                   </div>
                 ))}
               </dl>
+              <h3>Хеш блока</h3>
+              <Copy value={o.blockHash} />
               <h3>Транзакция</h3>
               <Copy value={o.transactionHash} />
             </article>

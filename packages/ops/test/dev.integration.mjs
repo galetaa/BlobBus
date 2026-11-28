@@ -17,7 +17,6 @@ import {
   verifyConsumer,
   verifyPaidSettlement,
 } from './consumer-qualification.mjs'
-import { formatApiKey } from '../../config/src/api-key.ts'
 import { promisify } from 'node:util'
 import { root } from '../src/profile.ts'
 import { storage } from '../src/storage.ts'
@@ -63,17 +62,18 @@ test(
     profile.admissionPolicy = resolve(directory, profile.admissionPolicy)
     const application = JSON.parse(await readFile(profile.application.manifest))
     const lane = application.allowedProducerEpochs[0]
+    let producerDelivery
     if (pipeline) {
       assert.equal(application.chainId, '4311928')
       assert.equal(lane.producer, '0x7e5f4552091a69125d5dfcb7b8c2659029395bdf')
-      profile.producerDelivery = {
+      producerDelivery = {
         producer: lane.producer,
         signerKeyFile: join(base, 'fixture-signer.key'),
         intakeCredentialFile: join(base, 'intake.key'),
       }
       // Public BB-1 test fixture key, usable only on this private test network.
       await writeFile(
-        profile.producerDelivery.signerKeyFile,
+        producerDelivery.signerKeyFile,
         '0x' + '1'.padStart(64, '0'),
         { mode: 0o600 },
       )
@@ -142,7 +142,7 @@ test(
       jobGrants: [],
     }
     if (pipeline) {
-      owner.scopes.push('jobs:publish')
+      owner.scopes.push('jobs:publish', 'events:publish')
       owner.jobGrants.push({
         appId: application.appId,
         producer: lane.producer,
@@ -162,51 +162,6 @@ test(
     })
     assert.equal(bootstrap.state, 'PASSED')
     if (liveProfile) {
-      const control = new pg.Client({
-        connectionString: await readFile(
-          join(state.credentials, 'control.url'),
-          'utf8',
-        ),
-      })
-      await control.connect()
-      try {
-        env.BB_READER_API_KEY_FILE = join(base, 'read.key')
-        const keys = [
-          [
-            'events:read',
-            pipeline ? 2 : lane.serviceClasses[0],
-            env.BB_READER_API_KEY_FILE,
-          ],
-        ]
-        if (pipeline)
-          keys.push([
-            'events:publish',
-            2,
-            profile.producerDelivery.intakeCredentialFile,
-          ])
-        for (const [action, serviceClass, file] of keys) {
-          const id = randomUUID(),
-            key = randomBytes(32)
-          await control.query(
-            "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$3,'dev qualification','local-demo')",
-            [id, createHash('sha256').update(key).digest(), bootstrap.ownerId],
-          )
-          await control.query(
-            'INSERT INTO control.principal_grants VALUES($1,$2,$3,$4,$5,$6)',
-            [
-              id,
-              Buffer.from(application.appId.slice(2), 'hex'),
-              action,
-              Buffer.from(lane.producer.slice(2), 'hex'),
-              lane.producerEpoch,
-              serviceClass,
-            ],
-          )
-          await writeFile(file, formatApiKey(id, key), { mode: 0o600 })
-        }
-      } finally {
-        await control.end()
-      }
       readerDb = new pg.Client({
         connectionString: await readFile(
           join(state.credentials, 'reader.url'),
@@ -246,7 +201,9 @@ test(
                   'reader-worker',
                   ...(profile.publisherSender ? ['publisher-sender'] : []),
                   'demo-producer',
-                  ...(pipeline ? ['outbox-dispatch', 'event-signer'] : []),
+                  ...(profile.producerDelivery
+                    ? ['outbox-dispatch', 'event-signer']
+                    : []),
                   ...(profile.consumer ? ['demo-consumer'] : []),
                   'dashboard',
                 ]
@@ -259,7 +216,7 @@ test(
         lines.close()
       }
     }
-    const before = await start(false)
+    let before = await start(false)
     const page = await globalThis.fetch(origin)
     assert.equal(page.status, 200)
     assert.match(await page.text(), liveProfile ? /Electra/ : /fixture/)
@@ -271,6 +228,51 @@ test(
     assert.equal(login.status, 200)
     const session = await login.json()
     const cookie = login.headers.get('set-cookie').split(';')[0]
+    if (liveProfile) {
+      env.BB_READER_API_KEY_FILE = join(base, 'read.key')
+      const keys = [
+        [
+          'events:read',
+          pipeline ? 2 : lane.serviceClasses[0],
+          env.BB_READER_API_KEY_FILE,
+        ],
+      ]
+      if (producerDelivery)
+        keys.push(['events:publish', 2, producerDelivery.intakeCredentialFile])
+      for (const [scope, serviceClass, file] of keys) {
+        const issued = await globalThis.fetch(
+          origin + '/bff/v1/control/api-keys',
+          {
+            method: 'POST',
+            headers: {
+              origin,
+              cookie,
+              'content-type': 'application/json',
+              'x-csrf-token': session.csrfToken,
+              'idempotency-key': randomUUID(),
+            },
+            body: JSON.stringify({
+              label: 'Local ' + scope,
+              ownerId: bootstrap.ownerId,
+              scopes: [scope],
+              appIds: [application.appId],
+              producerEpochs: [
+                { producer: lane.producer, producerEpoch: lane.producerEpoch },
+              ],
+              serviceClasses: [serviceClass],
+              reason: 'Настройка отдельной тестовой установки',
+            }),
+          },
+        )
+        assert.equal(issued.status, 201)
+        const credential = await issued.json()
+        await writeFile(file, credential.apiKey, { mode: 0o600, flag: 'wx' })
+      }
+      await stop()
+      profile.producerDelivery = producerDelivery
+      await writeFile(config, JSON.stringify(profile))
+      before = await start(true)
+    }
     const fixture = JSON.parse(
       await readFile(resolve(root, 'fixtures/gpu-v1/create.json')),
     )

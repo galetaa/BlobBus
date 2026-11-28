@@ -468,6 +468,26 @@ export function dashboardServer(
           : await reader.getCheckpoint(params.id)
       return { ...detail, requestId: r.id }
     })
+  const credentials = '/bff/v1/control/api-keys'
+  api.get(credentials, async (r) => ({
+    ...(await users.keys.list(token(r), r.query)),
+    requestId: r.id,
+  }))
+  for (const route of [credentials, credentials + '/:id/revoke']) {
+    api.post(route, async (r, reply) => {
+      empty.parse(r.query)
+      const outcome = await users.keys.mutate(
+        token(r),
+        csrf(r),
+        route === credentials ? null : id(r),
+        key(r),
+        r.body,
+      )
+      return reply
+        .code(outcome.status)
+        .send({ ...outcome.body, requestId: r.id })
+    })
+  }
   const accounts = '/bff/v1/control/users'
   api.get(accounts, async (r) => ({
     ...(await users.list(token(r), r.query)),

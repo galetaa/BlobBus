@@ -79,7 +79,7 @@ test(
       {
         login: 'studio.owner',
         displayName: 'Владелец установки',
-        scopes: actor.scopes,
+        scopes: [...actor.scopes, 'events:publish'],
         appIds: actor.appIds,
         jobGrants: actor.jobGrants,
       },
@@ -157,6 +157,28 @@ test(
     await button('Войти').waitFor()
     await shot('sc-001-login')
     await login('studio.owner', ownerPass)
+    await link('Ключи API').click()
+    await button('Создать ключ').click()
+    await page.getByLabel('Название ключа').fill('Доступ к GPU очереди')
+    await page.getByLabel('Адрес producer').fill(manifest.lanes[0].producer)
+    await page
+      .getByLabel('Полномочие', { exact: true })
+      .selectOption('events:publish')
+    await page
+      .getByLabel('Истекает по местному времени')
+      .fill(new Date(Date.now() + 86400000).toISOString().slice(0, 16))
+    await page
+      .getByLabel('Причина выдачи')
+      .fill('Проверка административной панели')
+    await button('Выдать ключ').click()
+    await page.getByRole('heading', { name: 'Новый ключ доступа' }).waitFor()
+    assert.ok((await page.locator('main').innerText()).includes('bbk_'))
+    await button('Закрыть').click()
+    assert.ok(!(await page.locator('main').innerText()).includes('bbk_'))
+    await button('Отозвать ключ').click()
+    await page.getByLabel('Причина отзыва').fill('Проверка завершена')
+    await button('Подтвердить отзыв').click()
+    await page.getByText(/Отозван /).waitFor()
     await link('Пользователи').click()
     await button('Создать пользователя').waitFor()
     await shot('sc-002-users')

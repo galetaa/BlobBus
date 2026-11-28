@@ -9,6 +9,8 @@ import {
   newPassword,
   passwordParameters,
 } from './password.js'
+import { ownerPage } from './owner-page.js'
+import { OwnerKeys } from './keys.js'
 import type { DashboardAuth } from './auth.js'
 
 const displayName = z
@@ -91,13 +93,16 @@ export function validateUserGrants(
 }
 type Action = 'CREATE' | 'UPDATE' | 'RESET_PASSWORD'
 export class OwnerUsers {
+  readonly keys: OwnerKeys
   readonly #digestKey: Buffer
   constructor(
     readonly auth: DashboardAuth,
     key: Buffer,
+    keyProfile: 'local-demo' | 'prod-like' = 'prod-like',
   ) {
     if (key.length !== 32) throw new Error('INVALID_CONTROL_DIGEST_KEY')
     this.#digestKey = Buffer.from(key)
+    this.keys = new OwnerKeys(auth, (v) => this.sign(v), keyProfile)
   }
   private sign(value: string) {
     return createHmac('sha256', this.#digestKey).update(value).digest()
@@ -145,6 +150,15 @@ export class OwnerUsers {
           : null
     const hash = secret === null ? null : await this.auth.passwords.hash(secret)
     return this.auth.asOwner(token, csrf, async (c, owner) => {
+      if (
+        (
+          await c.query(
+            'SELECT 1 FROM control.key_operations WHERE actor_id=$1 AND idempotency_key=$2',
+            [owner.userId, key],
+          )
+        ).rowCount
+      )
+        throw new AuthError(409, 'IDEMPOTENCY_KEY_MISMATCH')
       const previous = (
         await c.query(
           'SELECT * FROM control.user_operations WHERE actor_id=$1 AND idempotency_key=$2',
@@ -258,90 +272,16 @@ export class OwnerUsers {
       throw new AuthError(403, 'SCOPE_DENIED')
     validateUserGrants(this.auth.manifest, f.appIds, f.jobGrants)
   }
-  async list(token: string | undefined, input: unknown) {
-    const q = z
-      .strictObject({
-        limit: z
-          .string()
-          .regex(/^[1-9][0-9]{0,2}$/)
-          .transform(Number)
-          .refine((n) => n <= 200)
-          .optional(),
-        cursor: z.string().max(160).optional(),
-      })
-      .parse(input)
-    return this.auth.asOwner(token, undefined, async (c, owner) => {
-      let id: string,
-        offset = 0
-      if (q.cursor) {
-        const m = /^([0-9a-f-]{36})\.([0-9]{1,6})\.([A-Za-z0-9_-]{43})$/.exec(
-          q.cursor,
-        )
-        if (
-          !m ||
-          !z.uuid().safeParse(m[1]).success ||
-          this.sign('page:' + m[1] + '.' + m[2]).toString('base64url') !== m[3]
-        )
-          throw new AuthError(400, 'INVALID_CURSOR')
-        id = m[1]!
-        offset = Number(m[2])
-      } else {
-        await c.query(
-          'DELETE FROM control.user_list_snapshots WHERE expires_at<=statement_timestamp()',
-        )
-        const count = await c.query(
-          'SELECT count(*) FROM control.user_list_snapshots WHERE actor_id=$1',
-          [owner.userId],
-        )
-        if (Number(count.rows[0].count) >= 4)
-          throw new AuthError(429, 'SNAPSHOT_QUOTA_EXCEEDED')
-        const snapshot = await c.query(
-          'INSERT INTO control.user_list_snapshots(actor_id,auth_revision,page_size) VALUES($1,$2,$3) RETURNING id',
-          [owner.userId, owner.authRevision, q.limit ?? 50],
-        )
-        id = snapshot.rows[0].id
-        await c.query("SET LOCAL statement_timeout='3000ms'")
-        const rows = await c.query(
-          `INSERT INTO control.user_snapshot_rows SELECT $1,row_number() OVER(ORDER BY v.login,v.id),to_jsonb(v)
+  list(token: string | undefined, input: unknown) {
+    return ownerPage(
+      this.auth,
+      (v) => this.sign(v),
+      'users',
+      `INSERT INTO control.user_snapshot_rows SELECT $1,row_number() OVER(ORDER BY v.login,v.id),to_jsonb(v)
          FROM (SELECT ${columns} FROM control.users u WHERE u.app_ids<@$2::control.bb_bytes32[] ORDER BY u.login,u.id LIMIT 100001) v`,
-          [id, owner.appIds.map(bytes)],
-        )
-        if ((rows.rowCount ?? 0) > 100000)
-          throw new AuthError(413, 'SNAPSHOT_TOO_LARGE')
-      }
-      const snap = (
-        await c.query(
-          'SELECT * FROM control.user_list_snapshots WHERE id=$1 AND expires_at>statement_timestamp()',
-          [id],
-        )
-      ).rows[0]
-      if (!snap) throw new AuthError(410, 'CURSOR_EXPIRED')
-      if (
-        snap.actor_id !== owner.userId ||
-        snap.auth_revision !== owner.authRevision ||
-        (q.limit !== undefined && q.limit !== snap.page_size)
-      )
-        throw new AuthError(409, 'CURSOR_CONTEXT_MISMATCH')
-      const rows = (
-        await c.query(
-          'SELECT metadata FROM control.user_snapshot_rows WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3',
-          [id, offset, snap.page_size + 1],
-        )
-      ).rows
-      const more = rows.length > snap.page_size
-      if (more) rows.pop()
-      const next = id + '.' + (offset + rows.length)
-      return {
-        items: rows.map((r) => userView.parse(r.metadata)),
-        snapshotAt: snap.created_at.toISOString() as string,
-        hasMore: more,
-        ...(more
-          ? {
-              nextCursor:
-                next + '.' + this.sign('page:' + next).toString('base64url'),
-            }
-          : {}),
-      }
-    })
+      (row) => userView.parse(row),
+      token,
+      input,
+    )
   }
 }

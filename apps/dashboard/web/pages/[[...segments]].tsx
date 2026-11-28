@@ -17,6 +17,7 @@ import {
   type Session,
 } from '../ui/api'
 import { Copy, ErrorBox, Heading, Loading } from '../ui/shared'
+import { Keys } from '../ui/keys'
 import { Login, Profile, Users } from '../ui/accounts'
 import { JobDetail, JobForm, JobList } from '../ui/jobs'
 type Environment = { name: string; profile: string; localHttp: boolean }
@@ -134,7 +135,12 @@ function Workspace({
     ...(s.scopes.includes('events:read')
       ? [['events', 'События и восстановление']]
       : []),
-    ...(s.role === 'owner' ? [['users', 'Пользователи']] : []),
+    ...(s.role === 'owner'
+      ? [
+          ['users', 'Пользователи'],
+          ['api-keys', 'Ключи API'],
+        ]
+      : []),
     ['profile', 'Профиль'],
   ]
   const label = links.find((x) => x[0] === section)?.[1] ?? 'Страница'
@@ -202,7 +208,13 @@ function Workspace({
         </header>
         <div className="workspace">
           <ErrorBox message={error} />
-          {section === 'profile' ? (
+          {section === 'api-keys' && s.role === 'owner' ? (
+            <Keys
+              localDemo={environment.profile === 'local-demo'}
+              s={s}
+              {...(c.data ? { c: c.data } : {})}
+            />
+          ) : section === 'profile' ? (
             <Profile s={s} exit={exit} />
           ) : c.error ? (
             <>

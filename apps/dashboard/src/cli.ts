@@ -168,7 +168,11 @@ async function main() {
       .parse(file('BB_CONTROL_DIGEST_KEY_FILE'))
     if (receiptKey === key)
       throw new Error('SEPARATE_CONTROL_DIGEST_KEY_REQUIRED')
-    const users = new OwnerUsers(auth, Buffer.from(receiptKey, 'hex'))
+    const users = new OwnerUsers(
+      auth,
+      Buffer.from(receiptKey, 'hex'),
+      profile === 'local-demo' ? 'local-demo' : 'prod-like',
+    )
     const reader = process.env.BB_READER_ORIGIN
       ? new ReaderEventClient(
           env('BB_READER_ORIGIN'),
@@ -218,7 +222,7 @@ async function main() {
       port: z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT')),
     })
     try {
-      await waitForHttpShutdown(api.server,()=>api.close())
+      await waitForHttpShutdown(api.server, () => api.close())
     } finally {
       await api.close()
     }

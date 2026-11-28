@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { verifyKeys } from './managed-keys.mjs'
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { join } from 'node:path'
@@ -41,7 +42,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   const profile = {
     login: 'Test.Owner',
     displayName: 'Владелец',
-    scopes: actor.scopes,
+    scopes: [...actor.scopes, 'events:publish'],
     appIds: actor.appIds,
     jobGrants: actor.jobGrants,
   }
@@ -202,6 +203,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   )
   base = await api.listen({ host: '127.0.0.1', port: 0 })
   assert.equal((await request('GET', '/auth/session')).body.csrfToken, csrf)
+  await verifyKeys(request, id, manifest, control)
   const memberPass = randomBytes(16).toString('hex'),
     newUser = {
       login: 'new.operator',
@@ -257,6 +259,29 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   )
   assert.equal(oldMember.status, 200)
   const memberCookie = oldMember.cookie.split(';')[0]
+  assert.equal(
+    (
+      await request('GET', '/control/api-keys', undefined, {
+        cookie: memberCookie,
+      })
+    ).status,
+    403,
+  )
+  assert.equal(
+    (
+      await request(
+        'POST',
+        '/control/api-keys/' + randomUUID() + '/revoke',
+        { expectedRevision: '1', reason: 'Проверка роли' },
+        {
+          cookie: memberCookie,
+          'x-csrf-token': oldMember.body.csrfToken,
+          'idempotency-key': randomUUID(),
+        },
+      )
+    ).status,
+    403,
+  )
   assert.equal(
     (
       await request('GET', '/control/users', undefined, {

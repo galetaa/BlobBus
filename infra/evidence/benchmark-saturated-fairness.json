@@ -1,0 +1,301 @@
+{
+  "sourceCommit": "460e02f5345b7e877eacfa13bd0c9d277b8e5007",
+  "designCommit": "2e27829ae02cf946ff03036c06e1f479db70ec99",
+  "checks": [
+    {
+      "exit": 0,
+      "elapsedMs": 2881,
+      "command": "pnpm install --frozen-lockfile --offline"
+    },
+    {
+      "exit": 0,
+      "elapsedMs": 3324,
+      "command": "pnpm lint"
+    },
+    {
+      "exit": 0,
+      "elapsedMs": 15808,
+      "command": "pnpm typecheck"
+    },
+    {
+      "exit": 0,
+      "elapsedMs": 15879,
+      "command": "pnpm build"
+    },
+    {
+      "exit": 0,
+      "elapsedMs": 16707,
+      "command": "pnpm test:unit"
+    },
+    {
+      "exit": 0,
+      "elapsedMs": 18319,
+      "command": "pnpm test:integration"
+    },
+    {
+      "exit": 0,
+      "elapsedMs": 31362,
+      "command": "pnpm --silent bench -- report saturated-fairness"
+    },
+    {
+      "exit": 0,
+      "elapsedMs": 31155,
+      "command": "pnpm --silent bench -- report saturated-fairness"
+    },
+    {
+      "exit": 0,
+      "elapsedMs": 2,
+      "command": "cmp fairness.out repeat.out"
+    }
+  ],
+  "command": "pnpm --silent bench -- report saturated-fairness",
+  "input": {
+    "verifiedEvents": 10240,
+    "snapshotSha256": "5d8a0a106a39ce62f13fd458b178647474c36ea4f3d66ebcefc69de21374f4a9",
+    "freezeSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+    "microbenchmarkSha256": "36699ab22e09d182a574d7f3ac55f07fa06534a777bd97b9665176f60f5cd461"
+  },
+  "output": {
+    "file": "benchmark-saturated-fairness.json.gz",
+    "sha256": "fca275b0bee28401d74c4d71b31f1b83aa55a59278cef349c71065aa8da3eb7d",
+    "uncompressedSha256": "800c5933773ac23802483fbba1fb64680281c3a93be58acd265e66e9bcc00544",
+    "rawBytes": 926281
+  },
+  "source": "SIMULATED_SELECTION",
+  "finalizedDelivery": null,
+  "series": [
+    {
+      "preset": "calldata_immediate_v1",
+      "weights": [
+        1
+      ],
+      "marginalBytes": 31456,
+      "selected": 12,
+      "jain": {
+        "numerator": "966289",
+        "denominator": "4531540"
+      },
+      "starvedProducers": 8
+    },
+    {
+      "preset": "calldata_batched_v1",
+      "weights": [
+        1
+      ],
+      "marginalBytes": 1517600,
+      "selected": 406,
+      "jain": {
+        "numerator": "449826125",
+        "denominator": "450646628"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "blob_full_timeout_v1",
+      "weights": [
+        1
+      ],
+      "marginalBytes": 1517600,
+      "selected": 406,
+      "jain": {
+        "numerator": "449826125",
+        "denominator": "450646628"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "bam_like_v1",
+      "weights": [
+        1
+      ],
+      "marginalBytes": 1500768,
+      "selected": 391,
+      "jain": {
+        "numerator": "244390689",
+        "denominator": "407328940"
+      },
+      "starvedProducers": 8
+    },
+    {
+      "preset": "auto_current_v1",
+      "weights": [
+        1
+      ],
+      "marginalBytes": 1517600,
+      "selected": 406,
+      "jain": {
+        "numerator": "449826125",
+        "denominator": "450646628"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "edf_drr_auto_v1",
+      "weights": [
+        1
+      ],
+      "marginalBytes": 1504832,
+      "selected": 398,
+      "jain": {
+        "numerator": "552861169",
+        "denominator": "554333820"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "amfs_adapt_v1",
+      "weights": [
+        1
+      ],
+      "marginalBytes": 1398912,
+      "selected": 384,
+      "jain": {
+        "numerator": "119443041",
+        "denominator": "123938005"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "blobbus_v1",
+      "weights": [
+        1
+      ],
+      "marginalBytes": 1504832,
+      "selected": 398,
+      "jain": {
+        "numerator": "552861169",
+        "denominator": "554333820"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "calldata_immediate_v1",
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "marginalBytes": 31456,
+      "selected": 12,
+      "jain": {
+        "numerator": "5349969",
+        "denominator": "31744660"
+      },
+      "starvedProducers": 8
+    },
+    {
+      "preset": "calldata_batched_v1",
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "marginalBytes": 1517600,
+      "selected": 406,
+      "jain": {
+        "numerator": "762902217",
+        "denominator": "968937140"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "blob_full_timeout_v1",
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "marginalBytes": 1517600,
+      "selected": 406,
+      "jain": {
+        "numerator": "762902217",
+        "denominator": "968937140"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "bam_like_v1",
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "marginalBytes": 1500768,
+      "selected": 391,
+      "jain": {
+        "numerator": "1834586047",
+        "denominator": "3794992620"
+      },
+      "starvedProducers": 8
+    },
+    {
+      "preset": "auto_current_v1",
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "marginalBytes": 1517600,
+      "selected": 406,
+      "jain": {
+        "numerator": "762902217",
+        "denominator": "968937140"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "edf_drr_auto_v1",
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "marginalBytes": 1488032,
+      "selected": 397,
+      "jain": {
+        "numerator": "47421874",
+        "denominator": "47677535"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "amfs_adapt_v1",
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "marginalBytes": 1398912,
+      "selected": 384,
+      "jain": {
+        "numerator": "11153260881",
+        "denominator": "14743057780"
+      },
+      "starvedProducers": 0
+    },
+    {
+      "preset": "blobbus_v1",
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "marginalBytes": 1488032,
+      "selected": 397,
+      "jain": {
+        "numerator": "47421874",
+        "denominator": "47677535"
+      },
+      "starvedProducers": 0
+    }
+  ],
+  "requirements": [
+    "REQ-BENCH-001",
+    "REQ-BENCH-005"
+  ],
+  "backlog": [
+    "BB-048",
+    "BB-061",
+    "BB-065"
+  ]
+}

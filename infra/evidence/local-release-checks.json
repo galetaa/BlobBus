@@ -112,5 +112,23 @@
     "typescript": "5.9.3",
     "viem": "2.58.8"
   },
-  "cloudTestScope": "Isolated PostgreSQL integration tests. Remote provider and two-device acceptance remain outstanding."
+  "cloudTestScope": "Isolated PostgreSQL integration tests. Remote provider and two-device acceptance remain outstanding.",
+  "repeat": {
+    "sourceCommit": "79f008ca12f3f3d3392d7fbf684591b840d40e98",
+    "sourceTree": "0a94ac9aa38b6c3951ade4a86035b85e0901228c",
+    "checkout": "git archive into a second empty directory",
+    "stepsPassed": 18,
+    "sameCommands": true,
+    "sameInventoryBytes": true,
+    "lintIncludesReleaseScripts": true
+  },
+  "privateElectra": {
+    "applicationSourceCommit": "27ccbe01a5b7e5211079f52013ee8d6e90ed6f01",
+    "command": "pnpm test:dev:electra",
+    "exit": 0,
+    "applicationEvidence": "../../coursework/evidence/local-finalized-ui/application.json",
+    "applicationEvidenceSha256": "67ba01f88ee85329928b08205fc140da78f78ec67f708e85f2164f45d9011af9",
+    "deploymentVerificationSha256": "1cd2ecb4f93487068e244025f3973e87feea8e4ad6f26af45730f41920954e56",
+    "observedBeforeFinalitySha256": "e507338089711001511ae033506d8c09315452dd677a17f45d2de9b141f96358"
+  }
 }

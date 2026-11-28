@@ -453,21 +453,35 @@ export function dashboardServer(
     )
     return reply.code(202).send({ ...receipt, requestId: r.id })
   })
+  async function eventReader(r: FastifyRequest, content = false) {
+    const u = await auth.session(token(r))
+    if (
+      !u.scopes.includes('events:read') ||
+      (content && !u.scopes.includes('payload:read')) ||
+      !u.appIds.includes(auth.manifest.appId)
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
+    return reader
+  }
+  api.get('/bff/v1/events/:id/content', async (r) => {
+    const client = await eventReader(r, true)
+    const params = z.strictObject({ id: fields.shape.appId }).parse(r.params)
+    const q = z
+      .strictObject({ signatureHash: fields.shape.appId.optional() })
+      .parse(r.query)
+    const content = await client.getContent(params.id, q.signatureHash)
+    return { ...content, requestId: r.id }
+  })
   for (const resource of ['events', 'checkpoints'] as const)
     api.get('/bff/v1/' + resource + '/:id', async (r) => {
       empty.parse(r.query)
-      const u = await auth.session(token(r))
-      if (
-        !u.scopes.includes('events:read') ||
-        !u.appIds.includes(auth.manifest.appId)
-      )
-        throw new AuthError(403, 'SCOPE_DENIED')
-      if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
+      const client = await eventReader(r)
       const params = z.strictObject({ id: fields.shape.appId }).parse(r.params)
       const detail =
         resource === 'events'
-          ? await reader.get(params.id)
-          : await reader.getCheckpoint(params.id)
+          ? await client.get(params.id)
+          : await client.getCheckpoint(params.id)
       return { ...detail, requestId: r.id }
     })
   const credentials = '/bff/v1/control/api-keys'

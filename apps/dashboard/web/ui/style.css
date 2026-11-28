@@ -636,3 +636,10 @@ summary {
 .bench-stats dd { margin: .25rem 0 0; font-variant-numeric: tabular-nums; }
 
 .bench-quantiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
+
+.event-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 24rem;
+  overflow: auto;
+}

@@ -100,6 +100,7 @@ export default function Dashboard(environment: Environment) {
           <div hidden={expired}>
             <Workspace
               key={s.userId}
+              sessionActive={!expired}
               s={s}
               exit={() => {
                 setExpired(false)
@@ -114,10 +115,12 @@ export default function Dashboard(environment: Environment) {
   )
 }
 function Workspace({
+  sessionActive,
   s,
   exit,
   environment,
 }: {
+  sessionActive: boolean
   s: Session
   exit: () => void
   environment: Environment
@@ -126,7 +129,11 @@ function Workspace({
     segments = router.query.segments ?? [],
     [section = 'jobs', id, mode] =
       typeof segments === 'string' ? [segments] : segments
-  const c = useRead(() => call('jobs/catalog', catalog), s.userId),
+  const eventPage = section === 'events' && s.scopes.includes('events:read')
+  const c = useRead(
+      () => (eventPage ? Promise.resolve(null) : call('jobs/catalog', catalog)),
+      s.userId + String(eventPage),
+    ),
     [nav, setNav] = useState(false),
     [error, setError] = useState('')
   const links = [
@@ -227,6 +234,20 @@ function Workspace({
             )
           ) : section === 'profile' ? (
             <Profile s={s} exit={exit} />
+          ) : section === 'events' && s.scopes.includes('events:read') ? (
+            id === 'checkpoint' && mode ? (
+              <CheckpointDetail id={mode} />
+            ) : id ? (
+              <EventDetail
+                key={s.userId + s.authRevision + id}
+                id={id}
+                canReadContent={
+                  sessionActive && s.scopes.includes('payload:read')
+                }
+              />
+            ) : (
+              <EventSearch />
+            )
           ) : c.error ? (
             <>
               <ErrorBox message={c.error} />
@@ -246,14 +267,6 @@ function Workspace({
             )
           ) : section === 'users' && s.role === 'owner' ? (
             <Users s={s} c={c.data} />
-          ) : section === 'events' && s.scopes.includes('events:read') ? (
-            id === 'checkpoint' && mode ? (
-              <CheckpointDetail id={mode} />
-            ) : id ? (
-              <EventDetail id={id} />
-            ) : (
-              <EventSearch />
-            )
           ) : section === 'streams' ? (
             <>
               <Heading title="Потоки" />

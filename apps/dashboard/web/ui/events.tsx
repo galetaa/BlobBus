@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router'
 import Link from 'next/link'
+import { EventContent } from './event-content'
 import { readerEvent } from '@blobbus/config/reader-view'
 import { call, date, short, useRead } from './api'
 import { Copy, ErrorBox, Field, Heading, Loading } from './shared'
@@ -41,7 +42,13 @@ export function EventSearch() {
     </>
   )
 }
-export function EventDetail({ id }: { id: string }) {
+export function EventDetail({
+  id,
+  canReadContent,
+}: {
+  id: string
+  canReadContent: boolean
+}) {
   const r = useRead(
     () => call('events/' + encodeURIComponent(id), readerEvent),
     id,
@@ -73,6 +80,9 @@ export function EventDetail({ id }: { id: string }) {
                 ['Последовательность', e.metadata.sequence],
                 ['Класс обслуживания', e.metadata.serviceClass],
                 ['Количество подписей', e.signatureEvidenceCount],
+                ...(e.payloadBytes === undefined
+                  ? []
+                  : [['Размер payload, байт', e.payloadBytes]]),
                 ['Причины ожидания', e.blockingReasons.join(', ') || 'Нет'],
               ].map(([k, v]) => (
                 <div key={k}>
@@ -88,9 +98,7 @@ export function EventDetail({ id }: { id: string }) {
                 ['Производитель', e.metadata.producer],
                 ['Приложение', e.metadata.appId],
                 ['Registry', e.metadata.registry],
-                ['Хеш содержимого', e.payloadHash],
                 ['Предыдущее событие', e.metadata.previousEventId],
-                ['Схема', e.metadata.schemaId],
               ].map(([k, v]) => (
                 <div key={k}>
                   <h3>{k}</h3>
@@ -107,6 +115,7 @@ export function EventDetail({ id }: { id: string }) {
           </>
         )}
       </section>
+      {e && <EventContent event={e} allowed={canReadContent} />}
       {e && (
         <section className="panel form">
           <h2>Включения в цепочку</h2>

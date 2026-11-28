@@ -4,9 +4,19 @@ import {
   checkpointMessage,
 } from '@blobbus/config/checkpoint'
 import { clientApiKey } from '@blobbus/config/api-key'
-import { readerEvent, readerCheckpoint } from '@blobbus/config/reader-view'
+import {
+  readerEvent,
+  readerCheckpoint,
+  readerRecordContent,
+} from '@blobbus/config/reader-view'
 import type { ApplicationManifest } from '@blobbus/config'
-import { bytes32, deriveLaneId } from '@blobbus/protocol'
+import {
+  address,
+  bytes32,
+  deriveLaneId,
+  hashEvent,
+  hashPayload,
+} from '@blobbus/protocol'
 import { readJson, serviceOrigin } from './transport.js'
 export class ReaderEventFailure extends Error {
   constructor(
@@ -27,7 +37,7 @@ export class ReaderEventClient {
     this.#origin = serviceOrigin(origin, key, 10000)
     this.#key = clientApiKey(key)
   }
-  private async read(path: string, missing: string) {
+  private async read(path: string, missing: string, content = false) {
     let r: Response
     try {
       r = await fetch(this.#origin + path, {
@@ -40,10 +50,12 @@ export class ReaderEventClient {
     }
     if (!r.ok) {
       await r.body?.cancel()
+      if (content && r.status === 403)
+        throw new ReaderEventFailure(403, 'SCOPE_DENIED')
       if (r.status === 404) throw new ReaderEventFailure(404, missing)
       throw new ReaderEventFailure(503, 'READER_UNAVAILABLE')
     }
-    return readJson(r, 128 * 1024)
+    return readJson(r, content ? 2 * 126972 + 8192 : 128 * 1024)
   }
   async getCheckpoint(id: string) {
     const checkpointId = bytes32(id)
@@ -63,6 +75,54 @@ export class ReaderEventClient {
       view.laneId !== deriveLaneId(this.manifest.domain, checkpointMessage(cp))
     )
       throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    return view
+  }
+  async getContent(id: string, signatureHash?: string) {
+    const eventId = bytes32(id)
+    const target =
+      signatureHash === undefined
+        ? ''
+        : '?signatureHash=' + bytes32(signatureHash)
+    const result = readerRecordContent.safeParse(
+      await this.read(
+        '/v1/events/' + eventId + '/content' + target,
+        'READER_CONTENT_NOT_FOUND',
+        true,
+      ),
+    )
+    if (!result.success)
+      throw new ReaderEventFailure(503, 'READER_CONTENT_MISMATCH')
+    const view = result.data
+    const m = view.metadata
+    const domain = this.manifest.domain
+    const fields = {
+      appId: bytes32(m.appId),
+      producer: address(m.producer),
+      producerEpoch: BigInt(m.producerEpoch),
+      streamId: bytes32(m.streamId),
+      previousEventId: bytes32(m.previousEventId),
+      sequence: BigInt(m.sequence),
+      schemaId: bytes32(m.schemaId),
+      eventType: m.eventType,
+      createdAtMs: BigInt(m.createdAtMs),
+      serviceClass: m.serviceClass,
+      payloadHash: hashPayload(Buffer.from(view.payload.slice(2), 'hex')),
+    }
+    if (
+      m.appId !== this.manifest.appId ||
+      m.registry !== domain.verifyingContract ||
+      m.chainId !== String(domain.chainId)
+    )
+      throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    if (
+      view.eventId !== eventId ||
+      hashEvent(domain, fields) !== eventId ||
+      deriveLaneId(domain, fields) !== view.laneId ||
+      fields.payloadHash !== view.payloadHash ||
+      hashPayload(Buffer.from(view.signature.slice(2), 'hex')) !== view.signatureHash ||
+      (signatureHash !== undefined && signatureHash !== view.signatureHash)
+    )
+      throw new ReaderEventFailure(503, 'READER_CONTENT_MISMATCH')
     return view
   }
   async get(id: string) {

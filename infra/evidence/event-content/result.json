@@ -1,0 +1,16 @@
+{
+  "source": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM",
+  "viewportWidth": 360,
+  "knownEventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+  "metadataPayloadBytes": 144,
+  "metadataOnlyStatus": 403,
+  "automaticContentRequests": 0,
+  "textBytes": 4101,
+  "utf8PreviewBytes": 4095,
+  "selectedSignatureHash": "0xf1885eda54b7a053318cd41e2093220dab15d65381b1157a3633a83bfd5c9239",
+  "invalidRecordBytes": 8193,
+  "hexPreviewBytes": 4096,
+  "downloadedSha256": "dacde6d8d4ffa459c574141dd13484d4cc2bd5710358597c75c1eeed0a60b27c",
+  "revokedDownloadStatus": 403,
+  "expiredSessionStatus": 401
+}

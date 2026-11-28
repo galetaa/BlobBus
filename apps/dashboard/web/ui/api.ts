@@ -71,6 +71,8 @@ export const receipt = z.object({
 })
 export const empty = z.unknown()
 const messages: Record<string, string> = {
+  READER_CONTENT_NOT_FOUND: 'Reader не нашёл выбранное свидетельство.',
+  READER_CONTENT_MISMATCH: 'Проверка целостности содержимого не прошла.',
   STALE_DRY_RUN:
     'Параметры или версия проверки изменились. Проверьте прогон снова.',
   DRY_RUN_INFEASIBLE:

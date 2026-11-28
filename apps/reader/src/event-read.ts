@@ -35,7 +35,7 @@ export function readerEventRoutes(
         const args = [ctx, dbBytes(id)]
         const row = (
           await c.query(
-            `SELECT e.event_type,e.previous_event_id,e.schema_id,e.sequence,e.created_at_ms,e.payload_hash,e.first_seen_at,e.service_class,
+            `SELECT e.event_type,e.previous_event_id,e.schema_id,e.sequence,e.created_at_ms,e.payload_hash,octet_length(e.payload) payload_bytes,e.first_seen_at,e.service_class,
       l.lane_id,l.producer,l.producer_epoch,l.stream_id,x.chain_id,x.registry,v.verification,v.revision,v.manifest_version,v.reason_codes,v.checked_at,
       v.authorization_result,e.lane_pk,sc.halted_reason,lp.finalized_sequence, lp.conflict_at,
       EXISTS(SELECT 1 FROM reader.projection_work w WHERE w.lane_pk=l.id) dirty,
@@ -163,6 +163,7 @@ export function readerEventRoutes(
           manifestVersion: Number(row.manifest_version ?? 1),
           reasonCodes: row.reason_codes ?? [],
           contentAvailable: sigs.length > 0,
+          payloadBytes: Number(row.payload_bytes),
           readyForDelivery: blockingReasons.length === 0,
           blockingReasons,
           firstSeenAt: row.first_seen_at.toISOString(),

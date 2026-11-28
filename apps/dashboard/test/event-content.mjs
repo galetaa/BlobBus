@@ -1,0 +1,347 @@
+// The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
+import test from 'node:test'
+import { Buffer } from 'node:buffer'
+import process from 'node:process'
+import assert from 'node:assert/strict'
+import { once } from 'node:events'
+import { createServer } from 'node:net'
+import { randomBytes, randomUUID, createHash } from 'node:crypto'
+import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import pg from 'pg'
+import { chromium } from 'playwright-core'
+import { migrateStore } from '@blobbus/db/migrations'
+import { formatApiKey } from '@blobbus/config/api-key'
+import { ReaderEventClient } from '@blobbus/sdk/reader-event'
+import { JobDraftClient } from '@blobbus/sdk/job-drafts'
+import {
+  deriveLaneId,
+  hashEvent,
+  hashPayload,
+} from '../../../packages/protocol/dist/index.js'
+import {
+  manifest,
+  envelope,
+  signer,
+} from '../../demo-producer/test/support.mjs'
+import { provisionReader } from '../../reader/dist/scanner.js'
+import { deliveryServer } from '../../reader/dist/delivery-api.js'
+import { DashboardAuth } from '../dist/auth.js'
+import { OwnerUsers } from '../dist/users.js'
+import { Passwords } from '../dist/password.js'
+import { dashboardServer } from '../dist/server.js'
+import { mountWeb } from '../dist/web.js'
+
+const hex = (s) => Buffer.from(s.slice(2), 'hex')
+async function retain(pool, ctx, bytes, sequence, validSchema) {
+  const m = {
+    ...envelope,
+    producerEpoch: BigInt(envelope.producerEpoch),
+    createdAtMs: BigInt(envelope.createdAtMs),
+    sequence: BigInt(sequence),
+    payloadHash: hashPayload(bytes),
+  }
+  const id = hashEvent(manifest.domain, m),
+    laneId = deriveLaneId(manifest.domain, m)
+  const sig = await signer.sign({ hash: id })
+  await pool.query(
+    'INSERT INTO reader.lanes(context_id,lane_id,producer,producer_epoch,stream_id) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING',
+    [ctx, hex(laneId), hex(m.producer), m.producerEpoch, hex(m.streamId)],
+  )
+  await pool.query(
+    `INSERT INTO reader.event_contents(context_id,event_id,lane_pk,sequence,previous_event_id,schema_id,event_type,created_at_ms,service_class,payload_hash,payload)
+    SELECT $1,$2,id,$4,$5,$6,$7,$8,$9,$10,$11 FROM reader.lanes WHERE context_id=$1 AND lane_id=$3`,
+    [
+      ctx,
+      hex(id),
+      hex(laneId),
+      sequence,
+      hex(m.previousEventId),
+      hex(m.schemaId),
+      m.eventType,
+      m.createdAtMs,
+      m.serviceClass,
+      hex(m.payloadHash),
+      bytes,
+    ],
+  )
+  const addSignature = async (s, verdict) =>
+    pool.query(
+      `INSERT INTO reader.event_signatures(context_id,event_id,signature_hash,signature,crypto_result,verifier_version,source_ref)
+    VALUES ($1,$2,$3,$4,$5,'BB-1','ui-fixture')`,
+      [ctx, hex(id), hex(hashPayload(hex(s))), hex(s), verdict],
+    )
+  await addSignature(sig, 'VALID')
+  await pool.query(
+    `INSERT INTO reader.event_validation(context_id,event_id,verification,reason_codes,schema_result,authorization_result,manifest_version)
+    VALUES ($1,$2,$3,$4,$3,'AUTHORIZED',1)`,
+    [
+      ctx,
+      hex(id),
+      validSchema ? 'VALID' : 'INVALID',
+      validSchema ? [] : ['SCHEMA_INVALID'],
+    ],
+  )
+  return { id, sig, addSignature }
+}
+
+test('explicit evidence read, binary download, signed identity and intersected grants at mobile width', async (t) => {
+  const admin = new pg.Pool(),
+    owner = new pg.Pool({ user: 'bb_test_migrator' }),
+    db = new pg.Pool({ user: 'bb_test_reader' }),
+    control = new pg.Pool({ user: 'bb_test_control' }),
+    grants = new pg.Pool({ user: 'bb_test_intake_auth' })
+  t.after(() =>
+    Promise.all([admin, owner, db, control, grants].map((p) => p.end())),
+  )
+  for (const store of ['reader', 'control']) await migrateStore(owner, store)
+  const ctx = await provisionReader(owner, manifest, '1')
+  const known = await retain(db, ctx, hex(envelope.payload), 1, true)
+  assert.equal(known.id, envelope.expectedEventId)
+  const note = '<b>Сохранённая строка</b>'
+  const prefix = Buffer.concat([
+    Buffer.from(note),
+    Buffer.alloc(4095 - Buffer.byteLength(note), 0x61),
+  ])
+  const utf8 = Buffer.concat([prefix, Buffer.from('Ж-end')])
+  const text = await retain(db, ctx, utf8, 2, false)
+  const alt = '0x010203'
+  await text.addSignature(alt, 'INVALID')
+  const binary = Buffer.alloc(8193, 0xff)
+  const bin = await retain(db, ctx, binary, 3, false)
+  const auth = new DashboardAuth(
+    control,
+    await Passwords.create(),
+    randomBytes(32),
+    manifest,
+  )
+  const users = new OwnerUsers(auth, randomBytes(32))
+  const pass = randomBytes(24).toString('hex')
+  const ownerId = await auth.bootstrap(
+    {
+      login: 'evidence.owner',
+      displayName: 'Локальная проверка',
+      scopes: ['events:read', 'payload:read'],
+      appIds: [manifest.appId],
+    },
+    pass,
+  )
+  const session = await auth.login(
+    'evidence.owner',
+    pass,
+    '127.0.0.1',
+    undefined,
+  )
+  const viewerPass = randomBytes(24).toString('hex')
+  await users.mutate(
+    session.token,
+    session.view.csrfToken,
+    'CREATE',
+    null,
+    randomUUID(),
+    {
+      login: 'metadata.viewer',
+      displayName: 'Читатель метаданных',
+      role: 'viewer',
+      initialPassword: viewerPass,
+      appIds: [manifest.appId],
+      scopes: ['events:read'],
+      reason: 'Проверка метаданных',
+    },
+  )
+  const keyId = randomUUID(),
+    secret = randomBytes(32)
+  await admin.query(
+    'INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$3,$4,$5)',
+    [
+      keyId,
+      createHash('sha256').update(secret).digest(),
+      ownerId,
+      'evidence read',
+      'local-demo',
+    ],
+  )
+  const grant = (action) =>
+    admin.query(
+      'INSERT INTO control.principal_grants VALUES($1,$2,$3,$4,$5,$6)',
+      [
+        keyId,
+        hex(manifest.appId),
+        action,
+        hex(envelope.producer),
+        envelope.producerEpoch,
+        envelope.serviceClass,
+      ],
+    )
+  for (const action of ['events:read', 'payload:read']) await grant(action)
+  const reader = deliveryServer(db, grants, ctx, manifest.appId)
+  let reads = 0
+  reader.addHook('onRequest', async (r) => {
+    if (r.url.includes('/content')) reads++
+  })
+  const upstream = await reader.listen({ host: '127.0.0.1', port: 0 })
+  t.after(() => reader.close())
+  const probe = createServer()
+  probe.listen(0, '127.0.0.1')
+  await once(probe, 'listening')
+  const port = probe.address().port
+  await new Promise((done) => probe.close(done))
+  const base = 'http://127.0.0.1:' + port
+  const bff = dashboardServer(
+    auth,
+    new JobDraftClient('http://127.0.0.1:1', randomBytes(32).toString('hex')),
+    base,
+    users,
+    true,
+    new ReaderEventClient(upstream, formatApiKey(keyId, secret), manifest),
+  )
+  await mountWeb(bff, 'local-demo', 'Проверка свидетельств', true)
+  await bff.listen({ host: '127.0.0.1', port })
+  t.after(() => bff.close())
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.BB_CHROMIUM_PATH
+      ? { executablePath: process.env.BB_CHROMIUM_PATH }
+      : {}),
+  })
+  t.after(() => browser.close())
+  async function login(name, password, id) {
+    const page = await browser.newPage({
+      viewport: { width: 360, height: 800 },
+      locale: 'ru-RU',
+    })
+    await page.goto(base + '/events/' + id)
+    await page.getByLabel('Логин', { exact: true }).fill(name)
+    await page.getByLabel('Пароль', { exact: true }).fill(password)
+    await page.getByRole('button', { name: 'Войти', exact: true }).click()
+    await page
+      .getByRole('heading', { name: 'Содержимое события', exact: true })
+      .waitFor()
+    return page
+  }
+  const view = await login('metadata.viewer', viewerPass, known.id)
+  await view.getByText('Для просмотра требуется право payload:read.').waitFor()
+  const path = '/bff/v1/events/' + known.id
+  const meta = await (await view.request.get(base + path)).json()
+  assert.equal(meta.payloadBytes, hex(envelope.payload).length)
+  assert(!('payload' in meta) && !('signature' in meta))
+  const metadataOnlyStatus = (
+    await view.request.get(base + path + '/content')
+  ).status()
+  assert.equal(metadataOnlyStatus, 403)
+  assert.equal(reads, 0)
+  const page = await login('evidence.owner', pass, text.id)
+  const opened = page.getByRole('button', { name: 'Открыть payload и подпись' })
+  const automaticContentRequests = reads
+  assert.equal(automaticContentRequests, 0)
+  await opened.click()
+  const preview = page.locator('.event-preview')
+  await preview.waitFor()
+  assert.equal(await preview.textContent(), prefix.toString())
+  assert.equal(await preview.locator('*').count(), 0)
+  assert.equal(await page.getByText(text.sig, { exact: true }).count(), 1)
+  const altHash = hashPayload(hex(alt))
+  await page.getByLabel('Версия подписи').selectOption(altHash)
+  assert.equal(await preview.count(), 0)
+  await opened.click()
+  await page.getByText(alt, { exact: true }).waitFor()
+  async function download(expected) {
+    const pending = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Скачать payload' }).click()
+    const file = await pending
+    assert.deepEqual(await readFile(await file.path()), expected)
+  }
+  await download(utf8)
+  const bad = await page.request.get(
+    base + path + '/content?signatureHash=' + altHash,
+  )
+  assert.equal(bad.status(), 404)
+  const evidence = process.env.BB_TEST_CONTENT_EVIDENCE
+  assert(
+    await page.evaluate(
+      () => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth,
+    ),
+  )
+  await page.goto(base + '/events/' + known.id)
+  await opened.click()
+  assert.equal(await preview.textContent(), hex(envelope.payload).toString())
+  assert.equal(
+    await page.getByText(envelope.signature, { exact: true }).count(),
+    1,
+  )
+  if (evidence) {
+    await mkdir(evidence, { recursive: true })
+    await page
+      .locator('section')
+      .filter({
+        has: page.getByRole('heading', {
+          name: 'Содержимое события',
+          exact: true,
+        }),
+      })
+      .screenshot({ path: join(evidence, 'record-content.png') })
+  }
+  await page.goto(base + '/events/' + bin.id)
+  await opened.click()
+  await page.getByRole('heading', { name: 'Содержимое · Hex' }).waitFor()
+  assert.equal(await preview.textContent(), '0x' + 'ff'.repeat(4096))
+  assert(
+    await page.evaluate(
+      () => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth,
+    ),
+  )
+  await download(binary)
+  await admin.query(
+    "DELETE FROM control.principal_grants WHERE principal_id=$1 AND action='payload:read'",
+    [keyId],
+  )
+  const forbidden = page.waitForResponse((r) =>
+    r.url().includes('/content?signatureHash='),
+  )
+  await page.getByRole('button', { name: 'Скачать payload' }).click()
+  const revokedDownloadStatus = (await forbidden).status()
+  assert.equal(revokedDownloadStatus, 403)
+  await page
+    .getByText('Для этого действия нужны дополнительные права.')
+    .waitFor()
+  assert.equal(await preview.count(), 0)
+  await grant('payload:read')
+  await opened.click()
+  await preview.waitFor()
+  await admin.query(
+    'UPDATE control.sessions SET revoked_at=clock_timestamp() WHERE user_id=$1 AND revoked_at IS NULL',
+    [ownerId],
+  )
+  const expired = page.waitForResponse((r) =>
+    r.url().includes('/content?signatureHash='),
+  )
+  await page.getByRole('button', { name: 'Скачать payload' }).click()
+  const expiredSessionStatus = (await expired).status()
+  assert.equal(expiredSessionStatus, 401)
+  await page.getByText('Сессия завершилась. Войдите, чтобы продолжить работу.').waitFor()
+  assert.equal(await preview.count(), 0)
+  if (evidence)
+    await writeFile(
+      join(evidence, 'result.json'),
+      JSON.stringify(
+        {
+          source: 'LOCAL_POSTGRESQL_READER_BFF_CHROMIUM',
+          viewportWidth: 360,
+          knownEventId: known.id,
+          metadataPayloadBytes: meta.payloadBytes,
+          metadataOnlyStatus,
+          automaticContentRequests,
+          textBytes: utf8.length,
+          utf8PreviewBytes: prefix.length,
+          selectedSignatureHash: altHash,
+          invalidRecordBytes: binary.length,
+          hexPreviewBytes: 4096,
+          downloadedSha256: createHash('sha256').update(binary).digest('hex'),
+          revokedDownloadStatus,
+          expiredSessionStatus,
+        },
+        null,
+        2,
+      ) + '\n',
+    )
+})

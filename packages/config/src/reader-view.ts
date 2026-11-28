@@ -53,6 +53,7 @@ export const readerEvent = z.strictObject({
   occurrences: z.array(occurrence).max(20),
   occurrencesTruncated: z.boolean(),
   contentAvailable: z.boolean(),
+  payloadBytes: z.number().int().min(0).max(126972).optional(),
   signatureEvidence: z
     .array(
       z.strictObject({
@@ -70,6 +71,27 @@ export const readerEvent = z.strictObject({
   conflictId: z.uuid().optional(),
   requestId: z.string().min(1).max(128),
 })
+
+// Diagnostic content can carry canonically encoded records that failed validation.
+const retainedBytes = z
+  .string()
+  .max(2 + 2 * 126972)
+  .regex(/^0x(?:[0-9a-f]{2})*$/)
+export const readerRecordContent = readerEvent
+  .pick({
+    eventId: true,
+    laneId: true,
+    metadata: true,
+    payloadHash: true,
+    verification: true,
+    validationRevision: true,
+    requestId: true,
+  })
+  .extend({
+    payload: retainedBytes,
+    signature: retainedBytes,
+    signatureHash: hash,
+  })
 
 export const readerCheckpoint = z.strictObject({
   checkpointId: hash,

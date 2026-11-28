@@ -126,5 +126,5 @@ export function localStore(
       throw error
     }
   }
-  return { open, migrate }
+  return { open, migrate, verify: (db: DatabaseSync) => verify(db) }
 }

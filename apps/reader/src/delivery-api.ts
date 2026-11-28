@@ -1,3 +1,4 @@
+import { healthRoutes, type Unready } from '@blobbus/observability/health'
 import { checkpointReadRoute } from './checkpoint-read.js'
 import { readerEventRoutes } from './event-read.js'
 import { parseApiBearer } from '@blobbus/config/api-key'
@@ -59,6 +60,8 @@ export function deliveryServer(
   auth: Pool,
   ctx: string,
   appId: string,
+  readiness: () => Promise<Unready | undefined> = async () =>
+    'CHAIN_SOURCE_UNAVAILABLE',
 ) {
   const app = Fastify({
     logger: false,
@@ -71,6 +74,7 @@ export function deliveryServer(
         : randomUUID()
     },
   })
+  healthRoutes(app, 'reader', readiness)
   app.addHook('onRequest', async (req, reply) => {
     reply.header('X-Request-Id', req.id).header('Cache-Control', 'no-store')
     if (

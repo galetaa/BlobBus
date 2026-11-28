@@ -50,6 +50,9 @@ importers:
       '@blobbus/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@blobbus/observability':
+        specifier: workspace:*
+        version: link:../../packages/observability
       '@blobbus/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
@@ -123,6 +126,9 @@ importers:
       '@blobbus/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@blobbus/observability':
+        specifier: workspace:*
+        version: link:../../packages/observability
       '@blobbus/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
@@ -200,6 +206,9 @@ importers:
       '@blobbus/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@blobbus/observability':
+        specifier: workspace:*
+        version: link:../../packages/observability
       '@blobbus/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
@@ -312,6 +321,12 @@ importers:
       '@types/pg':
         specifier: 8.15.6
         version: 8.15.6
+
+  packages/observability:
+    devDependencies:
+      fastify:
+        specifier: 5.6.2
+        version: 5.6.2
 
   packages/ops:
     dependencies:

@@ -88,3 +88,9 @@ BB_ALLOW_LOCAL_HTTP=true pnpm dev -- --profile local-demo --json
 Для подключения подготовленного reader передайте `BB_READER_ORIGIN` и `BB_READER_API_KEY_FILE`. Опциональный Workspace использует конфигурацию BFF через `CLOUD_ENABLED`, `CLOUD_INSTALLATION_ID`, файлы URL, CA и moderation workspace. Команды `owner:bootstrap` и `dev` принимают `--config` и используют `BB_INFRA_STATE_DIR` так же, как команды хранилища.
 
 `pnpm test:dev` создаёт отдельную установку Compose, выполняет bootstrap, загружает Next.js UI и проходит вход и создание черновика через BFF. После остановки и запуска обоих процессов проверяются сохранённые сессия и содержимое черновика.
+
+## Проверка готовности приложений
+
+У gateway и приватного producer есть `GET /health/live` и `GET /health/ready`. Первая команда проверяет, отвечает ли процесс. Вторая проверяет зависимости, необходимые для работы с черновиками. Producer сверяет версии и хеши миграций открытой SQLite и вызывает функцию проверки сессии от имени своей роли PostgreSQL. Gateway сверяет схему control и опрашивает producer со своим служебным токеном и хешем application manifest. `pnpm dev` выводит `READY` после успешной проверки gateway.
+
+У HTTP API независимого reader readiness проверяет свою схему, контекст и manifest, состояние scan cursor, доступ к хранилищу API grants и канонический EL/CL deployment. При `HALT` callback проверки цепочки не вызывается. Доступность конкретного исторического blob видна в записи события. При недоступности зависимости readiness возвращает HTTP 503 с краткой причиной и `Retry-After`. Liveness продолжает отвечать без обращения к БД и RPC.

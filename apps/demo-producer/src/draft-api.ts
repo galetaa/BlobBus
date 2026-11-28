@@ -1,3 +1,5 @@
+import { healthRoutes } from '@blobbus/observability/health'
+import { verifyProducer } from './database.js'
 import Fastify, { type FastifyRequest } from 'fastify'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
@@ -23,6 +25,33 @@ export function draftServer(
         : randomUUID()
     },
   })
+  healthRoutes(
+    api,
+    'demo-producer',
+    async () => {
+      try {
+        verifyProducer(catalog.db)
+      } catch {
+        return 'LOCAL_STORE_UNAVAILABLE'
+      }
+      try {
+        await auth.control.query('SELECT id FROM control.lock_job_actor(NULL::bytea)')
+      } catch {
+        return 'AUTH_STORE_UNAVAILABLE'
+      }
+    },
+    (r) => {
+      if (
+        r.headers.authorization === undefined &&
+        r.headers['x-bb-manifest-sha256'] === undefined
+      )
+        return true
+      return (
+        auth.acceptsBearer(r.headers.authorization) &&
+        r.headers['x-bb-manifest-sha256'] === catalog.producer.manifest.digest
+      )
+    },
+  )
   api.addHook('onRequest', async (req, reply) => {
     reply.header('X-Request-ID', req.id).header('Cache-Control', 'no-store')
     if (req.headers['content-encoding'] !== undefined)
@@ -58,17 +87,15 @@ export function draftServer(
   }
   api.setErrorHandler((error, req, reply) => {
     const failure = publicError(error)
-    return reply
-      .code(failure.status)
-      .send({
-        error: {
-          code: failure.code,
-          message: failure.code,
-          details: failure.details,
-          requestId: req.id,
-          retryable: failure.status === 503 || failure.status === 429,
-        },
-      })
+    return reply.code(failure.status).send({
+      error: {
+        code: failure.code,
+        message: failure.code,
+        details: failure.details,
+        requestId: req.id,
+        retryable: failure.status === 503 || failure.status === 429,
+      },
+    })
   })
   function run<T>(r: FastifyRequest, fn: (actor: JobActor) => T) {
     return auth.withActor(

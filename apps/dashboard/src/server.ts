@@ -1,3 +1,5 @@
+import { healthRoutes } from '@blobbus/observability/health'
+import { verifyStore } from '@blobbus/db/migrations'
 import { CloudDocuments } from './cloud-documents.js'
 import { CloudMembers, newMember } from './cloud-members.js'
 import { WorkspaceCloud, profilePatch, CloudRevisionConflict } from './cloud.js'
@@ -89,6 +91,19 @@ export function dashboardServer(
         (value ? '' : '; Max-Age=0'),
     )
   }
+  healthRoutes(api, 'dashboard', async () => {
+    try {
+      await verifyStore(auth.pool, 'control')
+    } catch {
+      return 'CONTROL_STORE_UNAVAILABLE'
+    }
+    try {
+      if (!(await jobs.ready(auth.manifest.digest)))
+        return 'PRODUCER_UNAVAILABLE'
+    } catch {
+      return 'PRODUCER_UNAVAILABLE'
+    }
+  })
   api.addHook('onRequest', async (r, reply) => {
     reply
       .header('Cache-Control', 'no-store')

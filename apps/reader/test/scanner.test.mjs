@@ -19,6 +19,8 @@ import { reencodeDecodedBatch, hashEvent } from '@blobbus/protocol'
 import { publicationAbi, publicationEvents } from '@blobbus/chain'
 import { migrateStore } from '@blobbus/db/migrations'
 import { HeaderScanner, provisionReader } from '../dist/scanner.js'
+import { readerReadiness } from '../dist/health.js'
+import { deliveryServer } from '../dist/delivery-api.js'
 import { verifyNext } from '../dist/verifier-store.js'
 const fixtures = new URL('../../../fixtures/gpu-v1/', import.meta.url)
 const app = readApplication(
@@ -35,6 +37,26 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
   t.after(() => Promise.all([owner.end(), db.end()]))
   await migrateStore(owner, 'reader')
   const ctx = await provisionReader(owner, app, '1')
+  await migrateStore(owner, 'control')
+  const auth = new pg.Pool({ user: 'bb_test_intake_auth' })
+  t.after(() => auth.end())
+  let calls = 0,
+    online = true
+  const readiness = readerReadiness(db, auth, ctx, app, async () => {
+    calls++
+    if (!online) throw new Error('SOURCE_DETAIL_MUST_STAY_PRIVATE')
+  })
+  const health = deliveryServer(db, auth, ctx, app.appId, readiness)
+  t.after(() => health.close())
+  assert.equal((await health.inject('/health/live')).statusCode, 200)
+  assert.equal(calls, 0)
+  assert.equal((await health.inject('/health/ready')).statusCode, 200)
+  online = false
+  const offline = await health.inject('/health/ready')
+  assert.equal(offline.statusCode, 503)
+  assert.equal(offline.json().reason, 'CHAIN_SOURCE_UNAVAILABLE')
+  assert.ok(!offline.body.includes('SOURCE_DETAIL'))
+  online = true
   const check = await verifyEnvelope(wire, app)
   assert(check.valid)
   const { record, context } = check.event
@@ -284,4 +306,10 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
     ).rows[0].n,
     '5',
   )
+  const beforeHalt = calls
+  const halted = await health.inject('/health/ready')
+  assert.equal(halted.statusCode, 503)
+  assert.equal(halted.json().reason, 'SCAN_HALTED')
+  assert.equal((await health.inject('/health/live')).statusCode, 200)
+  assert.equal(calls, beforeHalt)
 })

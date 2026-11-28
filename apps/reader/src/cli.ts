@@ -1,3 +1,4 @@
+import { readerContext, readerReadiness } from './health.js'
 import { runArchive } from '@blobbus/archive/worker'
 import { readerBlob } from './archive.js'
 import { readerArchives } from './archive.js'
@@ -58,18 +59,8 @@ async function run() {
     if (action === 'serve' || action === 'provision-subscription') {
       const ctx = z.uuid().parse(env('BB_READER_CONTEXT_ID'))
       await verifyStore(pool, 'reader')
-      const pinned = await pool.query(
-        `SELECT 1 FROM reader.contexts c JOIN reader.scan_cursors s ON c.id=s.context_id
-        WHERE c.id=$1 AND c.chain_id=$2 AND c.registry=$3 AND c.app_id=$4 AND s.manifest_digest=$5`,
-        [
-          ctx,
-          String(manifest.domain.chainId),
-          Buffer.from(manifest.domain.verifyingContract.slice(2), 'hex'),
-          Buffer.from(manifest.appId.slice(2), 'hex'),
-          Buffer.from(manifest.digest, 'hex'),
-        ],
-      )
-      if (!pinned.rowCount) throw new Error('CONTEXT_MISMATCH')
+      if ((await readerContext(pool, ctx, manifest)) === 'CONTEXT_MISMATCH')
+        throw new Error('CONTEXT_MISMATCH')
       if (action === 'provision-subscription') {
         const spec = parseExactJson(
           readBounded(env('BB_SUBSCRIPTION_FILE'), 32768),
@@ -92,7 +83,10 @@ async function run() {
         max: 4,
         connectionTimeoutMillis: 5000,
       })
-      const app = deliveryServer(pool, auth, ctx, manifest.appId)
+      const ready = readerReadiness(pool, auth, ctx, manifest, async () => {
+        await qualifiedSources(manifest, env).checkDeployment()
+      })
+      const app = deliveryServer(pool, auth, ctx, manifest.appId, ready)
       const stop = () => {
         void app.close()
       }

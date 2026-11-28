@@ -91,6 +91,32 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
       cookie: r.headers.get('set-cookie'),
     }
   }
+  assert.equal((await api.inject('/health/live')).json().state, 'LIVE')
+  assert.equal((await producer.inject('/health/ready')).statusCode, 200)
+  assert.equal((await api.inject('/health/ready')).statusCode, 200)
+  assert.equal(
+    await new JobDraftClient(origin, randomBytes(32).toString('hex')).ready(
+      manifest.digest,
+    ),
+    false,
+  )
+  assert.equal(await client.ready('0'.repeat(64)), false)
+  const version = store.db.prepare('PRAGMA user_version').get().user_version
+  try {
+    store.db.exec('PRAGMA user_version=0')
+    const failed = await producer.inject('/health/ready')
+    assert.equal(failed.statusCode, 503)
+    assert.equal(failed.json().reason, 'LOCAL_STORE_UNAVAILABLE')
+    assert.equal((await producer.inject('/health/live')).statusCode, 200)
+    const gateway = await api.inject('/health/ready')
+    assert.equal(gateway.statusCode, 503)
+    assert.equal(gateway.headers['retry-after'], '1')
+    assert.equal(gateway.json().reason, 'PRODUCER_UNAVAILABLE')
+    assert.equal((await api.inject('/health/live')).statusCode, 200)
+  } finally {
+    store.db.exec('PRAGMA user_version=' + version)
+  }
+  assert.equal((await api.inject('/health/ready')).statusCode, 200)
   const loopback = 'http://127.0.0.1'
   assert.throws(
     () => gatewayTransport('local-demo', loopback, '127.0.0.1'),

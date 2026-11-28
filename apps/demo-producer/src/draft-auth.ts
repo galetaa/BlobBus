@@ -17,20 +17,23 @@ export class JobServiceAuth {
       throw new Error('INVALID_SERVICE_CREDENTIAL')
     this.#verifier = createHash('sha256').update(token, 'ascii').digest()
   }
+  acceptsBearer(bearer: unknown) {
+    const match =
+      typeof bearer === 'string' ? /^Bearer ([0-9a-f]{64})$/.exec(bearer) : null
+    return Boolean(
+      match &&
+        timingSafeEqual(
+          createHash('sha256').update(match[1]!, 'ascii').digest(),
+          this.#verifier,
+        ),
+    )
+  }
   async withActor<T>(
     bearer: unknown,
     session: unknown,
     work: (actor: JobActor) => T,
   ) {
-    const match =
-      typeof bearer === 'string' ? /^Bearer ([0-9a-f]{64})$/.exec(bearer) : null
-    if (
-      !match ||
-      !timingSafeEqual(
-        createHash('sha256').update(match[1]!, 'ascii').digest(),
-        this.#verifier,
-      )
-    )
+    if (!this.acceptsBearer(bearer))
       throw new DraftError(401, 'INVALID_SERVICE_CREDENTIAL')
     if (
       typeof session !== 'string' ||

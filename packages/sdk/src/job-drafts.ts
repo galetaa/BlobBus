@@ -95,6 +95,24 @@ export class JobDraftClient {
       .parse(serviceToken)
     this.#origin = serviceOrigin(origin, serviceToken, timeoutMs)
   }
+  async ready(manifestSha256: string) {
+    const response = await fetch(this.#origin + '/health/ready', {
+      headers: {
+        authorization: 'Bearer ' + this.#service,
+        'x-bb-manifest-sha256': manifestSha256,
+      },
+      redirect: 'error',
+      signal: AbortSignal.timeout(Math.min(this.timeoutMs, 4000)),
+    })
+    try {
+      if (response.status !== 200) return false
+      return z
+        .object({ role: z.literal('demo-producer'), state: z.literal('READY') })
+        .safeParse(await readJson(response, 4096)).success
+    } finally {
+      if (!response.bodyUsed) await response.body?.cancel()
+    }
+  }
   async #request<T>(
     schema: z.ZodType<T>,
     url: string,

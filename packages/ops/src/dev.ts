@@ -252,6 +252,22 @@ async function launch(loaded: Loaded) {
       throw new Failure(4, 'PRODUCER_EXITED')
     })
     await Promise.race([bff.ready, exit, stopped])
+    const health = await Promise.race([
+      fetch('http://' + host + ':' + config.gatewayPort + '/health/ready', {
+        redirect: 'error',
+        signal: AbortSignal.timeout(6500),
+      }),
+      exit,
+      stopped,
+    ])
+    const state = await health.json()
+    if (
+      health.status !== 200 ||
+      !z
+        .object({ role: z.literal('dashboard'), state: z.literal('READY') })
+        .safeParse(state).success
+    )
+      throw new Failure(4, 'DASHBOARD_UNREADY')
     process.stdout.write(
       JSON.stringify({
         state: 'READY',

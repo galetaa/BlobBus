@@ -9,6 +9,7 @@
     ]
   },
   "references": [
+    { "path": "../../packages/observability" },
     {
       "path": "../../packages/config"
     },

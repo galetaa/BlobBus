@@ -1,3 +1,4 @@
+import { BenchmarkManifest } from './benchmark-manifest'
 import { RunCommand } from './benchmark-execution'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
@@ -91,12 +92,7 @@ function ReviewResult({ report: r }: { report: Measured }) {
           ))}
         </>
       )}
-      <details>
-        <summary>Манифест и параметры политик</summary>
-        <pre className="bench-manifest">
-          {JSON.stringify(r.manifest, null, 2)}
-        </pre>
-      </details>
+      <BenchmarkManifest report={r} />
     </section>
   )
 }

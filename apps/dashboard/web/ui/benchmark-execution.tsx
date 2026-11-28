@@ -1,3 +1,4 @@
+import { BenchmarkManifest } from './benchmark-manifest'
 import { BenchmarkExport } from './benchmark-export'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -173,6 +174,7 @@ export function LiveExecution({ initial, s }: { initial: Detail; s: Session }) {
             wei
           </dd>
         </dl>
+        <BenchmarkManifest report={data.review} />
         {data.error && (
           <ErrorBox
             message={

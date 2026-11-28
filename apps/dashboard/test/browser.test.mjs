@@ -364,6 +364,20 @@ test(
     assert.equal(run.run.lifecycle, 'STOPPED')
     assert.ok(run.outcome.stop.offered > 0)
     assert.ok(run.outcome.stop.offered < run.review.workload.offered)
+    const manifestToggle = page.getByText('Манифест и параметры политик', {
+      exact: true,
+    })
+    await manifestToggle.click()
+    const displayed = JSON.parse(
+      await page.locator('pre.bench-manifest').innerText(),
+    )
+    assert.deepEqual(displayed, run.review.manifest)
+    await page.getByText(run.review.manifestSha256, { exact: true }).waitFor()
+    if (dir)
+      await manifestToggle
+        .locator('..')
+        .screenshot({ path: join(dir, 'managed-manifest.png') })
+    await manifestToggle.click()
     const downloaded = page.waitForEvent('download')
     await page.getByRole('link', { name: /Скачать результат JSON/ }).click()
     const resultFile = await downloaded

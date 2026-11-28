@@ -131,7 +131,7 @@ async function viewerPage(
     true,
     new ReaderEventClient(readerBase, formatApiKey(key, secret), app),
   )
-  await mountWeb(bff, 'local-demo', 'Приватная сеть Electra')
+  await mountWeb(bff, 'local-demo', 'Приватная сеть Electra', true)
   await bff.listen({ host: '127.0.0.1', port })
   t.after(() => bff.close())
   const browser = await chromium.launch({

@@ -6,6 +6,7 @@ export async function mountWeb(
   api: FastifyInstance,
   profile: string,
   name: string,
+  localHttp = false,
 ) {
   const next =
     typeof nextImport === 'function' ? nextImport : nextImport.default
@@ -34,6 +35,7 @@ export async function mountWeb(
     const nonce = randomBytes(18).toString('base64')
     r.raw.headers['x-bb-render-nonce'] = nonce
     r.raw.headers['x-bb-ui-profile'] = profile
+    r.raw.headers['x-bb-ui-local-http'] = String(localHttp)
     r.raw.headers['x-bb-ui-name'] = encodeURIComponent(name)
     reply.raw.setHeader(
       'Content-Security-Policy',

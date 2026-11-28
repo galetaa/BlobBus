@@ -19,7 +19,7 @@ export function Login({
   environment,
 }: {
   onSuccess: (s: Session) => void
-  environment: { name: string; profile: string }
+  environment: { name: string; profile: string; localHttp: boolean }
 }) {
   const [login, setLogin] = useState(''),
     [pass, setPass] = useState(''),
@@ -34,6 +34,7 @@ export function Login({
         <h1>Вход в систему</h1>
         <small>
           {environment.name} · {environment.profile}
+          {environment.localHttp && ' · HTTP без шифрования'}
         </small>
         <p>Введите учётные данные, выданные владельцем установки.</p>
         <form

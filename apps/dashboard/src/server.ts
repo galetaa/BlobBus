@@ -43,6 +43,24 @@ export function browserOrigin(origin: string, local: boolean) {
     }
   throw new Error('HTTPS_ORIGIN_REQUIRED')
 }
+
+export function gatewayTransport(
+  profile: string,
+  origin: string,
+  host: string,
+  flag = 'false',
+) {
+  if (flag !== 'false' && flag !== 'true')
+    throw new Error('INVALID_LOCAL_HTTP_FLAG')
+  const allow = flag === 'true'
+  if (allow && profile !== 'local-demo')
+    throw new Error('LOCAL_HTTP_REQUIRES_LOCAL_DEMO')
+  const localHttp = browserOrigin(origin, allow).cookie === 'bb_local_session'
+  if (localHttp && !['127.0.0.1', '::1', 'localhost'].includes(host))
+    throw new Error('LOOPBACK_REQUIRED')
+  return localHttp
+}
+
 const empty = z.strictObject({})
 const login = z.strictObject({ login: z.string().max(128), password })
 const change = z.strictObject({ currentPassword: password, newPassword })

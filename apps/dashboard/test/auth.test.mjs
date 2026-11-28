@@ -21,7 +21,11 @@ import { manifest } from '../../demo-producer/test/support.mjs'
 import { OwnerUsers } from '../dist/users.js'
 import { DashboardAuth } from '../dist/auth.js'
 import { Passwords } from '../dist/password.js'
-import { browserOrigin, dashboardServer } from '../dist/server.js'
+import {
+  browserOrigin,
+  dashboardServer,
+  gatewayTransport,
+} from '../dist/server.js'
 
 test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer', async (t) => {
   const owner = new pg.Pool({ user: 'bb_test_migrator' }),
@@ -87,6 +91,34 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
       cookie: r.headers.get('set-cookie'),
     }
   }
+  const loopback = 'http://127.0.0.1'
+  assert.throws(
+    () => gatewayTransport('local-demo', loopback, '127.0.0.1'),
+    /HTTPS_ORIGIN_REQUIRED/,
+  )
+  assert.equal(
+    gatewayTransport('local-demo', loopback, '127.0.0.1', 'true'),
+    true,
+  )
+  assert.equal(
+    gatewayTransport('course-demo', 'https://example.test', '127.0.0.1'),
+    false,
+  )
+  assert.throws(
+    () => gatewayTransport('local-demo', loopback, '0.0.0.0', 'true'),
+    /LOOPBACK_REQUIRED/,
+  )
+  for (const profile of ['prod-like', 'course-demo']) {
+    assert.throws(
+      () =>
+        gatewayTransport(profile, 'https://example.test', '127.0.0.1', 'true'),
+      /LOCAL_HTTP_REQUIRES_LOCAL_DEMO/,
+    )
+  }
+  assert.throws(
+    () => gatewayTransport('local-demo', loopback, '127.0.0.1', 'yes'),
+    /INVALID_LOCAL_HTTP_FLAG/,
+  )
   assert.throws(() => browserOrigin('http://example.test', true))
   assert.throws(() => browserOrigin('http://127.0.0.1', false))
   assert.equal(

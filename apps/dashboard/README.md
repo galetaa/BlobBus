@@ -17,7 +17,7 @@ Dashboard объединяет интерфейс Next.js и Fastify BFF на о
 | `BB_PUBLIC_ORIGIN`, `BB_PROFILE` | Точный браузерный origin и профиль `local-demo`, `course-demo` или `prod-like` |
 | `BB_BIND_HOST`, `BB_PORT`, `BB_DEPLOYMENT_NAME` | Адрес, порт и отображаемое имя установки |
 
-В профилях с HTTPS браузер открывает gateway на `BB_PUBLIC_ORIGIN`. Проксируйте этот origin на порт BFF. Для разработки на одном компьютере `BB_PROFILE=local-demo`, `BB_PUBLIC_ORIGIN=http://127.0.0.1:8400`, `BB_BIND_HOST=127.0.0.1` и `BB_PORT=8400` включают локальный режим с отдельным cookie. В браузере открывайте этот же origin.
+В профилях с HTTPS браузер открывает gateway на `BB_PUBLIC_ORIGIN`. Проксируйте этот origin на порт BFF. Для разработки на одном компьютере `BB_PROFILE=local-demo`, `BB_ALLOW_LOCAL_HTTP=true`, `BB_PUBLIC_ORIGIN=http://127.0.0.1:8400`, `BB_BIND_HOST=127.0.0.1` и `BB_PORT=8400` включают локальный режим с отдельным cookie. В браузере открывайте этот же origin.
 
 Для первой учётной записи подготовьте `BB_OWNER_PROFILE_FILE` с JSON полями `login`, `displayName`, `appIds`, `scopes` и `jobGrants`. Используйте appId и разрешённые потоки своей установки. Образец полей grant приведён в §24.4. Для первого входа выделите `BB_OWNER_PASSWORD_FILE`. CLI читает его точное UTF-8 содержимое, включая пробелы и переносы строк. Ключи и пароли передаются файлами с закрытыми правами. [Формат полномочий](../../docs/24_LOCAL_CRUD_AND_CLOUD.md)
 

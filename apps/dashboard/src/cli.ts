@@ -11,7 +11,7 @@ import { parseExactJson } from '@blobbus/config'
 import { JobDraftClient } from '@blobbus/sdk/job-drafts'
 import { DashboardAuth } from './auth.js'
 import { Passwords } from './password.js'
-import { browserOrigin, dashboardServer } from './server.js'
+import { gatewayTransport, dashboardServer } from './server.js'
 
 const env = (name: string) => z.string().min(1).parse(process.env[name])
 const file = (name: string) =>
@@ -151,14 +151,15 @@ async function main() {
       profile = z
         .enum(['local-demo', 'prod-like', 'course-demo'])
         .parse(env('BB_PROFILE')),
-      local = profile === 'local-demo'
-    const cfg = browserOrigin(origin, local),
-      host = env('BB_BIND_HOST')
-    if (cfg.cookie === 'bb_local_session') {
-      if (!['127.0.0.1', '::1', 'localhost'].includes(host))
-        throw new Error('LOOPBACK_REQUIRED')
+      host = env('BB_BIND_HOST'),
+      local = gatewayTransport(
+        profile,
+        origin,
+        host,
+        process.env.BB_ALLOW_LOCAL_HTTP,
+      )
+    if (local)
       console.warn('Local-demo HTTP session cookie enabled on loopback.')
-    }
     const receiptKey = z
       .string()
       .regex(/^[0-9a-f]{64}$/)
@@ -204,7 +205,12 @@ async function main() {
     if (action === 'serve-ui')
       await (
         await import('./web.js')
-      ).mountWeb(api, profile, process.env.BB_DEPLOYMENT_NAME ?? 'BlobBus')
+      ).mountWeb(
+        api,
+        profile,
+        process.env.BB_DEPLOYMENT_NAME ?? 'BlobBus',
+        local,
+      )
     await api.listen({
       host,
       port: z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT')),

@@ -19,13 +19,14 @@ import {
 import { Copy, ErrorBox, Heading, Loading } from '../ui/shared'
 import { Login, Profile, Users } from '../ui/accounts'
 import { JobDetail, JobForm, JobList } from '../ui/jobs'
-type Environment = { name: string; profile: string }
+type Environment = { name: string; profile: string; localHttp: boolean }
 export const getServerSideProps: GetServerSideProps<Environment> = async ({
   req,
 }) => ({
   props: {
     name: decodeURIComponent(String(req.headers['x-bb-ui-name'])),
     profile: String(req.headers['x-bb-ui-profile']),
+    localHttp: req.headers['x-bb-ui-local-http'] === 'true',
   },
 })
 export default function Dashboard(environment: Environment) {
@@ -195,6 +196,7 @@ function Workspace({
           <strong>{label}</strong>
           <small className="network">
             {environment.profile}
+            {environment.localHttp && ' · HTTP без шифрования'}
             {c.data && ' · Chain ' + c.data.chainId}
           </small>
         </header>

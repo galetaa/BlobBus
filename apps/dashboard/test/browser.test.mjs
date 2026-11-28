@@ -117,7 +117,7 @@ test(
       users,
       true,
     )
-    await mountWeb(server, 'local-demo', 'Учебная установка')
+    await mountWeb(server, 'local-demo', 'Учебная установка', true)
     await server.listen({ host: '127.0.0.1', port })
     t.after(() => server.close())
     const browser = await chromium.launch({
@@ -153,6 +153,7 @@ test(
       await button('Войти').click()
     }
     await page.goto(base + '/jobs')
+    await page.getByText('HTTP без шифрования', { exact: false }).waitFor()
     await button('Войти').waitFor()
     await shot('sc-001-login')
     await login('studio.owner', ownerPass)

@@ -129,7 +129,7 @@ test('Workspace BFF with separate control/application databases checks current s
   if (process.env.BB_TEST_CLOUD_BROWSER === '1') {
     await (
       await import('../dist/web.js')
-    ).mountWeb(api, 'local-demo', 'Локальная проверка workspace')
+    ).mountWeb(api, 'local-demo', 'Локальная проверка workspace', true)
     await api.listen({ host: '127.0.0.1', port })
   }
   t.after(() => api.close())

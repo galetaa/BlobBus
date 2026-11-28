@@ -1,0 +1,190 @@
+{
+  "sourceCommit": "95c259e6524a86a7a2401a3e28f0e3cf8b2d645a",
+  "sourceTree": "cc989595c2b3fbafa3bb71c0fb8d6fa2cc903b9e",
+  "requirements": [
+    "REQ-APP-014",
+    "REQ-DATA-024",
+    "REQ-NFR-004"
+  ],
+  "backlog": [
+    "BB-056"
+  ],
+  "acceptance": [
+    "T-APP-006",
+    "T-DATA-006",
+    "T-NFR-004"
+  ],
+  "environment": {
+    "platform": "Linux x86_64",
+    "node": "22.21.1",
+    "pnpm": "10.18.3",
+    "postgres": "17.12",
+    "minioBinarySha256": "3da3e7db3f803382859b0d26a950608bb97b3eabe57c9c5095e57a8d38df9ddb",
+    "lockfileSha256": "15d16b9210d2ff5df04f1a00098f1f25be21ab327eb90ba26cfca1f328f94a2b"
+  },
+  "cleanArchive": {
+    "source": "git archive into an empty directory",
+    "checks": [
+      {
+        "command": "pnpm install --offline --frozen-lockfile",
+        "exit": 0,
+        "elapsedMs": 2939
+      },
+      {
+        "command": "pnpm typecheck",
+        "exit": 0,
+        "elapsedMs": 15841
+      },
+      {
+        "command": "pnpm build",
+        "exit": 0,
+        "elapsedMs": 16273
+      },
+      {
+        "command": "pnpm lint",
+        "exit": 0,
+        "elapsedMs": 3422
+      },
+      {
+        "command": "pnpm test:backup:sqlite",
+        "exit": 0,
+        "elapsedMs": 5322
+      },
+      {
+        "command": "pnpm test:backup:postgres",
+        "exit": 0,
+        "elapsedMs": 8539
+      },
+      {
+        "command": "pnpm test:backup:archive",
+        "exit": 0,
+        "elapsedMs": 13843
+      },
+      {
+        "command": "node --test packages/ops/test/config-snapshot.test.mjs",
+        "exit": 0,
+        "elapsedMs": 355
+      },
+      {
+        "command": "pnpm --silent backup:config create --config infra/profiles/local-demo.json --output configuration-output",
+        "exit": 0,
+        "elapsedMs": 1620
+      },
+      {
+        "command": "pnpm --silent backup:config verify --bundle <created-directory> --sha256 <manifest-sha256>",
+        "exit": 0,
+        "elapsedMs": 1664
+      }
+    ],
+    "postgresSyntheticFixture": {
+      "state": "PASSED",
+      "operation": "postgres-drill",
+      "cutoff": "2026-11-28T12:04:19.778Z",
+      "logicalSha256": "610ea44b2b7346da214b9e17a9285a5068fd24b9d58b458f4842199756712bdd",
+      "captureMs": 108,
+      "restoreAndVerifyMs": 800
+    },
+    "twoMinioSyntheticReaderFixture": {
+      "occurrences": "1",
+      "inventorySha256": "a03a0a778a4d6fa73733454b18026bae3d49f04408b5da125161bb50c95e227b",
+      "versionedHash": "0x0112d0f78e7d0633bf76f7707dfe42d87804d9846af3457bc9b9e39addc5c734",
+      "rawSha256": "eb40f1d1a0b317e9156bc8159008597238e150594b5c23ae67a49c80a5252a1c",
+      "bytes": 131072
+    }
+  },
+  "privateElectra": {
+    "source": "Development worktree during implementation, separate from the clean archive checks.",
+    "command": "BB_TEST_LOCAL_DRILL=1 pnpm test:dev:electra",
+    "exit": 0,
+    "applicationEvidenceSha256": "b0e61c130c207e0a1385cc822d2fed14fd59a93cade2116ad81cf8ed5025b625",
+    "deploymentSha256": "0889bed16334406f4a021c684e128a387ede098ec661a85d2a95a03222f90678",
+    "chainId": "4311928",
+    "genesisHash": "0x7af3cb3be3fe06ecebb0f09798bfb010da22140d6640d43ba4f9f220046f3696",
+    "registry": "0x70c1d8f291af5b511e2be20f2d7cbedb0d7cf1aa",
+    "services": [
+      "publisher",
+      "reader",
+      "reader-worker",
+      "publisher-sender",
+      "demo-producer",
+      "outbox-dispatch",
+      "event-signer",
+      "demo-consumer",
+      "dashboard"
+    ],
+    "eventId": "0x1311619bd31e8e15a0cf5432a4d380ad19a62a593dc60e256b77f9c61515d6fc",
+    "transactionHash": "0xa7f45b5fe5e4faf1654dccba1ca541fcdcd6d99a77829ce9276c00e9eba8330a",
+    "blockNumber": "10",
+    "blockHash": "0xe47bf7608b4a59c776c94adabe22ce779eda0d7500fe238be14b884bf7d5304d",
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "consumer": {
+      "eventId": "0x1311619bd31e8e15a0cf5432a4d380ad19a62a593dc60e256b77f9c61515d6fc",
+      "localCommitId": "9029a9c6-919a-4681-bf55-6b773e54a292",
+      "localCursor": "1",
+      "jobState": "CREATED",
+      "ackState": "ACKNOWLEDGED",
+      "remoteCursor": "1"
+    },
+    "settlement": {
+      "eventId": "0x1311619bd31e8e15a0cf5432a4d380ad19a62a593dc60e256b77f9c61515d6fc",
+      "transactionHash": "0xa7f45b5fe5e4faf1654dccba1ca541fcdcd6d99a77829ce9276c00e9eba8330a",
+      "state": "SETTLED",
+      "resolution": "FINAL_SUCCESS",
+      "budgetWei": "10000000000000000",
+      "reservedWei": "0",
+      "executionWei": "33041459341350",
+      "blobWei": "131072",
+      "finalizedWei": "33041459472422"
+    },
+    "recovery": {
+      "applicationWritersStopped": true,
+      "configuration": {
+        "profile": "local-demo",
+        "applicationSha256": "1991b7ace55c1605ff78a06525fca9ba27b40837df721187c002b303d673fb06",
+        "chainId": "4311928",
+        "registry": "0x70c1d8f291af5b511e2be20f2d7cbedb0d7cf1aa",
+        "files": 10,
+        "manifestSha256": "3e68871ebe814924b804b9aa4caa36390d60e06aac3074236824fffa349e9dd2"
+      },
+      "eventId": "0x1311619bd31e8e15a0cf5432a4d380ad19a62a593dc60e256b77f9c61515d6fc",
+      "localCommitId": "9029a9c6-919a-4681-bf55-6b773e54a292",
+      "sqlite": {
+        "manifestSha256": "456101dd9fa760bd0712cd1d7fd748b0fed0c8dd5262f42e008ff35a793a5890",
+        "cutoff": "2026-11-28T12:04:15.340Z",
+        "restoreAndVerifyMs": 5,
+        "producer": {
+          "schemaVersion": 3,
+          "rows": {
+            "producer_lanes": "1",
+            "outbox": "1",
+            "business_entities": "1",
+            "job_drafts": "1",
+            "job_identity_reservations": "1",
+            "job_command_receipts": "2"
+          },
+          "headsSha256": "49fc265d9e571e43e3c9ef63bf3d2da3f0cf535b4905e3f866a2940f897e69e8"
+        },
+        "consumer": {
+          "schemaVersion": 1,
+          "rows": {
+            "subscriptions": "1",
+            "inbox": "1",
+            "jobs": "1",
+            "local_cursors": "1",
+            "ack_outbox": "1"
+          },
+          "headsSha256": "9afc7fde872dc1b3f464a16c42aa59e69252e504e8cbecdfae5ac4729a2fa36e"
+        }
+      },
+      "postgres": {
+        "cutoff": "2026-11-28T12:04:15.636Z",
+        "manifestSha256": "b53df5507f0cd687485b8bfe816c55ce98e9546e2b4be5416312f9330587f3cc",
+        "logicalSha256": "bc91e451895d79c95215d96a5c9f1df69b31e694f9f7e20bb3302d244bbb8584",
+        "createAndVerifyMs": 1251,
+        "restoreAndVerifyMs": 1077
+      }
+    }
+  },
+  "coverage": "Component restores on a single host. The archive test used two distinct local MinIO servers and synthetic reader observations. The private Electra drill restored databases and configuration. A full installation cutover, cross-site retention and the remote coursework database have separate acceptance criteria."
+}

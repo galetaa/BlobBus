@@ -9,6 +9,8 @@
   "scripts": {
     "build": "pnpm -r --if-present run build",
     "typecheck": "pnpm -r --if-present run typecheck",
+    "docs:build": "python3 -B scripts/spec/build.py",
+    "docs:check": "python3 -B scripts/spec/build.py --check",
     "lint": "eslint packages apps scripts",
     "test:unit": "pnpm -r --if-present run test:unit",
     "test:contracts": "pnpm --filter @blobbus/contracts run test:contracts",

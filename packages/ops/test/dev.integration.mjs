@@ -141,6 +141,7 @@ test(
       scopes: ['jobs:read', 'jobs:write', 'events:read'],
       jobGrants: [],
     }
+    if (broadcast) owner.scopes.push('scheduler:operate')
     if (pipeline) {
       owner.scopes.push('jobs:publish', 'events:publish')
       owner.jobGrants.push({
@@ -381,6 +382,39 @@ test(
         admission: await admission(before.publisherContextId, eventId),
       }
     }
+    let flushId
+    if (broadcast) {
+      const runtime = await globalThis.fetch(
+        origin + '/bff/v1/scheduler/runtime',
+        {
+          headers: { cookie },
+        },
+      )
+      assert.equal(runtime.status, 200)
+      const { revision } = await runtime.json()
+      const accepted = await globalThis.fetch(
+        origin + '/bff/v1/scheduler/flush',
+        {
+          method: 'POST',
+          headers: {
+            origin,
+            cookie,
+            'content-type': 'application/json',
+            'x-csrf-token': session.csrfToken,
+            'idempotency-key': randomUUID(),
+          },
+          body: JSON.stringify({
+            appId: application.appId,
+            expectedRevision: revision,
+            reason: 'Проверка отправки принятого события после перезапуска',
+          }),
+        },
+      )
+      assert.equal(accepted.status, 202)
+      const op = await accepted.json()
+      assert.equal(op.status, 'PENDING')
+      flushId = op.operationId
+    }
     await stop()
     if (broadcast) {
       const fees = {
@@ -459,6 +493,26 @@ test(
         publication.eventId,
         broadcast,
       )
+      if (flushId) {
+        let op
+        for (let i = 0; i < 240; i++) {
+          const response = await globalThis.fetch(
+            origin + '/bff/v1/scheduler/operations/' + flushId,
+            { headers: { cookie } },
+          )
+          assert.equal(response.status, 200)
+          op = await response.json()
+          if (op.status !== 'PENDING') break
+          await delay(250)
+        }
+        assert.equal(op.status, 'SUCCEEDED')
+        assert.deepEqual(op.result, { state: 'PREPARED', familyId: flushId })
+        publication.schedulerFlush = {
+          operationId: flushId,
+          result: op.result,
+          recoveredAfterPublisherRestart: true,
+        }
+      }
       for (const field of [
         'accepted_at',
         'deadline_at',
@@ -505,6 +559,7 @@ test(
         state,
         publication.eventId,
         publication.occurrence.transactionHash,
+        flushId,
       )
       publication.consumer = await verifyConsumer(
         state,

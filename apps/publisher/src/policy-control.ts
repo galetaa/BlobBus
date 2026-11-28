@@ -1,3 +1,4 @@
+import { getRuntime, lookupFlush, submitFlush } from './scheduler-flush.js'
 import { policyHistory } from './policy-history.js'
 import { checkApiGrant } from '@blobbus/db/api-grant'
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
@@ -52,8 +53,12 @@ export function policyRoutes(
   const historyKey = secret ?? randomBytes(32)
   async function withActor<T>(
     req: FastifyRequest,
-    write: boolean,
-    work: (id: string, apiKey: boolean) => Promise<T>,
+    mode: 'read' | 'edit' | 'scheduler' | 'operation',
+    work: (
+      id: string,
+      apiKey: boolean,
+      access: { canRead: boolean; canOperate: boolean },
+    ) => Promise<T>,
   ) {
     if (req.headers.authorization?.startsWith('Bearer bbk_')) {
       const principal = await checkApiGrant(
@@ -68,9 +73,9 @@ export function policyRoutes(
           principal.error === 'SCOPE_DENIED' ? 403 : 401,
           principal.error,
         )
-      if (write || req.headers['x-bb-session'] !== undefined)
+      if (mode !== 'read' || req.headers['x-bb-session'] !== undefined)
         throw new IntakeError(403, 'SCOPE_DENIED')
-      return work(principal.id, true)
+      return work(principal.id, true, { canRead: true, canOperate: false })
     }
     if (!secret) throw new IntakeError(503, 'POLICY_SERVICE_UNAVAILABLE', true)
     const bearer = /^Bearer ([a-f0-9]{64})$/.exec(
@@ -96,15 +101,23 @@ export function policyRoutes(
         dbBytes(store.manifest.appId),
       ])
       if (!access) throw new IntakeError(401, 'SESSION_INVALID')
-      if (!access.can_read || (write && !access.can_operate))
-        throw new IntakeError(403, 'SCOPE_DENIED')
-      return work(access.actor_id, false)
+      const permitted =
+        mode === 'scheduler'
+          ? access.can_operate
+          : mode === 'operation'
+            ? access.can_operate || access.can_read
+            : access.can_read && (mode === 'read' || access.can_operate)
+      if (!permitted) throw new IntakeError(403, 'SCOPE_DENIED')
+      return work(access.actor_id, false, {
+        canRead: access.can_read,
+        canOperate: access.can_operate,
+      })
     })
   }
   const path = '/v1/control/policy-versions'
   app.get(path, async (req, reply) => {
     reply.header('Cache-Control', 'no-store')
-    return withActor(req, false, (actor, apiKey) =>
+    return withActor(req, 'read', (actor, apiKey) =>
       policyHistory(store, actor, historyKey, req.query, apiKey),
     )
   })
@@ -115,7 +128,7 @@ export function policyRoutes(
       if (query.data.appId !== store.manifest.appId)
         throw new IntakeError(403, 'SCOPE_DENIED')
       reply.header('Cache-Control', 'no-store')
-      return withActor(req, false, async (_actor, apiKey) => {
+      return withActor(req, 'read', async (_actor, apiKey) => {
         if (!current) {
           const v = await policyDetail(store, Number(parameter(req, 'version')))
           if (apiKey && v.state !== 'ACTIVE' && v.state !== 'RETIRED')
@@ -169,7 +182,7 @@ export function policyRoutes(
         if (!key.success) throw new IntakeError(400, 'INVALID_REQUEST')
         const target =
           action === 'create' ? undefined : Number(parameter(req, 'version'))
-        const op = await withActor(req, true, (actor) =>
+        const op = await withActor(req, 'edit', (actor) =>
           submitPolicy(
             store,
             actor,
@@ -192,13 +205,39 @@ export function policyRoutes(
   mutation('edit', '/:version')
   mutation('validate', '/:version/validate')
   mutation('activate', '/:version/activate')
+  app.get('/v1/control/runtime', async (req, reply) => {
+    const q = appQuery.safeParse(req.query)
+    if (!q.success) throw new IntakeError(400, 'INVALID_REQUEST')
+    if (q.data.appId !== store.manifest.appId)
+      throw new IntakeError(403, 'SCOPE_DENIED')
+    reply.header('Cache-Control', 'no-store')
+    return withActor(req, 'scheduler', () => getRuntime(store))
+  })
+  app.post('/v1/control/scheduler/flush', async (req, reply) => {
+    const key = z.uuid().safeParse(req.headers['idempotency-key'])
+    if (!key.success || Object.keys(req.query as object).length)
+      throw new IntakeError(400, 'INVALID_REQUEST')
+    const op = await withActor(req, 'scheduler', (actor) =>
+      submitFlush(store, actor, key.data, req.body, req.id),
+    )
+    return reply
+      .header('Location', op.statusUrl)
+      .code(op.status === 'PENDING' ? 202 : 200)
+      .send({ ...op, requestId: req.id })
+  })
   app.get('/v1/control/operations/:id', async (req, reply) => {
     if (Object.keys(req.query as object).length)
       throw new IntakeError(400, 'INVALID_REQUEST')
     reply.header('Cache-Control', 'no-store')
-    return withActor(req, false, (id, apiKey) => {
+    return withActor(req, 'operation', async (id, apiKey, access) => {
       if (apiKey) throw new IntakeError(403, 'SCOPE_DENIED')
-      return policyOperationById(store, id, parameter(req, 'id'))
+      const operationId = parameter(req, 'id')
+      if (access.canOperate) {
+        const flush = await lookupFlush(store, id, operationId)
+        if (flush) return flush
+      }
+      if (!access.canRead) throw new IntakeError(404, 'OPERATION_NOT_FOUND')
+      return policyOperationById(store, id, operationId)
     })
   })
 }

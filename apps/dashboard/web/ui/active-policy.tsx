@@ -1,3 +1,4 @@
+import { SchedulerFlush } from './scheduler-flush'
 import { PolicyEditor, PolicyHistory } from './policy-editor'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
@@ -157,6 +158,9 @@ export function ActivePolicy({ s }: { s: Session }) {
             )}
         </>
       )}
+      {!selected &&
+        s.scopes.includes('scheduler:operate') &&
+        ['owner', 'operator'].includes(s.role) && <SchedulerFlush s={s} />}
       <PolicyHistory />
     </>
   )

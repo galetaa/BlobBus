@@ -113,3 +113,70 @@ export const policyHistoryPage = z.strictObject({
     expiresAt: z.iso.datetime(),
   }),
 })
+
+export const flushRequest = selection
+export const runtimeView = z.strictObject({
+  appId: activePolicyView.shape.appId,
+  revision: policyRevision,
+  dispatchPaused: z.boolean(),
+  intakePaused: z.boolean(),
+})
+const transportBlockReason = z.enum([
+  'ESTIMATE_UNAVAILABLE',
+  'GAS_CAP',
+  'FEE_CAP',
+  'BUDGET_EXHAUSTED',
+  'INSUFFICIENT_BALANCE',
+])
+export const flushBlockReason = z.enum([
+  ...transportBlockReason.options,
+  'NO_FEASIBLE_TRANSPORT',
+  'STALE_QUOTE',
+  'STALE_PLAN',
+  'RUNTIME_CHANGED',
+  'POLICY_CHANGED',
+  'DISPATCH_PAUSED',
+  'UNEXPECTED_NONCE_CONSUMED',
+  'FINALIZED_HISTORY_CONFLICT',
+  'PREFIX_BLOCKED',
+  'SENDER_BUSY',
+  'NONCE_RECONCILIATION_REQUIRED',
+  'STALE_SCHEDULER_STATE',
+  'DEPLOYMENT_MISMATCH',
+  'CONSENSUS_UNAVAILABLE',
+  'SOURCE_RESPONSE_EMPTY',
+  'SOURCE_RESPONSE_TOO_LARGE',
+  'FEE_HISTORY_MISMATCH',
+  'DOMAIN_MISMATCH',
+  'SOURCE_UNAVAILABLE',
+  'SCAN_BUDGET_EXHAUSTED',
+  'BOTH_TRANSPORTS_INFEASIBLE',
+  'ACCOUNT_HALTED',
+])
+export const flushResult = z.discriminatedUnion('state', [
+  z.strictObject({ state: z.literal('NO_ELIGIBLE_EVENTS') }),
+  z.strictObject({ state: z.literal('PREPARED'), familyId: z.uuid() }),
+  z.strictObject({
+    state: z.literal('BLOCKED'),
+    reason: flushBlockReason,
+    calldata: transportBlockReason.optional(),
+    blob: transportBlockReason.optional(),
+  }),
+])
+const flushReceipt = z.strictObject({
+  action: z.literal('flush'),
+  operationId: z.uuid(),
+  actorId: z.uuid(),
+  appId: activePolicyView.shape.appId,
+  revision: policyRevision,
+  submittedAt: z.iso.datetime(),
+  statusUrl: z.string(),
+})
+export const flushOperation = z.discriminatedUnion('status', [
+  flushReceipt.extend({ status: z.literal('PENDING') }),
+  flushReceipt.extend({
+    status: z.literal('SUCCEEDED'),
+    finishedAt: z.iso.datetime(),
+    result: flushResult,
+  }),
+])

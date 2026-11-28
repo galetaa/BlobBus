@@ -1,0 +1,72 @@
+{
+  "source": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+  "checkedAt": "2026-11-28T20:10:39.868Z",
+  "chainId": "4311928",
+  "genesisHash": "0x5a843c24e1608748ea843f864b4f865d837d9484aae2b5f72df0a6f462aaa2f2",
+  "registry": "0x64ba62faad58af6b672439c0dda0f39add7c22f1",
+  "deploymentTx": "0xae8c3034137993f718fa3fa49464a33924cf08b0002fb7288955b050fc88d14f",
+  "firstScanBlock": "2",
+  "configSha256": "862e67f59cffe6574b8992ac87267be51631ba178a9a84a20606e24096775d37",
+  "schedulerFlush": {
+    "operationId": "eac7a670-4cce-44f6-8102-22b056781ca5",
+    "result": {
+      "state": "PREPARED",
+      "familyId": "eac7a670-4cce-44f6-8102-22b056781ca5"
+    },
+    "recoveredAfterPublisherRestart": true
+  },
+  "family": {
+    "operationId": "eac7a670-4cce-44f6-8102-22b056781ca5",
+    "familyId": "eac7a670-4cce-44f6-8102-22b056781ca5",
+    "nonce": "0",
+    "resolution": "FINAL_SUCCESS",
+    "attemptState": "FINALIZED",
+    "transactionHash": "0xc84c90cae4a14606b3055b0878f40709f42768e915c30f8a20f7fb286e41585c",
+    "eventId": "0x0310d9fdee8c2c170a8bf435857ed4635ef8a973a6735bedc8ceb5586b059d6b",
+    "blockNumber": "14",
+    "actualWei": "30176404927286",
+    "result": {
+      "state": "PREPARED",
+      "familyId": "eac7a670-4cce-44f6-8102-22b056781ca5"
+    },
+    "queueState": "SETTLED"
+  },
+  "occurrence": {
+    "publicationId": "cbe9a139-7189-493f-9a35-6bf54ee7aa8c",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0xc84c90cae4a14606b3055b0878f40709f42768e915c30f8a20f7fb286e41585c",
+    "blockHash": "0x77832867bf2bdf35966a0e5e1450aa8ec7efa104d39d591f0a380397664e2743",
+    "blockNumber": "14",
+    "logIndex": 0,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "publisher": "0x1b88ff38b6c20417873e586ab27c3171d95166f4",
+    "observedAt": "2026-11-28T19:59:16.668Z",
+    "finalizedAt": "2026-11-28T20:10:39.868Z",
+    "finalityAnchor": {
+      "blockHash": "0x4d1ac377ac3b6cbe45b47f87690fd69d7a0e5475b79d953a7aa13d322e5d7870",
+      "blockNumber": "64",
+      "sourceId": "local-electra"
+    }
+  },
+  "settlement": {
+    "eventId": "0x0310d9fdee8c2c170a8bf435857ed4635ef8a973a6735bedc8ceb5586b059d6b",
+    "transactionHash": "0xc84c90cae4a14606b3055b0878f40709f42768e915c30f8a20f7fb286e41585c",
+    "state": "SETTLED",
+    "resolution": "FINAL_SUCCESS",
+    "budgetWei": "10000000000000000",
+    "reservedWei": "0",
+    "executionWei": "30176404796214",
+    "blobWei": "131072",
+    "finalizedWei": "30176404927286"
+  },
+  "consumer": {
+    "eventId": "0x0310d9fdee8c2c170a8bf435857ed4635ef8a973a6735bedc8ceb5586b059d6b",
+    "localCommitId": "6b7fce2d-ef12-4af6-8a92-16297ea9cbf9",
+    "localCursor": "1",
+    "jobState": "CREATED",
+    "ackState": "ACKNOWLEDGED",
+    "remoteCursor": "1"
+  }
+}

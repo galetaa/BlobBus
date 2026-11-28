@@ -1,3 +1,4 @@
+import { SchedulerFlush } from '../ui/scheduler-flush'
 import { ActivePolicy } from '../ui/active-policy'
 import { LaneCatalogue } from '../ui/lane-catalogue'
 import { LaneDetail } from '../ui/lane'
@@ -135,12 +136,16 @@ function Workspace({
   const eventPage = section === 'events' && s.scopes.includes('events:read')
   const policyPage =
     section === 'streams' && id === 'policy' && s.scopes.includes('config:read')
+  const canFlush =
+    s.scopes.includes('scheduler:operate') &&
+    ['owner', 'operator'].includes(s.role)
+  const dispatchPage = section === 'streams' && id === 'dispatch'
   const c = useRead(
       () =>
-        eventPage || policyPage
+        eventPage || policyPage || dispatchPage
           ? Promise.resolve(null)
           : call('jobs/catalog', catalog),
-      s.userId + String(eventPage || policyPage),
+      s.userId + String(eventPage || policyPage || dispatchPage),
     ),
     [nav, setNav] = useState(false),
     [error, setError] = useState('')
@@ -151,6 +156,7 @@ function Workspace({
     ...(s.scopes.includes('config:read')
       ? [['streams/policy', 'Действующая политика']]
       : []),
+    ...(canFlush ? [['streams/dispatch', 'Проверка отправки']] : []),
     ...(s.scopes.includes('benchmarks:read')
       ? [['benchmarks', 'Benchmark Lab']]
       : []),
@@ -165,7 +171,11 @@ function Workspace({
       : []),
     ['profile', 'Профиль'],
   ]
-  const navigationPath = policyPage ? 'streams/policy' : section
+  const navigationPath = policyPage
+    ? 'streams/policy'
+    : dispatchPage
+      ? 'streams/dispatch'
+      : section
   const label = links.find((x) => x[0] === navigationPath)?.[1] ?? 'Страница'
   return (
     <div className="shell">
@@ -231,7 +241,13 @@ function Workspace({
         </header>
         <div className="workspace">
           <ErrorBox message={error} />
-          {section === 'streams' && id === 'policy' ? (
+          {dispatchPage ? (
+            canFlush ? (
+              <SchedulerFlush s={s} />
+            ) : (
+              <ErrorBox message="Для проверки отправки требуется право scheduler:operate." />
+            )
+          ) : section === 'streams' && id === 'policy' ? (
             policyPage ? (
               <ActivePolicy s={s} />
             ) : (

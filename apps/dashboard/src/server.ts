@@ -1,4 +1,8 @@
-import { policyRequests,type PolicyAction } from '@blobbus/config/policy-view'
+import {
+  flushRequest,
+  policyRequests,
+  type PolicyAction,
+} from '@blobbus/config/policy-view'
 import { PolicyServiceFailure, type PublisherPolicyClient } from '@blobbus/sdk/publisher-policy'
 import { dashboardNotifications } from './notifications.js'
 import {
@@ -219,18 +223,19 @@ export function dashboardServer(
   })
   async function policyAccess(
     r: FastifyRequest,
-    mutation = false,
-    list = false,
+    mode: 'read' | 'history' | 'edit' | 'runtime' | 'flush' = 'read',
   ) {
-    if (!list) empty.parse(r.query)
+    const mutation = mode === 'edit' || mode === 'flush'
+    const schedulerOnly = mode === 'runtime' || mode === 'flush'
+    if (mode !== 'history') empty.parse(r.query)
     const session = token(r)
     if (!session) throw new AuthError(401, 'SESSION_INVALID')
     const actor = await auth.session(session, mutation ? csrf(r) : undefined)
     if (
-      !actor.scopes.includes('config:read') ||
+      (!schedulerOnly && !actor.scopes.includes('config:read')) ||
       !actor.appIds.includes(auth.manifest.appId) ||
       actor.role === 'benchmark_runner' ||
-      (mutation &&
+      ((mutation || schedulerOnly) &&
         (!['owner', 'operator'].includes(actor.role) ||
           !actor.scopes.includes('scheduler:operate')))
     )
@@ -238,6 +243,34 @@ export function dashboardServer(
     if (!policy) throw new AuthError(503, 'POLICY_SERVICE_UNAVAILABLE')
     return { session, client: policy }
   }
+  api.get('/bff/v1/scheduler/runtime', async (r, reply) => {
+    const { session, client } = await policyAccess(r, 'runtime')
+    reply.header('Cache-Control', 'no-store')
+    return client.runtime(session)
+  })
+  api.post('/bff/v1/scheduler/flush', async (r, reply) => {
+    const { session, client } = await policyAccess(r, 'flush')
+    const body = flushRequest.parse(r.body)
+    if (body.appId !== auth.manifest.appId)
+      throw new AuthError(403, 'SCOPE_DENIED')
+    const op = await client.flushScheduler(
+      session,
+      body,
+      z.uuid().parse(header(r, 'idempotency-key')),
+    )
+    return reply
+      .header('Location', '/bff/v1/scheduler/operations/' + op.operationId)
+      .code(op.status === 'PENDING' ? 202 : 200)
+      .send(op)
+  })
+  api.get('/bff/v1/scheduler/operations/:id', async (r, reply) => {
+    const { session, client } = await policyAccess(r, 'runtime')
+    reply.header('Cache-Control', 'no-store')
+    return client.flushStatus(
+      session,
+      z.strictObject({ id: z.uuid() }).parse(r.params).id,
+    )
+  })
   const policyPath = '/bff/v1/policy-versions'
   const versionParam = (r: FastifyRequest) =>
     z
@@ -256,7 +289,7 @@ export function dashboardServer(
         cursor: z.string().max(240).optional(),
       })
       .parse(r.query)
-    const { session, client } = await policyAccess(r, false, true)
+    const { session, client } = await policyAccess(r, 'history')
     reply.header('Cache-Control', 'no-store')
     return client.history(session, q.limit, q.cursor)
   })
@@ -283,7 +316,7 @@ export function dashboardServer(
       method: action === 'edit' ? 'PATCH' : 'POST',
       url: policyPath + suffix,
       handler: async (r, reply) => {
-        const { session, client } = await policyAccess(r, true)
+        const { session, client } = await policyAccess(r, 'edit')
         const body = policyRequests[action].parse(r.body)
         if (body.appId !== auth.manifest.appId)
           throw new AuthError(403, 'SCOPE_DENIED')

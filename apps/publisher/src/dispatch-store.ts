@@ -1,3 +1,4 @@
+import { finishFlush } from './scheduler-flush.js'
 import type { decideWait, Predictor, WaitInput } from '@blobbus/scheduler'
 import { applyFairProgress } from './fair-state.js'
 import { signedCheckpoint, verifyCheckpoint } from '@blobbus/config/checkpoint'
@@ -49,6 +50,7 @@ export interface DispatchPrediction {
 export interface PrepareInput {
   prediction?: DispatchPrediction
   operationId: string
+  flushId?: string
   fair?: Awaited<ReturnType<typeof discoverWeightedPlan>>
   selection?: Awaited<ReturnType<typeof discoverFifoPlan>>
   plan: QueuePlan
@@ -95,10 +97,11 @@ async function lockContext(c: PoolClient, ctx: string) {
   const {
     rows: [r],
   } = await c.query(
-    'SELECT config_digest,policy_version,global_count FROM publisher.admission_counters WHERE context_id=$1 FOR UPDATE',
+    'SELECT config_digest,policy_version,global_count,dispatch_paused FROM publisher.admission_counters WHERE context_id=$1 FOR UPDATE',
     [ctx],
   )
   if (!r) throw new Error('CONTEXT_MISMATCH')
+  if (r.dispatch_paused) throw new Error('DISPATCH_PAUSED')
   return r
 }
 
@@ -478,6 +481,11 @@ export class DispatchStore {
         material ? estimate.quote.maxFeePerBlobGas : 0n,
         price.upperWei,
       )
+      if (input.flushId)
+        await finishFlush(c, ctx, input.flushId, {
+          state: 'PREPARED',
+          familyId,
+        })
       return { familyId }
     })
     if (result.error) throw new Error(result.error)
@@ -490,6 +498,7 @@ export class DispatchStore {
     estimate: Awaited<ReturnType<typeof estimateCheckpoint>>,
     nonces: NonceObservation,
     payer: string,
+    flushId?: string,
   ) {
     const ctx = this.contextId
     const result = await inTransaction(this.db, async (c) => {
@@ -533,7 +542,7 @@ export class DispatchStore {
       )
         throw new Error('BUDGET_EXHAUSTED')
       if (upper > estimate.balance) throw new Error('INSUFFICIENT_BALANCE')
-      const familyId = randomUUID()
+      const familyId = flushId ?? randomUUID()
       await c.query(
         'INSERT INTO publisher.nonce_families(id,context_id,signer_account_id,account_nonce,checkpoint_operation_id,gas_limit) VALUES($1,$2,$3,$4,$5,$6)',
         [
@@ -556,6 +565,8 @@ export class DispatchStore {
         0n,
         upper,
       )
+      if (flushId)
+        await finishFlush(c, ctx, flushId, { state: 'PREPARED', familyId })
       return { familyId }
     })
     if (result.error) throw new Error(result.error)

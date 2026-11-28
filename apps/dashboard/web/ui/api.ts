@@ -112,6 +112,7 @@ const messages: Record<string, string> = {
   CURSOR_CONTEXT_MISMATCH: 'Эта страница относится к другому снимку или пользователю.',
   SNAPSHOT_BUILD_BUSY: 'Reader не успел подготовить снимок. Повторите запрос.',
   FILTER_TOO_BROAD: 'Более 100 000 записей. Сузьте фильтр и повторите запрос.',
+  FLUSH_PENDING: 'Предыдущая проверка отправки ещё выполняется.',
   SNAPSHOT_LIMIT: 'Достигнут лимит активных снимков. Повторите после окончания их срока.',
   READER_UNAVAILABLE: 'Источник данных reader временно недоступен.',
   INVALID_CREDENTIALS: 'Проверьте логин и пароль.',

@@ -234,8 +234,8 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
   }
   assert.deepEqual(await migrateStore(pool, 'publisher'), {
     previousVersion: 11,
-    version: 14,
-    applied: 3,
+    version: 15,
+    applied: 4,
   })
   await pool.query(
     "UPDATE publisher.signer_accounts SET paused_reason='RECONCILE_REQUIRED'",

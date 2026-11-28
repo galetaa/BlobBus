@@ -1,3 +1,10 @@
+import { flushNetwork } from '../../publisher/test/flush-network.mjs'
+import {
+  provisionSender,
+  claimSender,
+} from '../../publisher/dist/sender-account.js'
+import { dispatchTick } from '../../publisher/dist/dispatch-worker.js'
+import { DispatchStore } from '../../publisher/dist/dispatch-store.js'
 import test from 'node:test'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
@@ -442,6 +449,82 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
   assert.equal(validated.validationReport.selectedEvents, 0)
   assert.equal(validated.validationReport.globalCapExceeded, true)
   assert.equal((await store.activePolicy()).policy.version, 2)
+  const network = flushNetwork(manifest)
+  const payerId = await provisionSender(owner, ctx, network.payer, '0', '1')
+  const lease = await claimSender(db, payerId, randomUUID(), 120000)
+  await page.goto(base + '/streams/dispatch')
+  const why = page.getByLabel('Причина проверки')
+  await why.fill('Сверка с доступным бюджетом')
+  const path = '/bff/v1/scheduler/flush'
+  let acceptedFlush
+  await page.route(
+    '**' + path,
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 202)
+      acceptedFlush = await response.json()
+      await route.abort('failed')
+    },
+    { times: 1 },
+  )
+  await button('Проверить отправку сейчас').click()
+  await button('Уточнить результат проверки').waitFor()
+  for (let i = 0; !acceptedFlush && i < 160; i++) await delay(25)
+  assert.equal(acceptedFlush.status, 'PENDING')
+  const blocked = await dispatchTick(
+    new DispatchStore(db, ctx, manifest, (await store.activePolicy()).digest),
+    lease,
+    network,
+  )
+  assert.deepEqual(blocked, {
+    state: 'BLOCKED',
+    reason: 'BUDGET_EXHAUSTED',
+    calldata: 'BUDGET_EXHAUSTED',
+    blob: 'BUDGET_EXHAUSTED',
+  })
+  await page.reload()
+  await page
+    .getByText(/Отправка заблокирована. Исчерпан доступный бюджет/)
+    .waitFor()
+  const durable = (
+    await db.query(
+      'SELECT id,result FROM publisher.scheduler_flushes WHERE context_id=$1',
+      [ctx],
+    )
+  ).rows
+  assert.deepEqual(durable, [
+    { id: acceptedFlush.operationId, result: blocked },
+  ])
+  const {
+    rows: [money],
+  } = await db.query(
+    `SELECT a.next_nonce,b.reserved_wei,b.finalized_wei,
+    (SELECT count(*)::int FROM publisher.nonce_families WHERE signer_account_id=a.id) AS families
+    FROM publisher.signer_accounts a JOIN publisher.sender_budgets b ON b.account_id=a.id WHERE a.id=$1`,
+    [payerId],
+  )
+  assert.deepEqual(money, {
+    next_nonce: '0',
+    reserved_wei: '0',
+    finalized_wei: '0',
+    families: 0,
+  })
+  const deniedFlush = await publisher.inject({
+    method: 'POST',
+    url: '/v1/control/scheduler/flush',
+    headers: { ...machine, 'idempotency-key': randomUUID() },
+    payload: {
+      appId: manifest.appId,
+      expectedRevision: '2',
+      reason: 'Проверка области доступа',
+    },
+  })
+  assert.equal(deniedFlush.statusCode, 403)
+  if (dir)
+    await page.screenshot({
+      path: join(dir, 'scheduler-flush.png'),
+      fullPage: true,
+    })
   await migrateStore(owner, 'reader')
   const cli = fileURLToPath(
     new URL('../../../packages/ops/src/recovery-cli.ts', import.meta.url),
@@ -497,6 +580,14 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
           newDeadlineMs: 91000,
           validatedBeforeActivation: 1,
           historyPreserved: true,
+          flush: {
+            rpc: 'FIXED_LOCAL_RESPONSES',
+            operationId: acceptedFlush.operationId,
+            result: blocked,
+            ledger: money,
+            lostResponseRecovered: true,
+            machineBearerDenied: 403,
+          },
           concurrentEditStatuses: [202, 409],
           preview: validated.validationReport,
           restoredLogicalSha256: restored.logicalSha256,

@@ -1,9 +1,13 @@
+import { BaseError } from 'viem'
+import { flushBlockReason } from '@blobbus/config/policy-view'
 import { decideWait } from '@blobbus/scheduler'
 import { BATCH_OVERHEAD_BYTES, MAX_RECORDS } from '@blobbus/protocol'
 import type { ArrivalObserver } from './arrival-observer.js'
 import type { DispatchPrediction } from './dispatch-store.js'
 import { signedCheckpoint, verifyCheckpoint } from '@blobbus/config/checkpoint'
-import { dbHex } from '@blobbus/db/transaction'
+import { finishFlush, type FlushResult } from './scheduler-flush.js'
+import { guardedAccount } from './sender-account.js'
+import { dbHex, inTransaction } from '@blobbus/db/transaction'
 import { randomUUID } from 'node:crypto'
 import type { Address, Bytes32, Signature65 } from '@blobbus/protocol'
 import {
@@ -43,6 +47,90 @@ export async function dispatchTick(
   lease: SenderLease,
   network: WorkerNetwork,
 ) {
+  const {
+    rows: [runtime],
+  } = await store.db.query(
+    `SELECT a.dispatch_paused,f.id AS flush_id,a.runtime_revision=f.expected_revision+1 AS current
+     FROM publisher.admission_counters a LEFT JOIN publisher.scheduler_flushes f ON f.context_id=a.context_id AND f.result IS NULL
+     WHERE a.context_id=$1`,
+    [store.contextId],
+  )
+  if (!runtime) throw new Error('CONTEXT_MISMATCH')
+  const id: string | undefined = runtime.flush_id ?? undefined
+  if (!id) return runDecision(store, lease, network, runtime.dispatch_paused)
+  let result: FlushResult
+  try {
+    if (!runtime.current)
+      result = { state: 'BLOCKED', reason: 'RUNTIME_CHANGED' }
+    else {
+      const tick = await runDecision(
+        store,
+        lease,
+        network,
+        runtime.dispatch_paused,
+        id,
+      )
+      // New families finish the operation inside their reservation transaction.
+      if (tick.state === 'PREPARED' && tick.familyId === id) return tick
+      if (tick.state === 'EMPTY') result = { state: 'NO_ELIGIBLE_EVENTS' }
+      else if (tick.state === 'BLOCKED' && tick.calldata && tick.blob) {
+        const calldata = tick.calldata.feasible
+          ? undefined
+          : tick.calldata.reason
+        const blob = tick.blob.feasible ? undefined : tick.blob.reason
+        const reason =
+          network.requiredTransport === 'CALLDATA'
+            ? calldata
+            : network.requiredTransport === 'BLOB'
+              ? blob
+              : calldata === blob
+                ? calldata
+                : undefined
+        result = {
+          state: 'BLOCKED',
+          reason: reason ?? 'NO_FEASIBLE_TRANSPORT',
+          calldata,
+          blob,
+        }
+      } else
+        result = {
+          state: 'BLOCKED',
+          reason:
+            tick.familyId && tick.state !== 'UNEXPECTED_NONCE_CONSUMED'
+              ? 'SENDER_BUSY'
+              : (flushBlockReason.safeParse(tick.state).data ??
+                'ACCOUNT_HALTED'),
+        }
+    }
+  } catch (e) {
+    // Losing the lease/DB or an ambiguous commit leaves the durable record for
+    // recovery. Only defined dispatch refusals become operator-visible reasons.
+    const code = flushBlockReason.safeParse(
+      e instanceof Error ? e.message : undefined,
+    )
+    if (code.success) result = { state: 'BLOCKED', reason: code.data }
+    else if (
+      e instanceof BaseError ||
+      (e instanceof Error && ['TimeoutError', 'AbortError'].includes(e.name)) ||
+      (e instanceof TypeError && e.message === 'fetch failed')
+    ) {
+      result = { state: 'BLOCKED', reason: 'SOURCE_UNAVAILABLE' }
+    } else throw e
+  }
+  await inTransaction(store.db, async (c) => {
+    await guardedAccount(c, lease)
+    await finishFlush(c, store.contextId, id, result)
+  })
+  return result
+}
+
+async function runDecision(
+  store: DispatchStore,
+  lease: SenderLease,
+  network: WorkerNetwork,
+  paused: boolean,
+  flushId?: string,
+) {
   const { db, contextId: ctx } = store
   const { rpc, fees, payer, sign } = network
   await network.checkDeployment()
@@ -65,7 +153,7 @@ export async function dispatchTick(
       return { state: check.state, familyId: family.id }
     if (check.state.startsWith('MINED_') || check.state.startsWith('FINAL_'))
       continue
-    if (halt) continue
+    if (halt || paused) continue
     if (family.context_id !== ctx) return { state: 'SENDER_BUSY' }
     if (check.state === 'PREPARED' && check.canSend) {
       try {
@@ -109,6 +197,7 @@ export async function dispatchTick(
     return { state: check.state, familyId: family.id }
   }
   if (halt) return { state: halt }
+  if (paused) return { state: 'DISPATCH_PAUSED' }
   const now = new Date()
   const fair = network.fairWeights
     ? await discoverWeightedPlan(db, ctx, now, network.fairWeights)
@@ -145,6 +234,7 @@ export async function dispatchTick(
         estimate,
         nonces,
         payer,
+        flushId,
       )
       return { state: 'PREPARED', familyId }
     }
@@ -193,7 +283,7 @@ export async function dispatchTick(
       recordLimitReached:
         ids.length >= MAX_RECORDS || fair.result.capacityDeferred > 0,
       quoteFresh: await quoteIsFresh(rpc, estimate.head),
-      flush: false,
+      flush: flushId !== undefined,
       highWatermark: fair.queueCount * 5 >= globalCap * 4,
       quote: estimate.quote,
       funds: { ...funds, balance: estimate.balance },
@@ -211,7 +301,8 @@ export async function dispatchTick(
     if (decision.action !== 'PUBLISH') return { state: decision.reason }
   }
   const familyId = await store.prepare(lease, {
-    operationId: randomUUID(),
+    operationId: flushId ?? randomUUID(),
+    ...(flushId ? { flushId } : {}),
     ...(prediction ? { prediction } : {}),
     ...(selection ? { selection } : {}),
     ...(fair ? { fair } : {}),

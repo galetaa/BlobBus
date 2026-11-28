@@ -16,7 +16,7 @@ export class ArrivalObserver {
   private openBin = 0
   private pendingBytes = 0n
   private wake: (() => void) | undefined
-  private arrivalSinceTick = false
+  private wokenSinceTick = false
   constructor(
     private readonly db: Pool,
     private readonly ctx: string,
@@ -44,6 +44,11 @@ export class ArrivalObserver {
     }
   }
   private notification = (n: Notification) => {
+    if (n.channel === 'bb_scheduler_flush' && n.payload === this.ctx) {
+      this.wokenSinceTick = true
+      this.wake?.()
+      return
+    }
     if (n.channel !== 'bb_queue_arrival' || !n.payload) return
     const [ctx, raw, eventId, ...extra] = n.payload.split('|')
     if (
@@ -59,7 +64,7 @@ export class ArrivalObserver {
     if (bytes < 544 || bytes > 8736 || (bytes - 544) % 32 !== 0) return
     this.advance()
     this.pendingBytes += BigInt(bytes)
-    this.arrivalSinceTick = true
+    this.wokenSinceTick = true
     this.wake?.()
   }
   async connect() {
@@ -81,16 +86,17 @@ export class ArrivalObserver {
     c.on('notification', this.notification)
     try {
       await c.query('LISTEN bb_queue_arrival')
+      await c.query('LISTEN bb_scheduler_flush')
     } catch (e) {
       lost()
       throw e
     }
   }
   startTick() {
-    this.arrivalSinceTick = false
+    this.wokenSinceTick = false
   }
   async sleep(ms: number) {
-    if (this.arrivalSinceTick || ms <= 0) return
+    if (this.wokenSinceTick || ms <= 0) return
     await new Promise<void>((resolve) => {
       const finish = () => {
         clearTimeout(timer)

@@ -27,6 +27,11 @@ export async function broadcast(
     throw new Error('RECONCILE_REQUIRED')
   const observationId = randomUUID()
   const data = await inTransaction(db, async (c) => {
+    const runtime = await c.query(
+      'SELECT dispatch_paused FROM publisher.admission_counters WHERE context_id=$1 FOR SHARE',
+      [contextId],
+    )
+    if (runtime.rows[0]?.dispatch_paused) throw new Error('DISPATCH_PAUSED')
     const account = await guardedAccount(c, lease)
     if (account.paused_reason) throw new Error(account.paused_reason)
     const {

@@ -133,7 +133,12 @@ export async function verifyConsumer(state, reader, sub, eventId, jobId) {
 }
 
 // This disposable installation funds one transaction and one logical event.
-export async function verifyPaidSettlement(state, eventId, transactionHash) {
+export async function verifyPaidSettlement(
+  state,
+  eventId,
+  transactionHash,
+  expectedFamilyId,
+) {
   const db = new pg.Client({
     connectionString: await readFile(
       join(state.credentials, 'publisher.url'),
@@ -145,7 +150,7 @@ export async function verifyPaidSettlement(state, eventId, transactionHash) {
     const deadline = Date.now() + 90000
     while (Date.now() < deadline) {
       const { rows } = await db.query(
-        `SELECT q.state, f.resolution, r.gas_used,r.gas_price,r.blob_gas_used,r.blob_gas_price,r.actual_wei,
+        `SELECT q.state, f.id AS family_id, f.resolution, r.gas_used,r.gas_price,r.blob_gas_used,r.blob_gas_price,r.actual_wei,
         b.total_wei,b.reserved_wei,b.finalized_wei,
         (SELECT sum(l.amount_wei)::text FROM publisher.budget_ledger l WHERE l.family_id=f.id AND l.kind='ACTUAL') AS charged
         FROM publisher.queue_items q JOIN publisher.nonce_families f ON f.batch_id=q.batch_id
@@ -162,6 +167,7 @@ export async function verifyPaidSettlement(state, eventId, transactionHash) {
         const [r] = rows
         assert.equal(r.state, 'SETTLED')
         assert.equal(r.resolution, 'FINAL_SUCCESS')
+        if (expectedFamilyId) assert.equal(r.family_id, expectedFamilyId)
         assert.equal(r.reserved_wei, '0')
         assert.equal(r.finalized_wei, r.actual_wei)
         assert.equal(r.charged, r.actual_wei)
@@ -175,6 +181,7 @@ export async function verifyPaidSettlement(state, eventId, transactionHash) {
         return {
           eventId,
           transactionHash,
+          familyId: r.family_id,
           state: r.state,
           resolution: r.resolution,
           budgetWei: r.total_wei,

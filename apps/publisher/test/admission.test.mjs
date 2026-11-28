@@ -1595,3 +1595,175 @@ test('Finalized audit pins every page, counts failed and unknown payments and ne
     ['PAGE'],
   )
 })
+
+test('Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger', async (t) => {
+  const { randomUUID } = await import('node:crypto')
+  const { submitFlush, lookupFlush, getRuntime } = await import(
+    '../dist/scheduler-flush.js'
+  )
+  const { dispatchTick } = await import('../dist/dispatch-worker.js')
+  const { DispatchStore } = await import('../dist/dispatch-store.js')
+  const { claimSender, provisionSender } = await import(
+    '../dist/sender-account.js'
+  )
+  const { flushNetwork } = await import('./flush-network.mjs')
+  const { store, ctx, pool, owner, signed } = await setup(t, 243, {
+    scheduler: { algorithm: 'blobbus_v1', weights: {} },
+  })
+  const actor = randomUUID(),
+    network = flushNetwork(store.manifest),
+    sender = new DispatchStore(pool, ctx, store.manifest, store.config.digest)
+  const account = await provisionSender(
+    owner,
+    ctx,
+    network.payer,
+    '0',
+    '1000000000',
+  )
+  const lease = await claimSender(pool, account, randomUUID(), 120000)
+  const body = async () => ({
+    appId: store.manifest.appId,
+    expectedRevision: (await getRuntime(store)).revision,
+    reason: 'Проверка очереди',
+  })
+  const submit = async (v, key = randomUUID()) =>
+    submitFlush(store, actor, key, v, 'test')
+  const tick = () => dispatchTick(sender, lease, network)
+  const initial = await body(),
+    key = randomUUID()
+  const [empty, concurrentRetry] = await Promise.all([
+    submit(initial, key),
+    submit(initial, key),
+  ])
+  assert.equal(empty.operationId, concurrentRetry.operationId)
+  assert.equal((await submit(initial, key)).operationId, empty.operationId)
+  await assert.rejects(
+    submit({ ...initial, reason: 'Другая причина' }, key),
+    /IDEMPOTENCY_KEY_REUSED/,
+  )
+  await assert.rejects(submit(initial), /REVISION_CONFLICT/)
+  await assert.rejects(submit(await body()), /FLUSH_PENDING/)
+  assert.deepEqual(await tick(), { state: 'NO_ELIGIBLE_EVENTS' })
+  assert.equal((await submit(initial, key)).result.state, 'NO_ELIGIBLE_EVENTS')
+  assert.equal(
+    await lookupFlush(store, randomUUID(), empty.operationId),
+    undefined,
+  )
+  const pending = await submit(await body())
+  await owner.query(
+    'UPDATE publisher.admission_counters SET dispatch_paused=true WHERE context_id=$1',
+    [ctx],
+  )
+  await tick()
+  assert.equal(
+    (await lookupFlush(store, actor, pending.operationId)).result.reason,
+    'RUNTIME_CHANGED',
+  )
+  await store.admit(await signed({ serviceClass: 2 }))
+  await submit(await body())
+  assert.deepEqual(await tick(), {
+    state: 'BLOCKED',
+    reason: 'DISPATCH_PAUSED',
+  })
+  await owner.query(
+    'UPDATE publisher.admission_counters SET dispatch_paused=false WHERE context_id=$1',
+    [ctx],
+  )
+  await submit(await body())
+  const normalRpc = network.rpc
+  network.rpc = (method, params) =>
+    method === 'eth_getTransactionCount' && params[1] === 'pending'
+      ? Promise.resolve('0x1')
+      : normalRpc(method, params)
+  assert.deepEqual(await tick(), {
+    state: 'BLOCKED',
+    reason: 'NONCE_RECONCILIATION_REQUIRED',
+  })
+  network.rpc = normalRpc
+  await submit(await body())
+  network.checkDeployment = async () => {
+    throw new Error('DEPLOYMENT_MISMATCH')
+  }
+  assert.deepEqual(await tick(), {
+    state: 'BLOCKED',
+    reason: 'DEPLOYMENT_MISMATCH',
+  })
+  network.checkDeployment = async () => {}
+  assert.equal(
+    (
+      await pool.query(
+        'SELECT count(*) AS n FROM publisher.nonce_families WHERE signer_account_id=$1',
+        [account],
+      )
+    ).rows[0].n,
+    '0',
+  )
+  await assert.rejects(
+    pool.query('UPDATE publisher.scheduler_flushes SET result=$2 WHERE id=$1', [
+      empty.operationId,
+      { state: 'BLOCKED', reason: 'FEE_CAP' },
+    ]),
+    /INVALID_FLUSH_COMPLETION/,
+  )
+  const selected = await body(),
+    prepareKey = randomUUID(),
+    op = await submit(selected, prepareKey)
+  const { coldPredictor } = await import(
+    '../../../packages/scheduler/dist/index.js'
+  )
+  network.adaptive = {
+    observer: { sample: async () => coldPredictor() },
+    globalCap: 1000,
+  }
+  network.fairWeights = {}
+  // Inject a failure on the final receipt write in this disposable database.
+  // The reservation, scheduler credit, nonce and receipt must roll back together.
+  await owner.query(`ALTER TABLE publisher.scheduler_flushes ADD CONSTRAINT test_refuse_prepared
+    CHECK (result->>'state' <> 'PREPARED') NOT VALID`)
+  try {
+    await assert.rejects(tick(), { code: '23514' })
+    const {
+      rows: [rolledBack],
+    } = await pool.query(
+      `SELECT a.next_nonce,b.reserved_wei,
+      (SELECT count(*)::int FROM publisher.nonce_families WHERE id=$2) AS families,
+      (SELECT state FROM publisher.queue_items WHERE context_id=$3 LIMIT 1) AS queue_state
+      FROM publisher.signer_accounts a JOIN publisher.sender_budgets b ON b.account_id=a.id WHERE a.id=$1 AND b.context_id=$3`,
+      [account, op.operationId, ctx],
+    )
+    assert.deepEqual(rolledBack, {
+      next_nonce: '0',
+      reserved_wei: '0',
+      families: 0,
+      queue_state: 'QUEUED',
+    })
+    assert.equal((await submit(selected, prepareKey)).status, 'PENDING')
+  } finally {
+    await owner.query(
+      'ALTER TABLE publisher.scheduler_flushes DROP CONSTRAINT test_refuse_prepared',
+    )
+  }
+  assert.deepEqual(await tick(), {
+    state: 'PREPARED',
+    familyId: op.operationId,
+  })
+  const receipt = await submit(selected, prepareKey)
+  assert.deepEqual(receipt.result, {
+    state: 'PREPARED',
+    familyId: op.operationId,
+  })
+  const {
+    rows: [snapshot],
+  } = await pool.query(
+    `SELECT a.next_nonce,b.reserved_wei,t.state,t.tx_hash,s.decision
+    FROM publisher.nonce_families f JOIN publisher.batches s ON s.id=f.batch_id JOIN publisher.signer_accounts a ON a.id=f.signer_account_id
+    JOIN publisher.sender_budgets b ON b.context_id=f.context_id AND b.account_id=a.id JOIN publisher.tx_attempts t ON t.family_id=f.id WHERE f.id=$1`,
+    [op.operationId],
+  )
+  assert.equal(snapshot.next_nonce, '1')
+  assert(BigInt(snapshot.reserved_wei) > 0n)
+  assert.equal(snapshot.state, 'PREPARED')
+  assert.equal(snapshot.tx_hash, null)
+  assert.equal(snapshot.decision.prediction.input.flush, true)
+  assert.equal(snapshot.decision.prediction.decision.reason, 'OPERATOR_FLUSH')
+})

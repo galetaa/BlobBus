@@ -1,4 +1,7 @@
 import {
+  flushOperation,
+  flushRequest,
+  runtimeView,
   activePolicyView,
   policyHistoryPage,
   policyOperation,
@@ -8,6 +11,10 @@ import {
 import { readJson, serviceOrigin } from './transport.js'
 import { z } from 'zod'
 
+const flushOperationWithRequest = z.discriminatedUnion('status', [
+  flushOperation.options[0].strip(),
+  flushOperation.options[1].strip(),
+])
 export class PolicyServiceFailure extends Error {
   constructor(
     readonly status: number,
@@ -82,6 +89,7 @@ export class PublisherPolicyClient {
             'POLICY_IMMUTABLE',
             'IDEMPOTENCY_KEY_REUSED',
             'POLICY_INVALID',
+            'FLUSH_PENDING',
             'INVALID_REQUEST',
             'POLICY_NOT_FOUND',
             'OPERATION_NOT_FOUND',
@@ -139,6 +147,37 @@ export class PublisherPolicyClient {
     if (v.appId !== this.appId || v.version !== version)
       throw new PolicyServiceFailure(503, 'POLICY_SERVICE_UNAVAILABLE')
     return v
+  }
+  async runtime(session: string) {
+    const r = await this.request(
+      session,
+      'runtime?appId=' + this.appId,
+      runtimeView,
+    )
+    if (r.appId !== this.appId)
+      throw new PolicyServiceFailure(503, 'POLICY_SERVICE_UNAVAILABLE')
+    return r
+  }
+  flushScheduler(
+    session: string,
+    body: z.infer<typeof flushRequest>,
+    key: string,
+  ) {
+    return this.request(
+      session,
+      'scheduler/flush',
+      flushOperationWithRequest,
+      'POST',
+      flushRequest.parse(body),
+      z.uuid().parse(key),
+    )
+  }
+  flushStatus(session: string, id: string) {
+    return this.request(
+      session,
+      'operations/' + z.uuid().parse(id),
+      flushOperation,
+    )
   }
   operation(session: string, id: string) {
     return this.request(

@@ -1,0 +1,35 @@
+{
+  "firstScanBlock": "11",
+  "scanner": {
+    "last_number": "42",
+    "finalized_number": "42"
+  },
+  "projection": {
+    "finalized_sequence": "1",
+    "tip": "1364a4b99a124d6d5f97c943b1c942e0689e9c631d8d31d65868924387a7314f"
+  },
+  "source": "independent-el-cl",
+  "genesis": "0x9239cf7a036288180af4880fea25bda9f41bca28d091c01f465a554839101124",
+  "tx_hash": "32e3c5f1281961705491f247793cf788e14e7ae8d40aea9f08926df2c89297cd",
+  "transport": "BLOB",
+  "number": "14",
+  "block_hash": "0d178c5843f6aa4b69b3c1b43b0143971e39855b7a019b3e2fc9431c12992eae",
+  "finalized": true,
+  "availability": "AVAILABLE",
+  "structure_status": "VALID",
+  "batch_hash": "c3152fe21f96be650dd93ef10cd4a94552cb0b564a414ae1298a7f55658c0805",
+  "blob_bytes": 131072,
+  "verification_evidence": {
+    "slot": "14",
+    "proof": "0xa640ab22fdbcef5210e62d6acbb0d20a0ed0d8383ff1f2028236d01f35e2214a4f45c3dca6d19274113ad411cf1071ac",
+    "txHash": "0x32e3c5f1281961705491f247793cf788e14e7ae8d40aea9f08926df2c89297cd",
+    "blockHash": "0x0d178c5843f6aa4b69b3c1b43b0143971e39855b7a019b3e2fc9431c12992eae",
+    "commitment": "0x839ac857a74afc56b2677606b4dfbb86776540dc5da6570bcbc8b7819ff6c577e59b6ebc8ad16dea6b0b0457d43be6b5",
+    "versionedHash": "0x01fec19260689bdcf2542e11f46416c44ac5472360f6e1ab20d715a839d4a33e",
+    "blockBlobIndex": "0"
+  },
+  "event_id": "1364a4b99a124d6d5f97c943b1c942e0689e9c631d8d31d65868924387a7314f",
+  "sequence": "1",
+  "verification": "VALID",
+  "record_index": 0
+}

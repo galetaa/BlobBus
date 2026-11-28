@@ -92,6 +92,13 @@ test('Recover canonical verified occurrences from an empty independent reader da
           [contextId],
         )
       ).rows[0]
+      const projection = (
+        await db.query(
+          "SELECT finalized_sequence,encode(finalized_tip,'hex') AS tip FROM reader.lane_projections",
+        )
+      ).rows[0]
+      assert.equal(projection?.finalized_sequence, '1')
+      assert.equal(projection?.tip, r.event_id)
       const { id: localId, ...evidence } = r
       assert(localId)
       writeFileSync(
@@ -100,6 +107,7 @@ test('Recover canonical verified occurrences from an empty independent reader da
           {
             firstScanBlock: JSON.parse(readFileSync(deployment)).firstScanBlock,
             scanner: s,
+            projection,
             source: 'independent-el-cl',
             genesis: JSON.parse(readFileSync(deployment)).genesisHash,
             ...evidence,

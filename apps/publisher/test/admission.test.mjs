@@ -769,6 +769,49 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
   )
   assert.equal((await store.admit(first)).admissionState, 'SETTLED')
   assert.deepEqual(await discoverQueue(pool, ctx, new Date()), [ids[1]])
+  // A finalized status-zero receipt charges gas, retains the admission slot and releases its selection.
+  const retryPlan = await inputs([ids[1]])
+  retryPlan.nonces = { latest: 1n, pending: 1n }
+  const revertedFamily = await sender.prepare(lease, retryPlan)
+  const revertedHash = await sender.sign(lease, revertedFamily, (d) =>
+    payer.sign({ hash: d }),
+  )
+  const revertedAttempt = (
+    await pool.query(
+      'SELECT id FROM publisher.tx_attempts WHERE family_id=$1',
+      [revertedFamily],
+    )
+  ).rows[0].id
+  await broadcast(
+    pool,
+    ctx,
+    lease,
+    revertedAttempt,
+    'test-el',
+    async () => revertedHash,
+  )
+  const revertedReceipt = {
+    ...received,
+    status: '0x0',
+    transactionHash: revertedHash,
+    blockHash: branch,
+    blobGasUsed: undefined,
+    blobGasPrice: undefined,
+  }
+  const revertRpc = async (method, params) => {
+    if (method === 'eth_getTransactionReceipt') return revertedReceipt
+    if (method === 'eth_getTransactionCount') return '0x2'
+    if (method === 'eth_getBlockByNumber')
+      return { number: '0x9', hash: branch, transactions: [revertedHash] }
+    return rpc(method, params)
+  }
+  assert.equal(
+    (await reconcileFamily(pool, ctx, lease, revertedFamily, revertRpc)).state,
+    'FINAL_REVERT',
+  )
+  assert.equal((await store.admit(second)).admissionState, 'QUEUED')
+  assert.equal((await sender.funds(account)).finalizedDebits, 173072n + 42000n)
+  assert.equal((await sender.funds(account)).activeUpperReservations, 0n)
   const badNonce = await inputs([ids[1]])
   badNonce.nonces = { pending: 3n, latest: 3n }
   await assert.rejects(

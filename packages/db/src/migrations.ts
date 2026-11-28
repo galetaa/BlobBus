@@ -18,6 +18,7 @@ const versions = {
     'common/004_validation.sql',
     'reader/005_validation_grants.sql',
     'reader/006_scan.sql',
+    'reader/007_prefixes.sql',
   ],
   control: [
     'common/001_types.sql',

@@ -32,12 +32,8 @@ function endpoint(path: string) {
     throw new Error('INVALID_RPC_URL')
   return url.toString()
 }
-async function beaconJson(url: string, path: string) {
-  const response = await fetch(url.replace(/\/$/, '') + path, {
-    redirect: 'error',
-    signal: AbortSignal.timeout(10000),
-  })
-  if (!response.ok || !response.body) throw new Error('CONSENSUS_UNAVAILABLE')
+async function boundedBody(response: Response) {
+  if (!response.body) throw new Error('SOURCE_RESPONSE_EMPTY')
   const reader = response.body.getReader(),
     chunks: Uint8Array[] = []
   let total = 0
@@ -48,14 +44,22 @@ async function beaconJson(url: string, path: string) {
       total += value.length
       if (total > 16 * 1024 * 1024) {
         await reader.cancel()
-        throw new Error('CONSENSUS_RESPONSE_TOO_LARGE')
+        throw new Error('SOURCE_RESPONSE_TOO_LARGE')
       }
       chunks.push(value)
     }
   } finally {
     reader.releaseLock()
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown
+  return Buffer.concat(chunks)
+}
+async function beaconJson(url: string, path: string) {
+  const response = await fetch(url.replace(/\/$/, '') + path, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000),
+  })
+  if (!response.ok || !response.body) throw new Error('CONSENSUS_UNAVAILABLE')
+  return JSON.parse((await boundedBody(response)).toString('utf8')) as unknown
 }
 async function consensusBlock(url: string) {
   // Beacon blocks contain large transaction hex strings. Only selected payload header fields enter the gate.
@@ -94,6 +98,14 @@ export function qualifiedSources(
     retryCount: 0,
     timeout: 10000,
     fetchOptions: { redirect: 'error' },
+    async fetchFn(input, options) {
+      const response = await fetch(input, options)
+      const bytes = await boundedBody(response)
+      return new Response(bytes, {
+        status: response.status,
+        headers: response.headers,
+      })
+    },
   })({})
   const rpc: CallRpc = (method, params) => transport.request({ method, params })
   const beacon = endpoint(env('BB_CL_URL_FILE'))

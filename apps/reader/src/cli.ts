@@ -5,6 +5,7 @@ import { readApplication, readBounded } from '@blobbus/config/files'
 import { qualifiedSources } from '@blobbus/chain'
 import { migrateStore, verifyStore } from '@blobbus/db/migrations'
 import { HeaderScanner, provisionReader } from './scanner.js'
+import { projectNext } from './projections.js'
 import { verifyNext } from './verifier-store.js'
 
 function env(name: string) {
@@ -83,7 +84,8 @@ async function run() {
             source.beacon,
             source.sourceId,
           )
-          console.log(JSON.stringify({ scan, retrieval }))
+          const projection = await projectNext(pool, ctx)
+          console.log(JSON.stringify({ scan, retrieval, projection }))
         } catch (error) {
           if (action !== 'worker') throw error
           console.error(

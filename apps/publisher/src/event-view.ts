@@ -30,7 +30,7 @@ export function eventRoutes(
           `SELECT e.sequence,e.previous_event_id,e.schema_id,e.event_type,e.created_at_ms,e.service_class,e.payload_hash,e.first_seen_at,
         l.lane_id,l.producer,l.producer_epoch,l.stream_id,a.blocked_reason,v.verification,v.revision,v.checked_at,v.manifest_version,v.reason_codes,
         q.accepted_at,q.deadline_at,q.policy_version,q.state,
-        (SELECT c.id FROM publisher.conflict_evidence c WHERE c.context_id=e.context_id AND c.lane_pk=e.lane_pk AND (c.event_a=e.event_id OR c.event_b=e.event_id) ORDER BY detected_at,id LIMIT 1) conflict_id
+        (SELECT c.id FROM publisher.conflict_evidence c WHERE c.context_id=e.context_id AND c.lane_pk=e.lane_pk AND (a.blocked_reason='CONFLICT' OR c.event_a=e.event_id OR c.event_b=e.event_id) ORDER BY (c.event_a=e.event_id OR c.event_b=e.event_id) DESC,detected_at,id LIMIT 1) conflict_id
         FROM publisher.event_contents e JOIN publisher.lanes l ON e.lane_pk=l.id LEFT JOIN publisher.lane_admission_state a ON a.lane_pk=l.id
         LEFT JOIN publisher.event_validation v ON v.context_id=e.context_id AND v.event_id=e.event_id
         LEFT JOIN publisher.queue_items q ON q.context_id=e.context_id AND q.event_id=e.event_id
@@ -125,7 +125,10 @@ export function eventRoutes(
           firstSeenAt: e.first_seen_at.toISOString(),
           updatedAt: (e.checked_at ?? e.first_seen_at).toISOString(),
           conflictId: e.conflict_id ?? undefined,
-          admissionState: e.state ?? undefined,
+          admissionState:
+            e.state && e.blocked_reason === 'CONFLICT'
+              ? 'BLOCKED'
+              : (e.state ?? undefined),
           acceptedAt: e.accepted_at?.toISOString(),
           deadlineAt: e.deadline_at?.toISOString(),
           policyVersion: e.policy_version ?? undefined,

@@ -1,0 +1,18 @@
+# Независимый reader BB-1
+
+Reader хранит собственный scan cursor, блоки, Registry logs, jobs извлечения, проверенные bytes и физические occurrences. Логическая идентичность события сохраняется при повторной публикации. Ключ плательщика, API key producer и подключение к publisher DB сервису не требуются.
+
+Из корня выполните `pnpm install --frozen-lockfile` и `pnpm build`. Для запуска подготовьте файлы `BB_APP_MANIFEST_FILE`, `BB_SCHEMA_DIR` и `BB_DEPLOYMENT_MANIFEST_FILE` с доверенными `BB_APP_MANIFEST_SHA256` и `BB_DEPLOYMENT_MANIFEST_SHA256`. `BB_EL_URL_FILE` и `BB_CL_URL_FILE` указывают на закрытые файлы endpoint. В `BB_RPC_SOURCE_ID` задайте публичную метку источника.
+
+1. Примените [bootstrap PostgreSQL](../../infra/postgres/bootstrap.sql) в выделенной БД. Для первоначальной миграции укажите `BB_MIGRATION_DB_URL_FILE` и выполните `node apps/reader/dist/cli.js provision`.
+2. Передайте выданный contextId как `BB_READER_CONTEXT_ID`. В `BB_READER_DB_URL_FILE` укажите файл URL подключения с runtime-группой `bb_reader`.
+3. Выполните `node apps/reader/dist/cli.js tick` либо запустите непрерывный `worker`. Один tick индексирует до 32 блоков, уменьшает диапазон при отказе провайдера и обрабатывает одну задачу извлечения. Курсор и новые jobs фиксируются одной транзакцией.
+4. При смене нефинальной ветви reader сохраняет старые блоки и occurrences, возвращается к общему предку и сканирует новую ветвь. Расхождение с сохранённым finalized anchor останавливает scanner.
+
+При прямом вызове Registry reader сверяет log с receipt, повторно читает транзакцию, проверяет calldata либо извлекает полный sidecar из Lighthouse. Для blob он рассчитывает индекс внутри блока, сверяет versioned hash, commitment, proof, frame и ABI. Затем проверяет подпись, полномочия и схему каждой записи. Состояния availability, structure и верификации записи хранятся отдельно. Checkpoint logs сохраняются в очереди для отдельного обработчика.
+
+`pnpm --filter @blobbus/reader test:integration` проверяет реальные транзакции PostgreSQL на управляемой последовательности RPC-ответов. Для прогона через EL/CL после сквозной квалификации publisher выполните `bash packages/db/test/postgres.sh ../../apps/reader/test/qualify.mjs` в той же оболочке до остановки enclave. Будет создан отдельный чистый кластер PostgreSQL. Результат сохраняется в `BB_DEVNET_DIR/reader-recovery.json`.
+
+При изменении canonicality, финальности, verification или состава occurrences reader помечает затронутую lane для пересчёта. Очередной tick вычисляет observed и finalized prefix отдельно по доступным событиям с совпадающими sequence и previousEventId. В тесте с порядком поступления 3, 1, 2 finalized cursor остался на 1 до появления канонической финальной версии позиции 2, затем достиг 3. Второе появление того же eventId сохраняет отдельную occurrence.
+
+В независимом прогоне пустой reader восстановил событие из блока 14, включая полный blob, и вычислил finalized prefix 1. Метка источника, hash блока, digest, слот, commitment и KZG proof записаны в [результате восстановления](../../infra/evidence/reader-recovery-electra.json).

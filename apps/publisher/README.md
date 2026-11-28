@@ -35,3 +35,22 @@ node apps/publisher/dist/cli.js serve
 ## Интеграционная проверка
 
 `pnpm test:integration` запускается обычным пользователем с установленными PostgreSQL server tools, `pg_config` и `psql`. Runner создаёт и удаляет собственный кластер в приватном временном каталоге. Каждая группа тестов подключается по Unix socket и проверяет права реальными логинами. HTTP-тест открывает порт loopback. Запуск не требует работающего пользовательского кластера, ключа Ethereum или обращения к hosted DB.
+
+## Отправка в Registry
+
+После миграций и `provision` владелец настраивает выделенный EOA командой `node apps/publisher/dist/cli.js provision-sender`. Она принимает идентификатор контекста `BB_CONTEXT_ID`, lowercase адрес `BB_PAYER_ADDRESS`, сверенный с журналом начальный `BB_INITIAL_NONCE` и лимит `BB_TOTAL_BUDGET_WEI` в decimal strings. Повтор сверяет исходную конфигурацию. Возвращённый `accountId` передайте как `BB_SIGNER_ACCOUNT_ID`.
+
+Для `dispatch-tick` и непрерывного `dispatch-worker` требуются те же application manifest, schemas, admission policy и publisher DB URL, что и для intake, а также следующие параметры.
+
+| Параметр | Назначение |
+| --- | --- |
+| `BB_DEPLOYMENT_MANIFEST_FILE`, `BB_DEPLOYMENT_MANIFEST_SHA256` | Фактический deployment и доверенный digest. Worker сверяет genesis, Registry bytecode, блок deployment и цепочку из CL. |
+| `BB_EL_URL_FILE`, `BB_CL_URL_FILE`, `BB_RPC_SOURCE_ID` | Файлы endpoint и публичная метка источника для наблюдений. Для локальной квалификации используется HTTP loopback. |
+| `BB_PAYER_KEY_FILE` | Закрытый файл ключа выделенного плательщика. |
+| `BB_DISPATCH_FEES_FILE` | JSON с decimal strings для maxFeePerGas, maxPriorityFeePerGas, maxFeePerBlobGas, maxGasLimit и gasMarginBps. Значение 12000 означает 120% результата estimateGas. |
+
+Один tick резервирует batch, подписывает ранее сохранённый intent, отправляет сохранённые bytes или проверяет receipt. После потери RPC-ответа повторный запуск читает журнал PostgreSQL. Для ручной замены комиссии используйте `replace-fees` с `BB_FAMILY_ID`, новыми caps в файле fees и общим верхним лимитом этой транзакции `BB_REPLACEMENT_MAX_WEI`. Worker проверяет наличие pending transaction. Старшая generation сохраняет gasLimit, nonce, адрес, calldata, blob и набор событий.
+
+Для воспроизведения BB-025/026 разверните свежую локальную сеть по [инструкции Registry](../../contracts/README.md). После проверки deployment оставьте enclave работающим и выполните `bash apps/publisher/test/qualify-dispatch.sh`. Runner использует собственный PostgreSQL, локальный producer и обычные SDK, Fastify и dispatch CLI. Proxy передаёт signed transaction Geth и рвёт соединение до передачи первого успешного ответа. Каждый следующий tick стартует в новом процессе. Журнал находится рядом с приватным deployment в `BB_DEVNET_DIR`. Там же сохраняется `publisher-dispatch.json` с подтверждённым исходом и денежными проводками.
+
+Проверенный сквозной результат содержит один nonce, один потерянный RPC-ответ, finalized receipt и одно списание фактического расхода. Резерв 289842000000000 wei удерживался до финальности, затем ledger зафиксировал расход 30176136016358 wei. Строки RESERVE, RELEASE и ACTUAL доступны в [журнале прогона](../../infra/evidence/publisher-dispatch-electra.json).

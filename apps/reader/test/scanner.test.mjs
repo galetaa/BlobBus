@@ -57,7 +57,8 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
   let tip = 2,
     finalHeight = 0,
     wideFailures = 0,
-    breakReceipt = true
+    breakReceipt = true,
+    switchEmptyRange = false
   const txs = new Map()
   function publish(height, txHash, records) {
     const bytes = bytesToHex(reencodeDecodedBatch({ ...context, records }))
@@ -121,6 +122,11 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
         wideFailures++
         throw Error('range limit')
       }
+      if (switchEmptyRange) {
+        switchEmptyRange = false
+        blocks[from] = hash(33)
+        return []
+      }
       return [...txs.values()]
         .map((x) => x.log)
         .filter(
@@ -165,7 +171,12 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
     null,
   )
   assert.equal(
-    (await db.query('SELECT count(*) AS n FROM reader.publications')).rows[0].n,
+    (
+      await db.query(
+        'SELECT count(*) AS n FROM reader.publications WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0].n,
     '0',
   )
   breakReceipt = false
@@ -176,12 +187,21 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
   assert.equal((await verify()).state, 'VALID')
   assert.equal((await verify()).state, 'IDLE')
   assert.equal(
-    (await db.query('SELECT count(*) n FROM reader.event_contents')).rows[0].n,
+    (
+      await db.query(
+        'SELECT count(*) n FROM reader.event_contents WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0].n,
     '1',
   )
   assert.equal(
-    (await db.query('SELECT count(*) n FROM reader.event_occurrences')).rows[0]
-      .n,
+    (
+      await db.query(
+        'SELECT count(*) n FROM reader.event_occurrences WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0].n,
     '2',
   )
   blocks[2] = hash(22)
@@ -194,21 +214,27 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
   await scan.scan(2)
   assert.equal((await verify()).state, 'PARTIALLY_VALID')
   const histories = await db.query(
-    'SELECT b.canonical,count(*) n FROM reader.event_occurrences o JOIN reader.publications p ON p.id=o.publication_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash GROUP BY b.canonical ORDER BY b.canonical',
+    'SELECT b.canonical,count(*) n FROM reader.event_occurrences o JOIN reader.publications p ON p.id=o.publication_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash WHERE p.context_id=$1 GROUP BY b.canonical ORDER BY b.canonical',
+    [ctx],
   )
   assert.deepEqual(histories.rows, [
     { canonical: false, n: '1' },
     { canonical: true, n: '4' },
   ])
   assert.equal(
-    (await db.query('SELECT count(*) n FROM reader.conflict_evidence')).rows[0]
-      .n,
+    (
+      await db.query(
+        'SELECT count(*) n FROM reader.conflict_evidence WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0].n,
     '1',
   )
   assert.equal(
     (
       await db.query(
-        "SELECT count(*) n FROM reader.event_validation WHERE verification='CONFLICT'",
+        "SELECT count(*) n FROM reader.event_validation WHERE context_id=$1 AND verification='CONFLICT'",
+        [ctx],
       )
     ).rows[0].n,
     '2',
@@ -224,12 +250,31 @@ test('Range retry commits logs with cursor, preserves orphaned evidence, retains
     ).rows[0].finalized_number,
     '2',
   )
+  // The range initially has no matching logs. Its tip changes during eth_getLogs.
+  // The cursor must stay before the range until its replacement has been scanned.
+  blocks[3] = hash(3)
+  tip = 3
+  switchEmptyRange = true
+  await assert.rejects(scan.scan(1), /HEAD_CHANGED/)
+  assert.equal(
+    (
+      await db.query(
+        'SELECT last_number FROM reader.scan_cursors WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0].last_number,
+    '2',
+  )
   blocks[2] = hash(23)
   assert.equal((await scan.scan()).state, 'HALT')
   assert.equal((await scan.scan()).state, 'HALT')
   assert.equal(
-    (await db.query('SELECT count(*) n FROM reader.event_occurrences')).rows[0]
-      .n,
+    (
+      await db.query(
+        'SELECT count(*) n FROM reader.event_occurrences WHERE context_id=$1',
+        [ctx],
+      )
+    ).rows[0].n,
     '5',
   )
 })

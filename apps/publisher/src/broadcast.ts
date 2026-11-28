@@ -33,7 +33,9 @@ export async function broadcast(
       rows: [a],
     } = await c.query(
       `SELECT t.* FROM publisher.tx_attempts t JOIN publisher.nonce_families f ON f.id=t.family_id
-      WHERE t.id=$1 AND f.context_id=$2 AND f.signer_account_id=$3 AND f.resolution='OPEN' AND t.state=$4 FOR UPDATE OF t`,
+      WHERE t.id=$1 AND f.context_id=$2 AND f.signer_account_id=$3 AND f.resolution='OPEN' AND t.state=$4
+      AND NOT EXISTS(SELECT FROM publisher.nonce_families lower WHERE lower.signer_account_id=f.signer_account_id AND lower.account_nonce<f.account_nonce AND lower.resolution='OPEN')
+      FOR UPDATE OF t`,
       [attemptId, contextId, lease.accountId, expectedState],
     )
     if (

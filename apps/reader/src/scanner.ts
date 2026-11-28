@@ -269,9 +269,12 @@ export class HeaderScanner {
     const headers: z.output<typeof header>[] = []
     const upto = from + BigInt(maxBlocks) - 1n
     let end = latest.number < upto ? latest.number : upto
+    let rangeHash: string | undefined
     let logs: RegistryLog[] = []
     if (end >= from) {
       for (;;) {
+        rangeHash = (await this.block(end))?.hash
+        if (!rangeHash) throw new Error('HEAD_UNAVAILABLE')
         try {
           logs = z
             .array(logSchema)
@@ -331,7 +334,11 @@ export class HeaderScanner {
       (s.finalized_number === null || advance > BigInt(s.finalized_number))
         ? await this.block(advance)
         : null
-    if (tip && (await this.block(tip.number))?.hash !== tip.hash)
+    if (
+      tip &&
+      (tip.hash !== rangeHash ||
+        (await this.block(tip.number))?.hash !== tip.hash)
+    )
       throw new Error('HEAD_CHANGED')
     if (!tip && !anchor) return { state: 'IDLE' }
     return inTransaction(this.db, async (c) => {

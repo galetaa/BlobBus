@@ -50,9 +50,9 @@ async function receipt(
     rows: [q],
   } = await c.query(
     `SELECT q.accepted_at,q.deadline_at,q.policy_version,q.state,
-       (SELECT id FROM publisher.conflict_evidence c WHERE c.lane_pk=q.lane_pk AND q.state='BLOCKED'
+       (SELECT id FROM publisher.conflict_evidence c WHERE c.lane_pk=q.lane_pk AND a.blocked_reason='CONFLICT'
         ORDER BY c.detected_at,c.id LIMIT 1) AS conflict_id
-       FROM publisher.queue_items q WHERE q.context_id=$1 AND q.event_id=$2`,
+       FROM publisher.queue_items q JOIN publisher.lane_admission_state a USING(lane_pk) WHERE q.context_id=$1 AND q.event_id=$2`,
     [ctx, blob(a.id)],
   )
   if (q)
@@ -64,7 +64,7 @@ async function receipt(
       acceptedAt: q.accepted_at.toISOString(),
       deadlineAt: q.deadline_at.toISOString(),
       policyVersion: q.policy_version,
-      admissionState: q.state,
+      admissionState: q.conflict_id ? 'BLOCKED' : q.state,
       ...(q.conflict_id ? { conflictId: q.conflict_id } : {}),
       statusUrl: '/v1/events/' + a.id,
     }

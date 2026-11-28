@@ -1,0 +1,64 @@
+{
+  "chainId": "4311928",
+  "genesis": "0x9239cf7a036288180af4880fea25bda9f41bca28d091c01f465a554839101124",
+  "registry": "0xeAF7Bab733863aC9D697F0E1AED0A16083776DF1",
+  "applicationDigest": "8d6b792ffe4f293b0d52a9bf1b51badf674f1f8fef9ce9350ccdb9ae9d9f6a17",
+  "eventId": "0x1364a4b99a124d6d5f97c943b1c942e0689e9c631d8d31d65868924387a7314f",
+  "batchHash": "0xc3152fe21f96be650dd93ef10cd4a94552cb0b564a414ae1298a7f55658c0805",
+  "byteLength": 928,
+  "transport": "BLOB",
+  "txHash": "0x32e3c5f1281961705491f247793cf788e14e7ae8d40aea9f08926df2c89297cd",
+  "accountNonce": "1",
+  "networkBytesSha256": "953e411459063a9563cb2ab44d4684dac3b2f93957cf2af92f70be249b08c5ea",
+  "blockNumber": "14",
+  "blockHash": "0x0d178c5843f6aa4b69b3c1b43b0143971e39855b7a019b3e2fc9431c12992eae",
+  "queueState": "SETTLED",
+  "finality": "FINALIZED",
+  "gasUsed": "26118",
+  "gasPrice": "1155376977",
+  "blobGasUsed": "131072",
+  "blobGasPrice": "1",
+  "actualWei": "30176136016358",
+  "observations": [
+    {
+      "source_id": "qualified-electra",
+      "outcome": "UNKNOWN"
+    }
+  ],
+  "ledger": [
+    {
+      "kind": "RESERVE",
+      "amount_wei": "289842000000000"
+    },
+    {
+      "kind": "RELEASE",
+      "amount_wei": "289842000000000"
+    },
+    {
+      "kind": "ACTUAL",
+      "amount_wei": "30176136016358"
+    }
+  ],
+  "trace": [
+    {
+      "state": "PREPARED",
+      "at": "2026-11-28T05:43:21.498Z"
+    },
+    {
+      "state": "SIGNED",
+      "at": "2026-11-28T05:43:25.133Z"
+    },
+    {
+      "state": "UNKNOWN",
+      "at": "2026-11-28T05:43:26.622Z"
+    },
+    {
+      "state": "SUBMITTED",
+      "at": "2026-11-28T05:43:28.102Z"
+    },
+    {
+      "state": "EMPTY",
+      "at": "2026-11-28T05:46:14.861Z"
+    }
+  ]
+}

@@ -28,6 +28,8 @@ const versions = {
     'publisher/016_sender_policy.sql',
     'publisher/017_runtime_commands.sql',
     'publisher/018_attempt_reconciles.sql',
+    'common/005_record_position.sql',
+    'publisher/020_intake_evidence.sql',
   ],
   reader: [
     'common/001_types.sql',
@@ -51,6 +53,7 @@ const versions = {
     'reader/019_dlq_snapshots.sql',
     'reader/020_delivery_replays.sql',
     'reader/021_replay_precondition.sql',
+    'common/005_record_position.sql',
   ],
   control: [
     'common/001_types.sql',

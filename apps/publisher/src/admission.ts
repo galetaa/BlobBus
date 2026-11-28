@@ -1,4 +1,3 @@
-import { recordPosition } from '@blobbus/db/positions'
 import type { Pool, PoolClient } from 'pg'
 import { keccak256 } from 'viem'
 import { encodedBatchSize, type Bytes32 } from '@blobbus/protocol'
@@ -69,77 +68,7 @@ async function duplicateReceipt(
     }
 }
 
-async function saveContent(
-  c: PoolClient,
-  ctx: string,
-  lane: string,
-  a: Authentic,
-) {
-  const e = a.e
-  const args = [
-    ctx,
-    blob(a.id),
-    lane,
-    e.sequence,
-    blob(e.previousEventId),
-    blob(e.schemaId),
-    e.eventType,
-    e.createdAtMs,
-    e.serviceClass,
-    blob(keccak256(e.payload)),
-    blob(e.payload),
-  ]
-  const sigArgs = [
-    ctx,
-    blob(a.id),
-    blob(keccak256(e.signature)),
-    blob(e.signature),
-  ]
-  const {
-    rows: [inserted],
-  } = await c.query(
-    `WITH content AS (
-       INSERT INTO publisher.event_contents(context_id,event_id,lane_pk,sequence,previous_event_id,schema_id,event_type,created_at_ms,service_class,payload_hash,payload)
-       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT DO NOTHING RETURNING 1
-     ), signature AS (
-       INSERT INTO publisher.event_signatures(context_id,event_id,signature_hash,signature,crypto_result,verifier_version,source_ref)
-       VALUES($1,$2,$12,$13,'VALID','BB-1','intake') ON CONFLICT DO NOTHING RETURNING 1
-     ) SELECT EXISTS(SELECT FROM content) AS content, EXISTS(SELECT FROM signature) AS signature`,
-    [...args, sigArgs[2], sigArgs[3]],
-  )
-  // A successful INSERT already stored the supplied bytes. On collision compare the
-  // complete immutable row in a fresh statement snapshot before accepting a retry.
-  if (!inserted.content) {
-    const same = await c.query(
-      `SELECT 1 FROM publisher.event_contents WHERE (context_id,event_id,lane_pk,sequence,previous_event_id,schema_id,event_type,created_at_ms,service_class,payload_hash,payload)
-       =($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
-      args,
-    )
-    if (!same.rowCount)
-      throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
-  }
-  if (!inserted.signature) {
-    const same = await c.query(
-      'SELECT 1 FROM publisher.event_signatures WHERE (context_id,event_id,signature_hash,signature)=($1,$2,$3,$4)',
-      sigArgs,
-    )
-    if (!same.rowCount)
-      throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
-  }
-  return Boolean(inserted.content)
-}
-
-// Inspect both neighbors. A successor may already exist as forensic GAP evidence.
-async function positions(
-  c: PoolClient,
-  ctx: string,
-  lane: string,
-  a: Authentic,
-) {
-  const seq = a.e.sequence,
-    id = blob(a.id)
-  if (!(await recordPosition(c, 'publisher', ctx, lane, seq, id, 'intake')))
-    return
+async function blockDisputedLane(c: PoolClient, lane: string, id: Buffer) {
   await c.query(
     "UPDATE publisher.lane_admission_state SET blocked_reason='CONFLICT',revision=revision+1 WHERE lane_pk=$1 AND blocked_reason IS NULL",
     [lane],
@@ -234,6 +163,13 @@ export class AdmissionStore {
           ['40001', '40P01'].includes(String(err.code))
         )
           continue
+        if (
+          err &&
+          typeof err === 'object' &&
+          'code' in err &&
+          err.code === 'BB001'
+        )
+          throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
         if (committing) {
           discard = true
           throw new IntakeError(503, 'DEPENDENCY_UNAVAILABLE', true)
@@ -266,66 +202,38 @@ export class AdmissionStore {
     )
       throw new IntakeError(503, 'DEPENDENCY_UNAVAILABLE', true)
     const { policy: p } = await this.activePolicy(c)
-    const laneArgs = [
-      blob(a.laneId),
-      ctx,
-      producer,
-      e.producerEpoch,
-      blob(e.streamId),
-    ]
-    // The context lock serializes creation. Existing lanes need only the locked
-    // counter and head, with the complete immutable tuple checked on every call.
-    const readLane = () =>
-      c.query(
-        `SELECT l.id,p.queued_count,h.blocked_reason,h.contiguous_known_sequence,h.contiguous_known_event_id
-       FROM publisher.lanes l JOIN publisher.lane_admission_state h ON h.lane_pk=l.id
-       JOIN publisher.producer_counters p ON p.context_id=l.context_id AND p.producer=l.producer
-       WHERE (l.lane_id,l.context_id,l.producer,l.producer_epoch,l.stream_id)=($1,$2,$3,$4,$5)
-       FOR UPDATE OF h,p`,
-        laneArgs,
-      )
-    let lane = (await readLane()).rows[0]
-    if (!lane) {
-      await c.query(
-        `WITH fresh AS (
-           INSERT INTO publisher.lanes(lane_id,context_id,producer,producer_epoch,stream_id)
-           VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING RETURNING id
-         ), counters AS (
-           INSERT INTO publisher.producer_counters(context_id,producer,urgency_tokens,refill_at)
-           VALUES($2,$3,$6,transaction_timestamp()) ON CONFLICT DO NOTHING
-         ) INSERT INTO publisher.lane_admission_state(lane_pk)
-           SELECT id FROM fresh UNION ALL SELECT id FROM publisher.lanes
-           WHERE (lane_id,context_id,producer,producer_epoch,stream_id)=($1,$2,$3,$4,$5)
-           ON CONFLICT DO NOTHING`,
-        [...laneArgs, p.producerBurst],
-      )
-      lane = (await readLane()).rows[0]
-      if (!lane)
-        throw new IntakeError(503, 'CONTENT_HASH_COLLISION_OR_CORRUPTION')
-    }
-    const newContent = await saveContent(c, ctx, lane.id, a)
-    await c.query(
-      `INSERT INTO publisher.event_validation(context_id,event_id,verification,reason_codes,schema_result,authorization_result,manifest_version)
-      VALUES($1,$2,$3,$4,$5,'AUTHORIZED',$6) ON CONFLICT DO NOTHING`,
+    const {
+      rows: [lane],
+    } = await c.query(
+      'SELECT * FROM publisher.retain_intake_evidence($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)',
       [
         ctx,
+        blob(a.laneId),
+        producer,
+        e.producerEpoch,
+        blob(e.streamId),
         blob(a.id),
-        a.schemaValid ? 'VALID' : 'INVALID',
-        a.schemaValid ? [] : [a.reason],
-        a.schemaValid
-          ? 'VALID'
-          : a.reason === 'INVALID_SCHEMA'
-            ? 'INVALID'
-            : 'UNCHECKED',
+        e.sequence,
+        blob(e.previousEventId),
+        blob(e.schemaId),
+        e.eventType,
+        e.createdAtMs,
+        e.serviceClass,
+        blob(keccak256(e.payload)),
+        blob(e.payload),
+        blob(keccak256(e.signature)),
+        blob(e.signature),
+        a.reason,
         this.manifest.manifestVersion,
+        p.producerBurst,
       ],
     )
-    if (!newContent) {
+    if (lane.existing_receipt) {
       const duplicate = await duplicateReceipt(c, ctx, a)
-      if (duplicate) return duplicate
+      if (!duplicate) throw new Error('Missing admission receipt')
+      return duplicate
     }
-    const conflict = await positions(c, ctx, lane.id, a)
-    if (conflict) return conflict
+    if (lane.position_disputed) return blockDisputedLane(c, lane.id, blob(a.id))
     if (lane.blocked_reason) return blockedLane(c, lane.id)
     if (!a.schemaValid)
       return new IntakeError(

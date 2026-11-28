@@ -29,6 +29,7 @@ import {
 } from '../../demo-producer/test/a2-fixture.mjs'
 const isArchive = process.env.BB_QUALIFY_SCENARIO === 'A8'
 const isJob = process.env.BB_QUALIFY_SCENARIO === 'JOB'
+const direct = process.env.BB_QUALIFY_SCENARIO === 'DIRECT'
 const expectedEvents = isJob ? 1 : 60
 const laneCount = isJob ? 1 : 6
 const tip = isJob ? '1' : '10'
@@ -315,7 +316,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
       'SELECT lower(hex(event_id)) event_id,lane_id,sequence,local_commit_id FROM inbox ORDER BY lane_id,sequence_sort',
     )
     .all()
-  const { rows: events } = await reader.query(
+  const { rows: occurrences } = await reader.query(
     `SELECT encode(e.event_id,'hex') event_id,'0x'||encode(l.lane_id,'hex') lane_id,e.sequence,d.id delivery_id,a.local_commit_id,
     p.transport,encode(p.tx_hash,'hex') tx_hash,encode(p.block_hash,'hex') block_hash,b.number block_number,o.record_index,
     pc.verification_evidence->>'commitment' commitment FROM reader.event_contents e JOIN reader.lanes l ON l.id=e.lane_pk
@@ -326,6 +327,24 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
       AND o.record_result='VALID' AND o.authentic_authorized ORDER BY l.lane_id,e.sequence`,
     [ctx, sub],
   )
+  const events = direct
+    ? occurrences.filter((e) => e.transport === 'BLOB')
+    : occurrences
+  if (direct) {
+    const receipt = JSON.parse(read(join(net, 'direct-receipt.json')))
+    const fallback = occurrences.filter((v) => v.transport === 'CALLDATA')
+    assert.equal(fallback.length, expectedEvents)
+    assert.equal(new Set(fallback.map((v) => v.event_id)).size, expectedEvents)
+    const byId = new Map(events.map((e) => [e.event_id, e]))
+    for (const event of fallback) {
+      assert.equal('0x' + event.tx_hash, receipt.txHash)
+      const published = byId.get(event.event_id)
+      assert(published)
+      assert(BigInt(event.block_number) < BigInt(published.block_number))
+      assert.equal(published.delivery_id, event.delivery_id)
+      assert.equal(published.local_commit_id, event.local_commit_id)
+    }
+  }
   assert.equal(events.length, expectedEvents)
   assert.deepEqual(
     JSON.parse(JSON.stringify(normalized)),
@@ -444,9 +463,14 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
   )
   assert.equal(
     publications.reduce((n, r) => n + Number(r.record_count), 0),
-    60,
+    direct ? 120 : 60,
   )
   for (const p of publications) {
+    if (direct && p.transport === 'CALLDATA') {
+      assert.equal(Number(p.record_count), 60)
+      assert.equal(p.blob_bytes, null)
+      continue
+    }
     assert.equal(p.transport, 'BLOB')
     assert.equal(p.blob_bytes, 131072)
     assert.match(p.proof.commitment, /^0x[0-9a-f]{96}$/)
@@ -475,6 +499,13 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     consumerProcessCount: processes,
     anchor,
     publications,
+    ...(direct
+      ? {
+          directOccurrences: occurrences.filter(
+            (e) => e.transport === 'CALLDATA',
+          ),
+        }
+      : {}),
     cursors,
     events,
   }
@@ -517,7 +548,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     return
   }
   writeFileSync(
-    join(net, 'consumer-a2.json'),
+    join(net, direct ? 'consumer-direct.json' : 'consumer-a2.json'),
     JSON.stringify(result, null, 2) + '\n',
   )
   if (process.env.BB_QUALIFY_SCENARIO === 'A3')

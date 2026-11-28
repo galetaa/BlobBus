@@ -1,3 +1,4 @@
+import { qualifyDirect } from './qualify-direct.mjs'
 import { formatApiKey } from '@blobbus/config/api-key'
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
@@ -43,7 +44,9 @@ import { ApiKeyAuth } from '../dist/auth.js'
 const run = promisify(execFile)
 const a3 = process.env.BB_QUALIFY_SCENARIO === 'A3'
 const checkpoints = process.env.BB_QUALIFY_SCENARIO === 'CHECKPOINTS'
-const a2 = checkpoints || a3 || process.env.BB_QUALIFY_SCENARIO === 'A2'
+const direct = process.env.BB_QUALIFY_SCENARIO === 'DIRECT'
+const a2 =
+  direct || checkpoints || a3 || process.env.BB_QUALIFY_SCENARIO === 'A2'
 const browserDraft = process.env.BB_QUALIFY_SCENARIO === 'JOB'
 const dir = process.env.BB_DEVNET_DIR
 const path = (name) => join(dir, name)
@@ -145,6 +148,18 @@ async function main() {
           cmd.serviceClass,
         ],
       )
+    if (direct)
+      for (const cmd of producers.values())
+        await owner.query(
+          "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,$4,$5) ON CONFLICT DO NOTHING",
+          [
+            identity.key,
+            Buffer.from(manifest.appId.slice(2), 'hex'),
+            Buffer.from(cmd.producer.slice(2), 'hex'),
+            cmd.producerEpoch,
+            cmd.serviceClass,
+          ],
+        )
     api = publisherServer(
       new AdmissionStore(pool, ctx, manifest, config),
       new ApiKeyAuth(auth),
@@ -317,6 +332,20 @@ async function main() {
         }),
       ),
     }
+    const finishDirect = direct
+      ? await qualifyDirect({
+          env,
+          payer: payer.address.toLowerCase(),
+          endpoint,
+          bearer: formatApiKey(
+            identity.key,
+            Buffer.from(identity.secret, 'hex'),
+          ),
+          write,
+          path,
+          ids,
+        })
+      : null
     const trace = existsSync(path('dispatch-trace.json'))
       ? read('dispatch-trace.json')
       : []
@@ -422,6 +451,7 @@ async function main() {
           console.log(
             'Verified 60 settled durable admissions and finalized Registry receipts',
           )
+          if (finishDirect) await finishDirect()
           break
         }
       } else if (f?.resolution === 'FINAL_SUCCESS') {

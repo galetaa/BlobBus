@@ -1,0 +1,14 @@
+{
+  "test": "T-NFR-003",
+  "scope": "publisher HTTP intake process with healthy retained PostgreSQL",
+  "fault": "SIGKILL after durable admission commit and before HTTP response",
+  "recoveryEntry": "apps/publisher/dist/cli.js serve",
+  "readyMs": 435.73508900000024,
+  "continuedMs": 483.8483390000001,
+  "limitMs": 60000,
+  "eventId": "0xab0d9ef2dfdba1464dd08c9aaa265587836ad098b41031df430ec57d1973ebdd",
+  "retryResult": "DUPLICATE",
+  "retainedAcceptedAt": "2026-11-28T23:39:34.827Z",
+  "retainedDeadlineAt": "2026-11-28T23:40:34.827Z",
+  "sourceCommit": "d769bc795add9ca5371bab61ec7ff29a3f7fa755"
+}

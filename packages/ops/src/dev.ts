@@ -238,6 +238,7 @@ async function launch(loaded: Loaded) {
         config.chain.mode === 'fixture'
           ? 'Локальный стенд · данные fixture'
           : 'Локальный стенд · Electra',
+      BB_BENCHMARK_RUN_DIR: join(runtime, 'benchmark-runs'),
       BB_JOB_ORIGIN: jobOrigin,
       BB_JOB_SERVICE_KEY_FILE: serviceFile,
       BB_CONTROL_DIGEST_KEY_FILE: receiptKey,

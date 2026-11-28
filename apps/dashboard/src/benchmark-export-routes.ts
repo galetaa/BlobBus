@@ -1,3 +1,4 @@
+import { reviewStatus } from './benchmark-reviews.js'
 import { createHash } from 'node:crypto'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import { z } from 'zod'
@@ -133,7 +134,7 @@ export function exportRoutes(
             ],
           )
         ).rows[0]
-        if (!row) throw new AuthError(404, 'OPERATION_NOT_FOUND')
+        if (!row) return reviewStatus(c, args, id, user, r.id)
         return view(row, r.id)
       }),
     )

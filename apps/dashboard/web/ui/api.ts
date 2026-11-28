@@ -71,6 +71,13 @@ export const receipt = z.object({
 })
 export const empty = z.unknown()
 const messages: Record<string, string> = {
+  BENCHMARK_REVIEW_FAILED:
+    'Сервер не смог проверить симуляцию. Повторите проверку после восстановления runner.',
+  BENCHMARK_REVIEW_INVALID: 'Сохранённая проверка не прошла сверку SHA-256.',
+  INVALID_BENCHMARK_PROFILE:
+    'Проверьте seed, профиль нагрузки и лимит бюджета. Для сетки обучения нужен обучающий seed.',
+  BENCHMARK_PROFILES_UNAVAILABLE:
+    'Каталог профилей недоступен. Проверьте установку benchmark-runner.',
   BENCHMARK_REPORT_INVALID:
     'Содержимое отчёта не прошло проверку. Обратитесь к владельцу установки.',
   BENCHMARK_REFERENCE_UNAVAILABLE:

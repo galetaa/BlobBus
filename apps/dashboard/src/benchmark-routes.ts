@@ -1,3 +1,4 @@
+import { reviewRoutes } from './benchmark-reviews.js'
 import {
   bundleViews,
   downloadBundle,
@@ -59,6 +60,7 @@ export function benchmarkRoutes(
     )
       throw new AuthError(403, 'SCOPE_DENIED')
   }
+  reviewRoutes(api, auth, token, args, authorize)
   exportRoutes(
     api,
     auth,

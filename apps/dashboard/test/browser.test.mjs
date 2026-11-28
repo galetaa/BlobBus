@@ -29,6 +29,7 @@ test(
   'Production Next.js interface on desktop and mobile creates an account, authenticates, edits, reads, deletes and publishes SQLite drafts',
   { timeout: 120000 },
   async (t) => {
+    process.env.BB_BENCHMARK_RUN_DIR = join(process.env.PGHOST, 'research-runs')
     const owner = new pg.Pool({ user: 'bb_test_migrator' }),
       control = new pg.Pool({ user: 'bb_test_control' })
     t.after(() => Promise.all([owner.end(), control.end()]))
@@ -169,6 +170,55 @@ test(
     await page
       .getByText('В этом стенде пока нет сохранённых прогонов.')
       .waitFor()
+    await page.getByText('Подготовить прогон', { exact: true }).click()
+    const checks = []
+    const capture = async (id, name) => {
+      if (!dir) return
+      const response = await page.request.get(
+        base + '/v1/control/benchmark-reviews/' + id,
+      )
+      assert.equal(response.status(), 200)
+      await writeFile(join(dir, name + '.json'), await response.body())
+    }
+    await page.route(listRoute, async (route) => {
+      if (route.request().method() !== 'POST') return route.continue()
+      const response = await route.fetch(),
+        body = await response.json()
+      checks.push([
+        route.request().headers()['idempotency-key'],
+        body.operationId,
+      ])
+      if (checks.length === 1) await route.abort('failed')
+      else await route.fulfill({ response })
+    })
+    await button('Проверить параметры').click()
+    await button('Повторить запрос проверки').waitFor()
+    await page.reload()
+    await page.getByText('Подготовить прогон', { exact: true }).click()
+    await button('Повторить запрос проверки').click()
+    await page.getByRole('heading', { name: 'Проверка пройдена' }).waitFor()
+    assert.ok(checks[0][1])
+    assert.deepEqual(checks[0], checks[1])
+    const outcome = page.getByRole('region', { name: 'Результат проверки' })
+    assert.match(await outcome.innerText(), /193.*17.*176/)
+    await capture(checks[1][1], 'preflight-allowed')
+    if (dir)
+      await outcome.screenshot({ path: join(dir, 'preflight-allowed.png') })
+    await page.getByLabel('Лимит бюджета, wei').fill('0')
+    await page
+      .getByText('Параметры изменились. Выполните проверку ещё раз.')
+      .waitFor()
+    assert.equal(await outcome.count(), 0)
+    await button('Проверить параметры').click()
+    await page
+      .getByRole('heading', { name: 'Запуск с этими параметрами невозможен' })
+      .waitFor()
+    assert.match(await outcome.innerText(), /Недостаточно бюджета/)
+    await capture(checks[2][1], 'preflight-budget')
+    if (dir)
+      await outcome.screenshot({ path: join(dir, 'preflight-budget.png') })
+    await page.unroute(listRoute)
+    await page.getByText('Подготовить прогон', { exact: true }).click()
     const importRoute = '**/bff/v1/benchmark-runs/reference-imports'
     const importAttempts = []
     await page.route(importRoute, async (route) => {

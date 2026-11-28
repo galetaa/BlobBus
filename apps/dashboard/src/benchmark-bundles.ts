@@ -1,3 +1,4 @@
+import { benchmarkWorker } from './benchmark-worker.js'
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstat, mkdir, readFile, rm, stat } from 'node:fs/promises'
@@ -233,63 +234,11 @@ async function processNext(c: PoolClient, args: Buffer[]) {
   return true
 }
 
-// A worker which loses its connection loses its stand lock. A replacement can
-// rebuild the same RUNNING operation from immutable inputs after restart.
 export function exportWorker(api: FastifyInstance, pool: Pool, args: Buffer[]) {
-  let active: Promise<void> | undefined,
-    closing = false,
-    timer: ReturnType<typeof setInterval>
-  const lock =
-    'benchmark-export/' + args.map((b) => b.toString('hex')).join('/')
-  async function drain() {
-    const c = await pool.connect()
-    let broken = false
-    const lost = () => {
-      broken = true
-    }
-    c.on('error', lost)
-    try {
-      const { rows } = await c.query(
-        'SELECT pg_try_advisory_lock(hashtextextended($1,0)) acquired',
-        [lock],
-      )
-      if (rows[0].acquired) {
-        try {
-          while (!closing && !broken && (await processNext(c, args))) {
-            /* drain backlog */
-          }
-        } finally {
-          if (!broken)
-            await c.query('SELECT pg_advisory_unlock(hashtextextended($1,0))', [
-              lock,
-            ])
-        }
-      }
-    } catch (error) {
-      broken = true
-      throw error
-    } finally {
-      c.removeListener('error', lost)
-      c.release(broken)
-    }
-  }
-  function wake() {
-    if (!active && !closing)
-      active = drain()
-        .catch(() => api.log.warn('Benchmark export queue unavailable'))
-        .finally(() => {
-          active = undefined
-        })
-  }
-  api.addHook('onReady', async () => {
-    timer = setInterval(wake, 2000)
-    timer.unref()
-    wake()
-  })
-  api.addHook('onClose', async () => {
-    closing = true
-    clearInterval(timer)
-    await active
-  })
-  return wake
+  return benchmarkWorker(
+    api,
+    pool,
+    'benchmark-export/' + args.map((b) => b.toString('hex')).join('/'),
+    (c) => processNext(c, args),
+  )
 }

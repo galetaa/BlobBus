@@ -620,3 +620,5 @@ summary {
   background: var(--accent);
   border-radius: 0.25rem;
 }
+
+.bench-manifest { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -1,3 +1,4 @@
+import { verifyPreflight } from './benchmark-preflight.mjs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { verifyBenchmarks } from './benchmark-reads.mjs'
 import test from 'node:test'
@@ -31,6 +32,7 @@ import {
 } from '../dist/server.js'
 
 test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer', async (t) => {
+  process.env.BB_BENCHMARK_RUN_DIR = join(process.env.PGHOST, 'research-runs')
   const owner = new pg.Pool({ user: 'bb_test_migrator' }),
     control = new pg.Pool({ user: 'bb_test_control' }),
     producerAuth = new pg.Pool({ user: 'bb_test_job_auth' })
@@ -208,6 +210,14 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     control,
     owner,
   })
+  const review = await verifyPreflight({ api, cookie, csrf, publicOrigin })
+  await assert.rejects(
+    control.query(
+      'UPDATE control.benchmark_reviews SET finished_at=now() WHERE id=$1',
+      [review.reviewId],
+    ),
+    { code: '23514' },
+  )
   const oldCookie = cookie
   r = await request('POST', '/auth/login', login)
   cookie = r.cookie.split(';')[0]
@@ -227,6 +237,13 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   const abandoned = (
     await owner.query(`INSERT INTO control.benchmark_exports(actor_id,run_id,idempotency_key,request_digest,reason,includes_payload,status,started_at)
     SELECT actor_id,run_id,gen_random_uuid(),request_digest,reason,false,'RUNNING',now() FROM control.benchmark_exports WHERE NOT includes_payload LIMIT 1 RETURNING id`)
+  ).rows[0].id
+  const pendingReview = (
+    await owner.query(
+      `INSERT INTO control.benchmark_reviews(actor_id,app_id,stand_digest,idempotency_key,request_digest,selection,status,started_at)
+  SELECT actor_id,app_id,stand_digest,gen_random_uuid(),request_digest,selection,'RUNNING',now() FROM control.benchmark_reviews WHERE id=$1 RETURNING id`,
+      [review.reviewId],
+    )
   ).rows[0].id
   api = dashboardServer(
     new DashboardAuth(control, passwords, key, manifest),
@@ -249,6 +266,25 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   }
   assert.equal(recovered.status, 'SUCCEEDED')
   assert.ok(defaultUrl.includes(recovered.result.artifactId))
+  for (let i = 0; i < 200; i++) {
+    const status = (
+      await api.inject({
+        url: '/v1/control/operations/' + pendingReview,
+        headers: { cookie },
+      })
+    ).json().status
+    if (status === 'SUCCEEDED') break
+    await delay(50)
+  }
+  const resumed = await api.inject({
+    url: '/v1/control/benchmark-reviews/' + pendingReview,
+    headers: { cookie },
+  })
+  assert.equal(resumed.statusCode, 200, resumed.body)
+  assert.deepEqual(
+    resumed.json(),
+    (await api.inject({ url: review.path, headers: { cookie } })).json(),
+  )
   await verifyKeys(request, id, manifest, control)
   const memberPass = randomBytes(16).toString('hex'),
     newUser = {
@@ -305,6 +341,12 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   )
   assert.equal(oldMember.status, 200)
   const memberCookie = oldMember.cookie.split(';')[0]
+  assert.equal(
+    (await api.inject({ url: review.path, headers: { cookie: memberCookie } }))
+      .statusCode,
+    403,
+  )
+
   assert.equal(
     (await api.inject({ url: downloadUrl, headers: { cookie: memberCookie } }))
       .statusCode,
@@ -496,6 +538,15 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
       },
       payload: body,
     })
+  assert.equal(
+    (
+      await request('POST', '/benchmark-runs', review.body, {
+        'idempotency-key': randomUUID(),
+      })
+    ).status,
+    403,
+  )
+  assert.equal((await scopedGet(review.path)).statusCode, 200)
   assert.equal((await scopedExport(exportBody)).statusCode, 403)
 
   assert.equal(

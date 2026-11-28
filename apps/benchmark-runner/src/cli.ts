@@ -8,6 +8,29 @@ import { study } from './plan.js'
 async function main() {
   const args = process.argv.slice(2)
   if (args[0] === '--') args.shift()
+  if (args.length === 2 && args[0] === 'profiles' && args[1] === 'core') {
+    const p = study()
+    console.log(
+      JSON.stringify({
+        environment: 'LOCAL_SIMULATION',
+        version: p.version,
+        designSha256: p.freezeSha256,
+        profiles: p.core,
+        defaults: p.defaults,
+        seeds: Object.fromEntries(
+          Object.entries(p.seeds).map(([group, seeds]) => [
+            group,
+            seeds.map(String),
+          ]),
+        ),
+        policies: p.presets,
+        feeProfiles: p.feeProfiles,
+        timelineMs: p.timeline,
+        maxBudgetWei: p.resources.totalBudgetWei,
+      }),
+    )
+    return
+  }
   if (args.length === 3 && args[0] === 'status' && args[1] === 'core') {
     const { coreStatus } = await import('./core-stop.js')
     console.log(JSON.stringify(coreStatus(args[2]!)))

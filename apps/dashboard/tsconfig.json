@@ -9,6 +9,7 @@
     ]
   },
   "references": [
+    { "path": "../benchmark-runner" },
     { "path": "../../packages/observability" },
     {
       "path": "../../packages/config"

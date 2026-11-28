@@ -1,3 +1,4 @@
+import { BenchmarkReview } from './benchmark-review'
 import Link from 'next/link'
 import { BenchmarkExport } from './benchmark-export'
 import { useState } from 'react'
@@ -40,6 +41,7 @@ export function BenchmarkList({ s }: { s: Session }) {
   return (
     <>
       <Heading title="Benchmark Lab" />
+      {s.role !== 'viewer' && <BenchmarkReview s={s} />}
       <section className="panel form">
         <div className="paneltitle">
           <h2>Исследовательские прогоны</h2>

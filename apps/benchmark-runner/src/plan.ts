@@ -78,7 +78,15 @@ export function study() {
   // Only bytes matching the study's checked-in digest index are decoded here.
   const design: Design = JSON.parse(input('design.json'))
   const workloads: {
-    defaults: { content: string[] }
+    defaults: {
+      content: string[]
+      producerCount: number
+      lanesPerProducer: number
+      producerWeights: number[]
+      classPercent: number[]
+      arrivalModel: string
+      sourceDistribution: string
+    }
     core: CoreRow[]
     faults: (
       | { id: string }
@@ -179,6 +187,8 @@ export function study() {
       return feeTrace(fees, spec, design.analysis.censorAtMs)
     },
     core: workloads.core,
+    defaults: workloads.defaults,
+    feeProfiles: design.feeProfiles,
     offeredScenario,
     availability,
     seeds: design.seeds,

@@ -1,6 +1,7 @@
+import { loadFairAccounts, loadFairCursor } from './fair-state.js'
 import { inTransaction } from '@blobbus/db/transaction'
-import { selectFifo, type QueueHead } from '@blobbus/scheduler'
-import type { Pool } from 'pg'
+import { selectFifo, selectWeighted, type QueueHead } from '@blobbus/scheduler'
+import type { Pool, PoolClient } from 'pg'
 import {
   address,
   bytes32,
@@ -115,7 +116,24 @@ export async function discoverFifoPlan(
   return inTransaction(db, async (c) => {
     await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
     const { rows } = await c.query<DiscoveryRow>(
-      `SELECT r.*,l.producer,l.lane_id,e.previous_event_id,d.effective_deadline FROM publisher.lanes l
+      eligibleHeads +
+        `
+    ORDER BY CASE WHEN d.effective_deadline<=$3 THEN d.effective_deadline END NULLS LAST,r.accepted_at,l.producer,l.lane_id,r.sequence,r.event_id LIMIT 256`,
+      [ctx, now, guard],
+    )
+    const initial = rows.map(discoveryHead)
+    const selection = selectFifo(initial, now.getTime(), guardMs)
+    const { plan, successors } = await readSelection(c, rows, now, selection)
+    return {
+      plan,
+      initial,
+      successors,
+      nowMs: now.getTime(),
+      guardMs,
+    }
+  })
+}
+const eligibleHeads = `SELECT r.*,l.producer,l.lane_id,e.previous_event_id,d.effective_deadline FROM publisher.lanes l
       JOIN publisher.lane_admission_state a ON a.lane_pk=l.id AND a.blocked_reason IS NULL
       JOIN LATERAL (SELECT event_id,accepted_at,sequence,lane_pk,admission_size,not_before FROM publisher.queue_items
         WHERE lane_pk=l.id AND state='QUEUED' ORDER BY sequence LIMIT 1) r ON true
@@ -123,36 +141,100 @@ export async function discoverFifoPlan(
       JOIN LATERAL (SELECT min(deadline_at) effective_deadline FROM publisher.queue_items WHERE lane_pk=l.id AND state='QUEUED') d ON true
       WHERE l.context_id=$1 AND r.not_before<=$2 AND (r.sequence=1 OR EXISTS(
         SELECT FROM publisher.queue_items p JOIN publisher.nonce_families f ON f.batch_id=p.batch_id
-        WHERE p.lane_pk=l.id AND p.sequence=r.sequence-1 AND p.event_id=e.previous_event_id AND f.resolution IN ('MINED_SUCCESS','FINAL_SUCCESS')))
-      ORDER BY CASE WHEN d.effective_deadline<=$3 THEN d.effective_deadline END NULLS LAST,r.accepted_at,l.producer,l.lane_id,r.sequence,r.event_id LIMIT 256`,
-      [ctx, now, guard],
-    )
-    const lanePks = new Map(rows.map((r) => [dbHex(r.lane_id), r.lane_pk]))
-    const initial = rows.map(discoveryHead)
-    const selection = selectFifo(initial, now.getTime(), guardMs)
-    const successors: QueueHead[] = []
-    let step = selection.next()
-    while (!step.done) {
-      const h = step.value
-      const {
-        rows: [next],
-      } = await c.query<RecordRow>(
-        `SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id,
+        WHERE p.lane_pk=l.id AND p.sequence=r.sequence-1 AND p.event_id=e.previous_event_id AND f.resolution IN ('MINED_SUCCESS','FINAL_SUCCESS')))`
+async function readSelection<P>(
+  c: PoolClient,
+  rows: DiscoveryRow[],
+  now: Date,
+  selection: Generator<QueueHead, P, QueueHead | undefined>,
+) {
+  const lanePks = new Map(rows.map((r) => [dbHex(r.lane_id), r.lane_pk]))
+  const successors: QueueHead[] = []
+  let step = selection.next()
+  while (!step.done) {
+    const h = step.value
+    const {
+      rows: [next],
+    } = await c.query<RecordRow>(
+      `SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id,
           (SELECT min(deadline_at) FROM publisher.queue_items d WHERE d.lane_pk=q.lane_pk AND d.sequence>=q.sequence AND d.state='QUEUED') AS effective_deadline
         FROM publisher.queue_items q JOIN publisher.event_contents e USING(context_id,event_id)
         WHERE q.lane_pk=$1 AND q.sequence=$2::numeric+1 AND q.state='QUEUED' AND q.not_before<=$3`,
-        [lanePks.get(h.laneId), h.sequence.toString(), now],
+      [lanePks.get(h.laneId), h.sequence.toString(), now],
+    )
+    const successor = next ? { ...h, ...recordHead(next) } : undefined
+    if (successor) successors.push(successor)
+    step = selection.next(successor)
+  }
+  return { plan: step.value, successors }
+}
+export function discoverWeightedPlan(
+  db: Pool,
+  ctx: string,
+  now: Date,
+  weights: Readonly<Record<string, number>>,
+  visitLimit = 4096,
+) {
+  return inTransaction(db, async (c) => {
+    await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+    const cursor = await loadFairCursor(c, ctx)
+    const guardMs = 2000,
+      guard = new Date(now.getTime() + guardMs)
+    const earliest = await c.query<DiscoveryRow>(
+      eligibleHeads +
+        ` AND d.effective_deadline<=$3
+      ORDER BY d.effective_deadline,r.accepted_at,l.producer,l.lane_id,r.sequence,r.event_id LIMIT 128`,
+      [ctx, now, guard],
+    )
+    const marker = cursor.laneCursor ? dbBytes(cursor.laneCursor) : null
+    const rotated = await c.query<DiscoveryRow>(
+      eligibleHeads +
+        ` AND ($3::bytea IS NULL OR l.lane_id>$3)
+      ORDER BY l.lane_id LIMIT 128`,
+      [ctx, now, marker],
+    )
+    const page = rotated.rows
+    if (marker && page.length < 128) {
+      const wrapped = await c.query<DiscoveryRow>(
+        eligibleHeads + ` AND l.lane_id<=$3 ORDER BY l.lane_id LIMIT $4`,
+        [ctx, now, marker, 128 - page.length],
       )
-      const successor = next ? { ...h, ...recordHead(next) } : undefined
-      if (successor) successors.push(successor)
-      step = selection.next(successor)
+      page.push(...wrapped.rows)
     }
+    const rows = [
+      ...new Map(
+        [...earliest.rows, ...page].map((r) => [r.lane_pk, r]),
+      ).values(),
+    ]
+    const initial = rows.map(discoveryHead)
+    const accounts = await loadFairAccounts(
+      c,
+      ctx,
+      [...new Set(initial.map((h) => h.producer))].sort(),
+      weights,
+    )
+    const base = { round: cursor.round, cursor: cursor.cursor, accounts }
+    const { plan: result, successors } = await readSelection(
+      c,
+      rows,
+      now,
+      selectWeighted(initial, base, {
+        nowMs: now.getTime(),
+        guardMs,
+        visitLimit,
+      }),
+    )
+    const last = page.at(-1)
     return {
-      plan: step.value,
+      revision: cursor.revision,
+      base,
+      result,
+      nextLane: last ? bytes32(dbHex(last.lane_id)) : cursor.laneCursor,
       initial,
       successors,
       nowMs: now.getTime(),
       guardMs,
+      visitLimit,
     }
   })
 }

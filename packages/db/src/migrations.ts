@@ -17,6 +17,7 @@ const versions = {
     'publisher/006_dispatch.sql',
     'publisher/007_archive_jobs.sql',
     'publisher/008_checkpoints.sql',
+    'publisher/009_scheduler_credit.sql',
   ],
   reader: [
     'common/001_types.sql',

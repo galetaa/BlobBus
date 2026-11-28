@@ -1,3 +1,4 @@
+import type { AdmissionPolicy } from './policy.js'
 import { randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { privateKeyToAccount } from 'viem/accounts'
@@ -49,11 +50,16 @@ export async function runDispatch(
   db: Pool,
   ctx: string,
   manifest: ApplicationManifest,
-  digest: string,
+  config: AdmissionPolicy,
   action: string,
   env: (name: string) => string,
 ) {
-  const network = configuredNetwork(manifest, env),
+  const network = {
+      ...configuredNetwork(manifest, env),
+      ...(config.policy.scheduler
+        ? { fairWeights: config.policy.scheduler.weights }
+        : {}),
+    },
     accountId = z.uuid().parse(env('BB_SIGNER_ACCOUNT_ID'))
   const {
     rows: [a],
@@ -69,7 +75,7 @@ export async function runDispatch(
   )
     throw new Error('SENDER_CONFIGURATION_MISMATCH')
   const worker = randomUUID(),
-    store = new DispatchStore(db, ctx, manifest, digest)
+    store = new DispatchStore(db, ctx, manifest, config.digest)
   let stopping = false
   const stop = () => {
     stopping = true

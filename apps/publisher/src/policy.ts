@@ -6,6 +6,17 @@ import { z } from 'zod'
 const positive = z.number().int().positive().max(2147483647)
 const policySchema = z.strictObject({
   version: positive,
+  scheduler: z
+    .strictObject({
+      algorithm: z.literal('EDF_DRR'),
+      weights: z
+        .record(
+          z.string().regex(/^0x[0-9a-f]{40}$/),
+          z.number().int().min(1).max(100),
+        )
+        .default({}),
+    })
+    .optional(),
   globalCap: positive,
   producerCap: positive,
   urgentMs: positive,
@@ -66,6 +77,10 @@ export async function provisionContext(
     )
     if (ctx.deployment_start_block !== startBlock)
       throw new Error('CONTEXT_MISMATCH')
+    await c.query(
+      'INSERT INTO publisher.scheduler_state(context_id) VALUES($1) ON CONFLICT DO NOTHING',
+      [ctx.id],
+    )
     const digest = Buffer.from(config.digest, 'hex')
     await c.query(
       `INSERT INTO publisher.admission_counters(context_id,urgency_tokens,refill_at,config_digest,policy_version)

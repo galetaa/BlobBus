@@ -1,3 +1,4 @@
+import { refundFairService } from './fair-state.js'
 import type { Pool, PoolClient } from 'pg'
 import type { CallRpc } from '@blobbus/chain'
 import { address, bytes32 } from '@blobbus/protocol'
@@ -64,6 +65,7 @@ async function resolveQueue(
       [ctx, r.n],
     )
   } else {
+    await refundFairService(c, ctx, batch)
     await c.query(
       `UPDATE publisher.queue_items q SET state=CASE WHEN l.blocked_reason IS NULL THEN 'QUEUED' ELSE 'BLOCKED' END,
       batch_id=NULL,revision=q.revision+1 FROM publisher.lane_admission_state l WHERE q.lane_pk=l.lane_pk AND q.batch_id=$1`,

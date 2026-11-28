@@ -98,7 +98,7 @@ async function main() {
     const db = pool('BB_PUBLISHER_DB_URL_FILE')
     try {
       await verifyStore(db, 'publisher')
-      await runDispatch(db, ctx, manifest, config.digest, action, env)
+      await runDispatch(db, ctx, manifest, config, action, env)
     } finally {
       await db.end()
     }

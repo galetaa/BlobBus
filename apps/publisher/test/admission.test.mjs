@@ -508,9 +508,12 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
 
 test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs', async (t) => {
   const { DispatchStore } = await import('../dist/dispatch-store.js')
-  const { discoverQueue, discoverFifoPlan, loadQueuePlan } = await import(
-    '../dist/queue-plan.js'
-  )
+  const {
+    discoverQueue,
+    discoverFifoPlan,
+    discoverWeightedPlan,
+    loadQueuePlan,
+  } = await import('../dist/queue-plan.js')
   const { replayFifo } = await import('@blobbus/scheduler')
   const { claimSender, provisionSender } = await import(
     '../dist/sender-account.js'
@@ -809,10 +812,44 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
   nonce = '0x1'
   assert.equal((await reconcile()).state, 'MINED_SUCCESS')
   assert.deepEqual(await discoverQueue(pool, ctx, new Date()), [ids[1]])
+  const fairCredit = async () =>
+    Number(
+      (
+        await pool.query(
+          'SELECT deficit_bytes FROM publisher.producer_scheduler_state WHERE context_id=$1',
+          [ctx],
+        )
+      ).rows[0]?.deficit_bytes ?? 0,
+    )
   const next = await inputs([ids[1]])
+  next.fair = await discoverWeightedPlan(pool, ctx, new Date(), {})
+  assert.deepEqual(
+    next.fair.result.service.map((s) => s.source),
+    ['DRR'],
+  )
+  const service = next.fair.result.service[0].bytes
+
   next.nonces = { pending: 1n, latest: 1n }
   const nextFamily = await sender.prepare(lease, next)
+  assert.equal(await fairCredit(), 1024 - service)
+  const persistedFair = (
+    await pool.query(
+      'SELECT decision FROM publisher.batches b JOIN publisher.nonce_families f ON f.batch_id=b.id WHERE f.id=$1',
+      [nextFamily],
+    )
+  ).rows[0].decision
+  assert.equal(persistedFair.algorithm, 'EDF_DRR')
+  assert.equal(persistedFair.selection.result.service[0].eventId, ids[1])
   await cancelPrepared(pool, ctx, lease, nextFamily)
+  assert.equal(await fairCredit(), 1024)
+  await assert.rejects(
+    sender.prepare(lease, {
+      ...(await inputs([ids[1]])),
+      nonces: next.nonces,
+      fair: next.fair,
+    }),
+    /STALE_SCHEDULER_STATE/,
+  )
   assert.equal(
     (await sender.funds(account)).activeUpperReservations,
     replacedUpper,
@@ -837,8 +874,12 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
   assert.deepEqual(await discoverQueue(pool, ctx, new Date()), [ids[1]])
   // A finalized status-zero receipt charges gas, retains the admission slot and releases its selection.
   const retryPlan = await inputs([ids[1]])
+  retryPlan.fair = await discoverWeightedPlan(pool, ctx, new Date(), {})
   retryPlan.nonces = { latest: 1n, pending: 1n }
   const revertedFamily = await sender.prepare(lease, retryPlan)
+  assert.equal(await fairCredit(), 1024 - service)
+  assert.equal(await sender.prepare(lease, retryPlan), revertedFamily)
+  assert.equal(await fairCredit(), 1024 - service)
   const revertedHash = await sender.sign(lease, revertedFamily, (d) =>
     payer.sign({ hash: d }),
   )
@@ -876,6 +917,7 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
     'FINAL_REVERT',
   )
   assert.equal((await store.admit(second)).admissionState, 'QUEUED')
+  assert.equal(await fairCredit(), 1024)
   assert.equal((await sender.funds(account)).finalizedDebits, 173072n + 42000n)
   assert.equal((await sender.funds(account)).activeUpperReservations, 0n)
   const badNonce = await inputs([ids[1]])
@@ -893,4 +935,62 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
     ).rows[0].paused_reason,
     'UNEXPECTED_NONCE_CONSUMED',
   )
+})
+
+test('A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice', async (t) => {
+  const { randomUUID } = await import('node:crypto')
+  const { claimSender, provisionSender } = await import(
+    '../dist/sender-account.js'
+  )
+  const { DispatchStore } = await import('../dist/dispatch-store.js')
+  const { discoverWeightedPlan } = await import('../dist/queue-plan.js')
+  const { pool, owner, ctx, store, signed } = await setup(t, 54, {
+    scheduler: { algorithm: 'EDF_DRR', weights: {} },
+  })
+  const e = await signed({ payload: fixture.payload + '20'.repeat(1200) })
+  await store.admit(e)
+  const account = await provisionSender(
+    owner,
+    ctx,
+    '0x' + '33'.repeat(20),
+    '0',
+    '10000000',
+  )
+  const lease = await claimSender(pool, account, randomUUID())
+  const sender = new DispatchStore(
+    pool,
+    ctx,
+    store.manifest,
+    store.config.digest,
+  )
+  const preview = () => discoverWeightedPlan(pool, ctx, new Date(), {}, 1)
+  const one = await preview()
+  assert.equal(one.result.service.length, 0)
+  assert(one.result.visitLimitReached)
+  const competing = await Promise.allSettled([
+    sender.recordFairProgress(lease, one),
+    sender.recordFairProgress(lease, one),
+  ])
+  assert.equal(competing.filter((r) => r.status === 'fulfilled').length, 1)
+  assert.equal(
+    competing.find((r) => r.status === 'rejected').reason.message,
+    'STALE_SCHEDULER_STATE',
+  )
+  const again = await preview()
+  assert.equal(again.base.accounts[0].deficit, 1024)
+  assert.deepEqual(
+    again.result.service.map((s) => s.eventId),
+    [e.expectedEventId],
+  )
+  assert.equal((await sender.funds(account)).activeUpperReservations, 0n)
+  assert.equal(
+    (
+      await pool.query(
+        'SELECT id FROM publisher.nonce_families WHERE context_id=$1',
+        [ctx],
+      )
+    ).rowCount,
+    0,
+  )
+  assert.equal((await store.admit(e)).admissionState, 'QUEUED')
 })

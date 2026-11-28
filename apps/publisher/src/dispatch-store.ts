@@ -1,3 +1,4 @@
+import { applyFairProgress } from './fair-state.js'
 import { signedCheckpoint, verifyCheckpoint } from '@blobbus/config/checkpoint'
 import { randomUUID } from 'node:crypto'
 import type { Pool, PoolClient } from 'pg'
@@ -27,7 +28,11 @@ import {
   inTransaction,
   type SenderLease,
 } from './sender-account.js'
-import type { QueuePlan, discoverFifoPlan } from './queue-plan.js'
+import type {
+  QueuePlan,
+  discoverFifoPlan,
+  discoverWeightedPlan,
+} from './queue-plan.js'
 
 type Estimate = Awaited<ReturnType<typeof estimateRegistryBatch>>
 export interface NonceObservation {
@@ -36,6 +41,7 @@ export interface NonceObservation {
 }
 export interface PrepareInput {
   operationId: string
+  fair?: Awaited<ReturnType<typeof discoverWeightedPlan>>
   selection?: Awaited<ReturnType<typeof discoverFifoPlan>>
   plan: QueuePlan
   estimate: Estimate
@@ -182,6 +188,34 @@ export class DispatchStore {
       finalizedDebits: BigInt(r.finalized_wei),
     }
   }
+  async recordFairProgress(
+    lease: SenderLease,
+    fair: Awaited<ReturnType<typeof discoverWeightedPlan>>,
+  ) {
+    if (
+      fair.result.service.length ||
+      !fair.result.visitLimitReached ||
+      !fair.initial.length
+    )
+      throw new Error('INVALID_PROGRESS_PLAN')
+    return inTransaction(this.db, async (c) => {
+      const policy = await lockContext(c, this.contextId)
+      const sender = await guardedAccount(c, lease)
+      if (policy.config_digest.toString('hex') !== this.policyDigest)
+        throw new Error('POLICY_CHANGED')
+      if (
+        sender.paused_reason ||
+        (
+          await c.query(
+            "SELECT 1 FROM publisher.nonce_families WHERE signer_account_id=$1 AND resolution='OPEN'",
+            [sender.id],
+          )
+        ).rowCount
+      )
+        throw new Error('SENDER_BUSY')
+      await applyFairProgress(c, this.contextId, fair)
+    })
+  }
   async prepare(lease: SenderLease, input: PrepareInput) {
     const { plan, estimate, nonces } = input,
       ctx = this.contextId
@@ -199,6 +233,18 @@ export class DispatchStore {
       batch.appId !== this.manifest.appId ||
       batch.eventIds.length !== members.length ||
       batch.eventIds.some((id, i) => members[i]?.id !== id)
+    )
+      throw new Error('PLAN_MISMATCH')
+    const fair = input.fair?.result
+    if (
+      fair &&
+      (input.selection ||
+        fair.encodedBytes !== batch.byteLength ||
+        fair.service.length !== members.length ||
+        fair.service.some(
+          (v, i) =>
+            v.eventId !== members[i]!.id || v.bytes !== members[i]!.marginal,
+        ))
     )
       throw new Error('PLAN_MISMATCH')
     uint64(String(nonces.latest))
@@ -259,6 +305,7 @@ export class DispatchStore {
       )
         throw new Error('STALE_PLAN')
       await checkSelection(c, ctx, plan)
+      if (input.fair) await applyFairProgress(c, ctx, input.fair)
       const batchId = randomUUID(),
         attemptId = randomUUID(),
         familyId = input.operationId
@@ -275,8 +322,8 @@ export class DispatchStore {
           transport,
           policy.policy_version,
           asJson({
-            algorithm: 'FIFO_GUARD',
-            selection: input.selection,
+            algorithm: fair ? 'EDF_DRR' : 'FIFO_GUARD',
+            selection: input.fair ?? input.selection,
             estimate,
             budgetRevision: funds.revision,
             policyDigest: this.policyDigest,
@@ -300,7 +347,7 @@ export class DispatchStore {
       const ids = members.map((m) => dbBytes(m.id))
       await c.query(
         `INSERT INTO publisher.batch_members(batch_id,context_id,event_id,signature_id,record_index,attribution_bytes,marginal_bytes,selection_class)
-        SELECT $1,$2,id,sig,ord-1,bytes,marginal,'FIFO' FROM unnest($3::bytea[],$4::uuid[],$5::integer[],$6::integer[]) WITH ORDINALITY m(id,sig,bytes,marginal,ord)`,
+        SELECT $1,$2,id,sig,ord-1,bytes,marginal,source FROM unnest($3::bytea[],$4::uuid[],$5::integer[],$6::integer[],$7::text[]) WITH ORDINALITY m(id,sig,bytes,marginal,source,ord)`,
         [
           batchId,
           ctx,
@@ -308,11 +355,19 @@ export class DispatchStore {
           members.map((m) => m.signatureId),
           attribution,
           members.map((m) => m.marginal),
+          members.map((_, i) => fair?.service[i]?.source ?? 'FIFO'),
         ],
       )
       await c.query(
-        `INSERT INTO publisher.batch_reservations SELECT $1,$2,id,0,'ACTIVE' FROM unnest($3::bytea[]) ids(id)`,
-        [batchId, ctx, ids],
+        `INSERT INTO publisher.batch_reservations SELECT $1,$2,id,debit,'ACTIVE' FROM unnest($3::bytea[],$4::integer[]) ids(id,debit)`,
+        [
+          batchId,
+          ctx,
+          ids,
+          members.map((m, i) =>
+            fair?.service[i]?.source === 'DRR' ? m.marginal : 0,
+          ),
+        ],
       )
       await c.query(
         `UPDATE publisher.queue_items SET state='RESERVED',batch_id=$1,revision=revision+1 WHERE context_id=$2 AND event_id=ANY($3::bytea[])`,

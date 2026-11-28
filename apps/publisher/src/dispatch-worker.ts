@@ -11,13 +11,18 @@ import {
   type EstimationPolicy,
 } from '@blobbus/chain'
 import { DispatchStore } from './dispatch-store.js'
-import { discoverFifoPlan, loadQueuePlan } from './queue-plan.js'
+import {
+  discoverFifoPlan,
+  discoverWeightedPlan,
+  loadQueuePlan,
+} from './queue-plan.js'
 import { accountNonces } from './chain-observation.js'
 import { broadcast } from './broadcast.js'
 import { cancelPrepared, reconcileFamily } from './reconciliation.js'
 import type { SenderLease } from './sender-account.js'
 
 export interface WorkerNetwork {
+  fairWeights?: Readonly<Record<string, number>>
   relayCheckpoints?: boolean
   requiredTransport?: 'CALLDATA' | 'BLOB' | undefined
   rpc: CallRpc
@@ -95,8 +100,14 @@ export async function dispatchTick(
     }
     return { state: check.state, familyId: family.id }
   }
-  const selection = await discoverFifoPlan(db, ctx, new Date())
-  const ids = selection.plan.eventIds
+  const now = new Date()
+  const fair = network.fairWeights
+    ? await discoverWeightedPlan(db, ctx, now, network.fairWeights)
+    : undefined
+  const selection = fair ? undefined : await discoverFifoPlan(db, ctx, now)
+  const ids = fair
+    ? fair.result.service.map((s) => s.eventId)
+    : selection!.plan.eventIds
   if (network.relayCheckpoints) {
     // Pick the oldest eligible event or checkpoint when both queues have work.
     const job = (
@@ -129,7 +140,13 @@ export async function dispatchTick(
       return { state: 'PREPARED', familyId }
     }
   }
-  if (!ids.length) return { state: 'EMPTY' }
+  if (!ids.length) {
+    if (fair?.result.visitLimitReached) {
+      await store.recordFairProgress(lease, fair)
+      return { state: 'SCAN_BUDGET_EXHAUSTED' }
+    }
+    return { state: 'EMPTY' }
+  }
   const plan = await loadQueuePlan(db, ctx, store.manifest, ids)
   const sidecar = createElectraSidecar(plan.batch, 'electra')
   const funds = await store.funds(lease.accountId)
@@ -152,7 +169,8 @@ export async function dispatchTick(
   if (!(await quoteIsFresh(rpc, estimate.head))) return { state: 'STALE_QUOTE' }
   const familyId = await store.prepare(lease, {
     operationId: randomUUID(),
-    selection,
+    ...(selection ? { selection } : {}),
+    ...(fair ? { fair } : {}),
     plan,
     estimate,
     tip: fees.maxPriorityFeePerGas,

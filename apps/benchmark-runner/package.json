@@ -1,0 +1,12 @@
+{
+  "name": "@blobbus/benchmark-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test:unit": "pnpm run build && node --test test/*.test.mjs",
+    "bench": "tsc -b && node dist/cli.js"
+  }
+}

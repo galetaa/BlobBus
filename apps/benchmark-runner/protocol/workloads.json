@@ -1,0 +1,348 @@
+{
+  "defaults": {
+    "producerCount": 20,
+    "lanesPerProducer": 1,
+    "producerWeights": [
+      1
+    ],
+    "classPercent": [
+      10,
+      60,
+      30
+    ],
+    "arrivalModel": "poisson",
+    "sourceDistribution": "uniform",
+    "content": [
+      "pseudorandom",
+      "zero80"
+    ]
+  },
+  "core": [
+    {
+      "id": "W1-01",
+      "arrivalsPerSecond": "0.1",
+      "payloadBytes": 256
+    },
+    {
+      "id": "W1-1",
+      "arrivalsPerSecond": "1",
+      "payloadBytes": 256
+    },
+    {
+      "id": "W1-5",
+      "arrivalsPerSecond": "5",
+      "payloadBytes": 256
+    },
+    {
+      "id": "W2-20-256",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 256
+    },
+    {
+      "id": "W2-20-1024",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024
+    },
+    {
+      "id": "W2-20-8192",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 8192
+    },
+    {
+      "id": "W2-50-256",
+      "arrivalsPerSecond": "50",
+      "payloadBytes": 256
+    },
+    {
+      "id": "W2-50-1024",
+      "arrivalsPerSecond": "50",
+      "payloadBytes": 1024
+    },
+    {
+      "id": "W2-50-8192",
+      "arrivalsPerSecond": "50",
+      "payloadBytes": 8192
+    },
+    {
+      "id": "W2-100-256",
+      "arrivalsPerSecond": "100",
+      "payloadBytes": 256
+    },
+    {
+      "id": "W2-100-1024",
+      "arrivalsPerSecond": "100",
+      "payloadBytes": 1024
+    },
+    {
+      "id": "W2-100-8192",
+      "arrivalsPerSecond": "100",
+      "payloadBytes": 8192
+    },
+    {
+      "id": "W3-burst",
+      "arrivalsPerSecond": "10",
+      "payloadBytes": {
+        "bytes": [
+          256,
+          1024,
+          8192
+        ],
+        "percent": [
+          60,
+          30,
+          10
+        ]
+      },
+      "producerCount": 40,
+      "burst": {
+        "everyMs": 120000,
+        "durationMs": 10000,
+        "arrivalsPerSecond": "200",
+        "firstAtMs": 120000
+      }
+    },
+    {
+      "id": "W4-5-1",
+      "arrivalsPerSecond": "5",
+      "payloadBytes": 1024,
+      "hotProducer": {
+        "index": 0,
+        "offeredPercent": 80,
+        "lanes": 1
+      }
+    },
+    {
+      "id": "W4-5-100",
+      "arrivalsPerSecond": "5",
+      "payloadBytes": 1024,
+      "hotProducer": {
+        "index": 0,
+        "offeredPercent": 80,
+        "lanes": 100
+      }
+    },
+    {
+      "id": "W4-20-1",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "hotProducer": {
+        "index": 0,
+        "offeredPercent": 80,
+        "lanes": 1
+      }
+    },
+    {
+      "id": "W4-20-100",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "hotProducer": {
+        "index": 0,
+        "offeredPercent": 80,
+        "lanes": 100
+      }
+    },
+    {
+      "id": "W5-0-1",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "classPercent": [
+        0,
+        100,
+        0
+      ],
+      "producerWeights": [
+        1
+      ]
+    },
+    {
+      "id": "W5-0-124",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "classPercent": [
+        0,
+        100,
+        0
+      ],
+      "producerWeights": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "W5-10-1",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "classPercent": [
+        10,
+        90,
+        0
+      ],
+      "producerWeights": [
+        1
+      ]
+    },
+    {
+      "id": "W5-10-124",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "classPercent": [
+        10,
+        90,
+        0
+      ],
+      "producerWeights": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "W5-50-1",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "classPercent": [
+        50,
+        50,
+        0
+      ],
+      "producerWeights": [
+        1
+      ]
+    },
+    {
+      "id": "W5-50-124",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "classPercent": [
+        50,
+        50,
+        0
+      ],
+      "producerWeights": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "W5-90-1",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "classPercent": [
+        90,
+        10,
+        0
+      ],
+      "producerWeights": [
+        1
+      ]
+    },
+    {
+      "id": "W5-90-124",
+      "arrivalsPerSecond": "20",
+      "payloadBytes": 1024,
+      "classPercent": [
+        90,
+        10,
+        0
+      ],
+      "producerWeights": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "faults": [
+    {
+      "id": "W6-duplicates-1",
+      "base": "W1-1",
+      "duplicatePercent": 1,
+      "invalidSignaturePercent": 1,
+      "injections": [
+        {
+          "offeredOrdinal": 41,
+          "kind": "withhold-predecessor",
+          "releaseAfterMs": 60000
+        },
+        {
+          "offeredOrdinal": 101,
+          "kind": "authorized-conflict"
+        },
+        {
+          "offeredOrdinal": 201,
+          "kind": "max-size",
+          "payloadBytes": 8192
+        }
+      ]
+    },
+    {
+      "id": "W6-duplicates-10",
+      "base": "W1-1",
+      "duplicatePercent": 10,
+      "invalidSignaturePercent": 1,
+      "injections": [
+        {
+          "offeredOrdinal": 41,
+          "kind": "withhold-predecessor",
+          "releaseAfterMs": 60000
+        },
+        {
+          "offeredOrdinal": 101,
+          "kind": "authorized-conflict"
+        },
+        {
+          "offeredOrdinal": 201,
+          "kind": "max-size",
+          "payloadBytes": 8192
+        }
+      ]
+    },
+    {
+      "id": "W7-outages",
+      "base": "W1-1",
+      "faults": [
+        {
+          "atMs": 240000,
+          "durationMs": 60000,
+          "kind": "rpc-unavailable"
+        },
+        {
+          "atMs": 480000,
+          "durationMs": 30000,
+          "kind": "lost-response"
+        },
+        {
+          "atMs": 720000,
+          "durationMs": 120000,
+          "kind": "archive-unavailable"
+        },
+        {
+          "atMs": 960000,
+          "depth": 1,
+          "kind": "pre-final-reorg"
+        }
+      ]
+    },
+    {
+      "id": "W8-preloaded",
+      "preloadedEvents": 100000,
+      "producers": 20,
+      "perProducer": 5000,
+      "payloadBytesCycle": [
+        31,
+        32,
+        33,
+        8191,
+        8192
+      ],
+      "cases": [
+        "byte-cap",
+        "record-cap",
+        "stale-quote",
+        "insufficient-budget"
+      ]
+    }
+  ]
+}

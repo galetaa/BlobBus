@@ -1,0 +1,19 @@
+{
+  "source": "SIMULATED_EXOGENOUS",
+  "fork": "Prague/Electra",
+  "slotMs": 12000,
+  "observedDelayMs": 120,
+  "startTimestampS": 1700000000,
+  "gasLimit": 30000000,
+  "targetGas": 15000000,
+  "targetBlobs": 6,
+  "maxBlobs": 9,
+  "gasPerBlob": 131072,
+  "blobUpdateFraction": 5007716,
+  "priorityWei": "1000000000",
+  "profiles": [
+    {"id":"low","initialBaseWei":"1000000000","initialExcessBlobGas":"0","gasUsedPercentCycle":[48,50,52,50],"blobsUsedCycle":[5,6,7,6]},
+    {"id":"medium","initialBaseWei":"10000000000","initialExcessBlobGas":"100663296","gasUsedPercentCycle":[55,60,50,45,40,50],"blobsUsedCycle":[7,9,6,5,3,6]},
+    {"id":"high","initialBaseWei":"60000000000","initialExcessBlobGas":"125829120","gasUsedPercentCycle":[70,80,60,40,20,30],"blobsUsedCycle":[9,9,8,4,3,3]}
+  ]
+}

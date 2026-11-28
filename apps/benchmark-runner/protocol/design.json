@@ -1,0 +1,306 @@
+{
+  "version": "bb1-study-v1",
+  "spec": "BB-1 1.1.0",
+  "phase": "preregistration",
+  "unitOfReplication": "seed/run",
+  "metricsUnit": "integer wei, integer milliseconds, marginal ABI bytes",
+  "presets": [
+    "calldata_immediate_v1",
+    "calldata_batched_v1",
+    "blob_full_timeout_v1",
+    "bam_like_v1",
+    "auto_current_v1",
+    "edf_drr_auto_v1",
+    "amfs_adapt_v1",
+    "blobbus_v1"
+  ],
+  "seeds": {
+    "smoke": [
+      1
+    ],
+    "training": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ],
+    "held-out": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020
+    ]
+  },
+  "timelineMs": {
+    "warmup": 120000,
+    "steady": 1800000,
+    "drain": 600000,
+    "tieOrder": [
+      "chain/fault observations",
+      "durable completions/receipts",
+      "arrivals/admission",
+      "deadline/decision",
+      "delivery"
+    ]
+  },
+  "onlineVisibility": "observedAtMs <= decisionTimeMs",
+  "pairBy": [
+    "scenario",
+    "content",
+    "trace",
+    "seed",
+    "fork",
+    "source"
+  ],
+  "sources": [
+    "simulation",
+    "local-el-cl",
+    "testnet"
+  ],
+  "coreSource": "simulation",
+  "primaryContrast": [
+    "blobbus_v1",
+    "edf_drr_auto_v1"
+  ],
+  "secondaryContrasts": "B7 versus B0 to B6 separately within workload, trace and content. B0 is fixed-overhead diagnostic.",
+  "primaryHypotheses": {
+    "H1": "Network fee per unique finalized event at equal offered cohort and coverage",
+    "H2": "Per-producer service, starvation and deadline tail relative to FIFO and weighted score",
+    "H3": "Separate byte, verification, storage and delivery overhead",
+    "H4": "Locate losses on rising fees, sparse tails and budget starvation"
+  },
+  "comparableSlo": {
+    "maxIncreaseMissRatioPercentagePoints": 0,
+    "maxIncreaseP95AcceptedToDispatchMs": 0,
+    "coverage": "identical completed offered IDs",
+    "otherwise": "cost/coverage/latency tradeoff"
+  },
+  "analysis": {
+    "primary": [
+      "finalized-paid-wei",
+      "unique-valid-finalized",
+      "offered-completed-coverage",
+      "deadline-miss-ratio",
+      "p95-accepted-to-dispatch-ms"
+    ],
+    "counts": [
+      "offered",
+      "accepted",
+      "rejected",
+      "backlog",
+      "censored",
+      "duplicate",
+      "paid-reverted",
+      "unresolved"
+    ],
+    "subtotals": [
+      "data",
+      "checkpoint",
+      "revert",
+      "duplicate"
+    ],
+    "tails": [
+      "p90",
+      "p95",
+      "p99",
+      "min",
+      "max",
+      "ecdf"
+    ],
+    "fairness": [
+      "weighted-jain",
+      "normalized-min-max",
+      "per-producer-p95-max-wait",
+      "longest-eligible-unserved",
+      "fraction-unserved-intervals",
+      "starvation-count",
+      "weighted-ideal-integral"
+    ],
+    "fairnessWindowMs": 60000,
+    "bootstrap": {
+      "method": "paired percentile over independent seeds within a single cell",
+      "resamples": 10000,
+      "seed": 73181,
+      "confidencePercent": 95
+    },
+    "unstableP99BelowN": 10000,
+    "zeroDenominator": "undefined",
+    "unresolvedCost": "incomplete",
+    "censorAtMs": 2520000,
+    "multiplicity": "Primary descriptive intervals by cell. No pooled or family-wide significance claim."
+  },
+  "tuningBudget": {
+    "maxConfigurationsPerPreset": 12,
+    "timeoutsMs": [
+      15000,
+      60000,
+      300000
+    ],
+    "fillBasisPoints": [
+      7500,
+      9000,
+      10000
+    ],
+    "applicable": {
+      "calldata_immediate_v1": [],
+      "calldata_batched_v1": [
+        "timeout"
+      ],
+      "blob_full_timeout_v1": [
+        "timeout"
+      ],
+      "bam_like_v1": [
+        "timeout",
+        "fill"
+      ],
+      "auto_current_v1": [
+        "timeout"
+      ],
+      "edf_drr_auto_v1": [
+        "timeout"
+      ],
+      "amfs_adapt_v1": [
+        "timeout"
+      ],
+      "blobbus_v1": []
+    },
+    "eligibleInputs": "five training seeds; core W1-W5 paired inputs. Keep held-out sealed. No held-out tuning. A fixed-rule comparator has one configuration. Do not invent parameters to consume a budget.",
+    "selection": "Within each preset and workload cell, exclude incomplete candidates. Use the Pareto front on coverage (maximize), miss ratio, p95 accepted-to-dispatch and paid wei (minimize), using medians over the same five seeds. Prefer equal-or-better coverage and latency/miss against default, then lowest paid wei, highest coverage, lowest miss, lowest p95, default, and ascending timeout/fill for ties. Retain default if no eligible improvement. Publish default and selected on held-out."
+  },
+  "feeProfiles": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "faultFeeProfile": "medium",
+  "ablations": {
+    "costWait": [
+      false
+    ],
+    "transport": [
+      "BLOB",
+      "CALLDATA"
+    ],
+    "selection": [
+      "EDF-only",
+      "DRR-only",
+      "per-lane-negative-control"
+    ],
+    "normalReservePercent": [
+      0,
+      20,
+      40
+    ],
+    "ewmaAlphaTenths": [
+      1,
+      2,
+      5
+    ],
+    "guardMs": [
+      1000,
+      2000,
+      5000
+    ],
+    "archiveVerification": [
+      "off-diagnostic-only"
+    ],
+    "b6PrefixBytes": [
+      8192,
+      32768,
+      65536,
+      126748
+    ]
+  },
+  "adverse": [
+    "monotone-price-rise",
+    "long-sparse-tail",
+    "budget-starvation"
+  ],
+  "referenceInput": "SHA256SUMS",
+  "prng": "SHA-256 counter streams. Keys derived from version, seed, scenario and component; policy is excluded.",
+  "matrix": "core = each explicit workload row \u00d7 both content variants \u00d7 three fee profiles \u00d7 all eight presets \u00d7 seeds in selected split. Fault rows use medium fees, pseudorandom payloads and the same seeds/presets; W8 is preloaded only. Independent saturated normal-only microbenchmark is reported separately.",
+  "resources": {
+    "unresolvedNonceFamiliesPerPayer": 1,
+    "releaseNonceOn": "canonical mined",
+    "queueCap": 100000,
+    "producerCap": 5000,
+    "producerUrgentRateBytesPerS": 8192,
+    "producerUrgentBurstBytes": 32768,
+    "globalUrgentRateBytesPerS": 16384,
+    "globalUrgentBurstBytes": 126972,
+    "totalBudgetWei": "1000000000000000000000000",
+    "startingBalanceWei": "1000000000000000000000000",
+    "maxFeePerGasWei": "1000000000000",
+    "maxFeePerBlobGasWei": "1000000000000",
+    "feeReplacementPolicy": "same fee caps for all presets; repricing only through common sender",
+    "deadlineMs": [
+      15000,
+      60000,
+      300000
+    ],
+    "guardMs": 2000,
+    "normalReservePercent": 20,
+    "maxBatchBytes": 126972,
+    "maxRecords": 256,
+    "maxBlobsPerTransaction": 1
+  },
+  "simulatedFeeSource": {
+    "rawFiles": [
+      "low.jsonl",
+      "medium.jsonl",
+      "high.jsonl"
+    ],
+    "interpolation": "none; each observation supersedes the previous at observedAtMs",
+    "model": "fixed exogenous background utilization. Trace begins from a modeled initial fee state. Synthetic SHA-256 header identifiers. Transaction receipt or inclusion cannot be inferred from these prices."
+  },
+  "otherSeries": {
+    "local-el-cl": {
+      "minimumPairsPerQualifiedFork": 5,
+      "workloads": [
+        "W1",
+        "W2",
+        "W4"
+      ],
+      "fullFaultRunsPerFork": [
+        "W6",
+        "W7"
+      ]
+    },
+    "testnet": {
+      "batchSizesRecords": [
+        1,
+        8,
+        32
+      ],
+      "transports": [
+        "BLOB",
+        "CALLDATA"
+      ]
+    },
+    "fairnessMicrobenchmark": {
+      "producers": 20,
+      "classes": [
+        "standard"
+      ],
+      "state": "saturated continuous eligible prefixes",
+      "accounting": "distinct finalized marginal bytes and tentative scheduler ledger separately"
+    }
+  }
+}

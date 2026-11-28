@@ -198,7 +198,7 @@ SQLite backup должен применять Online Backup API либо дру�
 
 Если оператор внедряет PostgreSQL PITR, нужны согласованная base backup и непрерывная последовательность WAL; `pg_dump` сам по себе не становится base backup для WAL replay. Этот вариант оформляется отдельным run profile и restore test. [Источник: PostgreSQL continuous archiving](https://www.postgresql.org/docs/current/continuous-archiving.html).
 
-Начальная retention backups: 14 ежедневных и 4 еженедельных verified bundles с отдельным export для release evidence; никакой такой rotation не удаляет единственную raw archive копию. Backup расположен в другом failure domain, чем рабочий volume. R1 требует полного восстановления в чистое окружение, проверки manifests, события до checkpoint, отсутствия двойного business effect и измерения DR RTO≤4h. Crash restart≤60s/RPO=0 для committed local DB — отдельный тест при исправном диске/БД, не замена DR учению.
+Начальная retention backups: 14 ежедневных и 4 еженедельных verified bundles с отдельным export для release evidence; никакой такой rotation не удаляет единственную raw archive копию. Backup расположен в другом failure domain, чем рабочий volume. R1 требует полного восстановления в чистое окружение, проверки manifests, события до checkpoint, отсутствия двойного business effect и измерения DR RTO≤4h. Crash restart≤60s/RPO=0 для committed local DB — отдельный тест при исправном диске/БД, не замена DR учению. [Результаты перезапуска четырёх процессов и порядок воспроизведения](../infra/evidence/service-restart.md).
 
 ## 14.10. Cloud и учебная поставка
 

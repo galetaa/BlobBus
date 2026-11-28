@@ -1,0 +1,149 @@
+{
+  "test": "T-NFR-003",
+  "backlog": "BB-058",
+  "requirement": "REQ-OPS-019",
+  "scope": "Component crash recovery with retained healthy local databases",
+  "sourceCommit": "0374213a9e74d5617b2062b82bef357e9c1d218e",
+  "environment": {
+    "node": "v22.21.1",
+    "postgres": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1)",
+    "kernel": "Linux 6.12.118+deb13-amd64",
+    "testDatabaseFilesystem": "tmpfs",
+    "rpc": "controlled private loopback responses for sender and reader"
+  },
+  "commands": [
+    {
+      "command": "pnpm test:fault",
+      "exit": 0,
+      "tests": 36
+    },
+    {
+      "command": "bash packages/db/test/postgres.sh --test-name-pattern='Real HTTP' ../../apps/publisher/test/admission.test.mjs",
+      "exit": 0,
+      "scope": "export intake timing from the same commit"
+    }
+  ],
+  "samples": {
+    "intake": {
+      "test": "T-NFR-003",
+      "scope": "publisher HTTP intake process with healthy retained PostgreSQL",
+      "fault": "SIGKILL after durable admission commit and before HTTP response",
+      "recoveryEntry": "apps/publisher/dist/cli.js serve",
+      "readyMs": 444.91513099999975,
+      "continuedMs": 493.36485200000016,
+      "limitMs": 60000,
+      "eventId": "0x9a1f9a185aaa6cd01c65c39704dfaff1e6034ccd2f1a236e631f239b28980208",
+      "retryResult": "DUPLICATE",
+      "retainedAcceptedAt": "2026-11-28T23:55:53.428Z",
+      "retainedDeadlineAt": "2026-11-28T23:56:53.428Z"
+    },
+    "sender": {
+      "test": "T-NFR-003",
+      "scope": "publisher sender",
+      "source": "controlled loopback EL/CL fixture, PostgreSQL runtime role",
+      "fault": "SIGKILL after raw bytes reached RPC, before reply",
+      "entry": "apps/publisher/dist/cli.js dispatch-worker",
+      "readyMs": 15512.547402000002,
+      "continuedMs": 15565.489158000002,
+      "limitMs": 60000,
+      "originalState": "SUBMITTING",
+      "recoveredState": "SUBMITTED",
+      "finalResolution": "FINAL_SUCCESS",
+      "queueState": "SETTLED",
+      "finalizedWei": "63000",
+      "reservedWei": "0",
+      "familyId": "7c91b97b-5c4a-4fc0-8ffe-7c1fa8ebd360",
+      "transactionHash": "0x6427363c07d29d2ad2ea701d7d3bf808717cfae9009dc26e5cf47d5e864771cc",
+      "eventId": "0xdd02642fe40a0284236baf1a6d918ebe0c7b934893279ea34629c352ad2cc6b8",
+      "accountNonce": "0",
+      "nextNonce": "1",
+      "sends": 1,
+      "leaseExpiryObserved": true
+    },
+    "reader": {
+      "test": "T-NFR-003",
+      "scope": "reader scan, verification and lane projection",
+      "source": "controlled loopback EL/CL, signed BB-1 calldata, restricted PostgreSQL role",
+      "fault": "SIGKILL during eth_getLogs for block 3 after scan commit for block 2",
+      "entry": "apps/reader/dist/cli.js worker",
+      "readyMs": 1621.2664059999997,
+      "continuedMs": 1623.276421,
+      "limitMs": 60000,
+      "original": {
+        "last_number": "2",
+        "finalized_number": "1",
+        "tip": "0000000000000000000000000000000000000000000000000000000000000065",
+        "halted_reason": null
+      },
+      "restartedRanges": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "end": {
+        "last_number": "3",
+        "finalized_number": "3",
+        "tip": "0000000000000000000000000000000000000000000000000000000000000067",
+        "halted_reason": null
+      },
+      "blockStates": [
+        {
+          "hash": "0000000000000000000000000000000000000000000000000000000000000066",
+          "canonical": false,
+          "finalized": false
+        },
+        {
+          "hash": "00000000000000000000000000000000000000000000000000000000000000ca",
+          "canonical": true,
+          "finalized": true
+        }
+      ],
+      "eventIds": [
+        "0x0db1504f20162a1ed857726299e9ed24ca0b447cf73695181c3107ddb54e5bbf",
+        "0xe50585aae471cb9ded50486b6d4249e5a9d7b30895b28c0fb0cca2868841a6d0"
+      ],
+      "finalizedSequence": "2"
+    },
+    "consumer": {
+      "test": "T-NFR-003",
+      "scope": "consumer worker with healthy SQLite and PostgreSQL reader",
+      "chainSource": "retained finalized calldata fixture",
+      "fault": "SIGKILL after reader ACK commit, before local receipt",
+      "entry": "apps/demo-consumer/dist/cli.js worker",
+      "readyMs": 349.28208799999993,
+      "continuedMs": 350.4329819999998,
+      "limitMs": 60000,
+      "eventIds": [
+        "0x0db1504f20162a1ed857726299e9ed24ca0b447cf73695181c3107ddb54e5bbf",
+        "0xe50585aae471cb9ded50486b6d4249e5a9d7b30895b28c0fb0cca2868841a6d0"
+      ],
+      "retainedCommitId": "e5e80bf5-7025-4800-8411-1bca6dd99413",
+      "receipts": [
+        {
+          "deliveryId": "34204958-a940-40c1-bb79-4ccec9d643a7",
+          "result": "ACKNOWLEDGED",
+          "sequence": "1"
+        },
+        {
+          "deliveryId": "34204958-a940-40c1-bb79-4ccec9d643a7",
+          "result": "ALREADY_ACKNOWLEDGED",
+          "sequence": "1"
+        },
+        {
+          "deliveryId": "1599b64b-5516-42bb-99b9-562ea89b9f91",
+          "result": "ACKNOWLEDGED",
+          "sequence": "2"
+        }
+      ],
+      "localJob": "STARTED",
+      "localCursor": "2",
+      "remoteCursor": "2",
+      "jobRows": 1
+    }
+  }
+}

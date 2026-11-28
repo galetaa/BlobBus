@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router'
 import Link from 'next/link'
+import { EventCatalogue } from './event-catalogue'
 import { EventContent } from './event-content'
 import { PageControls, useEventPage } from './event-page'
 import {
@@ -14,6 +15,7 @@ export function EventSearch() {
   return (
     <>
       <Heading title="События и восстановление" />
+      <EventCatalogue />
       {['event', 'checkpoint'].map((kind) => {
         const event = kind === 'event'
         return (

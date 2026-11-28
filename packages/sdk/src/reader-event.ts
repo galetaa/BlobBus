@@ -10,6 +10,8 @@ import {
   readerCheckpoint,
   readerRecordContent,
   evidenceFilters,
+  eventSearchFilters,
+  eventSearchPage,
   signaturePage,
   occurrencePage,
 } from '@blobbus/config/reader-view'
@@ -97,6 +99,44 @@ export class ReaderEventClient {
           : 128 * 1024,
     )
   }
+  private pageParams(
+    limit: number | undefined,
+    cursor: string | undefined,
+    filters: Record<string, string | undefined>,
+  ) {
+    z.number().int().min(1).max(500).optional().parse(limit)
+    z.string().min(1).max(180).optional().parse(cursor)
+    const params = new URLSearchParams({ appId: this.manifest.appId })
+    for (const [name, value] of Object.entries(filters))
+      if (value !== undefined) params.set(name, value)
+    if (limit !== undefined) params.set('limit', String(limit))
+    if (cursor !== undefined) params.set('cursor', cursor)
+    return params
+  }
+  async listEvents(
+    limit?: number,
+    cursor?: string,
+    filters: Record<string, string | undefined> = {},
+  ) {
+    const params = this.pageParams(
+      limit,
+      cursor,
+      eventSearchFilters.parse(filters),
+    )
+    const page = eventSearchPage.parse(
+      await this.read('/v1/events?' + params, 'READER_EVENT_NOT_FOUND', 'page'),
+    )
+    if (
+      page.items.some(
+        (row) =>
+          row.appId !== this.manifest.appId ||
+          row.chainId !== String(this.manifest.domain.chainId) ||
+          row.registry !== this.manifest.domain.verifyingContract,
+      )
+    )
+      throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    return page
+  }
   async getEvidencePage(
     id: string,
     resource: 'signatures' | 'occurrences',
@@ -105,15 +145,11 @@ export class ReaderEventClient {
     filters: Record<string, string | undefined> = {},
   ) {
     z.enum(['signatures', 'occurrences']).parse(resource)
-    z.number().int().min(1).max(500).optional().parse(limit)
-    z.string().min(1).max(180).optional().parse(cursor)
-    const params = new URLSearchParams({ appId: this.manifest.appId })
-    for (const [name, value] of Object.entries(
+    const params = this.pageParams(
+      limit,
+      cursor,
       evidenceFilters[resource].parse(filters),
-    ))
-      if (value !== undefined) params.set(name, value)
-    if (limit !== undefined) params.set('limit', String(limit))
-    if (cursor !== undefined) params.set('cursor', cursor)
+    )
     const result = await this.read(
       '/v1/events/' + bytes32(id) + '/' + resource + '?' + params,
       'READER_EVENT_NOT_FOUND',

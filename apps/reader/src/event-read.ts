@@ -37,12 +37,10 @@ export function readerEventRoutes(
           await c.query(
             `SELECT e.event_type,e.previous_event_id,e.schema_id,e.sequence,e.created_at_ms,e.payload_hash,octet_length(e.payload) payload_bytes,e.first_seen_at,e.service_class,
       l.lane_id,l.producer,l.producer_epoch,l.stream_id,x.chain_id,x.registry,v.verification,v.revision,v.manifest_version,v.reason_codes,v.checked_at,
-      v.schema_result,v.authorization_result,e.lane_pk,sc.halted_reason,lp.finalized_sequence, lp.conflict_at,
-      EXISTS(SELECT 1 FROM reader.projection_work w WHERE w.lane_pk=l.id) dirty,
-      (SELECT id FROM reader.conflict_evidence ce WHERE ce.lane_pk=l.id AND ce.sequence<=e.sequence ORDER BY ce.sequence,ce.id LIMIT 1) conflict_id
+      v.schema_result,v.authorization_result
       FROM reader.event_contents e JOIN reader.lanes l ON l.id=e.lane_pk JOIN reader.contexts x ON x.id=e.context_id
       JOIN reader.scan_cursors sc ON sc.context_id=x.id LEFT JOIN reader.event_validation v ON v.context_id=e.context_id AND v.event_id=e.event_id
-      LEFT JOIN reader.lane_projections lp ON lp.lane_pk=l.id WHERE e.context_id=$1 AND e.event_id=$2`,
+      WHERE e.context_id=$1 AND e.event_id=$2`,
             args,
           )
         ).rows[0]
@@ -129,30 +127,17 @@ export function readerEventRoutes(
           )
         ).rows
         const proof = (
-          await c.query(
-            `SELECT coalesce(bool_or(b.canonical AND b.finalized),false) finalized,
-      coalesce(bool_or(b.canonical AND b.finalized AND pc.availability='AVAILABLE' AND pc.structure_status IN ('VALID','PARTIALLY_VALID') AND o.authentic_authorized AND o.record_result='VALID'),false) eligible,
-      max(greatest(p.first_seen_at,pc.verified_at)) updated FROM reader.event_occurrences o JOIN reader.publications p ON p.id=o.publication_id
-      JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash JOIN reader.publication_contents pc ON pc.publication_id=p.id
-      WHERE o.context_id=$1 AND o.event_id=$2`,
+          await c.query<{
+            updated: Date | null
+            conflict_id: string | null
+            blocking_reasons: string[]
+          }>(
+            'SELECT updated,conflict_id,blocking_reasons FROM reader.event_read_status WHERE context_id=$1 AND event_id=$2',
             args,
           )
         ).rows[0]
-        const blockingReasons = []
-        if (row.halted_reason) blockingReasons.push('READER_HALTED')
-        if (row.conflict_id) blockingReasons.push('CONFLICT')
-        if (base.verification !== 'VALID')
-          blockingReasons.push(base.verification)
-        if (row.authorization_result !== 'AUTHORIZED')
-          blockingReasons.push('UNAUTHORIZED')
-        if (!proof.finalized) blockingReasons.push('NOT_FINALIZED')
-        if (!proof.eligible) blockingReasons.push('NO_VERIFIED_OCCURRENCE')
-        if (
-          row.dirty ||
-          row.finalized_sequence === null ||
-          BigInt(row.finalized_sequence) < BigInt(row.sequence)
-        )
-          blockingReasons.push('PREFIX_PENDING')
+        if (!proof) throw new Error('READER_STATE_UNAVAILABLE')
+        const blockingReasons = proof.blocking_reasons
         return {
           ...base,
           verifierVersion: String(sigs[0]?.verifier_version ?? 'BB-1'),
@@ -174,7 +159,7 @@ export function readerEventRoutes(
               proof.updated?.getTime() ?? 0,
             ),
           ).toISOString(),
-          ...(row.conflict_id ? { conflictId: row.conflict_id } : {}),
+          ...(proof.conflict_id ? { conflictId: proof.conflict_id } : {}),
           signatureEvidence: sigs.map((s) => ({
             signatureHash: dbHex(s.signature_hash),
             cryptoResult: s.crypto_result,

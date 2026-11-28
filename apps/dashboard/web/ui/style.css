@@ -643,3 +643,6 @@ summary {
   max-height: 24rem;
   overflow: auto;
 }
+
+.event-result { min-width: 0; }
+.event-result h3 a { overflow-wrap: anywhere; }

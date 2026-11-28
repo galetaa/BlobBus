@@ -77,6 +77,32 @@ export const readerEvent = z.strictObject({
 })
 
 export const signatureEvidence = readerEvent.shape.signatureEvidence.element
+export const eventSummary = z.strictObject({
+  eventId: hash,
+  laneId: hash,
+  appId: hash,
+  chainId: readerEvent.shape.metadata.shape.chainId,
+  registry: addr,
+  producer: addr,
+  producerEpoch: uint64,
+  streamId: hash,
+  sequence: uint64,
+  schemaId: hash,
+  eventType: readerEvent.shape.metadata.shape.eventType,
+  serviceClass: readerEvent.shape.metadata.shape.serviceClass,
+  payloadBytes: z.number().int().min(0).max(126972),
+  createdAtMs: uint64,
+  firstSeenAt: z.iso.datetime(),
+  verification: readerEvent.shape.verification,
+  occurrenceCount: uint64,
+  transports: z.array(occurrence.shape.transport).max(2),
+  chainStates: z.array(occurrence.shape.chainState).max(3),
+  availability: z.array(occurrence.shape.availability).max(4),
+  batchStates: z
+    .array(z.enum(['VALID', 'PARTIALLY_VALID', 'STRUCTURE_INVALID']))
+    .max(3),
+  blockingReasons: readerEvent.shape.blockingReasons,
+})
 export const evidenceFilters = {
   signatures: z.strictObject({
     signatureHash: hash.optional(),
@@ -90,6 +116,32 @@ export const evidenceFilters = {
     chainState: occurrence.shape.chainState.optional(),
     availability: occurrence.shape.availability.optional(),
   }),
+}
+
+export const eventSearchFilters = evidenceFilters.occurrences.extend({
+  eventId: hash.optional(),
+  laneId: hash.optional(),
+  streamId: hash.optional(),
+  producer: addr.optional(),
+  producerEpoch: uint64.optional(),
+  sequenceFrom: uint64.optional(),
+  sequenceTo: uint64.optional(),
+  schemaId: hash.optional(),
+  serviceClass: z.enum(['1', '2', '3']).optional(),
+  verification: readerEvent.shape.verification.optional(),
+  timeField: z
+    .enum(['createdAt', 'firstSeenAt', 'includedAt', 'finalizedAt'])
+    .optional(),
+  timeFrom: z.iso.datetime().optional(),
+  timeTo: z.iso.datetime().optional(),
+})
+
+export function unsupportedReaderFilter(error: z.ZodError) {
+  return error.issues.some(
+    (issue) =>
+      issue.code === 'unrecognized_keys' ||
+      (issue.code === 'invalid_value' && issue.path[0] === 'timeField'),
+  )
 }
 
 function evidencePage<T extends z.ZodType>(item: T) {
@@ -113,6 +165,7 @@ function evidencePage<T extends z.ZodType>(item: T) {
         BigInt(page.totalMatched) >= BigInt(page.items.length),
     )
 }
+export const eventSearchPage = evidencePage(eventSummary)
 export const signaturePage = evidencePage(signatureEvidence)
 export const occurrencePage = evidencePage(occurrence)
 

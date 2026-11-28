@@ -1,0 +1,14 @@
+{
+  "source": "LOCAL_POSTGRESQL_READER",
+  "checkedAt": "2026-11-28T18:37:35.303Z",
+  "eventRows": 100001,
+  "metadataState": "UNVERIFIED",
+  "broadStatus": 422,
+  "broadCode": "FILTER_TOO_BROAD",
+  "broadElapsedMs": 822,
+  "maximumRows": "100000",
+  "maximumPageSize": 500,
+  "exactElapsedMs": 2326,
+  "narrowedRows": "500",
+  "lastEventId": "0x61acffbad029bc341139bff5365605025cb091b7d1634cd6d76b37999ae7362b"
+}

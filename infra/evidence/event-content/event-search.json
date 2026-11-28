@@ -1,0 +1,20 @@
+{
+  "source": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM",
+  "checkedAt": "2026-11-28T18:37:12.146Z",
+  "immutableSnapshotCount": "23",
+  "newSnapshotCount": "24",
+  "largeSequence": "9007199254740993",
+  "logicalEventCountForTwoOccurrences": 1,
+  "occurrenceStates": [
+    "FINALIZED",
+    "ORPHANED"
+  ],
+  "scopeChange": 409,
+  "frozenVerification": "UNVERIFIED",
+  "currentVerification": "INVALID",
+  "foreignSession": 409,
+  "outOfScopeCount": "0",
+  "sameOccurrenceFinalityAndOrphanMatches": "0",
+  "filterUrlSurvivedReloadAndBack": true,
+  "viewportWidth": 360
+}

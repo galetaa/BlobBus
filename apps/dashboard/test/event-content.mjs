@@ -1,5 +1,6 @@
 // The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
 import test from 'node:test'
+import { checkEventSearch } from './event-search.mjs'
 import { checkEventPages } from './event-pages.mjs'
 import { Buffer } from 'node:buffer'
 import process from 'node:process'
@@ -156,7 +157,38 @@ test('explicit evidence read, binary download, signed identity and intersected g
   assert.equal(known.id, envelope.expectedEventId)
   const orphan = await retainOccurrence(db, ctx, known, false)
   const finalized = await retainOccurrence(db, ctx, known, true)
+  await migrateStore(owner, 'reader', 13)
+  const saved = (
+    await db.query(
+      `INSERT INTO reader.api_snapshots(principal_id,slot,context_id,event_id,resource,filters,page_size)
+     VALUES($1,1,$2,$3,'occurrences',$4,1) RETURNING id`,
+      [
+        randomUUID(),
+        ctx,
+        hex(known.id),
+        {
+          appId: manifest.appId,
+          sort: 'blockNumber,logIndex,recordIndex,publicationId',
+        },
+      ],
+    )
+  ).rows[0].id
+  await db.query(
+    `INSERT INTO reader.api_snapshot_rows(snapshot_id,ordinal,metadata)
+     SELECT $1,row_number() OVER(ORDER BY number,log_index,record_index,id),metadata FROM reader.occurrence_metadata WHERE context_id=$2 AND event_id=$3`,
+    [saved, ctx, hex(known.id)],
+  )
   await migrateStore(owner, 'reader')
+  const retained = await db.query(
+    'SELECT s.scope_digest,r.metadata FROM reader.api_snapshots s JOIN reader.api_snapshot_rows r ON r.snapshot_id=s.id WHERE s.id=$1 ORDER BY r.ordinal',
+    [saved],
+  )
+  assert.equal(retained.rows.length, 2)
+  assert.equal(retained.rows[0].scope_digest, null)
+  assert.deepEqual(retained.rows.map((r) => r.metadata.chainState).sort(), [
+    'FINALIZED',
+    'ORPHANED',
+  ])
   const note = '<b>Сохранённая строка</b>'
   const prefix = Buffer.concat([
     Buffer.from(note),
@@ -361,6 +393,19 @@ test('explicit evidence read, binary download, signed identity and intersected g
       })
       .screenshot({ path: join(evidence, 'record-content.png') })
   }
+  await checkEventSearch({
+    admin,
+    db,
+    ctx,
+    keyId,
+    upstream,
+    bearer: formatApiKey(keyId, secret),
+    base,
+    view,
+    owner: page,
+    known,
+    evidence,
+  })
   const pagination = await checkEventPages({
     admin, db, page, viewer: view, base, upstream,
     appId: manifest.appId, ctx, event: known,

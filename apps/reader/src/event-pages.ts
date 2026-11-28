@@ -2,7 +2,12 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { FastifyInstance } from 'fastify'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
-import { evidenceFilters } from '@blobbus/config/reader-view'
+import { eventReadScope, freezeEventSearch } from './event-search.js'
+import {
+  evidenceFilters,
+  eventSearchFilters,
+  unsupportedReaderFilter,
+} from '@blobbus/config/reader-view'
 import { checkApiGrant } from '@blobbus/db/api-grant'
 import { dbBytes, dbHex, inTransaction } from '@blobbus/db/transaction'
 
@@ -20,8 +25,10 @@ const base = {
 }
 const signatureQuery = evidenceFilters.signatures.extend(base)
 const occurrenceQuery = evidenceFilters.occurrences.extend(base)
-type Resource = 'signatures' | 'occurrences'
+const eventQuery = eventSearchFilters.extend(base)
+type Resource = 'events' | 'signatures' | 'occurrences'
 const order = {
+  events: 'firstSeenAt,ingestId',
   signatures: 'checkedAt,id',
   occurrences: 'blockNumber,logIndex,recordIndex,publicationId',
 }
@@ -85,7 +92,8 @@ type Snapshot = {
   id: string
   context_id: string
   principal_id: string
-  event_id: Buffer
+  event_id: Buffer | null
+  scope_digest: Buffer | null
   resource: Resource
   filters: Record<string, string>
   page_size: number
@@ -95,7 +103,8 @@ type Snapshot = {
 type Selection = {
   principal: string
   ctx: string
-  event: Buffer
+  event: Buffer | null
+  scope: Awaited<ReturnType<typeof eventReadScope>> | null
   resource: Resource
   limit: number | undefined
   requested: Record<string, string | undefined>
@@ -104,7 +113,7 @@ async function resumeSnapshot(
   c: PoolClient,
   key: Buffer,
   cursor: string,
-  { principal, ctx, event, resource, limit, requested }: Selection,
+  { principal, ctx, event, resource, limit, requested, scope }: Selection,
 ) {
   const match = cursorPattern.exec(cursor)
   if (!match || !z.uuid().safeParse(match[1]).success)
@@ -125,7 +134,11 @@ async function resumeSnapshot(
   if (
     info.principal_id !== principal ||
     info.context_id !== ctx ||
-    !event.equals(info.event_id) ||
+    (event
+      ? !info.event_id || !event.equals(info.event_id)
+      : info.event_id !== null) ||
+    (scope &&
+      (!info.scope_digest || !scope.digest.equals(info.scope_digest))) ||
     info.resource !== resource ||
     (limit !== undefined && info.page_size !== limit) ||
     Object.entries(requested).some(([k, v]) => info.filters[k] !== v)
@@ -137,7 +150,7 @@ async function createSnapshot(
   c: PoolClient,
   appId: string,
   deadline: number,
-  { principal, ctx, event, resource, limit, requested }: Selection,
+  { principal, ctx, event, resource, limit, requested, scope }: Selection,
 ) {
   if (!requested.appId) throw new Error('INVALID_REQUEST')
   if (requested.appId !== appId) throw new Error('NOT_FOUND')
@@ -153,16 +166,33 @@ async function createSnapshot(
     BigInt(filters.blockFrom) > BigInt(filters.blockTo)
   )
     throw new Error('INVALID_REQUEST')
+  if (
+    filters.sequenceFrom &&
+    filters.sequenceTo &&
+    BigInt(filters.sequenceFrom) > BigInt(filters.sequenceTo)
+  )
+    throw new Error('INVALID_REQUEST')
+  if (
+    filters.timeFrom &&
+    filters.timeTo &&
+    (
+      await c.query('SELECT $1::timestamptz > $2::timestamptz AS reversed', [
+        filters.timeFrom,
+        filters.timeTo,
+      ])
+    ).rows[0].reversed
+  )
+    throw new Error('INVALID_REQUEST')
   await c.query(
     'DELETE FROM reader.api_snapshots WHERE expires_at<=transaction_timestamp()',
   )
   const snap = (
     await c.query<Snapshot>(
-      `INSERT INTO reader.api_snapshots(principal_id,slot,context_id,event_id,resource,filters,page_size)
-                 SELECT $1,n,$2,$3,$4,$5,$6 FROM generate_series(1,4) AS n
+      `INSERT INTO reader.api_snapshots(principal_id,slot,context_id,event_id,resource,filters,page_size,scope_digest)
+                 SELECT $1,n,$2,$3,$4,$5,$6,$7 FROM generate_series(1,4) AS n
                  WHERE NOT EXISTS(SELECT 1 FROM reader.api_snapshots WHERE principal_id=$1 AND slot=n)
                  ORDER BY n LIMIT 1 ON CONFLICT(principal_id,slot) DO NOTHING RETURNING *`,
-      [principal, ctx, event, resource, filters, limit ?? 100],
+      [principal, ctx, event, resource, filters, limit ?? 100, scope?.digest],
     )
   ).rows[0]
   if (!snap) throw new Error('SNAPSHOT_LIMIT')
@@ -171,7 +201,10 @@ async function createSnapshot(
   await c.query("SELECT set_config('statement_timeout',$1,true)", [
     String(remaining),
   ])
-  await freezeRows(c, resource, snap.id, ctx, event, filters)
+  if (resource === 'events' && scope)
+    await freezeEventSearch(c, snap.id, ctx, scope.grants, filters)
+  else if (event) await freezeRows(c, resource, snap.id, ctx, event, filters)
+  else throw new Error('INVALID_REQUEST')
   if (performance.now() >= deadline) throw new Error('SNAPSHOT_BUILD_BUSY')
   return { snap, after: 0 }
 }
@@ -183,117 +216,137 @@ export function eventPageRoutes(
   ctx: string,
   appId: string,
 ) {
-  for (const resource of ['signatures', 'occurrences'] as const) {
-    api.get('/v1/events/:id/' + resource, async (r) => {
-      const { id } = z.strictObject({ id: hash }).parse(r.params)
-      const parsed = (
-        resource === 'signatures' ? signatureQuery : occurrenceQuery
-      ).safeParse(r.query)
-      if (!parsed.success) {
-        if (
-          parsed.error.issues.some(
-            (issue) => issue.code === 'unrecognized_keys',
-          )
-        )
-          throw new Error('UNSUPPORTED_FILTER')
-        throw parsed.error
-      }
-      const { cursor, limit, ...requested } = parsed.data
-      const event = dbBytes(id)
-      const coarse = await checkApiGrant(
-        auth,
-        r.headers.authorization,
-        appId,
-        undefined,
-        'events:read',
-      )
-      if (coarse.error) throw new Error(coarse.error)
-      const row = (
-        await db.query(
-          `SELECT l.producer,l.producer_epoch,e.service_class FROM reader.event_contents e
-         JOIN reader.lanes l ON l.id=e.lane_pk WHERE e.context_id=$1 AND e.event_id=$2`,
-          [ctx, event],
-        )
-      ).rows[0]
-      if (!row) throw new Error('NOT_FOUND')
-      const grant = await checkApiGrant(
-        auth,
-        r.headers.authorization,
-        appId,
-        {
-          producer: dbHex(row.producer),
-          producerEpoch: String(row.producer_epoch),
-          serviceClass: row.service_class,
-        },
-        'events:read',
-      )
-      if (grant.error)
-        throw new Error(
-          grant.error === 'SCOPE_DENIED' ? 'NOT_FOUND' : grant.error,
-        )
-      const deadline = performance.now() + 3000
-      for (let attempt = 0; ; attempt++) {
-        try {
-          return await inTransaction(db, async (c) => {
-            await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
-            await c.query("SET LOCAL statement_timeout='3000ms'")
-            const key: Buffer = (
-              await c.query('SELECT key_bytes FROM reader.api_cursor_key')
-            ).rows[0].key_bytes
-            const selection = {
-              principal: grant.id,
-              ctx,
-              event,
-              resource,
-              limit,
-              requested,
-            }
-            const { snap, after } = cursor
-              ? await resumeSnapshot(c, key, cursor, selection)
-              : await createSnapshot(c, appId, deadline, selection)
-            const total =
-              (
-                await c.query(
-                  'SELECT max(ordinal) AS last FROM reader.api_snapshot_rows WHERE snapshot_id=$1',
-                  [snap.id],
-                )
-              ).rows[0].last ?? 0
-            const page = (
-              await c.query(
-                'SELECT metadata,ordinal FROM reader.api_snapshot_rows WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3',
-                [snap.id, after, snap.page_size],
-              )
-            ).rows
-            const last = page.at(-1)?.ordinal ?? 0
-            const hasMore = last < total
-            const token = [snap.id, last, snap.expires_at.getTime()].join('.')
-            if (!cursor && !hasMore)
-              await c.query('DELETE FROM reader.api_snapshots WHERE id=$1', [
-                snap.id,
-              ])
-            return {
-              snapshot: {
-                id: snap.id,
-                createdAt: snap.created_at.toISOString(),
-                expiresAt: snap.expires_at.toISOString(),
-              },
-              items: page.map((item) => item.metadata),
-              totalMatched: String(total),
-              hasMore,
-              ...(hasMore ? { nextCursor: token + '.' + mac(key, token) } : {}),
-              requestId: r.id,
-            }
-          })
-        } catch (error) {
-          const code = (error as { code?: string }).code
-          if (code === '40001' || code === '40P01') {
-            if (attempt < 4) continue
-            throw new Error('SNAPSHOT_BUILD_BUSY')
-          }
-          if (code === '57014') throw new Error('SNAPSHOT_BUILD_BUSY')
-          throw error
+  for (const resource of ['events', 'signatures', 'occurrences'] as const) {
+    api.get(
+      resource === 'events' ? '/v1/events' : '/v1/events/:id/' + resource,
+      async (r) => {
+        const event =
+          resource === 'events'
+            ? null
+            : dbBytes(z.strictObject({ id: hash }).parse(r.params).id)
+        const parsed = (
+          resource === 'events'
+            ? eventQuery
+            : resource === 'signatures'
+              ? signatureQuery
+              : occurrenceQuery
+        ).safeParse(r.query)
+        if (!parsed.success) {
+          if (unsupportedReaderFilter(parsed.error))
+            throw new Error('UNSUPPORTED_FILTER')
+          throw parsed.error
         }
-      }
-    })
+        const { cursor, limit, ...requested } = parsed.data
+        const coarse = await checkApiGrant(
+          auth,
+          r.headers.authorization,
+          appId,
+          undefined,
+          'events:read',
+        )
+        if (coarse.error) throw new Error(coarse.error)
+        const scope = event
+          ? null
+          : await eventReadScope(auth, coarse.id, appId)
+        if (event) {
+          const row = (
+            await db.query(
+              `SELECT l.producer,l.producer_epoch,e.service_class FROM reader.event_contents e
+         JOIN reader.lanes l ON l.id=e.lane_pk WHERE e.context_id=$1 AND e.event_id=$2`,
+              [ctx, event],
+            )
+          ).rows[0]
+          if (!row) throw new Error('NOT_FOUND')
+          const grant = await checkApiGrant(
+            auth,
+            r.headers.authorization,
+            appId,
+            {
+              producer: dbHex(row.producer),
+              producerEpoch: String(row.producer_epoch),
+              serviceClass: row.service_class,
+            },
+            'events:read',
+          )
+          if (grant.error)
+            throw new Error(
+              grant.error === 'SCOPE_DENIED' ? 'NOT_FOUND' : grant.error,
+            )
+        }
+        const deadline = performance.now() + 3000
+        for (let attempt = 0; ; attempt++) {
+          try {
+            return await inTransaction(db, async (c) => {
+              await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+              await c.query("SET LOCAL statement_timeout='3000ms'")
+              const key: Buffer = (
+                await c.query('SELECT key_bytes FROM reader.api_cursor_key')
+              ).rows[0].key_bytes
+              const selection = {
+                principal: coarse.id,
+                scope,
+                ctx,
+                event,
+                resource,
+                limit,
+                requested,
+              }
+              const { snap, after } = cursor
+                ? await resumeSnapshot(c, key, cursor, selection)
+                : await createSnapshot(c, appId, deadline, selection)
+              const total =
+                (
+                  await c.query(
+                    'SELECT max(ordinal) AS last FROM reader.api_snapshot_rows WHERE snapshot_id=$1',
+                    [snap.id],
+                  )
+                ).rows[0].last ?? 0
+              const page = (
+                await c.query(
+                  resource === 'events'
+                    ? `WITH page AS MATERIALIZED (SELECT metadata,ordinal FROM reader.api_snapshot_rows
+                         WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3)
+                       SELECT i.metadata||p.metadata AS metadata,p.ordinal FROM page p JOIN reader.event_identity_metadata i
+                         ON i.context_id=$4 AND i.event_id=decode(substr(p.metadata->>'eventId',3),'hex') ORDER BY p.ordinal`
+                    : 'SELECT metadata,ordinal FROM reader.api_snapshot_rows WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3',
+                  resource === 'events'
+                    ? [snap.id, after, snap.page_size, ctx]
+                    : [snap.id, after, snap.page_size],
+                )
+              ).rows
+              const last = page.at(-1)?.ordinal ?? 0
+              const hasMore = last < total
+              const token = [snap.id, last, snap.expires_at.getTime()].join('.')
+              if (!cursor && !hasMore)
+                await c.query('DELETE FROM reader.api_snapshots WHERE id=$1', [
+                  snap.id,
+                ])
+              return {
+                snapshot: {
+                  id: snap.id,
+                  createdAt: snap.created_at.toISOString(),
+                  expiresAt: snap.expires_at.toISOString(),
+                },
+                items: page.map((item) => item.metadata),
+                totalMatched: String(total),
+                hasMore,
+                ...(hasMore
+                  ? { nextCursor: token + '.' + mac(key, token) }
+                  : {}),
+                requestId: r.id,
+              }
+            })
+          } catch (error) {
+            const code = (error as { code?: string }).code
+            if (code === '40001' || code === '40P01') {
+              if (attempt < 4) continue
+              throw new Error('SNAPSHOT_BUILD_BUSY')
+            }
+            if (code === '57014') throw new Error('SNAPSHOT_BUILD_BUSY')
+            throw error
+          }
+        }
+      },
+    )
   }
 }

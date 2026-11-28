@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { z } from 'zod'
 import { ApiError, call } from './api'
 import { ErrorBox, Field } from './shared'
@@ -11,8 +11,9 @@ type Page = {
 
 export function useEventPage<T extends Page>(
   id: string,
-  collection: 'signatures' | 'occurrences',
+  collection: 'events' | 'signatures' | 'occurrences',
   schema: z.ZodType<T>,
+  initialFilters: Record<string, string> = {},
 ) {
   const [first, setFirst] = useState<T>()
   const [page, setPage] = useState<T>()
@@ -22,7 +23,7 @@ export function useEventPage<T extends Page>(
   const [busy, setBusy] = useState(false)
   const [expired, setExpired] = useState(false)
 
-  const [filters, setFilters] = useState<Record<string, string>>({})
+  const [filters, setFilters] = useState<Record<string, string>>(initialFilters)
   async function load(target: number, reset = false, selection = filters) {
     if (busy) return
     setError('')
@@ -42,7 +43,11 @@ export function useEventPage<T extends Page>(
         for (const [key, value] of Object.entries(selection))
           query.set(key, value)
       const checked = await call(
-        'events/' + id + '/' + collection + '?' + query,
+        (collection === 'events'
+          ? 'events'
+          : 'events/' + id + '/' + collection) +
+          '?' +
+          query,
         schema,
       )
       if (returningToFirst && checked.snapshot.id !== first.snapshot.id)
@@ -83,92 +88,98 @@ export function useEventPage<T extends Page>(
 export function PageControls({
   state,
   label,
+  filterForm,
 }: {
   state: ReturnType<typeof useEventPage<Page>>
   label: string
+  filterForm?: ReactNode
 }) {
   const { page, index, busy, expired, load, error } = state
   return (
     <div>
-      <details>
-        <summary>
-          Фильтр {state.collection === 'signatures' ? 'подписей' : 'включений'}
-        </summary>
-        <form
-          className="form"
-          onSubmit={(e) => {
-            e.preventDefault()
-            const values: Record<string, string> = {}
-            for (const [key, value] of new FormData(e.currentTarget))
-              if (typeof value === 'string' && value !== '') values[key] = value
-            void load(0, true, values)
-          }}
-        >
-          {state.collection === 'signatures' ? (
-            <>
-              <Field title="Результат подписи">
-                <select name="cryptoResult">
-                  <option value="">Все результаты</option>
-                  {['VALID', 'INVALID', 'UNVERIFIED'].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-              </Field>
-              <Field title="Хеш искомой подписи">
-                <input name="signatureHash" pattern="0x[0-9a-f]{64}" />
-              </Field>
-            </>
-          ) : (
-            <>
-              <Field title="Состояние включения">
-                <select name="chainState">
-                  <option value="">Все состояния</option>
-                  {['INCLUDED', 'FINALIZED', 'ORPHANED'].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-              </Field>
-              <Field title="Доступность данных">
-                <select name="availability">
-                  <option value="">Любая</option>
-                  {['UNKNOWN', 'AVAILABLE', 'UNAVAILABLE', 'CORRUPT'].map(
-                    (v) => (
+      {filterForm ?? (
+        <details>
+          <summary>
+            Фильтр{' '}
+            {state.collection === 'signatures' ? 'подписей' : 'включений'}
+          </summary>
+          <form
+            className="form"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const values: Record<string, string> = {}
+              for (const [key, value] of new FormData(e.currentTarget))
+                if (typeof value === 'string' && value !== '')
+                  values[key] = value
+              void load(0, true, values)
+            }}
+          >
+            {state.collection === 'signatures' ? (
+              <>
+                <Field title="Результат подписи">
+                  <select name="cryptoResult">
+                    <option value="">Все результаты</option>
+                    {['VALID', 'INVALID', 'UNVERIFIED'].map((v) => (
                       <option key={v}>{v}</option>
-                    ),
-                  )}
-                </select>
-              </Field>
-              <Field title="Транспорт включения">
-                <select name="transport">
-                  <option value="">Любой</option>
-                  <option>BLOB</option>
-                  <option>CALLDATA</option>
-                </select>
-              </Field>
-              <Field title="С блока">
-                <input
-                  name="blockFrom"
-                  inputMode="numeric"
-                  pattern="0|[1-9][0-9]{0,19}"
-                />
-              </Field>
-              <Field title="По блок включительно">
-                <input
-                  name="blockTo"
-                  inputMode="numeric"
-                  pattern="0|[1-9][0-9]{0,19}"
-                />
-              </Field>
-              <Field title="Хеш транзакции">
-                <input name="txHash" pattern="0x[0-9a-f]{64}" />
-              </Field>
-            </>
-          )}
-          <button type="submit" disabled={busy}>
-            Применить фильтр
-          </button>
-        </form>
-      </details>
+                    ))}
+                  </select>
+                </Field>
+                <Field title="Хеш искомой подписи">
+                  <input name="signatureHash" pattern="0x[0-9a-f]{64}" />
+                </Field>
+              </>
+            ) : (
+              <>
+                <Field title="Состояние включения">
+                  <select name="chainState">
+                    <option value="">Все состояния</option>
+                    {['INCLUDED', 'FINALIZED', 'ORPHANED'].map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                  </select>
+                </Field>
+                <Field title="Доступность данных">
+                  <select name="availability">
+                    <option value="">Любая</option>
+                    {['UNKNOWN', 'AVAILABLE', 'UNAVAILABLE', 'CORRUPT'].map(
+                      (v) => (
+                        <option key={v}>{v}</option>
+                      ),
+                    )}
+                  </select>
+                </Field>
+                <Field title="Транспорт включения">
+                  <select name="transport">
+                    <option value="">Любой</option>
+                    <option>BLOB</option>
+                    <option>CALLDATA</option>
+                  </select>
+                </Field>
+                <Field title="С блока">
+                  <input
+                    name="blockFrom"
+                    inputMode="numeric"
+                    pattern="0|[1-9][0-9]{0,19}"
+                  />
+                </Field>
+                <Field title="По блок включительно">
+                  <input
+                    name="blockTo"
+                    inputMode="numeric"
+                    pattern="0|[1-9][0-9]{0,19}"
+                  />
+                </Field>
+                <Field title="Хеш транзакции">
+                  <input name="txHash" pattern="0x[0-9a-f]{64}" />
+                </Field>
+              </>
+            )}
+            <button type="submit" disabled={busy}>
+              Применить фильтр
+            </button>
+          </form>
+        </details>
+      )}
       {page && (
         <p aria-live="polite">
           Страница {index + 1} · Всего {page.totalMatched} · Снимок{' '}

@@ -246,7 +246,7 @@ function Workspace({
                 }
               />
             ) : (
-              <EventSearch />
+              <EventSearch key={s.userId + s.authRevision} />
             )
           ) : c.error ? (
             <>

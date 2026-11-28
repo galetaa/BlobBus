@@ -1,0 +1,29 @@
+{
+  "test": "T-REL-011",
+  "environment": "loopback HTTP, independent SQLite WAL stores reopened after response loss",
+  "results": [
+    {
+      "deduplicates": true,
+      "eventId": "0x0db1504f20162a1ed857726299e9ed24ca0b447cf73695181c3107ddb54e5bbf",
+      "afterLostResponse": "UNKNOWN",
+      "afterRestart": "CONFIRMED",
+      "clientAttempts": 2,
+      "localJobs": 1,
+      "observedRemoteEffects": 1,
+      "redelivery": "DUPLICATE",
+      "localRollbackVerified": true
+    },
+    {
+      "deduplicates": false,
+      "eventId": "0x0db1504f20162a1ed857726299e9ed24ca0b447cf73695181c3107ddb54e5bbf",
+      "afterLostResponse": "UNKNOWN",
+      "afterRestart": "UNKNOWN",
+      "clientAttempts": 1,
+      "localJobs": 1,
+      "observedRemoteEffects": 1,
+      "redelivery": "DUPLICATE",
+      "localRollbackVerified": true
+    }
+  ],
+  "sourceCommit": "f3fa2da8fd13c662bb72fb673a7a1dcac069020e"
+}

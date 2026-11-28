@@ -1,3 +1,5 @@
+import type { BlobArchive } from '@blobbus/archive'
+import type { SourceObservation } from './retrieve.js'
 import { retrieveCheckpoint, saveCheckpoint } from './checkpoints.js'
 import { randomUUID } from 'node:crypto'
 import type { Pool, PoolClient } from 'pg'
@@ -139,6 +141,7 @@ export async function verifyNext(
   rpc: CallRpc,
   beacon: Beacon,
   sourceId: string,
+  archive?: Pick<BlobArchive, 'getBlob'>,
 ) {
   const worker = randomUUID()
   const {
@@ -156,6 +159,7 @@ export async function verifyNext(
     [ctx, worker, Buffer.from(manifest.digest, 'hex')],
   )
   if (!p) return { state: 'IDLE' }
+  const observations: SourceObservation[] = []
   let checkpoint: Awaited<ReturnType<typeof retrieveCheckpoint>> | undefined
   let bundle: RetrievedBatch | undefined, fail: RetrievalFailure | undefined
   try {
@@ -171,7 +175,15 @@ export async function verifyNext(
     }
     if (p.transport === 'CHECKPOINT')
       checkpoint = await retrieveCheckpoint(pub, manifest, rpc)
-    else bundle = await retrievePublication(pub, manifest, rpc, beacon)
+    else
+      bundle = await retrievePublication(
+        pub,
+        manifest,
+        rpc,
+        beacon,
+        archive,
+        observations,
+      )
   } catch (err) {
     fail =
       err instanceof RetrievalFailure
@@ -203,6 +215,11 @@ export async function verifyNext(
           JSON.stringify(bundle.proof),
         ],
       )
+      if (bundle.blob && bundle.proof.versionedHash)
+        await c.query(
+          'INSERT INTO reader.archive_jobs(content_id,context_id) VALUES($1,$2) ON CONFLICT DO NOTHING',
+          [p.id, ctx],
+        )
       for (const [i, r] of bundle.records.entries())
         await saveRecord(c, ctx, manifest, p.id, i, r)
     } else
@@ -210,16 +227,31 @@ export async function verifyNext(
         'UPDATE reader.publication_contents SET availability=$2 WHERE publication_id=$1',
         [p.id, fail!.availability],
       )
-    await c.query(
-      `INSERT INTO reader.retrieval_observations(publication_id,generation,source_id,outcome,reason) VALUES($1,$2,$3,$4,$5)`,
-      [
-        p.id,
-        p.generation,
-        sourceId,
-        bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
-        fail?.code ?? null,
-      ],
-    )
+    const attempts = [
+      ...observations.map((o) => ({
+        id: sourceId,
+        outcome: o.outcome,
+        reason: o.reason,
+      })),
+      {
+        id: observations.length ? 'archive/s3' : sourceId,
+        outcome: bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
+        reason: fail?.code ?? null,
+      },
+    ]
+    for (const [order, observation] of attempts.entries()) {
+      await c.query(
+        'INSERT INTO reader.retrieval_observations(publication_id,generation,source_order,source_id,outcome,reason) VALUES($1,$2,$3,$4,$5,$6)',
+        [
+          p.id,
+          p.generation,
+          order,
+          observation.id,
+          observation.outcome,
+          observation.reason,
+        ],
+      )
+    }
     await c.query(
       `UPDATE reader.retrieval_jobs SET state=$2,lease_owner=NULL,lease_until=NULL,last_reason=$3,
       next_attempt_at=clock_timestamp()+least(60,1<<least(6,attempts))*interval '1 second' WHERE publication_id=$1`,

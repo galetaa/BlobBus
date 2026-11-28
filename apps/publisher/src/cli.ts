@@ -1,3 +1,5 @@
+import { runArchive } from '@blobbus/archive/worker'
+import { publisherBlob } from './archive.js'
 import pg from 'pg'
 import { address } from '@blobbus/protocol'
 import { provisionSender } from './sender-account.js'
@@ -30,6 +32,25 @@ async function main() {
     env('BB_APP_MANIFEST_SHA256'),
     env('BB_SCHEMA_DIR'),
   )
+  if (action === 'archive-tick' || action === 'archive-worker') {
+    const db = pool('BB_PUBLISHER_DB_URL_FILE')
+    try {
+      await verifyStore(db, 'publisher')
+      const ctx = z.uuid().parse(env('BB_CONTEXT_ID'))
+      await runArchive(
+        db,
+        'publisher',
+        ctx,
+        manifest,
+        env,
+        action === 'archive-worker',
+        (id) => publisherBlob(db, ctx, id),
+      )
+    } finally {
+      await db.end()
+    }
+    return
+  }
   const config = admissionPolicy(
     manifest,
     parseExactJson(readBounded(env('BB_ADMISSION_POLICY_FILE'), 8192), 8192),

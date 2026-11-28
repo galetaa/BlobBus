@@ -392,6 +392,11 @@ export class DispatchStore {
         ],
       )
       if (!result.rowCount) throw new Error('ATTEMPT_STATE_CHANGED')
+      if (material)
+        await c.query(
+          'INSERT INTO publisher.archive_jobs(content_id,context_id) SELECT batch_id,context_id FROM publisher.nonce_families WHERE id=$1 ON CONFLICT DO NOTHING',
+          [row.family_id],
+        )
       return signed.hash
     })
   }

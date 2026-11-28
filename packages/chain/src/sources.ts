@@ -80,7 +80,7 @@ async function consensusBlock(url: string) {
     })
     .parse(await beaconJson(url, '/eth/v2/beacon/blocks/head'))
 }
-export function qualifiedSources(
+export function pinnedDeployment(
   manifest: ApplicationManifest,
   env: (name: string) => string,
 ) {
@@ -94,6 +94,14 @@ export function qualifiedSources(
     deployment.registryAddress !== manifest.domain.verifyingContract
   )
     throw new Error('DOMAIN_MISMATCH')
+  return deployment
+}
+
+export function qualifiedSources(
+  manifest: ApplicationManifest,
+  env: (name: string) => string,
+) {
+  const deployment = pinnedDeployment(manifest, env)
   const transport = http(endpoint(env('BB_EL_URL_FILE')), {
     retryCount: 0,
     timeout: 10000,
@@ -114,6 +122,7 @@ export function qualifiedSources(
     .regex(/^[A-Za-z0-9_.-]{1,96}$/)
     .parse(env('BB_RPC_SOURCE_ID'))
   return {
+    genesisHash: deployment.genesisHash,
     firstScanBlock: deployment.firstScanBlock,
     beacon: (path: string) => beaconJson(beacon, path),
     rpc,

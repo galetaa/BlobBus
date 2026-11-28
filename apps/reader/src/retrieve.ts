@@ -14,6 +14,7 @@ import {
   type RecordResult,
 } from '@blobbus/protocol'
 import type { ApplicationManifest } from '@blobbus/config'
+import { ArchiveError, type BlobArchive } from '@blobbus/archive'
 import { addr, hash, header, hexData, quantity } from './wire.js'
 export type Beacon = (path: string) => Promise<unknown>
 export interface Publication {
@@ -105,11 +106,92 @@ export async function boundTransaction(
     throw new RetrievalFailure('TX_BINDING_MISMATCH', 'CORRUPT')
   return t
 }
+async function electraSidecar(
+  beacon: Beacon,
+  timestamp: bigint,
+  blockHash: string,
+  index: number,
+  expectedHash: string,
+) {
+  const [g, s] = await Promise.all([
+    beacon('/eth/v1/beacon/genesis'),
+    beacon('/eth/v1/config/spec'),
+  ])
+  const genesis = z.object({ data: z.object({ genesis_time: dec }) }).parse(g)
+    .data.genesis_time
+  const seconds = z
+    .object({ data: z.object({ SECONDS_PER_SLOT: dec }) })
+    .parse(s).data.SECONDS_PER_SLOT
+  if (
+    seconds <= 0n ||
+    timestamp < genesis ||
+    (timestamp - genesis) % seconds !== 0n
+  )
+    throw new RetrievalFailure('SLOT_BINDING_MISMATCH', 'CORRUPT')
+  const slot = (timestamp - genesis) / seconds
+  const b = beaconBlock.parse(await beacon('/eth/v2/beacon/blocks/' + slot))
+  if (
+    b.data.message.slot !== slot ||
+    b.data.message.body.execution_payload.block_hash !== blockHash
+  )
+    throw new RetrievalFailure('BEACON_BRANCH_UNAVAILABLE')
+  const commitment = b.data.message.body.blob_kzg_commitments[index]
+  const { data } = z
+    .object({
+      data: z
+        .array(
+          z.object({
+            index: dec,
+            blob: hexData(131072),
+            kzg_commitment: hex48,
+            kzg_proof: hex48,
+          }),
+        )
+        .max(64),
+    })
+    .parse(
+      await beacon(
+        '/eth/v1/beacon/blob_sidecars/' + slot + '?indices=' + index,
+      ),
+    )
+  const sidecar = data.find((s) => s.index === BigInt(index))
+  if (!sidecar) throw new RetrievalFailure('SIDECAR_UNAVAILABLE')
+  if (sidecar.kzg_commitment !== commitment)
+    throw new RetrievalFailure('COMMITMENT_MISMATCH', 'CORRUPT')
+  const blob = hexToBytes(sidecar.blob)
+  try {
+    verifyElectraBlob(
+      blob,
+      hexToBytes(commitment),
+      hexToBytes(sidecar.kzg_proof),
+      expectedHash,
+    )
+  } catch {
+    throw new RetrievalFailure('INVALID_BLOB_PROOF', 'CORRUPT')
+  }
+  return {
+    blob,
+    proof: {
+      slot: String(slot),
+      blockBlobIndex: String(index),
+      commitment,
+      proof: sidecar.kzg_proof,
+      versionedHash: expectedHash,
+    },
+  }
+}
+export interface SourceObservation {
+  source: 'network'
+  outcome: 'UNAVAILABLE' | 'CORRUPT'
+  reason: string
+}
 export async function retrievePublication(
   pub: Publication,
   manifest: ApplicationManifest,
   rpc: CallRpc,
   beacon: Beacon,
+  archive?: Pick<BlobArchive, 'getBlob'>,
+  observations: SourceObservation[] = [],
 ): Promise<RetrievedBatch> {
   const meta = advertised.parse(pub.advertised)
   if (meta.appId !== manifest.appId)
@@ -177,69 +259,46 @@ export async function retrievePublication(
     const index = full.transactions
       .slice(0, Number(pub.txIndex))
       .reduce((n, other) => n + (other.blobVersionedHashes?.length ?? 0), 0)
-    const [g, s] = await Promise.all([
-      beacon('/eth/v1/beacon/genesis'),
-      beacon('/eth/v1/config/spec'),
-    ])
-    const genesis = z.object({ data: z.object({ genesis_time: dec }) }).parse(g)
-      .data.genesis_time
-    const seconds = z
-      .object({ data: z.object({ SECONDS_PER_SLOT: dec }) })
-      .parse(s).data.SECONDS_PER_SLOT
-    if (
-      seconds <= 0n ||
-      full.timestamp < genesis ||
-      (full.timestamp - genesis) % seconds !== 0n
-    )
-      throw new RetrievalFailure('SLOT_BINDING_MISMATCH', 'CORRUPT')
-    const slot = (full.timestamp - genesis) / seconds
-    const b = beaconBlock.parse(await beacon('/eth/v2/beacon/blocks/' + slot))
-    if (
-      b.data.message.slot !== slot ||
-      b.data.message.body.execution_payload.block_hash !== pub.blockHash
-    )
-      throw new RetrievalFailure('BEACON_BRANCH_UNAVAILABLE')
-    const commitment = b.data.message.body.blob_kzg_commitments[index]
-    const { data } = z
-      .object({
-        data: z
-          .array(
-            z.object({
-              index: dec,
-              blob: hexData(131072),
-              kzg_commitment: hex48,
-              kzg_proof: hex48,
-            }),
-          )
-          .max(64),
-      })
-      .parse(
-        await beacon(
-          '/eth/v1/beacon/blob_sidecars/' + slot + '?indices=' + index,
-        ),
-      )
-    const sidecar = data.find((s) => s.index === BigInt(index))
-    if (!sidecar) throw new RetrievalFailure('SIDECAR_UNAVAILABLE')
-    if (sidecar.kzg_commitment !== commitment)
-      throw new RetrievalFailure('COMMITMENT_MISMATCH', 'CORRUPT')
-    blob = hexToBytes(sidecar.blob)
     try {
-      verifyElectraBlob(
-        blob,
-        hexToBytes(commitment),
-        hexToBytes(sidecar.kzg_proof),
+      const recovered = await electraSidecar(
+        beacon,
+        full.timestamp,
+        pub.blockHash,
+        index,
         meta.versionedHash,
       )
-    } catch {
-      throw new RetrievalFailure('INVALID_BLOB_PROOF', 'CORRUPT')
+      blob = recovered.blob
+      Object.assign(proof, recovered.proof)
+    } catch (e) {
+      const failed =
+        e instanceof RetrievalFailure
+          ? e
+          : new RetrievalFailure('CONSENSUS_UNAVAILABLE')
+      if (!archive) throw failed
+      observations.push({
+        source: 'network',
+        outcome: failed.availability,
+        reason: failed.code,
+      })
+      try {
+        const stored = await archive.getBlob(meta.versionedHash)
+        blob = stored.bytes
+        Object.assign(proof, {
+          source: 'archive',
+          versionedHash: meta.versionedHash,
+          commitment: stored.manifest.commitment,
+          proof: stored.manifest.proof,
+          sha256: stored.manifest.sha256,
+        })
+      } catch (err) {
+        const code =
+          err instanceof ArchiveError ? err.code : 'ARCHIVE_UNAVAILABLE'
+        throw new RetrievalFailure(
+          code,
+          code === 'ARCHIVE_CORRUPT' ? 'CORRUPT' : 'UNAVAILABLE',
+        )
+      }
     }
-    Object.assign(proof, {
-      slot: String(slot),
-      blockBlobIndex: String(index),
-      commitment,
-      proof: sidecar.kzg_proof,
-      versionedHash: meta.versionedHash,
-    })
     try {
       bytes = unpackBlob(blob)
     } catch {

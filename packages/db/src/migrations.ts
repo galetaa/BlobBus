@@ -10,6 +10,7 @@ const versions = {
     'common/004_validation.sql',
     'publisher/005_validation_grants.sql',
     'publisher/006_dispatch.sql',
+    'publisher/007_archive_jobs.sql',
   ],
   reader: [
     'common/001_types.sql',
@@ -21,6 +22,8 @@ const versions = {
     'reader/007_prefixes.sql',
     'reader/008_deliveries.sql',
     'reader/009_checkpoints.sql',
+    'reader/010_archive_sources.sql',
+    'reader/011_archive_jobs.sql',
   ],
   control: [
     'common/001_types.sql',

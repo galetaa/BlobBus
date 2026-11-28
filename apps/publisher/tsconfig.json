@@ -4,10 +4,14 @@
     "rootDir": "src",
     "outDir": "dist",
     "composite": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "references": [
-    { "path": "../../packages/chain" },
+    {
+      "path": "../../packages/chain"
+    },
     {
       "path": "../../packages/protocol"
     },
@@ -16,7 +20,12 @@
     },
     {
       "path": "../../packages/db"
+    },
+    {
+      "path": "../../packages/archive"
     }
   ],
-  "include": ["src/**/*.ts"]
+  "include": [
+    "src/**/*.ts"
+  ]
 }

@@ -1,3 +1,6 @@
+import { runArchive } from '@blobbus/archive/worker'
+import { readerBlob } from './archive.js'
+import { openArchive } from '@blobbus/archive'
 import pg from 'pg'
 import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod'
@@ -25,6 +28,8 @@ async function run() {
       'provision',
       'tick',
       'worker',
+      'archive-tick',
+      'archive-worker',
       'serve',
       'provision-subscription',
     ].includes(action ?? '')
@@ -107,6 +112,20 @@ async function run() {
       }
       return
     }
+    if (action === 'archive-tick' || action === 'archive-worker') {
+      await verifyStore(pool, 'reader')
+      const ctx = z.uuid().parse(env('BB_READER_CONTEXT_ID'))
+      await runArchive(
+        pool,
+        'reader',
+        ctx,
+        manifest,
+        env,
+        action === 'archive-worker',
+        (id) => readerBlob(pool, ctx, id),
+      )
+      return
+    }
     const source = qualifiedSources(manifest, env)
     await source.checkDeployment()
     if (action === 'provision') {
@@ -131,6 +150,19 @@ async function run() {
       source.rpc,
       source.sourceId,
     )
+    const archive =
+      process.env.BB_ARCHIVE_CONFIG_FILE ||
+      process.env.BB_ARCHIVE_CREDENTIAL_FILE
+        ? openArchive(
+            env('BB_ARCHIVE_CONFIG_FILE'),
+            env('BB_ARCHIVE_CREDENTIAL_FILE'),
+            {
+              genesisHash: source.genesisHash,
+              registry: manifest.domain.verifyingContract,
+              appId: manifest.appId,
+            },
+          )
+        : undefined
     let stopping = false
     const stop = () => {
       stopping = true
@@ -154,6 +186,7 @@ async function run() {
             source.rpc,
             source.beacon,
             source.sourceId,
+            archive,
           )
           const projection = await projectNext(pool, ctx)
           const checkpointChanges = await evaluateCheckpoints(pool, ctx)
@@ -177,6 +210,7 @@ async function run() {
         if (action === 'worker' && !stopping) await delay(1000)
       } while (action === 'worker' && !stopping)
     } finally {
+      archive?.close()
       process.removeListener('SIGINT', stop)
       process.removeListener('SIGTERM', stop)
     }

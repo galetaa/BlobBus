@@ -73,11 +73,10 @@ export function registryBatch(
 }
 export type RegistryBatch = ReturnType<typeof registryBatch>
 
-export function createElectraSidecar(batch: RegistryBatch, activeFork: string) {
-  if (!verifiedBatches.has(batch)) throw new Error('UNVERIFIED_BATCH')
-  if (activeFork !== 'electra') throw new Error('UNSUPPORTED_BLOB_FORK')
+// Rebuild the KZG evidence from durable bytes. The caller binds the result to the signed intent.
+export function electraBlobMaterial(blob: Uint8Array) {
+  if (blob.length !== 131072) throw new Error('INVALID_KZG_LENGTH')
   initializeKzg()
-  const blob = packBlob(Buffer.from(batch.bytes.slice(2), 'hex'))
   const commitment = kzg.blobToKzgCommitment(blob)
   const proof = kzg.computeBlobKzgProof(blob, commitment)
   if (!kzg.verifyBlobKzgProof(blob, commitment, proof))
@@ -89,10 +88,18 @@ export function createElectraSidecar(batch: RegistryBatch, activeFork: string) {
     commitment: bytesToHex(commitment),
     proof: bytesToHex(proof),
   })
-  const material = Object.freeze({
+  return Object.freeze({
     versionedHash: bytes32(bytesToHex(hash)),
     sidecar,
   })
+}
+
+export function createElectraSidecar(batch: RegistryBatch, activeFork: string) {
+  if (!verifiedBatches.has(batch)) throw new Error('UNVERIFIED_BATCH')
+  if (activeFork !== 'electra') throw new Error('UNSUPPORTED_BLOB_FORK')
+  const material = electraBlobMaterial(
+    packBlob(Buffer.from(batch.bytes.slice(2), 'hex')),
+  )
   boundSidecars.set(material, batch.hash)
   return material
 }

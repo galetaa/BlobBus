@@ -141,7 +141,9 @@ function hostProfile() {
     logicalCpus: cmd('nproc'),
     fsType: cmd('findmnt', '-no', 'FSTYPE', '--target', pgdir),
     disk,
-    rotational: cmd('lsblk', '-ndo', 'ROTA', disk),
+    rotational: disk.startsWith('/dev/')
+      ? cmd('lsblk', '-ndo', 'ROTA', disk)
+      : null,
     node: process.version,
   }
   const referenceSize =
@@ -283,7 +285,11 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
   const output = process.env.BB_NFR_OUTPUT
   assert.ok(output, 'BB_NFR_OUTPUT must point to a fresh report file')
   const { profile, cgroup, referenceSize } = hostProfile()
-  assert.ok(referenceSize, 'Run within the documented 4 CPU/8 GiB scope on SSD')
+  if (!smoke)
+    assert.ok(
+      referenceSize,
+      'Run within the documented 4 CPU/8 GiB scope on SSD',
+    )
   const owner = new pg.Pool({ user: 'bb_test_migrator' })
   const runtime = new pg.Pool({ user: 'bb_test_publisher' })
   const auth = new pg.Pool({ user: 'bb_test_intake_auth' })
@@ -400,6 +406,7 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
     commit,
     trackedChanges,
     host: profile,
+    referenceSize,
     settings,
     producers,
     concurrentRequests: width,

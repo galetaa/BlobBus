@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFile, spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { randomBytes, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFile, writeFile, mkdtemp } from 'node:fs/promises'
 import { join } from 'node:path'
 import { userInfo } from 'node:os'
@@ -80,6 +80,7 @@ export async function backupBeforeDispatch(state, base, profile, ctx) {
     copy,
     key,
     account,
+    appsDir: join(state.directory, 'apps'),
     originalPublisherDsnFile: join(state.credentials, 'publisher.url'),
   }
 }
@@ -112,7 +113,7 @@ export async function inspectAfterInclusion(
   assert.match(osUser, /^[a-zA-Z_][a-zA-Z0-9_-]*$/)
   await writeFile(
     hba,
-    'local bb_drill bb_restore_admin,bb_recovered_publisher,bb_recovered_reader peer map=drill\n',
+    'local bb_drill bb_restore_admin,bb_recovered_publisher,bb_recovered_reader,bb_recovered_auth peer map=drill\n',
     { mode: 0o600 },
   )
   await writeFile(
@@ -123,7 +124,9 @@ export async function inspectAfterInclusion(
       osUser +
       ' bb_recovered_publisher\ndrill ' +
       osUser +
-      ' bb_recovered_reader\n',
+      ' bb_recovered_reader\ndrill ' +
+      osUser +
+      ' bb_recovered_auth\n',
     { mode: 0o600 },
   )
   const bin = (await exec('pg_config', ['--bindir'])).stdout.trim()
@@ -156,7 +159,7 @@ export async function inspectAfterInclusion(
         }
       }
       await admin.query(
-        'CREATE ROLE bb_recovered_publisher LOGIN IN ROLE bb_publisher; CREATE ROLE bb_recovered_reader LOGIN IN ROLE bb_reader',
+        'CREATE ROLE bb_recovered_publisher LOGIN IN ROLE bb_publisher; CREATE ROLE bb_recovered_reader LOGIN IN ROLE bb_reader; CREATE ROLE bb_recovered_auth LOGIN IN ROLE bb_intake_auth',
       )
     } finally {
       await admin.end()
@@ -226,16 +229,18 @@ export async function inspectAfterInclusion(
         ).state,
         'UNEXPECTED_NONCE_CONSUMED',
       )
-      async function halted(action) {
+      async function halted(action, extraEnv = {}) {
         try {
           await exec(
             process.execPath,
             [join(root, 'apps/publisher/dist/cli.js'), action],
-            { env, timeout: 30000 },
+            { env: { ...env, ...extraEnv }, timeout: 30000 },
           )
         } catch (error) {
           assert.equal(error.code, 6, error.stderr)
-          return JSON.parse(error.stdout)
+          return action === 'audit-recovery-budget-all'
+            ? error.stdout
+            : JSON.parse(error.stdout)
         }
         assert.fail('missing recovery halt')
       }
@@ -277,8 +282,16 @@ export async function inspectAfterInclusion(
         { ...env, appId: app.appId },
         report,
         publication,
+        process.env.BB_TEST_DR_FINALIZED === '1'
+          ? {
+              base,
+              key: early.key,
+              appsDir: early.appsDir,
+              consumer: profile.consumer,
+            }
+          : undefined,
       )
-      let budgetAudit, originalBudgetAudit
+      let budgetAudit, originalBudgetAudit, completeAudit
       if (process.env.BB_TEST_DR_FINALIZED === '1') {
         budgetAudit = await halted('audit-recovery-budget')
         assert.equal(budgetAudit.initialNonce, '0')
@@ -295,6 +308,26 @@ export async function inspectAfterInclusion(
         assert.equal(budgetAudit.budget.reservedWei, '0')
         assert.equal(budgetAudit.budget.countersMatch, true)
         assert.equal(budgetAudit.needsReview, true)
+        const stream = await halted('audit-recovery-budget-all', {
+          BB_AUDIT_BLOCK_HASH: budgetAudit.anchorHash,
+          BB_AUDIT_BLOCK_NUMBER: budgetAudit.anchorNumber,
+        })
+        const lines = stream.trimEnd().split('\n')
+        assert.equal(lines.length, 2)
+        assert.equal(
+          JSON.parse(lines[0]).page.entries[0].transactionHash,
+          entry.transactionHash,
+        )
+        completeAudit = JSON.parse(lines[1])
+        assert.equal(completeAudit.kind, 'END')
+        assert.equal(completeAudit.entries, '1')
+        assert.equal(
+          completeAudit.pagesSha256,
+          createHash('sha256')
+            .update(lines[0] + '\n')
+            .digest('hex'),
+        )
+        assert.equal(completeAudit.unattributedWei, entry.actualWei)
         assert.equal(reader.occurrence.finalized, true)
         originalBudgetAudit = JSON.parse(
           (
@@ -328,6 +361,7 @@ export async function inspectAfterInclusion(
         reader,
         budgetAudit,
         originalBudgetAudit,
+        completeAudit,
         backupManifestSha256: early.copy.sha256,
         cutoff: early.copy.cutoff,
         incidentAt: new Date(started).toISOString(),

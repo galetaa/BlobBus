@@ -13,6 +13,7 @@ export async function replayMissingBlob(
   sourceEnv,
   report,
   publication,
+  downstream,
 ) {
   const db = new pg.Pool({ ...connection, user: 'bb_recovered_reader' })
   try {
@@ -102,7 +103,21 @@ export async function replayMissingBlob(
     const after = await cursor()
     assert.equal(after.halted_reason, null)
     assert(BigInt(after.last_number) >= BigInt(r.blockNumber))
+    let consumerRedelivery
+    if (downstream) {
+      const { redeliverToSurvivingConsumer } = await import(
+        './stale-consumer-drill.mjs'
+      )
+      consumerRedelivery = await redeliverToSurvivingConsumer(
+        db,
+        dir,
+        env,
+        publication,
+        downstream,
+      )
+    }
     return {
+      consumerRedelivery,
       scanBefore: before.last_number,
       scanAfter: after.last_number,
       occurrence: r,

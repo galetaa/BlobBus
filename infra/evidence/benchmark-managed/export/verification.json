@@ -1,0 +1,68 @@
+{
+  "implementationCommit": "7f9d250ec26caf88f92dc656e909a3d7322c096f",
+  "environment": "LOCAL_SIMULATION",
+  "requirements": [
+    "REQ-UI-014",
+    "REQ-BENCH-005",
+    "REQ-API-024",
+    "REQ-OPS-024"
+  ],
+  "browser": {
+    "run": "run.json",
+    "artifactMetadata": "artifact.json",
+    "download": "browser.zip",
+    "result": {
+      "reviewSha256": "9744206bf3425ad74cad29108eebfd735f90b2e23d0c067f17a520aa929b9359",
+      "downloadSha256": "bf9e1752d22322303b91ae1f56ffd0b9c03bf9a4d64663ebd460f0d6858c9a21",
+      "stop": {
+        "phase": "GENERATING",
+        "atMs": 630527,
+        "offered": 623
+      },
+      "planned": 1939,
+      "verified": {
+        "source": "SIMULATED_EXOGENOUS",
+        "verified": true,
+        "status": "STOPPED",
+        "resultSha256": "f36fd60e25b5212141b8b47c281b8ee1dbabd5b5213c07354ee28f5d1881a9cc",
+        "offered": 623,
+        "presets": 8
+      }
+    }
+  },
+  "cleanClone": {
+    "node": "22.21.1",
+    "pnpm": "10.18.3",
+    "install": "pnpm install --offline --frozen-lockfile --filter @blobbus/benchmark-runner...",
+    "comparison": "cmp between the browser download and a fresh CLI export of the independently regenerated stopped run",
+    "identicalBytes": true,
+    "export": {
+      "sha256": "3b2930a500a6885137b6c50758076e177d85aa44b33c6ef8ed4d63db2c2ad7f0",
+      "byteLength": "1656808",
+      "members": 39,
+      "resultSha256": "f36fd60e25b5212141b8b47c281b8ee1dbabd5b5213c07354ee28f5d1881a9cc",
+      "status": "STOPPED",
+      "requiresPayloadScope": false
+    },
+    "verifiedDownload": {
+      "verified": true,
+      "sha256": "3b2930a500a6885137b6c50758076e177d85aa44b33c6ef8ed4d63db2c2ad7f0",
+      "members": 39,
+      "status": "STOPPED",
+      "resultSha256": "f36fd60e25b5212141b8b47c281b8ee1dbabd5b5213c07354ee28f5d1881a9cc"
+    }
+  },
+  "accessChecks": [
+    "The installation owner downloaded a separate completed-run payload archive after its output directory was taken offline.",
+    "A viewer without payload:read saw only allowed artifacts and received HTTP 403 for the direct payload ZIP URL."
+  ],
+  "restore": {
+    "case": "Populated control schema 016 upgraded to 017. The drill retained historical exports and a managed-run ZIP from the preceding 677-event replay in the same control snapshot.",
+    "state": "PASSED",
+    "operation": "postgres-drill",
+    "cutoff": "2026-11-28T14:57:57.214Z",
+    "logicalSha256": "404c1e2a6af246b6b871e03817b23338f554b32cf6f99af169dfaf58208d488f",
+    "captureMs": 318,
+    "restoreAndVerifyMs": 891
+  }
+}

@@ -1,0 +1,325 @@
+import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify'
+import { randomUUID } from 'node:crypto'
+import { z } from 'zod'
+import { parseExactJson } from '@blobbus/config'
+import {
+  confirm,
+  fields,
+  patch,
+  reason,
+  revision,
+} from '@blobbus/config/job-drafts'
+import { JobDraftClient, JobRequestError } from '@blobbus/sdk/job-drafts'
+import { OwnerUsers } from './users.js'
+import { DashboardAuth } from './auth.js'
+import { AuthError, password, newPassword } from './password.js'
+
+export function browserOrigin(origin: string, local: boolean) {
+  const url = new URL(origin)
+  if (url.origin !== origin || url.username || url.password)
+    throw new Error('INVALID_BFF_ORIGIN')
+  if (url.protocol === 'https:')
+    return {
+      origin,
+      cookie: '__Host-bb_session',
+      flags: '; Secure; HttpOnly; SameSite=Strict; Path=/',
+    }
+  if (
+    local &&
+    url.protocol === 'http:' &&
+    ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+  )
+    return {
+      origin,
+      cookie: 'bb_local_session',
+      flags: '; HttpOnly; SameSite=Strict; Path=/',
+    }
+  throw new Error('HTTPS_ORIGIN_REQUIRED')
+}
+const empty = z.strictObject({})
+const login = z.strictObject({ login: z.string().max(128), password })
+const change = z.strictObject({ currentPassword: password, newPassword })
+const filters = z.strictObject({
+  appId: fields.shape.appId.optional(),
+  state: z.enum(['DRAFT', 'PUBLISHED']).optional(),
+  search: z.string().max(480).optional(),
+  limit: z
+    .string()
+    .regex(/^[1-9][0-9]{0,2}$/)
+    .optional(),
+  cursor: z.string().min(1).max(1024).optional(),
+})
+function header(r: FastifyRequest, key: string) {
+  const s = r.headers[key]
+  return typeof s === 'string' ? s : undefined
+}
+function csrf(r: FastifyRequest) {
+  return header(r, 'x-csrf-token') ?? ''
+}
+export function dashboardServer(
+  auth: DashboardAuth,
+  jobs: JobDraftClient,
+  origin: string,
+  users: OwnerUsers,
+  local = false,
+) {
+  const profile = browserOrigin(origin, local)
+  const api = Fastify({
+    logger: false,
+    bodyLimit: 16384,
+    genReqId: () => randomUUID(),
+  })
+  function token(r: FastifyRequest) {
+    const parts = (r.headers.cookie ?? '')
+      .split(';')
+      .map((v) => v.trim())
+      .filter((v) => v.startsWith(profile.cookie + '='))
+    if (parts.length > 1) throw new AuthError(401, 'SESSION_INVALID')
+    return parts[0]?.slice(profile.cookie.length + 1)
+  }
+  function cookies(reply: FastifyReply, value: string) {
+    reply.header(
+      'Set-Cookie',
+      profile.cookie +
+        '=' +
+        value +
+        profile.flags +
+        (value ? '' : '; Max-Age=0'),
+    )
+  }
+  api.addHook('onRequest', async (r, reply) => {
+    reply
+      .header('Cache-Control', 'no-store')
+      .header('X-Request-ID', r.id)
+      .header('X-Content-Type-Options', 'nosniff')
+      .header('Referrer-Policy', 'no-referrer')
+    if (
+      !['GET', 'HEAD'].includes(r.method) &&
+      r.headers.origin !== profile.origin
+    )
+      throw new AuthError(403, 'ORIGIN_DENIED')
+    if (r.headers['content-encoding'] !== undefined)
+      throw new AuthError(415, 'UNSUPPORTED_CONTENT_ENCODING')
+  })
+  api.removeAllContentTypeParsers()
+  api.addContentTypeParser(
+    'application/json',
+    { parseAs: 'buffer' },
+    (_r, b, done) => {
+      try {
+        done(null, parseExactJson(b as Buffer, 16384))
+      } catch {
+        done(new AuthError(400, 'INVALID_REQUEST'))
+      }
+    },
+  )
+  api.setErrorHandler((e, r, reply) => {
+    let status = 503,
+      code = 'BFF_UNAVAILABLE',
+      details = {}
+    if (e instanceof AuthError || e instanceof JobRequestError) {
+      status = e.status
+      code = e.code
+      if (e instanceof JobRequestError) details = e.details ?? {}
+    } else if (e instanceof z.ZodError) {
+      status = 400
+      code = 'INVALID_REQUEST'
+    } else if (e instanceof Error && e.message === 'COMMIT_OUTCOME_UNKNOWN') {
+      code = 'OUTCOME_UNKNOWN'
+    } else if (e && typeof e === 'object' && 'code' in e) {
+      if (e.code === 'FST_ERR_CTP_BODY_TOO_LARGE') {
+        status = 413
+        code = 'REQUEST_TOO_LARGE'
+      }
+      if (e.code === 'FST_ERR_CTP_INVALID_MEDIA_TYPE') {
+        status = 415
+        code = 'UNSUPPORTED_MEDIA_TYPE'
+      }
+    }
+    return reply
+      .code(status)
+      .send({
+        error: {
+          code,
+          message: code,
+          requestId: r.id,
+          retryable: status === 429 || status === 503,
+          details,
+        },
+      })
+  })
+  const authPath = '/bff/v1/auth'
+  api.post(authPath + '/login', async (r, reply) => {
+    empty.parse(r.query)
+    const f = login.parse(r.body),
+      result = await auth.login(f.login, f.password, r.ip, token(r))
+    cookies(reply, result.token)
+    return { ...result.view, requestId: r.id }
+  })
+  api.get(authPath + '/session', async (r) => {
+    empty.parse(r.query)
+    return { ...(await auth.session(token(r))), requestId: r.id }
+  })
+  api.post(authPath + '/logout', async (r, reply) => {
+    empty.parse(r.query)
+    empty.parse(r.body)
+    await auth.logout(token(r), csrf(r))
+    cookies(reply, '')
+    return reply.code(204).send()
+  })
+  api.post(authPath + '/password', async (r, reply) => {
+    empty.parse(r.query)
+    const f = change.parse(r.body)
+    await auth.changePassword(
+      token(r),
+      csrf(r),
+      f.currentPassword,
+      f.newPassword,
+    )
+    cookies(reply, '')
+    return reply.code(204).send()
+  })
+  const drafts = '/bff/v1/jobs/drafts'
+  async function authorize(
+    r: FastifyRequest,
+    scope: 'jobs:read' | 'jobs:write' | 'jobs:publish' | null,
+    app?: string,
+  ) {
+    const session = token(r)
+    if (!session) throw new AuthError(401, 'SESSION_INVALID')
+    const principal = await auth.session(
+      session,
+      r.method === 'GET' ? undefined : csrf(r),
+    )
+    if (
+      scope &&
+      (!principal.scopes.includes(scope) ||
+        (scope !== 'jobs:read' &&
+          !['owner', 'operator'].includes(principal.role)))
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (app && !principal.appIds.includes(app))
+      throw new AuthError(403, 'SCOPE_DENIED')
+    return session
+  }
+  const id = (r: FastifyRequest) =>
+    z.strictObject({ id: z.uuid() }).parse(r.params).id
+  const key = (r: FastifyRequest) =>
+    z.uuid().parse(header(r, 'idempotency-key'))
+  api.get('/bff/v1/jobs/catalog', async (r) => {
+    empty.parse(r.query)
+    const identity = await auth.session(token(r)),
+      m = auth.manifest
+    if (!identity.appIds.includes(m.appId))
+      throw new AuthError(403, 'APP_SCOPE_DENIED')
+    return {
+      appId: m.appId,
+      chainId: String(m.domain.chainId),
+      registry: m.domain.verifyingContract,
+      lanes: m.lanes,
+      requestId: r.id,
+    }
+  })
+  api.get(drafts, async (r) => {
+    const f = filters.parse(r.query)
+    return {
+      ...(await jobs.list(await authorize(r, 'jobs:read', f.appId), f)),
+      requestId: r.id,
+    }
+  })
+  api.get(drafts + '/:id', async (r) => {
+    empty.parse(r.query)
+    return {
+      ...(await jobs.get(await authorize(r, 'jobs:read'), id(r))),
+      requestId: r.id,
+    }
+  })
+  api.get('/bff/v1/jobs/commands/:id', async (r) => {
+    empty.parse(r.query)
+    return {
+      ...(await jobs.operation(await authorize(r, null), id(r))),
+      requestId: r.id,
+    }
+  })
+  api.post(drafts, async (r, reply) => {
+    empty.parse(r.query)
+    const f = fields.parse(r.body)
+    const receipt = await jobs.create(
+      await authorize(r, 'jobs:write', f.appId),
+      key(r),
+      f,
+    )
+    return reply.code(201).send({ ...receipt, requestId: r.id })
+  })
+  api.patch(drafts + '/:id', async (r) => {
+    empty.parse(r.query)
+    return {
+      ...(await jobs.update(
+        await authorize(r, 'jobs:write'),
+        id(r),
+        key(r),
+        patch.parse(r.body),
+      )),
+      requestId: r.id,
+    }
+  })
+  api.delete(drafts + '/:id', async (r) => {
+    if (r.body !== undefined) throw new AuthError(400, 'INVALID_REQUEST')
+    const q = z.strictObject({ expectedRevision: revision }).parse(r.query)
+    let text = header(r, 'x-operation-reason')
+    if (text?.startsWith("UTF-8''")) {
+      try {
+        text = decodeURIComponent(text.slice(7))
+      } catch {
+        throw new AuthError(400, 'INVALID_REQUEST')
+      }
+    }
+    return {
+      ...(await jobs.delete(await authorize(r, 'jobs:write'), id(r), key(r), {
+        ...q,
+        reason: reason.parse(text),
+      })),
+      requestId: r.id,
+    }
+  })
+  api.post(drafts + '/:id/publish', async (r, reply) => {
+    empty.parse(r.query)
+    const receipt = await jobs.publish(
+      await authorize(r, 'jobs:publish'),
+      id(r),
+      key(r),
+      confirm.parse(r.body),
+    )
+    return reply.code(202).send({ ...receipt, requestId: r.id })
+  })
+  const accounts = '/bff/v1/control/users'
+  api.get(accounts, async (r) => ({
+    ...(await users.list(token(r), r.query)),
+    requestId: r.id,
+  }))
+  for (const [method, url, action] of [
+    ['POST', accounts, 'CREATE'],
+    ['PATCH', accounts + '/:id', 'UPDATE'],
+    ['POST', accounts + '/:id/password', 'RESET_PASSWORD'],
+  ] as const) {
+    api.route({
+      method,
+      url,
+      async handler(r, reply) {
+        empty.parse(r.query)
+        const result = await users.mutate(
+          token(r),
+          csrf(r),
+          action,
+          action === 'CREATE' ? null : id(r),
+          key(r),
+          r.body,
+        )
+        return reply
+          .code(action === 'CREATE' ? 201 : 200)
+          .send({ ...result, requestId: r.id })
+      },
+    })
+  }
+  return api
+}

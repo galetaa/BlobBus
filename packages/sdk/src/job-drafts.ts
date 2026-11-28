@@ -157,19 +157,17 @@ export class JobDraftClient {
   list(
     session: string,
     filters: {
-      appId?: string
-      state?: 'DRAFT' | 'PUBLISHED'
-      search?: string
-      limit?: string
-      cursor?: string
+      appId?: string | undefined
+      state?: 'DRAFT' | 'PUBLISHED' | undefined
+      search?: string | undefined
+      limit?: string | undefined
+      cursor?: string | undefined
     },
   ) {
-    return this.#request(
-      page,
-      'job-drafts?' + new URLSearchParams(filters),
-      session,
-      200,
-    )
+    const query = new URLSearchParams()
+    for (const [key, value] of Object.entries(filters))
+      if (value !== undefined) query.set(key, value)
+    return this.#request(page, 'job-drafts?' + query, session, 200)
   }
   get(session: string, id: string) {
     return this.#request(

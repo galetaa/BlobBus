@@ -1,0 +1,338 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { randomBytes, randomUUID } from 'node:crypto'
+import { createServer } from 'node:net'
+import { Buffer } from 'node:buffer'
+import { once } from 'node:events'
+import { join } from 'node:path'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { URL, fileURLToPath } from 'node:url'
+import { sha256Hex } from '@blobbus/config'
+import { readApplication } from '@blobbus/config/files'
+import process from 'node:process'
+import pg from 'pg'
+import { chromium } from 'playwright-core'
+import { migrateStore } from '@blobbus/db/migrations'
+import { JobDraftClient } from '@blobbus/sdk/job-drafts'
+import {
+  ProducerStore,
+  openProducer,
+  DraftCatalog,
+  DraftPages,
+  JobServiceAuth,
+  draftServer,
+  migrateProducer,
+} from '../../demo-producer/dist/index.js'
+import { actor } from '../../demo-producer/test/draft-support.mjs'
+import { manifest as fixedManifest } from '../../demo-producer/test/support.mjs'
+import { DashboardAuth } from '../dist/auth.js'
+import { OwnerUsers } from '../dist/users.js'
+import { Passwords } from '../dist/password.js'
+import { dashboardServer } from '../dist/server.js'
+import { mountWeb } from '../dist/web.js'
+
+test(
+  'Production Next.js interface on desktop and mobile creates an account, authenticates, edits, reads, deletes and publishes SQLite drafts',
+  { timeout: 120000 },
+  async (t) => {
+    const owner = new pg.Pool({ user: 'bb_test_migrator' }),
+      control = new pg.Pool({ user: 'bb_test_control' }),
+      jobAuth = new pg.Pool({ user: 'bb_test_job_auth' })
+    t.after(() => Promise.all([owner.end(), control.end(), jobAuth.end()]))
+    await migrateStore(owner, 'control')
+    const dir = process.env.BB_UI_EVIDENCE_DIR
+    if (dir) await mkdir(dir, { recursive: true })
+    const net =
+      process.env.BB_QUALIFY_SCENARIO === 'JOB'
+        ? process.env.BB_DEVNET_DIR
+        : null
+    let manifest = fixedManifest
+    if (net) {
+      const deployment = JSON.parse(
+        await readFile(join(net, 'manifest.json'), 'utf8'),
+      )
+      const fixed = JSON.parse(
+        await readFile(
+          new URL('../../../fixtures/gpu-v1/application.json', import.meta.url),
+          'utf8',
+        ),
+      )
+      const bytes =
+        JSON.stringify(
+          {
+            ...fixed,
+            registry: deployment.registryAddress.toLowerCase(),
+            chainId: deployment.chainId,
+          },
+          null,
+          2,
+        ) + '\n'
+      const path = join(net, 'dispatch-app.json')
+      await writeFile(path, bytes, { mode: 0o600 })
+      manifest = readApplication(
+        path,
+        sha256Hex(Buffer.from(bytes)),
+        fileURLToPath(
+          new URL('../../../packages/config/schemas/', import.meta.url),
+        ),
+      )
+    }
+    const passwords = await Passwords.create(),
+      auth = new DashboardAuth(control, passwords, randomBytes(32), manifest),
+      users = new OwnerUsers(auth, randomBytes(32))
+    const ownerPass = randomBytes(20).toString('hex'),
+      memberPass = randomBytes(20).toString('hex')
+    await auth.bootstrap(
+      {
+        login: 'studio.owner',
+        displayName: 'Владелец установки',
+        scopes: actor.scopes,
+        appIds: actor.appIds,
+        jobGrants: actor.jobGrants,
+      },
+      ownerPass,
+    )
+    const file = net
+      ? join(net, 'dispatch-producer.sqlite')
+      : join(process.env.PGHOST, 'browser.sqlite')
+    migrateProducer(file)
+    const store = new DraftCatalog(
+        new ProducerStore(openProducer(file), manifest, {
+          pendingSignatureLimit: 64,
+          requestedUnitsLimit: 1000000000n,
+        }),
+      ),
+      serviceKey = randomBytes(32).toString('hex')
+    const producer = draftServer(
+      store,
+      new DraftPages(store.db, randomBytes(32)),
+      new JobServiceAuth(jobAuth, serviceKey, manifest.appId, actor.scopes),
+    )
+    const privateOrigin = await producer.listen({ host: '127.0.0.1', port: 0 })
+    t.after(async () => {
+      await producer.close()
+      store.db.close()
+    })
+    const reserve = createServer()
+    reserve.listen(0, '127.0.0.1')
+    await once(reserve, 'listening')
+    const port = reserve.address().port
+    await new Promise((done) => reserve.close(done))
+    const base = 'http://127.0.0.1:' + port
+    const server = dashboardServer(
+      auth,
+      new JobDraftClient(privateOrigin, serviceKey),
+      base,
+      users,
+      true,
+    )
+    await mountWeb(server, 'local-demo', 'Учебная установка')
+    await server.listen({ host: '127.0.0.1', port })
+    t.after(() => server.close())
+    const browser = await chromium.launch({
+      headless: true,
+      ...(process.env.BB_CHROMIUM_PATH
+        ? { executablePath: process.env.BB_CHROMIUM_PATH }
+        : {}),
+    })
+    t.after(() => browser.close())
+    const page = await browser.newPage({
+      viewport: { width: 1366, height: 768 },
+      locale: 'ru-RU',
+    })
+    page.setDefaultTimeout(8000)
+    const errs = []
+    page.on('pageerror', (e) => errs.push(e.message))
+    page.on('console', (m) => {
+      if (m.type() === 'error' && m.text().includes('Content Security Policy'))
+        errs.push(m.text())
+    })
+    const shot = async (name) => {
+      if (dir)
+        await page.screenshot({
+          path: join(dir, name + '.png'),
+          fullPage: true,
+        })
+    }
+    const button = (name) => page.getByRole('button', { name, exact: true })
+    const link = (name) => page.getByRole('link', { name, exact: true })
+    async function login(who, pass) {
+      await page.getByLabel('Логин', { exact: true }).fill(who)
+      await page.getByLabel('Пароль', { exact: true }).fill(pass)
+      await button('Войти').click()
+    }
+    await page.goto(base + '/jobs')
+    await button('Войти').waitFor()
+    await shot('sc-001-login')
+    await login('studio.owner', ownerPass)
+    await link('Пользователи').click()
+    await button('Создать пользователя').click()
+    await page.getByLabel('Логин', { exact: true }).fill('demo.operator')
+    await page.getByLabel('Начальный пароль').fill(memberPass)
+    await page.getByLabel('Имя', { exact: true }).fill('Оператор GPU')
+    await page.getByLabel('Роль', { exact: true }).selectOption('operator')
+    for (const scope of actor.scopes)
+      await page.getByLabel(scope, { exact: true }).check()
+    await page.getByLabel('Класс 2', { exact: true }).check()
+    await page
+      .getByLabel('Причина изменения')
+      .fill('Демонстрация синтетического задания')
+    await button('Создать учётную запись').click()
+    await page.getByRole('button', { name: /Оператор GPU/ }).waitFor()
+    await shot('sc-004-user')
+    await button('Выйти').click()
+    await login('demo.operator', memberPass)
+    await link('Задания').click()
+    await link('Создать черновик').waitFor()
+    async function create(id, title) {
+      await link('Создать черновик').click()
+      await page.getByLabel('Название', { exact: true }).fill(title)
+      await page.getByLabel('Job ID', { exact: true }).fill(id)
+      await page
+        .getByLabel('Исполнитель', { exact: true })
+        .fill('gpu-worker-01')
+      await page.getByLabel('Хеш входного задания').fill('0x' + 'f1'.repeat(32))
+      await page.getByLabel('Единицы работы').fill('12')
+      await page.getByLabel('Класс обслуживания').selectOption('2')
+      await button('Сохранить черновик').click()
+      await page.getByRole('heading', { name: 'Карточка задания' }).waitFor()
+    }
+    await create('gpu-research-012', 'Проверка матрицы')
+    await link('Изменить').click()
+    await page
+      .getByLabel('Название', { exact: true })
+      .fill('Проверка матрицы · обновлено')
+    await page.getByLabel('Причина изменения').fill('Уточнено название')
+    // A second authorized client commits a change after the first tab opened the editor.
+    const apiContext = page.context().request
+    const nonce = (
+      await (await apiContext.get(base + '/bff/v1/auth/session')).json()
+    ).csrfToken
+    const draftId = new URL(page.url()).pathname.split('/')[2]
+    const concurrent = await apiContext.patch(
+      base + '/bff/v1/jobs/drafts/' + draftId,
+      {
+        headers: {
+          origin: base,
+          'x-csrf-token': nonce,
+          'idempotency-key': randomUUID(),
+        },
+        data: {
+          expectedRevision: '1',
+          changes: { title: 'Параллельное изменение' },
+          reason: 'Проверка версии',
+        },
+      },
+    )
+    assert.equal(concurrent.status(), 200)
+    await button('Сохранить черновик').click()
+    await button('Прочитать актуальную версию').click()
+    await button('Использовать версию 2').waitFor()
+    await shot('sc-012-conflict')
+    await button('Использовать версию 2').click()
+    assert.equal(
+      await page.getByLabel('Название', { exact: true }).inputValue(),
+      'Проверка матрицы · обновлено',
+    )
+    await button('Сохранить черновик').click()
+    await page
+      .getByRole('heading', { name: 'Проверка матрицы · обновлено' })
+      .waitFor()
+    await page.reload()
+    await page
+      .getByRole('heading', { name: 'Проверка матрицы · обновлено' })
+      .waitFor()
+    await shot('sc-013-reread')
+    await button('Удалить черновик').click()
+    await page
+      .getByLabel('Причина', { exact: true })
+      .fill('Завершена проверка редактирования')
+    await shot('sc-014-delete-review')
+    await button('Подтвердить').click()
+    await page.getByRole('heading', { name: 'Заданий пока нет' }).waitFor()
+    assert.equal(
+      store.db
+        .prepare(
+          "SELECT count(*) n FROM job_drafts WHERE job_id='gpu-research-012'",
+        )
+        .get().n,
+      0,
+    )
+    await create('gpu-batch-021', 'Синтетический расчёт GPU')
+    await button('Опубликовать').click()
+    await page
+      .getByLabel('Причина', { exact: true })
+      .fill('Передача задания на подпись')
+    await shot('sc-016-publication')
+    await page.route(
+      '**/bff/v1/jobs/drafts/*/publish',
+      async (route) => {
+        const committed = await route.fetch()
+        assert.equal(committed.status(), 202)
+        await route.abort('connectionreset')
+      },
+      { times: 1 },
+    )
+    await button('Подтвердить').click()
+    await button('Повторить команду').click()
+    await page
+      .getByRole('heading', { name: 'Публикация зафиксирована локально' })
+      .waitFor()
+    assert.equal(await link('Изменить').count(), 0)
+    assert.equal(await button('Удалить черновик').count(), 0)
+    assert.equal(
+      store.db
+        .prepare(
+          "SELECT count(*) n FROM outbox WHERE state='PENDING_SIGNATURE'",
+        )
+        .get().n,
+      1,
+    )
+    await shot('sc-017-published')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await button('Меню').click()
+    await link('Профиль').click()
+    await page.getByRole('heading', { name: 'Изменить пароль' }).waitFor()
+    await button('Меню').click()
+    await link('Задания').click()
+    await page.getByRole('link', { name: /Синтетический расчёт GPU/ }).waitFor()
+    await shot('jobs-mobile')
+    for (const width of [390, 360]) {
+      await page.setViewportSize({ width, height: 844 })
+      assert(
+        await page.evaluate(
+          () =>
+            globalThis.document.documentElement.scrollWidth <=
+            globalThis.innerWidth,
+        ),
+      )
+    }
+    await control.query(
+      'UPDATE control.sessions SET revoked_at=clock_timestamp() WHERE revoked_at IS NULL',
+    )
+    await button('Обновить').click()
+    await button('Войти').waitFor()
+    await shot('sc-041-session-expired')
+    if (net) {
+      const evidence = store.db
+        .prepare(
+          `SELECT d.draft_id AS draftId,d.job_id AS jobId,d.executor_id AS executorId,d.requested_units AS requestedUnits,
+        '0x'||lower(hex(d.published_event_id)) AS eventId,'0x'||lower(hex(d.task_digest)) AS taskDigest,
+        '0x'||lower(hex(o.payload_hash)) AS payloadHash,r.operation_id AS operationId,o.state AS outboxState
+        FROM job_drafts d JOIN outbox o ON o.event_id=d.published_event_id JOIN job_command_receipts r ON r.event_id=o.event_id AND r.action='PUBLISH' WHERE d.state='PUBLISHED'`,
+        )
+        .all()
+      assert.equal(evidence.length, 1)
+      await writeFile(
+        join(net, 'ui-draft.json'),
+        JSON.stringify(
+          { ...evidence[0], manifestDigest: manifest.digest },
+          null,
+          2,
+        ) + '\n',
+        { mode: 0o600 },
+      )
+    }
+    assert.deepEqual(errs, [])
+  },
+)

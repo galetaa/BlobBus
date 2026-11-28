@@ -3,3 +3,4 @@ dist/
 *.tsbuildinfo
 contracts/out/
 contracts/cache/
+apps/dashboard/web/.next/

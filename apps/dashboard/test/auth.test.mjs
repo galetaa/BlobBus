@@ -1,0 +1,382 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { randomBytes, randomUUID } from 'node:crypto'
+import { join } from 'node:path'
+import process from 'node:process'
+import pg from 'pg'
+import { migrateStore } from '@blobbus/db/migrations'
+import { JobDraftClient } from '@blobbus/sdk/job-drafts'
+import {
+  DraftPages,
+  JobServiceAuth,
+  draftServer,
+  migrateProducer,
+} from '../../demo-producer/dist/index.js'
+import {
+  actor,
+  fields,
+  catalog,
+} from '../../demo-producer/test/draft-support.mjs'
+import { manifest } from '../../demo-producer/test/support.mjs'
+import { OwnerUsers } from '../dist/users.js'
+import { DashboardAuth } from '../dist/auth.js'
+import { Passwords } from '../dist/password.js'
+import { browserOrigin, dashboardServer } from '../dist/server.js'
+
+test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer', async (t) => {
+  const owner = new pg.Pool({ user: 'bb_test_migrator' }),
+    control = new pg.Pool({ user: 'bb_test_control' }),
+    producerAuth = new pg.Pool({ user: 'bb_test_job_auth' })
+  t.after(() => Promise.all([owner.end(), control.end(), producerAuth.end()]))
+  await migrateStore(owner, 'control')
+  const passwords = await Passwords.create(),
+    key = randomBytes(32),
+    auth = new DashboardAuth(control, passwords, key, manifest)
+  const secret = '  ' + randomBytes(16).toString('hex') + '  ',
+    next = randomBytes(20).toString('hex')
+  const profile = {
+    login: 'Test.Owner',
+    displayName: 'Владелец',
+    scopes: actor.scopes,
+    appIds: actor.appIds,
+    jobGrants: actor.jobGrants,
+  }
+  const id = await auth.bootstrap(profile, secret)
+  await assert.rejects(
+    auth.bootstrap({ ...profile, login: 'second.owner' }, secret),
+    { code: 'OWNER_EXISTS' },
+  )
+  const path = join(process.env.PGHOST, 'producer.sqlite')
+  migrateProducer(path)
+  const store = catalog(path),
+    service = randomBytes(32).toString('hex')
+  const producer = draftServer(
+    store,
+    new DraftPages(store.db, randomBytes(32)),
+    new JobServiceAuth(producerAuth, service, actor.appIds[0], actor.scopes),
+  )
+  const origin = await producer.listen({ host: '127.0.0.1', port: 0 })
+  t.after(async () => {
+    await producer.close()
+    store.db.close()
+  })
+  const publicOrigin = 'https://dashboard.example.test',
+    client = new JobDraftClient(origin, service)
+  const users = new OwnerUsers(auth, randomBytes(32))
+  let api = dashboardServer(auth, client, publicOrigin, users),
+    base = await api.listen({ host: '127.0.0.1', port: 0 })
+  t.after(() => api.close())
+  let cookie, csrf
+  const route = '/bff/v1'
+  async function request(method, path, body, headers = {}) {
+    const r = await globalThis.fetch(base + route + path, {
+      method,
+      headers: {
+        origin: publicOrigin,
+        ...(cookie ? { cookie } : {}),
+        ...(csrf ? { 'x-csrf-token': csrf } : {}),
+        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+        ...headers,
+      },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    })
+    assert.equal(r.headers.get('cache-control'), 'no-store')
+    return {
+      status: r.status,
+      body: r.status === 204 ? null : await r.json(),
+      cookie: r.headers.get('set-cookie'),
+    }
+  }
+  assert.throws(() => browserOrigin('http://example.test', true))
+  assert.throws(() => browserOrigin('http://127.0.0.1', false))
+  assert.equal(
+    browserOrigin('http://127.0.0.1', true).cookie,
+    'bb_local_session',
+  )
+  const login = { login: 'TEST.Owner', password: secret }
+  assert.equal(
+    (
+      await request('POST', '/auth/login', login, {
+        origin: 'https://other.example',
+      })
+    ).status,
+    403,
+  )
+  const unknown = await request('POST', '/auth/login', {
+      ...login,
+      login: 'unknown',
+    }),
+    wrong = await request('POST', '/auth/login', {
+      ...login,
+      password: secret.trim(),
+    })
+  for (const r of [unknown, wrong])
+    assert.deepEqual(
+      [r.status, r.body.error.code],
+      [401, 'INVALID_CREDENTIALS'],
+    )
+  let r = await request('POST', '/auth/login', login)
+  assert.equal(r.status, 200, JSON.stringify(r.body))
+  assert.match(
+    r.cookie,
+    /^__Host-bb_session=[A-Za-z0-9_-]{43}; Secure; HttpOnly; SameSite=Strict; Path=\/$/,
+  )
+  cookie = r.cookie.split(';')[0]
+  csrf = r.body.csrfToken
+  assert(!JSON.stringify(r.body).includes(cookie.split('=')[1]))
+  assert.equal(r.body.userId, id)
+  const oldCookie = cookie
+  r = await request('POST', '/auth/login', login)
+  cookie = r.cookie.split(';')[0]
+  csrf = r.body.csrfToken
+  assert.notEqual(cookie, oldCookie)
+  assert.equal(
+    (await request('GET', '/auth/session', undefined, { cookie: oldCookie }))
+      .status,
+    401,
+  )
+  await api.close()
+  api = dashboardServer(
+    new DashboardAuth(control, passwords, key, manifest),
+    client,
+    publicOrigin,
+    users,
+  )
+  base = await api.listen({ host: '127.0.0.1', port: 0 })
+  assert.equal((await request('GET', '/auth/session')).body.csrfToken, csrf)
+  const memberPass = randomBytes(16).toString('hex'),
+    newUser = {
+      login: 'new.operator',
+      displayName: 'Оператор',
+      initialPassword: memberPass,
+      role: 'operator',
+      appIds: actor.appIds,
+      scopes: actor.scopes,
+      reason: 'demo onboarding',
+    }
+  const opHeaders = { 'idempotency-key': randomUUID() }
+  const created = await request('POST', '/control/users', newUser, opHeaders)
+  assert.equal(created.status, 201, JSON.stringify(created.body))
+  assert.deepEqual(created.body.user.jobGrants, [])
+  assert.equal(
+    (await request('POST', '/control/users', newUser, opHeaders)).body
+      .operationId,
+    created.body.operationId,
+  )
+  assert.equal(
+    (
+      await request(
+        'POST',
+        '/control/users',
+        { ...newUser, displayName: 'another' },
+        opHeaders,
+      )
+    ).status,
+    409,
+  )
+  assert(!JSON.stringify(created.body).includes(memberPass))
+  const member = '/control/users/' + created.body.user.id
+  const deny = await request(
+    'PATCH',
+    '/control/users/' + id,
+    { expectedRevision: '1', status: 'DISABLED', reason: 'test' },
+    { 'idempotency-key': randomUUID() },
+  )
+  assert.equal(deny.body.error.code, 'LAST_OWNER_REQUIRED')
+  const page = await request('GET', '/control/users?limit=1')
+  assert.equal(page.status, 200, JSON.stringify(page.body))
+  assert(page.body.nextCursor)
+  const policyChange = {
+    expectedRevision: '1',
+    jobGrants: actor.jobGrants,
+    reason: 'allow selected lane',
+  }
+  const oldMember = await request(
+    'POST',
+    '/auth/login',
+    { login: newUser.login, password: memberPass },
+    { cookie: '' },
+  )
+  assert.equal(oldMember.status, 200)
+  const memberCookie = oldMember.cookie.split(';')[0]
+  assert.equal(
+    (
+      await request('GET', '/control/users', undefined, {
+        cookie: memberCookie,
+      })
+    ).status,
+    403,
+  )
+  const invalid = {
+    ...policyChange,
+    jobGrants: actor.jobGrants.map((g) => ({ ...g, producerEpoch: '12345' })),
+  }
+  assert.equal(
+    (
+      await request('PATCH', member, invalid, {
+        'idempotency-key': randomUUID(),
+      })
+    ).status,
+    422,
+  )
+  assert.equal(
+    (
+      await request('PATCH', member, policyChange, {
+        'idempotency-key': randomUUID(),
+      })
+    ).body.revision,
+    '2',
+  )
+  assert.equal(
+    (
+      await request('PATCH', member, policyChange, {
+        'idempotency-key': randomUUID(),
+      })
+    ).body.error.code,
+    'REVISION_CONFLICT',
+  )
+  assert.equal(
+    (await request('GET', '/auth/session', undefined, { cookie: memberCookie }))
+      .status,
+    401,
+  )
+  assert.equal(
+    (await request('GET', '/control/users?cursor=' + page.body.nextCursor)).body
+      .items.length,
+    1,
+  )
+  const reset = await request(
+    'POST',
+    member + '/password',
+    { expectedRevision: '2', newPassword: next, reason: 'owner reset' },
+    { 'idempotency-key': randomUUID() },
+  )
+  assert.equal(reset.body.revision, '3', JSON.stringify(reset.body))
+  const draft = fields(),
+    headers = { 'idempotency-key': randomUUID() }
+  for (const bad of [
+    { 'x-csrf-token': '' },
+    { 'x-csrf-token': randomBytes(32).toString('base64url') },
+    { origin: 'null' },
+    { origin: '' },
+  ]) {
+    assert.equal(
+      (await request('POST', '/jobs/drafts', draft, { ...headers, ...bad }))
+        .status,
+      403,
+    )
+  }
+  assert.equal(store.db.prepare('SELECT count(*) n FROM job_drafts').get().n, 0)
+  r = await request('POST', '/jobs/drafts', draft, headers)
+  assert.equal(r.status, 201, JSON.stringify(r.body))
+  const draftRoute = '/jobs/drafts/' + r.body.draftId
+  assert.equal(
+    (await request('POST', '/jobs/drafts', draft, headers)).body.replayed,
+    true,
+  )
+  assert.equal((await request('GET', draftRoute)).body.draft.createdBy, id)
+  r = await request(
+    'PATCH',
+    draftRoute,
+    { expectedRevision: '1', changes: { title: 'Через BFF' }, reason: 'edit' },
+    { 'idempotency-key': randomUUID() },
+  )
+  assert.equal(r.body.revision, '2')
+  r = await request(
+    'POST',
+    draftRoute + '/publish',
+    { expectedRevision: '2', reason: 'publish' },
+    { 'idempotency-key': randomUUID() },
+  )
+  assert.equal(r.status, 202, JSON.stringify(r.body))
+  assert.equal(
+    (await request('GET', '/jobs/commands/' + r.body.operationId)).body.eventId,
+    r.body.eventId,
+  )
+  const deletion = await request('POST', '/jobs/drafts', fields(), {
+    'idempotency-key': randomUUID(),
+  })
+  r = await request(
+    'DELETE',
+    '/jobs/drafts/' + deletion.body.draftId + '?expectedRevision=1',
+    undefined,
+    {
+      'idempotency-key': randomUUID(),
+      'x-operation-reason': "UTF-8''" + encodeURIComponent('Удаление'),
+    },
+  )
+  assert.equal(r.body.deleted, true)
+  assert.equal(
+    (
+      await request('POST', '/auth/password', {
+        currentPassword: secret,
+        newPassword: next,
+      })
+    ).status,
+    204,
+  )
+  assert.equal((await request('GET', '/auth/session')).status, 401)
+  assert.equal((await request('POST', '/auth/login', login)).status, 401)
+  const relogin = async () => {
+    r = await request('POST', '/auth/login', { ...login, password: next })
+    assert.equal(r.status, 200)
+    cookie = r.cookie.split(';')[0]
+    csrf = r.body.csrfToken
+  }
+  await relogin()
+  await control.query("UPDATE control.users SET role='viewer' WHERE id=$1", [
+    id,
+  ])
+  assert.equal((await request('GET', '/auth/session')).status, 401)
+  await relogin()
+  assert.equal(
+    (
+      await request('POST', '/jobs/drafts', fields(), {
+        'idempotency-key': randomUUID(),
+      })
+    ).status,
+    403,
+  )
+  assert.equal((await request('GET', draftRoute)).status, 200)
+  // Expire an active session and verify the same opaque cookie fails on both stores.
+  await control.query(
+    "UPDATE control.sessions SET idle_expires_at=statement_timestamp()-interval '1 second' WHERE revoked_at IS NULL",
+  )
+  assert.equal((await request('GET', '/auth/session')).status, 401)
+  await relogin()
+  r = await request('POST', '/auth/logout', {})
+  assert.equal(r.status, 204)
+  assert.match(r.cookie, /Max-Age=0/)
+  assert.equal((await request('GET', '/auth/session')).status, 401)
+  assert.equal((await request('POST', '/auth/logout', {})).status, 204)
+  for (let i = 0; i < 10; i++)
+    assert.equal(
+      (
+        await request('POST', '/auth/login', {
+          login: 'missing.user',
+          password: next,
+        })
+      ).status,
+      401,
+    )
+  assert.equal(
+    (
+      await request('POST', '/auth/login', {
+        login: 'missing.user',
+        password: next,
+      })
+    ).status,
+    429,
+  )
+  const audit = await owner.query(
+    'SELECT action,actor_id FROM control.auth_audit ORDER BY created_at',
+  )
+  assert(audit.rows.some((x) => x.action === 'PASSWORD_CHANGED'))
+  assert.equal(audit.rows.at(-1).action, 'LOGOUT')
+  assert(
+    audit.rows.every((x) => [id, created.body.user.id].includes(x.actor_id)),
+  )
+  await assert.rejects(control.query('DELETE FROM control.auth_audit'), {
+    code: '42501',
+  })
+})

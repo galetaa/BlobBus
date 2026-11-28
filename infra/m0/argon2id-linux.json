@@ -1,0 +1,31 @@
+{
+  "node": "v22.21.1",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "argon2Package": "0.45.2",
+  "parameters": {
+    "algorithm": "argon2id",
+    "version": 19,
+    "memoryKiB": 65536,
+    "iterations": 3,
+    "parallelism": 1
+  },
+  "concurrencyLimit": 2,
+  "verifyMilliseconds": [
+    132.51,
+    130.25,
+    146.44,
+    124.45,
+    121.5,
+    124.03,
+    121.91,
+    120.24,
+    128.45,
+    124.88,
+    120.87,
+    125
+  ],
+  "medianMilliseconds": 124.66499999999999,
+  "p95Milliseconds": 146.44
+}

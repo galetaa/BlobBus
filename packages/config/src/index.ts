@@ -154,6 +154,14 @@ export function loadApplicationManifest(
     manifestVersion: app.manifestVersion,
     domain: signingDomain,
     appId: app.appId,
+    lanes: Object.freeze(
+      app.allowedProducerEpochs.map((l) =>
+        Object.freeze({
+          ...l,
+          serviceClasses: Object.freeze([...l.serviceClasses]),
+        }),
+      ),
+    ),
     policy,
     authorizesLane(
       producer: string,

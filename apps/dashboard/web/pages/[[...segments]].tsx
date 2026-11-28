@@ -1,0 +1,251 @@
+import Head from 'next/head'
+import Link from 'next/link'
+import { useRouter } from 'next/router'
+import { useEffect, useState } from 'react'
+import type { GetServerSideProps } from 'next'
+import {
+  ApiError,
+  call,
+  catalog,
+  empty,
+  roles,
+  session,
+  useRead,
+  type Session,
+} from '../ui/api'
+import { Copy, ErrorBox, Heading, Loading } from '../ui/shared'
+import { Login, Profile, Users } from '../ui/accounts'
+import { JobDetail, JobForm, JobList } from '../ui/jobs'
+type Environment = { name: string; profile: string }
+export const getServerSideProps: GetServerSideProps<Environment> = async ({
+  req,
+}) => ({
+  props: {
+    name: decodeURIComponent(String(req.headers['x-bb-ui-name'])),
+    profile: String(req.headers['x-bb-ui-profile']),
+  },
+})
+export default function Dashboard(environment: Environment) {
+  const [s, set] = useState<Session | null>(),
+    [error, setError] = useState(''),
+    [tick, refresh] = useState(0),
+    [expired, setExpired] = useState(false)
+  useEffect(() => {
+    const invalid = () => setExpired(true)
+    window.addEventListener('bb-session-expired', invalid)
+    return () => window.removeEventListener('bb-session-expired', invalid)
+  }, [])
+  useEffect(() => {
+    let active = true
+    call('auth/session', session).then(
+      (v) => {
+        if (active) set(v)
+      },
+      (e) => {
+        if (!active) return
+        if (e instanceof ApiError && e.status === 401) set(null)
+        else setError(e.message)
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [tick])
+  return (
+    <>
+      <Head>
+        <title>BlobBus · Панель управления</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+      {error ? (
+        <main>
+          <ErrorBox message={error} />
+          <button
+            onClick={() => {
+              setError('')
+              refresh(tick + 1)
+            }}
+          >
+            Повторить
+          </button>
+        </main>
+      ) : s === undefined ? (
+        <main className="login">
+          <Loading />
+        </main>
+      ) : s === null ? (
+        <Login onSuccess={set} environment={environment} />
+      ) : (
+        <>
+          {expired && (
+            <>
+              <p className="err" role="alert">
+                Сессия завершилась. Войдите, чтобы продолжить работу.
+              </p>
+              <Login
+                environment={environment}
+                onSuccess={(v) => {
+                  set(v)
+                  setExpired(false)
+                }}
+              />
+            </>
+          )}
+          <div hidden={expired}>
+            <Workspace
+              key={s.userId}
+              s={s}
+              exit={() => {
+                setExpired(false)
+                set(null)
+              }}
+              environment={environment}
+            />
+          </div>
+        </>
+      )}
+    </>
+  )
+}
+function Workspace({
+  s,
+  exit,
+  environment,
+}: {
+  s: Session
+  exit: () => void
+  environment: Environment
+}) {
+  const router = useRouter(),
+    segments = router.query.segments ?? [],
+    [section = 'jobs', id, mode] =
+      typeof segments === 'string' ? [segments] : segments
+  const c = useRead(() => call('jobs/catalog', catalog), s.userId),
+    [nav, setNav] = useState(false),
+    [error, setError] = useState('')
+  const links = [
+    ['jobs', 'Задания'],
+    ['streams', 'Потоки'],
+    ...(s.role === 'owner' ? [['users', 'Пользователи']] : []),
+    ['profile', 'Профиль'],
+  ]
+  const label = links.find((x) => x[0] === section)?.[1] ?? 'Страница'
+  return (
+    <div className="shell">
+      <a className="skip" href="#content">
+        К содержимому
+      </a>
+      <aside className={'sidebar ' + (nav ? 'open' : '')}>
+        <div className="brand">
+          <b aria-hidden="true">B</b>BlobBus
+        </div>
+        <button
+          className="menu"
+          aria-expanded={nav}
+          onClick={() => setNav(!nav)}
+        >
+          Меню
+        </button>
+        <nav aria-label="Основная навигация">
+          {links.map(([path, name]) => (
+            <Link
+              key={path}
+              href={'/' + path}
+              aria-current={section === path ? 'page' : undefined}
+              onClick={() => setNav(false)}
+            >
+              {name}
+            </Link>
+          ))}
+        </nav>
+        <div className="identity">
+          <strong>{s.displayName}</strong>
+          <small>{roles[s.role]}</small>
+          <button
+            onClick={async () => {
+              try {
+                await call(
+                  'auth/logout',
+                  empty,
+                  'POST',
+                  {},
+                  { 'x-csrf-token': s.csrfToken },
+                )
+                exit()
+              } catch (e) {
+                setError((e as Error).message)
+              }
+            }}
+          >
+            Выйти
+          </button>
+        </div>
+      </aside>
+      <main id="content">
+        <header className="crumb">
+          <span>{environment.name}</span>
+          <span aria-hidden="true">/</span>
+          <strong>{label}</strong>
+          <small className="network">
+            {environment.profile}
+            {c.data && ' · Chain ' + c.data.chainId}
+          </small>
+        </header>
+        <div className="workspace">
+          <ErrorBox message={error} />
+          {section === 'profile' ? (
+            <Profile s={s} exit={exit} />
+          ) : c.error ? (
+            <>
+              <ErrorBox message={c.error} />
+              <button onClick={c.refresh}>Повторить</button>
+            </>
+          ) : !c.data ? (
+            <Loading />
+          ) : section === 'jobs' ? (
+            id === 'new' ? (
+              <JobForm s={s} c={c.data} />
+            ) : id ? (
+              <JobDetail key={id + mode} s={s} c={c.data} id={id} mode={mode} />
+            ) : (
+              <JobList s={s} c={c.data} />
+            )
+          ) : section === 'users' && s.role === 'owner' ? (
+            <Users s={s} c={c.data} />
+          ) : section === 'streams' ? (
+            <>
+              <Heading title="Потоки" />
+              <section className="panel form">
+                <h2>Конфигурация установки</h2>
+                <p>Ethereum · Chain ID {c.data.chainId}</p>
+                <h3>Registry</h3>
+                <Copy value={c.data.registry} />
+                <h3>Приложение</h3>
+                <Copy value={c.data.appId} />
+              </section>
+              {c.data.lanes.map((l) => (
+                <section
+                  className="panel form"
+                  key={l.producer + l.producerEpoch + l.streamId}
+                >
+                  <h2>Поток производителя</h2>
+                  <Copy value={l.streamId} />
+                  <p>
+                    Эпоха {l.producerEpoch} · Классы{' '}
+                    {l.serviceClasses.join(', ')}
+                  </p>
+                  <Copy value={l.producer} />
+                </section>
+              ))}
+            </>
+          ) : (
+            <>
+              <Heading title="Страница недоступна" />
+              <Link href="/jobs">К заданиям</Link>
+            </>
+          )}
+        </div>
+      </main>
+    </div>
+  )
+}

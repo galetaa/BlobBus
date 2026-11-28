@@ -88,3 +88,7 @@ pnpm --filter @blobbus/reader test:internal-call
 pnpm --filter @blobbus/reader test:integration
 BB_TEST_CONTENT_EVIDENCE="$(mktemp -d)" pnpm --filter @blobbus/dashboard test:event-content
 ```
+
+В частной сети Electra (chainId 4311928) reader получил blob из Lighthouse и проверил его KZG commitment. При первом чтении блок 16 имел состояние INCLUDED, пакет был VALID, а архивная копия ожидала записи. Позднее BFF вернул FINALIZED для той же публикации. Reader сохранил финальную опору на блоке 64. Consumer создал задание и подтвердил позицию 1 после локального commit. Сетевой прогон продолжался 12 минут 38 секунд. Первый ответ снят через обработчик reader до финальности, второй через BFF после её достижения. [Сетевое свидетельство](publication-electra.json) · [Код сверки](../../../apps/reader/test/compare-publication.mjs)
+
+Сохранённое свидетельство проверяется командой `node apps/reader/test/compare-publication.mjs` после сборки зависимостей. Для нового полного прогона выполните `pnpm test:dev:electra` и передайте каталог из строки `Evidence` аргументом скрипту сверки. [Подготовка частной сети](../../m0/README.md)

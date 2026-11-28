@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-11-28T18:37:35.308Z",
-  "finishedAt": "2026-11-28T18:37:43.824Z",
+  "startedAt": "2026-11-28T18:41:03.060Z",
+  "finishedAt": "2026-11-28T18:41:11.416Z",
   "source": "POSTGRESQL_READER_BFF_CHROMIUM",
   "readerMigration": "012 -> 014",
   "signatureRowsAtSnapshot": 23,

@@ -256,6 +256,15 @@ export async function checkEventSearch({
   await view
     .getByRole('heading', { name: 'Карточка события', exact: true })
     .waitFor()
+  const history = view.getByRole('link', { name: 'История событий этой lane' })
+  const laneId = pending.laneId
+  await history.focus()
+  await history.press('Enter')
+  await section.getByText(/Страница 1 · Всего 21 ·/).waitFor()
+  assert.equal(new URL(view.url()).searchParams.get('laneId'), laneId)
+  assert.equal(await section.getByLabel('Lane ID').inputValue(), laneId)
+  await view.goBack()
+  await history.waitFor()
   await view.goBack()
   await section.getByRole('link', { name: expected[0] }).waitFor()
   assert.equal((await read()).totalMatched, '24')
@@ -278,17 +287,21 @@ export async function checkEventSearch({
           outOfScopeCount: hidden.totalMatched,
           sameOccurrenceFinalityAndOrphanMatches: '0',
           filterUrlSurvivedReloadAndBack: true,
+          laneHistoryAccessibleByKeyboard: true,
           viewportWidth: 360,
         },
         null,
         2,
       ) + '\n',
     )
-  if (process.env.BB_TEST_EVENT_SEARCH_LIMITS === '1')
-    await checkEventSearchLimits({ db, ctx, read, list, evidence })
-  // Release the timed test snapshots before the independent four-slot quota scenario.
-  await admin.query(
+  // Each independent scenario starts with all four snapshot slots available.
+  const expireSnapshots = () => admin.query(
     "UPDATE reader.api_snapshots SET expires_at=clock_timestamp()-interval '1 second' WHERE principal_id=$1",
     [keyId],
   )
+  await expireSnapshots()
+  if (process.env.BB_TEST_EVENT_SEARCH_LIMITS === '1') {
+    await checkEventSearchLimits({ db, ctx, read, list, evidence })
+    await expireSnapshots()
+  }
 }

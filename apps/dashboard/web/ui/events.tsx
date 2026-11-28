@@ -78,6 +78,9 @@ export function EventDetail({
         {!e && !r.error && <Loading />}
         {e && (
           <>
+            <Link href={{ pathname: '/events', query: { laneId: e.laneId } }}>
+              История событий этой lane
+            </Link>
             <Link href={'/workspaces/' + id}>
               Заметки рабочего пространства
             </Link>

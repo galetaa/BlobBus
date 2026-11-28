@@ -1,6 +1,6 @@
 {
   "source": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM",
-  "checkedAt": "2026-11-28T18:37:12.146Z",
+  "checkedAt": "2026-11-28T18:40:41.125Z",
   "immutableSnapshotCount": "23",
   "newSnapshotCount": "24",
   "largeSequence": "9007199254740993",
@@ -16,5 +16,6 @@
   "outOfScopeCount": "0",
   "sameOccurrenceFinalityAndOrphanMatches": "0",
   "filterUrlSurvivedReloadAndBack": true,
+  "laneHistoryAccessibleByKeyboard": true,
   "viewportWidth": 360
 }

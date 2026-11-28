@@ -1,3 +1,4 @@
+import { laneReadRoute } from './lane-read.js'
 import { healthRoutes, type Unready } from '@blobbus/observability/health'
 import { checkpointReadRoute } from './checkpoint-read.js'
 import { eventPageRoutes } from './event-pages.js'
@@ -168,6 +169,7 @@ export function deliveryServer(
       return { ...outcome, requestId: req.id }
     })
   }
+  laneReadRoute(app, db, auth, ctx, appId)
   checkpointReadRoute(app, db, auth, ctx, appId)
   readerEventRoutes(app, db, auth, ctx, appId)
   eventPageRoutes(app, db, auth, ctx, appId)

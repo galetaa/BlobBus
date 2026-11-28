@@ -8,6 +8,7 @@ import { clientApiKey } from '@blobbus/config/api-key'
 import {
   readerEvent,
   readerCheckpoint,
+  readerLane,
   readerRecordContent,
   evidenceFilters,
   eventSearchFilters,
@@ -85,8 +86,7 @@ export class ReaderEventClient {
         throw new ReaderEventFailure(503, 'READER_UNAVAILABLE')
       }
       await r.body?.cancel()
-      if (mode !== 'metadata' && r.status === 403)
-        throw new ReaderEventFailure(403, 'SCOPE_DENIED')
+      if (r.status === 403) throw new ReaderEventFailure(403, 'SCOPE_DENIED')
       if (r.status === 404) throw new ReaderEventFailure(404, missing)
       throw new ReaderEventFailure(503, 'READER_UNAVAILABLE')
     }
@@ -158,6 +158,30 @@ export class ReaderEventClient {
     return (resource === 'signatures' ? signaturePage : occurrencePage).parse(
       result,
     )
+  }
+  async getLane(id: string) {
+    const laneId = bytes32(id)
+    const result = readerLane.safeParse(
+      await this.read('/v1/lanes/' + laneId, 'READER_LANE_NOT_FOUND'),
+    )
+    if (!result.success)
+      throw new ReaderEventFailure(503, 'READER_LANE_MISMATCH')
+    const view = result.data
+    const key = view.laneKey
+    if (
+      key.appId !== this.manifest.appId ||
+      key.chainId !== String(this.manifest.domain.chainId) ||
+      key.registry !== this.manifest.domain.verifyingContract ||
+      view.laneId !== laneId ||
+      deriveLaneId(this.manifest.domain, {
+        appId: bytes32(key.appId),
+        streamId: bytes32(key.streamId),
+        producer: address(key.producer),
+        producerEpoch: BigInt(key.producerEpoch),
+      }) !== laneId
+    )
+      throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    return view
   }
   async getCheckpoint(id: string) {
     const checkpointId = bytes32(id)

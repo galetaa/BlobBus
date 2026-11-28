@@ -173,6 +173,7 @@ function Catalogue({ selection }: { selection: Record<string, string> }) {
   return (
     <section className="panel form" aria-label="Каталог событий reader">
       <h2>Каталог событий reader</h2>
+      {selection.laneId && <Link href={'/events/lane/' + selection.laneId}>Непрерывные позиции и конфликты lane</Link>}
       <PageControls state={state} filterForm={form} label="Обновить список" />
       {state.page && !state.page.items.length && (
         <p>

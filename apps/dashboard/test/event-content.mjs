@@ -1,5 +1,6 @@
 // The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
 import test from 'node:test'
+import { checkLane } from './lane-read.mjs'
 import { checkEventSearch } from './event-search.mjs'
 import { checkEventPages } from './event-pages.mjs'
 import { Buffer } from 'node:buffer'
@@ -36,9 +37,12 @@ import { dashboardServer } from '../dist/server.js'
 import { mountWeb } from '../dist/web.js'
 
 const hex = (s) => Buffer.from(s.slice(2), 'hex')
-async function retain(pool, ctx, bytes, sequence, previousEventId) {
+async function retain(
+  pool, ctx, bytes, sequence, previousEventId, serviceClass = envelope.serviceClass,
+) {
   const m = {
     ...envelope,
+    serviceClass,
     producerEpoch: BigInt(envelope.producerEpoch),
     createdAtMs: BigInt(envelope.createdAtMs),
     sequence: BigInt(sequence),
@@ -212,7 +216,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
     {
       login: 'evidence.owner',
       displayName: 'Локальная проверка',
-      scopes: ['events:read', 'payload:read'],
+      scopes: ['events:read', 'payload:read', 'deliveries:read'],
       appIds: [manifest.appId],
     },
     pass,
@@ -416,6 +420,10 @@ test('explicit evidence read, binary download, signed identity and intersected g
       join(evidence, 'snapshot-pages.json'),
       JSON.stringify(pagination, null, 2) + '\n',
     )
+  await checkLane({
+    db, admin, ctx, keyId, upstream, bearer: formatApiKey(keyId, secret),
+    view, owner: page, base, known, retain, evidence,
+  })
   await page.goto(base + '/events/' + bin.id)
   await opened.click()
   await page.getByRole('heading', { name: 'Содержимое · Hex' }).waitFor()

@@ -78,6 +78,7 @@ export function EventDetail({
         {!e && !r.error && <Loading />}
         {e && (
           <>
+            <Link href={'/events/lane/' + e.laneId}>Непрерывные позиции и конфликты lane</Link>
             <Link href={{ pathname: '/events', query: { laneId: e.laneId } }}>
               История событий этой lane
             </Link>

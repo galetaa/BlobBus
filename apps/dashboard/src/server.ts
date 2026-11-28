@@ -546,11 +546,18 @@ export function dashboardServer(
     const content = await client.getContent(params.id, q.signatureHash)
     return { ...content, requestId: r.id }
   })
-  for (const resource of ['events', 'checkpoints'] as const)
+  for (const resource of ['events', 'checkpoints', 'lanes'] as const)
     api.get('/bff/v1/' + resource + '/:id', async (r) => {
       empty.parse(r.query)
-      const { client } = await eventReader(r)
+      const { client, actor } = await eventReader(r)
       const params = z.strictObject({ id: fields.shape.appId }).parse(r.params)
+      if (resource === 'lanes') {
+        const lane = await client.getLane(params.id)
+        if (!actor.scopes.includes('deliveries:read')) {
+          return { ...lane, subscriptionCursors: [], subscriptionCursorsTruncated: false, requestId: r.id }
+        }
+        return { ...lane, requestId: r.id }
+      }
       const detail =
         resource === 'events'
           ? await client.get(params.id)

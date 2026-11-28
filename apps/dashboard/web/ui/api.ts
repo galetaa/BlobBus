@@ -102,6 +102,7 @@ const messages: Record<string, string> = {
   INVALID_EXPIRY:
     'Проверьте срок действия ключа. Для рабочего профиля укажите дату в пределах 90 суток.',
   KEY_NOT_FOUND: 'Ключ недоступен в текущем приложении.',
+  READER_LANE_NOT_FOUND: 'Lane недоступна в текущем контексте reader.',
   READER_EVENT_NOT_FOUND:
     'Reader ещё не обнаружил это событие в доступном контексте.',
   CURSOR_CONTEXT_MISMATCH: 'Эта страница относится к другому снимку или пользователю.',

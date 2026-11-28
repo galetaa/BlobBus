@@ -645,4 +645,5 @@ summary {
 }
 
 .event-result { min-width: 0; }
+.hash-link,
 .event-result h3 a { overflow-wrap: anywhere; }

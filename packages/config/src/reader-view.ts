@@ -237,3 +237,60 @@ export const readerCheckpoint = z.strictObject({
   occurrencesTruncated: z.boolean(),
   requestId: z.string().min(1).max(128),
 })
+
+const laneHead = z.strictObject({ sequence: uint64, eventId: hash.optional() })
+const conflictCandidate = z.strictObject({
+  sequence: uint64,
+  eventId: hash,
+  signatureHash: hash,
+})
+export const readerLane = z.strictObject({
+  laneId: hash,
+  laneKey: readerEvent.shape.metadata.pick({
+    chainId: true,
+    registry: true,
+    appId: true,
+    producer: true,
+    producerEpoch: true,
+    streamId: true,
+  }),
+  readerHalted: z.boolean(),
+  projection: z.discriminatedUnion('state', [
+    z.strictObject({ state: z.literal('PENDING') }),
+    z.strictObject({
+      state: z.literal('CURRENT'),
+      observed: laneHead,
+      finalized: laneHead,
+      firstGap: uint64.optional(),
+    }),
+  ]),
+  conflictAt: uint64.optional(),
+  conflicts: z
+    .array(
+      z.strictObject({
+        conflictId: z.uuid(),
+        sequence: uint64,
+        kind: z.enum(['SAME_POSITION', 'PREDECESSOR_MISMATCH']),
+        candidates: z.array(conflictCandidate).min(1).max(2),
+      }),
+    )
+    .max(20),
+  conflictsTruncated: z.boolean(),
+  latestSatisfiedCheckpoint: z
+    .strictObject({
+      checkpointId: hash,
+      lastSequence: uint64,
+    })
+    .optional(),
+  subscriptionCursors: z
+    .array(
+      z.strictObject({
+        subscriptionId: z.uuid(),
+        lastAckedSequence: uint64,
+        revision: uint64,
+      }),
+    )
+    .max(20),
+  subscriptionCursorsTruncated: z.boolean(),
+  requestId: readerEvent.shape.requestId,
+})

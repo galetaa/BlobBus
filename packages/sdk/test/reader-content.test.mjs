@@ -95,3 +95,67 @@ test('reader content binds retained bytes, chosen evidence, lane and signed meta
     await assert.rejects(read, { status: s, code })
   }
 })
+
+test('reader lane detail binds the portable key to the request and configured domain', async (t) => {
+  const { chainId, registry, appId, producer, producerEpoch, streamId } =
+    envelope
+  const laneKey = {
+    chainId,
+    registry,
+    appId,
+    producer,
+    producerEpoch,
+    streamId,
+  }
+  const laneId = deriveLaneId(manifest.domain, {
+    ...laneKey,
+    producerEpoch: BigInt(producerEpoch),
+  })
+  const lane = {
+    laneId,
+    laneKey,
+    projection: { state: 'PENDING' },
+    readerHalted: false,
+    conflicts: [],
+    conflictsTruncated: false,
+    subscriptionCursors: [],
+    subscriptionCursorsTruncated: false,
+    requestId: 'fixture',
+  }
+  let body = lane
+  const server = createServer((req, res) => {
+    assert.equal(req.url, '/v1/lanes/' + laneId)
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify(body))
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => {
+    server.closeAllConnections()
+    return new Promise((resolve) => server.close(resolve))
+  })
+  const client = new ReaderEventClient(
+    'http://127.0.0.1:' + server.address().port,
+    formatApiKey(randomUUID(), randomBytes(32)),
+    manifest,
+  )
+  assert.deepEqual(await client.getLane(laneId), lane)
+  for (const key of [
+    { ...laneKey, streamId: '0x' + '00'.repeat(32) },
+    { ...laneKey, chainId: '1' },
+  ]) {
+    body = { ...lane, laneKey: key }
+    await assert.rejects(() => client.getLane(laneId), {
+      status: 503,
+      code: 'READER_DOMAIN_MISMATCH',
+    })
+  }
+  body = {
+    ...lane,
+    projection: { state: 'PENDING', finalized: { sequence: '12' } },
+  }
+  await assert.rejects(() => client.getLane(laneId), {
+    status: 503,
+    code: 'READER_LANE_MISMATCH',
+  })
+})

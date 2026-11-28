@@ -1,3 +1,4 @@
+import { LaneDetail } from '../ui/lane'
 import { BenchmarkList, BenchmarkResult } from '../ui/benchmarks'
 import { Workspaces } from '../ui/workspaces'
 import { CheckpointDetail } from '../ui/checkpoints'
@@ -235,7 +236,13 @@ function Workspace({
           ) : section === 'profile' ? (
             <Profile s={s} exit={exit} />
           ) : section === 'events' && s.scopes.includes('events:read') ? (
-            id === 'checkpoint' && mode ? (
+            id === 'lane' && mode ? (
+              <LaneDetail
+                key={s.userId + s.authRevision + mode}
+                id={mode}
+                showCursors={s.scopes.includes('deliveries:read')}
+              />
+            ) : id === 'checkpoint' && mode ? (
               <CheckpointDetail id={mode} />
             ) : id ? (
               <EventDetail

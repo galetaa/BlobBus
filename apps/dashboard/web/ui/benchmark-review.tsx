@@ -1,3 +1,4 @@
+import { RunCommand } from './benchmark-execution'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
 import {
@@ -390,6 +391,24 @@ function ReviewForm({ s, plan }: { s: Session; plan: Catalog }) {
       <ErrorBox message={error} />
       {state && <p role="status">{state}</p>}
       {report && <ReviewResult report={report} />}
+      {report && op && (
+        <RunCommand
+          s={s}
+          path="benchmark-runs"
+          identity={'start/' + op}
+          body={{
+            ...values,
+            dryRun: false,
+            reason,
+            reviewId: op,
+            reviewSha256: report.reviewSha256,
+          }}
+          label="Запустить симуляцию"
+          disabled={
+            !report.startAllowed || report.storage.state !== 'AVAILABLE'
+          }
+        />
+      )}
     </form>
   )
 }

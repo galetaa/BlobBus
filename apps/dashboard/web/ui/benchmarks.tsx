@@ -1,3 +1,5 @@
+import { LiveExecution, lifecycle } from './benchmark-execution'
+import { executionDetail } from '@blobbus/config/benchmark-review'
 import { BenchmarkReview } from './benchmark-review'
 import Link from 'next/link'
 import { BenchmarkExport } from './benchmark-export'
@@ -7,6 +9,7 @@ import { benchmarkDetail, benchmarkPage } from '@blobbus/config/benchmark-view'
 import { call, date, useRead, useWrite, type Session } from './api'
 import { ErrorBox, Field, Heading, Loading } from './shared'
 
+const runDetail = z.union([executionDetail, benchmarkDetail])
 const state = {
   COMPLETE: 'Учёт завершён',
   CENSORED: 'Наблюдение ограничено',
@@ -94,8 +97,17 @@ export function BenchmarkList({ s }: { s: Session }) {
                   <Link href={'/benchmarks/' + r.runId}>
                     {r.scenario} · seed {r.seed}
                   </Link>
-                  <span>Симуляция · {whole(r.offered)} событий</span>
-                  <span>{state[r.completeness]}</span>
+                  <span>
+                    Симуляция ·{' '}
+                    {r.offered === null
+                      ? 'ожидание первого замера'
+                      : whole(r.offered) + ' событий'}
+                  </span>
+                  <span>
+                    {'kind' in r
+                      ? lifecycle[r.lifecycle]
+                      : state[r.completeness]}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -120,7 +132,7 @@ export function BenchmarkResult({ id, s }: { id: string; s: Session }) {
   const [selected, setSelected] = useState('blobbus_v1'),
     [phase, setPhase] = useState<'steady' | 'warmup'>('steady')
   const read = useRead(
-    () => call('benchmark-runs/' + encodeURIComponent(id), benchmarkDetail),
+    () => call('benchmark-runs/' + encodeURIComponent(id), runDetail),
     id,
   )
   const data = read.data
@@ -139,6 +151,7 @@ export function BenchmarkResult({ id, s }: { id: string; s: Session }) {
         )}
       </>
     )
+  if ('kind' in data) return <LiveExecution initial={data} s={s} />
   const { report, run } = data,
     detail =
       report.policies.find((p) => p.preset === selected) ?? report.policies[0]!,

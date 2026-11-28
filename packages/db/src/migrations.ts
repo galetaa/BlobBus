@@ -53,6 +53,7 @@ const versions = {
     'control/013_benchmark_runs.sql',
     'control/014_benchmark_exports.sql',
     'control/015_benchmark_reviews.sql',
+    'control/016_benchmark_executions.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

@@ -1,15 +1,19 @@
+import { checkedReport } from './benchmark-checked-review.js'
+import {
+  executionOperation,
+  type executionRoutes,
+} from './benchmark-executions.js'
 import { benchmarkDirectory, reviewStorage } from './benchmark-storage.js'
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { isDeepStrictEqual, promisify } from 'node:util'
+import { promisify } from 'node:util'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { PoolClient } from 'pg'
 import { z } from 'zod'
 import { parseExactJson } from '@blobbus/config'
 import {
   diskSnapshot,
-  preflightReport,
   reviewCatalog,
   reviewSelection,
   type ReviewSelection,
@@ -36,21 +40,6 @@ async function runner(args: string[], signal?: AbortSignal) {
     ...(signal ? { signal } : {}),
   })
   return stdout
-}
-function checkedReport(bytes: Buffer) {
-  const raw = parseExactJson(bytes, 131072)
-  const report = preflightReport.parse(raw)
-  if (!isDeepStrictEqual(raw, report))
-    throw new AuthError(503, 'BENCHMARK_REVIEW_INVALID')
-  // Hash the runner's original property order, before projecting the wire DTO.
-  const { reviewSha256, ...original } = raw as typeof report
-  if (
-    digest(JSON.stringify(original)).toString('hex') !== reviewSha256 ||
-    digest(JSON.stringify(original.manifest) + '\n').toString('hex') !==
-      report.manifestSha256
-  )
-    throw new AuthError(503, 'BENCHMARK_REVIEW_INVALID')
-  return raw as typeof report
 }
 async function processReview(
   c: PoolClient,
@@ -167,7 +156,7 @@ export async function reviewStatus(
       scopeValues(args, id, user),
     )
   ).rows[0]
-  if (!row) throw new AuthError(404, 'OPERATION_NOT_FOUND')
+  if (!row) return executionOperation(c, args, id, user, requestId)
   return operation(row, requestId)
 }
 
@@ -177,6 +166,7 @@ export function reviewRoutes(
   token: (r: FastifyRequest) => string | undefined,
   args: Buffer[],
   authorize: (u: User) => void,
+  executions: ReturnType<typeof executionRoutes>,
 ) {
   const wake = benchmarkWorker(
     api,
@@ -222,6 +212,8 @@ export function reviewRoutes(
           if (!['owner', 'operator', 'benchmark_runner'].includes(u.role))
             throw new AuthError(403, 'SCOPE_DENIED')
           empty.parse(r.query)
+          if (z.object({ dryRun: z.literal(false) }).safeParse(r.body).success)
+            return executions.start(c, u, r)
           const body = command.parse(r.body),
             key = z.uuid().parse(r.headers['idempotency-key'])
           const hash = digest(
@@ -259,7 +251,8 @@ export function reviewRoutes(
           ? r.headers['x-csrf-token']
           : '',
       )
-      wake()
+      if (value.action === 'BENCHMARK_START') executions.wake()
+      else wake()
       return reply
         .code(['PENDING', 'RUNNING'].includes(value.status) ? 202 : 200)
         .header('Location', value.statusUrl)

@@ -1,3 +1,9 @@
+import {
+  executionRoutes,
+  executionView,
+  executionRowSql,
+  executionFile,
+} from './benchmark-executions.js'
 import { reviewRoutes } from './benchmark-reviews.js'
 import {
   bundleViews,
@@ -13,6 +19,7 @@ import {
   benchmarkArtifact,
   benchmarkReport,
   benchmarkRow,
+  listedBenchmark,
 } from '@blobbus/config/benchmark-view'
 import { fields } from '@blobbus/config/job-drafts'
 import type { DashboardAuth } from './auth.js'
@@ -60,7 +67,8 @@ export function benchmarkRoutes(
     )
       throw new AuthError(403, 'SCOPE_DENIED')
   }
-  reviewRoutes(api, auth, token, args, authorize)
+  const executions = executionRoutes(api, auth, token, args, authorize)
+  reviewRoutes(api, auth, token, args, authorize, executions)
   exportRoutes(
     api,
     auth,
@@ -93,9 +101,9 @@ export function benchmarkRoutes(
           (v) => auth.signPage(v),
           'benchmark-runs',
           `INSERT INTO control.user_snapshot_rows SELECT $1,row_number() OVER(ORDER BY created_at DESC,id DESC),metadata
-     FROM (SELECT id,created_at,${rowSql} metadata FROM control.benchmark_runs WHERE app_id=$2 AND stand_digest=$3 ORDER BY created_at DESC,id DESC LIMIT 100001) authorized`,
+     FROM (SELECT id,created_at,${rowSql} metadata FROM control.benchmark_runs WHERE app_id=$2 AND stand_digest=$3 UNION ALL SELECT e.id,e.created_at,${executionRowSql} metadata FROM control.benchmark_executions e JOIN control.benchmark_reviews r ON r.id=e.review_id WHERE e.app_id=$2 AND e.stand_digest=$3 ORDER BY created_at DESC,id DESC LIMIT 100001) authorized`,
           args,
-          (v) => benchmarkRow.parse(v),
+          (v) => listedBenchmark.parse(v),
           page,
           appId + '/' + stand,
         )
@@ -111,7 +119,7 @@ export function benchmarkRoutes(
           [...args, runId],
         )
         const row = rows[0]
-        if (!row) throw new AuthError(404, 'BENCHMARK_NOT_FOUND')
+        if (!row) return executionView(c, args, runId, user)
         const run = benchmarkRow.parse(row.metadata)
         const artifact = benchmarkArtifact.parse({
           id: row.artifact_id,
@@ -161,7 +169,10 @@ export function benchmarkRoutes(
             [...args, runId, artifactId],
           )
           if (!rows.length)
-            return downloadBundle(c, auth.pool, args, runId, artifactId, user)
+            return (
+              (await executionFile(c, args, runId, artifactId)) ??
+              downloadBundle(c, auth.pool, args, runId, artifactId, user)
+            )
           readReport(rows[0].report, rows[0].source_sha)
           return {
             body: rows[0].report as Buffer,

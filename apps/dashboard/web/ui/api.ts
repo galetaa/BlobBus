@@ -71,6 +71,13 @@ export const receipt = z.object({
 })
 export const empty = z.unknown()
 const messages: Record<string, string> = {
+  STALE_DRY_RUN:
+    'Параметры или версия проверки изменились. Проверьте прогон снова.',
+  DRY_RUN_INFEASIBLE:
+    'Проверка выявила недоступный транспорт или недостаточный бюджет.',
+  BENCHMARK_ALREADY_FINISHED: 'Прогон уже завершился.',
+  BENCHMARK_STORAGE_UNAVAILABLE:
+    'Каталог прогона недоступен или на диске недостаточно места.',
   BENCHMARK_REVIEW_FAILED:
     'Сервер не смог проверить симуляцию. Повторите проверку после восстановления runner.',
   BENCHMARK_REVIEW_INVALID: 'Сохранённая проверка не прошла сверку SHA-256.',

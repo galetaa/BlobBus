@@ -1,3 +1,4 @@
+import { verifyExecutions } from './benchmark-executions.mjs'
 import { verifyPreflight } from './benchmark-preflight.mjs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { verifyBenchmarks } from './benchmark-reads.mjs'
@@ -218,6 +219,20 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     ),
     { code: '23514' },
   )
+  const completedRun = await verifyExecutions({
+    restart: async () => {
+      await api.close()
+      api = dashboardServer(auth, client, publicOrigin, users)
+      base = await api.listen({ host: '127.0.0.1', port: 0 })
+      return api
+    },
+    api,
+    cookie,
+    csrf,
+    publicOrigin,
+    review,
+    manifest,
+  })
   const oldCookie = cookie
   r = await request('POST', '/auth/login', login)
   cookie = r.cookie.split(';')[0]
@@ -547,6 +562,17 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     403,
   )
   assert.equal((await scopedGet(review.path)).statusCode, 200)
+  assert.equal(
+    (
+      await request(
+        'POST',
+        '/benchmark-runs/' + completedRun + '/stop',
+        { reason: 'Viewer' },
+        { 'idempotency-key': randomUUID() },
+      )
+    ).status,
+    403,
+  )
   assert.equal((await scopedExport(exportBody)).statusCode, 403)
 
   assert.equal(
@@ -578,7 +604,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     403,
   )
   assert.equal((await scopedExport(exportBody)).statusCode, 202)
-  assert.equal((await request('GET', '/benchmark-runs')).body.items.length, 7)
+  assert.equal((await request('GET', '/benchmark-runs')).body.items.length, 9)
   assert.equal(
     (
       await request(

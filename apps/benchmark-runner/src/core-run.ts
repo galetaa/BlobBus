@@ -31,7 +31,11 @@ function publish(dir: string, file: string, body: unknown) {
   renameSync(temp, join(dir, file))
   syncDirectory(dir)
 }
-export async function runCore(args: string[], replayStop?: StopBoundary) {
+export async function runCore(
+  args: string[],
+  replayStop?: StopBoundary,
+  managedControl?: string,
+) {
   if (!args[5]) throw Error('MISSING_OUTPUT_DIRECTORY')
   const options = coreOptions(args.slice(6), true)
   const profile = await coreProfile(args.slice(0, 5), options.budgetLimitWei)
@@ -107,9 +111,9 @@ export async function runCore(args: string[], replayStop?: StopBoundary) {
         ? replayStop.phase === phase &&
           replayStop.offered === offered &&
           replayStop.atMs === atMs
-        : stopPending(dir)
+        : stopPending(dir) || (!!managedControl && stopPending(managedControl))
       if (requested) {
-        if (replayStop && !decideTerminal(dir, 'STOP'))
+        if ((replayStop || managedControl) && !decideTerminal(dir, 'STOP'))
           throw Error('RUN_ALREADY_FINISHING')
         stop = { phase, atMs, offered }
         // Keep the exact observed cut even if reconciliation later fails.
@@ -193,7 +197,11 @@ export async function runCore(args: string[], replayStop?: StopBoundary) {
       if (replayStop) {
         if (!shouldStop('DRAINING', end))
           throw Error('UNREACHABLE_STOP_BOUNDARY')
-      } else if (decideTerminal(dir, 'FINISH')) shouldStop('DRAINING', end)
+      } else if (
+        decideTerminal(managedControl ?? dir, 'FINISH') ||
+        (managedControl && decideTerminal(dir, 'FINISH'))
+      )
+        shouldStop('DRAINING', end)
     }
     const results = configurations.map((config) => ({
       preset: config.preset,

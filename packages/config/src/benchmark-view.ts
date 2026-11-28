@@ -57,8 +57,77 @@ export const benchmarkRow = benchmarkSummary.extend({
   appId: hash,
   createdAt: z.iso.datetime(),
 })
+export const executionRow = benchmarkParameters.extend({
+  kind: z.literal('EXECUTION'),
+  runId: z.uuid(),
+  appId: hash,
+  createdAt: z.iso.datetime(),
+  lifecycle: z.enum([
+    'PREPARING',
+    'RUNNING',
+    'STOPPING',
+    'COMPLETED',
+    'STOPPED',
+    'FAILED',
+  ]),
+  completeness: completeness.nullable(),
+  offered: count.nullable(),
+})
+export const listedBenchmark = z.union([executionRow, benchmarkRow])
+export const benchmarkProgress = z.object({
+  startedAt: z.iso.datetime(),
+  sampledAt: z.iso.datetime(),
+  elapsedMs: count,
+  phase: z.enum(['GENERATING', 'DRAINING', 'RECONCILING', 'WRITING']),
+  modelTimeMs: count,
+  offered: count,
+  plannedOffers: count.nullable(),
+  policies: z
+    .array(
+      z.object({
+        journal: z.string().regex(/^[a-z0-9_.-]{1,100}$/),
+        accepted: count,
+        refusalAttempts: count,
+        dispatched: count,
+        included: count,
+        finalized: count,
+        applied: count,
+        unmined: count,
+        provisional: count,
+      }),
+    )
+    .max(100),
+})
+export const executionOutcome = z.object({
+  resultSha256: fingerprint,
+  manifestSha256: fingerprint,
+  reviewSha256: fingerprint,
+  inputDigest: fingerprint,
+  offered: count,
+  completeness,
+  stop: z
+    .object({
+      phase: z.enum(['GENERATING', 'DRAINING']),
+      atMs: count,
+      offered: count,
+    })
+    .optional(),
+  policies: z
+    .array(
+      benchmarkPolicy.extend({
+        journal: z.string().regex(/^[a-z0-9_.-]{1,100}$/),
+      }),
+    )
+    .min(1)
+    .max(100),
+})
+export const executionOperation = z.object({
+  operationId: z.uuid(),
+  runId: z.uuid(),
+  status: z.enum(['PENDING', 'RUNNING', 'SUCCEEDED', 'FAILED']),
+})
 export const benchmarkPage = z.object({
-  items: z.array(benchmarkRow),
+  items: z.array(listedBenchmark),
   snapshotAt: z.iso.datetime(),
   hasMore: z.boolean(),
   nextCursor: z.string().optional(),
@@ -123,6 +192,11 @@ const artifactFields = z.object({
 export const benchmarkArtifact = z.discriminatedUnion('kind', [
   artifactFields.extend({
     kind: z.literal('SIMULATION_SUMMARY'),
+    mediaType: z.literal('application/json'),
+    requiresPayloadScope: z.literal(false),
+  }),
+  artifactFields.extend({
+    kind: z.literal('SIMULATION_RESULT'),
     mediaType: z.literal('application/json'),
     requiresPayloadScope: z.literal(false),
   }),

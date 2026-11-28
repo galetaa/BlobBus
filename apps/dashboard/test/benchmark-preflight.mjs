@@ -118,5 +118,5 @@ export async function verifyPreflight({ api, cookie, csrf, publicOrigin }) {
     assert.equal((await post(input, key)).statusCode, 200)
     results.push({ reviewId: operationId, statusUrl, path })
   }
-  return { body, ...results[0] }
+  return { body, ...results[0], denied: results[1] }
 }

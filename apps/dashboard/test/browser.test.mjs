@@ -214,6 +214,7 @@ test(
       .getByRole('heading', { name: 'Запуск с этими параметрами невозможен' })
       .waitFor()
     assert.match(await outcome.innerText(), /Недостаточно бюджета/)
+    assert.equal(await button('Запустить симуляцию').isDisabled(), true)
     await capture(checks[2][1], 'preflight-budget')
     if (dir)
       await outcome.screenshot({ path: join(dir, 'preflight-budget.png') })
@@ -316,6 +317,66 @@ test(
     assert.equal(await download.failure(), null)
     if (dir) await download.saveAs(join(dir, 'benchmark-summary.json'))
     await page.setViewportSize({ width: 1366, height: 768 })
+    await link('Все прогоны').click()
+    await page.getByText('Подготовить прогон', { exact: true }).click()
+    await page.getByLabel('Профиль нагрузки').selectOption('W1-1')
+    await page
+      .getByLabel('Лимит бюджета, wei')
+      .fill('1000000000000000000000000')
+    await button('Проверить параметры').click()
+    await page
+      .getByRole('heading', { name: 'Проверка пройдена' })
+      .waitFor({ timeout: 60000 })
+    const starts = []
+    await page.route(listRoute, async (route) => {
+      if (route.request().method() !== 'POST') return route.continue()
+      const response = await route.fetch(),
+        v = await response.json()
+      starts.push([
+        route.request().headers()['idempotency-key'],
+        v.operationId,
+        v.runId,
+      ])
+      if (starts.length === 1) await route.abort('failed')
+      else await route.fulfill({ response })
+    })
+    await button('Запустить симуляцию').click()
+    await button('Повторить запрос · Запустить симуляцию').waitFor()
+    await page.reload()
+    await page.getByText('Подготовить прогон', { exact: true }).click()
+    await button('Повторить запрос · Запустить симуляцию').click()
+    await button('Остановить прогон').waitFor()
+    assert.deepEqual(starts[0], starts[1])
+    assert.equal(page.url().split('/').at(-1), starts[0][2])
+    await page.unroute(listRoute)
+    await page.getByText(/^Создано событий [1-9]/).waitFor({ timeout: 60000 })
+    await button('Остановить прогон').click()
+    await page
+      .getByRole('heading', { name: 'Локальная симуляция · Остановлен' })
+      .waitFor({ timeout: 60000 })
+    await page.reload()
+    await page.getByRole('heading', { name: 'Результат симуляции' }).waitFor()
+    const run = await (
+      await page.request.get(
+        base + '/v1/control/benchmark-runs/' + starts[0][2],
+      )
+    ).json()
+    assert.equal(run.run.lifecycle, 'STOPPED')
+    assert.ok(run.outcome.stop.offered > 0)
+    assert.ok(run.outcome.stop.offered < run.review.workload.offered)
+    const downloaded = page.waitForEvent('download')
+    await page.getByRole('link', { name: /Скачать результат JSON/ }).click()
+    const resultFile = await downloaded
+    assert.equal(await resultFile.failure(), null)
+    assert.deepEqual(
+      JSON.parse(await readFile(await resultFile.path(), 'utf8')),
+      run.outcome,
+    )
+    if (dir) {
+      await shot('managed-stopped')
+      await resultFile.saveAs(join(dir, 'managed-result.json'))
+      await writeFile(join(dir, 'managed-run.json'), JSON.stringify(run) + '\n')
+    }
     await link('Ключи API').click()
     await button('Создать ключ').click()
     await page.getByLabel('Название ключа').fill('Доступ к GPU очереди')

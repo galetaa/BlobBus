@@ -1,3 +1,9 @@
+import {
+  executionRow,
+  executionOutcome,
+  benchmarkProgress,
+  benchmarkArtifact,
+} from './benchmark-view.js'
 import { z } from 'zod'
 import {
   benchmarkParameters,
@@ -179,4 +185,23 @@ export const reviewOperation = z.object({
   status: z.enum(['PENDING', 'RUNNING', 'SUCCEEDED', 'FAILED']),
   target: z.object({ profileId: scenario }),
   result: z.object({ reviewId: z.uuid(), storage: diskSnapshot }).nullable(),
+})
+
+export const executionDetail = z.object({
+  kind: z.literal('EXECUTION'),
+  selection: reviewSelection,
+  canRerun: z.boolean(),
+  run: executionRow,
+  startedAt: z.iso.datetime().nullable(),
+  finishedAt: z.iso.datetime().nullable(),
+  reviewId: z.uuid(),
+  review: preflightReport,
+  rerunOf: z.uuid().nullable(),
+  progress: benchmarkProgress.nullable(),
+  outcome: executionOutcome.nullable(),
+  error: z
+    .string()
+    .regex(/^[A-Z_]{1,60}$/)
+    .nullable(),
+  artifacts: z.array(benchmarkArtifact),
 })

@@ -1,0 +1,308 @@
+{
+  "status": "WORKING_DRAFT",
+  "asOf": "2026-11-28",
+  "evidenceTree": "289aa8f8ccbb6afc93af28e3642d59a070111b5a",
+  "codeExcerptTree": "b2b5d280ffe4147ea2e7582eb490fc2564bd4710",
+  "artifacts": [
+    {
+      "path": "BlobBus-working.docx",
+      "sha256": "2fa4248fc6bce9ffdd3224c0b650320582d417867da19827bad5dd89d425b281"
+    },
+    {
+      "path": "BlobBus-working.pdf",
+      "sha256": "c4bcb250f2ceff147aab8677e4faa008e209b0200378d2286e70c9cccd73c1e0"
+    }
+  ],
+  "layout": {
+    "pages": 32,
+    "figures": 26,
+    "tables": 5,
+    "tocLinksChecked": 21,
+    "pageSize": "A4",
+    "requestedBodyFont": "Times New Roman",
+    "renderedBodyFont": "Liberation Serif"
+  },
+  "referenceMap": {
+    "1": [
+      "S02"
+    ],
+    "2": [
+      "S01"
+    ],
+    "3": [
+      "S15",
+      "S16",
+      "S17"
+    ],
+    "4": [
+      "S19"
+    ],
+    "5": [
+      "S18"
+    ],
+    "6": [
+      "S21"
+    ],
+    "7": [
+      "S22"
+    ]
+  },
+  "contents": {
+    "ВВЕДЕНИЕ": 2,
+    "1 Анализ предметной области": 3,
+    "1.1 Публикация и идентичность события": 3,
+    "1.2 Существующие программные решения": 3,
+    "1.3 Цена ожидания и исследовательский вопрос": 4,
+    "2 Проектирование системы": 5,
+    "2.1 Компоненты и границы доверия": 5,
+    "2.2 Локальная модель данных": 6,
+    "2.3 Публикация черновика": 7,
+    "2.4 Совместное рабочее пространство": 8,
+    "2.5 Планировщик и метод проверки": 11,
+    "3 Реализация и работа пользователя": 12,
+    "3.1 Учётная запись и локальный каталог": 12,
+    "3.2 Публикация и восстановление данных": 21,
+    "3.3 Проверка на частной сети": 22,
+    "3.4 Совместное редактирование": 23,
+    "3.5 Эксперимент с пакетированием": 24,
+    "3.6 Просмотр и экспорт эксперимента": 26,
+    "ЗАКЛЮЧЕНИЕ": 28,
+    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ": 29,
+    "ПРИЛОЖЕНИЕ А": 30
+  },
+  "figures": [
+    {
+      "number": 1,
+      "caption": "Локальная модель черновика, задания и исходящего события",
+      "path": "coursework/uml/local-classes.png",
+      "sha256": "cf4974ae39f65887f76342d2b30a48a52ee7de31278c300f37b80ed57bfcd296",
+      "sourceFileCommit": "71db8a9cdde96b21973c340adac7f5f1f01f26e9"
+    },
+    {
+      "number": 2,
+      "caption": "Последовательность публикации задания и фиксации исходящих байтов",
+      "path": "coursework/uml/local-sequence.png",
+      "sha256": "122516f1d7a57621b71657ff69879e89323ba5b5cf6b50954f5a1979f129112f",
+      "sourceFileCommit": "71db8a9cdde96b21973c340adac7f5f1f01f26e9"
+    },
+    {
+      "number": 3,
+      "caption": "Модель рабочего пространства и членства",
+      "path": "coursework/uml/cloud-classes.png",
+      "sha256": "bb3981f3ec9a398dd91a3aeb994208d43b96114699ae9b530cefcecf2aa6e667",
+      "sourceFileCommit": "71db8a9cdde96b21973c340adac7f5f1f01f26e9"
+    },
+    {
+      "number": 4,
+      "caption": "Совместное изменение и сверка ревизии",
+      "path": "coursework/uml/cloud-sequence.png",
+      "sha256": "e831d4565baa6c30ff9ce503a6bff005facbd4d6f67903a76497af94893210fa",
+      "sourceFileCommit": "71db8a9cdde96b21973c340adac7f5f1f01f26e9"
+    },
+    {
+      "number": 5,
+      "caption": "Пустая форма входа",
+      "path": "coursework/screenshots/local-crud/sc-001-login.png",
+      "sha256": "ad7a7bac1a29cd19ea537f410a92af4e56ca3c1d6a44ad7fbb13be166bdcbc5a",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-001",
+      "recordId": null,
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 6,
+      "caption": "Владелец открыл раздел управления пользователями",
+      "path": "coursework/screenshots/local-crud/sc-002-users.png",
+      "sha256": "0025cc8aea6c14774ff61b513b9b3f413ad356f171af243921f5e71dfb268877",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-002",
+      "recordId": null,
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 7,
+      "caption": "Форма создания пользователя до ввода пароля",
+      "path": "coursework/screenshots/local-crud/sc-003-new-account.png",
+      "sha256": "81dfeded31c00867444423e7ca78c164348d45ea8771040eaa13c3b737f46e14",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-003",
+      "recordId": null,
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 8,
+      "caption": "Сохранённый оператор в списке пользователей",
+      "path": "coursework/screenshots/local-crud/sc-004-user.png",
+      "sha256": "c9f67a1a2701632dcb2288539bc330e06aedb83039fd2e0778a77ba7ebe6f743",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-004",
+      "recordId": null,
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 9,
+      "caption": "Новый оператор вошёл и получил доступ к каталогу",
+      "path": "coursework/screenshots/local-crud/sc-005-first-login.png",
+      "sha256": "13e301adfbc78df4a5d47dc6a48d04bc93cec90d215db631346d045802f9dcff",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-005",
+      "recordId": null,
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 10,
+      "caption": "Форма повторного входа после подтверждения смены пароля",
+      "path": "coursework/screenshots/local-crud/sc-006-password-changed.png",
+      "sha256": "ad7a7bac1a29cd19ea537f410a92af4e56ca3c1d6a44ad7fbb13be166bdcbc5a",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-006",
+      "recordId": null,
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 11,
+      "caption": "Профиль оператора после входа с новым паролем и кнопка выхода",
+      "path": "coursework/screenshots/local-crud/sc-007-profile.png",
+      "sha256": "739269baed4d62a86114047b436580b4c8162795f891407d30ae1a1cb3249cec",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-007",
+      "recordId": null,
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 12,
+      "caption": "Каталог с первым сохранённым черновиком",
+      "path": "coursework/screenshots/local-crud/sc-008-jobs.png",
+      "sha256": "2f92faad07515a4d91199947e8be1183ee40672ffb3a89b2d91bbe4eb8938c21",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-008",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 13,
+      "caption": "Поля нового черновика",
+      "path": "coursework/screenshots/local-crud/sc-009-new-draft.png",
+      "sha256": "3161c1248f0c8851138cb0c525a6254e7f76a916df7fb659ef18fde175cd8090",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-009",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 14,
+      "caption": "Сохранённая карточка первого черновика",
+      "path": "coursework/screenshots/local-crud/sc-010-created.png",
+      "sha256": "a4d54dbdea7b651fed033883292cb4d7a596561e9e6b11951cd685f526cb64d6",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-010",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 15,
+      "caption": "Чтение первого черновика после обновления страницы",
+      "path": "coursework/screenshots/local-crud/sc-011-reread.png",
+      "sha256": "a4d54dbdea7b651fed033883292cb4d7a596561e9e6b11951cd685f526cb64d6",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-011",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 16,
+      "caption": "Подтверждённое изменение после разрешения конфликта revision",
+      "path": "coursework/screenshots/local-crud/sc-012-updated.png",
+      "sha256": "2fe16eed7218a9f9d0bdf6a05f93522e28379bf592e6d4527b7a000284465561",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-012",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 17,
+      "caption": "Повторное чтение изменённого названия",
+      "path": "coursework/screenshots/local-crud/sc-013-reread.png",
+      "sha256": "2fe16eed7218a9f9d0bdf6a05f93522e28379bf592e6d4527b7a000284465561",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-013",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 18,
+      "caption": "Подтверждение удаления первого черновика",
+      "path": "coursework/screenshots/local-crud/sc-014-delete-review.png",
+      "sha256": "768c476dc6dd9cc66b777ba8bc609c272de0906182d8c22506c8d4b31c48f59b",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-014",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 19,
+      "caption": "Пустой каталог после остановки и запуска нового процесса producer",
+      "path": "coursework/screenshots/local-crud/sc-015-absent-after-restart.png",
+      "sha256": "13e301adfbc78df4a5d47dc6a48d04bc93cec90d215db631346d045802f9dcff",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-015",
+      "recordId": "46090ab2-8b33-42fd-9ffa-f769ede9fa9c",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 20,
+      "caption": "Предпросмотр публикации второго задания",
+      "path": "coursework/screenshots/local-crud/sc-016-publication.png",
+      "sha256": "fb60d79daf6d6b16f6da5900e603b179f64631cebebf672bb497fe9b68b139bb",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-016",
+      "recordId": "e285bfe3-405b-4896-ac2d-a2feaf88d424",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 21,
+      "caption": "Зафиксированная публикация с eventId",
+      "path": "coursework/screenshots/local-crud/sc-017-published.png",
+      "sha256": "bb5ad271b5d69366d9dd6be730cc47ed23ddb4ab4887fc681e0b98e8daeb8282",
+      "sourceFileCommit": "2e75337725d1c6e2e570d032ecd6f6e595e932c5",
+      "screenshotId": "SC-017",
+      "recordId": "e285bfe3-405b-4896-ac2d-a2feaf88d424",
+      "captureManifest": "coursework/evidence/local-crud-screenshots.json"
+    },
+    {
+      "number": 22,
+      "caption": "Карточка публикации с историей получения данных",
+      "path": "infra/evidence/event-content/publication-retrieval.png",
+      "sha256": "7deaf0088298cc1ab80a1c89e2b231424a381f2ea7fd0cec935fe2f00090e8a8",
+      "sourceFileCommit": "fa0f7273e13847fd8198f2d367394535f6a6dfeb"
+    },
+    {
+      "number": 23,
+      "caption": "Парные эффекты политик B7 и B5 на отложенных сценариях",
+      "path": "infra/evidence/benchmark-heldout/effects.png",
+      "sha256": "19b5b46f2a4b4f8b111c87ddee813694aa0e1fb3f9d2879793021e36eb31953a",
+      "sourceFileCommit": "e6796433cab278a037cc01b7da098fc5b5c7c169"
+    },
+    {
+      "number": 24,
+      "caption": "Распределение наблюдаемой задержки до RPC",
+      "path": "infra/evidence/benchmark-heldout/latency-ecdf.png",
+      "sha256": "e8fb78b93801b5ccf0073ca7685b408e523750fe99b1a1718ff2b368ea753b6f",
+      "sourceFileCommit": "e6796433cab278a037cc01b7da098fc5b5c7c169"
+    },
+    {
+      "number": 25,
+      "caption": "Карточка сохранённого эксперимента W1-01",
+      "path": "infra/evidence/benchmark-lab/desktop.png",
+      "sha256": "deec8344f80bb47a42b067044e796ecc4affdaeea1568547a268f14c1634c739",
+      "sourceFileCommit": "a94b738ae35daf9b7edb142d5449ce82bdf6450d"
+    },
+    {
+      "number": 26,
+      "caption": "Выдача агрегатов и архива исследования",
+      "path": "infra/evidence/benchmark-export/mobile-download.png",
+      "sha256": "f1329dbcc8bdb668df607d8e7d08b58dd557d6900865e80e6de446f93e31b323",
+      "sourceFileCommit": "3821b4390d38f71a6b5ab8517b5fd2902b9397ee"
+    }
+  ]
+}

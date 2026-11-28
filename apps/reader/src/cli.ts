@@ -1,6 +1,10 @@
 import pg from 'pg'
 import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod'
+import { once } from 'node:events'
+import { parseExactJson } from '@blobbus/config'
+import { deliveryServer } from './delivery-api.js'
+import { createSubscription } from './subscriptions.js'
 import { readApplication, readBounded } from '@blobbus/config/files'
 import { qualifiedSources } from '@blobbus/chain'
 import { migrateStore, verifyStore } from '@blobbus/db/migrations'
@@ -15,18 +19,25 @@ function env(name: string) {
 }
 async function run() {
   const action = process.argv[2]
-  if (!['provision', 'tick', 'worker'].includes(action ?? ''))
+  if (
+    ![
+      'provision',
+      'tick',
+      'worker',
+      'serve',
+      'provision-subscription',
+    ].includes(action ?? '')
+  )
     throw new Error('INVALID_ARGUMENTS')
   const manifest = readApplication(
     env('BB_APP_MANIFEST_FILE'),
     env('BB_APP_MANIFEST_SHA256'),
     env('BB_SCHEMA_DIR'),
   )
-  const source = qualifiedSources(manifest, env)
   const pool = new pg.Pool({
     connectionString: readBounded(
       env(
-        action === 'provision'
+        action === 'provision' || action === 'provision-subscription'
           ? 'BB_MIGRATION_DB_URL_FILE'
           : 'BB_READER_DB_URL_FILE',
       ),
@@ -38,6 +49,64 @@ async function run() {
     connectionTimeoutMillis: 5000,
   })
   try {
+    if (action === 'serve' || action === 'provision-subscription') {
+      const ctx = z.uuid().parse(env('BB_READER_CONTEXT_ID'))
+      await verifyStore(pool, 'reader')
+      const pinned = await pool.query(
+        `SELECT 1 FROM reader.contexts c JOIN reader.scan_cursors s ON c.id=s.context_id
+        WHERE c.id=$1 AND c.chain_id=$2 AND c.registry=$3 AND c.app_id=$4 AND s.manifest_digest=$5`,
+        [
+          ctx,
+          String(manifest.domain.chainId),
+          Buffer.from(manifest.domain.verifyingContract.slice(2), 'hex'),
+          Buffer.from(manifest.appId.slice(2), 'hex'),
+          Buffer.from(manifest.digest, 'hex'),
+        ],
+      )
+      if (!pinned.rowCount) throw new Error('CONTEXT_MISMATCH')
+      if (action === 'provision-subscription') {
+        const spec = parseExactJson(
+          readBounded(env('BB_SUBSCRIPTION_FILE'), 32768),
+          32768,
+        )
+        console.log(
+          JSON.stringify({
+            subscriptionId: await createSubscription(pool, ctx, spec),
+          }),
+        )
+        return
+      }
+      const auth = new pg.Pool({
+        connectionString: readBounded(
+          env('BB_DELIVERY_AUTH_DB_URL_FILE'),
+          16384,
+        )
+          .toString('utf8')
+          .trim(),
+        max: 4,
+        connectionTimeoutMillis: 5000,
+      })
+      const app = deliveryServer(pool, auth, ctx, manifest.appId)
+      const stop = () => {
+        void app.close()
+      }
+      try {
+        await app.listen({
+          host: env('BB_BIND_HOST'),
+          port: z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT')),
+        })
+        process.once('SIGTERM', stop)
+        process.once('SIGINT', stop)
+        await once(app.server, 'close')
+      } finally {
+        process.removeListener('SIGTERM', stop)
+        process.removeListener('SIGINT', stop)
+        await app.close()
+        await auth.end()
+      }
+      return
+    }
+    const source = qualifiedSources(manifest, env)
     await source.checkDeployment()
     if (action === 'provision') {
       await migrateStore(pool, 'reader')

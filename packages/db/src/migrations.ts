@@ -19,11 +19,13 @@ const versions = {
     'reader/005_validation_grants.sql',
     'reader/006_scan.sql',
     'reader/007_prefixes.sql',
+    'reader/008_deliveries.sql',
   ],
   control: [
     'common/001_types.sql',
     'control/002_accounts.sql',
     'control/003_api_keys.sql',
+    'control/004_delivery_grants.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

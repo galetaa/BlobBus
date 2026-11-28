@@ -2,6 +2,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import pg from 'pg'
+import { randomUUID, randomBytes, createHash } from 'node:crypto'
+import { deliveryServer } from '../dist/delivery-api.js'
+import { createSubscription } from '../dist/subscriptions.js'
+import { claimHeads } from '../dist/delivery-claims.js'
+import {
+  acknowledge,
+  rejectDelivery,
+  replayDelivery,
+} from '../dist/delivery-outcomes.js'
 import { migrateStore } from '@blobbus/db/migrations'
 import { projectNext } from '../dist/projections.js'
 
@@ -96,4 +105,205 @@ test('Late 3/1/2 positions, competing occurrences, finality, orphan and alternat
     [h(15)],
   )
   await project(3, 3, null)
+  await t.test(
+    'Scoped subscription, concurrent claims, fenced expiry, idempotent ACK, ten failures and replay',
+    async () => {
+      const appId = '0x' + h(1).toString('hex')
+      const spec = { name: 'GPU jobs', appId, start: { mode: 'earliest' } }
+      const sub = await createSubscription(db, x.id, {
+        ...spec,
+        streamIds: ['0x' + h(2).toString('hex')],
+        producerEpochs: ['0'],
+      })
+      const other = await createSubscription(db, x.id, {
+        ...spec,
+        producerEpochs: ['9'],
+      })
+      const claim = (subscription = sub) =>
+        claimHeads(db, x.id, subscription, randomUUID(), 4)
+      assert.deepEqual(await claim(other), [])
+      await assert.rejects(
+        createSubscription(db, x.id, { ...spec, producerEpochs: ['0', '0'] }),
+      )
+      const availability = (state) =>
+        db.query(
+          `UPDATE reader.publication_contents pc SET availability=$2 FROM reader.publications pub
+         WHERE pub.id=pc.publication_id AND pub.context_id=$1 AND pub.block_hash=$3`,
+          [x.id, state, h(11)],
+        )
+      await availability('CORRUPT')
+      assert.deepEqual(await claim(), [])
+      await project(0, 0, 1)
+      await availability('AVAILABLE')
+      assert.deepEqual(await claim(), [])
+      await project(3, 3, null)
+      const claims = (
+        await Promise.all(Array.from({ length: 8 }, () => claim()))
+      ).flat()
+      assert.equal(claims.length, 1)
+      const first = claims[0],
+        firstId = first.deliveryId
+      assert.equal(first.event.sequence, '1')
+      assert.equal(first.eligibility.occurrence.chainState, 'FINALIZED')
+      const ack = (d) =>
+        acknowledge(db, x.id, sub, d.deliveryId, {
+          leaseToken: d.leaseToken,
+          localCommitId: 'sqlite-001',
+        })
+      // Move both timestamps by the same offset to exercise real DB expiry without waiting 30 s.
+      await owner.query(
+        "UPDATE reader.delivery_leases SET issued_at=issued_at-interval '1 minute',expires_at=expires_at-interval '1 minute' WHERE delivery_id=$1",
+        [firstId],
+      )
+      await assert.rejects(ack(first), /LEASE_STALE/)
+      const expiredPoll = await claim()
+      async function ready(id) {
+        await owner.query(
+          "UPDATE reader.deliveries SET next_attempt_at=clock_timestamp() WHERE id=$1 AND state='RETRY'",
+          [id],
+        )
+      }
+      await ready(firstId)
+      // Expiration may draw a zero jitter and reclaim in the same poll.
+      const [retry] = expiredPoll.length ? expiredPoll : await claim()
+      if (!retry) throw new Error('Expected expired lease to be retried')
+      assert.equal(retry.deliveryId, firstId)
+      assert.notEqual(retry.leaseToken, first.leaseToken)
+      assert.equal(retry.attemptNumber, 2)
+      await assert.rejects(ack(first), /LEASE_STALE/)
+      const applied = await ack(retry)
+      assert.equal(applied.laneCursor.sequence, '1')
+      assert.deepEqual(await ack(retry), {
+        ...applied,
+        result: 'ALREADY_ACKNOWLEDGED',
+      })
+      let [item] = await claim()
+      const id = item.deliveryId
+      for (let attempt = 1; attempt <= 10; attempt++) {
+        assert.equal(item.attemptNumber, attempt)
+        assert.equal(item.event.sequence, '2')
+        const outcome = await rejectDelivery(db, x.id, sub, id, {
+          leaseToken: item.leaseToken,
+          reasonCode: 'TRANSIENT_HANDLER_ERROR',
+        })
+        assert.equal(outcome.state, attempt === 10 ? 'DLQ' : 'RETRY')
+        if (attempt < 10) {
+          await ready(id)
+          ;[item] = await claim()
+        }
+      }
+      assert.deepEqual(await claim(), [])
+      const cursor = () =>
+        db.query(
+          'SELECT last_acked_sequence FROM reader.subscription_lane_cursors WHERE subscription_id=$1',
+          [sub],
+        )
+      assert.equal((await cursor()).rows[0].last_acked_sequence, '1')
+      await replayDelivery(
+        db,
+        x.id,
+        sub,
+        id,
+        randomUUID(),
+        'Corrected demo handler',
+      )
+      const [replay] = await claim()
+      assert.equal(replay.eventId, item.eventId)
+      assert.equal(replay.replayGeneration, 1)
+      assert.equal(replay.attemptNumber, 1)
+      assert.deepEqual(replay.event, item.event)
+      await ack(replay)
+      assert.equal((await cursor()).rows[0].last_acked_sequence, '2')
+      assert.equal((await claim())[0].event.sequence, '3')
+      assert.equal(
+        (
+          await db.query(
+            'SELECT count(*) FROM reader.delivery_failures WHERE delivery_id=$1',
+            [id],
+          )
+        ).rows[0].count,
+        '10',
+      )
+    },
+  )
+
+  await t.test(
+    'HTTP poll and ACK require both current grants for this subscription',
+    async (t) => {
+      await migrateStore(owner, 'control')
+      const auth = new pg.Pool({ user: 'bb_test_intake_auth' })
+      const appId = '0x' + h(1).toString('hex'),
+        spec = { name: 'HTTP integration', appId, start: { mode: 'earliest' } }
+      const sub = await createSubscription(db, x.id, spec)
+      const unrelated = await createSubscription(db, x.id, spec)
+      const principal = randomUUID(),
+        secret = randomBytes(32)
+      await owner.query(
+        "INSERT INTO control.users(id,login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES($1::uuid,$1::uuid::text,$1::uuid::text,'delivery test','unused','{}','operator','ACTIVE')",
+        [principal],
+      )
+      await owner.query(
+        "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$1,'test','local-demo')",
+        [principal, createHash('sha256').update(secret).digest()],
+      )
+      const grant = (action) =>
+        owner.query('INSERT INTO control.delivery_grants VALUES($1,$2,$3,$4)', [
+          principal,
+          h(1),
+          sub,
+          action,
+        ])
+      const api = deliveryServer(db, auth, x.id, appId)
+      const base = await api.listen({ host: '127.0.0.1', port: 0 })
+      t.after(async () => {
+        await api.close()
+        await auth.end()
+      })
+      async function post(suffix, body, subscription = sub) {
+        const r = await globalThis.fetch(
+          base + '/v1/subscriptions/' + subscription + '/deliveries/' + suffix,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              authorization:
+                'Bearer ' + principal + '.' + secret.toString('hex'),
+            },
+            body: JSON.stringify(body),
+          },
+        )
+        return { status: r.status, body: await r.json() }
+      }
+      const query = { consumerId: randomUUID(), limit: 1 }
+      await grant('deliveries:consume')
+      assert.equal((await post('poll', query)).status, 403)
+      await grant('payload:read')
+      assert.equal((await post('poll', query, unrelated)).status, 403)
+      const { body, status } = await post('poll', query)
+      assert.equal(status, 200)
+      const [item] = body.deliveries
+      assert.equal(item.event.sequence, '1')
+      const empty = await post('poll', { ...query, waitMs: 40 })
+      assert.deepEqual(empty.body.deliveries, [])
+      const path = item.deliveryId + '/ack',
+        ackBody = {
+          leaseToken: item.leaseToken,
+          localCommitId: 'test-local-commit',
+        }
+      assert.equal(
+        (await post(path, { ...ackBody, sequence: '2' })).status,
+        400,
+      )
+      assert.equal((await post(path, ackBody)).body.result, 'ACKNOWLEDGED')
+      assert.equal(
+        (await post(path, ackBody)).body.result,
+        'ALREADY_ACKNOWLEDGED',
+      )
+      await owner.query(
+        'UPDATE control.api_keys SET revoked_at=clock_timestamp() WHERE key_id=$1',
+        [principal],
+      )
+      assert.equal((await post(path, ackBody)).status, 401)
+    },
+  )
 })

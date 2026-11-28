@@ -16,3 +16,13 @@ Reader хранит собственный scan cursor, блоки, Registry log
 При изменении canonicality, финальности, verification или состава occurrences reader помечает затронутую lane для пересчёта. Очередной tick вычисляет observed и finalized prefix отдельно по доступным событиям с совпадающими sequence и previousEventId. В тесте с порядком поступления 3, 1, 2 finalized cursor остался на 1 до появления канонической финальной версии позиции 2, затем достиг 3. Второе появление того же eventId сохраняет отдельную occurrence.
 
 В независимом прогоне пустой reader восстановил событие из блока 14, включая полный blob, и вычислил finalized prefix 1. Метка источника, hash блока, digest, слот, commitment и KZG proof записаны в [результате восстановления](../../infra/evidence/reader-recovery-electra.json).
+
+## Доставка подписчику
+
+Для первоначальной настройки подписки укажите путь к её JSON в `BB_SUBSCRIPTION_FILE`. Укажите `name`, `appId`, `start: {"mode":"earliest"}` и при необходимости массивы `streamIds`, `producerEpochs`, `producers`. Запустите `node apps/reader/dist/cli.js provision-subscription` с миграционным подключением и сохраните полученный UUID.
+
+В control DB примените `pnpm --filter @blobbus/db migrate control`. Выдайте действующему API key две строки в `control.delivery_grants` для одного appId и UUID подписки с действиями `deliveries:consume` и `payload:read`. Начальный набор разрешений пуст. В `BB_DELIVERY_AUTH_DB_URL_FILE` укажите файл подключения с группой `bb_intake_auth`, в `BB_READER_DB_URL_FILE` — файл runtime-подключения reader. Для локального запуска задайте `BB_BIND_HOST=127.0.0.1` и `BB_PORT`, затем выполните `node apps/reader/dist/cli.js serve`. Сканирование ведёт отдельный процесс `worker`.
+
+Клиент отправляет JSON и Bearer credential на `POST /v1/subscriptions/{id}/deliveries/poll`. Передайте UUID consumer, необязательные `limit` и `waitMs`. Полученный lease действует 30 секунд. После локального commit вызовите `POST /v1/subscriptions/{id}/deliveries/{deliveryId}/ack` с полями `leaseToken` и `localCommitId`. Для отказа используйте соседний маршрут `nack` с полями `leaseToken` и `reasonCode`. Десятая неудача сохраняет доставку в DLQ. До ACK следующая позиция этой lane остаётся закрыта.
+
+Поведение проверяется командой `pnpm --filter @blobbus/reader test:integration`. Прогон использует временный PostgreSQL, два конкурентных типа доступа (HTTP и worker) и контролируемые события. Тесты проверяют старую lease, повтор ACK, отзыв ключа, область подписки, повтор после DLQ и потерю доступности предшественника. Операторский HTTP API replay и применение события в локальной SQLite проверяются отдельно по BB-037 и BB-038.

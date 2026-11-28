@@ -1,6 +1,7 @@
 import { once } from 'node:events'
 import { z } from 'zod'
 import pg from 'pg'
+import { ReaderEventClient } from '@blobbus/sdk/reader-event'
 import { OwnerUsers } from './users.js'
 import { readApplication, readBounded } from '@blobbus/config/files'
 import { parseExactJson } from '@blobbus/config'
@@ -68,12 +69,20 @@ async function main() {
     if (receiptKey === key)
       throw new Error('SEPARATE_CONTROL_DIGEST_KEY_REQUIRED')
     const users = new OwnerUsers(auth, Buffer.from(receiptKey, 'hex'))
+    const reader = process.env.BB_READER_ORIGIN
+      ? new ReaderEventClient(
+          env('BB_READER_ORIGIN'),
+          file('BB_READER_API_KEY_FILE'),
+          auth.manifest,
+        )
+      : undefined
     const api = dashboardServer(
       auth,
       new JobDraftClient(env('BB_JOB_ORIGIN'), file('BB_JOB_SERVICE_KEY_FILE')),
       origin,
       users,
       local,
+      reader,
     )
     if (action === 'serve-ui')
       await (

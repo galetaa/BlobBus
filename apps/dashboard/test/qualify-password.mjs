@@ -29,7 +29,7 @@ process.stdout.write(
       parameters: passwordParameters,
       concurrencyLimit: 2,
       verifyMilliseconds: times,
-      medianMilliseconds: (sorted[5] + sorted[6]) / 2,
+      medianMilliseconds: Number(((sorted[5] + sorted[6]) / 2).toFixed(3)),
       p95Milliseconds: sorted[11],
     },
     null,

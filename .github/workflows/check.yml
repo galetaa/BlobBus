@@ -5,7 +5,9 @@ permissions:
 jobs:
   protocol:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,6 +23,9 @@ jobs:
       - run: pnpm test:unit
       - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
         run: pnpm test:integration
+      - name: Install Chromium for dashboard tests
+        run: pnpm --filter @blobbus/dashboard exec playwright-core install --with-deps chromium
+      - run: pnpm test:e2e
       - run: pnpm test:contracts
       - run: pnpm protocol:vectors
       - name: Package contract ABI and compiled protocol

@@ -1,3 +1,4 @@
+import { EventSearch, EventDetail } from '../ui/events'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -126,6 +127,9 @@ function Workspace({
   const links = [
     ['jobs', 'Задания'],
     ['streams', 'Потоки'],
+    ...(s.scopes.includes('events:read')
+      ? [['events', 'События и восстановление']]
+      : []),
     ...(s.role === 'owner' ? [['users', 'Пользователи']] : []),
     ['profile', 'Профиль'],
   ]
@@ -212,6 +216,12 @@ function Workspace({
             )
           ) : section === 'users' && s.role === 'owner' ? (
             <Users s={s} c={c.data} />
+          ) : section === 'events' && s.scopes.includes('events:read') ? (
+            id ? (
+              <EventDetail id={id} />
+            ) : (
+              <EventSearch />
+            )
           ) : section === 'streams' ? (
             <>
               <Heading title="Потоки" />

@@ -1,0 +1,72 @@
+import { z } from 'zod'
+const hash = z.string().regex(/^0x[0-9a-f]{64}$/),
+  addr = z.string().regex(/^0x[0-9a-f]{40}$/)
+const decimal = z.string().regex(/^(0|[1-9][0-9]*)$/)
+const uint64 = decimal.refine(
+  (v) => v.length < 20 || (v.length === 20 && v <= '18446744073709551615'),
+)
+export const occurrence = z.strictObject({
+  publicationId: z.uuid(),
+  recordIndex: z.number().int().min(0).max(255),
+  transport: z.enum(['BLOB', 'CALLDATA']),
+  transactionHash: hash,
+  blockHash: hash,
+  blockNumber: uint64,
+  logIndex: z.number().int().nonnegative(),
+  chainState: z.enum(['INCLUDED', 'FINALIZED', 'ORPHANED']),
+  availability: z.enum(['UNKNOWN', 'AVAILABLE', 'UNAVAILABLE', 'CORRUPT']),
+  publisher: addr,
+  observedAt: z.iso.datetime(),
+  finalizedAt: z.iso.datetime().optional(),
+  finalityAnchor: z
+    .strictObject({
+      blockHash: hash,
+      blockNumber: uint64,
+      sourceId: z.string().max(128),
+    })
+    .optional(),
+})
+export const readerEvent = z.strictObject({
+  eventId: hash,
+  laneId: hash,
+  metadata: z.strictObject({
+    protocolVersion: z.literal(1),
+    chainId: decimal.max(78),
+    registry: addr,
+    appId: hash,
+    streamId: hash,
+    producer: addr,
+    producerEpoch: uint64,
+    sequence: uint64,
+    previousEventId: hash,
+    schemaId: hash,
+    eventType: z.number().int().nonnegative().max(4294967295),
+    createdAtMs: uint64,
+    serviceClass: z.number().int().nonnegative().max(255),
+  }),
+  payloadHash: hash,
+  verification: z.enum(['UNVERIFIED', 'VALID', 'INVALID', 'CONFLICT']),
+  validationRevision: uint64,
+  verifierVersion: z.string().max(128),
+  manifestVersion: z.number().int().positive(),
+  reasonCodes: z.array(z.string()).max(64),
+  occurrences: z.array(occurrence).max(20),
+  occurrencesTruncated: z.boolean(),
+  contentAvailable: z.boolean(),
+  signatureEvidence: z
+    .array(
+      z.strictObject({
+        signatureHash: hash,
+        cryptoResult: z.enum(['UNVERIFIED', 'VALID', 'INVALID']),
+      }),
+    )
+    .max(20),
+  signatureEvidenceCount: uint64,
+  signatureEvidenceTruncated: z.boolean(),
+  readyForDelivery: z.boolean(),
+  blockingReasons: z.array(z.string()).max(64),
+  firstSeenAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+  conflictId: z.uuid().optional(),
+  requestId: z.string().min(1).max(128),
+})

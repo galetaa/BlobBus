@@ -412,6 +412,11 @@ export function JobDetail({
             <h3>Публикация зафиксирована локально</h3>
             <p>Outbox · {r.data.publicationStatus?.outboxState}</p>
             <Copy value={d.publishedEventId ?? ''} />
+            {s.scopes.includes('events:read') && d.publishedEventId && (
+              <Link href={'/events/' + d.publishedEventId}>
+                Открыть событие в reader
+              </Link>
+            )}
             <button onClick={r.refresh}>Проверить состояние</button>
           </div>
         )}

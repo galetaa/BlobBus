@@ -1,3 +1,4 @@
+import { readerEventRoutes } from './event-read.js'
 import { parseApiBearer } from '@blobbus/config/api-key'
 import { randomUUID, timingSafeEqual } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -38,6 +39,7 @@ async function authorize(
   if (!row.allowed) throw new Error('SCOPE_DENIED')
 }
 const statusCodes: Record<string, number> = {
+  NOT_FOUND: 404,
   AUTHENTICATION_REQUIRED: 401,
   INVALID_API_KEY: 401,
   SCOPE_DENIED: 403,
@@ -153,5 +155,6 @@ export function deliveryServer(
       return { ...outcome, requestId: req.id }
     })
   }
+  readerEventRoutes(app, db, auth, ctx, appId)
   return app
 }

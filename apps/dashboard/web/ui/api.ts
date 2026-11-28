@@ -70,6 +70,9 @@ export const receipt = z.object({
 })
 export const empty = z.unknown()
 const messages: Record<string, string> = {
+  READER_EVENT_NOT_FOUND:
+    'Reader ещё не обнаружил это событие в доступном контексте.',
+  READER_UNAVAILABLE: 'Источник данных reader временно недоступен.',
   INVALID_CREDENTIALS: 'Проверьте логин и пароль.',
   SESSION_INVALID: 'Срок действия сессии истёк. Войдите снова.',
   LOGIN_RATE_LIMITED: 'Слишком много попыток входа. Повторите через минуту.',

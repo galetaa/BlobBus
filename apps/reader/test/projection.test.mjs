@@ -260,6 +260,48 @@ test('Late 3/1/2 positions, competing occurrences, finality, orphan and alternat
         await api.close()
         await auth.end()
       })
+      const apiKey = formatApiKey(principal, secret),
+        eventPath = base + '/v1/events/0x' + h(1).toString('hex')
+      const get = (url) =>
+        globalThis.fetch(url, {
+          headers: { authorization: 'Bearer ' + apiKey },
+        })
+      assert.equal((await get(eventPath)).status, 403)
+      await owner.query(
+        "INSERT INTO control.principal_grants VALUES($1,$2,'events:read',$3,0,2)",
+        [principal, h(1), a],
+      )
+      const metadata = await get(eventPath)
+      assert.equal(metadata.status, 200)
+      const event = await metadata.json()
+      assert.equal(event.eventId, '0x' + h(1).toString('hex'))
+      assert.equal(event.verification, 'VALID')
+      assert.equal(event.metadata.sequence, '1')
+      assert.equal(event.signatureEvidenceCount, '1')
+      assert(event.occurrences.length > 0)
+      assert(!Object.hasOwn(event, 'payload'))
+      assert(!Object.hasOwn(event, 'signature'))
+      assert.equal((await get(eventPath + '/content')).status, 403)
+      await owner.query(
+        "INSERT INTO control.principal_grants VALUES($1,$2,'payload:read',$3,0,2)",
+        [principal, h(1), a],
+      )
+      const raw = await (await get(eventPath + '/content')).json()
+      assert.equal(raw.signature, '0x' + '01'.repeat(65))
+      assert.equal(raw.payload, '0x')
+      assert.equal(
+        (
+          await get(
+            eventPath + '/content?signatureHash=0x' + h(128).toString('hex'),
+          )
+        ).status,
+        404,
+      )
+      await owner.query(
+        "UPDATE control.principal_grants SET producer_epoch=1 WHERE principal_id=$1 AND action='events:read'",
+        [principal],
+      )
+      assert.equal((await get(eventPath)).status, 404)
       async function post(suffix, body, subscription = sub) {
         const r = await globalThis.fetch(
           base + '/v1/subscriptions/' + subscription + '/deliveries/' + suffix,

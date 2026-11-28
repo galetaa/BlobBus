@@ -19,6 +19,10 @@
     "./api-key": {
       "types": "./dist/api-key.d.ts",
       "import": "./dist/api-key.js"
+    },
+    "./reader-view": {
+      "types": "./dist/reader-view.d.ts",
+      "import": "./dist/reader-view.js"
     }
   },
   "scripts": {

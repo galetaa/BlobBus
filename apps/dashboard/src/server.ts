@@ -10,6 +10,10 @@ import {
   revision,
 } from '@blobbus/config/job-drafts'
 import { JobDraftClient, JobRequestError } from '@blobbus/sdk/job-drafts'
+import {
+  ReaderEventClient,
+  ReaderEventFailure,
+} from '@blobbus/sdk/reader-event'
 import { OwnerUsers } from './users.js'
 import { DashboardAuth } from './auth.js'
 import { AuthError, password, newPassword } from './password.js'
@@ -62,6 +66,7 @@ export function dashboardServer(
   origin: string,
   users: OwnerUsers,
   local = false,
+  reader?: ReaderEventClient,
 ) {
   const profile = browserOrigin(origin, local)
   const api = Fastify({
@@ -117,7 +122,11 @@ export function dashboardServer(
     let status = 503,
       code = 'BFF_UNAVAILABLE',
       details = {}
-    if (e instanceof AuthError || e instanceof JobRequestError) {
+    if (
+      e instanceof AuthError ||
+      e instanceof JobRequestError ||
+      e instanceof ReaderEventFailure
+    ) {
       status = e.status
       code = e.code
       if (e instanceof JobRequestError) details = e.details ?? {}
@@ -136,17 +145,15 @@ export function dashboardServer(
         code = 'UNSUPPORTED_MEDIA_TYPE'
       }
     }
-    return reply
-      .code(status)
-      .send({
-        error: {
-          code,
-          message: code,
-          requestId: r.id,
-          retryable: status === 429 || status === 503,
-          details,
-        },
-      })
+    return reply.code(status).send({
+      error: {
+        code,
+        message: code,
+        requestId: r.id,
+        retryable: status === 429 || status === 503,
+        details,
+      },
+    })
   })
   const authPath = '/bff/v1/auth'
   api.post(authPath + '/login', async (r, reply) => {
@@ -291,6 +298,18 @@ export function dashboardServer(
       confirm.parse(r.body),
     )
     return reply.code(202).send({ ...receipt, requestId: r.id })
+  })
+  api.get('/bff/v1/events/:id', async (r) => {
+    empty.parse(r.query)
+    const u = await auth.session(token(r))
+    if (
+      !u.scopes.includes('events:read') ||
+      !u.appIds.includes(auth.manifest.appId)
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
+    const params = z.strictObject({ id: fields.shape.appId }).parse(r.params)
+    return { ...(await reader.get(params.id)), requestId: r.id }
   })
   const accounts = '/bff/v1/control/users'
   api.get(accounts, async (r) => ({

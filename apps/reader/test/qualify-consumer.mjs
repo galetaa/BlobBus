@@ -291,7 +291,12 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
       ],
     ])
     writeFileSync(
-      join(net, 'consumer-job.json'),
+      join(
+        net,
+        process.env.BB_JOB_UI_READBACK === '1'
+          ? 'consumer-job-ui.json'
+          : 'consumer-job.json',
+      ),
       JSON.stringify(
         {
           genesis: JSON.parse(read(deployment)).genesisHash,
@@ -308,6 +313,18 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
         2,
       ) + '\n',
     )
+    if (process.env.BB_JOB_UI_READBACK === '1') {
+      const { readPublishedJob } = await import(
+        '../../dashboard/test/qualified-event-view.mjs'
+      )
+      await readPublishedJob(t, {
+        net,
+        readerBase: base,
+        owner,
+        origin,
+        receipt: events[0],
+      })
+    }
     return
   }
   const { rows: publications } = await reader.query(

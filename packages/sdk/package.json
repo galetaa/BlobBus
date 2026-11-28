@@ -11,6 +11,10 @@
     "./job-drafts": {
       "types": "./dist/job-drafts.d.ts",
       "import": "./dist/job-drafts.js"
+    },
+    "./reader-event": {
+      "types": "./dist/reader-event.d.ts",
+      "import": "./dist/reader-event.js"
     }
   },
   "scripts": {

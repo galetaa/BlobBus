@@ -19,6 +19,10 @@
     "./sqlite": {
       "types": "./dist/sqlite.d.ts",
       "import": "./dist/sqlite.js"
+    },
+    "./api-grant": {
+      "types": "./dist/api-grant.d.ts",
+      "import": "./dist/api-grant.js"
     }
   },
   "scripts": {
@@ -28,7 +32,8 @@
     "test:integration": "pnpm run build && bash test/postgres.sh"
   },
   "dependencies": {
-    "pg": "8.16.3"
+    "pg": "8.16.3",
+    "@blobbus/config": "workspace:*"
   },
   "devDependencies": {
     "@types/pg": "8.15.6"

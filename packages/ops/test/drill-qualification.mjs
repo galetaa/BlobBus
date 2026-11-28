@@ -6,6 +6,10 @@ import { randomBytes } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { DatabaseSync } from 'node:sqlite'
 import assert from 'node:assert/strict'
+import {
+  createConfigSnapshot,
+  verifyConfigSnapshot,
+} from '../src/config-snapshot.ts'
 import { root } from '../src/profile.ts'
 import {
   createSqliteBackup,
@@ -31,6 +35,8 @@ export async function drillAfterStop(state, base, publication) {
     '*:5432:blobbus:bb_install_migrator:' + password + '\n',
     { mode: 0o600, flag: 'wx' },
   )
+  const config = await createConfigSnapshot(join(base, 'config.json'), base)
+  const configProof = verifyConfigSnapshot(config.path, config.sha256)
   const copy = await createSqliteBackup(
     join(state.directory, 'apps'),
     base,
@@ -124,6 +130,7 @@ export async function drillAfterStop(state, base, publication) {
   }
   return {
     applicationWritersStopped: true,
+    configuration: { ...configProof, manifestSha256: config.sha256 },
     eventId: publication.eventId,
     localCommitId: publication.consumer.localCommitId,
     sqlite: {

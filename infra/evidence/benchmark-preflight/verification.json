@@ -1,0 +1,50 @@
+{
+  "requirements": [
+    "REQ-UI-014",
+    "REQ-BENCH-001",
+    "REQ-BENCH-005"
+  ],
+  "backlog": [
+    "BB-052",
+    "BB-063"
+  ],
+  "scope": "CLI preflight and reviewed start for a frozen core simulation profile",
+  "implementationCommit": "c2f1d6558354f4292bfcc15bbc7f742184d21cbc",
+  "node": "v22.21.1",
+  "cleanReplay": {
+    "install": "pnpm install --offline --frozen-lockfile --filter @blobbus/benchmark-runner...",
+    "comparison": "Rebuilt in a separate clean clone and regenerated the stored dry run, immutable manifest, cohort, decision journals and result. Independently reconstructed each ledger.",
+    "source": "SIMULATED_EXOGENOUS",
+    "verified": true,
+    "resultSha256": "c64d250bb718337157e5b5f983f3df2afab565d841035579a78842d04c0ee51b",
+    "offered": 193,
+    "presets": 8
+  },
+  "successfulRun": {
+    "path": "run",
+    "budgetPerPolicyWei": "10000000000000000000",
+    "reviewSha256": "739d34c7ce30bc4a9157d9cbb44742f5c6784135d567c3997477582636026650",
+    "manifestSha256": "1dc1813dcd7a6365cf20a2c6df899dfb9be13a2a303bdbe45ded00d341742aed",
+    "offeredRowsSha256": "b0bc4615f47c1b57d4cb95ab7809b48cf27747f1897a00fdcd0ea539ce8ed17e",
+    "cohortGzipSha256": "6eecdf14c0344b03c72c3a5c86c0c77adb888e6e2acb7d2d0984e0d4d451689c",
+    "cohortGzipBytes": 89838,
+    "actualOutputBytes": 760784
+  },
+  "budgetRejection": {
+    "path": "insufficient-budget.json",
+    "budgetPerPolicyWei": "100000000000000000",
+    "blockedPolicies": [
+      "blob_full_timeout_v1",
+      "bam_like_v1",
+      "amfs_adapt_v1"
+    ],
+    "exitCode": 1,
+    "error": "DRY_RUN_INFEASIBLE",
+    "outputDirectoryCreated": false
+  },
+  "regressions": {
+    "runnerTests": 31,
+    "pythonAnalysisTests": 7,
+    "lint": "PASS"
+  }
+}

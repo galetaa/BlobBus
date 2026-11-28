@@ -57,6 +57,7 @@ export async function startChainServices(
   services: LocalProcesses,
   firstScanBlock: string | null,
   policyKey?: string,
+  readerControlKey?: string,
 ) {
   if (config.chain.mode === 'fixture') return
   if (config.chain.mode !== 'local-electra' || firstScanBlock === null)
@@ -101,14 +102,6 @@ export async function startChainServices(
     BB_READER_CONTEXT_ID: readerContextId,
     BB_READER_DB_URL_FILE: await verifyRoleFile(state, 'reader'),
   }
-  const readerOrigin = await services.http('reader', reader, ['serve'], {
-    ...readerEnv,
-    BB_DELIVERY_AUTH_DB_URL_FILE: auth,
-    BB_PORT: '0',
-  })
-  await services.wait(
-    Promise.all([healthy(publisherOrigin), healthy(readerOrigin)]),
-  )
   const archives: NodeJS.ProcessEnv = {}
   for (const name of [
     'BB_ARCHIVE_CONFIG_FILE',
@@ -121,6 +114,28 @@ export async function startChainServices(
     if (value !== undefined)
       archives[name] = name.endsWith('_FILE') ? resolve(value) : value
   }
+  const readerOrigin = await services.http('reader', reader, ['serve'], {
+    ...readerEnv,
+    ...(readerControlKey
+      ? {
+          BB_READER_CONTROL_KEY_FILE: readerControlKey,
+          BB_RETRIEVAL_ALLOWED_SOURCES:
+            archives.BB_BLOB_SOURCE_ORDER ??
+            [
+              'network',
+              ...(archives.BB_ARCHIVE_CONFIG_FILE ? ['archive/s3'] : []),
+              ...(archives.BB_ARCHIVE_SECONDARY_CONFIG_FILE
+                ? ['archive/secondary']
+                : []),
+            ].join(','),
+        }
+      : {}),
+    BB_DELIVERY_AUTH_DB_URL_FILE: auth,
+    BB_PORT: '0',
+  })
+  await services.wait(
+    Promise.all([healthy(publisherOrigin), healthy(readerOrigin)]),
+  )
   await services.worker('reader-worker', reader, ['worker'], {
     ...readerEnv,
     ...archives,

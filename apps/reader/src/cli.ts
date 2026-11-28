@@ -1,3 +1,4 @@
+import { retrievalSource } from '@blobbus/config/reader-view'
 import { readerContext, readerReadiness } from './health.js'
 import { runArchive } from '@blobbus/archive/worker'
 import { exportArchiveRange } from './archive-export.js'
@@ -88,7 +89,29 @@ async function run() {
       const ready = readerReadiness(pool, auth, ctx, manifest, async () => {
         await qualifiedSources(manifest, env).checkDeployment()
       })
-      const app = deliveryServer(pool, auth, ctx, manifest.appId, ready)
+      const recoveryFile = process.env.BB_READER_CONTROL_KEY_FILE
+      const recovery = recoveryFile
+        ? {
+            key: readBounded(recoveryFile, 128).toString('utf8').trim(),
+            sources: z
+              .array(retrievalSource)
+              .min(1)
+              .max(3)
+              .parse(
+                (process.env.BB_RETRIEVAL_ALLOWED_SOURCES ?? 'network').split(
+                  ',',
+                ),
+              ),
+          }
+        : undefined
+      const app = deliveryServer(
+        pool,
+        auth,
+        ctx,
+        manifest.appId,
+        ready,
+        recovery,
+      )
       try {
         await app.listen({
           host: env('BB_BIND_HOST'),

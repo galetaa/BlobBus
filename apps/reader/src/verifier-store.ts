@@ -1,3 +1,7 @@
+import {
+  finishRetrievalRetry,
+  settleRetrievalRetries,
+} from './retrieval-retries.js'
 import { sha256Hex } from '@blobbus/config'
 import type { BlobSource, SourceObservation } from './retrieve.js'
 import { retrieveCheckpoint, saveCheckpoint } from './checkpoints.js'
@@ -143,26 +147,45 @@ export async function verifyNext(
   sourceId: string,
   sources: readonly BlobSource[] = [{ name: 'network' }],
 ) {
+  await settleRetrievalRetries(db, ctx)
   const worker = randomUUID()
   const {
     rows: [p],
   } = await db.query(
     `WITH picked AS (
-    SELECT j.publication_id FROM reader.retrieval_jobs j JOIN reader.publications p ON p.id=j.publication_id
+    SELECT j.publication_id,o.id AS operation_id FROM reader.retrieval_jobs j JOIN reader.publications p ON p.id=j.publication_id
     JOIN reader.scan_cursors sc ON sc.context_id=p.context_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
+    LEFT JOIN reader.retrieval_retries o ON o.publication_id=j.publication_id AND o.finished_at IS NULL AND o.expires_at>statement_timestamp()
     WHERE p.context_id=$1 AND sc.manifest_digest=$3 AND sc.halted_reason IS NULL AND p.direct_call AND b.canonical AND
-    ((j.state IN ('PENDING','RETRY') AND j.next_attempt_at<=clock_timestamp()) OR (j.state='IN_PROGRESS' AND j.lease_until<=clock_timestamp()))
-    ORDER BY j.next_attempt_at,b.number,p.log_index LIMIT 1 FOR UPDATE OF j SKIP LOCKED
+    ((j.state IN ('PENDING','RETRY') AND (o.id IS NOT NULL OR j.next_attempt_at<=clock_timestamp())) OR (j.state='IN_PROGRESS' AND j.lease_until<=clock_timestamp()))
+    ORDER BY (o.id IS NOT NULL) DESC,j.next_attempt_at,b.number,p.log_index LIMIT 1 FOR UPDATE OF j SKIP LOCKED
   ), claimed AS (UPDATE reader.retrieval_jobs j SET state='IN_PROGRESS',lease_owner=$2,lease_until=clock_timestamp()+interval '60 seconds',
-    attempts=attempts+1,generation=generation+1 FROM picked WHERE j.publication_id=picked.publication_id RETURNING j.publication_id,j.generation)
-  SELECT p.*,b.number,claimed.generation FROM claimed JOIN reader.publications p ON p.id=claimed.publication_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash`,
+    attempts=attempts+1,generation=generation+1 FROM picked WHERE j.publication_id=picked.publication_id RETURNING j.publication_id,j.generation,picked.operation_id),
+  operation AS (UPDATE reader.retrieval_retries o SET started_at=coalesce(o.started_at,clock_timestamp()),generation=claimed.generation
+    FROM claimed WHERE o.id=claimed.operation_id AND o.finished_at IS NULL RETURNING o.id,o.source_selector)
+  SELECT p.*,b.number,claimed.generation,claimed.operation_id,operation.source_selector,
+    (claimed.operation_id IS NOT NULL AND operation.id IS NULL) AS closed_command FROM claimed
+  LEFT JOIN operation ON operation.id=claimed.operation_id JOIN reader.publications p ON p.id=claimed.publication_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash`,
     [ctx, worker, Buffer.from(manifest.digest, 'hex')],
   )
   if (!p) return { state: 'IDLE' }
+  if (p.closed_command) {
+    // The deadline sweeper won the row lock after the command was selected.
+    await db.query(
+      "UPDATE reader.retrieval_jobs SET state='RETRY',lease_owner=NULL,lease_until=NULL WHERE publication_id=$1 AND lease_owner=$2 AND generation=$3",
+      [p.id, worker, p.generation],
+    )
+    return { publicationId: String(p.id), state: 'RETRIEVAL_COMMAND_CLOSED' }
+  }
   const observations: SourceObservation[] = []
   let checkpoint: Awaited<ReturnType<typeof retrieveCheckpoint>> | undefined
   let bundle: RetrievedBatch | undefined, fail: RetrievalFailure | undefined
+  const selected = p.source_selector
+    ? sources.filter((s) => s.name === p.source_selector)
+    : sources
   try {
+    if (p.source_selector && !selected.length)
+      throw new RetrievalFailure('SOURCE_NOT_CONFIGURED')
     const pub = {
       id: p.id,
       transport: p.transport,
@@ -181,7 +204,7 @@ export async function verifyNext(
         manifest,
         rpc,
         beacon,
-        sources,
+        selected,
         observations,
       )
   } catch (err) {
@@ -200,6 +223,78 @@ export async function verifyNext(
       [p.id, worker, p.generation],
     )
     if (!claim.rowCount) throw new Error('RETRIEVAL_LEASE_LOST')
+    const attempts = observations.length
+      ? observations.map((o) => ({
+          id: o.source === 'network' ? sourceId : o.source,
+          outcome: o.outcome,
+          reason: o.reason,
+          sha256: o.sha256,
+        }))
+      : fail?.code === 'SOURCE_NOT_CONFIGURED'
+        ? []
+        : [
+            {
+              id: sourceId,
+              outcome: bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
+              reason: fail?.code ?? null,
+              sha256: bundle?.bytes
+                ? sha256Hex(bundle.bytes)
+                : (fail?.observedSha256 ?? null),
+            },
+          ]
+    for (const [order, observation] of attempts.entries()) {
+      await c.query(
+        'INSERT INTO reader.retrieval_observations(publication_id,generation,source_order,source_id,outcome,reason,observed_sha256) VALUES($1,$2,$3,$4,$5,$6,$7)',
+        [
+          p.id,
+          p.generation,
+          order,
+          observation.id,
+          observation.outcome,
+          observation.reason,
+          observation.sha256 ? Buffer.from(observation.sha256, 'hex') : null,
+        ],
+      )
+    }
+    // Fence a command that expired, was orphaned or encountered HALT during I/O.
+    if (p.operation_id) {
+      const {
+        rows: [guard],
+      } = await c.query(
+        `SELECT o.finished_at,o.expires_at<=clock_timestamp() AS expired,b.canonical,sc.halted_reason
+        FROM reader.retrieval_retries o JOIN reader.publications p ON p.id=o.publication_id JOIN reader.chain_blocks b USING(chain_id,block_hash)
+        JOIN reader.scan_cursors sc ON sc.context_id=p.context_id WHERE o.id=$1 AND o.generation=$2 FOR UPDATE OF o FOR SHARE OF b,sc`,
+        [p.operation_id, p.generation],
+      )
+      const stopped = guard?.expired
+        ? 'RETRIEVAL_EXPIRED'
+        : guard?.halted_reason
+          ? 'READER_HALTED'
+          : !guard?.canonical
+            ? 'PUBLICATION_ORPHANED'
+            : null
+      if (
+        !guard ||
+        guard.finished_at ||
+        stopped ||
+        fail?.code === 'SOURCE_NOT_CONFIGURED'
+      ) {
+        const error = stopped ?? fail?.code ?? 'RETRIEVAL_EXPIRED'
+        await c.query(
+          "UPDATE reader.retrieval_jobs SET state='RETRY',lease_owner=NULL,lease_until=NULL WHERE publication_id=$1",
+          [p.id],
+        )
+        if (guard && !guard.finished_at)
+          await finishRetrievalRetry(
+            c,
+            p.operation_id,
+            p.generation,
+            undefined,
+            error,
+          )
+        return { publicationId: String(p.id), state: error }
+      }
+    }
     if (checkpoint)
       await saveCheckpoint(c, ctx, p.id, checkpoint, manifest.manifestVersion)
     else if (bundle) {
@@ -224,45 +319,23 @@ export async function verifyNext(
         await saveRecord(c, ctx, manifest, p.id, i, r)
     } else
       await c.query(
-        'UPDATE reader.publication_contents SET availability=$2 WHERE publication_id=$1',
+        `UPDATE reader.publication_contents SET availability=CASE WHEN availability='CORRUPT' AND $2='UNAVAILABLE'
+          THEN availability ELSE $2 END WHERE publication_id=$1`,
         [p.id, fail!.availability],
       )
-    const attempts = observations.length
-      ? observations.map((o) => ({
-          id: o.source === 'network' ? sourceId : o.source,
-          outcome: o.outcome,
-          reason: o.reason,
-          sha256: o.sha256,
-        }))
-      : [
-          {
-            id: sourceId,
-            outcome: bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
-            reason: fail?.code ?? null,
-            sha256: bundle?.bytes
-              ? sha256Hex(bundle.bytes)
-              : (fail?.observedSha256 ?? null),
-          },
-        ]
-    for (const [order, observation] of attempts.entries()) {
-      await c.query(
-        'INSERT INTO reader.retrieval_observations(publication_id,generation,source_order,source_id,outcome,reason,observed_sha256) VALUES($1,$2,$3,$4,$5,$6,$7)',
-        [
-          p.id,
-          p.generation,
-          order,
-          observation.id,
-          observation.outcome,
-          observation.reason,
-          observation.sha256 ? Buffer.from(observation.sha256, 'hex') : null,
-        ],
-      )
-    }
     await c.query(
       `UPDATE reader.retrieval_jobs SET state=$2,lease_owner=NULL,lease_until=NULL,last_reason=$3,
       next_attempt_at=clock_timestamp()+least(60,1<<least(6,attempts))*interval '1 second' WHERE publication_id=$1`,
       [p.id, bundle || checkpoint ? 'DONE' : 'RETRY', fail?.code ?? null],
     )
+    if (p.operation_id)
+      await finishRetrievalRetry(
+        c,
+        p.operation_id,
+        p.generation,
+        bundle?.structure,
+        fail?.code ?? null,
+      )
     return {
       publicationId: String(p.id),
       state: checkpoint

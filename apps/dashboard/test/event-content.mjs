@@ -1,3 +1,4 @@
+import { checkRetrievalRetry, recoveryFixture } from './retrieval-retry.mjs'
 import { checkPublication } from './publication-read.mjs'
 // The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
 import test from 'node:test'
@@ -272,7 +273,11 @@ test('explicit evidence read, binary download, signed identity and intersected g
       ],
     )
   for (const action of ['events:read', 'payload:read']) await grant(action)
-  reader = deliveryServer(db, grants, ctx, manifest.appId)
+  const controlKey = randomBytes(32).toString('hex')
+  reader = deliveryServer(db, grants, ctx, manifest.appId, undefined, {
+    key: controlKey,
+    sources: ['network', 'archive/s3'],
+  })
   let reads = 0
   reader.addHook('onRequest', async (r, reply) => {
     if (r.headers['x-test-hold-sse'] === '1' && r.url.startsWith('/v1/notifications?')) {
@@ -320,7 +325,12 @@ test('explicit evidence read, binary download, signed identity and intersected g
     base,
     users,
     true,
-    new ReaderEventClient(upstream, formatApiKey(keyId, secret), manifest),
+    new ReaderEventClient(
+      upstream,
+      formatApiKey(keyId, secret),
+      manifest,
+      controlKey,
+    ),
   )
   await mountWeb(bff, 'local-demo', 'Проверка свидетельств', true)
   await bff.listen({ host: '127.0.0.1', port })
@@ -558,7 +568,9 @@ test('explicit evidence read, binary download, signed identity and intersected g
     )
   const publicationViewer = await login('metadata.viewer', viewerPass, known.id)
   try {
-    await checkPublication({
+    const fixture = await recoveryFixture(manifest, envelope)
+    const targets = await checkPublication({
+      fixture,
       db,
       admin,
       ctx,
@@ -575,6 +587,25 @@ test('explicit evidence read, binary download, signed identity and intersected g
       bearer: formatApiKey(keyId, secret),
       evidence,
     })
+    const operator = await login('evidence.owner', pass, known.id)
+    try {
+      await checkRetrievalRetry({
+        fixture,
+        targets,
+        operator,
+        viewer: publicationViewer,
+        base,
+        reader,
+        db,
+        admin,
+        ctx,
+        manifest,
+        evidence,
+        controlKey,
+      })
+    } finally {
+      await operator.close()
+    }
   } finally {
     await publicationViewer.close()
   }

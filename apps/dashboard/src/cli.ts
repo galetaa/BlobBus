@@ -179,6 +179,9 @@ async function main() {
           env('BB_READER_ORIGIN'),
           file('BB_READER_API_KEY_FILE'),
           auth.manifest,
+          process.env.BB_READER_CONTROL_KEY_FILE
+            ? file('BB_READER_CONTROL_KEY_FILE')
+            : undefined,
         )
       : undefined
     const remote = installation

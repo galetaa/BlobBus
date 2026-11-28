@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
-import { createHash, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { Buffer } from 'node:buffer'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 export async function checkPublication({
+  fixture,
   db,
   admin,
   ctx,
@@ -28,25 +29,19 @@ export async function checkPublication({
   }
   assert.equal((await read(orphanPublicationId)).chainState, 'ORPHANED')
   const block = Buffer.from(finalized.slice(2), 'hex')
-  const commitment = '0x' + '38'.repeat(48)
-  const versionedHash =
-    '0x01' +
-    createHash('sha256')
-      .update(Buffer.from(commitment.slice(2), 'hex'))
-      .digest('hex')
-      .slice(2)
+  const { commitment, versionedHash, advertised } = fixture
   async function diagnostic(index, direct, availability, structure, reason) {
     const id = randomUUID()
     await db.query(
       `INSERT INTO reader.publications(id,context_id,chain_id,block_hash,tx_hash,transaction_index,log_index,transport,publisher,topics,log_data,advertised,receipt_status,direct_call)
-      SELECT $1,context_id,chain_id,block_hash,$2,transaction_index,$3,'BLOB',publisher,'{}','',jsonb_build_object('versionedHash',$6::text),true,$4 FROM reader.publications WHERE id=$5`,
+      SELECT $1,context_id,chain_id,block_hash,$2,transaction_index,$3,'BLOB',publisher,'{}','',$6::jsonb,true,$4 FROM reader.publications WHERE id=$5`,
       [
         id,
         Buffer.alloc(32, index),
         String(index),
         direct,
         valid.publicationId,
-        versionedHash,
+        JSON.stringify(advertised),
       ],
     )
     await db.query(
@@ -253,4 +248,5 @@ export async function checkPublication({
       ) + '\n',
     )
   }
+  return { corrupt, unavailable, invalid, unsupported }
 }

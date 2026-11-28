@@ -17,6 +17,10 @@ import {
   verifyConsumer,
   verifyPaidSettlement,
 } from './consumer-qualification.mjs'
+import {
+  withholdSidecars,
+  recoverPrivateBlob,
+} from './retrieval-qualification.mjs'
 import { promisify } from 'node:util'
 import { root } from '../src/profile.ts'
 import { storage } from '../src/storage.ts'
@@ -51,6 +55,18 @@ test(
       profile.profile = 'local-demo'
       for (const key of ['deployment', 'executionUrlFile', 'beaconUrlFile'])
         profile.chain[key] = resolve(directory, profile.chain[key])
+    }
+    let readerDb, sidecarGate
+    if (process.env.BB_TEST_LOCAL_RETRIEVAL_RETRY === '1') {
+      assert.ok(broadcast && consume && liveProfile)
+      sidecarGate = await withholdSidecars(profile.chain, base, async () => {
+        if (!readerDb) return false
+        const claim = await readerDb.query(
+          'SELECT 1 FROM reader.retrieval_retries WHERE started_at IS NOT NULL AND finished_at IS NULL LIMIT 1',
+        )
+        return claim.rowCount === 1
+      })
+      t.after(() => sidecarGate.close())
     }
     const reserve = createServer()
     reserve.listen(0, '127.0.0.1')
@@ -92,7 +108,7 @@ test(
     }
     const origin = 'http://127.0.0.1:' + profile.gatewayPort
     const options = { env, cwd: root, timeout: 160000 }
-    let live, readerDb
+    let live
     async function stop() {
       if (!live) return
       // pnpm and the service supervisor run in a disposable process group.
@@ -554,6 +570,13 @@ test(
       ])
         assert.deepEqual(current[field], publication.admission[field])
       if (broadcast) {
+        if (sidecarGate)
+          publication.retrievalRetry = await recoverPrivateBlob(
+            origin,
+            cookie,
+            session.csrfToken,
+            sidecarGate,
+          )
         async function observePublication(occurrence) {
           const checked = await globalThis.fetch(
             origin + '/bff/v1/publications/' + occurrence.publicationId,

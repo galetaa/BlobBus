@@ -1,3 +1,7 @@
+import {
+  retrievalControl,
+  type ReaderRecoveryAccess,
+} from './retrieval-control.js'
 import { publicationReadRoute } from './publication-read.js'
 import { NotificationHub } from '@blobbus/db/notifications'
 import { notificationRoute } from '@blobbus/observability/notifications'
@@ -47,6 +51,13 @@ async function authorize(
 }
 const statusCodes: Record<string, number> = {
   NOT_FOUND: 404,
+  READER_CONTROL_UNAVAILABLE: 503,
+  INVALID_SERVICE_CREDENTIAL: 401,
+  SESSION_INVALID: 401,
+  IDEMPOTENCY_KEY_REUSED: 409,
+  RETRIEVAL_NOT_ELIGIBLE: 409,
+  RETRIEVAL_RETRY_PENDING: 409,
+  SOURCE_NOT_CONFIGURED: 422,
   UNSUPPORTED_FILTER: 400,
   INVALID_CURSOR: 400,
   CURSOR_CONTEXT_MISMATCH: 409,
@@ -74,6 +85,7 @@ export function deliveryServer(
   appId: string,
   readiness: () => Promise<Unready | undefined> = async () =>
     'CHAIN_SOURCE_UNAVAILABLE',
+  recovery?: ReaderRecoveryAccess,
 ) {
   const app = Fastify({
     logger: false,
@@ -175,7 +187,8 @@ export function deliveryServer(
   laneReadRoute(app, db, auth, ctx, appId)
   notificationRoute(app, new NotificationHub(db, auth, 'reader', ctx, appId))
   checkpointReadRoute(app, db, auth, ctx, appId)
-  publicationReadRoute(app, db, auth, ctx, appId)
+  retrievalControl(app, db, auth, ctx, appId, recovery)
+  publicationReadRoute(app, db, auth, ctx, appId, recovery?.sources ?? [])
   readerEventRoutes(app, db, auth, ctx, appId)
   eventPageRoutes(app, db, auth, ctx, appId)
   return app

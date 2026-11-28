@@ -9,6 +9,8 @@ import {
   readerEvent,
   readerPublication,
   retrievalIssues,
+  retrievalRetryRequest,
+  retrievalRetryOperation,
   readerCheckpoint,
   readerLane,
   laneSummary,
@@ -40,14 +42,21 @@ export class ReaderEventFailure extends Error {
 }
 export class ReaderEventClient {
   readonly #origin: string
+  readonly #controlKey: string | undefined
   readonly #key: string
   constructor(
     origin: string,
     key: string,
     readonly manifest: ApplicationManifest,
+    controlKey?: string,
   ) {
     this.#origin = serviceOrigin(origin, key, 10000)
     this.#key = clientApiKey(key)
+    this.#controlKey = z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional()
+      .parse(controlKey)
   }
   async notifications(last: string | undefined, signal: AbortSignal) {
     const headers: Record<string, string> = {
@@ -248,6 +257,98 @@ export class ReaderEventClient {
       throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
     this.checkLaneIdentity(view)
     return view
+  }
+  async retryRetrieval(
+    session: string,
+    id: string,
+    key: string,
+    body: unknown,
+  ) {
+    const publication = z.uuid().parse(id).toLowerCase()
+    const request = retrievalRetryRequest.parse(body)
+    const op = await this.retrievalControl(
+      session,
+      'publications/' + publication + '/retrieval-retries',
+      {
+        key: z.uuid().parse(key),
+        body: request,
+      },
+    )
+    if (
+      op.publicationId !== publication ||
+      op.source !== request.source ||
+      op.reason !== request.reason
+    )
+      throw new ReaderEventFailure(503, 'OUTCOME_UNKNOWN')
+    return op
+  }
+  async retrievalOperation(session: string, id: string) {
+    const operation = z.uuid().parse(id).toLowerCase()
+    const op = await this.retrievalControl(session, 'operations/' + operation)
+    if (op.operationId !== operation)
+      throw new ReaderEventFailure(503, 'READER_CONTROL_UNAVAILABLE')
+    return op
+  }
+  private async retrievalControl(
+    session: string,
+    path: string,
+    command?: { key: string; body: z.infer<typeof retrievalRetryRequest> },
+  ) {
+    if (!this.#controlKey)
+      throw new ReaderEventFailure(503, 'READER_CONTROL_UNAVAILABLE')
+    const failure = command ? 'OUTCOME_UNKNOWN' : 'READER_CONTROL_UNAVAILABLE'
+    try {
+      const response = await fetch(this.#origin + '/v1/control/' + path, {
+        method: command ? 'POST' : 'GET',
+        redirect: 'error',
+        signal: AbortSignal.timeout(10000),
+        headers: {
+          authorization: 'Bearer ' + this.#controlKey,
+          'x-bb-session': session,
+          ...(command
+            ? {
+                'idempotency-key': command.key,
+                'content-type': 'application/json',
+              }
+            : {}),
+        },
+        ...(command ? { body: JSON.stringify(command.body) } : {}),
+      })
+      const body = await readJson(response, 8192)
+      if (!response.ok) {
+        const code = z
+          .object({ error: z.object({ code: z.string() }) })
+          .safeParse(body).data?.error.code
+        const statuses: Record<string, number> = {
+          INVALID_REQUEST: 400,
+          SESSION_INVALID: 401,
+          SCOPE_DENIED: 403,
+          NOT_FOUND: 404,
+          READER_HALTED: 503,
+          RETRIEVAL_NOT_ELIGIBLE: 409,
+          RETRIEVAL_RETRY_PENDING: 409,
+          IDEMPOTENCY_KEY_REUSED: 409,
+          SOURCE_NOT_CONFIGURED: 422,
+        }
+        if (
+          code &&
+          Object.hasOwn(statuses, code) &&
+          statuses[code] === response.status
+        )
+          throw new ReaderEventFailure(response.status, code)
+        throw new ReaderEventFailure(503, failure)
+      }
+      const op = retrievalRetryOperation.parse(body)
+      if (
+        op.appId !== this.manifest.appId ||
+        op.statusUrl !== '/v1/control/operations/' + op.operationId
+      )
+        throw new ReaderEventFailure(503, failure)
+      return op
+    } catch (error) {
+      if (error instanceof ReaderEventFailure) throw error
+      throw new ReaderEventFailure(503, failure)
+    }
   }
   async retrievalIssues() {
     const result = retrievalIssues.safeParse(

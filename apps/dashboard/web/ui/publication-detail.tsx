@@ -2,10 +2,11 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { z } from 'zod'
 import { readerPublication, retrievalIssues } from '@blobbus/config/reader-view'
-import { call, useRead } from './api'
+import { call, useRead, type Session } from './api'
+import { RetrievalRetry } from './retrieval-retry'
 import { Copy, ErrorBox, Field, Heading, Loading } from './shared'
 
-export function PublicationDetail({ id }: { id: string }) {
+export function PublicationDetail({ id, session }: { id: string; session: Session }) {
   const read = useRead(
     () => call('publications/' + encodeURIComponent(id), readerPublication),
     id,
@@ -99,6 +100,7 @@ export function PublicationDetail({ id }: { id: string }) {
               </Link>
             )}
           </section>
+          <RetrievalRetry publication={p} session={session} refresh={read.refreshMetadata} />
           <section className="panel">
             <h2>Получение данных</h2>
             {p.announcedVersionedHash && (

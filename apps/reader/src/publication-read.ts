@@ -5,6 +5,7 @@ import {
   readerPublication,
   retrievalIssues,
   retrievalReason,
+  type retrievalSource,
 } from '@blobbus/config/reader-view'
 import { checkApiGrant } from '@blobbus/db/api-grant'
 import { dbBytes, dbHex, inTransaction } from '@blobbus/db/transaction'
@@ -22,6 +23,7 @@ export function publicationReadRoute(
   auth: Pool,
   ctx: string,
   appId: string,
+  sources: readonly z.infer<typeof retrievalSource>[] = [],
 ) {
   api.get('/v1/control/retrieval-issues', async (req) => {
     z.strictObject({}).parse(req.query)
@@ -88,13 +90,15 @@ export function publicationReadRoute(
         rows: [p],
       } = await c.query(
         `SELECT p.id,p.chain_id,x.registry,p.tx_hash,p.transaction_index,p.log_index,p.block_hash,p.transport,p.publisher,p.direct_call,p.first_seen_at,
-        b.number,b.canonical,b.finalized,pc.availability,pc.structure_status,pc.batch_hash,pc.verified_at,
+        sc.halted_reason,b.number,b.canonical,b.finalized,pc.availability,pc.structure_status,pc.batch_hash,pc.verified_at,
         j.state,j.generation,j.next_attempt_at,j.last_reason,p.advertised->>'versionedHash' AS announced,
         pc.verification_evidence->>'versionedHash' AS bound_hash,pc.verification_evidence->>'commitment' AS commitment,
         pc.verification_evidence->>'slot' AS slot,pc.verification_evidence->>'blockBlobIndex' AS blob_index,
         a.state AS archive_state,a.attempts AS archive_attempts,a.last_reason AS archive_reason,
-        a.object_sha256 AS archive_sha,a.verified_at AS archive_time
+        a.object_sha256 AS archive_sha,a.verified_at AS archive_time,
+        (SELECT o.id FROM reader.retrieval_retries o WHERE o.publication_id=p.id ORDER BY o.submitted_at DESC,o.id DESC LIMIT 1) AS last_operation
         FROM reader.publications p JOIN reader.contexts x ON x.id=p.context_id
+        JOIN reader.scan_cursors sc ON sc.context_id=p.context_id
         JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
         JOIN reader.publication_contents pc ON pc.publication_id=p.id
         LEFT JOIN reader.retrieval_jobs j ON j.publication_id=p.id
@@ -156,6 +160,15 @@ export function publicationReadRoute(
         verifiedAt: p.verified_at?.toISOString(),
         batchHash: p.batch_hash ? dbHex(p.batch_hash) : undefined,
         batchStatus: p.structure_status ?? undefined,
+        lastOperationId: p.last_operation ?? undefined,
+        retrySources:
+          sources.length &&
+          !p.halted_reason &&
+          p.direct_call &&
+          p.canonical &&
+          ['UNAVAILABLE', 'CORRUPT'].includes(p.availability)
+            ? sources.filter((s) => p.transport === 'BLOB' || s === 'network')
+            : undefined,
         announcedVersionedHash:
           p.transport === 'BLOB' ? (p.announced ?? undefined) : undefined,
         verifiedKzg:

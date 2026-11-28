@@ -307,6 +307,7 @@ function Workspace({
               />
             ) : id === 'publication' && mode ? (
               <PublicationDetail
+                session={s}
                 key={s.userId + s.authRevision + mode}
                 id={mode}
               />

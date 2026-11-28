@@ -46,6 +46,7 @@ const versions = {
     'reader/014_event_search.sql',
     'reader/015_lane_catalogue.sql',
     'reader/016_notifications.sql',
+    'reader/017_retrieval_retries.sql',
   ],
   control: [
     'common/001_types.sql',
@@ -69,6 +70,7 @@ const versions = {
     'control/019_benchmark_recovered_analysis.sql',
     'control/020_policy_access.sql',
     'control/021_attempt_access.sql',
+    'control/022_reader_recovery_access.sql',
   ],
 } as const
 export type StoreName = keyof typeof versions

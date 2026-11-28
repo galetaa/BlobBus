@@ -11,6 +11,7 @@ import {
   eventSearchFilters,
   laneSearchFilters,
   unsupportedReaderFilter,
+  retrievalRetryRequest,
 } from '@blobbus/config/reader-view'
 import { benchmarkRoutes } from './benchmark-routes.js'
 import { healthRoutes } from '@blobbus/observability/health'
@@ -780,6 +781,49 @@ export function dashboardServer(
       .parse(r.query)
     const content = await client.getContent(params.id, q.signatureHash)
     return { ...content, requestId: r.id }
+  })
+  async function recoveryActor(r: FastifyRequest, write: boolean) {
+    empty.parse(r.query)
+    const session = token(r)
+    if (!session) throw new AuthError(401, 'SESSION_INVALID')
+    const actor = await auth.session(session, write ? csrf(r) : undefined)
+    const operate = ['owner', 'operator'].includes(actor.role)
+    const inspect =
+      actor.role === 'viewer' && actor.scopes.includes('operations:read')
+    if (
+      !actor.appIds.includes(auth.manifest.appId) ||
+      !(operate || (!write && inspect))
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (!reader) throw new AuthError(503, 'READER_CONTROL_UNAVAILABLE')
+    return { session, reader }
+  }
+  api.post('/bff/v1/publications/:id/retrieval-retries', async (r, reply) => {
+    const access = await recoveryActor(r, true)
+    const op = await access.reader.retryRetrieval(
+      access.session,
+      attemptId(r),
+      z.uuid().parse(header(r, 'idempotency-key')),
+      retrievalRetryRequest.parse(r.body),
+    )
+    const statusUrl = '/bff/v1/retrieval-operations/' + op.operationId
+    return reply
+      .header('Location', statusUrl)
+      .header('Cache-Control', 'no-store')
+      .code(op.finishedAt ? 200 : 202)
+      .send({ ...op, statusUrl })
+  })
+  api.get('/bff/v1/retrieval-operations/:id', async (r, reply) => {
+    const access = await recoveryActor(r, false)
+    const op = await access.reader.retrievalOperation(
+      access.session,
+      attemptId(r),
+    )
+    reply.header('Cache-Control', 'no-store')
+    return {
+      ...op,
+      statusUrl: '/bff/v1/retrieval-operations/' + op.operationId,
+    }
   })
   api.get('/bff/v1/retrieval-issues', async (r, reply) => {
     empty.parse(r.query)

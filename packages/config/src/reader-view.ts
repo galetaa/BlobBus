@@ -348,6 +348,11 @@ export const retrievalReason = z.enum([
   'INVALID_CHECKPOINT_BINDING',
   'RETRIEVAL_ERROR',
 ])
+export const retrievalSource = z.enum([
+  'network',
+  'archive/s3',
+  'archive/secondary',
+])
 const archiveState = z.enum(['PENDING', 'IN_PROGRESS', 'RETRY', 'AVAILABLE'])
 const sha256Digest = z.string().regex(/^[a-f0-9]{64}$/)
 export const readerPublication = z
@@ -373,6 +378,8 @@ export const readerPublication = z
       .enum(['STRUCTURE_INVALID', 'VALID', 'PARTIALLY_VALID'])
       .optional(),
     batchHash: hash.optional(),
+    retrySources: z.array(retrievalSource).max(3).optional(),
+    lastOperationId: z.uuid().optional(),
     announcedVersionedHash: hash.optional(),
     verifiedKzg: z
       .strictObject({
@@ -475,4 +482,38 @@ export const retrievalIssues = z.strictObject({
         }),
     )
     .max(50),
+})
+
+export const retrievalRetryRequest = z.strictObject({
+  reason: z.string().trim().min(1).max(500),
+  source: retrievalSource.optional(),
+})
+export const retrievalRetryOperation = z.strictObject({
+  operationId: z.uuid(),
+  action: z.literal('RETRY_RETRIEVAL'),
+  actorId: z.uuid(),
+  publicationId: z.uuid(),
+  appId: hash,
+  source: retrievalSource.optional(),
+  reason: z.string().min(1).max(500),
+  status: z.enum(['PENDING', 'RUNNING', 'SUCCEEDED', 'FAILED']),
+  submittedAt: z.iso.datetime(),
+  expiresAt: z.iso.datetime(),
+  startedAt: z.iso.datetime().optional(),
+  finishedAt: z.iso.datetime().optional(),
+  generation: uint64.optional(),
+  statusUrl: z.string().max(200),
+  result: z
+    .strictObject({
+      outcome: z.enum(['RETRIEVED', 'ALREADY_AVAILABLE']),
+      availability: z.literal('AVAILABLE'),
+      generation: uint64,
+      batchStatus: readerPublication.shape.batchStatus,
+    })
+    .optional(),
+  error: z
+    .string()
+    .regex(/^[A-Z_]{1,80}$/)
+    .optional(),
+  requestId: readerEvent.shape.requestId,
 })

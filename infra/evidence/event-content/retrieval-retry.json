@@ -1,0 +1,51 @@
+{
+  "source": "LOCAL_POSTGRESQL_BFF_CHROMIUM_FIXTURE_EL_CL_REAL_KZG",
+  "publicationId": "78730cae-d3db-4114-ace0-716d0f14e072",
+  "initialObservations": 22,
+  "finalObservations": 24,
+  "lostResponseReplayed": true,
+  "terminalWriteRolledBack": true,
+  "unselectedArchiveReads": 0,
+  "expired": {
+    "operationId": "6bfd7212-9373-429f-a90a-76907fd26ac7",
+    "action": "RETRY_RETRIEVAL",
+    "actorId": "b88b32b7-d4d6-44a7-8e39-aae701814b6a",
+    "publicationId": "78730cae-d3db-4114-ace0-716d0f14e072",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "source": "network",
+    "reason": "Получить и проверить копию из сети",
+    "status": "FAILED",
+    "submittedAt": "2026-11-28T21:57:04.372Z",
+    "expiresAt": "2026-11-28T22:03:03.372Z",
+    "startedAt": "2026-11-28T22:03:04.357Z",
+    "finishedAt": "2026-11-28T22:03:04.393Z",
+    "generation": "23",
+    "statusUrl": "/bff/v1/retrieval-operations/6bfd7212-9373-429f-a90a-76907fd26ac7",
+    "error": "RETRIEVAL_EXPIRED",
+    "requestId": "46b6f822-7d59-483a-9dca-54d494f8eb8a"
+  },
+  "succeeded": {
+    "operationId": "48edd4fb-425d-4613-841b-8c7d1514fc42",
+    "action": "RETRY_RETRIEVAL",
+    "actorId": "b88b32b7-d4d6-44a7-8e39-aae701814b6a",
+    "publicationId": "78730cae-d3db-4114-ace0-716d0f14e072",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "source": "network",
+    "reason": "Получить и проверить копию из сети",
+    "status": "SUCCEEDED",
+    "submittedAt": "2026-11-28T22:03:04.422Z",
+    "expiresAt": "2026-11-28T22:08:04.422Z",
+    "startedAt": "2026-11-28T22:03:04.434Z",
+    "finishedAt": "2026-11-28T22:03:04.482Z",
+    "generation": "25",
+    "statusUrl": "/bff/v1/retrieval-operations/48edd4fb-425d-4613-841b-8c7d1514fc42",
+    "result": {
+      "outcome": "RETRIEVED",
+      "availability": "AVAILABLE",
+      "generation": "25",
+      "batchStatus": "VALID"
+    },
+    "requestId": "fed3fd89-83a6-4570-a2b1-dcd01ec78d70"
+  },
+  "commitment": "0x9748703fdccb588fbfa31df0cdf6bb2d7975bee3f50c336f15a82dc050fe1a06b1ebaecc407b9bd5b3d7157e114ddb4d"
+}

@@ -2,11 +2,15 @@
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { URL } from 'node:url'
 import { join } from 'node:path'
 import process from 'node:process'
-import { occurrence, readerPublication } from '@blobbus/config/reader-view'
+import {
+  occurrence,
+  readerPublication,
+  retrievalRetryOperation,
+} from '@blobbus/config/reader-view'
 
 function readReport(directory) {
   if (!directory)
@@ -18,6 +22,8 @@ function readReport(directory) {
         ),
       ),
     )
+  if (statSync(directory).isFile())
+    return JSON.parse(readFileSync(directory, 'utf8'))
   const bytes = readFileSync(join(directory, 'application.json'))
   const { publication } = JSON.parse(bytes)
   const deploymentQualification = JSON.parse(
@@ -31,6 +37,9 @@ function readReport(directory) {
     finalizedBffDetail: publication.readerEvidence,
     readerOccurrence: publication.occurrence,
     consumer: publication.consumer,
+    ...(publication.retrievalRetry && {
+      retrievalRetry: publication.retrievalRetry,
+    }),
   }
 }
 const report = readReport(process.argv[2])
@@ -93,3 +102,49 @@ assert.ok(BigInt(log.finalityAnchor.blockNumber) >= BigInt(final.blockNumber))
 assert.equal(report.consumer.ackState, 'ACKNOWLEDGED')
 assert.equal(report.consumer.jobState, 'CREATED')
 assert.equal(report.consumer.remoteCursor, report.consumer.localCursor)
+if (report.retrievalRetry) {
+  const retry = report.retrievalRetry
+  assert.ok(
+    Number.isInteger(retry.withheldSidecarRequests) &&
+      retry.withheldSidecarRequests > 0,
+  )
+  const before = readerPublication.parse(retry.before)
+  const after = readerPublication.parse(retry.after)
+  const op = retrievalRetryOperation.parse(retry.operation)
+  assert.equal(before.publicationId, log.publicationId)
+  assert.equal(before.availability, 'UNAVAILABLE')
+  assert.equal(before.verifiedKzg, undefined)
+  const missing = before.observations.find(
+    (row) => row.reason === 'SIDECAR_UNAVAILABLE',
+  )
+  assert.ok(missing)
+  assert.equal(op.publicationId, before.publicationId)
+  assert.equal(op.appId, before.appId)
+  assert.equal(op.status, 'SUCCEEDED')
+  assert.equal(op.source, 'network')
+  assert.equal(op.result.outcome, 'RETRIEVED')
+  assert.equal(op.result.batchStatus, 'VALID')
+  assert.equal(op.result.generation, op.generation)
+  for (const view of [after, included, final]) {
+    assert.equal(view.lastOperationId, op.operationId)
+    assert.equal(view.publicationId, op.publicationId)
+    assert.deepEqual(view.verifiedKzg, after.verifiedKzg)
+    assert.ok(
+      view.observations.some(
+        (row) =>
+          row.generation === missing.generation &&
+          row.reason === missing.reason,
+      ),
+    )
+    assert.ok(
+      view.observations.some(
+        (row) =>
+          row.generation === op.generation &&
+          row.outcome === 'AVAILABLE' &&
+          row.sha256,
+      ),
+    )
+  }
+}
+if (process.argv[3] === '--json')
+  process.stdout.write(JSON.stringify(report, null, 2) + '\n')

@@ -5,7 +5,7 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 | Файл | Bytes | SHA-256 |
 |---|---:|---|
 | [AGENTS.md](AGENTS.md) | 60072 | `3f2ab4ba4adf7c114bb0df33525ecd54553f0484e22d0f2828751e1e5937f771` |
-| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1140566 | `cdd7a4dabb92b520990c094a78554c12cd0e51d4e3a74f567624970c3c747043` |
+| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1140698 | `0cd4ad68a4250ed38a5543c8aabb618cbca029758105df24502c4a1efae93dbc` |
 | [CHANGELOG.md](CHANGELOG.md) | 21993 | `ee0d710cbcd7b0b87de14fe9a819a3967a8740161aff57cd3dae87e0be5818a0` |
 | [README.md](README.md) | 16176 | `e6307289956fb4a3aee8fde5335184ffd4319edcfc055865836a13df1ae1c33c` |
 | [SPEC_BASELINE.md](SPEC_BASELINE.md) | 28317 | `c02ddbbe18b4c46cad91a7fbdc4695ac57b2e886e3c8a9be58c0f695e4f4da8c` |
@@ -24,7 +24,7 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 | [docs/06_DELIVERY_AND_RECOVERY.md](docs/06_DELIVERY_AND_RECOVERY.md) | 31979 | `dfa3f286b0961dd49e5d7edebc98551421bf53cbb902a03e9025cbea255743ee` |
 | [docs/07_DATA_MODEL.md](docs/07_DATA_MODEL.md) | 63637 | `5f9ca75eed11cb45484ab2a26b067a6b61f5eaa6525dba277b6e3928bf082ef1` |
 | [docs/08_API.md](docs/08_API.md) | 61908 | `a64b552ae0aaa8354df041e73e6a45a8ac4d1f25a0847b0d02fb473d597bfe6f` |
-| [docs/09_SERVICES_AND_SDK.md](docs/09_SERVICES_AND_SDK.md) | 46355 | `0c378693603d488757d458b4da8a6dc2b92b2956739bc2875a12f59a2dd0f871` |
+| [docs/09_SERVICES_AND_SDK.md](docs/09_SERVICES_AND_SDK.md) | 46490 | `043b83b660e38d636699f8331490cb3aac33ec7f4e224d2e153dcfb21e07b11f` |
 | [docs/10_SECURITY.md](docs/10_SECURITY.md) | 34275 | `6a51dfb3e5623c84b9455dfd7f94dc3f4ccac8691632233cc812c9fcdf6e3e32` |
 | [docs/11_UI.md](docs/11_UI.md) | 44880 | `18f00b20ab3274c78bc40c4840bca3e3fd5392170b7e1b98b53e7ecb73026f20` |
 | [docs/12_TEST_STRATEGY.md](docs/12_TEST_STRATEGY.md) | 82131 | `a496fc254d986f0bdd88abcf1c3b746717730c54f42ebe69a9815bb569465631` |

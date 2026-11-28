@@ -320,7 +320,7 @@ interface ConsumerRunnerOptions {
 4. Отправить ACK вне transaction; при timeout оставить ACK intent. При stale token дождаться новой lease и подтвердить duplicate новым token.
 5. При rollback handler отправить NACK, если lease еще актуальна; иначе естественное expiration приводит к redelivery.
 
-SDK не может гарантировать локальную атомарность, если handler открыл другой connection, выполнил HTTP-вызов или закоммитил собственную транзакцию. Поэтому transaction-bound repository — обязательный контракт adapter, а documentation показывает корректный пример business SQL и отдельный external-effect outbox. Никакая опция `autoAckBeforeHandler` не предоставляется.
+SDK не может гарантировать локальную атомарность, если handler открыл другой connection, выполнил HTTP-вызов или закоммитил собственную транзакцию. Поэтому transaction-bound repository — обязательный контракт adapter, а documentation показывает корректный пример business SQL и отдельный external-effect outbox. Никакая опция `autoAckBeforeHandler` не предоставляется. [Пример SQLite и проверка потери ответа HTTP-приёмника](../apps/demo-consumer/examples/README.md).
 
 Работа разных lane допускает bounded concurrency, но запись SQLite сериализуется. Проверка/parse выполняются до транзакции, внутри нее нет сетевых операций. `maxParallelLanes` задается явно и не должен превышать capacity local store/lease; SDK ограничивает общее in-flight число и не poll-ит новые deliveries, когда capacity занята. Одна длинная handler operation не должна блокировать event loop так, чтобы терялись все leases.
 

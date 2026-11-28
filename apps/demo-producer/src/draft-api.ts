@@ -40,30 +40,35 @@ export function draftServer(
       }
     },
   )
-  api.setErrorHandler((err, req, reply) => {
+  function publicError(error: unknown) {
+    if (error instanceof DraftError) return error
+    if (error instanceof Error && error.message === 'COMMIT_OUTCOME_UNKNOWN')
+      return new DraftError(503, 'OUTCOME_UNKNOWN', {
+        recovery: 'REPLAY_SAME_KEY_OR_READ_OPERATION',
+      })
     const code =
-      err && typeof err === 'object' && 'code' in err ? err.code : null
-    const fail =
-      err instanceof DraftError
-        ? err
-        : err instanceof z.ZodError
-          ? new DraftError(422, 'INVALID_DRAFT')
-          : code === 'FST_ERR_CTP_BODY_TOO_LARGE'
-            ? new DraftError(413, 'REQUEST_TOO_LARGE')
-            : code === 'FST_ERR_CTP_INVALID_MEDIA_TYPE'
-              ? new DraftError(415, 'UNSUPPORTED_MEDIA_TYPE')
-              : err instanceof Error && err.message === 'COMMIT_OUTCOME_UNKNOWN'
-                ? new DraftError(503, 'OUTCOME_UNKNOWN')
-                : new DraftError(503, 'LOCAL_PRODUCER_UNAVAILABLE')
-    return reply.code(fail.status).send({
-      error: {
-        code: fail.code,
-        message: fail.code,
-        details: fail.details,
-        requestId: req.id,
-        retryable: fail.status === 503,
-      },
-    })
+      error && typeof error === 'object' && 'code' in error
+        ? error.code
+        : undefined
+    if (code === 'FST_ERR_CTP_BODY_TOO_LARGE')
+      return new DraftError(413, 'REQUEST_TOO_LARGE')
+    if (code === 'FST_ERR_CTP_INVALID_MEDIA_TYPE')
+      return new DraftError(415, 'UNSUPPORTED_MEDIA_TYPE')
+    return new DraftError(503, 'LOCAL_PRODUCER_UNAVAILABLE')
+  }
+  api.setErrorHandler((error, req, reply) => {
+    const failure = publicError(error)
+    return reply
+      .code(failure.status)
+      .send({
+        error: {
+          code: failure.code,
+          message: failure.code,
+          details: failure.details,
+          requestId: req.id,
+          retryable: failure.status === 503 || failure.status === 429,
+        },
+      })
   })
   function run<T>(r: FastifyRequest, fn: (actor: JobActor) => T) {
     return auth.withActor(
@@ -91,7 +96,9 @@ export function draftServer(
         throw new DraftError(400, 'INVALID_REQUEST')
       }
     }
-    return reason.parse(value)
+    const parsed = reason.safeParse(value)
+    if (!parsed.success) throw new DraftError(422, 'INVALID_DRAFT')
+    return parsed.data
   }
   const path = '/v1/job-drafts'
   api.get(path, async (r) => ({

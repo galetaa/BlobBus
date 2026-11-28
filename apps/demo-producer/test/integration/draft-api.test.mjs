@@ -283,6 +283,30 @@ test('Private HTTP CRUD checks live session, scope and job grants; CAS, snapshot
     g.executorId,
   ])
     assert(!sensitive.includes(text))
+  const restricted = new JobServiceAuth(auth, service, app, ['jobs:read'])
+  await assert.rejects(
+    restricted.withActor('Bearer ' + service, session, (a) =>
+      store.mutate(a, 'CREATE', null, randomUUID(), fields()),
+    ),
+    { code: 'SCOPE_DENIED' },
+  )
+  // Hold the same authorization locks as the producer. A parallel grant change must serialize behind them.
+  await restricted.withActor('Bearer ' + service, session, async () => {
+    const other = await rw.connect()
+    try {
+      await other.query('BEGIN')
+      await other.query("SET LOCAL lock_timeout='75ms'")
+      await assert.rejects(
+        other.query("UPDATE control.users SET scopes='{}' WHERE id=$1", [
+          writer,
+        ]),
+        { code: '55P03' },
+      )
+    } finally {
+      await other.query('ROLLBACK')
+      other.release()
+    }
+  })
   await rw.query("UPDATE control.users SET scopes='{}' WHERE id=$1", [writer])
   assert.equal(
     (await request('GET', 'job-commands/' + created.body.operationId)).status,

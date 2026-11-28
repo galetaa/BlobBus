@@ -53,7 +53,7 @@ export class DraftCatalog {
     return draftView.parse(r)
   }
   get(actor: JobActor, id: string) {
-    const draft = this.row(actor, z.uuid().parse(id))
+    const draft = this.row(actor, z.uuid().parse(id).toLowerCase())
     requireScope(actor, draft.appId, 'jobs:read')
     return {
       draft,
@@ -139,7 +139,7 @@ export class DraftCatalog {
       .prepare(
         'SELECT * FROM job_command_receipts WHERE actor_id=? AND operation_id=?',
       )
-      .get(actor.id, z.uuid().parse(id))
+      .get(actor.id, z.uuid().parse(id).toLowerCase())
     if (!raw) throw new DraftError(404, 'OPERATION_NOT_FOUND')
     const r = receiptSchema.parse(raw),
       app = '0x' + Buffer.from(r.app_id).toString('hex')
@@ -158,16 +158,28 @@ export class DraftCatalog {
     key: string,
     input: unknown,
   ) {
-    z.uuid().parse(key)
-    if (action !== 'CREATE') z.uuid().parse(draftId)
-    const body =
+    key = z.uuid().parse(key).toLowerCase()
+    if (action !== 'CREATE') draftId = z.uuid().parse(draftId).toLowerCase()
+    const validated =
       action === 'CREATE'
-        ? fields.parse(input)
+        ? fields.safeParse(input)
         : action === 'UPDATE'
-          ? patch.parse(input)
-          : confirm.parse(input)
-    // Strict object schemas supply a stable field order, including the nested changes.
-    const requestHash = sha(JSON.stringify([action, draftId, body]))
+          ? patch.safeParse(input)
+          : confirm.safeParse(input)
+    if (!validated.success) throw new DraftError(422, 'INVALID_DRAFT')
+    const body = validated.data
+    // Validated object schemas fix field order, including nested patch fields.
+    const method = {
+      CREATE: 'POST',
+      UPDATE: 'PATCH',
+      DELETE: 'DELETE',
+      PUBLISH: 'POST',
+    }[action]
+    const path =
+      '/v1/job-drafts' +
+      (draftId === null ? '' : '/' + draftId) +
+      (action === 'PUBLISH' ? '/publish' : '')
+    const requestHash = sha(JSON.stringify([method, path, body]))
     return transaction(this.db, () => {
       const saved = this.db
         .prepare(

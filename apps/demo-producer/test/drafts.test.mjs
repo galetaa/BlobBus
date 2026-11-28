@@ -103,9 +103,29 @@ test('Publish rollback, restart replay and competing publish/delete serialize bu
       'job_draft_audit',
     ].map((n) => c.db.prepare('SELECT count(*) n FROM ' + n).get().n)
   }
-  kill('before')
-  assert.deepEqual(counts(), [0, 0, 0, 1, 1])
-  assert.equal(c.get(actor, id).draft.state, 'DRAFT')
+  for (const cutpoint of [
+    'lane',
+    'outbox',
+    'business',
+    'reservation',
+    'producerReceipt',
+    'freeze',
+    'before',
+    'audit',
+  ]) {
+    kill(cutpoint)
+    assert.deepEqual(counts(), [0, 0, 0, 1, 1])
+    assert.equal(c.get(actor, id).draft.state, 'DRAFT')
+    assert.equal(
+      c.db.prepare('SELECT draft_id FROM job_identity_reservations').get()
+        .draft_id,
+      id,
+    )
+    assert.equal(
+      c.db.prepare('SELECT count(*) n FROM producer_commands').get().n,
+      0,
+    )
+  }
   kill('after')
   assert.deepEqual(counts(), [1, 1, 1, 2, 2])
   const retry = c.mutate(actor, 'PUBLISH', id, key, {

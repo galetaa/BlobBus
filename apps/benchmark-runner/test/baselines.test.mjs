@@ -267,3 +267,20 @@ test('receipt calibration reconstructs exact Registry calldata and tracks held-o
     assert(BigInt(row.modeledGas) >= BigInt(row.floorGas))
   }
 })
+
+test('the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits', () => {
+  const seven = lane(1, 7, 8192)
+  assert.equal(encodedBatchSize(seven.map(() => 8192)), 61376)
+  for (const fillBasisPoints of [7500, 9000, 10000]) {
+    const options = { nowMs: 14999, timeoutMs: 15000, fillBasisPoints }
+    assert.equal(packBaseline('bam_like_v1', [seven], options).reason, 'WAIT')
+    assert.equal(
+      packBaseline('bam_like_v1', [seven], { ...options, nowMs: 15000 }).reason,
+      'READY_GROUP',
+    )
+    assert.equal(
+      packBaseline('bam_like_v1', [lane(1, 8, 0)], options).reason,
+      'READY_GROUP',
+    )
+  }
+})

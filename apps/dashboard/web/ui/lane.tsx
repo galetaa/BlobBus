@@ -17,6 +17,7 @@ export function LaneDetail({
   const lane = result.data
   return (
     <>
+      <Link href="/events/lanes">Каталог lane</Link>
       <Link href={{ pathname: '/events', query: { laneId: id } }}>
         История событий этой lane
       </Link>

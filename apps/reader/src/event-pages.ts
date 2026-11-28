@@ -2,10 +2,12 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { FastifyInstance } from 'fastify'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
+import { freezeLaneSearch } from './lane-search.js'
 import { eventReadScope, freezeEventSearch } from './event-search.js'
 import {
   evidenceFilters,
   eventSearchFilters,
+  laneSearchFilters,
   unsupportedReaderFilter,
 } from '@blobbus/config/reader-view'
 import { checkApiGrant } from '@blobbus/db/api-grant'
@@ -26,12 +28,28 @@ const base = {
 const signatureQuery = evidenceFilters.signatures.extend(base)
 const occurrenceQuery = evidenceFilters.occurrences.extend(base)
 const eventQuery = eventSearchFilters.extend(base)
-type Resource = 'events' | 'signatures' | 'occurrences'
+const queries = {
+  events: eventQuery,
+  lanes: laneSearchFilters.extend(base),
+  signatures: signatureQuery,
+  occurrences: occurrenceQuery,
+}
+type Resource = keyof typeof queries
 const order = {
   events: 'firstSeenAt,ingestId',
+  lanes: 'laneId',
   signatures: 'checkedAt,id',
   occurrences: 'blockNumber,logIndex,recordIndex,publicationId',
 }
+// Only immutable identities are hydrated after selecting at most one page of snapshot rows.
+const catalogueIdentity = {
+  events: {
+    table: 'event_identity_metadata',
+    column: 'event_id',
+    key: 'eventId',
+  },
+  lanes: { table: 'lane_identity_metadata', column: 'lane_id', key: 'laneId' },
+} as const
 const cursorPattern =
   /^([0-9a-f-]{36})\.([1-9][0-9]{0,4})\.([0-9]{13})\.([A-Za-z0-9_-]{43})$/
 function mac(key: Buffer, value: string) {
@@ -203,6 +221,8 @@ async function createSnapshot(
   ])
   if (resource === 'events' && scope)
     await freezeEventSearch(c, snap.id, ctx, scope.grants, filters)
+  else if (resource === 'lanes' && scope)
+    await freezeLaneSearch(c, snap.id, ctx, scope.grants, filters)
   else if (event) await freezeRows(c, resource, snap.id, ctx, event, filters)
   else throw new Error('INVALID_REQUEST')
   if (performance.now() >= deadline) throw new Error('SNAPSHOT_BUILD_BUSY')
@@ -216,21 +236,21 @@ export function eventPageRoutes(
   ctx: string,
   appId: string,
 ) {
-  for (const resource of ['events', 'signatures', 'occurrences'] as const) {
+  for (const resource of [
+    'events',
+    'lanes',
+    'signatures',
+    'occurrences',
+  ] as const) {
+    const catalogue = resource === 'events' || resource === 'lanes'
+    const identity = catalogue ? catalogueIdentity[resource] : null
     api.get(
-      resource === 'events' ? '/v1/events' : '/v1/events/:id/' + resource,
+      catalogue ? '/v1/' + resource : '/v1/events/:id/' + resource,
       async (r) => {
-        const event =
-          resource === 'events'
-            ? null
-            : dbBytes(z.strictObject({ id: hash }).parse(r.params).id)
-        const parsed = (
-          resource === 'events'
-            ? eventQuery
-            : resource === 'signatures'
-              ? signatureQuery
-              : occurrenceQuery
-        ).safeParse(r.query)
+        const event = catalogue
+          ? null
+          : dbBytes(z.strictObject({ id: hash }).parse(r.params).id)
+        const parsed = queries[resource].safeParse(r.query)
         if (!parsed.success) {
           if (unsupportedReaderFilter(parsed.error))
             throw new Error('UNSUPPORTED_FILTER')
@@ -303,13 +323,14 @@ export function eventPageRoutes(
                 ).rows[0].last ?? 0
               const page = (
                 await c.query(
-                  resource === 'events'
+                  identity
                     ? `WITH page AS MATERIALIZED (SELECT metadata,ordinal FROM reader.api_snapshot_rows
                          WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3)
-                       SELECT i.metadata||p.metadata AS metadata,p.ordinal FROM page p JOIN reader.event_identity_metadata i
-                         ON i.context_id=$4 AND i.event_id=decode(substr(p.metadata->>'eventId',3),'hex') ORDER BY p.ordinal`
+                       SELECT i.metadata||p.metadata AS metadata,p.ordinal FROM page p JOIN reader.${identity.table} i
+                         ON i.context_id=$4 AND i.${identity.column}=decode(substr(p.metadata->>'${identity.key}',3),'hex')
+                       ORDER BY p.ordinal`
                     : 'SELECT metadata,ordinal FROM reader.api_snapshot_rows WHERE snapshot_id=$1 AND ordinal>$2 ORDER BY ordinal LIMIT $3',
-                  resource === 'events'
+                  catalogue
                     ? [snap.id, after, snap.page_size, ctx]
                     : [snap.id, after, snap.page_size],
                 )

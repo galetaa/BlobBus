@@ -1,3 +1,4 @@
+import { LaneCatalogue } from '../ui/lane-catalogue'
 import { LaneDetail } from '../ui/lane'
 import { BenchmarkList, BenchmarkResult } from '../ui/benchmarks'
 import { Workspaces } from '../ui/workspaces'
@@ -236,7 +237,9 @@ function Workspace({
           ) : section === 'profile' ? (
             <Profile s={s} exit={exit} />
           ) : section === 'events' && s.scopes.includes('events:read') ? (
-            id === 'lane' && mode ? (
+            id === 'lanes' && !mode ? (
+              <LaneCatalogue key={s.userId + s.authRevision} />
+            ) : id === 'lane' && mode ? (
               <LaneDetail
                 key={s.userId + s.authRevision + mode}
                 id={mode}

@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import {
   eventSearchFilters,
   eventSearchPage,
 } from '@blobbus/config/reader-view'
-import { PageControls, useEventPage } from './event-page'
+import { PageControls, useCataloguePage } from './event-page'
 import { Field } from './shared'
 
 const selectors = {
@@ -76,15 +76,8 @@ export function EventCatalogue() {
 
 function Catalogue({ selection }: { selection: Record<string, string> }) {
   const router = useRouter()
-  const state = useEventPage('', 'events', eventSearchPage, selection)
-  const started = useRef(false)
+  const state = useCataloguePage('events', eventSearchPage, selection)
   const [filterError, setFilterError] = useState('')
-  useEffect(() => {
-    if (!started.current) {
-      started.current = true
-      void state.load(0, true, selection)
-    }
-  }, [selection, state])
   const form = (
     <details>
       <summary>

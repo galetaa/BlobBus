@@ -28,16 +28,10 @@ export function laneReadRoute(
       await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
       const lane = (
         await c.query(
-          `SELECT l.id,l.producer,l.producer_epoch,l.stream_id,x.chain_id,x.registry,
-          sc.halted_reason IS NOT NULL AS halted,w.lane_pk IS NOT NULL AS pending,
-          p.observed_sequence,p.observed_tip,oe.service_class AS observed_class,
-          p.finalized_sequence,p.finalized_tip,fe.service_class AS finalized_class,p.first_gap
-         FROM reader.lanes l JOIN reader.contexts x ON x.id=l.context_id
-         JOIN reader.scan_cursors sc ON sc.context_id=x.id
-         LEFT JOIN reader.lane_projections p ON p.lane_pk=l.id
-         LEFT JOIN reader.projection_work w ON w.lane_pk=l.id
-         LEFT JOIN reader.event_contents oe ON oe.context_id=x.id AND oe.event_id=p.observed_tip
-         LEFT JOIN reader.event_contents fe ON fe.context_id=x.id AND fe.event_id=p.finalized_tip
+          `SELECT l.*,oe.service_class AS observed_class,fe.service_class AS finalized_class
+         FROM reader.lane_read_state l
+         LEFT JOIN reader.event_contents oe ON oe.context_id=l.context_id AND oe.event_id=l.observed_tip
+         LEFT JOIN reader.event_contents fe ON fe.context_id=l.context_id AND fe.event_id=l.finalized_tip
          WHERE l.context_id=$1 AND l.lane_id=$2`,
           [ctx, dbBytes(id)],
         )
@@ -59,12 +53,6 @@ export function laneReadRoute(
       const classes: number[] = grants.classes
       if (!classes.length) throw new Error('NOT_FOUND')
       const constraints = [ctx, lane.id]
-      const dispute = (
-        await c.query(
-          'SELECT min(sequence) pos FROM reader.conflict_evidence WHERE lane_pk=$1',
-          [lane.id],
-        )
-      ).rows[0].pos
       const conflicts = (
         await c.query(
           `SELECT ce.id,ce.sequence,ce.kind,ea.sequence AS seq_a,eb.sequence AS seq_b,
@@ -133,7 +121,7 @@ export function laneReadRoute(
               ),
               ...(lane.first_gap !== null ? { firstGap: lane.first_gap } : {}),
             },
-        ...(dispute !== null ? { conflictAt: dispute } : {}),
+        ...(lane.conflict_at !== null ? { conflictAt: lane.conflict_at } : {}),
         conflicts: conflicts.slice(0, 20).map((row) => ({
           conflictId: row.id,
           sequence: row.sequence,

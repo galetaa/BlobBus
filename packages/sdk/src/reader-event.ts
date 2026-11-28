@@ -9,6 +9,9 @@ import {
   readerEvent,
   readerCheckpoint,
   readerLane,
+  laneSummary,
+  laneSearchFilters,
+  laneSearchPage,
   readerRecordContent,
   evidenceFilters,
   eventSearchFilters,
@@ -159,6 +162,39 @@ export class ReaderEventClient {
       result,
     )
   }
+  private checkLaneIdentity(view: z.infer<typeof laneSummary>) {
+    const key = view.laneKey
+    if (
+      key.appId !== this.manifest.appId ||
+      key.chainId !== String(this.manifest.domain.chainId) ||
+      key.registry !== this.manifest.domain.verifyingContract ||
+      deriveLaneId(this.manifest.domain, {
+        appId: bytes32(key.appId),
+        streamId: bytes32(key.streamId),
+        producer: address(key.producer),
+        producerEpoch: BigInt(key.producerEpoch),
+      }) !== view.laneId
+    )
+      throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+  }
+  async listLanes(
+    limit?: number,
+    cursor?: string,
+    filters: Record<string, string | undefined> = {},
+  ) {
+    const params = this.pageParams(
+      limit,
+      cursor,
+      laneSearchFilters.parse(filters),
+    )
+    const result = laneSearchPage.safeParse(
+      await this.read('/v1/lanes?' + params, 'READER_LANE_NOT_FOUND', 'page'),
+    )
+    if (!result.success)
+      throw new ReaderEventFailure(503, 'READER_LANE_MISMATCH')
+    for (const lane of result.data.items) this.checkLaneIdentity(lane)
+    return result.data
+  }
   async getLane(id: string) {
     const laneId = bytes32(id)
     const result = readerLane.safeParse(
@@ -167,20 +203,9 @@ export class ReaderEventClient {
     if (!result.success)
       throw new ReaderEventFailure(503, 'READER_LANE_MISMATCH')
     const view = result.data
-    const key = view.laneKey
-    if (
-      key.appId !== this.manifest.appId ||
-      key.chainId !== String(this.manifest.domain.chainId) ||
-      key.registry !== this.manifest.domain.verifyingContract ||
-      view.laneId !== laneId ||
-      deriveLaneId(this.manifest.domain, {
-        appId: bytes32(key.appId),
-        streamId: bytes32(key.streamId),
-        producer: address(key.producer),
-        producerEpoch: BigInt(key.producerEpoch),
-      }) !== laneId
-    )
+    if (view.laneId !== laneId)
       throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    this.checkLaneIdentity(view)
     return view
   }
   async getCheckpoint(id: string) {

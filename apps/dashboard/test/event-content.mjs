@@ -1,5 +1,6 @@
 // The read path starts with retained BB-1 evidence in an isolated PostgreSQL cluster.
 import test from 'node:test'
+import { checkLaneCatalogue } from './lane-catalogue.mjs'
 import { checkLane } from './lane-read.mjs'
 import { checkEventSearch } from './event-search.mjs'
 import { checkEventPages } from './event-pages.mjs'
@@ -182,17 +183,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
      SELECT $1,row_number() OVER(ORDER BY number,log_index,record_index,id),metadata FROM reader.occurrence_metadata WHERE context_id=$2 AND event_id=$3`,
     [saved, ctx, hex(known.id)],
   )
-  await migrateStore(owner, 'reader')
-  const retained = await db.query(
-    'SELECT s.scope_digest,r.metadata FROM reader.api_snapshots s JOIN reader.api_snapshot_rows r ON r.snapshot_id=s.id WHERE s.id=$1 ORDER BY r.ordinal',
-    [saved],
-  )
-  assert.equal(retained.rows.length, 2)
-  assert.equal(retained.rows[0].scope_digest, null)
-  assert.deepEqual(retained.rows.map((r) => r.metadata.chainState).sort(), [
-    'FINALIZED',
-    'ORPHANED',
-  ])
+  await migrateStore(owner, 'reader', 14)
   const note = '<b>Сохранённая строка</b>'
   const prefix = Buffer.concat([
     Buffer.from(note),
@@ -276,6 +267,29 @@ test('explicit evidence read, binary download, signed identity and intersected g
   })
   const upstream = await reader.listen({ host: '127.0.0.1', port: 0 })
   t.after(() => reader.close())
+  const authHeader = { authorization: 'Bearer ' + formatApiKey(keyId, secret) }
+  const firstPage = await globalThis.fetch(upstream + '/v1/events?limit=1&appId=' + manifest.appId, { headers: authHeader })
+  assert.equal(firstPage.status, 200)
+  const beforeUpgrade = await firstPage.json()
+  assert.equal(beforeUpgrade.totalMatched, '3')
+  assert.equal(beforeUpgrade.items[0].eventId, known.id)
+  const migration = await migrateStore(owner, 'reader')
+  const nextPage = await globalThis.fetch(upstream + '/v1/events?cursor=' + encodeURIComponent(beforeUpgrade.nextCursor), { headers: authHeader })
+  assert.equal(nextPage.status, 200)
+  const continued = await nextPage.json()
+  assert.deepEqual(continued.snapshot, beforeUpgrade.snapshot)
+  assert.equal(continued.items[0].eventId, text.id)
+  await admin.query("UPDATE reader.api_snapshots SET expires_at=clock_timestamp()-interval '1 second' WHERE id=$1", [beforeUpgrade.snapshot.id])
+  const retained = await db.query(
+    'SELECT s.scope_digest,r.metadata FROM reader.api_snapshots s JOIN reader.api_snapshot_rows r ON r.snapshot_id=s.id WHERE s.id=$1 ORDER BY r.ordinal',
+    [saved],
+  )
+  assert.equal(retained.rows.length, 2)
+  assert.equal(retained.rows[0].scope_digest, null)
+  assert.deepEqual(retained.rows.map((r) => r.metadata.chainState).sort(), [
+    'FINALIZED',
+    'ORPHANED',
+  ])
   const probe = createServer()
   probe.listen(0, '127.0.0.1')
   await once(probe, 'listening')
@@ -423,6 +437,14 @@ test('explicit evidence read, binary download, signed identity and intersected g
   await checkLane({
     db, admin, ctx, keyId, upstream, bearer: formatApiKey(keyId, secret),
     view, owner: page, base, known, retain, evidence,
+  })
+  await checkLaneCatalogue({
+    db, admin, ctx, keyId, upstream, bearer: formatApiKey(keyId, secret), view, owner: page, base, evidence,
+    migration: {
+      from: migration.previousVersion, to: migration.version,
+      sameSnapshot: continued.snapshot.id === beforeUpgrade.snapshot.id,
+      firstEventId: beforeUpgrade.items[0].eventId, nextEventId: continued.items[0].eventId,
+    },
   })
   await page.goto(base + '/events/' + bin.id)
   await opened.click()

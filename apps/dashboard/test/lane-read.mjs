@@ -89,7 +89,15 @@ export async function checkLane({
   while (await projectNext(db, ctx)) {
     /* Drain the test reader's known dirty lanes. */
   }
+  const matches = async state => {
+    const response = await globalThis.fetch(upstream+'/v1/lanes?appId='+manifest.appId+'&laneId='+id+'&state='+state, {
+      headers: {authorization:'Bearer '+bearer},
+    })
+    assert.equal(response.status,200)
+    return (await response.json()).items
+  }
   const gap = await get()
+  assert.equal((await matches('GAP'))[0].projection.firstGap,'2')
   assert.deepEqual(gap.projection, {
     state: 'CURRENT',
     observed: { sequence: '1', eventId: known.id },
@@ -218,6 +226,7 @@ export async function checkLane({
   )
   await projectNext(db, ctx)
   const provisional = await get()
+  assert.deepEqual(await matches('GAP'),[])
   assert.deepEqual(provisional.projection, {
     state: 'CURRENT',
     observed: { sequence: '3', eventId: third.id },

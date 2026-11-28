@@ -123,8 +123,9 @@ test('reader lane detail binds the portable key to the request and configured do
     requestId: 'fixture',
   }
   let body = lane
+  let expectedPath = '/v1/lanes/' + laneId
   const server = createServer((req, res) => {
-    assert.equal(req.url, '/v1/lanes/' + laneId)
+    assert.equal(req.url, expectedPath)
     res.writeHead(200, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify(body))
   })
@@ -155,6 +156,39 @@ test('reader lane detail binds the portable key to the request and configured do
     projection: { state: 'PENDING', finalized: { sequence: '12' } },
   }
   await assert.rejects(() => client.getLane(laneId), {
+    status: 503,
+    code: 'READER_LANE_MISMATCH',
+  })
+  expectedPath = '/v1/lanes?appId=' + manifest.appId
+  const summary = {
+    laneId,
+    laneKey,
+    projection: { state: 'PENDING' },
+    readerHalted: false,
+  }
+  const page = {
+    items: [summary],
+    totalMatched: '1',
+    hasMore: false,
+    requestId: 'test',
+    snapshot: {
+      id: randomUUID(),
+      createdAt: '2026-11-28T00:00:00.000Z',
+      expiresAt: '2026-11-28T00:05:00.000Z',
+    },
+  }
+  body = page
+  assert.deepEqual(await client.listLanes(), page)
+  body = {
+    ...page,
+    items: [{ ...summary, laneKey: { ...laneKey, producerEpoch: '9' } }],
+  }
+  await assert.rejects(() => client.listLanes(), {
+    status: 503,
+    code: 'READER_DOMAIN_MISMATCH',
+  })
+  body = { ...page, items: [{ ...summary, subscriptionCursors: [] }] }
+  await assert.rejects(() => client.listLanes(), {
     status: 503,
     code: 'READER_LANE_MISMATCH',
   })

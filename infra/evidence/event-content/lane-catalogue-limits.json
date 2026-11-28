@@ -1,0 +1,10 @@
+{
+  "source": "LOCAL_POSTGRESQL_READER",
+  "checkedAt": "2026-11-28T19:00:10.460Z",
+  "inserted": 100001,
+  "broadStatus": 422,
+  "matched": "100000",
+  "pageSize": 500,
+  "elapsedMs": 1597,
+  "pendingMatches": "1"
+}

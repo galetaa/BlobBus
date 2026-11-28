@@ -38,6 +38,7 @@ const versions = {
     'reader/012_retrieval_digest.sql',
     'reader/013_api_snapshots.sql',
     'reader/014_event_search.sql',
+    'reader/015_lane_catalogue.sql',
   ],
   control: [
     'common/001_types.sql',

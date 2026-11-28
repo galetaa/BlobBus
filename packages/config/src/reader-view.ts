@@ -294,3 +294,34 @@ export const readerLane = z.strictObject({
   subscriptionCursorsTruncated: z.boolean(),
   requestId: readerEvent.shape.requestId,
 })
+
+export const laneSearchFilters = eventSearchFilters
+  .pick({
+    laneId: true,
+    streamId: true,
+    producer: true,
+    producerEpoch: true,
+  })
+  .extend({
+    state: z.enum(['GAP', 'CONFLICT', 'PENDING', 'CURRENT']).optional(),
+  })
+const laneSequence = laneHead.pick({ sequence: true })
+export const laneSummary = readerLane
+  .pick({
+    laneId: true,
+    laneKey: true,
+    readerHalted: true,
+    conflictAt: true,
+  })
+  .extend({
+    projection: z.discriminatedUnion('state', [
+      z.strictObject({ state: z.literal('PENDING') }),
+      z.strictObject({
+        state: z.literal('CURRENT'),
+        observed: laneSequence,
+        finalized: laneSequence,
+        firstGap: uint64.optional(),
+      }),
+    ]),
+  })
+export const laneSearchPage = evidencePage(laneSummary)

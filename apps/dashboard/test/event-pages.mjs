@@ -309,7 +309,7 @@ export async function checkEventPages({
     startedAt,
     finishedAt: new Date().toISOString(),
     source: 'POSTGRESQL_READER_BFF_CHROMIUM',
-    readerMigration: '012 -> 014',
+    readerMigration: '012 -> 015',
     signatureRowsAtSnapshot: 23,
     signatureRowsAfterInsert: 24,
     occurrenceRowsAtSnapshot: 23,

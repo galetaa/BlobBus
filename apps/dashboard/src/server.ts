@@ -1,6 +1,7 @@
 import {
   evidenceFilters,
   eventSearchFilters,
+  laneSearchFilters,
   unsupportedReaderFilter,
 } from '@blobbus/config/reader-view'
 import { benchmarkRoutes } from './benchmark-routes.js'
@@ -471,15 +472,19 @@ export function dashboardServer(
     if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
     return { client: reader, actor: u }
   }
-  for (const resource of ['events', 'signatures', 'occurrences'] as const)
+  for (const resource of ['events', 'lanes', 'signatures', 'occurrences'] as const)
     api.get(
-      resource === 'events'
-        ? '/bff/v1/events'
+      resource === 'events' || resource === 'lanes'
+        ? '/bff/v1/' + resource
         : '/bff/v1/events/:id/' + resource,
       async (r) => {
         const { client, actor } = await eventReader(r)
         const parsed = (
-          resource === 'events' ? eventSearchFilters : evidenceFilters[resource]
+          resource === 'events'
+            ? eventSearchFilters
+            : resource === 'lanes'
+              ? laneSearchFilters
+              : evidenceFilters[resource]
         )
           .extend({
             limit: z
@@ -515,13 +520,15 @@ export function dashboardServer(
         const result =
           resource === 'events'
             ? await client.listEvents(limit, cursor, filters)
-            : await client.getEvidencePage(
-                z.strictObject({ id: fields.shape.appId }).parse(r.params).id,
-                resource,
-                limit,
-                cursor,
-                filters,
-              )
+            : resource === 'lanes'
+              ? await client.listLanes(limit, cursor, filters)
+              : await client.getEvidencePage(
+                  z.strictObject({ id: fields.shape.appId }).parse(r.params).id,
+                  resource,
+                  limit,
+                  cursor,
+                  filters,
+                )
         return {
           ...result,
           ...(result.nextCursor

@@ -15,6 +15,7 @@ export function EventSearch() {
   return (
     <>
       <Heading title="События и восстановление" />
+      <Link href="/events/lanes">Каталог lane</Link>
       <EventCatalogue />
       {['event', 'checkpoint'].map((kind) => {
         const event = kind === 'event'

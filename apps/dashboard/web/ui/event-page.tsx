@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState, useEffect, useRef, type ReactNode } from 'react'
 import type { z } from 'zod'
 import { ApiError, call } from './api'
 import { ErrorBox, Field } from './shared'
@@ -11,7 +11,7 @@ type Page = {
 
 export function useEventPage<T extends Page>(
   id: string,
-  collection: 'events' | 'signatures' | 'occurrences',
+  collection: 'events' | 'lanes' | 'signatures' | 'occurrences',
   schema: z.ZodType<T>,
   initialFilters: Record<string, string> = {},
 ) {
@@ -43,8 +43,8 @@ export function useEventPage<T extends Page>(
         for (const [key, value] of Object.entries(selection))
           query.set(key, value)
       const checked = await call(
-        (collection === 'events'
-          ? 'events'
+        (collection === 'events' || collection === 'lanes'
+          ? collection
           : 'events/' + id + '/' + collection) +
           '?' +
           query,
@@ -83,6 +83,22 @@ export function useEventPage<T extends Page>(
     }
   }
   return { page, index, busy, error, expired, load, collection }
+}
+
+export function useCataloguePage<T extends Page>(
+  collection: 'events' | 'lanes',
+  schema: z.ZodType<T>,
+  selection: Record<string, string>,
+) {
+  const state = useEventPage('', collection, schema, selection)
+  const started = useRef(false)
+  useEffect(() => {
+    if (!started.current) {
+      started.current = true
+      void state.load(0, true, selection)
+    }
+  }, [selection, state])
+  return state
 }
 
 export function PageControls({

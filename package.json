@@ -14,7 +14,8 @@
     "test:contracts": "pnpm --filter @blobbus/contracts run test:contracts",
     "protocol:vectors": "pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors",
     "test:integration": "pnpm -r --if-present run test:integration",
-    "test:e2e": "pnpm --filter @blobbus/dashboard test:e2e"
+    "test:e2e": "pnpm --filter @blobbus/dashboard test:e2e",
+    "test:archive": "pnpm --filter @blobbus/archive build && node packages/archive/test/with-minio.mjs node --test packages/archive/test/minio.test.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

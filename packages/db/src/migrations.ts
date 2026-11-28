@@ -24,6 +24,7 @@ const versions = {
     'reader/009_checkpoints.sql',
     'reader/010_archive_sources.sql',
     'reader/011_archive_jobs.sql',
+    'reader/012_retrieval_digest.sql',
   ],
   control: [
     'common/001_types.sql',

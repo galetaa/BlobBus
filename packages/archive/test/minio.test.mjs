@@ -12,6 +12,9 @@ import {
   S3Client,
   PutObjectCommand,
   ListObjectsV2Command,
+  HeadObjectCommand,
+  GetObjectRetentionCommand,
+  DeleteObjectCommand,
 } from '@aws-sdk/client-s3'
 test('MinIO commit manifest, compare-and-create, incomplete copy, wrong context and corrupt stored blob', async (t) => {
   const fixture = new URL('../../../fixtures/gpu-v1/', import.meta.url)
@@ -96,6 +99,33 @@ test('MinIO commit manifest, compare-and-create, incomplete copy, wrong context 
     new ListObjectsV2Command({ Bucket: config.bucket, Prefix: prefix }),
   )
   assert.equal(listing.KeyCount, 3)
+  const key = { Bucket: config.bucket, Key: prefix + rawKey }
+  const header = await admin.send(new HeadObjectCommand(key))
+  assert(header.VersionId)
+  const locked = await admin.send(
+    new GetObjectRetentionCommand({ ...key, VersionId: header.VersionId }),
+  )
+  assert.equal(locked.Retention.Mode, 'GOVERNANCE')
+  assert(
+    locked.Retention.RetainUntilDate.getTime() -
+      header.LastModified.getTime() >=
+      90 * 86400000 - 1000,
+  )
+  const runtime = new S3Client({
+    endpoint: config.endpoint,
+    region: config.region,
+    forcePathStyle: true,
+    credentials: JSON.parse(
+      readFileSync(process.env.BB_ARCHIVE_WRITER_KEY_FILE),
+    ),
+  })
+  t.after(() => runtime.destroy())
+  await assert.rejects(
+    runtime.send(
+      new DeleteObjectCommand({ ...key, VersionId: header.VersionId }),
+    ),
+    (e) => e.$metadata?.httpStatusCode === 403,
+  )
   const changed = Buffer.from(bytes)
   changed[3] ^= 1
   await put(rawKey, changed)

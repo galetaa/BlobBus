@@ -35,6 +35,7 @@ export class ArchiveError extends Error {
       | 'ARCHIVE_UNAVAILABLE'
       | 'ARCHIVE_CORRUPT'
       | 'ARCHIVE_MISSING',
+    readonly observedSha256?: string,
   ) {
     super(code)
   }
@@ -54,8 +55,9 @@ const keys = z.strictObject({
   sessionToken: z.string().min(1).max(12288).optional(),
 })
 function digestOK(bytes: Uint8Array, m: Manifest) {
-  if (bytes.length !== m.byteLength || sha256Hex(bytes) !== m.sha256)
-    throw new ArchiveError('ARCHIVE_CORRUPT')
+  const actual = sha256Hex(bytes)
+  if (bytes.length !== m.byteLength || actual !== m.sha256)
+    throw new ArchiveError('ARCHIVE_CORRUPT', actual)
 }
 function bindingOK(bytes: Uint8Array, m: Manifest) {
   try {

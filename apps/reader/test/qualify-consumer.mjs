@@ -26,6 +26,7 @@ import {
   expectedProjection,
   projectionDigest,
 } from '../../demo-producer/test/a2-fixture.mjs'
+const isArchive = process.env.BB_QUALIFY_SCENARIO === 'A8'
 const isJob = process.env.BB_QUALIFY_SCENARIO === 'JOB'
 const expectedEvents = isJob ? 1 : 60
 const laneCount = isJob ? 1 : 6
@@ -62,13 +63,26 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     BB_APP_MANIFEST_SHA256: sha256Hex(readFileSync(app)),
     BB_SCHEMA_DIR: relative('../../../packages/config/schemas'),
   }
+  const archiveBaseline = isArchive
+    ? JSON.parse(read(join(net, 'consumer-a2.json')))
+    : undefined
+  const retention = isArchive
+    ? await (
+        await import('./archive-recovery.mjs')
+      ).controlledRetention(
+        t,
+        process.env.M0_CL,
+        { ...archiveBaseline, appId },
+        reader,
+      )
+    : undefined
   const chain = {
     ...manifest,
     BB_DEPLOYMENT_MANIFEST_FILE: deployment,
     BB_DEPLOYMENT_MANIFEST_SHA256: sha256Hex(readFileSync(deployment)),
     BB_RPC_SOURCE_ID: 'a2-independent',
     BB_EL_URL_FILE: file('el', process.env.M0_EL),
-    BB_CL_URL_FILE: file('cl', process.env.M0_CL),
+    BB_CL_URL_FILE: file('cl', retention?.base ?? process.env.M0_CL),
   }
   async function cli(entry, action, env) {
     try {
@@ -98,6 +112,12 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
   ).contextId
   const scan = {
     ...chain,
+    ...(isArchive
+      ? {
+          BB_ARCHIVE_CONFIG_FILE: process.env.BB_ARCHIVE_CONFIG_FILE,
+          BB_ARCHIVE_CREDENTIAL_FILE: process.env.BB_ARCHIVE_CREDENTIAL_FILE,
+        }
+      : {}),
     BB_READER_CONTEXT_ID: ctx,
     BB_READER_DB_URL_FILE: dbFile('bb_test_reader'),
   }
@@ -116,6 +136,7 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
       throw e
     }
     assert.notEqual(result.scan.state, 'HALT')
+    await retention?.check()
     const {
       rows: [state],
     } = await reader.query(
@@ -370,6 +391,34 @@ test('A2 independent Electra scan, signed payloads over HTTP, committed consumer
     publications,
     cursors,
     events,
+  }
+  if (retention) {
+    assert.equal(result.businessSha256, archiveBaseline.businessSha256)
+    assert.deepEqual(result.cursors, archiveBaseline.cursors)
+    assert.deepEqual(
+      result.events.map((e) => e.event_id),
+      archiveBaseline.events.map((e) => e.event_id),
+    )
+    assert(result.publications.every((p) => p.proof.source === 'archive'))
+    const evidence = await retention.evidence()
+    const writes = []
+    const writer = {
+      ...scan,
+      BB_ARCHIVE_WRITER_KEY_FILE: process.env.BB_ARCHIVE_WRITER_KEY_FILE,
+    }
+    for (let i = 0; i <= publications.length; i++) {
+      const receipt = JSON.parse(await cli(readerEntry, 'archive-tick', writer))
+      if (receipt.state === 'IDLE') break
+      assert.equal(receipt.state, 'AVAILABLE')
+      writes.push(receipt)
+    }
+    assert.equal(writes.length, publications.length)
+    writeFileSync(
+      join(net, 'consumer-archive.json'),
+      JSON.stringify({ ...result, archive: { ...evidence, writes } }, null, 2) +
+        '\n',
+    )
+    return
   }
   writeFileSync(
     join(net, 'consumer-a2.json'),

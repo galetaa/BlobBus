@@ -1,5 +1,5 @@
-import type { BlobArchive } from '@blobbus/archive'
-import type { SourceObservation } from './retrieve.js'
+import { sha256Hex } from '@blobbus/config'
+import type { BlobSource, SourceObservation } from './retrieve.js'
 import { retrieveCheckpoint, saveCheckpoint } from './checkpoints.js'
 import { randomUUID } from 'node:crypto'
 import type { Pool, PoolClient } from 'pg'
@@ -141,7 +141,7 @@ export async function verifyNext(
   rpc: CallRpc,
   beacon: Beacon,
   sourceId: string,
-  archive?: Pick<BlobArchive, 'getBlob'>,
+  sources: readonly BlobSource[] = [{ name: 'network' }],
 ) {
   const worker = randomUUID()
   const {
@@ -181,7 +181,7 @@ export async function verifyNext(
         manifest,
         rpc,
         beacon,
-        archive,
+        sources,
         observations,
       )
   } catch (err) {
@@ -227,21 +227,24 @@ export async function verifyNext(
         'UPDATE reader.publication_contents SET availability=$2 WHERE publication_id=$1',
         [p.id, fail!.availability],
       )
-    const attempts = [
-      ...observations.map((o) => ({
-        id: sourceId,
-        outcome: o.outcome,
-        reason: o.reason,
-      })),
-      {
-        id: observations.length ? 'archive/s3' : sourceId,
-        outcome: bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
-        reason: fail?.code ?? null,
-      },
-    ]
+    const attempts = observations.length
+      ? observations.map((o) => ({
+          id: o.source === 'network' ? sourceId : o.source,
+          outcome: o.outcome,
+          reason: o.reason,
+          sha256: o.sha256,
+        }))
+      : [
+          {
+            id: sourceId,
+            outcome: bundle || checkpoint ? 'AVAILABLE' : fail!.availability,
+            reason: fail?.code ?? null,
+            sha256: bundle?.bytes ? sha256Hex(bundle.bytes) : null,
+          },
+        ]
     for (const [order, observation] of attempts.entries()) {
       await c.query(
-        'INSERT INTO reader.retrieval_observations(publication_id,generation,source_order,source_id,outcome,reason) VALUES($1,$2,$3,$4,$5,$6)',
+        'INSERT INTO reader.retrieval_observations(publication_id,generation,source_order,source_id,outcome,reason,observed_sha256) VALUES($1,$2,$3,$4,$5,$6,$7)',
         [
           p.id,
           p.generation,
@@ -249,6 +252,7 @@ export async function verifyNext(
           observation.id,
           observation.outcome,
           observation.reason,
+          observation.sha256 ? Buffer.from(observation.sha256, 'hex') : null,
         ],
       )
     }

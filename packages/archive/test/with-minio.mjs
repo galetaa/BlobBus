@@ -9,7 +9,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
 import { setTimeout as delay } from 'node:timers/promises'
-import { S3Client, CreateBucketCommand } from '@aws-sdk/client-s3'
+import {
+  S3Client,
+  CreateBucketCommand,
+  PutObjectLockConfigurationCommand,
+} from '@aws-sdk/client-s3'
 const [entry, ...args] = process.argv.slice(2)
 if (!entry || !process.env.BB_MINIO_BIN)
   throw new Error('Set BB_MINIO_BIN and provide the test executable')
@@ -88,7 +92,21 @@ try {
     }
     await delay(150)
   }
-  await s3.send(new CreateBucketCommand({ Bucket: bucket }))
+  await s3.send(
+    new CreateBucketCommand({
+      Bucket: bucket,
+      ObjectLockEnabledForBucket: true,
+    }),
+  )
+  await s3.send(
+    new PutObjectLockConfigurationCommand({
+      Bucket: bucket,
+      ObjectLockConfiguration: {
+        ObjectLockEnabled: 'Enabled',
+        Rule: { DefaultRetention: { Mode: 'GOVERNANCE', Days: 90 } },
+      },
+    }),
+  )
   const sts = new STSClient({ endpoint, region: 'us-east-1', credentials })
   async function scoped(name, actions) {
     const result = await sts.send(

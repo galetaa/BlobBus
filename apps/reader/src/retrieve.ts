@@ -13,7 +13,7 @@ import {
   type RawRecord,
   type RecordResult,
 } from '@blobbus/protocol'
-import type { ApplicationManifest } from '@blobbus/config'
+import { sha256Hex, type ApplicationManifest } from '@blobbus/config'
 import { ArchiveError, type BlobArchive } from '@blobbus/archive'
 import { addr, hash, header, hexData, quantity } from './wire.js'
 export type Beacon = (path: string) => Promise<unknown>
@@ -180,17 +180,84 @@ async function electraSidecar(
     },
   }
 }
+export type BlobSource =
+  | { name: 'network' }
+  | {
+      name: 'archive/s3' | 'archive/secondary'
+      client: Pick<BlobArchive, 'getBlob'>
+    }
 export interface SourceObservation {
-  source: 'network'
-  outcome: 'UNAVAILABLE' | 'CORRUPT'
-  reason: string
+  source: BlobSource['name']
+  outcome: 'UNAVAILABLE' | 'CORRUPT' | 'AVAILABLE'
+  reason: string | null
+  sha256: string | null
+}
+async function readBlob(
+  sources: readonly BlobSource[],
+  expectedHash: string,
+  network: () => ReturnType<typeof electraSidecar>,
+  observations: SourceObservation[],
+) {
+  let unavailable: RetrievalFailure | undefined,
+    corrupt: RetrievalFailure | undefined
+  for (const source of sources) {
+    try {
+      let blob: Uint8Array, proof: Record<string, string>
+      if (source.name === 'network') {
+        const result = await network()
+        blob = result.blob
+        proof = result.proof
+      } else {
+        const stored = await source.client.getBlob(expectedHash)
+        blob = stored.bytes
+        proof = {
+          source: 'archive',
+          archiveSource: source.name,
+          versionedHash: expectedHash,
+          commitment: stored.manifest.commitment,
+          proof: stored.manifest.proof,
+          sha256: stored.manifest.sha256,
+        }
+      }
+      observations.push({
+        source: source.name,
+        outcome: 'AVAILABLE',
+        reason: null,
+        sha256: sha256Hex(blob),
+      })
+      return { blob, proof }
+    } catch (e) {
+      const failed =
+        e instanceof RetrievalFailure
+          ? e
+          : e instanceof ArchiveError
+            ? new RetrievalFailure(
+                e.code,
+                e.code === 'ARCHIVE_CORRUPT' ? 'CORRUPT' : 'UNAVAILABLE',
+              )
+            : new RetrievalFailure(
+                source.name === 'network'
+                  ? 'CONSENSUS_UNAVAILABLE'
+                  : 'ARCHIVE_UNAVAILABLE',
+              )
+      observations.push({
+        source: source.name,
+        outcome: failed.availability,
+        reason: failed.code,
+        sha256: e instanceof ArchiveError ? (e.observedSha256 ?? null) : null,
+      })
+      if (failed.availability === 'CORRUPT') corrupt = failed
+      else unavailable = failed
+    }
+  }
+  throw corrupt ?? unavailable ?? new RetrievalFailure('NO_RETRIEVAL_SOURCES')
 }
 export async function retrievePublication(
   pub: Publication,
   manifest: ApplicationManifest,
   rpc: CallRpc,
   beacon: Beacon,
-  archive?: Pick<BlobArchive, 'getBlob'>,
+  sources: readonly BlobSource[] = [{ name: 'network' }],
   observations: SourceObservation[] = [],
 ): Promise<RetrievedBatch> {
   const meta = advertised.parse(pub.advertised)
@@ -259,46 +326,22 @@ export async function retrievePublication(
     const index = full.transactions
       .slice(0, Number(pub.txIndex))
       .reduce((n, other) => n + (other.blobVersionedHashes?.length ?? 0), 0)
-    try {
-      const recovered = await electraSidecar(
-        beacon,
-        full.timestamp,
-        pub.blockHash,
-        index,
-        meta.versionedHash,
-      )
-      blob = recovered.blob
-      Object.assign(proof, recovered.proof)
-    } catch (e) {
-      const failed =
-        e instanceof RetrievalFailure
-          ? e
-          : new RetrievalFailure('CONSENSUS_UNAVAILABLE')
-      if (!archive) throw failed
-      observations.push({
-        source: 'network',
-        outcome: failed.availability,
-        reason: failed.code,
-      })
-      try {
-        const stored = await archive.getBlob(meta.versionedHash)
-        blob = stored.bytes
-        Object.assign(proof, {
-          source: 'archive',
-          versionedHash: meta.versionedHash,
-          commitment: stored.manifest.commitment,
-          proof: stored.manifest.proof,
-          sha256: stored.manifest.sha256,
-        })
-      } catch (err) {
-        const code =
-          err instanceof ArchiveError ? err.code : 'ARCHIVE_UNAVAILABLE'
-        throw new RetrievalFailure(
-          code,
-          code === 'ARCHIVE_CORRUPT' ? 'CORRUPT' : 'UNAVAILABLE',
-        )
-      }
-    }
+    const expectedHash = meta.versionedHash
+    const recovered = await readBlob(
+      sources,
+      expectedHash,
+      () =>
+        electraSidecar(
+          beacon,
+          full.timestamp,
+          pub.blockHash,
+          index,
+          expectedHash,
+        ),
+      observations,
+    )
+    blob = recovered.blob
+    Object.assign(proof, recovered.proof)
     try {
       bytes = unpackBlob(blob)
     } catch {

@@ -1,6 +1,6 @@
 import { runArchive } from '@blobbus/archive/worker'
 import { readerBlob } from './archive.js'
-import { openArchive } from '@blobbus/archive'
+import { readerArchives } from './archive.js'
 import pg from 'pg'
 import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod'
@@ -150,19 +150,14 @@ async function run() {
       source.rpc,
       source.sourceId,
     )
-    const archive =
-      process.env.BB_ARCHIVE_CONFIG_FILE ||
-      process.env.BB_ARCHIVE_CREDENTIAL_FILE
-        ? openArchive(
-            env('BB_ARCHIVE_CONFIG_FILE'),
-            env('BB_ARCHIVE_CREDENTIAL_FILE'),
-            {
-              genesisHash: source.genesisHash,
-              registry: manifest.domain.verifyingContract,
-              appId: manifest.appId,
-            },
-          )
-        : undefined
+    const archives = readerArchives(
+      {
+        genesisHash: source.genesisHash,
+        registry: manifest.domain.verifyingContract,
+        appId: manifest.appId,
+      },
+      process.env,
+    )
     let stopping = false
     const stop = () => {
       stopping = true
@@ -186,7 +181,7 @@ async function run() {
             source.rpc,
             source.beacon,
             source.sourceId,
-            archive,
+            archives.sources,
           )
           const projection = await projectNext(pool, ctx)
           const checkpointChanges = await evaluateCheckpoints(pool, ctx)
@@ -210,7 +205,7 @@ async function run() {
         if (action === 'worker' && !stopping) await delay(1000)
       } while (action === 'worker' && !stopping)
     } finally {
-      archive?.close()
+      archives.close()
       process.removeListener('SIGINT', stop)
       process.removeListener('SIGTERM', stop)
     }

@@ -5,7 +5,7 @@ permissions:
 jobs:
   protocol:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -23,6 +23,13 @@ jobs:
       - run: pnpm test:unit
       - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
         run: pnpm test:integration
+      - name: Qualify S3 conditional writes, recovery and retention on local MinIO
+        env:
+          BB_MINIO_BIN: ${{ runner.temp }}/archive-bin/minio
+        run: |
+          mkdir -p "$(dirname "$BB_MINIO_BIN")"
+          GOBIN="$(dirname "$BB_MINIO_BIN")" go install github.com/minio/minio@v0.0.0-20251015172955-9e49d5e7a648
+          pnpm test:archive
       - name: Install Chromium for dashboard tests
         run: pnpm --filter @blobbus/dashboard exec playwright-core install --with-deps chromium
       - run: pnpm test:e2e

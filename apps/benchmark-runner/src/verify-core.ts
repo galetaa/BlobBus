@@ -1,0 +1,282 @@
+import { createHash } from 'node:crypto'
+import { createReadStream } from 'node:fs'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { createInterface } from 'node:readline'
+import { createGunzip } from 'node:zlib'
+import { z } from 'zod'
+import { coreModel, type Header, type Study } from './core-model.js'
+import { runCore } from './core-run.js'
+import { digest, study } from './plan.js'
+
+const key = z.string().min(1)
+const nat = z.number().int().nonnegative()
+const wei = z
+  .string()
+  .regex(/^(0|[1-9][0-9]*)$/)
+  .transform(BigInt)
+const envelope = z.object({
+  scenario: key,
+  seed: nat,
+  fee: key,
+  content: key,
+  presets: z.array(key).min(1),
+})
+const prepared = z.object({
+  nonce: nat,
+  at: nat,
+  batchHash: key,
+  eventIds: z.array(key).min(1),
+  transport: z.enum(['BLOB', 'CALLDATA']),
+  gasEstimate: wei,
+  gasLimit: wei,
+  upperWei: wei,
+  tipWei: wei,
+})
+const accepted = z.object({ nonce: nat, at: nat, batchHash: key })
+const included = z.object({
+  nonce: nat,
+  at: nat,
+  blockHash: key,
+  gasUsed: wei,
+  actualWei: wei,
+})
+const finality = z.object({
+  nonce: nat,
+  at: nat,
+  finalityAnchor: key,
+  includedBlock: nat,
+  actualWei: wei,
+})
+const event = z.object({
+  id: key,
+  cohort: z.enum(['warmup', 'steady']),
+  offered: nat,
+  accepted: nat.nullable(),
+  rpc: nat.nullable(),
+  included: nat.nullable(),
+  finalized: nat.nullable(),
+  consumerApplied: nat.nullable(),
+  verifiedAvailable: nat.nullable(),
+})
+function check(condition: unknown, code: string): asserts condition {
+  if (!condition) throw Error(code)
+}
+async function shaFile(file: string) {
+  const sha = createHash('sha256')
+  for await (const chunk of createReadStream(file)) sha.update(chunk)
+  return sha.digest('hex')
+}
+interface Family {
+  intent: z.infer<typeof prepared>
+  rpc: number | null
+  block: Header | null
+  final: number | null
+  paid: bigint | null
+}
+// Independently reconstruct the ledger from lifecycle evidence and inclusion-block prices.
+async function auditLedger(
+  file: string,
+  trace: Header[],
+  plan: Study,
+  model: ReturnType<typeof coreModel>,
+) {
+  const blocks = new Map(trace.map((h) => [h.blockHash, h]))
+  const families: Family[] = [],
+    positions = new Map<string, Family>(),
+    seen = new Set<string>()
+  let open: Family | null = null,
+    finalizedWei = 0n,
+    provisionalWei = 0n,
+    reservedWei = 0n
+  const cap = BigInt(plan.resources.maxFeePerGasWei),
+    blobCap = BigInt(plan.resources.maxFeePerBlobGasWei)
+  const stream = createReadStream(file)
+  const unzip = createGunzip()
+  stream.on('error', (err) => unzip.destroy(err)).pipe(unzip)
+  const lines = createInterface({ input: unzip, crlfDelay: Infinity })
+  try {
+    for await (const line of lines) {
+      const row: unknown = JSON.parse(line),
+        { kind } = z.object({ kind: key }).parse(row)
+      if (kind === 'PREPARED') {
+        const r = prepared.parse(row)
+        const blobGas =
+          r.transport === 'BLOB' ? BigInt(plan.fees.gasPerBlob) : 0n
+        check(
+          !open &&
+            r.nonce === families.length &&
+            r.upperWei === r.gasLimit * cap + blobGas * blobCap,
+          'INTENT_MISMATCH',
+        )
+        open = { intent: r, rpc: null, block: null, final: null, paid: null }
+        families.push(open)
+        reservedWei += r.upperWei
+        check(
+          reservedWei + finalizedWei <= BigInt(plan.resources.totalBudgetWei),
+          'BUDGET_MISMATCH',
+        )
+        for (const id of r.eventIds) {
+          check(!positions.has(id), 'DOUBLE_RESERVATION')
+          positions.set(id, open)
+        }
+      } else if (kind === 'RPC_ACCEPTED') {
+        const r = accepted.parse(row)
+        check(
+          open &&
+            open.intent.nonce === r.nonce &&
+            open.intent.batchHash === r.batchHash &&
+            open.rpc === null &&
+            r.at === open.intent.at + model.rpcAcceptanceDelayMs,
+          'RPC_MISMATCH',
+        )
+        open.rpc = r.at
+      } else if (kind === 'INCLUDED') {
+        const r = included.parse(row),
+          h = blocks.get(r.blockHash)
+        check(
+          h &&
+            open &&
+            open.intent.nonce === r.nonce &&
+            open.rpc !== null &&
+            h.observedAtMs === r.at &&
+            open.rpc < Number(h.number) * plan.fees.slotMs,
+          'INCLUSION_MISMATCH',
+        )
+        const i = open.intent,
+          base = BigInt(h.baseFeePerGas),
+          price = base + i.tipWei
+        check(
+          base <= cap &&
+            r.gasUsed === i.gasEstimate &&
+            r.gasUsed <= i.gasLimit &&
+            BigInt(h.gasUsed) + i.gasLimit <= BigInt(h.gasLimit),
+          'GAS_MISMATCH',
+        )
+        const blob = i.transport === 'BLOB' ? BigInt(plan.fees.gasPerBlob) : 0n
+        if (blob)
+          check(
+            BigInt(h.blobBaseFeeWei) <= blobCap &&
+              BigInt(h.blobGasUsed) + blob <= BigInt(plan.fees.maxBlobs) * blob,
+            'BLOB_CAPACITY_MISMATCH',
+          )
+        const actual =
+          r.gasUsed * (price > cap ? cap : price) +
+          blob * BigInt(h.blobBaseFeeWei)
+        check(
+          actual === r.actualWei && actual <= i.upperWei,
+          'INCLUSION_COST_MISMATCH',
+        )
+        open.block = h
+        open.paid = actual
+        provisionalWei += actual
+        open = null
+      } else if (kind === 'FINALIZED') {
+        const r = finality.parse(row),
+          f = families[r.nonce],
+          h = blocks.get(r.finalityAnchor)
+        check(
+          h &&
+            h.observedAtMs === r.at &&
+            f?.block &&
+            f.paid === r.actualWei &&
+            f.final === null &&
+            Number(f.block.number) === r.includedBlock &&
+            Number(h.number) === r.includedBlock + model.finalityLagBlocks,
+          'FINALITY_MISMATCH',
+        )
+        f.final = r.at
+        provisionalWei -= r.actualWei
+        finalizedWei += r.actualWei
+        reservedWei -= f.intent.upperWei
+      } else if (kind === 'EVENT') {
+        const e = event.parse(row),
+          f = positions.get(e.id)
+        check(
+          !seen.has(e.id) &&
+            e.rpc === (f?.rpc ?? null) &&
+            e.included === (f?.block?.observedAtMs ?? null) &&
+            e.finalized === (f?.final ?? null) &&
+            e.finalized === e.consumerApplied &&
+            e.finalized === e.verifiedAvailable,
+          'EVENT_LIFECYCLE_MISMATCH',
+        )
+        seen.add(e.id)
+      }
+    }
+  } finally {
+    lines.close()
+    stream.destroy()
+    unzip.destroy()
+  }
+  for (const id of positions.keys()) check(seen.has(id), 'MISSING_EVENT')
+  return {
+    offered: seen.size,
+    transactions: families.length,
+    finalizedWei,
+    provisionalWei,
+    upperReservedWei: reservedWei,
+  }
+}
+// A replay with this exact runtime validates every input, decision and censored row.
+// Restrict all user-supplied paths to fixed filenames or names from the regenerated result.
+export async function verifyCore(dir: string) {
+  const source = await readFile(join(dir, 'manifest.json'))
+  const m = envelope.parse(JSON.parse(source.toString()))
+  const work = await mkdtemp(join(tmpdir(), 'blobbus-core-verify-'))
+  try {
+    const target = join(work, 'run')
+    const replay = await runCore([
+      m.scenario,
+      String(m.seed),
+      m.content,
+      m.fee,
+      m.presets.length === 1 ? m.presets[0]! : 'paired',
+      target,
+    ])
+    check(
+      digest(source) === (await shaFile(join(target, 'manifest.json'))),
+      'MANIFEST_REPLAY_MISMATCH',
+    )
+    check(
+      replay.resultSha256 === (await shaFile(join(dir, 'result.json'))),
+      'RESULT_REPLAY_MISMATCH',
+    )
+    const plan = study(),
+      trace = plan.trace(m.fee),
+      model = coreModel()
+    const actual = JSON.parse(
+      await readFile(join(target, 'result.json'), 'utf8'),
+    ) as { files: { file: string; sha256: string }[] }
+    for (const f of actual.files)
+      check(
+        (await shaFile(join(dir, f.file))) === f.sha256,
+        'JOURNAL_REPLAY_MISMATCH ' + f.file,
+      )
+    for (const r of replay.results) {
+      const a = await auditLedger(
+        join(dir, r.preset + '.jsonl.gz'),
+        trace,
+        plan,
+        model,
+      )
+      check(
+        a.offered === replay.offered &&
+          a.finalizedWei === r.finalizedWei &&
+          a.provisionalWei === r.provisionalWei &&
+          a.upperReservedWei === r.upperReservedWei,
+        'LEDGER_TOTAL_MISMATCH',
+      )
+    }
+    return {
+      source: model.series,
+      verified: true,
+      resultSha256: replay.resultSha256,
+      offered: replay.offered,
+      presets: replay.results.length,
+    }
+  } finally {
+    await rm(work, { recursive: true, force: true })
+  }
+}

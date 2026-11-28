@@ -44,6 +44,22 @@ interface Design {
   presets: Preset[]
   feeProfiles: string[]
   faultFeeProfile: string
+  timelineMs: { warmup: number; steady: number; drain: number }
+  resources: {
+    queueCap: number
+    producerCap: number
+    producerUrgentRateBytesPerS: number
+    producerUrgentBurstBytes: number
+    globalUrgentRateBytesPerS: number
+    globalUrgentBurstBytes: number
+    totalBudgetWei: string
+    startingBalanceWei: string
+    maxFeePerGasWei: string
+    maxFeePerBlobGasWei: string
+    deadlineMs: number[]
+    guardMs: number
+    normalReservePercent: number
+  }
   analysis: { censorAtMs: number }
   tuningBudget: {
     maxConfigurationsPerPreset: number
@@ -149,6 +165,15 @@ export function study() {
   }
   return {
     version: design.version,
+    timeline: design.timelineMs,
+    resources: design.resources,
+    censorAtMs: design.analysis.censorAtMs,
+    fees,
+    trace(profile: string) {
+      const spec = fees.profiles.find((p) => p.id === profile)
+      if (!spec) throw Error('UNKNOWN_FEE_PROFILE')
+      return feeTrace(fees, spec, design.analysis.censorAtMs)
+    },
     core: workloads.core,
     offeredScenario,
     availability,

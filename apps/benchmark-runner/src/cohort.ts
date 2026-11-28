@@ -48,6 +48,7 @@ export async function* cohort(
   horizonMs = 1920000,
   options: {
     scenarioId?: string
+    onVerifiedOffer?: (event: VerifiedRecord, atMs: number) => void
     onVerifiedPreload?: (event: VerifiedRecord) => void
     boundary?: BoundaryScenario
     adversarial?: AdversarialScenario
@@ -219,6 +220,7 @@ export async function* cohort(
     }
     tips.set(grant.streamId, { sequence: fields.sequence, id })
     if (!faults) {
+      options.onVerifiedOffer?.(checked.event, point.offeredAtMs)
       yield track(record)
       continue
     }

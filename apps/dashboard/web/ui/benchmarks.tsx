@@ -189,7 +189,20 @@ export function BenchmarkResult({ id }: { id: string }) {
               <tr key={p.preset}>
                 <th scope="row">{policy[p.preset]}</th>
                 <td data-label="Финализировано / предложено">
-                  {whole(p[phase].uniqueFinalized)} / {whole(p[phase].offered)}
+                  {p[phase].offered ? (
+                    <span className="bench-coverage">
+                      {whole(p[phase].uniqueFinalized)} /{' '}
+                      {whole(p[phase].offered)}
+                      <meter
+                        aria-hidden="true"
+                        min={0}
+                        max={p[phase].offered}
+                        value={p[phase].uniqueFinalized}
+                      />
+                    </span>
+                  ) : (
+                    'Нет предложенных событий'
+                  )}
                 </td>
                 <td data-label="Пропущено / наступило сроков">
                   {whole(p[phase].misses)} / {whole(p[phase].due)}

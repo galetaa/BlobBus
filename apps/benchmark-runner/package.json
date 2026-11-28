@@ -7,7 +7,7 @@
     "build": "tsc -b",
     "typecheck": "tsc -b",
     "test:unit": "pnpm run build && node --test test/*.test.mjs",
-    "bench": "tsc -b && node dist/cli.js"
+    "bench": "tsc -b && sh ../../scripts/benchmark.sh"
   },
   "dependencies": {
     "@blobbus/protocol": "workspace:*",

@@ -7,6 +7,7 @@ import {
 import { PolicyServiceFailure, type PublisherPolicyClient } from '@blobbus/sdk/publisher-policy'
 import { dashboardNotifications } from './notifications.js'
 import {
+  deliveryReplayRequest,
   dlqFilters,
   evidenceFilters,
   eventSearchFilters,
@@ -829,6 +830,40 @@ export function dashboardServer(
     if (!reader) throw new AuthError(503, 'READER_CONTROL_UNAVAILABLE')
     return { session, reader }
   }
+  api.post(
+    '/bff/v1/subscriptions/:subscription/dlq/:delivery/replays',
+    async (r, reply) => {
+      const access = await recoveryActor(r, true)
+      const { subscription, delivery } = z
+        .strictObject({ subscription: z.uuid(), delivery: z.uuid() })
+        .parse(r.params)
+      const operation = await access.reader.replayDelivery(
+        access.session,
+        subscription,
+        delivery,
+        z.uuid().parse(header(r, 'idempotency-key')),
+        deliveryReplayRequest.parse(r.body),
+      )
+      const statusUrl = '/bff/v1/delivery-operations/' + operation.operationId
+      return reply
+        .header('Location', statusUrl)
+        .header('Cache-Control', 'no-store')
+        .code(operation.finishedAt ? 200 : 202)
+        .send({ ...operation, statusUrl })
+    },
+  )
+  api.get('/bff/v1/delivery-operations/:id', async (r, reply) => {
+    const access = await recoveryActor(r, false)
+    const operation = await access.reader.deliveryOperation(
+      access.session,
+      attemptId(r),
+    )
+    reply.header('Cache-Control', 'no-store')
+    return {
+      ...operation,
+      statusUrl: '/bff/v1/delivery-operations/' + operation.operationId,
+    }
+  })
   api.post('/bff/v1/publications/:id/retrieval-retries', async (r, reply) => {
     const access = await recoveryActor(r, true)
     const op = await access.reader.retryRetrieval(

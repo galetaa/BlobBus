@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { DeliveryReplay } from './delivery-replay'
+import type { Session } from './api'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import { z } from 'zod'
 import { dlqPage } from '@blobbus/config/reader-view'
@@ -14,10 +16,16 @@ const explanations = {
 
 export function DeliveryFailures({
   subscription,
+  session,
 }: {
+  session: Session
   subscription: string | undefined
 }) {
   const router = useRouter()
+  const [selected, setSelected] =
+    useState<z.infer<typeof dlqPage>['items'][number]>()
+  const [commandOpen, setCommandOpen] = useState(false)
+  const operate = ['owner', 'operator'].includes(session.role)
   const state = useEventPage(subscription ?? '', 'dlq', dlqPage)
   const started = useRef(false)
   const valid = z.uuid().safeParse(subscription).success
@@ -60,6 +68,18 @@ export function DeliveryFailures({
         <button type="submit">Открыть подписку</button>
       </form>
       {subscription && !valid && <p role="alert">Введите UUID подписки.</p>}
+      {valid && operate && (
+        <DeliveryReplay
+          subscription={subscription!}
+          session={session}
+          selected={selected}
+          clear={() => setSelected(undefined)}
+          busyChanged={setCommandOpen}
+          refresh={() => {
+            void state.load(0, true)
+          }}
+        />
+      )}
       {valid && (
         <section className="panel form">
           <h2>Доставки после десяти неудачных попыток</h2>
@@ -134,6 +154,14 @@ export function DeliveryFailures({
                   </dd>
                 </div>
               </dl>
+              {operate && (
+                <button
+                  disabled={commandOpen || !!selected}
+                  onClick={() => setSelected(item)}
+                >
+                  Повторить доставку
+                </button>
+              )}
             </article>
           ))}
         </section>

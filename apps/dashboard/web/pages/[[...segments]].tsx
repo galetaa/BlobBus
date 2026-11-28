@@ -282,6 +282,7 @@ function Workspace({
           ) : deliveryPage ? (
             readDeliveries ? (
               <DeliveryFailures
+                session={s}
                 key={s.userId + s.authRevision + (id ?? '')}
                 subscription={id}
               />

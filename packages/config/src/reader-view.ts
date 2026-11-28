@@ -171,24 +171,25 @@ export const dlqFilters = eventSearchFilters.pick({
   sequenceFrom: true,
   sequenceTo: true,
 })
-export const dlqPage = evidencePage(
-  z.strictObject({
-    deliveryId: z.uuid(),
-    subscriptionId: z.uuid(),
-    eventId: hash,
-    laneId: hash,
-    sequence: uint64,
-    replayGeneration: z.number().int().nonnegative(),
-    totalAttempts: uint64,
-    openedAt: z.iso.datetime(),
-    reasonCode: z.enum([
-      'TRANSIENT_HANDLER_ERROR',
-      'LOCAL_STORAGE_ERROR',
-      'VALIDATION_FAILED',
-      'LEASE_EXPIRED',
-    ]),
-  }),
-)
+export const deliveryFailure = z.strictObject({
+  deliveryId: z.uuid(),
+  subscriptionId: z.uuid(),
+  appId: hash,
+  chainId: decimal.max(78),
+  eventId: hash,
+  laneId: hash,
+  sequence: uint64,
+  replayGeneration: z.number().int().nonnegative(),
+  totalAttempts: uint64,
+  openedAt: z.iso.datetime(),
+  reasonCode: z.enum([
+    'TRANSIENT_HANDLER_ERROR',
+    'LOCAL_STORAGE_ERROR',
+    'VALIDATION_FAILED',
+    'LEASE_EXPIRED',
+  ]),
+})
+export const dlqPage = evidencePage(deliveryFailure)
 export const eventSearchPage = evidencePage(eventSummary)
 export const signaturePage = evidencePage(signatureEvidence)
 export const occurrencePage = evidencePage(occurrence)
@@ -547,3 +548,42 @@ export const retrievalRetryOperation = z.strictObject({
     .optional(),
   requestId: readerEvent.shape.requestId,
 })
+
+export const deliveryReplayRequest = z.strictObject({
+  reason: z.string().refine((v) => v.trim().length > 0 && [...v].length <= 500),
+})
+export const deliveryReplayOperation = z
+  .strictObject({
+    operationId: z.uuid(),
+    action: z.literal('REPLAY_DELIVERY'),
+    actorId: z.uuid(),
+    appId: hash,
+    subscriptionId: z.uuid(),
+    deliveryId: z.uuid(),
+    eventId: hash,
+    laneId: hash,
+    sequence: uint64,
+    previousGeneration: z.number().int().nonnegative(),
+    reason: deliveryReplayRequest.shape.reason,
+    submittedAt: z.iso.datetime(),
+    expiresAt: z.iso.datetime(),
+    requestId: readerEvent.shape.requestId,
+    statusUrl: z.string().max(200),
+    status: z.enum(['PENDING', 'SUCCEEDED', 'FAILED']),
+    finishedAt: z.iso.datetime().optional(),
+    result: z
+      .strictObject({ replayGeneration: z.number().int().positive() })
+      .optional(),
+    error: z
+      .enum(['REPLAY_EXPIRED', 'REPLAY_BLOCKED', 'READER_HALTED'])
+      .optional(),
+  })
+  .refine((op) =>
+    op.status === 'PENDING'
+      ? !op.finishedAt && !op.error && !op.result
+      : !!op.finishedAt &&
+        (op.status === 'SUCCEEDED'
+          ? !op.error &&
+            op.result?.replayGeneration === op.previousGeneration + 1
+          : !!op.error && !op.result),
+  )

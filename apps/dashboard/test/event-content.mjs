@@ -482,8 +482,19 @@ test('explicit evidence read, binary download, signed identity and intersected g
       JSON.stringify(pagination, null, 2) + '\n',
     )
   await checkLane({
-    db, admin, ctx, keyId, upstream, bearer: formatApiKey(keyId, secret),
-    view, owner: page, base, known, retain, evidence,
+    t,
+    db,
+    admin,
+    ctx,
+    keyId,
+    upstream,
+    bearer: formatApiKey(keyId, secret),
+    view,
+    owner: page,
+    base,
+    known,
+    retain,
+    evidence,
   })
   await checkLaneCatalogue({
     db, admin, ctx, keyId, upstream, bearer: formatApiKey(keyId, secret), view, owner: page, base, evidence,

@@ -1,0 +1,24 @@
+{
+  "source": "ISOLATED_POSTGRESQL_RESTORE",
+  "outcomes": [
+    {
+      "state": "PENDING",
+      "count": 2
+    },
+    {
+      "state": "READER_HALTED",
+      "count": 1
+    },
+    {
+      "state": "REPLAY_BLOCKED",
+      "count": 1
+    },
+    {
+      "state": "REPLAY_EXPIRED",
+      "count": 1
+    }
+  ],
+  "logicalSha256": "27fd5a45ce59ff638e91ded89153ae20f1e2889f894a0037adcf72bc289b5a56",
+  "restoreAndVerifyMs": 848,
+  "state": "PASSED"
+}

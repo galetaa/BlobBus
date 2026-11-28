@@ -1,3 +1,8 @@
+import {
+  readDeliveryReplay,
+  runDeliveryReplay,
+  submitDeliveryReplay,
+} from './delivery-replays.js'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { Pool } from 'pg'
@@ -36,10 +41,17 @@ export function retrievalControl(
     let timer: ReturnType<typeof setInterval> | undefined
     api.addHook('onReady', async () => {
       timer = setInterval(() => {
-        pending ??= settleRetrievalRetries(db, ctx)
-          .catch(() =>
-            api.log.warn('Reader retrieval deadline check unavailable'),
-          )
+        pending ??= Promise.allSettled([
+          settleRetrievalRetries(db, ctx),
+          (async () => {
+            for (let n = 0; n < 25; n++)
+              if (!(await runDeliveryReplay(db, ctx))) break
+          })(),
+        ])
+          .then((results) => {
+            if (results.some((r) => r.status === 'rejected'))
+              api.log.warn('Reader recovery worker unavailable')
+          })
           .finally(() => {
             pending = undefined
           })
@@ -111,10 +123,46 @@ export function retrievalControl(
         .send(op)
     },
   )
+  api.post(
+    '/v1/control/subscriptions/:subscription/dlq/:delivery/replays',
+    async (r, reply) => {
+      const { subscription, delivery } = z
+        .strictObject({ subscription: id.shape.id, delivery: id.shape.id })
+        .parse(r.params)
+      empty.parse(r.query)
+      const key = z.uuid().parse(r.headers['idempotency-key']).toLowerCase()
+      const op = await withActor(r, true, (actor) =>
+        submitDeliveryReplay(
+          db,
+          ctx,
+          appId,
+          actor,
+          subscription,
+          delivery,
+          key,
+          r.body,
+          r.id,
+        ),
+      )
+      return reply
+        .code(op.finishedAt ? 200 : 202)
+        .header('Location', op.statusUrl)
+        .send(op)
+    },
+  )
   api.get('/v1/control/operations/:id', async (r) => {
     const { id: operation } = id.parse(r.params)
     empty.parse(r.query)
     return withActor(r, false, async (actor, inspect) => {
+      const replay = await readDeliveryReplay(
+        db,
+        ctx,
+        appId,
+        operation,
+        actor,
+        inspect,
+      )
+      if (replay) return replay
       await settleRetrievalRetries(db, ctx)
       return readRetrievalRetry(db, ctx, appId, operation, actor, inspect)
     })

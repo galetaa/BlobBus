@@ -189,6 +189,79 @@ export async function rejectDelivery(
   })
 }
 
+export async function lockReplayHead(
+  c: PoolClient,
+  ctx: string,
+  sub: string,
+  id: string,
+) {
+  const delivery = await lockDelivery(c, ctx, sub, id)
+  const {
+    rows: [head],
+  } = await c.query(
+    `SELECT d.replay_generation,sc.halted_reason,
+      d.state='DLQ' AND u.last_acked_sequence+1=d.sequence AND u.last_acked_event_id=$2
+      AND EXISTS(SELECT 1 FROM reader.lane_projections p WHERE p.lane_pk=d.lane_pk AND p.finalized_sequence>=d.sequence)
+      AND NOT EXISTS(SELECT 1 FROM reader.projection_work WHERE lane_pk=d.lane_pk)
+      AND NOT EXISTS(SELECT 1 FROM reader.conflict_evidence WHERE lane_pk=d.lane_pk AND sequence<=d.sequence) AS eligible
+      FROM reader.deliveries d JOIN reader.subscription_lane_cursors u USING(subscription_id,lane_pk)
+      JOIN reader.scan_cursors sc ON sc.context_id=d.context_id WHERE d.id=$1 FOR SHARE OF sc`,
+    [id, delivery.previous_event_id],
+  )
+  if (head?.halted_reason) throw new Error('READER_HALTED')
+  if (!head?.eligible) throw new Error('REPLAY_BLOCKED')
+  return {
+    deliveryId: id,
+    eventId: dbHex(delivery.event_id),
+    laneId: dbHex(delivery.lane_id),
+    sequence: String(delivery.sequence),
+    generation: Number(head.replay_generation),
+  }
+}
+
+export async function replayInTransaction(
+  c: PoolClient,
+  ctx: string,
+  sub: string,
+  id: string,
+  actor: string,
+  reason: string,
+  expected?: number,
+  expiresAt?: Date,
+) {
+  const head = await lockReplayHead(c, ctx, sub, id)
+  if (expected !== undefined && expected !== head.generation)
+    throw new Error('REPLAY_BLOCKED')
+  if (
+    expiresAt &&
+    (
+      await c.query('SELECT clock_timestamp()>=$1::timestamptz AS expired', [
+        expiresAt,
+      ])
+    ).rows[0].expired
+  )
+    throw new Error('REPLAY_EXPIRED')
+  const replayGeneration = head.generation + 1
+  await c.query(
+    `UPDATE reader.deliveries SET state='RETRY',replay_generation=$2,attempt_in_generation=0,next_attempt_at=clock_timestamp()
+     WHERE id=$1`,
+    [id, replayGeneration],
+  )
+  const audit = await c.query(
+    `UPDATE reader.dlq_entries SET replayed_at=clock_timestamp(),replay_actor=$3,replay_reason=$4
+     WHERE delivery_id=$1 AND replay_generation=$2 AND replayed_at IS NULL`,
+    [id, head.generation, actor, reason],
+  )
+  if (audit.rowCount !== 1) throw new Error('DLQ_INCONSISTENT')
+  return {
+    deliveryId: id,
+    eventId: head.eventId,
+    laneId: head.laneId,
+    sequence: head.sequence,
+    replayGeneration,
+  }
+}
+
 export async function replayDelivery(
   db: Pool,
   ctx: string,
@@ -201,31 +274,7 @@ export async function replayDelivery(
   z.string()
     .refine((v) => [...v].length >= 1 && [...v].length <= 500)
     .parse(reason)
-  return inTransaction(db, async (c) => {
-    const delivery = await lockDelivery(c, ctx, sub, id)
-    const {
-      rows: [row],
-    } = await c.query(
-      `UPDATE reader.deliveries d SET state='RETRY',replay_generation=d.replay_generation+1,attempt_in_generation=0,next_attempt_at=clock_timestamp()
-      FROM reader.subscription_lane_cursors u,reader.lane_projections p,reader.scan_cursors s
-      WHERE d.id=$1 AND d.state='DLQ' AND u.subscription_id=d.subscription_id AND u.lane_pk=d.lane_pk AND p.lane_pk=d.lane_pk
-      AND u.last_acked_sequence+1=d.sequence AND u.last_acked_event_id=$2 AND p.finalized_sequence>=d.sequence
-      AND s.context_id=d.context_id AND s.halted_reason IS NULL AND NOT EXISTS(SELECT 1 FROM reader.projection_work WHERE lane_pk=d.lane_pk)
-      AND NOT EXISTS(SELECT 1 FROM reader.conflict_evidence WHERE lane_pk=d.lane_pk AND sequence<=d.sequence)
-      RETURNING d.replay_generation`,
-      [id, delivery.previous_event_id],
-    )
-    if (!row) throw new Error('REPLAY_BLOCKED')
-    const audit = await c.query(
-      `UPDATE reader.dlq_entries SET replayed_at=clock_timestamp(),replay_actor=$3,replay_reason=$4
-      WHERE delivery_id=$1 AND replay_generation=$2 AND replayed_at IS NULL`,
-      [id, row.replay_generation - 1, actor, reason],
-    )
-    if (audit.rowCount !== 1) throw new Error('DLQ_INCONSISTENT')
-    return {
-      deliveryId: id,
-      eventId: dbHex(delivery.event_id),
-      replayGeneration: Number(row.replay_generation),
-    }
-  })
+  return inTransaction(db, (c) =>
+    replayInTransaction(c, ctx, sub, id, actor, reason),
+  )
 }

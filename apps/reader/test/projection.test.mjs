@@ -1,3 +1,4 @@
+import { checkReplayWorker } from './replay-worker.mjs'
 import { formatApiKey } from '@blobbus/config/api-key'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -434,6 +435,8 @@ test('Late 3/1/2 positions, competing occurrences, finality, orphan and alternat
       assert.deepEqual(
         Object.keys(first.items[0]).sort(),
         [
+          'appId',
+          'chainId',
           'deliveryId',
           'eventId',
           'laneId',
@@ -475,15 +478,15 @@ test('Late 3/1/2 positions, competing occurrences, finality, orphan and alternat
           .code,
         'UNSUPPORTED_FILTER',
       )
-      for (const d of claimed)
-        await replayDelivery(
-          db,
-          x.id,
-          sub,
-          d.deliveryId,
-          principal,
-          'Handler repaired',
-        )
+      await checkReplayWorker({
+        db,
+        owner,
+        ctx: x.id,
+        appId,
+        sub,
+        principal,
+        claimed,
+      })
       assert.equal((await read()).json().totalMatched, '0')
       const second = (await read(sub, cursor)).json()
       assert.equal(second.snapshot.id, first.snapshot.id)

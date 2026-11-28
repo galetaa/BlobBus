@@ -1,9 +1,12 @@
+import { qualifyDeliveryReplay } from './delivery-replay.mjs'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { claimHeads } from '../../reader/dist/delivery-claims.js'
-import { rejectDelivery } from '../../reader/dist/delivery-outcomes.js'
+import { expireLeases, rejectDelivery } from '../../reader/dist/delivery-outcomes.js'
 import { Buffer } from 'node:buffer'
-import { writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { ConsumerStore, migrateConsumer, openConsumer } from '../../demo-consumer/dist/index.js'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { recordPosition } from '@blobbus/db/positions'
 import { inTransaction } from '@blobbus/db/transaction'
@@ -21,7 +24,7 @@ import {
 const hex = (s) => Buffer.from(s.slice(2), 'hex')
 
 export async function checkLane({
-  db,
+  t, db,
   admin,
   ctx,
   keyId,
@@ -234,11 +237,24 @@ export async function checkLane({
   await owner.getByRole('button', { name: 'Открыть подписку' }).click()
   await owner.waitForURL(base + '/deliveries/' + dlqSub)
   await owner.getByText('По выбранным условиям доставок в DLQ нет.').waitFor()
+  const temp = await mkdtemp(join(tmpdir(),'bb-dlq-consumer-'))
+  t.after(()=>rm(temp,{recursive:true,force:true}))
+  const sqlite=join(temp,'consumer.sqlite')
+  migrateConsumer(sqlite)
   let failed
   for (let attempt = 1; attempt <= 10; attempt++) {
     const [delivery] = await claimHeads(db, ctx, dlqSub, randomUUID(), 1)
     assert.equal(delivery.eventId, known.id)
     assert.equal(delivery.attemptNumber, attempt)
+    if (attempt===1) {
+      const local=new ConsumerStore(openConsumer(sqlite),dlqSub,manifest)
+      try {assert.equal(await local.apply(delivery),'APPLIED')} finally {local.db.close()}
+      // Simulate a lost ACK by letting the original lease expire after the local commit.
+      await admin.query("UPDATE reader.delivery_leases SET issued_at=issued_at-interval '1 minute',expires_at=expires_at-interval '1 minute' WHERE delivery_id=$1",[delivery.deliveryId])
+      await inTransaction(db,c=>expireLeases(c,dlqSub,1))
+      await admin.query("UPDATE reader.deliveries SET next_attempt_at=clock_timestamp() WHERE id=$1",[delivery.deliveryId])
+      continue
+    }
     failed = await rejectDelivery(db, ctx, dlqSub, delivery.deliveryId, {
       leaseToken: delivery.leaseToken,
       reasonCode: 'LOCAL_STORAGE_ERROR',
@@ -286,6 +302,35 @@ export async function checkLane({
   await owner
     .getByRole('heading', { name: 'Ошибка локального хранилища' })
     .waitFor({ state: 'hidden' })
+  await admin.query(
+    "INSERT INTO control.delivery_grants VALUES($1,$2,$3,'deliveries:read')",
+    [keyId, hex(manifest.appId), dlqSub],
+  )
+  await owner.getByRole('button', { name: 'Обновить список' }).click()
+  await owner
+    .getByRole('heading', { name: 'Ошибка локального хранилища' })
+    .waitFor()
+  const replayItem = (
+    await (
+      await owner.request.get(base + '/bff/v1/subscriptions/' + dlqSub + '/dlq')
+    ).json()
+  ).items[0]
+  await qualifyDeliveryReplay({
+    owner,
+    view,
+    db,
+    base,
+    ctx,
+    subscription: dlqSub,
+    item: replayItem,
+    evidence,
+    sqlite,
+    manifest,
+  })
+  await admin.query(
+    'DELETE FROM control.delivery_grants WHERE principal_id=$1 AND subscription_id=$2',
+    [keyId, dlqSub],
+  )
   await view.goto(base + '/events/' + known.id)
   await view
     .getByRole('link', { name: 'Непрерывные позиции и конфликты lane' })

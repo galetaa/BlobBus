@@ -703,6 +703,13 @@ test(
         publication.eventId,
         draft.jobId,
       )
+      if (process.env.BB_TEST_LOCAL_DLQ_REPLAY === '1') {
+        const {verifyPrivateDeliveryReplay}=await import('./dlq-qualification.mjs')
+        publication.deliveryReplay=await verifyPrivateDeliveryReplay({
+          state,base,profile,appId:application.appId,context:after.readerContextId,ownerId:bootstrap.ownerId,
+          readerOrigin:after.readerOrigin,origin,cookie,csrf:session.csrfToken,eventId:publication.eventId,readerDb,
+        })
+      }
       if (moneyCheck) {
         assert.ok(
           publication.runtime,

@@ -49,6 +49,7 @@ const versions = {
     'reader/017_retrieval_retries.sql',
     'reader/018_quarantine.sql',
     'reader/019_dlq_snapshots.sql',
+    'reader/020_delivery_replays.sql',
   ],
   control: [
     'common/001_types.sql',

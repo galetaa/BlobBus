@@ -34,7 +34,7 @@ pnpm config:validate -- --profile local-demo --json
 
 Команда `pnpm test:property` запускает те же шесть коротких серий, что и CI. Они проверяют идентичность и кодирование BB-1, входные DTO, применение событий в SQLite, долю каждого producer и решения по наблюдаемым комиссиям. Команда печатает каталог отчётов с seed и хешами результатов. [Команды полных прогонов и результаты](infra/evidence/qa-properties/README.md)
 
-Полный такт планировщика на 100 000 подписанных событиях и HTTP-приём через Fastify измеряются отдельно. В отчётах указаны длительность, профиль хоста и достигнутые значения для T-NFR-001/002. [Планировщик](infra/evidence/scheduler-full-tick/README.md) · [HTTP-приём](infra/evidence/admission-performance.md)
+На эталонном стенде команда `pnpm test:nfr` измеряет HTTP-приём через Fastify и полный такт планировщика на 100 000 подписанных событиях в двух отдельных кластерах PostgreSQL. Для одного профиля выберите `pnpm test:nfr admission` или `pnpm test:nfr scheduler`. В отчётах указаны длительность, профиль хоста и достигнутые значения для T-NFR-001/002. [Планировщик](infra/evidence/scheduler-full-tick/README.md) · [HTTP-приём](infra/evidence/admission-performance.md)
 
 Для коммита `78ee25a` доступны [архив кандидата, SHA-256 и проверка на приватной Electra](infra/evidence/release-electra-78ee25a/README.md).
 

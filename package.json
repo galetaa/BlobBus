@@ -13,6 +13,7 @@
     "course:check": "python3 -B scripts/course/check.py",
     "docs:check": "python3 -B scripts/spec/build.py --check",
     "lint": "eslint packages apps scripts",
+    "test:nfr": "bash scripts/test/nfr.sh",
     "test:property": "bash scripts/test/properties.sh",
     "test:unit": "pnpm -r --if-present run test:unit",
     "test:contracts": "pnpm --filter @blobbus/contracts run test:contracts",

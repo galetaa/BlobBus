@@ -42,7 +42,10 @@ def build(dest, commit, config, offline):
         pnpm = run(checkout, env, ["pnpm", "--version"], capture=True).decode().strip()
         require(node == (checkout / ".node-version").read_text().strip() == package["engines"]["node"]
                 and package["packageManager"] == "pnpm@" + pnpm, "toolchain pin mismatch")
-        install = ["pnpm", "install", "--frozen-lockfile"] + (["--offline"] if offline else [])
+        # pnpm chooses a different default store on a tmpfs checkout. Reuse the
+        # caller's content-addressed store while retaining frozen integrity checks.
+        store = Path(run(ROOT, env, ["pnpm", "store", "path"], capture=True).decode().strip())
+        install = ["pnpm", "install", "--frozen-lockfile", "--store-dir", str(store.parent)] + (["--offline"] if offline else [])
         for folder in [checkout, checkout / "infra/m0"]:
             run(folder, env, install)
         run(checkout, env, ["pnpm", "build"])

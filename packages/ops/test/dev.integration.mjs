@@ -454,13 +454,18 @@ test(
       if (consume && process.env.BB_TEST_LOCAL_STALE_BACKUP !== '1') {
         const { bindTestSender, policyQualification, startWithObserver } =
           await import('./policy-qualification.mjs')
-        const accountId = await bindTestSender(
+        await bindTestSender(
           state,
           before.publisherContextId,
           profile.publisherSender,
         )
         startObserved = () =>
-          startWithObserver(state, accountId, () => start(true))
+          startWithObserver(
+            state,
+            before.publisherContextId,
+            publication.eventId,
+            () => start(true),
+          )
         moneyCheck = policyQualification(
           origin,
           cookie,
@@ -597,18 +602,14 @@ test(
             ),
           )
           assert.ok(
-            evidence.observations.some(
-              (row) => row.outcome === 'AVAILABLE',
-            ),
+            evidence.observations.some((row) => row.outcome === 'AVAILABLE'),
           )
           if (occurrence.transport === 'BLOB') {
             const commitment = Buffer.from(
               evidence.verifiedKzg.commitment.slice(2),
               'hex',
             )
-            const versioned = createHash('sha256')
-              .update(commitment)
-              .digest()
+            const versioned = createHash('sha256').update(commitment).digest()
             versioned[0] = 1
             assert.equal(
               '0x' + versioned.toString('hex'),
@@ -704,10 +705,22 @@ test(
         draft.jobId,
       )
       if (process.env.BB_TEST_LOCAL_DLQ_REPLAY === '1') {
-        const {verifyPrivateDeliveryReplay}=await import('./dlq-qualification.mjs')
-        publication.deliveryReplay=await verifyPrivateDeliveryReplay({
-          state,base,profile,appId:application.appId,context:after.readerContextId,ownerId:bootstrap.ownerId,
-          readerOrigin:after.readerOrigin,origin,cookie,csrf:session.csrfToken,eventId:publication.eventId,readerDb,
+        const { verifyPrivateDeliveryReplay } = await import(
+          './dlq-qualification.mjs'
+        )
+        publication.deliveryReplay = await verifyPrivateDeliveryReplay({
+          state,
+          base,
+          profile,
+          appId: application.appId,
+          context: after.readerContextId,
+          ownerId: bootstrap.ownerId,
+          readerOrigin: after.readerOrigin,
+          origin,
+          cookie,
+          csrf: session.csrfToken,
+          eventId: publication.eventId,
+          readerDb,
         })
       }
       if (moneyCheck) {

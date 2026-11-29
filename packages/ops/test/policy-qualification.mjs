@@ -5,10 +5,7 @@ import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import pg from 'pg'
 import { readDispatchFees } from '@blobbus/config/dispatch-fees'
-import {
-  claimSender,
-  provisionSender,
-} from '../../../apps/publisher/dist/sender-account.js'
+import { provisionSender } from '../../../apps/publisher/dist/sender-account.js'
 
 export async function bindTestSender(state, context, sender) {
   const owner = new pg.Pool({
@@ -32,30 +29,32 @@ export async function bindTestSender(state, context, sender) {
   }
 }
 
-// Hold the disposable payer's lease while the gateway starts. This lets the
-// test observe the SUBMITTED interval even when the dashboard starts slowly.
-export async function startWithObserver(state, accountId, start) {
-  const db = new pg.Pool({
+// Gate only the reservation of the already admitted fixture. The sender must
+// acquire its real lease and reconcile its nonce before the gateway is ready.
+export async function startWithObserver(state, context, eventId, start) {
+  const db = new pg.Client({
     connectionString: await readFile(
       join(state.credentials, 'publisher.url'),
       'utf8',
     ),
   })
-  const worker = randomUUID()
+  await db.connect()
   try {
-    const lease = await claimSender(db, accountId, worker, 120000)
-    assert.ok(lease)
-    try {
-      return await start()
-    } finally {
-      const released = await db.query(
-        'UPDATE publisher.signer_accounts SET lease_owner=NULL,lease_until=NULL WHERE id=$1 AND lease_owner=$2 AND fencing_token=$3 AND lease_until>clock_timestamp()',
-        [accountId, worker, lease.token],
-      )
-      assert.equal(released.rowCount, 1)
-    }
+    await db.query('BEGIN')
+    const locked = await db.query(
+      `SELECT 1 FROM publisher.queue_items
+       WHERE context_id=$1 AND event_id=decode($2,'hex') AND state='QUEUED' FOR UPDATE`,
+      [context, eventId.slice(2)],
+    )
+    assert.equal(locked.rowCount, 1)
+    return await start()
   } finally {
-    await db.end()
+    // Closing the dedicated session also releases the lock if rollback fails.
+    try {
+      await db.query('ROLLBACK')
+    } finally {
+      await db.end()
+    }
   }
 }
 

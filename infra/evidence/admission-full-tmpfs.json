@@ -1,0 +1,128 @@
+{
+  "test": "T-NFR-001",
+  "profile": "FULL_DIAGNOSTIC",
+  "hostLoadAverage": {
+    "beforeWarmup": [
+      2.36,
+      2.9,
+      2.89
+    ],
+    "afterMeasurement": [
+      2.79,
+      2.69,
+      2.73
+    ]
+  },
+  "startedAt": "2026-11-29T01:29:09.009Z",
+  "status": "DIAGNOSTIC",
+  "achievedTargets": true,
+  "commit": "c0d3cbdcf71c2435542382f740c1a43fe128a72f",
+  "trackedChanges": false,
+  "host": {
+    "cpuQuota": "400000 100000",
+    "cpuModel": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "swapMaxBytes": "0",
+    "memoryMaxBytes": "8589934592",
+    "cpuAffinity": "0-3",
+    "logicalCpus": "4",
+    "fsType": "tmpfs",
+    "disk": "tmpfs",
+    "rotational": null,
+    "node": "v22.21.1"
+  },
+  "referenceSize": false,
+  "settings": {
+    "fsync": "on",
+    "full_page_writes": "on",
+    "server_version": "17.12 (Debian 17.12-0+deb13u1)",
+    "synchronous_commit": "on",
+    "wal_level": "replica"
+  },
+  "producers": 20,
+  "concurrentRequests": 32,
+  "payloadBytes": 1024,
+  "periodMs": 312.5,
+  "warmupSeconds": 60,
+  "measurementSeconds": 600,
+  "measurementStartedAt": "2026-11-29T01:30:09.028Z",
+  "manifestDigest": "2c01e6f56823f0a8a1ae3274e708562f511b2d905cbce3960f420d40ecfc9476",
+  "warmup": {
+    "scheduled": 6144,
+    "offered": 6144,
+    "unissued": 0,
+    "accepted": 6144,
+    "outcomes": {
+      "202/ACCEPTED": 6144
+    },
+    "elapsedMs": 60002.647446999996,
+    "peakInFlight": 13,
+    "clientDelayP95Ms": 0.4030179999972461,
+    "maxClientBacklog": 1,
+    "acceptedInWindow": 6143,
+    "acceptedPerSecond": 102.38333333333334,
+    "sampledWaits": {
+      "CPU_OR_RUNNABLE": 33,
+      "Lock/transactionid": 3,
+      "Lock/tuple": 2,
+      "IO/DataFileExtend": 1
+    },
+    "cpuUsec": 69564607,
+    "ioBefore": {
+      "wal_bytes": "8507448",
+      "reads": "1005",
+      "writes": "1023",
+      "fsyncs": "0"
+    },
+    "ioAfter": {
+      "wal_bytes": "47911102",
+      "reads": "1450",
+      "writes": "1023",
+      "fsyncs": "0"
+    },
+    "maxRss": 479600640,
+    "serverSamples": 6144,
+    "serverP95Ms": 21.35422299988568
+  },
+  "measurement": {
+    "scheduled": 61440,
+    "offered": 61440,
+    "unissued": 0,
+    "accepted": 61440,
+    "outcomes": {
+      "202/ACCEPTED": 61440
+    },
+    "elapsedMs": 600006.080464,
+    "peakInFlight": 8,
+    "clientDelayP95Ms": 0.36577599999145605,
+    "maxClientBacklog": 1,
+    "acceptedInWindow": 61439,
+    "acceptedPerSecond": 102.39833333333333,
+    "sampledWaits": {
+      "CPU_OR_RUNNABLE": 354,
+      "Lock/transactionid": 46,
+      "Lock/tuple": 7,
+      "Client/ClientRead": 9,
+      "IO/WalWrite": 1
+    },
+    "cpuUsec": 689332866,
+    "ioBefore": {
+      "wal_bytes": "47911102",
+      "reads": "1450",
+      "writes": "1023",
+      "fsyncs": "0"
+    },
+    "ioAfter": {
+      "wal_bytes": "497695377",
+      "reads": "26144",
+      "writes": "23322",
+      "fsyncs": "467"
+    },
+    "maxRss": 595968000,
+    "serverSamples": 61440,
+    "serverP95Ms": 18.37983600050211
+  },
+  "storedReceiptCount": 67584,
+  "offeredDigest": "ef0bc3865700b00e43919ed00bf98eec9d858c0a9360c0b3dd2584847341bbf9",
+  "storedDigest": "ef0bc3865700b00e43919ed00bf98eec9d858c0a9360c0b3dd2584847341bbf9",
+  "rawSha256": "d7101a779610a4138360f6bb4701a6ca5decfec5f87db7dc23cacca436e5283f"
+}

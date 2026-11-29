@@ -154,13 +154,14 @@ async function readSelection<P>(
     const h = step.value
     const {
       rows: [next],
-    } = await c.query<RecordRow>(
-      `SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id,
+    } = await c.query<RecordRow>({
+      name: 'bb_queue_successor_v1',
+      text: `SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id,
           (SELECT min(deadline_at) FROM publisher.queue_items d WHERE d.lane_pk=q.lane_pk AND d.sequence>=q.sequence AND d.state='QUEUED') AS effective_deadline
         FROM publisher.queue_items q JOIN publisher.event_contents e USING(context_id,event_id)
         WHERE q.lane_pk=$1 AND q.sequence=$2::numeric+1 AND q.state='QUEUED' AND q.not_before<=$3`,
-      [lanePks.get(h.laneId), h.sequence.toString(), now],
-    )
+      values: [lanePks.get(h.laneId), h.sequence.toString(), now],
+    })
     const successor = next ? { ...h, ...recordHead(next) } : undefined
     if (successor) successors.push(successor)
     step = selection.next(successor)

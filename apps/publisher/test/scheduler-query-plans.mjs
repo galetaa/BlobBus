@@ -26,7 +26,9 @@ export async function schedulerQueryPlans(pool, contextId) {
     async connect() {
       const client = await pool.connect()
       return {
-        async query(sql, args) {
+        async query(statement, values) {
+          const sql = typeof statement === 'string' ? statement : statement.text
+          const args = typeof statement === 'string' ? values : statement.values
           if (/^\s*SELECT\b/i.test(sql)) {
             const { rows } = await client.query(
               'EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON) ' + sql,
@@ -49,7 +51,7 @@ export async function schedulerQueryPlans(pool, contextId) {
             }
             queries.set(sql, summary)
           }
-          return client.query(sql, args)
+          return client.query(statement, values)
         },
         release: (discard) => client.release(discard),
       }

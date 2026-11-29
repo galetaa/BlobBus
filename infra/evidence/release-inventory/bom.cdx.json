@@ -10,7 +10,7 @@
       "properties": [
         {
           "name": "blobbus:lockfile:sha256",
-          "value": "15d16b9210d2ff5df04f1a00098f1f25be21ab327eb90ba26cfca1f328f94a2b"
+          "value": "44aa85c3035c654a37f0970d4c0e2dd3c80f1d3e96c7536355ff26be352d0a63"
         },
         {
           "name": "blobbus:m0-lockfile:sha256",
@@ -4789,6 +4789,26 @@
       ]
     },
     {
+      "bom-ref": "pkg:npm/tiny-secp256k1@2.2.5",
+      "type": "library",
+      "name": "tiny-secp256k1",
+      "version": "2.2.5",
+      "purl": "pkg:npm/tiny-secp256k1@2.2.5",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "49ac9ec01c5da6b67153b552ba019bfcb66c537cce12d6674fb682a9210846d5d13b88e9c52e48c969af184595c4275a3bc492c81d0e1dfd41fd5b42deccf2b6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:npm/tinyglobby@0.2.17",
       "type": "library",
       "name": "tinyglobby",
@@ -4924,6 +4944,26 @@
         {
           "license": {
             "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/uint8array-tools@0.0.7",
+      "type": "library",
+      "name": "uint8array-tools",
+      "version": "0.0.7",
+      "purl": "pkg:npm/uint8array-tools@0.0.7",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bebacd6498aeb0b5a815606acf963928c0a03fd5bd8678d91f36626514fca0d024ab777967939eefa8c0bd5552461e14f06191f743765f5756b6b86fc7a2fc51"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
           }
         }
       ]
@@ -6707,6 +6747,12 @@
       ]
     },
     {
+      "ref": "pkg:npm/tiny-secp256k1@2.2.5",
+      "dependsOn": [
+        "pkg:npm/uint8array-tools@0.0.7"
+      ]
+    },
+    {
       "ref": "pkg:npm/tinyglobby@0.2.17",
       "dependsOn": [
         "pkg:npm/fdir@6.5.0",
@@ -6746,6 +6792,10 @@
     },
     {
       "ref": "pkg:npm/typescript@5.9.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/uint8array-tools@0.0.7",
       "dependsOn": []
     },
     {
@@ -6835,6 +6885,7 @@
       "ref": "workspace:apps/benchmark-runner",
       "dependsOn": [
         "pkg:npm/viem@2.58.8",
+        "pkg:npm/zod@4.1.13",
         "workspace:packages/chain",
         "workspace:packages/config",
         "workspace:packages/protocol",
@@ -6901,6 +6952,7 @@
         "workspace:packages/chain",
         "workspace:packages/config",
         "workspace:packages/db",
+        "workspace:packages/observability",
         "workspace:packages/protocol",
         "workspace:packages/scheduler",
         "workspace:packages/sdk"
@@ -6985,7 +7037,8 @@
     {
       "ref": "workspace:packages/observability",
       "dependsOn": [
-        "pkg:npm/fastify@5.6.2"
+        "pkg:npm/fastify@5.6.2",
+        "workspace:packages/db"
       ]
     },
     {
@@ -6996,12 +7049,14 @@
         "workspace:packages/chain",
         "workspace:packages/config",
         "workspace:packages/db",
-        "workspace:packages/protocol"
+        "workspace:packages/protocol",
+        "workspace:packages/sdk"
       ]
     },
     {
       "ref": "workspace:packages/protocol",
       "dependsOn": [
+        "pkg:npm/tiny-secp256k1@2.2.5",
         "pkg:npm/viem@2.58.8"
       ]
     },

@@ -1,0 +1,68 @@
+{
+  "requirements": [
+    "REQ-BENCH-002",
+    "REQ-SCH-007",
+    "REQ-TEST-003"
+  ],
+  "seed": "bb-fee-prefix-v1",
+  "start": 0,
+  "requested": 10000,
+  "completed": 10000,
+  "totals": {
+    "calldata_immediate_v1": {
+      "cases": 1250,
+      "decisions": 4428,
+      "prepared": 4428
+    },
+    "calldata_batched_v1": {
+      "cases": 1250,
+      "decisions": 71086,
+      "prepared": 524
+    },
+    "blob_full_timeout_v1": {
+      "cases": 1250,
+      "decisions": 69968,
+      "prepared": 517
+    },
+    "bam_like_v1": {
+      "cases": 1250,
+      "decisions": 69430,
+      "prepared": 841
+    },
+    "auto_current_v1": {
+      "cases": 1250,
+      "decisions": 70615,
+      "prepared": 524
+    },
+    "edf_drr_auto_v1": {
+      "cases": 1250,
+      "decisions": 69852,
+      "prepared": 498
+    },
+    "amfs_adapt_v1": {
+      "cases": 1250,
+      "decisions": 70714,
+      "prepared": 531
+    },
+    "blobbus_v1": {
+      "cases": 1250,
+      "decisions": 13129,
+      "prepared": 3620
+    }
+  },
+  "modelSha256": "a948f1cb005083a025a6192d6bd2d6ce9a8d4ee49e054988c871e383d9111f84",
+  "traceSha256": "c618f9d1ffc21e60a35568b2433c563ddc3c737e9d8f6ed8f8d71eb6536ebd81",
+  "timing": {
+    "durationSeconds": null,
+    "startedAt": "2026-11-29T02:08:59.806Z",
+    "finishedAt": "2026-11-29T02:09:16.903Z",
+    "elapsedMs": 17096.903900999998,
+    "cpuMicros": {
+      "user": 12701151,
+      "system": 119310
+    }
+  },
+  "commit": "93cf9aea937d835b7f48c5b031e148f1bebbb0ff",
+  "trackedChanges": false,
+  "node": "v22.21.1"
+}

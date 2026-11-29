@@ -1,7 +1,7 @@
 {
   "format": "CycloneDX 1.6",
   "workspaces": 18,
-  "installedPackages": 251,
+  "installedPackages": 253,
   "pinnedImages": 5,
   "packagesWithoutSeparateNotices": [
     "pkg:npm/%40aws-sdk/credential-provider-http@3.972.88",
@@ -57,7 +57,7 @@
     "@next/swc-win32-x64-msvc@16.4.6"
   ],
   "sha256": {
-    "bom.cdx.json": "ca381ea6a3c3b4077c75162875adbff72ce348e40ba2019de557ff29e493b636",
-    "third-party-notices.txt": "95ef660561c5d84f471e3a2dddb52b997f26d95606cf49f19e799edd47a94237"
+    "bom.cdx.json": "0d91df1314baed7f379d0dfe4d2432e76723301482eeb4093e5fd06a237e022a",
+    "third-party-notices.txt": "f1d5ecedbcfd41e869f0f8440e0b6e012fc901cf2a29d8eac366d1ff9a37255d"
   }
 }

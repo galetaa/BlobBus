@@ -61,3 +61,19 @@ pnpm wire:properties --suite codec --seconds 1800 --output /tmp/bb-codec-30m.jso
 pnpm wire:properties --suite api --seconds 1800 --output /tmp/bb-api-30m.json
 TMPDIR=/tmp pnpm consumer:properties --seconds 1800 --output /tmp/bb-consumer-30m.json
 ```
+
+## Применение только наблюдаемых комиссий
+
+Для REQ-BENCH-002, REQ-SCH-007 и REQ-TEST-003 модель получила два варианта истории комиссий. У них одинаковые наблюдаемые заголовки до заданного момента и разная базовая комиссия позднее. Первый запуск видел только общий префикс. Во втором симулятору был доступен момент поступления будущего заголовка для ведения календаря. Чтение его комиссии, хеша или статистики газа до момента отсечения вызывает ошибку. Проверка сопоставляла всю последовательность событий модели, включая решения о публикации и ожидании, а также средства отправителя и прогресс.
+
+В двух запусках по 10 000 сценариев все 439 222 пары решений совпали. Каждый из восьми presets получил 1250 сценариев. Расписание включало решения за 1 мс до появления заголовка, в момент появления и спустя 1 мс. Измерение использует синтетические fee traces и подписанные входы исследовательского корпуса W1-1. Команда для повтора — `pnpm bench:fee-prefix-properties --seed bb-fee-prefix-v1 --cases 10000 --output /tmp/fee-prefix.json`. Короткие серии всех шести проверок запускаются через `pnpm test:property`. [Первый прогон](fee-prefix-1.json) · [Повтор](fee-prefix-2.json) · [Исполняемый сценарий](../../../apps/benchmark-runner/test/fee-prefix-properties.mjs)
+
+## Восстановление Ethereum-адреса в publisher
+
+Для REQ-PROTO-002 на коммите `8c34b39` проверены 10 000 сгенерированных подписей 16 тестовых EOA и два фиксированных вектора приложения C для event и checkpoint. Обе реализации, viem и WebAssembly в потоке publisher, вернули ожидаемый результат во всех 120 002 сравнениях. В выборке 4974 подписи с v=27 и 5026 с v=28. Проверки включают другую длину подписи, high-s, нулевые компоненты, неверный v, изменённый digest и чужой адрес. Для повтора соберите protocol и выполните команду из корня репозитория. [Отчёт](signature-recovery-wasm.json) · [Тест и ожидаемые результаты](../../../packages/protocol/test/recovery-backends.test.mjs)
+
+```sh
+pnpm --filter @blobbus/protocol run build
+BB_RECOVERY_CASES=10000 BB_RECOVERY_EVIDENCE=/tmp/bb-recovery.json \
+  node --test packages/protocol/test/recovery-backends.test.mjs
+```

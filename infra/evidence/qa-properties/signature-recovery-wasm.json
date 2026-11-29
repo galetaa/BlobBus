@@ -1,0 +1,15 @@
+{
+  "requirement": "REQ-PROTO-002",
+  "unsignedDigestSeed": "bb-recovery-v1",
+  "generatedSignatures": 10000,
+  "tupleComparisons": 120002,
+  "parityCounts": {
+    "1b": 4974,
+    "1c": 5026
+  },
+  "traceSha256": "55be56c15d674127e7c13f676ea27a68deb57e0b96b5cb872b2f73d9e6425e4b",
+  "commit": "8c34b39af1c0593243fa6174179d34684d103fbc",
+  "trackedChanges": false,
+  "node": "v22.21.1",
+  "wasmPackage": "tiny-secp256k1@2.2.5"
+}

@@ -9,7 +9,7 @@ import subprocess
 import tarfile
 from tempfile import NamedTemporaryFile
 
-from heldout_release import checked_json, publish, registry
+from heldout_release import TRAINING, TRAINING_PIN, checked_json, publish, registry
 from paired import require, sha256_file
 
 
@@ -165,9 +165,11 @@ def main():
     parser.add_argument("sha256")
     parser.add_argument("runs", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--training", type=Path)
     args = parser.parse_args()
     reg = checked_json(args.registry, args.sha256)
-    require(reg == registry(), "different frozen registry")
+    require(reg == registry(args.training or TRAINING, reg["trainingIndexSha256"] if args.training else TRAINING_PIN),
+            "different frozen registry")
     cells = [
         pack_cell(reg, args.sha256, ref, args.runs, args.output) for ref in reg["cells"]
     ]

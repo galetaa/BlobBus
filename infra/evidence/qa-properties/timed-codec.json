@@ -1,0 +1,83 @@
+[
+  {
+    "suite": "codec",
+    "seed": "bb-wire-v1",
+    "start": 0,
+    "completed": 29897,
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-PROTO-006",
+      "T-PROTO-009",
+      "T-PROTO-010"
+    ],
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "requested": null,
+    "timing": {
+      "durationSeconds": 300,
+      "startedAt": "2026-11-29T01:09:49.818Z",
+      "finishedAt": "2026-11-29T01:14:49.829Z",
+      "elapsedMs": 300011.68118899997,
+      "cpuMicros": {
+        "user": 68488500,
+        "system": 1267801
+      }
+    },
+    "traceSha256": "c4ff73b05afc4b22e76a320a873ec09e3cec23424cfe61e587501fb04bb80f1a"
+  },
+  {
+    "suite": "codec",
+    "seed": "bb-wire-v1",
+    "start": 29897,
+    "completed": 40452,
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-PROTO-006",
+      "T-PROTO-009",
+      "T-PROTO-010"
+    ],
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "requested": null,
+    "timing": {
+      "durationSeconds": 480,
+      "startedAt": "2026-11-29T01:15:04.701Z",
+      "finishedAt": "2026-11-29T01:23:04.703Z",
+      "elapsedMs": 480001.822714,
+      "cpuMicros": {
+        "user": 94324714,
+        "system": 1551940
+      }
+    },
+    "traceSha256": "fc16d9429a8ceab2562e7e7cc7011787b05d08885e4bf3aec4ab1e07838539bc"
+  },
+  {
+    "suite": "codec",
+    "seed": "bb-wire-v1",
+    "start": 70349,
+    "completed": 84713,
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-PROTO-006",
+      "T-PROTO-009",
+      "T-PROTO-010"
+    ],
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "requested": null,
+    "timing": {
+      "durationSeconds": 1020,
+      "startedAt": "2026-11-29T01:40:29.209Z",
+      "finishedAt": "2026-11-29T01:57:29.211Z",
+      "elapsedMs": 1020001.5849550001,
+      "cpuMicros": {
+        "user": 201034651,
+        "system": 2757543
+      }
+    },
+    "traceSha256": "3d3e1727100d074a3d69702610c5f16415c08bbe865f69224f1b31450db7544b"
+  }
+]

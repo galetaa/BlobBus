@@ -1,0 +1,128 @@
+[
+  {
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-PROTO-012",
+      "T-PROTO-014",
+      "T-REL-008"
+    ],
+    "seeds": [
+      "gpu-consumer-a",
+      "gpu-consumer-b",
+      "gpu-consumer-c",
+      "gpu-consumer-d"
+    ],
+    "start": 0,
+    "stepsPerEpisode": 250,
+    "completedEpisodes": 134,
+    "checkedActions": 33500,
+    "outcomes": {
+      "APPLIED": 8040,
+      "REOPENED": 2626,
+      "BLOCKED_GAP": 2685,
+      "DELIVERY_VALIDATION_FAILED": 5224,
+      "DUPLICATE": 14925
+    },
+    "fixtureSha256": "e18cc96214b97adcb63d13d7c95e6bdca143b7ee3ef72e577586e16b46ad7439",
+    "expectedBusinessSha256": "5ef09ee7a4363198b05051ab3b4e4a16540bcc48132212771939396ef973b73c",
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "episodes": null,
+    "timing": {
+      "durationSeconds": 300,
+      "startedAt": "2026-11-29T01:09:50.661Z",
+      "finishedAt": "2026-11-29T01:14:54.162Z",
+      "elapsedMs": 303500.684369,
+      "cpuMicros": {
+        "user": 68583828,
+        "system": 1576765
+      }
+    },
+    "traceSha256": "2defea6aa82707f3f5a480d40d17a9b96baa581a76cff1d4ad7256be1f7b4594"
+  },
+  {
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-PROTO-012",
+      "T-PROTO-014",
+      "T-REL-008"
+    ],
+    "seeds": [
+      "gpu-consumer-a",
+      "gpu-consumer-b",
+      "gpu-consumer-c",
+      "gpu-consumer-d"
+    ],
+    "start": 134,
+    "stepsPerEpisode": 250,
+    "completedEpisodes": 166,
+    "checkedActions": 41500,
+    "outcomes": {
+      "DELIVERY_VALIDATION_FAILED": 6376,
+      "APPLIED": 9960,
+      "BLOCKED_GAP": 3281,
+      "DUPLICATE": 18609,
+      "REOPENED": 3274
+    },
+    "fixtureSha256": "e18cc96214b97adcb63d13d7c95e6bdca143b7ee3ef72e577586e16b46ad7439",
+    "expectedBusinessSha256": "5ef09ee7a4363198b05051ab3b4e4a16540bcc48132212771939396ef973b73c",
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "episodes": null,
+    "timing": {
+      "durationSeconds": 480,
+      "startedAt": "2026-11-29T01:15:06.126Z",
+      "finishedAt": "2026-11-29T01:23:07.114Z",
+      "elapsedMs": 480987.983357,
+      "cpuMicros": {
+        "user": 93957637,
+        "system": 2160324
+      }
+    },
+    "traceSha256": "e0cb03d9b7aed5dc3e12c5ab63cc07fd17bf3fec54795b4dcfc8623a7b3cf9bf"
+  },
+  {
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-PROTO-012",
+      "T-PROTO-014",
+      "T-REL-008"
+    ],
+    "seeds": [
+      "gpu-consumer-a",
+      "gpu-consumer-b",
+      "gpu-consumer-c",
+      "gpu-consumer-d"
+    ],
+    "start": 300,
+    "stepsPerEpisode": 250,
+    "completedEpisodes": 372,
+    "checkedActions": 93000,
+    "outcomes": {
+      "APPLIED": 22320,
+      "DUPLICATE": 41636,
+      "DELIVERY_VALIDATION_FAILED": 14437,
+      "BLOCKED_GAP": 7338,
+      "REOPENED": 7269
+    },
+    "fixtureSha256": "e18cc96214b97adcb63d13d7c95e6bdca143b7ee3ef72e577586e16b46ad7439",
+    "expectedBusinessSha256": "5ef09ee7a4363198b05051ab3b4e4a16540bcc48132212771939396ef973b73c",
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "episodes": null,
+    "timing": {
+      "durationSeconds": 1020,
+      "startedAt": "2026-11-29T01:40:30.362Z",
+      "finishedAt": "2026-11-29T01:57:31.163Z",
+      "elapsedMs": 1020801.354569,
+      "cpuMicros": {
+        "user": 199786895,
+        "system": 4273616
+      }
+    },
+    "traceSha256": "da0d637d6a6f718513fe766b129e5d8e65f2492cf5a5051ec5b0bc48d02cfd4d"
+  }
+]

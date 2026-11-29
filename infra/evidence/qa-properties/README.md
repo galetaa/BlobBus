@@ -32,7 +32,7 @@ pnpm protocol:properties --seed bb1-identity-v1 --cases 10000 --output /tmp/bb-i
 TMPDIR=/tmp pnpm consumer:properties --episodes 400 --output /tmp/bb-consumer.json
 ```
 
-Тест открытия SQLite выполняет штатное закрытие соединения. Остановка процесса внутри транзакции и после commit проверяется отдельным fault-тестом. Время этих запусков не используется для G6. Требование §12.4 о временных бюджетах fuzz для decoder, API parser и transition harness проверяется отдельно. [Fault-тест SQLite](../../../apps/demo-consumer/test/consumer.test.mjs) · [Требования к кампании](../../../docs/12_TEST_STRATEGY.md)
+Тест открытия SQLite выполняет штатное закрытие соединения. Остановка процесса внутри транзакции и после commit проверяется отдельным fault-тестом. Время этих запусков не используется для G6. Результаты временных серий §12.4 приведены ниже. [Fault-тест SQLite](../../../apps/demo-consumer/test/consumer.test.mjs) · [Требования к кампании](../../../docs/12_TEST_STRATEGY.md)
 
 ## Доля producer при разделении на streams
 
@@ -41,3 +41,23 @@ TMPDIR=/tmp pnpm consumer:properties --episodes 400 --output /tmp/bb-consumer.js
 ## Покрытие строк
 
 На коммите `57a82bc` Node.js 22.21.1 сопоставил исполненные участки JavaScript с TypeScript через source maps. Для 16 загруженных модулей по пути protocol → envelope → Consumer SDK → SQLite отчёт LCOV содержит 1847 из 1880 строк и 382 из 423 ветвей. Для batch.ts зафиксированы 155 из 155 строк, для consumer-transaction.ts — 160 из 161. Отчёт относится к перечисленным в нём модулям и запущенным тестам. Команда `bash scripts/test/coverage.sh > /tmp/bb-protocol-consumer.lcov` пересобирает данные. [Построчный отчёт LCOV](protocol-consumer.lcov.gz) · [Состав запуска](../../../scripts/test/coverage.sh)
+
+## Временные серии decoder, API parser и consumer
+
+На коммите `115946d` каждый из трёх сценариев получил 30 минут по монотонным часам. На сценарий пришлись три отрезка по 300, 480 и 1020 с с последовательными непересекающимися номерами входов. Время между отрезками исключено. Процессы запускались с квотой 20% CPU каждый. Все три завершились без расхождений. В таблице указано суммарное время внутри генератора, включая завершение последнего случая.
+
+| Сценарий | Проверенные входы или действия | Прошедшее время, с | CPU, с |
+| --- | ---: | ---: | ---: |
+| [BB-1 decoder и blob frame](timed-codec.json) | 155 062 | 1800,02 | 369,43 |
+| [JSON и DTO публикации](timed-api.json) | 1 465 394 | 1800,00 | 368,49 |
+| [Модель применения в файловой SQLite](timed-consumer.json) | 168 000 действий в 672 эпизодах | 1805,29 | 370,34 |
+
+Consumer применил 40 320 событий и распознал 75 170 повторов. Зафиксированы 13 304 блокировки из-за пропуска, 26 037 отказов по eligibility и 13 169 повторных открытий SQLite. Каждая итоговая проекция сошлась с эталоном. Длительность относится к проверкам кодека, API и consumer. Денежный ledger, sender, archive и другие объекты REQ-TEST-003 имеют отдельные сценарии.
+
+Для повтора получасовой серии используйте новое имя файла на каждый запуск. Для точного повтора отрезка decoder/API возьмите `start`, `completed` и `seed` из JSON и задайте `--start`, `--cases`, `--seed`. Для consumer используйте `--start` и `--episodes` со значением `completedEpisodes`. Первые отрезки воспроизведены по количеству случаев. Хеши всех трёх трасс совпали. [Повтор первых отрезков](timed-first-segment-replay.json)
+
+```sh
+pnpm wire:properties --suite codec --seconds 1800 --output /tmp/bb-codec-30m.json
+pnpm wire:properties --suite api --seconds 1800 --output /tmp/bb-api-30m.json
+TMPDIR=/tmp pnpm consumer:properties --seconds 1800 --output /tmp/bb-consumer-30m.json
+```

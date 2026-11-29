@@ -14,6 +14,8 @@ export interface CoreRow {
   }
   classPercent?: number[]
   producerWeights?: number[]
+  // Versioned adverse experiment only; frozen W1-W8 inputs omit this property.
+  sparseTail?: { fromMs: number; rateDivisor: number }
 }
 export type Content = 'pseudorandom' | 'zero80'
 export function* offered(
@@ -57,6 +59,14 @@ export function* offered(
             rate = Number(b.arrivalsPerSecond)
             boundary = Math.min(boundary, cycle + b.durationMs)
           } else boundary = Math.min(boundary, cycle + b.everyMs)
+        }
+      }
+      if (row.sparseTail) {
+        if (instant < row.sparseTail.fromMs)
+          boundary = Math.min(boundary, row.sparseTail.fromMs)
+        else {
+          rate = Number(row.arrivalsPerSecond) / row.sparseTail.rateDivisor
+          boundary = horizonMs
         }
       }
       const capacity = ((boundary - instant) * rate) / 1000

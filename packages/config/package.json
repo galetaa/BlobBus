@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "exports": {
+    "./benchmark-research": {
+      "types": "./dist/benchmark-research.d.ts",
+      "import": "./dist/benchmark-research.js"
+    },
     "./policy-view": {
       "types": "./dist/policy-view.d.ts",
       "import": "./dist/policy-view.js"

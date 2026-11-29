@@ -34,6 +34,7 @@ export interface PolicySnapshot extends PackingOptions {
   score: ScoreState
   guardMs: number
   normalReservePercent: number
+  b6PrefixBytes?: number
 }
 export interface Selection {
   preset: Preset
@@ -49,7 +50,7 @@ export function selectPreset(preset: Preset, s: PolicySnapshot): Selection {
     ? Math.min(...lanes.map((l) => l[0]!.effectiveDeadlineMs))
     : null
   if (preset === 'amfs_adapt_v1') {
-    const scoring = scorePrefixes(lanes, s, s.score)
+    const scoring = scorePrefixes(lanes, s, s.score, s.b6PrefixBytes)
     return { preset, minimumDeadline, candidate: scoring.candidate, scoring }
   }
   if (preset !== 'edf_drr_auto_v1' && preset !== 'blobbus_v1')

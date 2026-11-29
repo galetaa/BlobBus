@@ -272,6 +272,10 @@ async function auditLedger(
 // Restrict all user-supplied paths to fixed filenames or names from the regenerated result.
 export async function verifyCore(dir: string) {
   const source = await readFile(join(dir, 'manifest.json'))
+  if (JSON.parse(source.toString()).version === 'bb1-research-replay-v1') {
+    const { verifyExperiment } = await import('./verify-experiment.js')
+    return verifyExperiment(dir)
+  }
   const m = envelope.parse(JSON.parse(source.toString()))
   const result = z
     .object({

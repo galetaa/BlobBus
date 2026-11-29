@@ -4,10 +4,41 @@ import { verifyCohort } from './verify-cohort.js'
 import { cohort } from './cohort.js'
 import { fixtureReplay } from './fixture.js'
 import { study } from './plan.js'
+import { isResearchRun } from './experiments.js'
 
 async function main() {
   const args = process.argv.slice(2)
   if (args[0] === '--') args.shift()
+  if (args.length === 2 && ((args[0] === 'experiment' && args[1] === 'list') || (args[0] === 'profiles' && args[1] === 'research'))) {
+    const { experimentCatalog } = await import('./experiments.js')
+    console.log(JSON.stringify(experimentCatalog()))
+    return
+  }
+  if (args[0] === 'experiment' && args[1] === 'matrix') {
+    const { experimentMatrix } = await import('./experiments.js')
+    if (args.length > 3 || !['smoke', 'training', 'held-out'].includes(args[2] ?? 'smoke')) throw Error('Usage: experiment matrix [smoke|training|held-out]')
+    console.log(JSON.stringify(experimentMatrix((args[2] ?? 'smoke') as 'smoke' | 'training' | 'held-out')))
+    return
+  }
+  if (args[0] === 'experiment' && args[1] === 'run-pair') {
+    const { runExperimentPair } = await import('./experiment-pair.js')
+    const { json } = await import('./core-profile.js')
+    console.log(json(await runExperimentPair(args.slice(2))))
+    return
+  }
+  if (args[0] === 'experiment' && args[1] === 'compare') {
+    if (args.length !== 4) throw Error('Usage: experiment compare REFERENCE_DIR VARIANT_DIR')
+    const { compareExperiments } = await import('./experiment-pair.js')
+    const { json } = await import('./core-profile.js')
+    console.log(json(await compareExperiments(args[2]!, args[3]!)))
+    return
+  }
+  if (args[0] === 'report' && args[1] === 'experiment') {
+    if (args.length < 3 || args.length > 4) throw Error('Usage: report experiment RUN_DIR [RESULT_SHA256]')
+    const { readExperimentReport } = await import('./verify-experiment.js')
+    console.log(JSON.stringify(readExperimentReport(args[2]!, args[3])))
+    return
+  }
   if (args.length === 2 && args[0] === 'profiles' && args[1] === 'core') {
     const p = study()
     console.log(
@@ -54,6 +85,13 @@ async function main() {
     return
   }
   if (args[0] === 'dry-run' && args[1] === 'core') {
+    if (isResearchRun(args.slice(2))) {
+      const { experimentProfile, experimentOptions } = await import('./experiments.js')
+      const { previewExperiment } = await import('./experiment-run.js')
+      const { json } = await import('./core-profile.js')
+      console.log(json(await previewExperiment(await experimentProfile(args.slice(2, 7), experimentOptions(args.slice(7))))))
+      return
+    }
     const { coreProfile, json } = await import('./core-profile.js')
     const { coreOptions, previewCore } = await import('./core-preview.js')
     const options = coreOptions(args.slice(7), false)
@@ -67,6 +105,12 @@ async function main() {
     return
   }
   if (args[0] === 'run' && args[1] === 'core') {
+    if (isResearchRun(args.slice(2))) {
+      const { runExperiment } = await import('./experiment-run.js')
+      const { json } = await import('./core-profile.js')
+      console.log(json(await runExperiment(args.slice(2))))
+      return
+    }
     const { runCore, json } = await import('./core-run.js')
     console.log(json(await runCore(args.slice(2))))
     return

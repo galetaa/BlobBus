@@ -61,6 +61,17 @@ interface Design {
     normalReservePercent: number
   }
   analysis: { censorAtMs: number }
+  ablations: {
+    costWait: boolean[]
+    transport: ('BLOB' | 'CALLDATA')[]
+    selection: ('EDF-only' | 'DRR-only' | 'per-lane-negative-control')[]
+    normalReservePercent: number[]
+    ewmaAlphaTenths: number[]
+    guardMs: number[]
+    archiveVerification: ('off-diagnostic-only')[]
+    b6PrefixBytes: number[]
+  }
+  adverse: string[]
   tuningBudget: {
     maxConfigurationsPerPreset: number
     timeoutsMs: number[]
@@ -189,6 +200,9 @@ export function study() {
     core: workloads.core,
     defaults: workloads.defaults,
     feeProfiles: design.feeProfiles,
+    faultFeeProfile: design.faultFeeProfile,
+    ablations: design.ablations,
+    adverse: design.adverse,
     offeredScenario,
     availability,
     seeds: design.seeds,

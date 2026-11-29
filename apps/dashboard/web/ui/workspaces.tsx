@@ -2,8 +2,10 @@ import { useWorkspaceList } from './workspace-list'
 import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { z } from 'zod'
-import { call, short, useWrite, type Session, type Catalog } from './api'
-import { ErrorBox, Field, Heading, Loading } from './shared'
+import { ApiError, call, short, useWrite, type Session, type Catalog } from './api'
+import { ErrorBox, Field, Heading, Loading, SnapshotStatus } from './shared'
+import { eventSearchFilters } from '@blobbus/config/reader-view'
+import { useActivePolling } from './use-active-polling'
 
 const common = z.object({
   id: z.uuid(),
@@ -36,6 +38,8 @@ const receipt = z.object({
   operationId: z.uuid(),
   resourceId: z.uuid(),
   deleted: z.boolean(),
+  resourceDeleted: z.boolean().optional(),
+  resourceUnavailable: z.boolean().optional(),
   revision: z.string(),
 })
 type Item = z.infer<typeof item>
@@ -59,6 +63,7 @@ export function Workspaces({
       <Heading title="Рабочие пространства" />
       <section className="panel form">
         <ErrorBox message={spaces.error} />
+        <SnapshotStatus lastSuccessAt={spaces.lastSuccessAt} stale={spaces.stale} />
         {spaces.data?.hasMore && (
           <button
             type="button"
@@ -137,6 +142,8 @@ function Collection(props: Props) {
     [cursor, setCursor] = useState<string>(),
     [loaded, setLoaded] = useState(false),
     [error, setError] = useState('')
+  const [lastSuccessAt, setLastSuccessAt] = useState<string>(),
+    [stale, setStale] = useState(false)
   const [editor, edit] = useState<Item | 'new' | null>(null),
     [message, setMessage] = useState('')
   const generation = useRef(0),
@@ -159,24 +166,30 @@ function Collection(props: Props) {
       setCursor(value.nextCursor)
       setError('')
       setLoaded(true)
+      setLastSuccessAt(new Date().toISOString())
+      setStale(false)
     } catch (e) {
-      if (ticket === generation.current)
+      if (ticket === generation.current) {
         setError(e instanceof Error ? e.message : 'Ошибка чтения')
+        setStale(true)
+        if (e instanceof ApiError && e.status < 500 && e.status !== 429) {
+          setRows([])
+          setLastSuccessAt(undefined)
+          setLoaded(false)
+        }
+      }
     } finally {
       if (ticket === generation.current) busy.current = false
     }
   }
   useEffect(() => {
     void refresh()
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible' && !editor) void refresh()
-    }, 5000)
     return () => {
       generation.current++
       busy.current = false
-      window.clearInterval(timer)
     }
   }, [base, eventId, editor])
+  useActivePolling(() => void refresh(), base + (eventId ?? ''), Boolean(error), !editor)
   return (
     <>
       <section className="panel form">
@@ -198,6 +211,7 @@ function Collection(props: Props) {
         </div>
         {eventId && kind === 'notes' && <p>Событие {short(eventId)}</p>}
         <ErrorBox message={error} />
+        <SnapshotStatus lastSuccessAt={lastSuccessAt} stale={stale} />
         {!loaded && !error && <Loading />}
         {loaded && rows.length === 0 && (
           <p>
@@ -225,6 +239,7 @@ function Collection(props: Props) {
                   <summary>Фильтры</summary>
                   <pre>{JSON.stringify(row.filters, null, 2)}</pre>
                 </details>
+                <SavedViewLink row={row} context={c} session={s} />
                 {row.filters.schemaVersion !== 1 && (
                   <p>Версия фильтра не поддерживается. Доступно чтение.</p>
                 )}
@@ -260,7 +275,11 @@ function Collection(props: Props) {
           close={() => edit(null)}
           done={(r) => {
             setMessage(
-              r.deleted
+              r.resourceUnavailable
+                ? 'Прежняя команда подтверждена. Сейчас запись недоступна в ваших правах.'
+                : r.resourceDeleted && !r.deleted
+                  ? 'Прежнее сохранение подтверждено. Позднее запись была удалена.'
+                  : r.deleted
                 ? 'Удаление подтверждено.'
                 : 'Сохранена версия ' + r.revision + '.',
             )
@@ -270,6 +289,29 @@ function Collection(props: Props) {
       )}
     </>
   )
+}
+function SavedViewLink({ row, context, session }: {
+  row: z.infer<typeof view>; context: Catalog; session: Session
+}) {
+  if (row.filters.schemaVersion !== 1) return null
+  if (row.appId !== context.appId || row.chainId !== context.chainId || row.registry.toLowerCase() !== context.registry.toLowerCase())
+    return <p>Представление относится к другому контексту сети или приложения.</p>
+  const stored = { ...row.filters }
+  delete stored.schemaVersion
+  const scope = row.viewKind === 'EVENTS' ? 'events:read' : 'benchmarks:read'
+  if (!session.scopes.includes(scope)) return <p>Нет прав для применения этого представления.</p>
+  const query: Record<string, string> = {}
+  for (const [key, value] of Object.entries(stored)) {
+    if (typeof value !== 'string' && !(key === 'serviceClass' && typeof value === 'number'))
+      return <p>Фильтр несовместим с текущей версией приложения.</p>
+    query[key] = String(value)
+  }
+  if (query.appId !== context.appId) return <p>Приложение фильтра не совпадает с контекстом.</p>
+  if (row.viewKind === 'EVENTS' ? !eventSearchFilters.safeParse(query).success : Object.keys(query).some(k => k !== 'appId'))
+    return <p>Фильтр несовместим с текущей версией приложения.</p>
+  return <Link className="button quiet" href={{ pathname: row.viewKind === 'EVENTS' ? '/events' : '/benchmarks', query }}>
+    Применить представление
+  </Link>
 }
 function DocumentForm({
   s,

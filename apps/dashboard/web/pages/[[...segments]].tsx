@@ -7,6 +7,8 @@ import { DeliveryFailures } from '../ui/delivery-failures'
 import { LaneCatalogue } from '../ui/lane-catalogue'
 import { LaneDetail } from '../ui/lane'
 import { BenchmarkList, BenchmarkResult } from '../ui/benchmarks'
+import { BenchmarkNetworkResult } from '../ui/benchmark-network'
+import { ResearchLab, ResearchRun } from '../ui/benchmark-research'
 import { Workspaces } from '../ui/workspaces'
 import { CheckpointDetail } from '../ui/checkpoints'
 import { EventSearch, EventDetail } from '../ui/events'
@@ -29,6 +31,9 @@ import { Copy, ErrorBox, Heading, Loading } from '../ui/shared'
 import { Keys } from '../ui/keys'
 import { Login, Profile, Users } from '../ui/accounts'
 import { JobDetail, JobForm, JobList } from '../ui/jobs'
+import { MethodOverview } from '../ui/method-overview'
+import { DeploymentContext } from '../ui/deployment-context'
+import { confirmPendingChanges } from '../ui/unsaved-changes'
 type Environment = { name: string; profile: string; localHttp: boolean }
 export const getServerSideProps: GetServerSideProps<Environment> = async ({
   req,
@@ -68,7 +73,7 @@ export default function Dashboard(environment: Environment) {
   return (
     <>
       <Head>
-        <title>BlobBus · Панель управления</title>
+        <title>BlobBus · Стоимость, сроки, проверяемая доставка</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       {error ? (
@@ -137,14 +142,7 @@ function Workspace({
     segments = router.query.segments ?? [],
     [route, id, mode] = typeof segments === 'string' ? [segments] : segments
   const readJobs = s.scopes.includes('jobs:read')
-  const home = readJobs
-    ? 'jobs'
-    : s.scopes.includes('benchmarks:read')
-      ? 'benchmarks'
-      : s.scopes.includes('events:read')
-        ? 'events'
-        : 'profile'
-  const section = !route || route === 'overview' ? home : route
+  const section = !route || route === 'overview' || route === 'home' ? 'method' : route
   const attemptsPage =
     section === 'events' && (id === 'attempts' || id === 'batch')
   const inspect =
@@ -163,12 +161,12 @@ function Workspace({
   const dispatchPage = section === 'streams' && id === 'dispatch'
   const c = useRead(
       () =>
-        deliveryPage || eventPage || policyPage || dispatchPage || attemptsPage
+        section === 'method' || section === 'benchmarks' || deliveryPage || eventPage || policyPage || dispatchPage || attemptsPage
           ? Promise.resolve(null)
           : call('jobs/catalog', catalog),
       s.userId +
         String(
-          deliveryPage ||
+            section === 'method' || section === 'benchmarks' || deliveryPage ||
             eventPage ||
             policyPage ||
             dispatchPage ||
@@ -178,6 +176,10 @@ function Workspace({
     [nav, setNav] = useState(false),
     [error, setError] = useState('')
   const links = [
+    ['method', 'Метод BlobBus'],
+    ...(s.scopes.includes('benchmarks:read')
+      ? [['benchmarks', 'Benchmark Lab']]
+      : []),
     ...(readJobs ? [['jobs', 'Задания']] : []),
     ['workspaces', 'Рабочие пространства'],
     ['streams', 'Потоки'],
@@ -185,9 +187,6 @@ function Workspace({
       ? [['streams/policy', 'Действующая политика']]
       : []),
     ...(canFlush ? [['streams/dispatch', 'Проверка отправки']] : []),
-    ...(s.scopes.includes('benchmarks:read')
-      ? [['benchmarks', 'Benchmark Lab']]
-      : []),
     ...(s.scopes.includes('events:read')
       ? [['events', 'События и восстановление']]
       : []),
@@ -209,15 +208,21 @@ function Workspace({
         ? 'streams/dispatch'
         : section
   const label = links.find((x) => x[0] === navigationPath)?.[1] ?? 'Страница'
+  const groups = [
+    { title: 'Метод и исследование', paths: ['method', 'benchmarks'] },
+    { title: 'Поток событий', paths: ['jobs', 'streams', 'streams/policy', 'streams/dispatch', 'events', 'deliveries', 'events/attempts'] },
+    { title: 'Совместная работа', paths: ['workspaces', 'users', 'api-keys', 'profile'] },
+  ]
   return (
-    <div className="shell">
+    <div className={'shell ' + (section === 'method' ? 'method-shell' : '')}>
       <a className="skip" href="#content">
         К содержимому
       </a>
       <aside className={'sidebar ' + (nav ? 'open' : '')}>
-        <div className="brand">
-          <b aria-hidden="true">B</b>BlobBus
-        </div>
+        <Link href="/method" className="brand" onClick={() => setNav(false)}>
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" opacity=".12" /><g fill="currentColor"><rect x="8" y="8" width="6" height="6" rx="1.5" /><rect x="18" y="8" width="6" height="6" rx="1.5" /><rect x="8" y="18" width="6" height="6" rx="1.5" /><rect x="18" y="18" width="6" height="6" rx="1.5" /></g></svg>
+          <span>BlobBus<small>События. Сроки. Доказательства.</small></span>
+        </Link>
         <button
           className="menu"
           aria-expanded={nav}
@@ -226,22 +231,21 @@ function Workspace({
           Меню
         </button>
         <nav aria-label="Основная навигация">
-          {links.map(([path, name]) => (
-            <Link
-              key={path}
-              href={'/' + path}
-              aria-current={navigationPath === path ? 'page' : undefined}
-              onClick={() => setNav(false)}
-            >
-              {name}
-            </Link>
-          ))}
+          {groups.map((group) => <div className="nav-section" key={group.title}>
+            <span className="nav-section-label">{group.title}</span>
+            {links.filter(([path]) => group.paths.includes(path!)).map(([path, name]) => (
+              <Link key={path} href={'/' + path} aria-current={navigationPath === path ? 'page' : undefined} onClick={() => setNav(false)}>
+                <NavIcon path={path!} /><span>{name}</span>
+              </Link>
+            ))}
+          </div>)}
         </nav>
         <div className="identity">
           <strong>{s.displayName}</strong>
           <small>{roles[s.role]}</small>
           <button
             onClick={async () => {
+              if (!confirmPendingChanges()) return
               try {
                 await call(
                   'auth/logout',
@@ -268,12 +272,12 @@ function Workspace({
           <small className="network">
             {environment.profile}
             {environment.localHttp && ' · HTTP без шифрования'}
-            {c.data && ' · Chain ' + c.data.chainId}
           </small>
         </header>
+        <DeploymentContext session={s} profile={environment.profile} />
         <div className="workspace">
           <ErrorBox message={error} />
-          {attemptsPage ? (
+          {section === 'method' ? <MethodOverview s={s} /> : attemptsPage ? (
             inspect ? (
               mode ? (
                 id === 'batch' ? (
@@ -317,7 +321,11 @@ function Workspace({
             />
           ) : section === 'benchmarks' &&
             s.scopes.includes('benchmarks:read') ? (
-            id ? (
+            id === 'research' ? (
+              mode ? <ResearchRun key={s.userId + mode} id={mode} s={s} /> : <ResearchLab key={s.userId + s.authRevision} s={s} />
+            ) : id === 'network' && mode ? (
+              <BenchmarkNetworkResult key={s.userId + mode} id={mode} s={s} />
+            ) : id ? (
               <BenchmarkResult key={s.userId + id} id={id} s={s} />
             ) : (
               <BenchmarkList s={s} />
@@ -412,4 +420,23 @@ function Workspace({
       </main>
     </div>
   )
+}
+
+function NavIcon({ path }: { path: string }) {
+  const drawings: Record<string, string> = {
+    method: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    benchmarks: 'M4 20V10M12 20V4M20 20v-8',
+    jobs: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5',
+    streams: 'M3 6h10M3 12h14M3 18h10M13 3l3 3-3 3M17 9l3 3-3 3M13 15l3 3-3 3',
+    'streams/policy': 'M5 4v16M12 4v16M19 4v16M2 9h6M9 15h6M16 8h6',
+    'streams/dispatch': 'M4 4l17 8-17 8 4-8zM8 12h13',
+    events: 'M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7zM8 12l3 3 5-6',
+    deliveries: 'M4 5h16v13H4zM4 9h16M8 14h4M16 14h1',
+    'events/attempts': 'M3 12h4l3-7 4 14 3-7h4',
+    workspaces: 'M3 4h8v7H3zM14 4h7v7h-7zM3 14h8v7H3zM14 14h7v7h-7z',
+    users: 'M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6M19 15a5 5 0 0 1 3 5',
+    'api-keys': 'M9 14a5 5 0 1 1 1-7l11 0v5h-4v3h-4v-3',
+    profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-2a8 8 0 0 1 16 0v2',
+  }
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={drawings[path] ?? drawings.method} /></svg>
 }

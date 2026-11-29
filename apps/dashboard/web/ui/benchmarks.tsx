@@ -3,6 +3,8 @@ import { LiveExecution, lifecycle } from './benchmark-execution'
 import { executionDetail } from '@blobbus/config/benchmark-review'
 import { BenchmarkReview } from './benchmark-review'
 import Link from 'next/link'
+import { useRouter } from 'next/router'
+import { BenchmarkModes, NetworkBenchmarks, type BenchmarkMode } from './benchmark-network'
 import { BenchmarkExport } from './benchmark-export'
 import { useState } from 'react'
 import { z } from 'zod'
@@ -20,21 +22,30 @@ const whole = (n: string | number) =>
   new Intl.NumberFormat('ru-RU').format(BigInt(n))
 const received = z.object({ runIds: z.array(z.uuid()) })
 export function BenchmarkList({ s }: { s: Session }) {
+  const router = useRouter()
+  const mode: BenchmarkMode = router.query.source === 'LOCAL_EL_CL' || router.query.source === 'TESTNET' ? router.query.source : 'SIMULATION'
   const [cursor, setCursor] = useState(''),
     [notice, setNotice] = useState('')
   const read = useRead(
-    () =>
+    () => mode === 'SIMULATION' ?
       call(
         'benchmark-runs' +
           (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''),
         benchmarkPage,
-      ),
-    s.userId + cursor,
+      ) : Promise.resolve(null),
+    s.userId + '/' + s.authRevision + '/' + mode + cursor,
   )
   const writer = useWrite(s.csrfToken)
   return (
     <>
       <Heading title="Benchmark Lab" />
+      <section className="panel form">
+        <h2>Проверить вклад метода</h2>
+        <p>W6/W7 исполняют повторы, потерю ответа RPC, реорганизацию и отказ архива. Абляции показывают, что меняется при отключении отдельных механизмов или изменении параметра.</p>
+        <Link className="button quiet" href="/benchmarks/research">Открыть исследование метода</Link>
+      </section>
+      <BenchmarkModes mode={mode} choose={(source) => { void router.replace({ pathname: '/benchmarks', query: source === 'SIMULATION' ? {} : { source } }, undefined, { shallow: true }) }} />
+      {mode === 'SIMULATION' ? <>
       {s.role !== 'viewer' && <BenchmarkReview s={s} />}
       <section className="panel form">
         <div className="paneltitle">
@@ -116,6 +127,7 @@ export function BenchmarkList({ s }: { s: Session }) {
           </>
         )}
       </section>
+      </> : <NetworkBenchmarks key={mode} s={s} source={mode} />}
     </>
   )
 }

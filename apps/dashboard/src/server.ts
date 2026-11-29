@@ -17,6 +17,8 @@ import {
   retrievalRetryRequest,
 } from '@blobbus/config/reader-view'
 import { benchmarkRoutes } from './benchmark-routes.js'
+import { networkBenchmarkRoutes } from './benchmark-network-routes.js'
+import { researchBenchmarkRoutes } from './benchmark-research.js'
 import { healthRoutes } from '@blobbus/observability/health'
 import { verifyStore } from '@blobbus/db/migrations'
 import { CloudDocuments } from './cloud-documents.js'
@@ -172,6 +174,19 @@ export function dashboardServer(
     } else if (e instanceof z.ZodError) {
       status = 400
       code = 'INVALID_REQUEST'
+      // Report schema locations, never user values, arbitrary record keys or
+      // upstream validation messages (which may contain private input).
+      const fields = new Set(['login', 'password', 'currentPassword', 'newPassword',
+        'displayName', 'locale', 'timezone', 'expectedRevision', 'expectedActiveVersion',
+        'reason', 'appId', 'chainId', 'registry', 'eventId', 'name', 'body', 'filters',
+        'schemaVersion', 'viewKind', 'visibility', 'limit', 'cursor', 'seed', 'profileId',
+        'budgetLimitWei', 'changes', 'scheduler', 'algorithm', 'weights', 'money',
+        'urgentMs', 'standardMs', 'bulkMs', 'globalCap', 'producerCap'])
+      details = { fieldErrors: e.issues.slice(0, 12).map(issue => ({
+        field: issue.path.length && issue.path.every(v => typeof v === 'string' && fields.has(v))
+          ? issue.path.join('.') : 'request',
+        code: issue.code,
+      })) }
     } else if (e instanceof Error && e.message === 'COMMIT_OUTCOME_UNKNOWN') {
       code = 'OUTCOME_UNKNOWN'
     } else if (e && typeof e === 'object' && 'code' in e) {
@@ -197,6 +212,8 @@ export function dashboardServer(
     })
   })
   benchmarkRoutes(api, auth, token)
+  networkBenchmarkRoutes(api, auth, token)
+  researchBenchmarkRoutes(api, auth, token)
   const authPath = '/bff/v1/auth'
   api.post(authPath + '/login', async (r, reply) => {
     empty.parse(r.query)
@@ -208,6 +225,28 @@ export function dashboardServer(
   api.get(authPath + '/session', async (r) => {
     empty.parse(r.query)
     return { ...(await auth.session(token(r))), requestId: r.id }
+  })
+  api.get('/bff/v1/deployment-context', async (r) => {
+    empty.parse(r.query)
+    const identity = await auth.session(token(r), undefined, false),
+      manifest = auth.manifest
+    if (!identity.appIds.includes(manifest.appId)) throw new AuthError(403, 'APP_SCOPE_DENIED')
+    const source = process.env.BB_READER_RPC_SOURCE_ID
+    return {
+      appId: manifest.appId,
+      chainId: String(manifest.domain.chainId),
+      registry: manifest.domain.verifyingContract,
+      manifestSha256: manifest.digest,
+      source: 'APPLICATION_MANIFEST',
+      // Configuration metadata is not a liveness/finality assertion. No RPC
+      // URL, credentials or guessed chain head are exposed to the browser.
+      canonicalitySource: reader ? 'CONFIGURED_READER_RPC' : 'NOT_CONFIGURED',
+      rpcSourceId: reader && source && /^[a-zA-Z0-9_.-]{1,96}$/.test(source) ? source : null,
+      observedAt: new Date().toISOString(),
+      readerConfigured: Boolean(reader),
+      publisherConfigured: Boolean(policy),
+      requestId: r.id,
+    }
   })
   api.post(authPath + '/logout', async (r, reply) => {
     empty.parse(r.query)
@@ -552,12 +591,15 @@ export function dashboardServer(
   api.get('/bff/v1/cloud-health', async (r) => {
     empty.parse(r.query)
     const identity = await auth.session(token(r))
-    if (!cloud) return { state: 'DISABLED', requestId: r.id }
+    const observedAt = new Date().toISOString()
+    if (!cloud) return { state: 'DISABLED', observedAt, requestId: r.id }
     try {
       await cloud.health(identity)
-      return { state: 'AVAILABLE', requestId: r.id }
-    } catch {
-      return { state: 'UNAVAILABLE', requestId: r.id }
+      return { state: 'AVAILABLE', observedAt, requestId: r.id }
+    } catch (error) {
+      return { state: 'UNAVAILABLE', observedAt,
+        code: error instanceof AuthError && error.code === 'CLOUD_SCHEMA_INCOMPATIBLE'
+          ? error.code : 'CLOUD_UNAVAILABLE', requestId: r.id }
     }
   })
   api.get('/bff/v1/workspaces', async (r) => {

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { MethodArrow } from './method-icons'
 import { JobDelivery } from './job-delivery'
 import { useRouter } from 'next/router'
 import { useEffect, useRef, useState } from 'react'
@@ -16,7 +17,7 @@ import {
   type Draft,
   type Session,
 } from './api'
-import { Copy, ErrorBox, Field, Heading, Loading, State } from './shared'
+import { Copy, ErrorBox, Field, Heading, Loading, SnapshotStatus, State } from './shared'
 
 type Props = { s: Session; c: Catalog }
 function mayWrite(s: Session) {
@@ -116,6 +117,10 @@ export function JobList({ s, c, active }: Props & { active: boolean }) {
           </Link>
         )}
       </Heading>
+      <div className="method-job-context">
+        <div><span className="method-eyebrow">Предметный пример BlobBus</span><p>Задание задаёт полезную нагрузку события. После публикации его карточка связывает отправку, финальность и применение получателем.</p></div>
+        <Link href="/method">Как работает метод <MethodArrow direction="up-right" /></Link>
+      </div>
       <section className="panel desk-queue" aria-label="Очередь заданий">
         <nav className="desk-views" aria-label="Состав очереди">
           <Link
@@ -166,6 +171,7 @@ export function JobList({ s, c, active }: Props & { active: boolean }) {
           </button>
         </form>
         <ErrorBox message={result.error} />
+        {result.stale && <SnapshotStatus lastSuccessAt={result.lastSuccessAt} stale />}
         {!result.error && !result.data && <Loading />}
         {result.data && (
           <>

@@ -21,6 +21,7 @@ import {
 } from '@blobbus/config/policy-view'
 import { ApiError, call, type Session } from './api'
 import { ErrorBox, Field, Loading } from './shared'
+import { confirmPendingChanges, useUnsavedChanges } from './unsaved-changes'
 
 type View = z.infer<typeof policyView>
 const fields = {
@@ -151,7 +152,18 @@ export function PolicyEditor({
     '/',
   )
   const running = useRef(false),
-    mounted = useRef(false)
+    mounted = useRef(false),
+    committed = useRef(false)
+  const draft = view.state === 'DRAFT'
+  let dirty = reason.length > 0
+  if (draft) {
+    try { dirty ||= Object.keys(editValues()).length > 0 }
+    catch { dirty = true } // An incomplete/invalid input is still a user's edit.
+  }
+  // A submitted command is already durable in sessionStorage and restores by
+  // operationId. The guard protects only edits that have not been submitted.
+  dirty = dirty && saved === null && !committed.current
+  const protection = useUnsavedChanges(dirty)
   const write = (v: Command | null) => {
     if (v) sessionStorage.setItem(key, JSON.stringify(v))
     else sessionStorage.removeItem(key)
@@ -214,6 +226,8 @@ export function PolicyEditor({
       write(null)
       if (op.status === 'FAILED')
         throw new Error('Команда завершилась ошибкой: ' + op.error)
+      committed.current = true
+      protection.committed()
       setReason('')
       setStatus('Команда выполнена.')
       await router.push('/streams/policy?version=' + op.version)
@@ -244,7 +258,6 @@ export function PolicyEditor({
       if (mounted.current) setBusy(false)
     }
   }
-  const draft = view.state === 'DRAFT'
   function editValues() {
     const changes: Record<string, unknown> = {}
     for (const k of Object.keys(fields) as (keyof typeof fields)[]) {
@@ -330,6 +343,7 @@ export function PolicyEditor({
   return (
     <section className="panel form">
       <h2>{draft ? 'Редактирование черновика' : 'Управление версией'}</h2>
+      {dirty && <p role="status" className="snapshot-status is-stale">Есть несохранённые изменения политики.</p>}
       {draft && (
         <fieldset disabled={disabled}>
           {(Object.keys(fields) as (keyof typeof fields)[]).map((k) => (
@@ -512,7 +526,7 @@ export function PolicyEditor({
                   .
                 </p>
               ))}
-          <button onClick={refresh}>Перечитать версию</button>
+          <button onClick={() => { if (confirmPendingChanges()) refresh() }}>Перечитать версию</button>
         </div>
       )}
       {saved && !busy && (

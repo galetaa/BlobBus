@@ -1,5 +1,6 @@
 import { verifyExecutions } from './benchmark-executions.mjs'
 import { verifyPreflight } from './benchmark-preflight.mjs'
+import { verifyDashboardContext } from './dashboard-context.mjs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { verifyBenchmarks } from './benchmark-reads.mjs'
 import test from 'node:test'
@@ -195,6 +196,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   csrf = r.body.csrfToken
   assert(!JSON.stringify(r.body).includes(cookie.split('=')[1]))
   assert.equal(r.body.userId, id)
+  await verifyDashboardContext({ api, cookie, csrf, publicOrigin, manifest })
   const {
     downloadUrl,
     privateUrl,

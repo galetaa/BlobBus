@@ -6,6 +6,7 @@ import { PolicyBudget } from './policy-budget'
 import { policyView, senderBudgetResponse } from '@blobbus/config/policy-view'
 import { call, useRead, type Session } from './api'
 import { Copy, ErrorBox, Heading, Loading } from './shared'
+import { confirmPendingChanges } from './unsaved-changes'
 
 export function ActivePolicy({ s }: { s: Session }) {
   const router = useRouter()
@@ -37,7 +38,7 @@ export function ActivePolicy({ s }: { s: Session }) {
   return (
     <>
       <Heading title={selected ? 'Версия политики' : 'Действующая политика'}>
-        <button onClick={refresh}>Обновить</button>
+        <button onClick={() => { if (confirmPendingChanges()) refresh() }}>Обновить</button>
       </Heading>
       {selected && <Link href="/streams/policy">Действующая политика</Link>}
       <ErrorBox message={read.error ?? current.error} />

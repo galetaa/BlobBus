@@ -1,4 +1,5 @@
 import { courseCaptures } from './course-captures.mjs'
+import { methodBrowserChecks } from './method-browser-checks.mjs'
 import { draftProcess } from './producer-process.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
@@ -257,6 +258,7 @@ test(
     await link('W1-01 · seed 1').click()
     await page.getByRole('heading', { name: 'Сравнение политик' }).waitFor()
     assert.equal(await page.locator('.bench-table tbody tr').count(), 8)
+    await methodBrowserChecks({ page, base, dir })
     assert.match(
       await page.locator('.bench-table tbody tr').last().innerText(),
       /160.*176/s,

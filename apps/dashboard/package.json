@@ -4,10 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:unit": "node --test test/api-diagnostics.test.mjs test/method-metrics.test.mjs test/network-review-guards.test.mjs test/benchmark-network.test.mjs test/command-storage.test.mjs",
     "build": "tsc -b && next build web --webpack",
     "typecheck": "tsc -b && tsc --noEmit -p web",
     "bff": "node dist/cli.js",
     "test:integration": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/auth.test.mjs",
+    "test:research": "tsc -b && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/benchmark-research.mjs",
+    "test:research-browser": "pnpm --filter @blobbus/benchmark-runner build && pnpm run build && BB_TEST_RESEARCH_BROWSER=1 bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/benchmark-research.mjs",
     "test:jobs-browser": "pnpm run build && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/browser.test.mjs",
     "test:policy": "pnpm run build && pnpm --filter @blobbus/demo-producer --filter @blobbus/publisher run build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/policy-browser.mjs",
     "test:event-content": "pnpm run build && pnpm --filter @blobbus/reader --filter @blobbus/demo-producer --filter @blobbus/demo-consumer run build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/event-content.mjs",
@@ -15,6 +18,7 @@
     "test:cloud": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs"
   },
   "dependencies": {
+    "@blobbus/chain": "workspace:*",
     "@blobbus/config": "workspace:*",
     "@blobbus/db": "workspace:*",
     "@blobbus/sdk": "workspace:*",

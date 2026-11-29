@@ -1,5 +1,6 @@
 import { courseCaptures } from './course-captures.mjs'
 import { checkPolicyMoney } from './policy-money.mjs'
+import { checkPolicyNavigation } from './policy-navigation.mjs'
 import { flushNetwork } from '../../publisher/test/flush-network.mjs'
 import {
   provisionSender,
@@ -242,6 +243,7 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
   await page
     .getByRole('heading', { name: 'Редактирование черновика' })
     .waitFor()
+  const checkSavedNavigation = await checkPolicyNavigation(page, { evidenceDir: process.env.BB_POLICY_EVIDENCE })
   const budgetPath = '/v1/control/sender-budget?appId='
   const readBudget = (appId, headers) =>
     publisher.inject({ url: budgetPath + appId, headers })
@@ -297,6 +299,7 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
       payload,
     })
   await page.getByText('2', { exact: true }).first().waitFor()
+  await checkSavedNavigation()
   assert.equal(
     (
       await patch(

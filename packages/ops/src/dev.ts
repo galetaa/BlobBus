@@ -119,6 +119,8 @@ async function launch(loaded: Loaded) {
   for (const key of [
     'BB_READER_ORIGIN',
     'BB_READER_API_KEY_FILE',
+    'BB_READER_RPC_SOURCE_ID',
+    'BB_BENCHMARK_NETWORK_CONFIG_FILE',
     'CLOUD_ENABLED',
     'CLOUD_INSTALLATION_ID',
     'CLOUD_MODERATION_WORKSPACES_FILE',

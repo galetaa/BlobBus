@@ -125,6 +125,7 @@ export async function editProfileInTwoSessions(
       const response = await failed
       assert.equal(response.status(), 503)
       assert.equal((await response.json()).error.code, 'CLOUD_UNAVAILABLE')
+      const failedRequestId = (await response.json()).error.requestId
       const retry = desktop.getByRole('button', {
         name: 'Повторить сохранение',
       })
@@ -132,6 +133,14 @@ export async function editProfileInTwoSessions(
       const refresh = await onResponse(desktop, url, 'GET')
       assert.equal(refresh.status(), 503)
       assert.equal(await field(desktop).inputValue(), draft)
+      await desktop.getByText(/^Данные устарели\. Последняя успешная синхронизация:/).first().waitFor()
+      const diagnostic = desktop.getByRole('alert').filter({ hasText: failedRequestId })
+      await diagnostic.getByText('Безопасная диагностика', { exact: true }).click()
+      const support = JSON.parse(await diagnostic.locator('pre.support-bundle').textContent())
+      assert.equal(support.requestId, failedRequestId)
+      assert.equal(support.code, 'CLOUD_UNAVAILABLE')
+      assert.equal(support.method, 'PATCH')
+      assert(!JSON.stringify(support).includes(draft), 'profile text must not enter support diagnostics')
       assert.equal(await desktop.getByText(/^Сохранена версия/).count(), 0)
       assert.equal(
         await desktop

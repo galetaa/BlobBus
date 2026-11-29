@@ -1,0 +1,26 @@
+.research-intro p + p, .research-form > p, .research-preview > p, .research-results > p { margin-top: .8rem; line-height: 1.7; }
+.research-form fieldset { display: grid; gap: .85rem; margin-top: 1.2rem; }
+.research-form > button, .research-preview > button { margin-top: 1rem; }
+.research-preview { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.3rem; }
+.research-preview details, .research-results > details { margin-top: 1rem; }
+.research-preview pre, .research-results pre { max-height: 28rem; overflow: auto; }
+.research-results { padding: 1.6rem; min-width: 0; }
+.research-table-scroll { max-width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: .6rem; margin: 1.2rem 0; }
+.research-table-scroll table { border-collapse: collapse; width: 100%; min-width: 52rem; font-size: .875rem; }
+.research-table-scroll caption { padding: 1rem; text-align: left; color: var(--secondary); font-size: .875rem; }
+.research-table-scroll th, .research-table-scroll td { padding: .9rem; text-align: left; border-top: 1px solid var(--line); vertical-align: top; font-variant-numeric: tabular-nums; }
+.research-table-scroll thead { background: #e9f0ea; }
+.research-table-scroll tbody th { min-width: 13rem; }
+.research-table-scroll .research-featured { background: #edf5e8; color: #194f45; font-weight: 600; }
+.research-policy-details { display: grid; gap: .65rem; margin: 1.4rem 0; }
+.research-policy-details > details { border: 1px solid var(--line); border-radius: .65rem; padding: .9rem 1rem; min-width: 0; }
+.research-policy-details summary { cursor: pointer; line-height: 1.6; font-size: .9rem; }
+.research-policy-details ul { padding-left: 1.3rem; }
+.research-policy-details li { margin-top: .35rem; overflow-wrap: anywhere; font-size: .875rem; }
+.research-policy-details h3 { margin-top: 1rem; }
+.research-policy-details .bench-values { margin-top: 1rem; }
+@media (max-width: 600px) {
+  .research-results { padding: 1rem; }
+  .research-policy-details .bench-values { display: block; }
+  .research-policy-details .bench-values dd { margin: .25rem 0 .8rem; overflow-wrap: anywhere; }
+}

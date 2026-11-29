@@ -1,0 +1,97 @@
+{
+  "api": {
+    "suite": "api",
+    "seed": "bb-wire-v1",
+    "start": 0,
+    "completed": 284967,
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-API-005",
+      "T-API-006"
+    ],
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "requested": 284967,
+    "timing": {
+      "durationSeconds": null,
+      "startedAt": "2026-11-29T01:50:59.867Z",
+      "finishedAt": "2026-11-29T01:52:12.941Z",
+      "elapsedMs": 73074.34489000001,
+      "cpuMicros": {
+        "user": 78212088,
+        "system": 452562
+      }
+    },
+    "traceSha256": "73505450eca5c816961a1594cb5256bb6887369953dd38053933f2fad7ea85af"
+  },
+  "codec": {
+    "suite": "codec",
+    "seed": "bb-wire-v1",
+    "start": 0,
+    "completed": 29897,
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-PROTO-006",
+      "T-PROTO-009",
+      "T-PROTO-010"
+    ],
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "requested": 29897,
+    "timing": {
+      "durationSeconds": null,
+      "startedAt": "2026-11-29T01:50:59.877Z",
+      "finishedAt": "2026-11-29T01:52:24.242Z",
+      "elapsedMs": 84365.185821,
+      "cpuMicros": {
+        "user": 84241008,
+        "system": 626670
+      }
+    },
+    "traceSha256": "c4ff73b05afc4b22e76a320a873ec09e3cec23424cfe61e587501fb04bb80f1a"
+  },
+  "consumer": {
+    "requirement": "REQ-TEST-003",
+    "tests": [
+      "T-PROTO-012",
+      "T-PROTO-014",
+      "T-REL-008"
+    ],
+    "seeds": [
+      "gpu-consumer-a",
+      "gpu-consumer-b",
+      "gpu-consumer-c",
+      "gpu-consumer-d"
+    ],
+    "start": 0,
+    "stepsPerEpisode": 250,
+    "completedEpisodes": 134,
+    "checkedActions": 33500,
+    "outcomes": {
+      "APPLIED": 8040,
+      "REOPENED": 2626,
+      "BLOCKED_GAP": 2685,
+      "DELIVERY_VALIDATION_FAILED": 5224,
+      "DUPLICATE": 14925
+    },
+    "fixtureSha256": "e18cc96214b97adcb63d13d7c95e6bdca143b7ee3ef72e577586e16b46ad7439",
+    "expectedBusinessSha256": "5ef09ee7a4363198b05051ab3b4e4a16540bcc48132212771939396ef973b73c",
+    "node": "v22.21.1",
+    "commit": "115946da642d280b761d8eefddf30495bb091300",
+    "trackedChanges": false,
+    "episodes": 134,
+    "timing": {
+      "durationSeconds": null,
+      "startedAt": "2026-11-29T01:51:00.194Z",
+      "finishedAt": "2026-11-29T01:52:38.084Z",
+      "elapsedMs": 97889.581483,
+      "cpuMicros": {
+        "user": 97977703,
+        "system": 2011972
+      }
+    },
+    "traceSha256": "2defea6aa82707f3f5a480d40d17a9b96baa581a76cff1d4ad7256be1f7b4594"
+  }
+}

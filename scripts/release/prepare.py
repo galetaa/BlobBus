@@ -18,6 +18,13 @@ def run(cwd, env, args, *, capture=False):
     return result.stdout
 
 
+def publish(stage, dest):
+    # The staging directory and destination share a filesystem. GNU mv uses
+    # no-replace rename on the supported Linux target, including for empty dirs.
+    subprocess.run(["mv", "--no-clobber", "--no-target-directory", "--", stage, dest], check=True)
+    require(not stage.exists(), "output already exists")
+
+
 def build(dest, commit, config, offline):
     require(not dest.exists() and not dest.is_symlink(), "output already exists")
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -73,8 +80,7 @@ def build(dest, commit, config, offline):
                     "node": node, "pnpm": pnpm, "configuration": snapshot,
                     "buildSha256": index_hash(file_index(target)), "files": files}
         save(bundle / "release.json", manifest)
-        require(not dest.exists(), "output already exists")
-        bundle.rename(dest)
+        publish(bundle, dest)
         return {"state":"PREPARED", "bundle":str(dest), "sha256":sha(dest / "release.json"),
                 "commit":commit, "buildSha256":manifest["buildSha256"], "members":len(files)}
 

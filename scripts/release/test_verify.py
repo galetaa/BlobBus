@@ -9,9 +9,26 @@ from pathlib import Path
 from acceptance import check_capabilities, check_coverage
 from bundle import ROOT, members
 from verify import check_migrations
+from prepare import publish
 
 
 class ReleaseReviewTests(unittest.TestCase):
+    def test_no_replace_publication_preserves_an_existing_empty_directory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            stage, dest = root / "stage", root / "dest"
+            stage.mkdir()
+            (stage / "release.json").touch()
+            dest.mkdir()
+            original = dest.stat().st_ino
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                publish(stage, dest)
+            self.assertTrue(stage.is_dir())
+            self.assertEqual(dest.stat().st_ino, original)
+            self.assertEqual(list(dest.iterdir()), [])
+            publish(stage, root / "fresh")
+            self.assertTrue((root / "fresh/release.json").is_file())
+
     def test_common_migration_cannot_move_between_stores(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

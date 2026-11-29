@@ -30,9 +30,9 @@ def qualify(original, pin):
         base = Path(temp) / "candidate"
         shutil.copytree(original, base)
         manifest = base / "release.json"
-        def change(name, edit, reason):
+        def change(name, edit, reason, dependencies=()):
             path = base / name
-            prior = path.read_bytes()
+            prior = {p: p.read_bytes() for p in [path, *(base / dep for dep in dependencies)]}
             orig = manifest.read_bytes()
             try:
                 edit(path)
@@ -43,12 +43,28 @@ def qualify(original, pin):
                 require(reason in outcome["reason"], "unexpected rejection reason")
                 checks.append(name)
             finally:
-                path.write_bytes(prior)
+                for changed, data in prior.items():
+                    changed.write_bytes(data)
                 manifest.write_bytes(orig)
         change("source/package.json", lambda p: p.write_bytes(p.read_bytes() + b" "), "differs from Git")
         change("build/apps/reader/dist/cli.js", lambda p: p.write_bytes(p.read_bytes() + b" "), "build digest mismatch")
         change("configuration/profile.json", lambda p: p.write_bytes(p.read_bytes() + b" "), "config member mismatch")
         change("inventory/third-party-notices.txt", lambda p: p.write_bytes(b"empty"), "inventory checksum mismatch")
+        def replace_source_pin(path):
+            art = read(path)
+            art["metadata"]["sources"]["src/BlobBusRegistry.sol"]["keccak256"] = "0x" + "00" * 32
+            save(path, art)
+        change("build/contracts/out/BlobBusRegistry.sol/BlobBusRegistry.json", replace_source_pin, "check-contract-sources")
+        def omit_dependency(path):
+            bom = read(path)
+            parent = next(p for p in bom["dependencies"] if p["ref"] == "workspace:apps/publisher")
+            parent["dependsOn"].remove("workspace:packages/db")
+            save(path, bom)
+            summary_path = base / "inventory/inventory.json"
+            summary = read(summary_path)
+            summary["sha256"]["bom.cdx.json"] = sha(path)
+            save(summary_path, summary)
+        change("inventory/bom.cdx.json", omit_dependency, "check-inventory", ["inventory/inventory.json"])
         def reorder(path):
             data = read(path)
             data["stores"]["reader"].reverse()

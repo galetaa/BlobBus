@@ -50,6 +50,9 @@ def check_build(base, source):
                 for k in ("bytecode", "deployedBytecode")), "incomplete Registry artifact")
     compiler = tomllib.loads((source / "contracts/foundry.toml").read_text())["profile"]["default"]
     meta = artifact["metadata"]
+    normalize_abi = lambda entries: sorted(json.dumps(entry, sort_keys=True) for entry in entries)
+    require(normalize_abi(artifact["abi"]) == normalize_abi(meta["output"]["abi"]), "Registry ABI metadata mismatch")
+    trusted_node("scripts/release/check-contract-sources.mjs", base)
     require(meta["compiler"]["version"].split("+")[0] == compiler["solc_version"] and
             meta["settings"]["evmVersion"] == compiler["evm_version"] and
             meta["settings"]["optimizer"] == {"enabled": compiler["optimizer"], "runs": compiler["optimizer_runs"]},
@@ -63,6 +66,8 @@ def verify_candidate(base, pin):
     require(record["format"] == FORMAT, "unsupported release format")
     require(set(files) == set(record["files"]), "release member set mismatch")
     require(all(sha(path) == record["files"][name] for name, path in files.items()), "release member digest mismatch")
+    roots = {name.partition("/")[0] for name in files}
+    require(roots == {"source", "build", "inventory", "configuration", "migrations.json"}, "unexpected release layout")
     source = base / "source"
     commit = record["commit"]
     expected = source_files(commit)

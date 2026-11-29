@@ -4,6 +4,7 @@ import { Buffer } from 'node:buffer'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { loadavg } from 'node:os'
 import { performance } from 'node:perf_hooks'
 import process from 'node:process'
 import test from 'node:test'
@@ -108,6 +109,8 @@ async function seed(admission, count) {
     })
     assert.equal(receipt.result, 'ACCEPTED')
     heads[i] = id
+    if ((n + 1) % 10000 === 0)
+      process.stderr.write(`admitted ${n + 1}/${count}\n`)
   }
   return lengths
 }
@@ -155,12 +158,15 @@ async function rowCounters(worker, metrics) {
 
 test('measure complete production dispatch decisions on a durably admitted queue', async (t) => {
   const smoke = process.env.BB_NFR_SMOKE === '1'
+  const diagnostic = process.env.BB_NFR_FULL_DIAGNOSTIC === '1'
+  assert(!(smoke && diagnostic), 'choose one campaign size')
+  const mode = smoke ? 'smoke' : diagnostic ? 'full-diagnostic' : 'reference'
   const count = smoke ? 400 : 100000
   const ticks = smoke ? 4 : 600
   const output = process.env.BB_NFR_OUTPUT
   assert(output, 'BB_NFR_OUTPUT must name a new report')
   const { profile, referenceSize } = hostProfile()
-  if (!smoke)
+  if (mode === 'reference')
     assert(
       referenceSize,
       'full qualification requires the reference CPU, memory and SSD',
@@ -181,10 +187,21 @@ test('measure complete production dispatch decisions on a durably admitted queue
     '0',
     '100000000000',
   )
+  const settings = (
+    await worker.query(`SELECT current_setting('fsync') AS fsync,
+    current_setting('synchronous_commit') AS synchronous_commit, current_setting('full_page_writes') AS full_page_writes`)
+  ).rows[0]
+  assert.deepEqual(settings, {
+    fsync: 'on',
+    synchronous_commit: 'on',
+    full_page_writes: 'on',
+  })
+  const seedStart = performance.now()
   const lengths = await seed(
     new AdmissionStore(worker, ctx, manifest, config),
     count,
   )
+  const seedMs = performance.now() - seedStart
   const distribution = await owner.query(
     'SELECT queued_count FROM publisher.producer_counters WHERE context_id=$1',
     [ctx],
@@ -214,6 +231,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const verificationStartupMs = performance.now() - threadStart
   const lease = await claimSender(worker, account, randomUUID(), 60000)
   assert(lease)
+  const loadBeforeTicks = loadavg()
   const samples = []
   const cpuPrefix = process.env.BB_NFR_CPU_PREFIX
   const network = {
@@ -301,6 +319,8 @@ test('measure complete production dispatch decisions on a durably admitted queue
       })
       // Outside the timed interval, release only an unsigned PREPARED family.
       await cancelPrepared(worker, ctx, lease, result.familyId)
+      if ((i + 1) % 100 === 0)
+        process.stderr.write(`measured ${i + 1}/${ticks} ticks\n`)
     }
   } finally {
     observer.close()
@@ -317,7 +337,11 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const p95Ms = ordered[Math.ceil(ordered.length * 0.95) - 1]
   const report = {
     test: 'T-NFR-002',
-    mode: smoke ? 'smoke' : 'reference',
+    mode,
+    referenceSize,
+    settings,
+    seedMs,
+    hostLoadAverage: { beforeTicks: loadBeforeTicks, afterTicks: loadavg() },
     profile,
     rows: count,
     lanes: 400,

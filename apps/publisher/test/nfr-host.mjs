@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
+import { cpus } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import process from 'node:process'
 
@@ -40,6 +41,8 @@ export function hostProfile() {
       const [quota, period] = value.split(' ').map(Number)
       return quota / period
     }),
+    cpuModel: cpus()[0]?.model ?? null,
+    swapMaxBytes: inheritedLimit(cgroup, 'memory.swap.max', Number),
     memoryMaxBytes: inheritedLimit(cgroup, 'memory.max', Number),
     cpuAffinity: /^Cpus_allowed_list:\s*(.+)$/m.exec(
       textFile('/proc/self/status'),

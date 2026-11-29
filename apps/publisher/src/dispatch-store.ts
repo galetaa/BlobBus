@@ -1,3 +1,4 @@
+import { cancelPrepared } from './reconciliation.js'
 import { finishFlush } from './scheduler-flush.js'
 import type { decideWait, Predictor, WaitInput } from '@blobbus/scheduler'
 import { applyFairProgress } from './fair-state.js'
@@ -16,6 +17,7 @@ import {
 import type { ApplicationManifest } from '@blobbus/config'
 import {
   createElectraSidecar,
+  electraVersionedHash,
   registryBatch,
   signRegistryTransaction,
   signCheckpointTransaction,
@@ -332,8 +334,8 @@ export class DispatchStore {
     const selected = estimate.prices.selected
     if (!selected) throw new Error('NO_FEASIBLE_TRANSPORT')
     const transport = selected.transport
-    const material =
-      transport === 'BLOB' ? createElectraSidecar(batch, 'electra') : undefined
+    const versionedHash =
+      transport === 'BLOB' ? electraVersionedHash(batch) : null
     const gas = transport === 'BLOB' ? estimate.blob : estimate.calldata
     if (!gas || input.tip < 0n || input.tip > estimate.quote.maxFeePerGas)
       throw new Error('INVALID_FEE_TERMS')
@@ -470,7 +472,7 @@ export class DispatchStore {
           String(nonce),
           batchId,
           String(gas.gasLimit),
-          material ? dbBytes(material.versionedHash) : null,
+          versionedHash ? dbBytes(versionedHash) : null,
         ],
       )
       await reserveAttempt(
@@ -481,7 +483,7 @@ export class DispatchStore {
         attemptId,
         estimate.quote.maxFeePerGas,
         input.tip,
-        material ? estimate.quote.maxFeePerBlobGas : 0n,
+        versionedHash ? estimate.quote.maxFeePerBlobGas : 0n,
         price.upperWei,
       )
       if (input.flushId)
@@ -655,10 +657,17 @@ export class DispatchStore {
       const batch = registryBatch(context, records)
       if (batch.hash !== dbHex(row.batch_hash))
         throw new Error('BATCH_HASH_MISMATCH')
-      const material =
-        row.transport === 'BLOB'
-          ? createElectraSidecar(batch, 'electra')
-          : undefined
+      let material: ReturnType<typeof createElectraSidecar> | undefined
+      if (row.transport === 'BLOB') {
+        try {
+          material = createElectraSidecar(batch, 'electra')
+        } catch (error) {
+          // A prior signed generation keeps ownership of the nonce and funds.
+          if (row.generation === 0)
+            await cancelPrepared(this.db, this.contextId, lease, familyId)
+          throw error
+        }
+      }
       if (
         material &&
         (!row.blob_versioned_hash ||

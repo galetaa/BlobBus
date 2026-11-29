@@ -1,5 +1,6 @@
 import { qualifyIntakeRestart } from './restart-intake.mjs'
 import { performance } from 'node:perf_hooks'
+import { createRequire } from 'node:module'
 import { notificationFrames } from '@blobbus/config/notification'
 import { formatApiKey } from '@blobbus/config/api-key'
 import test from 'node:test'
@@ -700,6 +701,25 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
     sender.prepare(lease, await inputs([ids[1]])),
     /PREFIX_BLOCKED/,
   )
+  const kzg = createRequire(import.meta.resolve('@blobbus/chain'))('c-kzg')
+  const failedProof = t.mock.method(kzg, 'verifyBlobKzgProof', () => false)
+  const unsigned = await sender.prepare(lease, await inputs([ids[0]], true))
+  assert.equal(failedProof.mock.callCount(), 0)
+  const unexpectedSign = () => assert.fail('signer called before KZG verification')
+  await assert.rejects(sender.sign(lease, unsigned, unexpectedSign), /INVALID_LOCAL_KZG_PROOF/)
+  assert.equal(failedProof.mock.callCount(), 1)
+  failedProof.mock.restore()
+  const unsignedState = await pool.query(
+    `SELECT f.resolution,t.state,t.tx_hash,t.network_bytes,a.next_nonce FROM publisher.nonce_families f
+     JOIN publisher.tx_attempts t ON t.family_id=f.id
+     JOIN publisher.signer_accounts a ON a.id=f.signer_account_id WHERE f.id=$1`,
+    [unsigned],
+  )
+  assert.deepEqual(unsignedState.rows[0], {
+    resolution: 'CANCELLED', state: 'CANCELLED', tx_hash: null, network_bytes: null, next_nonce: '0',
+  })
+  assert.deepEqual(await discoverQueue(pool, ctx, new Date()), ids)
+  assert.equal((await sender.funds(account)).activeUpperReservations, 0n)
   const input = await inputs([ids[0]], true)
   const same = await Promise.all([
     sender.prepare(lease, input),
@@ -855,6 +875,13 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
     (await sender.funds(account)).activeUpperReservations,
     replacedUpper,
   )
+  const failedReplacementProof = t.mock.method(kzg, 'verifyBlobKzgProof', () => false)
+  await assert.rejects(sender.sign(lease, family, unexpectedSign), /INVALID_LOCAL_KZG_PROOF/)
+  failedReplacementProof.mock.restore()
+  assert.equal((await sender.funds(account)).activeUpperReservations, replacedUpper)
+  assert.equal((await pool.query(
+    'SELECT resolution FROM publisher.nonce_families WHERE id=$1', [family],
+  )).rows[0].resolution, 'OPEN')
   const replacementHash = await sender.sign(lease, family, (d) =>
     payer.sign({ hash: d }),
   )

@@ -98,6 +98,11 @@ function committedBatch(batch: RegistryBatch, activeFork: string) {
   return entry
 }
 
+// The immutable nonce intent stores the same versioned hash used for simulation.
+export function electraVersionedHash(batch: RegistryBatch) {
+  return committedBatch(batch, 'electra').versionedHash
+}
+
 export function createElectraSidecar(batch: RegistryBatch, activeFork: string) {
   const material = proveBlob(committedBatch(batch, activeFork))
   boundSidecars.set(material, batch.hash)
@@ -137,8 +142,7 @@ function blobCall(batch: RegistryBatch, versionedHash: Hex) {
   })
 }
 
-// eth_estimateGas needs BLOBHASH(0), without a network-wrapper proof. When the
-// worker selects blob, prepare and signing still require verified full material.
+// Gas simulation uses BLOBHASH(0). Signing requires the verified network wrapper.
 export function estimateElectraCall(
   batch: RegistryBatch,
   transport: 'CALLDATA' | 'BLOB',
@@ -146,7 +150,7 @@ export function estimateElectraCall(
 ) {
   if (material || transport === 'CALLDATA')
     return registryCall(batch, transport, material)
-  return blobCall(batch, committedBatch(batch, 'electra').versionedHash)
+  return blobCall(batch, electraVersionedHash(batch))
 }
 
 export function verifyElectraBlob(

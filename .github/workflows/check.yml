@@ -31,11 +31,13 @@ jobs:
       - run: python3 -B -m unittest discover -s scripts/release
       - run: python3 -B -m unittest discover -s apps/benchmark-runner/analysis
       - run: pnpm test:unit
-      - name: Check generated BB-1 events and SQLite delivery sequences
+      - name: Check BB-1 identities, wire formats, API inputs and SQLite delivery
         id: properties
         run: |
           mkdir -p "$RUNNER_TEMP/blobbus-properties"
           pnpm protocol:properties --cases 128 --output "$RUNNER_TEMP/blobbus-properties/identity.json"
+          pnpm wire:properties --suite codec --cases 128 --output "$RUNNER_TEMP/blobbus-properties/codec.json"
+          pnpm wire:properties --suite api --cases 128 --output "$RUNNER_TEMP/blobbus-properties/api.json"
           pnpm consumer:properties --episodes 4 --output "$RUNNER_TEMP/blobbus-properties/consumer.json"
       - name: Preserve property seeds and results
         if: success() || steps.properties.outcome == 'failure'

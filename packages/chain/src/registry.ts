@@ -55,33 +55,51 @@ export function registryBatch(
 }
 export type RegistryBatch = ReturnType<typeof registryBatch>
 
-// Rebuild the KZG evidence from durable bytes. The caller binds the result to the signed intent.
-export function electraBlobMaterial(blob: Uint8Array) {
+function commitBlob(blob: Uint8Array) {
   if (blob.length !== 131072) throw new Error('INVALID_KZG_LENGTH')
+  const commitment = initializeKzg().blobToKzgCommitment(blob)
+  const hash = createHash('sha256').update(commitment).digest()
+  hash[0] = 1
+  return { blob, commitment, versionedHash: bytes32(bytesToHex(hash)) }
+}
+
+function proveBlob({
+  blob,
+  commitment,
+  versionedHash,
+}: ReturnType<typeof commitBlob>) {
   const kzg = initializeKzg()
-  const commitment = kzg.blobToKzgCommitment(blob)
   const proof = kzg.computeBlobKzgProof(blob, commitment)
   if (!kzg.verifyBlobKzgProof(blob, commitment, proof))
     throw new Error('INVALID_LOCAL_KZG_PROOF')
-  const hash = createHash('sha256').update(commitment).digest()
-  hash[0] = 1
   const sidecar = Object.freeze({
     blob: bytesToHex(blob),
     commitment: bytesToHex(commitment),
     proof: bytesToHex(proof),
   })
-  return Object.freeze({
-    versionedHash: bytes32(bytesToHex(hash)),
-    sidecar,
-  })
+  return Object.freeze({ versionedHash, sidecar })
+}
+
+// Rebuild independently from the caller's durable blob bytes.
+export function electraBlobMaterial(blob: Uint8Array) {
+  return proveBlob(commitBlob(blob))
+}
+
+// Keep packed bytes private and scoped to this immutable, locally verified batch.
+const commitments = new WeakMap<RegistryBatch, ReturnType<typeof commitBlob>>()
+function committedBatch(batch: RegistryBatch, activeFork: string) {
+  if (!verifiedBatches.has(batch)) throw new Error('UNVERIFIED_BATCH')
+  if (activeFork !== 'electra') throw new Error('UNSUPPORTED_BLOB_FORK')
+  let entry = commitments.get(batch)
+  if (!entry) {
+    entry = commitBlob(packBlob(Buffer.from(batch.bytes.slice(2), 'hex')))
+    commitments.set(batch, entry)
+  }
+  return entry
 }
 
 export function createElectraSidecar(batch: RegistryBatch, activeFork: string) {
-  if (!verifiedBatches.has(batch)) throw new Error('UNVERIFIED_BATCH')
-  if (activeFork !== 'electra') throw new Error('UNSUPPORTED_BLOB_FORK')
-  const material = electraBlobMaterial(
-    packBlob(Buffer.from(batch.bytes.slice(2), 'hex')),
-  )
+  const material = proveBlob(committedBatch(batch, activeFork))
   boundSidecars.set(material, batch.hash)
   return material
 }
@@ -105,12 +123,30 @@ export function registryCall(
   if (!material) throw new Error('MISSING_BLOB_MATERIAL')
   if (boundSidecars.get(material) !== batch.hash)
     throw new Error('SIDECAR_BATCH_MISMATCH')
+  return blobCall(batch, material.versionedHash)
+}
+
+function blobCall(batch: RegistryBatch, versionedHash: Hex) {
   return Object.freeze({
-    ...common,
+    to: batch.registry,
+    value: 0n,
+    chainId: batch.chainId,
     type: 'eip4844' as const,
     data: batch.blobCalldata,
-    blobVersionedHashes: [material.versionedHash] as [Hex],
+    blobVersionedHashes: [versionedHash] as [Hex],
   })
+}
+
+// eth_estimateGas needs BLOBHASH(0), without a network-wrapper proof. When the
+// worker selects blob, prepare and signing still require verified full material.
+export function estimateElectraCall(
+  batch: RegistryBatch,
+  transport: 'CALLDATA' | 'BLOB',
+  material?: ElectraSidecar,
+) {
+  if (material || transport === 'CALLDATA')
+    return registryCall(batch, transport, material)
+  return blobCall(batch, committedBatch(batch, 'electra').versionedHash)
 }
 
 export function verifyElectraBlob(

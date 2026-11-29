@@ -13,7 +13,6 @@ import { dbHex, inTransaction } from '@blobbus/db/transaction'
 import { randomUUID } from 'node:crypto'
 import type { Address, Bytes32, Signature65 } from '@blobbus/protocol'
 import {
-  createElectraSidecar,
   estimateRegistryBatch,
   estimateCheckpoint,
   quoteIsFresh,
@@ -364,12 +363,11 @@ async function runDecision(
     return { state: 'EMPTY' }
   }
   const plan = await loadQueuePlan(db, ctx, store.manifest, ids)
-  const sidecar = createElectraSidecar(plan.batch, 'electra')
   const funds = await store.funds(lease.accountId)
   const estimate = await estimateRegistryBatch(
     rpc,
     plan.batch,
-    sidecar,
+    undefined,
     payer,
     fees,
     funds,

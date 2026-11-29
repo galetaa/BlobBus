@@ -16,6 +16,7 @@ import { verifyEnvelope } from '@blobbus/config'
 import {
   registryBatch,
   createElectraSidecar,
+  estimateElectraCall,
   registryCall,
   publicationAbi,
   signRegistryTransaction,
@@ -42,7 +43,13 @@ test('One verified batch binds both Registry calls, KZG material, typed tx hash 
     () => createElectraSidecar(batch, 'fulu'),
     /UNSUPPORTED_BLOB_FORK/,
   )
+  const simulation = estimateElectraCall(batch, 'BLOB')
+  assert.throws(
+    () => estimateElectraCall({ ...batch }, 'BLOB'),
+    /UNVERIFIED_BATCH/,
+  )
   const material = createElectraSidecar(batch, 'electra')
+  assert.deepEqual(simulation, registryCall(batch, 'BLOB', material))
   assert.throws(
     () => registryCall(batch, 'BLOB', { ...material }),
     /SIDECAR_BATCH_MISMATCH/,
@@ -91,6 +98,15 @@ test('One verified batch binds both Registry calls, KZG material, typed tx hash 
     policy,
     funds,
   )
+  const estimatedFromCommitment = await estimateRegistryBatch(
+    rpc,
+    batch,
+    undefined,
+    payer.address.toLowerCase(),
+    policy,
+    funds,
+  )
+  assert.deepEqual(estimatedFromCommitment, estimated)
   assert.equal(estimated.prices.blob.reason, 'ESTIMATE_UNAVAILABLE')
   assert.equal(estimated.prices.selected.transport, 'CALLDATA')
   await assert.rejects(

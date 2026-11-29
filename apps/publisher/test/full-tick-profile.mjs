@@ -30,6 +30,7 @@ import {
   provisionSender,
   renewSender,
 } from '../dist/sender-account.js'
+import { profileTick } from './tick-cpu-profile.mjs'
 import { schedulerQueryPlans } from './scheduler-query-plans.mjs'
 import { hostProfile } from './nfr-host.mjs'
 
@@ -206,6 +207,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const lease = await claimSender(worker, account, randomUUID(), 60000)
   assert(lease)
   const samples = []
+  const cpuPrefix = process.env.BB_NFR_CPU_PREFIX
   const network = {
     fairWeights: {},
     adaptive: { observer, globalCap: config.policy.globalCap },
@@ -231,7 +233,10 @@ test('measure complete production dispatch decisions on a durably admitted queue
       const before = await rowCounters(worker, metrics)
       observer.startTick()
       const start = performance.now()
-      const result = await dispatchTick(store, lease, network)
+      const result = await profileTick(
+        () => dispatchTick(store, lease, network),
+        cpuPrefix ? cpuPrefix + '-' + i + '.cpuprofile' : undefined,
+      )
       const elapsedMs = performance.now() - start
       const memory = process.memoryUsage()
       const after = await rowCounters(worker, metrics)
@@ -307,6 +312,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
     p95Ms,
     thresholdMs: 100,
     setupMs,
+    cpuSampling: Boolean(cpuPrefix),
     queryPlans,
     rpc: 'fixed local observations; no broadcast',
     inputState:

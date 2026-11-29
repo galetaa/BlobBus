@@ -4,7 +4,7 @@ import { BaseError, RpcRequestError, numberToHex, type Hex } from 'viem'
 import { address, bytes32, uint256, type Address } from '@blobbus/protocol'
 import { priceTransports, type Funds, type GasEstimate } from './cost.js'
 import {
-  registryCall,
+  estimateElectraCall,
   type ElectraSidecar,
   type RegistryBatch,
 } from './registry.js'
@@ -31,7 +31,7 @@ export interface EstimationPolicy {
 export async function estimateRegistryBatch(
   rpc: CallRpc,
   batch: RegistryBatch,
-  material: ElectraSidecar,
+  material: ElectraSidecar | undefined,
   payer: Address,
   policy: EstimationPolicy,
   budget: Omit<Funds, 'balance'>,
@@ -53,7 +53,7 @@ export async function estimateRegistryBatch(
   const simulate = async (
     type: 'CALLDATA' | 'BLOB',
   ): Promise<GasEstimate | null> => {
-    const call = registryCall(batch, type, material)
+    const call = estimateElectraCall(batch, type, material)
     const tx = {
       from: address(payer),
       to: call.to,

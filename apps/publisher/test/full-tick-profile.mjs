@@ -12,6 +12,7 @@ import pg from 'pg'
 import { bytesToHex, numberToHex } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
 import { loadApplicationManifest, sha256Hex } from '@blobbus/config'
+import { prepareElectraKzg } from '@blobbus/chain'
 import { migrateStore } from '@blobbus/db/migrations'
 import { hashEvent, hashPayload } from '@blobbus/protocol'
 import { AdmissionStore } from '../dist/admission.js'
@@ -199,6 +200,9 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const observer = new ArrivalObserver(listen, ctx)
   await observer.connect()
   const store = new DispatchStore(worker, ctx, manifest, config.digest)
+  const initStart = performance.now()
+  prepareElectraKzg()
+  const setupMs = performance.now() - initStart
   const lease = await claimSender(worker, account, randomUUID(), 60000)
   assert(lease)
   const samples = []
@@ -243,7 +247,12 @@ test('measure complete production dispatch decisions on a durably admitted queue
         [result.familyId],
       )
       assert.equal(batch.algorithm, 'blobbus_v1')
-      const { initial, result: decision, queueCount } = batch.selection
+      const {
+        initial,
+        successors,
+        result: decision,
+        queueCount,
+      } = batch.selection
       assert.equal(queueCount, count)
       assert(
         decision.headsExamined <= 1024 &&
@@ -260,7 +269,11 @@ test('measure complete production dispatch decisions on a durably admitted queue
         heads: initial.length,
         candidates: decision.headsExamined,
         records: batch.message_count,
-        candidatePayloadBytes: batch.payload_bytes,
+        candidateMarginalBytes: [...initial, ...successors].reduce(
+          (n, head) => n + head.marginalBytes,
+          0,
+        ),
+        selectedPayloadBytes: batch.payload_bytes,
         batchBytes: batch.byte_length,
         rowsRead,
         rssBytes: memory.rss,
@@ -293,6 +306,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
     ticks,
     p95Ms,
     thresholdMs: 100,
+    setupMs,
     queryPlans,
     rpc: 'fixed local observations; no broadcast',
     inputState:

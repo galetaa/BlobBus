@@ -20,3 +20,8 @@ export function initializeKzg() {
   initialized = true
   return kzg
 }
+
+// Load and verify the pinned setup before a long-running sender advertises readiness.
+export function prepareElectraKzg(): void {
+  initializeKzg()
+}

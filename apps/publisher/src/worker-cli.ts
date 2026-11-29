@@ -10,7 +10,7 @@ import { workerLifecycle } from '@blobbus/config/worker-lifecycle'
 import type { ApplicationManifest } from '@blobbus/config'
 import { readBounded } from '@blobbus/config/files'
 import { address, bytes32, signature65, uint256 } from '@blobbus/protocol'
-import { qualifiedSources } from '@blobbus/chain'
+import { prepareElectraKzg, qualifiedSources } from '@blobbus/chain'
 import { claimSender, renewSender, dbHex } from './sender-account.js'
 import { DispatchStore } from './dispatch-store.js'
 import { dispatchTick, reconcileSenderStartup } from './dispatch-worker.js'
@@ -68,6 +68,7 @@ export async function runDispatch(
   const lifecycle = workerLifecycle()
   let startupReconciled = false
   try {
+    if (action === 'dispatch-worker') prepareElectraKzg()
     do {
       if (lifecycle.stopping) break
       const started = Date.now()

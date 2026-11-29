@@ -1,3 +1,4 @@
+import { hostProfile } from './nfr-host.mjs'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import { execFileSync } from 'node:child_process'
@@ -125,33 +126,6 @@ async function prepare({ keys, lanes, manifest }, count) {
     heads[i] = id
   }
   return events
-}
-
-function hostProfile() {
-  const cgroup =
-    '/sys/fs/cgroup' + textFile('/proc/self/cgroup').split('0::')[1]
-  const pgdir = process.env.PGHOST
-  const disk = cmd('findmnt', '-no', 'SOURCE', '--target', pgdir)
-  const profile = {
-    cpuQuota: textFile(join(cgroup, 'cpu.max')),
-    memoryMaxBytes: textFile(join(cgroup, 'memory.max')),
-    cpuAffinity: /^Cpus_allowed_list:\s*(.+)$/m.exec(
-      textFile('/proc/self/status'),
-    )[1],
-    logicalCpus: cmd('nproc'),
-    fsType: cmd('findmnt', '-no', 'FSTYPE', '--target', pgdir),
-    disk,
-    rotational: disk.startsWith('/dev/')
-      ? cmd('lsblk', '-ndo', 'ROTA', disk)
-      : null,
-    node: process.version,
-  }
-  const referenceSize =
-    profile.cpuQuota.split(' ')[0] / profile.cpuQuota.split(' ')[1] === 4 &&
-    profile.memoryMaxBytes === String(8 * 1024 ** 3) &&
-    profile.logicalCpus === '4' &&
-    profile.rotational === '0'
-  return { profile, referenceSize, cgroup }
 }
 
 async function runPhase({

@@ -1,0 +1,67 @@
+// Collect EXPLAIN ANALYZE only in an extra read-only selection after the timed campaign.
+import assert from 'node:assert/strict'
+import { discoverWeightedPlan } from '../dist/queue-plan.js'
+
+function scanRows(plan) {
+  const children = (plan.Plans ?? []).reduce(
+    (n, child) => n + scanRows(child),
+    0,
+  )
+  // Bitmap Heap Scan counts returned/rechecked heap tuples; its bitmap index
+  // children address the same tuples. Index pages and buffer hits have other units.
+  if (!plan['Relation Name'] || !plan['Node Type'].includes('Scan'))
+    return children
+  return (
+    plan['Actual Loops'] *
+      (plan['Actual Rows'] +
+        (plan['Rows Removed by Filter'] ?? 0) +
+        (plan['Rows Removed by Index Recheck'] ?? 0)) +
+    children
+  )
+}
+
+export async function schedulerQueryPlans(pool, contextId) {
+  const queries = new Map()
+  const measured = {
+    async connect() {
+      const client = await pool.connect()
+      return {
+        async query(sql, args) {
+          if (/^\s*SELECT\b/i.test(sql)) {
+            const { rows } = await client.query(
+              'EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON) ' + sql,
+              args,
+            )
+            const plan = rows[0]['QUERY PLAN'][0].Plan
+            const rowsExamined = scanRows(plan)
+            const summary = queries.get(sql) ?? {
+              sql,
+              calls: 0,
+              rowsExamined: 0,
+              maxRowsExamined: -1,
+              planWithMostRows: null,
+            }
+            summary.calls++
+            summary.rowsExamined += rowsExamined
+            if (rowsExamined > summary.maxRowsExamined) {
+              summary.maxRowsExamined = rowsExamined
+              summary.planWithMostRows = plan
+            }
+            queries.set(sql, summary)
+          }
+          return client.query(sql, args)
+        },
+        release: (discard) => client.release(discard),
+      }
+    },
+  }
+  const plan = await discoverWeightedPlan(measured, contextId, new Date(), {})
+  assert(plan.initial.length && queries.size)
+  const statements = [...queries.values()]
+  return {
+    initial: plan.initial.length,
+    candidates: plan.result.headsExamined,
+    scanRows: statements.reduce((n, q) => n + q.rowsExamined, 0),
+    statements,
+  }
+}

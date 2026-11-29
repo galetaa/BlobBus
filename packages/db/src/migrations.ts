@@ -181,15 +181,25 @@ export async function verifyStore(
   store: StoreName,
   through?: number,
 ) {
-  const files = migrations(store)
   const client = await pool.connect()
   try {
-    const expected = through ?? files.length
-    if (!Number.isInteger(expected) || expected < 1 || expected > files.length)
-      throw new RangeError('Unknown migration version')
-    if ((await checkedVersion(client, store, files)) !== expected)
-      throw new Error('MIGRATION_REQUIRED')
+    await verifyStoreClient(client, store, through)
   } finally {
     client.release()
   }
+}
+
+// Runtime callers can check the ledger on their existing transaction connection.
+// This performs no DDL and never borrows a second connection from a bounded pool.
+export async function verifyStoreClient(
+  client: PoolClient,
+  store: StoreName,
+  through?: number,
+) {
+  const files = migrations(store)
+  const expected = through ?? files.length
+  if (!Number.isInteger(expected) || expected < 1 || expected > files.length)
+    throw new RangeError('Unknown migration version')
+  if ((await checkedVersion(client, store, files)) !== expected)
+    throw new Error('MIGRATION_REQUIRED')
 }

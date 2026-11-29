@@ -8,6 +8,7 @@ import {
   type CloudInstallation,
 } from '@blobbus/db/cloud'
 import { AuthError } from './password.js'
+import { cloudReceipt } from './cloud-receipts.js'
 
 export const revision = z
   .string()
@@ -37,21 +38,6 @@ export const profilePatch = z.strictObject({
   locale: z.enum(['ru', 'en']),
   timezone,
 })
-function receipt(r: {
-  operation_id: string
-  resource_id: string
-  result_revision: number | null
-  resource_deleted: boolean
-}) {
-  return {
-    operationId: r.operation_id,
-    resourceId: r.resource_id,
-    ...(r.result_revision === null
-      ? {}
-      : { revision: String(r.result_revision) }),
-    deleted: r.resource_deleted,
-  }
-}
 export class WorkspaceCloud {
   constructor(
     readonly db: Pool,
@@ -84,6 +70,8 @@ export class WorkspaceCloud {
         throw new AuthError(409, e.message)
       if (e instanceof Error && e.message === 'WORKSPACE_NOT_FOUND')
         throw new AuthError(404, 'WORKSPACE_NOT_FOUND')
+      if (e instanceof Error && e.message === 'CLOUD_SCHEMA_INCOMPATIBLE')
+        throw new AuthError(503, e.message)
       throw new AuthError(503, 'CLOUD_UNAVAILABLE')
     }
   }
@@ -173,7 +161,7 @@ export class WorkspaceCloud {
       if (old) {
         if (old.workspace_id !== w || !timingSafeEqual(old.request_hash, hash))
           throw new AuthError(409, 'IDEMPOTENCY_KEY_MISMATCH')
-        return receipt(old)
+        return cloudReceipt(c, old)
       }
       const profile = (
         await c.query(
@@ -238,7 +226,7 @@ export class WorkspaceCloud {
           hash,
         ],
       )
-      return receipt(record)
+      return cloudReceipt(c, record)
     })
   }
   operation(identity: CloudIdentity, id: string) {
@@ -250,9 +238,19 @@ export class WorkspaceCloud {
         )
       ).rows[0]
       if (!row) throw new AuthError(404, 'OPERATION_NOT_FOUND')
+      // The operation route has no workspace in its URL. Resolve it only from
+      // the caller's RLS-authorized receipt before enabling the same scoped
+      // moderation context used by the workspace routes.
+      if (
+        identity.role === 'owner' &&
+        this.installation.moderationWorkspaceIds.includes(row.workspace_id)
+      )
+        await c.query("SELECT set_config('bb.moderation_workspace',$1,true)", [
+          row.workspace_id,
+        ])
       return {
         workspaceId: row.workspace_id,
-        ...receipt(row),
+        ...(await cloudReceipt(c, row)),
         kind: row.kind,
         outcome: row.outcome,
       }

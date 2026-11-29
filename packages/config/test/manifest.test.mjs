@@ -300,6 +300,34 @@ test('batched verification binds each digest, signature and policy result to the
   )
 })
 
+test('verification snapshots mutable inputs and drains earlier shards when a later record is invalid', async (t) => {
+  const pool = new RecordVerificationPool(3)
+  t.after(() => pool.close())
+  const original = await verifyEnvelope(envelope, manifest)
+  assert(original.valid)
+  const context = { ...original.event.context }
+  const records = Array.from({ length: 15 }, () => ({
+    ...original.event.record,
+  }))
+  const warmup = pool.start()
+  const duringStartup = RecordVerificationPool.verify(
+    pool,
+    context,
+    records,
+    manifest.policy,
+  )
+  records[6].producer = 'invalid'
+  context.appId = envelope.schemaId
+  await warmup
+  const valid = (r) => r.valid && r.event.eventId === original.event.eventId
+  assert((await duringStartup).every(valid))
+  const check = () =>
+    RecordVerificationPool.verify(pool, original.event.context, records, manifest.policy)
+  await assert.rejects(check(), RangeError)
+  records[6] = { ...original.event.record }
+  assert((await check()).every(valid))
+})
+
 test('threadless verification and pool shutdown preserve bounded verification', async (t) => {
   const directPool = new RecordVerificationPool(0)
   t.after(() => directPool.close())

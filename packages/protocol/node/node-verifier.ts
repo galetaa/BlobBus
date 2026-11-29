@@ -127,27 +127,39 @@ export class RecordVerificationPool {
     }
     this.#busy = true
     try {
-      const checks = records.map((record) => prepareRecord(context, record))
-      const tuples: Tuple[] = checks.map(({ eventId, record, fields }) => [
-        eventId,
-        record.signature,
-        fields.producer,
-      ])
+      // Snapshot the primitive wire fields before a concurrent caller can mutate
+      // them while workers start. Policy and verified records stay in this thread.
+      const batchContext = { ...context }
+      const inputs = records.map((record) => ({ ...record }))
       await this.#starting
       if (this.#closed) throw new Error('SIGNATURE_POOL_CLOSED')
-      const size = Math.ceil(tuples.length / this.#threads.length)
-      // Drain every posted request on failure before reusing any thread.
+      const size = Math.ceil(inputs.length / this.#threads.length)
+      // Post each shard as soon as its digests are ready. The first worker can
+      // recover signatures while the caller prepares the next shard.
       const groups = await Promise.allSettled(
-        this.#threads.map((thread, i) =>
-          thread.check(tuples.slice(i * size, (i + 1) * size)),
-        ),
+        this.#threads.map(async (thread, i) => {
+          const checks = inputs
+            .slice(i * size, (i + 1) * size)
+            .map((record) => prepareRecord(batchContext, record))
+          const tuples: Tuple[] = checks.map(({ eventId, record, fields }) => [
+            eventId,
+            record.signature,
+            fields.producer,
+          ])
+          const matches = await thread.check(tuples)
+          return checks.map((check, index) => ({
+            check,
+            matches: matches[index] === true,
+          }))
+        }),
       )
-      const results = groups.flatMap((group) => {
+      // Drain every posted request before releasing the pool or invoking policy.
+      const checked = groups.flatMap((group) => {
         if (group.status === 'rejected') throw group.reason
         return group.value
       })
-      return checks.map((check, i) =>
-        finishRecord(check, policy, results[i] === true),
+      return checked.map(({ check, matches }) =>
+        finishRecord(check, policy, matches),
       )
     } finally {
       this.#busy = false

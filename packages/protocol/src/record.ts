@@ -45,6 +45,7 @@ export interface VerifiedRecord {
   readonly eventId: Bytes32
   readonly laneId: Bytes32
 }
+const verifiedRecords = new WeakSet<VerifiedRecord>()
 export type RecordResult =
   | { readonly valid: true; readonly event: VerifiedRecord }
   | {
@@ -62,6 +63,21 @@ export async function verifyRecord(
   raw: RawRecord,
   policy: RecordPolicy,
 ): Promise<RecordResult> {
+  const check = prepareRecord(context, raw)
+  return finishRecord(
+    check,
+    policy,
+    await matchesProducer(
+      check.eventId,
+      check.record.signature,
+      check.fields.producer,
+    ),
+  )
+}
+
+// Internal to the two verification implementations. Neither preparation nor
+// finalization is exported from the protocol package's public entry points.
+export function prepareRecord(context: BatchContext, raw: RawRecord) {
   const record = Object.freeze({ ...raw })
   const snapshot = Object.freeze({
     chainId: context.chainId,
@@ -88,14 +104,23 @@ export async function verifyRecord(
   })
   const eventId = hashEvent(signingDomain, fields)
   const laneId = deriveLaneId(signingDomain, fields)
+  return { record, snapshot, signingDomain, payload, fields, eventId, laneId }
+}
+
+export function finishRecord(
+  prepared: ReturnType<typeof prepareRecord>,
+  policy: RecordPolicy,
+  signatureMatches: boolean,
+): RecordResult {
+  const { record, snapshot, signingDomain, payload, fields, eventId, laneId } =
+    prepared
   function reject(
     reason: InvalidReason,
     authenticAuthorized: boolean,
   ): RecordResult {
     return { valid: false, reason, authenticAuthorized, eventId, laneId }
   }
-  if (!(await matchesProducer(eventId, record.signature, fields.producer)))
-    return reject('INVALID_SIGNATURE', false)
+  if (!signatureMatches) return reject('INVALID_SIGNATURE', false)
   if (!policy.authorizesProducer(fields, signingDomain))
     return reject('UNAUTHORIZED_PRODUCER', false)
   if (
@@ -113,16 +138,15 @@ export async function verifyRecord(
     return reject('PAYLOAD_TOO_LARGE', true)
   if (!policy.acceptsSchema(fields, payload))
     return reject('INVALID_SCHEMA', true)
-  return {
-    valid: true,
-    event: Object.freeze({
-      [verified]: true as const,
-      record,
-      context: snapshot,
-      eventId,
-      laneId,
-    }),
-  }
+  const event = Object.freeze({
+    [verified]: true as const,
+    record,
+    context: snapshot,
+    eventId,
+    laneId,
+  })
+  verifiedRecords.add(event)
+  return { valid: true, event }
 }
 
 export function encodeBatch(
@@ -134,7 +158,7 @@ export function encodeBatch(
   const lengths: number[] = []
   for (const event of events) {
     if (
-      !event[verified] ||
+      !verifiedRecords.has(event) ||
       event.context.chainId !== context.chainId ||
       event.context.registry.toLowerCase() !== context.registry.toLowerCase() ||
       event.context.appId !== context.appId

@@ -7,15 +7,22 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./node-verifier": {
+      "types": "./dist/node/node-verifier.d.ts",
+      "import": "./dist/node/node-verifier.js"
     }
   },
   "scripts": {
-    "build": "tsc",
-    "typecheck": "tsc --noEmit",
+    "build": "tsc -b tsconfig.json tsconfig.node.json",
+    "typecheck": "tsc -b tsconfig.json tsconfig.node.json",
     "test:unit": "pnpm run build && node --test test/*.test.mjs",
     "vectors": "pnpm run build && node --test test/vectors.test.mjs"
   },
   "dependencies": {
     "viem": "2.58.8"
+  },
+  "imports": {
+    "#record": "./dist/record.js"
   }
 }

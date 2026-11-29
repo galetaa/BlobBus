@@ -30,7 +30,10 @@ import { broadcast } from './broadcast.js'
 import { cancelPrepared, reconcileFamily } from './reconciliation.js'
 import { checkRestoredNonce, type SenderLease } from './sender-account.js'
 
+import type { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
+
 export interface WorkerNetwork {
+  verificationPool?: RecordVerificationPool
   fairWeights?: Readonly<Record<string, number>>
   adaptive?: { observer: ArrivalObserver; globalCap: number }
   relayCheckpoints?: boolean
@@ -362,7 +365,13 @@ async function runDecision(
     }
     return { state: 'EMPTY' }
   }
-  const plan = await loadQueuePlan(db, ctx, store.manifest, ids)
+  const plan = await loadQueuePlan(
+    db,
+    ctx,
+    store.manifest,
+    ids,
+    network.verificationPool,
+  )
   const funds = await store.funds(lease.accountId)
   const estimate = await estimateRegistryBatch(
     rpc,

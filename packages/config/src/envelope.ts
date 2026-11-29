@@ -38,6 +38,14 @@ export async function verifyEnvelope(
   input: unknown,
   manifest: ApplicationManifest,
 ) {
+  const { context, record, expectedEventId } = parseEnvelope(input, manifest)
+  return checkExpectedEvent(
+    await verifyRecord(context, record, manifest.policy),
+    expectedEventId,
+  )
+}
+
+export function parseEnvelope(input: unknown, manifest: ApplicationManifest) {
   const e = publishEventSchema.parse(input)
   if (
     BigInt(e.chainId) !== manifest.domain.chainId ||
@@ -58,13 +66,23 @@ export async function verifyEnvelope(
     payload: e.payload,
     signature: e.signature,
   }
-  const result = await verifyRecord(
-    { chainId: BigInt(e.chainId), registry: e.registry, appId: e.appId },
+  return {
+    context: {
+      chainId: BigInt(e.chainId),
+      registry: e.registry,
+      appId: e.appId,
+    },
     record,
-    manifest.policy,
-  )
+    expectedEventId: e.expectedEventId,
+  }
+}
+
+export function checkExpectedEvent(
+  result: Awaited<ReturnType<typeof verifyRecord>>,
+  expectedEventId: string | undefined,
+) {
   const digest = result.valid ? result.event.eventId : result.eventId
-  if (e.expectedEventId !== undefined && e.expectedEventId !== digest)
+  if (expectedEventId !== undefined && expectedEventId !== digest)
     throw new Error('EVENT_ID_MISMATCH')
   return result
 }

@@ -10,6 +10,8 @@ import {
   type Bytes32,
   type VerifiedRecord,
 } from '@blobbus/protocol'
+import type { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
+import { verifyEnvelopes } from '@blobbus/config/node-envelopes'
 import { verifyEnvelope, type ApplicationManifest } from '@blobbus/config'
 import { registryBatch } from '@blobbus/chain'
 import { dbBytes, dbHex } from './sender-account.js'
@@ -28,6 +30,7 @@ export async function loadQueuePlan(
   ctx: string,
   manifest: ApplicationManifest,
   ids: readonly Bytes32[],
+  pool?: RecordVerificationPool,
 ) {
   if (
     !ids.length ||
@@ -49,31 +52,34 @@ export async function loadQueuePlan(
     [ctx, ids.map(dbBytes)],
   )
   if (rows.length !== ids.length) throw new Error('STALE_PLAN')
+  const envelopes = rows.map((row) => ({
+    protocolVersion: 1,
+    chainId: String(manifest.domain.chainId),
+    registry: manifest.domain.verifyingContract,
+    appId: manifest.appId,
+    producer: dbHex(row.producer),
+    producerEpoch: row.producer_epoch,
+    streamId: dbHex(row.stream_id),
+    sequence: row.sequence,
+    previousEventId: dbHex(row.previous_event_id),
+    schemaId: dbHex(row.schema_id),
+    eventType: Number(row.event_type),
+    createdAtMs: row.created_at_ms,
+    serviceClass: row.service_class,
+    payload: dbHex(row.payload),
+    signature: dbHex(row.signature),
+    expectedEventId: bytes32(dbHex(row.event_id)),
+  }))
+  const results = pool
+    ? await verifyEnvelopes(envelopes, manifest, pool)
+    : await Promise.all(
+        envelopes.map((envelope) => verifyEnvelope(envelope, manifest)),
+      )
   const records: VerifiedRecord[] = []
   const members: Member[] = []
-  for (const row of rows) {
-    const id = bytes32(dbHex(row.event_id))
-    const result = await verifyEnvelope(
-      {
-        protocolVersion: 1,
-        chainId: String(manifest.domain.chainId),
-        registry: manifest.domain.verifyingContract,
-        appId: manifest.appId,
-        producer: dbHex(row.producer),
-        producerEpoch: row.producer_epoch,
-        streamId: dbHex(row.stream_id),
-        sequence: row.sequence,
-        previousEventId: dbHex(row.previous_event_id),
-        schemaId: dbHex(row.schema_id),
-        eventType: Number(row.event_type),
-        createdAtMs: row.created_at_ms,
-        serviceClass: row.service_class,
-        payload: dbHex(row.payload),
-        signature: dbHex(row.signature),
-        expectedEventId: id,
-      },
-      manifest,
-    )
+  for (const [i, result] of results.entries()) {
+    const row = rows[i]!
+    const id = envelopes[i]!.expectedEventId
     if (!result.valid) throw new Error('INVALID_STORED_EVENT')
     records.push(result.event)
     members.push({

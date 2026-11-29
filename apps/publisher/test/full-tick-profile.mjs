@@ -12,6 +12,7 @@ import pg from 'pg'
 import { bytesToHex, numberToHex } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
 import { loadApplicationManifest, sha256Hex } from '@blobbus/config'
+import { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
 import { prepareElectraKzg } from '@blobbus/chain'
 import { migrateStore } from '@blobbus/db/migrations'
 import { hashEvent, hashPayload } from '@blobbus/protocol'
@@ -204,11 +205,17 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const initStart = performance.now()
   prepareElectraKzg()
   const setupMs = performance.now() - initStart
+  const verificationPool = new RecordVerificationPool()
+  t.after(() => verificationPool.close())
+  const threadStart = performance.now()
+  await verificationPool.start()
+  const verificationStartupMs = performance.now() - threadStart
   const lease = await claimSender(worker, account, randomUUID(), 60000)
   assert(lease)
   const samples = []
   const cpuPrefix = process.env.BB_NFR_CPU_PREFIX
   const network = {
+    verificationPool,
     fairWeights: {},
     adaptive: { observer, globalCap: config.policy.globalCap },
     relayCheckpoints: true,
@@ -312,6 +319,8 @@ test('measure complete production dispatch decisions on a durably admitted queue
     p95Ms,
     thresholdMs: 100,
     setupMs,
+    verificationStartupMs,
+    verificationThreads: verificationPool.threadCount,
     cpuSampling: Boolean(cpuPrefix),
     queryPlans,
     rpc: 'fixed local observations; no broadcast',

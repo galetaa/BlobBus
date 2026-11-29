@@ -71,6 +71,10 @@
     "./notification": {
       "types": "./dist/notification.d.ts",
       "import": "./dist/notification.js"
+    },
+    "./node-envelopes": {
+      "types": "./dist/node-envelopes.d.ts",
+      "import": "./dist/node-envelopes.js"
     }
   },
   "scripts": {

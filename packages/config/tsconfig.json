@@ -10,7 +10,7 @@
   },
   "references": [
     {
-      "path": "../../packages/protocol"
+      "path": "../../packages/protocol/tsconfig.node.json"
     }
   ],
   "include": [

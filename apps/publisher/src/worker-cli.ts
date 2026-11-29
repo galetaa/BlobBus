@@ -1,3 +1,4 @@
+import { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
 import { ArrivalObserver } from './arrival-observer.js'
 import { loadRuntimePolicy, type AdmissionPolicy } from './policy.js'
 import { randomUUID } from 'node:crypto'
@@ -66,9 +67,14 @@ export async function runDispatch(
     throw new Error('SENDER_CONFIGURATION_MISMATCH')
   const worker = randomUUID()
   const lifecycle = workerLifecycle()
+  const verificationPool =
+    action === 'dispatch-worker' ? new RecordVerificationPool() : undefined
   let startupReconciled = false
   try {
-    if (action === 'dispatch-worker') prepareElectraKzg()
+    if (verificationPool) {
+      prepareElectraKzg()
+      await verificationPool.start()
+    }
     do {
       if (lifecycle.stopping) break
       const started = Date.now()
@@ -143,6 +149,7 @@ export async function runDispatch(
               JSON.stringify(
                 await dispatchTick(store, lease, {
                   ...network,
+                  ...(verificationPool ? { verificationPool } : {}),
                   ...(scheduler ? { fairWeights: scheduler.weights } : {}),
                   ...(observer
                     ? {
@@ -180,5 +187,6 @@ export async function runDispatch(
   } finally {
     observer?.close()
     lifecycle.close()
+    await verificationPool?.close()
   }
 }

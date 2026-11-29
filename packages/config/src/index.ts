@@ -207,4 +207,8 @@ export function loadApplicationManifest(
   })
 }
 export type ApplicationManifest = ReturnType<typeof loadApplicationManifest>
-export * from './envelope.js'
+export {
+  publishEventSchema,
+  verifyEnvelope,
+  type PublishEventRequest,
+} from './envelope.js'

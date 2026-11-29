@@ -1,3 +1,5 @@
+import { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
+import { verifyEnvelopes } from '@blobbus/config/node-envelopes'
 import { URL } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -244,4 +246,76 @@ test('a pinned octet-array schema validates exact raw bytes, including zeros, an
     }),
   )
   assert.throws(() => load(unknown, ref))
+})
+
+test('batched verification binds each digest, signature and policy result to the original position', async (t) => {
+  const pool = new RecordVerificationPool(3)
+  t.after(() => pool.close())
+  await pool.start()
+  const invalid = await signed({ payload: '0x7b7d' })
+  const denied = await signed({ producerEpoch: '1' })
+  const changed = { ...invalid, signature: envelope.signature }
+  const inputs = Array.from(
+    { length: 19 },
+    (_, i) => [envelope, invalid, denied, changed][i % 4],
+  )
+  const direct = await Promise.all(
+    inputs.map((input) => verifyEnvelope(input, manifest)),
+  )
+  const [parallel, overlapping] = await Promise.all([
+    verifyEnvelopes(inputs, manifest, pool),
+    verifyEnvelopes(inputs, manifest, pool),
+  ])
+  assert.deepEqual(parallel, direct)
+  assert.deepEqual(overlapping, direct)
+  const valid = (results) => results.filter((r) => r.valid).map((r) => r.event)
+  const context = direct[0].event.context
+  assert.deepEqual(
+    encodeBatch(context, valid(parallel)),
+    encodeBatch(context, valid(direct)),
+  )
+  assert.throws(
+    () => encodeBatch(context, [{ ...direct[0].event, record: changed }]),
+    /Verified record/,
+  )
+  await assert.rejects(
+    verifyEnvelopes(
+      [...inputs, { ...envelope, expectedEventId: envelope.schemaId }],
+      manifest,
+      pool,
+    ),
+    /EVENT_ID_MISMATCH/,
+  )
+  await assert.rejects(
+    verifyEnvelopes([...inputs, { ...envelope, chainId: '1' }], manifest, pool),
+    /DOMAIN_MISMATCH/,
+  )
+  await assert.rejects(
+    verifyEnvelopes(inputs, manifest, { verify: async () => direct }),
+    TypeError,
+  )
+  await assert.rejects(
+    verifyEnvelopes(Array(257).fill(envelope), manifest, pool),
+    /INVALID_RECORD_COUNT/,
+  )
+})
+
+test('threadless verification and pool shutdown preserve bounded verification', async (t) => {
+  const directPool = new RecordVerificationPool(0)
+  t.after(() => directPool.close())
+  const inputs = Array(8).fill(envelope)
+  assert(
+    (await verifyEnvelopes(inputs, manifest, directPool)).every((r) => r.valid),
+  )
+  const pool = new RecordVerificationPool(1)
+  t.after(() => pool.close())
+  await pool.start()
+  const checks = verifyEnvelopes(Array(256).fill(envelope), manifest, pool)
+  const rejected = assert.rejects(checks, /CLOSED/)
+  await pool.close()
+  await rejected
+  await assert.rejects(
+    verifyEnvelopes(inputs, manifest, pool),
+    /SIGNATURE_POOL_CLOSED/,
+  )
 })

@@ -58,6 +58,17 @@ class SignedDecisionTests(unittest.TestCase):
                     b"" if cmd == "check-ref-format" else decision["commit"].encode()):
                 pin = sign()
                 self.assertEqual(verify(pin)["state"], "REVIEW_VERIFIED")
+                for status in ["BLOCKED", "FAIL"]:
+                    decision["decision"] = status
+                    decision["gates"]["G2"] = {**row, "status": status}
+                    decision.pop("tag")
+                    negative = verify(sign())
+                    self.assertEqual(negative["state"], status)
+                    self.assertEqual(negative["affectedGates"], ["G2"])
+                    decision["tag"] = "test-release"
+                decision["decision"] = "ACCEPT"
+                decision["gates"]["G2"] = row
+                pin = sign()
                 wrong = root / "empty-signers"
                 wrong.touch()
                 with self.assertRaisesRegex(ValueError, "untrusted reviewer"):

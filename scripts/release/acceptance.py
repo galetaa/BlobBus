@@ -85,8 +85,7 @@ def verify_chain(base, matrix_file, observation, original=None):
 
 def check_acceptance(base, candidate, folder, pin, scope, signers):
     blockers = []
-    if read(base / "configuration/profile.json")["chain"]["mode"] == "fixture":
-        blockers.append("FIXTURE_PROFILE_NO_LIVE_DEPLOYMENT")
+    fixture = read(base / "configuration/profile.json")["chain"]["mode"] == "fixture"
     if not folder:
         blockers.append("MISSING_ACCEPTANCE_DOSSIER")
     if not pin:
@@ -94,13 +93,15 @@ def check_acceptance(base, candidate, folder, pin, scope, signers):
     if not signers:
         blockers.append("MISSING_TRUSTED_REVIEWER_SIGNERS")
     if blockers:
+        if fixture:
+            blockers.insert(0, "FIXTURE_PROFILE_NO_LIVE_DEPLOYMENT")
         return {"state": "BLOCKED", "scope": scope, "blockers": blockers}
     files = members(folder)
     require(DECISION in files and SIGNATURE in files and sha(files[DECISION]) == pin, "acceptance pin mismatch")
     record = read(files[DECISION])
     require(record["format"] == "blobbus-release-review-v1" and record["scope"] == scope,
             "acceptance format or scope mismatch")
-    require(named(record["reviewer"]) and named(record["owner"]) and record["decision"] == "ACCEPT",
+    require(named(record["reviewer"]) and named(record["owner"]) and record["decision"] in {"ACCEPT", "BLOCKED", "FAIL"},
             "missing signed acceptance decision")
     when = datetime.datetime.fromisoformat(record["reviewedAt"])
     require(when.utcoffset() is not None, "review timestamp lacks timezone")
@@ -116,6 +117,20 @@ def check_acceptance(base, candidate, folder, pin, scope, signers):
     require(record["candidateSha256"] == candidate["sha256"] and record["commit"] == candidate["commit"] and
             record["buildSha256"] == candidate["buildSha256"] and
             record["configSha256"] == candidate["configuration"]["sha256"], "review refers to another candidate")
+    if record["decision"] in {"BLOCKED", "FAIL"}:
+        allowed_gates = {"G" + str(i) for i in range(9 if scope == "R1" else 5)}
+        gates = record["gates"]
+        require(gates and set(gates) <= allowed_gates, "unknown or missing reviewed gate")
+        for gate in gates.values():
+            require(gate["status"] in {"PASS", "BLOCKED", "FAIL"} and named(gate["assertion"]),
+                    "missing reviewed gate finding")
+            references(gate["evidence"], index)
+        findings = [name for name, gate in gates.items() if gate["status"] == record["decision"]]
+        require(findings, "signed decision lacks a matching gate finding")
+        return {"state": record["decision"], "scope": scope, "reviewer": record["reviewer"],
+                "owner": record["owner"], "acceptanceSha256": pin, "affectedGates": sorted(findings)}
+    if fixture:
+        return {"state": "BLOCKED", "scope": scope, "blockers": ["FIXTURE_PROFILE_NO_LIVE_DEPLOYMENT"]}
     tag = record["tag"]
     require(named(tag) and git("check-ref-format", "refs/tags/" + tag) == b"" and
             git("rev-parse", "--verify", "refs/tags/" + tag + "^{commit}").decode().strip() == candidate["commit"],

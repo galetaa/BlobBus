@@ -116,7 +116,7 @@ def main():
         from acceptance import check_acceptance
         result.update(check_acceptance(base, result, args.acceptance, args.acceptance_sha256, args.scope, args.allowed_signers))
     print(json.dumps(result))
-    return 6 if result["state"] == "BLOCKED" else 0
+    return {"BLOCKED": 6, "FAIL": 7}.get(result["state"], 0)
 
 
 if __name__ == "__main__":

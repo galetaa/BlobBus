@@ -4,6 +4,7 @@ import { Buffer } from 'node:buffer'
 import { execFileSync } from 'node:child_process'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { loadavg } from 'node:os'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import process from 'node:process'
@@ -152,6 +153,7 @@ async function runPhase({
     ioBefore = await io()
   const startedAt = new Date().toISOString()
   const start = performance.now()
+  let issued = 0
   let active = 0,
     peakInFlight = 0
   const cutoff = seconds * 1000
@@ -167,6 +169,7 @@ async function runPhase({
       const event = events[ordinal]
       const sent = performance.now() - start
       active++
+      issued++
       peakInFlight = Math.max(peakInFlight, active)
       let status = 0,
         outcome = 'TRANSPORT_ERROR'
@@ -193,18 +196,34 @@ async function runPhase({
       } finally {
         active--
       }
-      rows.push([ordinal, sent, performance.now() - start, status, outcome])
+      rows.push([
+        ordinal,
+        sent,
+        performance.now() - start,
+        status,
+        outcome,
+        null,
+        due,
+      ])
     }
   }
   async function sampleWaits() {
     for (let due = 73; due < cutoff; due += 997) {
       await sleep(Math.max(0, start + due - performance.now()))
-      const { rows: active } =
+      const { rows: activities } =
         await db.query(`SELECT COALESCE(wait_event_type || '/' || wait_event,'CPU_OR_RUNNABLE') AS label, count(*)::int AS n
         FROM pg_stat_activity WHERE usename IN ('bb_test_intake_auth','bb_test_publisher') AND state='active' GROUP BY 1`)
-      for (const { label, n } of active) waits[label] = (waits[label] ?? 0) + n
+      for (const { label, n } of activities)
+        waits[label] = (waits[label] ?? 0) + n
+      const elapsed = performance.now() - start
+      const scheduledByNow = Math.min(
+        total,
+        Math.floor((elapsed * width) / periodMs) + 1,
+      )
       samples.push({
-        ms: Math.round(performance.now() - start),
+        ms: Math.round(elapsed),
+        activeRequests: active,
+        clientBacklog: Math.max(0, scheduledByNow - issued),
         rss: process.memoryUsage.rss(),
         cgroupMemory: Number(textFile(join(cgroup, 'memory.current'))),
       })
@@ -222,6 +241,7 @@ async function runPhase({
   const acceptedInWindow = rows.filter(
     (row) => row[2] <= cutoff && row[3] === 202 && row[4] === 'ACCEPTED',
   ).length
+  const delays = rows.map((r) => Math.max(0, r[1] - r[6])).sort((a, b) => a - b)
   const outcomes = {}
   for (const [, , , status, code] of rows)
     outcomes[status + '/' + code] = (outcomes[status + '/' + code] ?? 0) + 1
@@ -237,6 +257,12 @@ async function runPhase({
       outcomes,
       elapsedMs,
       peakInFlight,
+      clientDelayP95Ms: delays[Math.ceil(delays.length * 0.95) - 1] ?? null,
+      maxClientBacklog: Math.max(
+        0,
+        ...samples.map((s) => s.clientBacklog),
+        total - issued,
+      ),
       acceptedInWindow,
       acceptedPerSecond: acceptedInWindow / seconds,
       sampledWaits: waits,
@@ -250,6 +276,8 @@ async function runPhase({
 
 test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receipts', async (t) => {
   const smoke = process.env.BB_NFR_SMOKE === '1'
+  const diagnostic = process.env.BB_NFR_FULL_DIAGNOSTIC === '1'
+  assert(!(diagnostic && smoke), 'choose one campaign size')
   const warm = smoke ? 2 : 60,
     measured = smoke ? 5 : 600
   const commit = cmd('git', 'rev-parse', 'HEAD')
@@ -259,7 +287,7 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
   const output = process.env.BB_NFR_OUTPUT
   assert.ok(output, 'BB_NFR_OUTPUT must point to a fresh report file')
   const { profile, cgroup, referenceSize } = hostProfile()
-  if (!smoke)
+  if (!smoke && !diagnostic)
     assert.ok(
       referenceSize,
       'Run within the documented 4 CPU/8 GiB scope on SSD',
@@ -308,6 +336,7 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
     nextOrdinal: Array.from({ length: width }, (_, i) => i),
   }
   const startedAt = new Date().toISOString()
+  const loadBefore = loadavg()
   const warmup = await runPhase({ ...args, seconds: warm })
   if (sqlProfile) await metrics.query('SELECT pg_stat_statements_reset()')
   const measurement = await runPhase({
@@ -322,7 +351,7 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
     phase.summary.serverSamples = durations.length
     phase.summary.serverP95Ms =
       durations[Math.ceil(durations.length * 0.95) - 1]
-    for (const row of phase.rows) row.push(serverTimes.get(row[0]) ?? null)
+    for (const row of phase.rows) row[5] = serverTimes.get(row[0]) ?? null
   }
   await server.close()
   const dbIds = (
@@ -355,6 +384,7 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
           'httpStatus',
           'outcome',
           'serverElapsedMs',
+          'intendedSendMs',
         ],
         warmup: warmup.rows,
         measured: measurement.rows,
@@ -373,9 +403,10 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
   const report = {
     topSql,
     test: 'T-NFR-001',
-    profile: smoke ? 'SMOKE' : 'FULL',
+    profile: smoke ? 'SMOKE' : diagnostic ? 'FULL_DIAGNOSTIC' : 'FULL',
+    hostLoadAverage: { beforeWarmup: loadBefore, afterMeasurement: loadavg() },
     startedAt,
-    status: smoke ? 'DIAGNOSTIC' : pass ? 'PASS' : 'FAIL',
+    status: smoke || diagnostic ? 'DIAGNOSTIC' : pass ? 'PASS' : 'FAIL',
     achievedTargets: pass,
     commit,
     trackedChanges,

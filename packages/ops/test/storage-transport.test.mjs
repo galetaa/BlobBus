@@ -3,7 +3,7 @@ import { lstat, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { prepareStorage, storage, verifyRoleFile } from '../src/storage.ts'
+import { prepareStorage, storage, storageComposeFile, verifyRoleFile } from '../src/storage.ts'
 
 const roles = ['migrator', 'publisher', 'reader', 'control', 'intake_auth', 'job_auth']
 async function withState(t) {
@@ -27,6 +27,9 @@ test('macOS local-demo selects loopback without changing project identity or Lin
   const mac = storage('local-demo', 'darwin')
   const linux = storage('local-demo', 'linux')
   assert.equal(mac.transport, 'macos-loopback')
+  assert.equal(storageComposeFile(mac), 'infra/compose/compose.macos.yaml')
+  assert.equal(storageComposeFile(linux), 'infra/compose/compose.yaml')
+  assert.equal(storageComposeFile(storage('course-demo', 'darwin')), 'infra/compose/compose.yaml')
   assert.equal(linux.transport, 'unix')
   assert.equal(mac.project, linux.project)
   assert.equal(mac.directory, linux.directory)

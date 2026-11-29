@@ -49,6 +49,13 @@ export function storage(
   }
 }
 type Storage = ReturnType<typeof storage>
+// Select one complete manifest. Never merge the host socket bind into the
+// Docker Desktop installation (including if an older Compose ignores tags).
+export function storageComposeFile(state: Storage) {
+  return state.transport === 'macos-loopback'
+    ? 'infra/compose/compose.macos.yaml'
+    : 'infra/compose/compose.yaml'
+}
 async function privateDirectory(path: string) {
   await mkdir(path, { recursive: true, mode: 0o700 })
   const info = await lstat(path)

@@ -24,7 +24,7 @@ import {
 } from './retrieval-qualification.mjs'
 import { promisify } from 'node:util'
 import { root as checkout } from '../src/profile.ts'
-import { storage } from '../src/storage.ts'
+import { storage, storageComposeFile } from '../src/storage.ts'
 
 const exec = promisify(execFile)
 test(
@@ -129,7 +129,7 @@ test(
         [
           'compose',
           '-f',
-          'infra/compose/compose.yaml',
+          storageComposeFile(state),
           '--project-name',
           state.project,
           '--profile',

@@ -1,0 +1,32 @@
+{
+  "requirement": "REQ-TEST-003",
+  "tests": [
+    "T-PROTO-012",
+    "T-PROTO-014",
+    "T-REL-008"
+  ],
+  "seeds": [
+    "gpu-consumer-a",
+    "gpu-consumer-b",
+    "gpu-consumer-c",
+    "gpu-consumer-d"
+  ],
+  "start": 200,
+  "episodes": 100,
+  "stepsPerEpisode": 250,
+  "completedEpisodes": 100,
+  "checkedActions": 25000,
+  "outcomes": {
+    "REOPENED": 1951,
+    "APPLIED": 6000,
+    "BLOCKED_GAP": 2006,
+    "DELIVERY_VALIDATION_FAILED": 3831,
+    "DUPLICATE": 11212
+  },
+  "fixtureSha256": "e18cc96214b97adcb63d13d7c95e6bdca143b7ee3ef72e577586e16b46ad7439",
+  "expectedBusinessSha256": "5ef09ee7a4363198b05051ab3b4e4a16540bcc48132212771939396ef973b73c",
+  "node": "v22.21.1",
+  "commit": "406891c10f90baa131a02abf0e587644cbcca999",
+  "trackedChanges": false,
+  "traceSha256": "ad378df257f826f37e6bf05817b6177770a120b87dfe79a73510fbfeba8f4612"
+}

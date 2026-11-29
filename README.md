@@ -32,6 +32,8 @@ pnpm config:validate -- --profile local-demo --json
 
 Резервные копии локальных БД создают команды `pnpm backup:sqlite` и `pnpm backup:postgres`. Обе проверяют восстановление перед публикацией комплекта. [Восстановление в изолированный каталог](infra/recovery/README.md)
 
+Для воспроизведения проверок BB-1 и consumer доступны `pnpm protocol:properties` и `pnpm consumer:properties`. В каждом отчёте записаны исходная версия, seed и хеш результатов. [Команды и отчёты по 10 000 подписанных примеров и 100 000 действий](infra/evidence/qa-properties/README.md)
+
 Для коммита `78ee25a` доступны [архив кандидата, SHA-256 и проверка на приватной Electra](infra/evidence/release-electra-78ee25a/README.md).
 
 Команды сборки кандидата, проверки SHA-256, сверки Registry с приватной Electra и проверки подписанного решения описаны в [руководстве по выпуску](scripts/release/README.md).

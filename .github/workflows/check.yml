@@ -31,6 +31,19 @@ jobs:
       - run: python3 -B -m unittest discover -s scripts/release
       - run: python3 -B -m unittest discover -s apps/benchmark-runner/analysis
       - run: pnpm test:unit
+      - name: Check generated BB-1 events and SQLite delivery sequences
+        id: properties
+        run: |
+          mkdir -p "$RUNNER_TEMP/blobbus-properties"
+          pnpm protocol:properties --cases 128 --output "$RUNNER_TEMP/blobbus-properties/identity.json"
+          pnpm consumer:properties --episodes 4 --output "$RUNNER_TEMP/blobbus-properties/consumer.json"
+      - name: Preserve property seeds and results
+        if: success() || steps.properties.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: property-samples
+          path: ${{ runner.temp }}/blobbus-properties/
+          if-no-files-found: warn
       - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
         run: pnpm test:integration
       - run: pnpm test:backup:sqlite
@@ -55,7 +68,7 @@ jobs:
         run: |
           mkdir artifacts
           cp contracts/out/BlobBusRegistry.sol/BlobBusRegistry.json artifacts/
-          tar -czf artifacts/protocol.tar.gz -C packages/protocol dist
+          tar -czf artifacts/protocol.tar.gz -C packages/protocol package.json dist
           cd artifacts
           sha256sum BlobBusRegistry.json protocol.tar.gz > SHA256SUMS
           sha256sum --check SHA256SUMS

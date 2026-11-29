@@ -737,6 +737,16 @@ test('Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg an
         [family],
       )
     ).rows[0].id
+  const { RecordVerificationPool } = await import('@blobbus/protocol/node-verifier')
+  const unavailable = new RecordVerificationPool(1)
+  await unavailable.close()
+  await assert.rejects(
+    sender.sign(lease, family, unexpectedSign, unavailable),
+    /SIGNATURE_POOL_CLOSED/,
+  )
+  assert.equal((await pool.query(
+    'SELECT state FROM publisher.tx_attempts WHERE id=$1', [attempt],
+  )).rows[0].state, 'PREPARED')
   const upper = input.estimate.prices.selected.upperWei
   assert.equal((await sender.funds(account)).activeUpperReservations, upper)
   assert.deepEqual(await discoverQueue(pool, ctx, new Date()), [])

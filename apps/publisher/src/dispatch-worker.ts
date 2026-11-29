@@ -276,7 +276,7 @@ async function runDecision(
     if (family.context_id !== ctx) return { state: 'SENDER_BUSY' }
     if (check.state === 'PREPARED' && check.canSend) {
       try {
-        await store.sign(lease, family.id, sign)
+        await store.sign(lease, family.id, sign, network.verificationPool)
       } catch (err) {
         if (err instanceof Error && err.message === 'STALE_PLAN') {
           await cancelPrepared(db, ctx, lease, family.id)

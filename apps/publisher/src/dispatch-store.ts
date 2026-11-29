@@ -14,6 +14,7 @@ import {
   type Bytes32,
   type Signature65,
 } from '@blobbus/protocol'
+import { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
 import type { ApplicationManifest } from '@blobbus/config'
 import {
   createElectraSidecar,
@@ -596,6 +597,7 @@ export class DispatchStore {
     lease: SenderLease,
     familyId: string,
     signDigest: (digest: Bytes32) => Promise<Signature65>,
+    verificationPool?: RecordVerificationPool,
   ) {
     const row = await this.attempt(familyId, lease.accountId)
     if (row.tx_hash) return bytes32(dbHex(row.tx_hash))
@@ -648,12 +650,22 @@ export class DispatchStore {
         byteLength: row.batch_bytes.length,
         messageCount: row.message_count,
       })
-      const records = []
-      for (const record of decoded.records) {
-        const check = await verifyRecord(context, record, this.manifest.policy)
+      const checks = verificationPool
+        ? await RecordVerificationPool.verify(
+            verificationPool,
+            context,
+            decoded.records,
+            this.manifest.policy,
+          )
+        : await Promise.all(
+            decoded.records.map((record) =>
+              verifyRecord(context, record, this.manifest.policy),
+            ),
+          )
+      const records = checks.map((check) => {
         if (!check.valid) throw new Error('INVALID_STORED_EVENT')
-        records.push(check.event)
-      }
+        return check.event
+      })
       const batch = registryBatch(context, records)
       if (batch.hash !== dbHex(row.batch_hash))
         throw new Error('BATCH_HASH_MISMATCH')

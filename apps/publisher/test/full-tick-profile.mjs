@@ -161,6 +161,12 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const diagnostic = process.env.BB_NFR_FULL_DIAGNOSTIC === '1'
   assert(!(smoke && diagnostic), 'choose one campaign size')
   const mode = smoke ? 'smoke' : diagnostic ? 'full-diagnostic' : 'reference'
+  const requiredTransport = process.env.BB_NFR_REQUIRED_TRANSPORT
+  assert(
+    requiredTransport === undefined ||
+      ((smoke || diagnostic) && ['CALLDATA', 'BLOB'].includes(requiredTransport)),
+    'a fixed transport requires a diagnostic profile and CALLDATA or BLOB',
+  )
   const count = smoke ? 400 : 100000
   const smokeTicks = process.env.BB_NFR_SMOKE_TICKS
   assert(
@@ -253,6 +259,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const samples = []
   const cpuPrefix = process.env.BB_NFR_CPU_PREFIX
   const network = {
+    requiredTransport,
     verificationPool,
     fairWeights: {},
     adaptive: { observer, globalCap: config.policy.globalCap },
@@ -305,6 +312,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
         result: decision,
         queueCount,
       } = batch.selection
+      if (requiredTransport) assert.equal(batch.transport, requiredTransport)
       assert.equal(queueCount, count)
       assert(
         decision.headsExamined <= 1024 &&
@@ -382,6 +390,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const report = {
     test: 'T-NFR-002',
     mode,
+    requiredTransport: requiredTransport ?? null,
     referenceSize,
     settings,
     seedMs,

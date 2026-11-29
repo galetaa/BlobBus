@@ -1,3 +1,4 @@
+import { canonicalRecoveryBit } from './signature.js'
 import {
   encodeAbiParameters,
   hashTypedData,
@@ -91,19 +92,12 @@ export function deriveLaneId(domain: Domain, fields: LaneFields): Bytes32 {
   )
 }
 
-const curveOrder =
-  0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n
-
 export async function matchesProducer(
   digest: Bytes32,
   signature: Hex,
   producer: Address,
 ): Promise<boolean> {
-  if (!/^0x[0-9a-f]{128}(1b|1c)$/.test(signature)) return false
-  const r = BigInt(signature.slice(0, 66))
-  const s = BigInt('0x' + signature.slice(66, 130))
-  if (r === 0n || r >= curveOrder || s === 0n || s > curveOrder / 2n)
-    return false
+  if (canonicalRecoveryBit(signature) === undefined) return false
   try {
     return (
       (await recoverAddress({ hash: digest, signature })).toLowerCase() ===

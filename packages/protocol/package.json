@@ -20,9 +20,11 @@
     "vectors": "pnpm run build && node --test test/vectors.test.mjs"
   },
   "dependencies": {
+    "tiny-secp256k1": "2.2.5",
     "viem": "2.58.8"
   },
   "imports": {
-    "#record": "./dist/record.js"
+    "#record": "./dist/record.js",
+    "#signature": "./dist/signature.js"
   }
 }

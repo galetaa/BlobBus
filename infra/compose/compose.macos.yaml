@@ -1,0 +1,31 @@
+# local-demo on macOS / Docker Desktop (Compose >= 2.24.4).
+# The PostgreSQL socket stays on Linux tmpfs; host applications use SCRAM
+# through a loopback-only TCP port. The existing named volumes are unchanged.
+services:
+  postgres:
+    command: [postgres, -c, unix_socket_permissions=0770, -c, 'listen_addresses=*']
+    volumes: !override
+      - pgdata:/var/lib/postgresql/data
+      - type: tmpfs
+        target: /var/run/postgresql
+        tmpfs: {size: 1048576, mode: 1023}
+    networks: !override [storage, local_db_host]
+    ports: ['127.0.0.1:15432:5432']
+    healthcheck:
+      # A previous failed initdb may have created the cluster but not blobbus.
+      test: [CMD-SHELL, 'PGPASSWORD="$$(cat /run/secrets/db_admin)" psql -XqtA -U bb_admin -d postgres -h 127.0.0.1 -c "SELECT 1" | grep -qx 1']
+  postgres-bootstrap:
+    environment:
+      PGDATABASE: postgres
+      PGHOST: postgres
+    command:
+      - 'export PGPASSWORD="$$(cat /run/secrets/db_admin)"; exec psql -Xq -v ON_ERROR_STOP=1 -f /init/macos-installation.sql'
+    volumes: !override
+      - ${BB_STORAGE_STATE:?}/credentials/roles:/run/roles:ro
+      - ./installation.sql:/init/installation.sql:ro
+      - ./macos-installation.sql:/init/macos-installation.sql:ro
+      - ../postgres:/init/bootstrap:ro
+networks:
+  # Keep MinIO and bootstrap on the existing internal storage network. Only
+  # PostgreSQL also joins a bridge for Docker Desktop's host port forwarding.
+  local_db_host: {}

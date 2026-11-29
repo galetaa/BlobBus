@@ -39,11 +39,19 @@ pnpm db:migrate -- --profile local-demo --json
 pnpm infra:down -- --profile local-demo --json
 ```
 
-Команда запускает PostgreSQL 17.12 и MinIO во внутренней сети Compose, ждёт готовности обоих сервисов, создаёт раздельные SQL login и bucket `blobbus-archive`. Эта часть стенда обслуживает хранилища. Образы закреплены по OCI digest в [Compose](../compose/compose.yaml). Квалифицированный здесь бинарный файл MinIO сообщает commit `7ced9663e6a791fef9dc6be798ff24cda9c730ac`. Порты хранилищ остаются внутри сети Docker. Серверы работают от непривилегированных UID с read-only корневой файловой системой.
+Команда запускает PostgreSQL 17.12 и MinIO во внутренней сети Compose, ждёт готовности обоих сервисов, создаёт раздельные SQL login и bucket `blobbus-archive`. Эта часть стенда обслуживает хранилища. Образы закреплены по OCI digest в [Compose](../compose/compose.yaml). Квалифицированный здесь бинарный файл MinIO сообщает commit `7ced9663e6a791fef9dc6be798ff24cda9c730ac`. На Linux порты хранилищ остаются внутри сети Docker. Для `local-demo` на macOS предусмотрен отдельный loopback transport, описанный ниже. Серверы работают от непривилегированных UID с read-only корневой файловой системой.
 
 При первом запуске создаётся закрытый каталог профиля в `$XDG_STATE_HOME/blobbus` (по умолчанию `~/.local/state/blobbus`). Чтобы выбрать другое расположение, задайте `BB_INFRA_STATE_DIR` перед всеми тремя командами. Его абсолютный путь и профиль определяют имя Compose-проекта. На Linux сокет PostgreSQL размещается в подкаталоге `socket/`. Каждой SQL-роли соответствует собственный файл DSN в `credentials/`. Команда миграции автоматически выбирает `migrator.url` этой установки. Храните каталог вместе с резервными копиями соответствующих томов в защищённом хранилище.
 
 Повторный `infra:up` использует прежние учётные данные. `infra:down` сохраняет именованные тома PostgreSQL и MinIO. Команда `pnpm test:infra` в отдельном временном проекте дважды выполняет запуск, записывает объект S3, останавливает хранилища, повторно проверяет SQL-версии и сравнивает содержимое объекта после запуска. Для этой проверки нужен локальный Docker Engine с Compose.
+
+### macOS / Docker Desktop: локальный профиль
+
+На macOS `local-demo` автоматически использует дополнительный файл [compose.macos.yaml](../compose/compose.macos.yaml) (Docker Compose 2.24.4 или новее). Unix-сокет PostgreSQL создаётся в Linux tmpfs внутри контейнера, а локальные приложения подключаются через `127.0.0.1:15432`. Порт не привязывается к LAN; MinIO остаётся во внутренней сети. Для Linux и остальных профилей исходный Compose transport не изменён. Этот режим предназначен для локальной разработки, а не для квалификации production, облачного контура или native PostgreSQL recovery.
+
+Если предыдущая попытка завершилась `could not create any Unix-domain sockets`, не удаляйте тома и каталог credentials. После обновления ветки повторите `pnpm infra:up -- --profile local-demo --json`. Launcher сохранит имя проекта, пароли, роли и тома, атомарно заменит только штатные legacy socket DSN на loopback DSN. Нештатные или изменённые DSN будут отклонены. Существующая БД `blobbus` не пересоздаётся; если `initdb` успел создать только кластер, bootstrap создаст отсутствующую БД и применит обычную установку ролей. Затем выполните `pnpm db:migrate -- --profile local-demo --json` и `BB_ALLOW_LOCAL_HTTP=true pnpm dev -- --profile local-demo --json`. Для первого входа при необходимости выполните описанный ниже `owner:bootstrap`.
+
+Требуется свободный локальный порт 15432. При конфликте освободите его или используйте Linux-стенд; не заменяйте loopback bind на `0.0.0.0`. При диагностике учитывайте оба Compose-файла: `-f infra/compose/compose.yaml -f infra/compose/compose.macos.yaml` с прежними project name, profile и credentials. Не передавайте содержимое секретов в логи. Нативная сборка Foundry на macOS и полноценный запуск Docker Desktop подлежат отдельной проверке на этом хосте.
 
 ## Миграции локальной установки
 

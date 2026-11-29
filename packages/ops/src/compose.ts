@@ -18,6 +18,9 @@ await run('infra:' + action, async ({ config }) => {
     '/dev/null',
     '--file',
     resolve(root, 'infra/compose/compose.yaml'),
+    ...(state.transport === 'macos-loopback'
+      ? ['--file', resolve(root, 'infra/compose/compose.macos.yaml')]
+      : []),
     '--project-name',
     state.project,
     '--profile',

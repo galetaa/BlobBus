@@ -1,0 +1,75 @@
+{
+  "commit": "18224cbceac6ef7f9db9caab42be48f6be1a1196",
+  "manifestSha256": "3236c93f612d55bad166f2320477527f3a4720bb8d00758b1baf3c82fca6e989",
+  "buildSha256": "f41e541cc464a0da907f398c6486dd3fd449ad807554cb3a91b4663fa71100ca",
+  "node": "22.21.1",
+  "pnpm": "10.18.3",
+  "frozenOfflineInstalls": [
+    ".",
+    "infra/m0"
+  ],
+  "buildExit": 0,
+  "commands": {
+    "node --test packages/protocol/test/recovery-backends.test.mjs": {
+      "exit": 0,
+      "passed": [
+        "publisher recovery and viem agree on BB-1 signatures and EOA addresses"
+      ]
+    },
+    "node --test scripts/release/benchmark-inputs.test.mjs": {
+      "exit": 0,
+      "passed": [
+        "packaged Benchmark Lab opens every pinned reference and rebuilds both ZIP variants"
+      ]
+    },
+    "pnpm protocol:vectors (TypeScript)": {
+      "exit": 0,
+      "passed": [
+        "Appendix C EIP-712 digests, lane and producer recovery",
+        "Appendix C exact record, ABI bytes and 31-byte frame",
+        "ABI structural failures reject the entire batch; bounded semantic errors survive decode",
+        "Physical byte cap is independent of record count and payload size",
+        "BB-1 outbound bytes require a verified record in the same context",
+        "Decoder bounds the array and each dynamic offset/length at every high-byte position"
+      ]
+    },
+    "pnpm protocol:vectors (Foundry)": {
+      "exit": 0,
+      "passed": [
+        "testAppendixCABI",
+        "testAppendixCEventCheckpointAndLane"
+      ]
+    },
+    "pnpm test:contracts": {
+      "exit": 0,
+      "passed": [
+        "testAppendixCABI",
+        "testAppendixCEventCheckpointAndLane",
+        "testBlobLogAndCardinality",
+        "testCheckpointReplayAndValidation",
+        "testFuzzCalldataHash",
+        "testHeaderValidationOrder"
+      ]
+    },
+    "bash packages/db/test/postgres.sh ../ops/test/release-migrations.mjs": {
+      "exit": 0,
+      "passed": [
+        "record applied SQL checksums on fresh stores, verify runtime access and repeat each migration"
+      ]
+    }
+  },
+  "migrationEntries": {
+    "publisher": 20,
+    "reader": 22,
+    "control": 22,
+    "bb_cloud": 4,
+    "producer": 3,
+    "consumer": 2,
+    "direct": 1
+  },
+  "inventory": {
+    "workspaces": 18,
+    "installedPackages": 253,
+    "pinnedImages": 5
+  }
+}

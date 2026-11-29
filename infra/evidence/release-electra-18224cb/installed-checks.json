@@ -1,0 +1,102 @@
+{
+  "commit": "18224cbceac6ef7f9db9caab42be48f6be1a1196",
+  "archiveSha256": "a772473190dc521410f317a631026828e491b2eddeced7477c40aed47a1ad502",
+  "archiveBytes": 42874760,
+  "manifestSha256": "3236c93f612d55bad166f2320477527f3a4720bb8d00758b1baf3c82fca6e989",
+  "buildSha256": "f41e541cc464a0da907f398c6486dd3fd449ad807554cb3a91b4663fa71100ca",
+  "installation": {
+    "mode": "extract source, overlay build, pnpm install --offline --frozen-lockfile",
+    "gitCheckout": false,
+    "rebuilt": false,
+    "platform": "Linux x86_64",
+    "node": "22.21.1",
+    "pnpm": "10.18.3",
+    "postgresql": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1)",
+    "browser": "Chromium, Playwright 1.58.2 desktop and mobile viewport",
+    "database": "temporary local PostgreSQL and SQLite; workspace browser uses loopback TLS"
+  },
+  "buildFiles": {
+    "initial": {
+      "files": 677,
+      "mismatches": []
+    },
+    "afterSuites": {
+      "files": 677,
+      "mismatches": []
+    }
+  },
+  "packagedEvidenceFiles": 90,
+  "referenceResults": [
+    "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+    "e2aa3f55b05e28625ecceec6bc0a2db0e17da9dad2d16d2cc5689216495002ad",
+    "e54b68580342fb971bc5e18dbb0a17608cf2d9e6c444990fae006870c68957aa",
+    "f37ceef739aef461848a62b51dc8b86699694873e8eca1421f4147ec8e4b2c01",
+    "aa75695b4a4599001914e80a2ea2c08d84cb949b05d890e824a1d1423dab7a58",
+    "e5632e2f5f5cfecd01810db059a024b41a37ccb4b0cba2925f10470b0f3b25ef",
+    "7a6b1c8ff8070b1e42837f872b4de2095e9ca63d79e92d2d885d35f7aa42e160"
+  ],
+  "reproducedExports": [
+    {
+      "resultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+      "sha256": "515cc9e9d48b9f3f798fcdda14fcf3a430b9b92f8514f8f04d036c4cea6d6a3f",
+      "byteLength": "804805",
+      "requiresPayloadScope": false
+    },
+    {
+      "resultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+      "sha256": "02c8c56847260e7dd1ae14f4ea9961186c35c64ce13cc23fc577db6b40cb8033",
+      "byteLength": "870108",
+      "requiresPayloadScope": true
+    }
+  ],
+  "checks": {
+    "assets": {
+      "command": "node --test scripts/release/benchmark-inputs.test.mjs",
+      "exit": 0,
+      "passed": [
+        "packaged Benchmark Lab opens every pinned reference and rebuilds both ZIP variants"
+      ],
+      "durationMs": 2705.288523
+    },
+    "browser": {
+      "command": "bash packages/db/test/postgres.sh ../../apps/dashboard/test/browser.test.mjs",
+      "exit": 0,
+      "passed": [
+        "Production Next.js interface on desktop and mobile creates an account, authenticates, edits, reads, deletes and publishes SQLite drafts"
+      ],
+      "durationMs": 48267.720118
+    },
+    "workspace": {
+      "command": "BB_TEST_CLOUD_TLS=1 BB_TEST_CLOUD_BROWSER=1 bash packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs",
+      "exit": 0,
+      "passed": [
+        "Workspace BFF with separate control/application databases checks current sessions, membership, two concurrent profile revisions and safe command replay"
+      ],
+      "durationMs": 10405.076721
+    },
+    "publisher": {
+      "command": "bash packages/db/test/postgres.sh --test-name-pattern='Dispatch reservation' ../../apps/publisher/test/admission.test.mjs",
+      "exit": 0,
+      "passed": [
+        "Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs"
+      ],
+      "durationMs": 3179.542022
+    },
+    "consumer": {
+      "command": "node --test apps/demo-consumer/test/consumer.test.mjs",
+      "exit": 0,
+      "passed": [
+        "SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId",
+        "T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery",
+        "Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs",
+        "Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor",
+        "Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts",
+        "A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor"
+      ],
+      "durationMs": 1495.460502
+    }
+  },
+  "historicalNetworkEvidenceCommit": "78ee25a045712d1d5334f5e93a2c5436db013a1f",
+  "newLiveChainRun": false,
+  "realRemoteCloudRun": false
+}

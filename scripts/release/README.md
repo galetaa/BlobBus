@@ -13,6 +13,23 @@ pnpm --silent release:verify --bundle /tmp/bb-candidate --sha256 "$CANDIDATE_SHA
 
 В переносимую сборку входят рабочие данные Benchmark Lab из `scripts/release/benchmark-inputs.txt` в выбранном Git-коммите. Это подписанные когорты и журналы контрольных прогонов, наблюдения для калибровки газа и файлы для повторной сборки экспортов. Перед публикацией сборщик читает все контрольные прогоны через модуль панели и заново создаёт обычный и содержащий payload ZIP в каталоге без истории Git. Верификатор сравнивает поставленные данные с Git вместе с исходниками.
 
+## Запуск панели из проверенного архива
+
+Укажите в `CANDIDATE` абсолютный путь к распакованному и проверенному каталогу с `release.json`. Следующие команды устанавливают зависимости по lockfile и запускают уже собранные приложения. Для браузерной проверки требуются локальные инструменты PostgreSQL и Chromium для версии Playwright из lockfile.
+
+```sh
+runtime=$(mktemp -d)
+cp -a "$CANDIDATE/source/." "$runtime/"
+cp -a "$CANDIDATE/build/." "$runtime/"
+cd "$runtime"
+pnpm install --frozen-lockfile
+node --test scripts/release/benchmark-inputs.test.mjs
+pnpm --filter @blobbus/dashboard exec playwright-core install chromium
+TMPDIR=/tmp bash packages/db/test/postgres.sh ../../apps/dashboard/test/browser.test.mjs
+```
+
+При автономной установке передайте pnpm флаги `--offline --store-dir "$STORE_DIR"`, где `STORE_DIR` указывает на родительский каталог версии в выводе `pnpm store path`. Для автономной браузерной проверки Chromium должен быть установлен заранее. Сценарий создаёт временные базы данных и проходит вход, управление заданиями и Benchmark Lab.
+
 ## Проверка приватной Electra
 
 `bash infra/m0/run.sh --release` запускает одноразовую приватную сеть с тестовыми средствами, развёртывает Registry, проверяет его адрес, код и domain, выполняет calldata/blob round-trip и независимо получает blob через CL. Команда печатает путь к `release-profile.json`. В каталоге прогона находятся `capabilities.json`, `registry-observation.json` с исходной квитанцией EL и кодом, а также `deployment-artifact.json`. Публиковать можно только поименованные публичные артефакты. Рабочий каталог также используется для локального состояния sender.

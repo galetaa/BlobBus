@@ -1,0 +1,17 @@
+{
+  "commit": "29bf76da39e949ea37c906a2d9d120be3b25b8d5",
+  "mode": "installed extracted archive without Git",
+  "referenceResultSha256": "e46ac27e4d6e620c38ee3883e2131488c4ac4dc356fa1a62f6d772b3fc3d6e24",
+  "results": [
+    {
+      "operation": "referenceAnalysis",
+      "code": "ENOENT",
+      "missing": "infra/evidence/benchmark-core/verification.json"
+    },
+    {
+      "operation": "calibration",
+      "code": "ENOENT",
+      "missing": "infra/evidence/registry-batches-electra.json"
+    }
+  ]
+}

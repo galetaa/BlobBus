@@ -5,9 +5,9 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 | Файл | Bytes | SHA-256 |
 |---|---:|---|
 | [AGENTS.md](AGENTS.md) | 60072 | `3f2ab4ba4adf7c114bb0df33525ecd54553f0484e22d0f2828751e1e5937f771` |
-| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1147203 | `62a16a502f08e474c7d5c32fa52eafb6316ef937762219bac46711ae9db4cc63` |
-| [CHANGELOG.md](CHANGELOG.md) | 27615 | `50967c4aa1581618f5798264538a89859c19daceff0735e09f13cce7eeed4464` |
-| [README.md](README.md) | 17921 | `666e2fab8452a4fd63c33a976ff4fc8ddf6f5cee08884b7e6c3f5da15b21f415` |
+| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1147613 | `28216c788ca6c00dc037629bee3790edf6851a2e4184e37e2b34badc9e381daf` |
+| [CHANGELOG.md](CHANGELOG.md) | 28025 | `0c863c5fbd88a609a4c5a281da6783e679e11a14cd729033d5bb91dc323982a2` |
+| [README.md](README.md) | 18335 | `82bce97e9dc1a4a6c2e457c25eec0cb0e6df8a9119855c251b69c844406fc392` |
 | [SPEC_BASELINE.md](SPEC_BASELINE.md) | 28317 | `c02ddbbe18b4c46cad91a7fbdc4695ac57b2e886e3c8a9be58c0f695e4f4da8c` |
 | [appendices/A_GLOSSARY.md](appendices/A_GLOSSARY.md) | 5591 | `ca9722a04b6187408b2171c8b6c769f0bc2413fda52aeadf3643135759fe87e9` |
 | [appendices/B_CONFIGURATION.md](appendices/B_CONFIGURATION.md) | 8988 | `b5066aa80572fa0c455b3090dab273bc3e2c38daffbecf10f4c02ee518e34f7c` |

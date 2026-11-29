@@ -16,8 +16,8 @@
   },
   "C3": {
     "status": "NOT_RUN",
-    "open": "Архив кандидата 78ee25a и его Electra evidence сверены. Требуется связать с ним исследование, реальные cloud-сценарии и результаты независимого воспроизведения.",
-    "sources": ["infra/evidence/release-electra-78ee25a/qualification.json", "infra/evidence/benchmark-heldout/REPORT.md", "coursework/report/evidence.json"]
+    "open": "Из архива кандидата 18224cb проверены интерфейс, локальный CRUD, контрольные прогоны и экспорт. Для единого выпуска остаются сетевой прогон текущей сборки, полная исследовательская матрица, реальные cloud-сценарии и независимое воспроизведение.",
+    "sources": ["infra/evidence/release-electra-18224cb/installed-checks.json", "infra/evidence/release-electra-18224cb/decision.json", "infra/evidence/release-electra-78ee25a/qualification.json", "infra/evidence/benchmark-heldout/REPORT.md", "coursework/report/evidence.json"]
   },
   "C4": {
     "status": "NOT_RUN",

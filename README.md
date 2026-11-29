@@ -36,7 +36,7 @@ pnpm config:validate -- --profile local-demo --json
 
 На эталонном стенде команда `pnpm test:nfr` измеряет HTTP-приём через Fastify и полный такт планировщика на 100 000 подписанных событиях в двух отдельных кластерах PostgreSQL. Для одного профиля выберите `pnpm test:nfr admission` или `pnpm test:nfr scheduler`. В отчётах указаны длительность, профиль хоста и достигнутые значения для T-NFR-001/002. [Планировщик](infra/evidence/scheduler-full-tick/README.md) · [HTTP-приём](infra/evidence/admission-performance.md)
 
-Для коммита `78ee25a` доступны [архив кандидата, SHA-256 и проверка на приватной Electra](infra/evidence/release-electra-78ee25a/README.md).
+Кандидат `18224cb` проверен после установки из архива. В Chromium прошли управление черновиками и Benchmark Lab. Семь контрольных прогонов открылись, а два ZIP-экспорта воспроизвелись с исходными SHA-256. [Архив, пины и результаты установки](infra/evidence/release-electra-18224cb/README.md) · [Ранее выполненный сквозной прогон на приватной Electra](infra/evidence/release-electra-78ee25a/README.md)
 
 Команды сборки кандидата, проверки SHA-256, сверки Registry с приватной Electra и проверки подписанного решения описаны в [руководстве по выпуску](scripts/release/README.md).
 

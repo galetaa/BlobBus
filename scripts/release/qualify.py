@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from bundle import ROOT, file_index, read, require, save, sha
+from bundle import BENCHMARK_INPUTS, ROOT, file_index, read, require, save, sha
 
 
 def qualify(original, pin):
@@ -47,6 +47,8 @@ def qualify(original, pin):
                     changed.write_bytes(data)
                 manifest.write_bytes(orig)
         change("source/package.json", lambda p: p.write_bytes(p.read_bytes() + b" "), "differs from Git")
+        if (base / "source" / BENCHMARK_INPUTS).is_file():
+            change("source/infra/evidence/benchmark-core/verification.json", Path.unlink, "source file set differs from Git")
         change("build/apps/reader/dist/cli.js", lambda p: p.write_bytes(p.read_bytes() + b" "), "build digest mismatch")
         change("configuration/profile.json", lambda p: p.write_bytes(p.read_bytes() + b" "), "config member mismatch")
         change("inventory/third-party-notices.txt", lambda p: p.write_bytes(b"empty"), "inventory checksum mismatch")

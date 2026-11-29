@@ -1,0 +1,21 @@
+{
+  "commit": "18224cbceac6ef7f9db9caab42be48f6be1a1196",
+  "manifestSha256": "3236c93f612d55bad166f2320477527f3a4720bb8d00758b1baf3c82fca6e989",
+  "buildSha256": "f41e541cc464a0da907f398c6486dd3fd449ad807554cb3a91b4663fa71100ca",
+  "integrityExit": 0,
+  "technicalReleaseExit": 6,
+  "candidateChecks": [
+    "pinned original",
+    "incomplete release decision",
+    "wrong manifest pin",
+    "source/package.json",
+    "source/infra/evidence/benchmark-core/verification.json",
+    "build/apps/reader/dist/cli.js",
+    "configuration/profile.json",
+    "inventory/third-party-notices.txt",
+    "build/contracts/out/BlobBusRegistry.sol/BlobBusRegistry.json",
+    "inventory/bom.cdx.json",
+    "migrations.json",
+    "linked file"
+  ]
+}

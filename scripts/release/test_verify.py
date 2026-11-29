@@ -1,6 +1,7 @@
 """Regression cases for release review. All review records here are synthetic."""
 import copy
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -38,6 +39,24 @@ class ReleaseReviewTests(unittest.TestCase):
         matrix["transactions"][-1]["retrieval"]["bytes"] = 32
         with self.assertRaisesRegex(ValueError, "blob retrieval"):
             check_capabilities(matrix, deploy, matrix["node"][1:])
+
+    def test_offline_m0_proof_and_payload(self):
+        matrix = json.loads((ROOT / "infra/m0/electra-clean-repeat.json").read_bytes())
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "matrix.json"
+            def run(data):
+                path.write_text(json.dumps(data))
+                return subprocess.run(["node", ROOT / "scripts/release/check-capabilities.mjs", path],
+                                      cwd=ROOT, capture_output=True).returncode
+            self.assertEqual(run(matrix), 0)
+            changed = copy.deepcopy(matrix)
+            recovered = next(tx["retrieval"] for tx in changed["transactions"] if tx["type"] == "eip4844")
+            recovered["proof"] = recovered["commitment"]
+            self.assertNotEqual(run(changed), 0)
+            changed = copy.deepcopy(matrix)
+            recovered = next(tx["retrieval"] for tx in changed["transactions"] if tx["type"] == "eip4844")
+            recovered["blobSha256"] = "0" * 64
+            self.assertNotEqual(run(changed), 0)
 
     def test_r1_scope_and_trace(self):
         with tempfile.TemporaryDirectory() as folder:

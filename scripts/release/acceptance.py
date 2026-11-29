@@ -76,6 +76,7 @@ def verify_chain(base, matrix_file, observation, original=None):
     # The devnet and dependency lock determine the qualified client and KZG combination.
     for name in ["devnet.yaml", "pnpm-lock.yaml"]:
         require(matrix["inputsSha256"][name] == sha(source / "infra/m0" / name), "network input mismatch: " + name)
+    trusted_node("scripts/release/check-capabilities.mjs", matrix_file)
     trusted_node("scripts/release/check-deployment.mjs", base, observation, *([original] if original else []))
     return {"chainId": deployment["chainId"], "genesisHash": deployment["genesisHash"],
             "registry": deployment["registryAddress"], "deploymentTx": deployment["deploymentTx"],

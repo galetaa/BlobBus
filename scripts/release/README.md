@@ -1,6 +1,6 @@
 # Сборка и проверка кандидата BlobBus
 
-Из доверенной рабочей копии установите зависимости по lockfile. Для сборки нужны закреплённые Node.js/pnpm, нативная сборка c-kzg и инструменты PostgreSQL для временного кластера, как в интеграционных тестах. Для проверки нужны также Python 3.11+, Git с объектами проверяемого коммита и собранные workspace-пакеты (`pnpm build`).
+Из доверенной рабочей копии установите зависимости по lockfile. Для сборки нужны закреплённые Node.js/pnpm, нативная сборка c-kzg и инструменты PostgreSQL для временного кластера, как в интеграционных тестах. Для проверки нужны также Python 3.11+, Git с объектами проверяемого коммита, frozen install в `infra/m0` для KZG и собранные workspace-пакеты (`pnpm build`).
 
 ```sh
 pnpm --silent release:prepare --commit HEAD --output /tmp/bb-candidate
@@ -22,7 +22,7 @@ pnpm --silent release:verify --bundle "$CANDIDATE" --sha256 "$CANDIDATE_SHA256" 
   --deployment-artifact "$RUN/deployment-artifact.json"
 ```
 
-Проверяющий сопоставляет genesis, fork, chainId, версии клиентов/bindings и setup из наблюдений и конфигурации, хеши сетевых входов, обе квитанции, параметры CL retrieval, deployment transaction, адрес, ABI, compiler settings, creation bytecode и on-chain runtime. При различии SHA-256 файлов Foundry предоставьте оригинал с пином из deployment manifest. Принимается совпадение metadata, ABI, обоих bytecode, link references и immutable references. После проверки хеша полученного runtime скомпилированный шаблон сравнивается с ним вне объявленных immutable slots. Верификация сохранённых наблюдений выполняется офлайн. Время наблюдения и актуальность для выпуска оценивает reviewer.
+Проверяющий сопоставляет genesis, fork, chainId, версии клиентов/bindings и setup из наблюдений и конфигурации, хеши сетевых входов, обе квитанции, commitment, versioned hash, KZG proof и точные bytes известной M0-пробы, deployment transaction, адрес, ABI, compiler settings, creation bytecode и on-chain runtime. При различии SHA-256 файлов Foundry предоставьте оригинал с пином из deployment manifest. Принимается совпадение metadata, ABI, обоих bytecode, link references и immutable references. После проверки хеша полученного runtime скомпилированный шаблон сравнивается с ним вне объявленных immutable slots. Верификация сохранённых наблюдений выполняется офлайн. Время наблюдения и актуальность для выпуска оценивает reviewer.
 
 ## Решение о технической приёмке
 

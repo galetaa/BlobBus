@@ -6,10 +6,12 @@ import kzg from 'c-kzg'
 import { bytesToHex, hexToBytes, type Hex } from 'viem'
 
 const require = createRequire(import.meta.url)
-export function initializeKzg() {
+export function initializeKzg(expectedSha256?: string) {
   const setup = require.resolve('c-kzg/deps/c-kzg/trusted_setup.txt')
+  const digest = createHash('sha256').update(readFileSync(setup)).digest('hex')
+  if (expectedSha256 !== undefined) assert.equal(digest, expectedSha256)
   kzg.loadTrustedSetup(0, setup)
-  return createHash('sha256').update(readFileSync(setup)).digest('hex')
+  return digest
 }
 
 // Fixed transport-only sample. BB-1 event/ABI validation belongs to M1.

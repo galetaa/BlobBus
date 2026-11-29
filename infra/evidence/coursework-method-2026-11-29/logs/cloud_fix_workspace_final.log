@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: Workspace BFF with separate control/application databases checks current sessions, membership, two concurrent profile revisions and safe command replay
+ok 1 - Workspace BFF with separate control/application databases checks current sessions, membership, two concurrent profile revisions and safe command replay
+  ---
+  duration_ms: 3498.167272
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4520.402703

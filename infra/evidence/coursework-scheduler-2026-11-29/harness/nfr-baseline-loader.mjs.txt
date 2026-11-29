@@ -1,0 +1,17 @@
+// Audit-only A/B control. Restore only the two pre-optimization operations;
+// keep signatures, bytes, scheduler policy, SQL predicates, and assertions.
+import { load as adaptedLoad } from './nfr-tcp-loader.mjs'
+export async function load(url, context, nextLoad) {
+  const result = await adaptedLoad(url, context, nextLoad)
+  let source = String(result.source)
+  if (url.endsWith('/packages/protocol/dist/identity.js')) {
+    const needle = 'encodeAbiParameters(laneParameters,'
+    if (!source.includes(needle)) throw new Error('Baseline identity hook changed')
+    source = source.replace(needle, "encodeAbiParameters(parseAbiParameters('uint256,address,bytes32,address,uint64,bytes32'),")
+  } else if (url.endsWith('/apps/publisher/dist/queue-plan.js')) {
+    const needle = "name: 'bb_selected_queue_records_v1',"
+    if (!source.includes(needle)) throw new Error('Baseline query hook changed')
+    source = source.replace(needle, '')
+  } else return result
+  return { ...result, source }
+}

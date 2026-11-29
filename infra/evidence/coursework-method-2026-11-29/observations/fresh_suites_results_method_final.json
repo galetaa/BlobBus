@@ -1,0 +1,16 @@
+[
+  {
+    "name": "cloud_browser",
+    "exit_code": 1,
+    "duration_s": 12.59,
+    "test_files": 1,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/cloud_browser_method_final.log"
+  },
+  {
+    "name": "dashboard_auth",
+    "exit_code": 0,
+    "duration_s": 37.78,
+    "test_files": 1,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/dashboard_auth_method_final.log"
+  }
+]

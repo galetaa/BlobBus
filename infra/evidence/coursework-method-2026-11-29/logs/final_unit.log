@@ -1,0 +1,1024 @@
+
+> blobbus@ test:unit /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib
+> pnpm -r --if-present run test:unit
+
+Scope: 16 of 17 workspace projects
+packages/protocol test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/protocol test:unit: > @blobbus/protocol@1.0.0 build /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/packages/protocol
+packages/protocol test:unit: > tsc -b tsconfig.json tsconfig.node.json
+packages/protocol test:unit: TAP version 13
+packages/protocol test:unit: # Subtest: publisher recovery and viem agree on BB-1 signatures and EOA addresses
+packages/protocol test:unit: ok 1 - publisher recovery and viem agree on BB-1 signatures and EOA addresses
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 927.019603
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: T-API-005 preserves full integer widths in decimal JSON
+packages/protocol test:unit: ok 2 - T-API-005 preserves full integer widths in decimal JSON
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 1.460289
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: IDs use exact typed bytes
+packages/protocol test:unit: ok 3 - IDs use exact typed bytes
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 3.77616
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: Appendix C EIP-712 digests, lane and producer recovery
+packages/protocol test:unit: ok 4 - Appendix C EIP-712 digests, lane and producer recovery
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 60.396965
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: Appendix C exact record, ABI bytes and 31-byte frame
+packages/protocol test:unit: ok 5 - Appendix C exact record, ABI bytes and 31-byte frame
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 6.617279
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: ABI structural failures reject the entire batch; bounded semantic errors survive decode
+packages/protocol test:unit: ok 6 - ABI structural failures reject the entire batch; bounded semantic errors survive decode
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 5.647206
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: Physical byte cap is independent of record count and payload size
+packages/protocol test:unit: ok 7 - Physical byte cap is independent of record count and payload size
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 13.156873
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: BB-1 outbound bytes require a verified record in the same context
+packages/protocol test:unit: ok 8 - BB-1 outbound bytes require a verified record in the same context
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 11.977861
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: Decoder bounds the array and each dynamic offset/length at every high-byte position
+packages/protocol test:unit: ok 9 - Decoder bounds the array and each dynamic offset/length at every high-byte position
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 1.897464
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: 1..9
+packages/protocol test:unit: # tests 9
+packages/protocol test:unit: # suites 0
+packages/protocol test:unit: # pass 9
+packages/protocol test:unit: # fail 0
+packages/protocol test:unit: # cancelled 0
+packages/protocol test:unit: # skipped 0
+packages/protocol test:unit: # todo 0
+packages/protocol test:unit: # duration_ms 1152.284347
+packages/protocol test:unit: Done
+packages/config test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/scheduler test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/scheduler test:unit: > @blobbus/scheduler@1.0.0 build /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/packages/scheduler
+packages/scheduler test:unit: > tsc -b
+packages/config test:unit: > @blobbus/config@1.0.0 build /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/packages/config
+packages/config test:unit: > tsc -b
+packages/scheduler test:unit: TAP version 13
+packages/config test:unit: TAP version 13
+packages/config test:unit: # Subtest: The server accepts one BB credential encoding and existing client files retain the same 32-byte verifier
+packages/config test:unit: ok 1 - The server accepts one BB credential encoding and existing client files retain the same 32-byte verifier
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 3.447605
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/scheduler test:unit: # Subtest: five complete bins and three different canonical heads gate the rational forecast
+packages/scheduler test:unit: ok 1 - five complete bins and three different canonical heads gate the rational forecast
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 3.114433
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: deadline and operational gates dominate savings; budgets and canonical freshness preclude hopeful sends
+packages/scheduler test:unit: ok 2 - deadline and operational gates dominate savings; budgets and canonical freshness preclude hopeful sends
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.509813
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: five percent equality, horizon ties and large wei are compared exactly
+packages/scheduler test:unit: ok 3 - five percent equality, horizon ties and large wei are compared exactly
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.343458
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: eligible prefix inherits urgent deadline and releases its ordinary successor back to FIFO
+packages/scheduler test:unit: ok 4 - eligible prefix inherits urgent deadline and releases its ordinary successor back to FIFO
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 1.936712
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: a blocked large head leaves remaining capacity for another lane; never bypass it
+packages/scheduler test:unit: ok 5 - a blocked large head leaves remaining capacity for another lane; never bypass it
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.613167
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: reject broken successor, duplicate head lane and malformed codec size
+packages/scheduler test:unit: ok 6 - reject broken successor, duplicate head lane and malformed codec size
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.574549
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: normal reserve is in marginal whole records and urgent service earns and debits no DRR credit
+packages/scheduler test:unit: ok 7 - normal reserve is in marginal whole records and urgent service earns and debits no DRR credit
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 5.059437
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: eight bounded progress ticks accumulate credit and a ninth serves a max record once
+packages/scheduler test:unit: ok 8 - eight bounded progress ticks accumulate credit and a ninth serves a max record once
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.537044
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: one and one hundred streams get the same byte share at equal producer weight
+packages/scheduler test:unit: ok 9 - one and one hundred streams get the same byte share at equal producer weight
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 116.583412
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: 1..9
+packages/scheduler test:unit: # tests 9
+packages/scheduler test:unit: # suites 0
+packages/scheduler test:unit: # pass 9
+packages/scheduler test:unit: # fail 0
+packages/scheduler test:unit: # cancelled 0
+packages/scheduler test:unit: # skipped 0
+packages/scheduler test:unit: # todo 0
+packages/scheduler test:unit: # duration_ms 394.829378
+packages/scheduler test:unit: Done
+packages/config test:unit: # Subtest: Approved application vector round trips through wire verification and ABI
+packages/config test:unit: ok 2 - Approved application vector round trips through wire verification and ABI
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 23.465617
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Changed schema bytes / supplied pin / duplicate grants or event types reject at startup
+packages/config test:unit: ok 3 - Changed schema bytes / supplied pin / duplicate grants or event types reject at startup
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 28.991573
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Authentic invalid payload remains evidence, unauthorized class or epoch does not
+packages/config test:unit: ok 4 - Authentic invalid payload remains evidence, unauthorized class or epoch does not
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 42.933087
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: All four demo schemas validate exact payloads, uint64 boundaries and eventType/schema binding
+packages/config test:unit: ok 5 - All four demo schemas validate exact payloads, uint64 boundaries and eventType/schema binding
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 50.697992
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Strict JSON rejects escaped duplicate keys, comments, overflows, BOM, excessive depth and bad UTF-8
+packages/config test:unit: ok 6 - Strict JSON rejects escaped duplicate keys, comments, overflows, BOM, excessive depth and bad UTF-8
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 1.169639
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: a pinned octet-array schema validates exact raw bytes, including zeros, and enforces byte bounds
+packages/config test:unit: ok 7 - a pinned octet-array schema validates exact raw bytes, including zeros, and enforces byte bounds
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 16.681993
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: batched verification binds each digest, signature and policy result to the original position
+packages/config test:unit: ok 8 - batched verification binds each digest, signature and policy result to the original position
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 307.616779
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: verification snapshots mutable inputs and drains earlier shards when a later record is invalid
+packages/config test:unit: ok 9 - verification snapshots mutable inputs and drains earlier shards when a later record is invalid
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 243.019337
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: threadless verification and pool shutdown preserve bounded verification
+packages/config test:unit: ok 10 - threadless verification and pool shutdown preserve bounded verification
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 209.843098
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Decode split UTF-8 and CRLF while preserving complete ordered hints
+packages/config test:unit: ok 11 - Decode split UTF-8 and CRLF while preserving complete ordered hints
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 15.50236
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Reject private fields, mismatched references, unknown kinds and incomplete or oversized frames
+packages/config test:unit: ok 12 - Reject private fields, mismatched references, unknown kinds and incomplete or oversized frames
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 6.246311
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: 1..12
+packages/config test:unit: # tests 12
+packages/config test:unit: # suites 0
+packages/config test:unit: # pass 12
+packages/config test:unit: # fail 0
+packages/config test:unit: # cancelled 0
+packages/config test:unit: # skipped 0
+packages/config test:unit: # todo 0
+packages/config test:unit: # duration_ms 1370.724601
+packages/config test:unit: Done
+packages/chain test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/chain test:unit: > @blobbus/chain@1.0.0 build /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/packages/chain
+packages/chain test:unit: > tsc -b
+packages/chain test:unit: TAP version 13
+packages/chain test:unit: # Subtest: One verified batch binds both Registry calls, KZG material, typed tx hash and recovered payer
+packages/chain test:unit: ok 1 - One verified batch binds both Registry calls, KZG material, typed tx hash and recovered payer
+packages/chain test:unit:   ---
+packages/chain test:unit:   duration_ms: 2335.075423
+packages/chain test:unit:   type: 'test'
+packages/chain test:unit:   ...
+packages/chain test:unit: # Subtest: Integer estimates compare the identical plan, ties use calldata and both caps constrain upper costs
+packages/chain test:unit: ok 2 - Integer estimates compare the identical plan, ties use calldata and both caps constrain upper costs
+packages/chain test:unit:   ---
+packages/chain test:unit:   duration_ms: 0.483674
+packages/chain test:unit:   type: 'test'
+packages/chain test:unit:   ...
+packages/chain test:unit: # Subtest: Quote freshness checks canonical hash even at the same height
+packages/chain test:unit: ok 3 - Quote freshness checks canonical hash even at the same height
+packages/chain test:unit:   ---
+packages/chain test:unit:   duration_ms: 0.308496
+packages/chain test:unit:   type: 'test'
+packages/chain test:unit:   ...
+packages/chain test:unit: 1..3
+packages/chain test:unit: # tests 3
+packages/chain test:unit: # suites 0
+packages/chain test:unit: # pass 3
+packages/chain test:unit: # fail 0
+packages/chain test:unit: # cancelled 0
+packages/chain test:unit: # skipped 0
+packages/chain test:unit: # todo 0
+packages/chain test:unit: # duration_ms 2645.512825
+packages/chain test:unit: Done
+packages/sdk test:unit$ pnpm run build && node --test test/*.test.mjs
+apps/benchmark-runner test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/sdk test:unit: > @blobbus/sdk@1.0.0 build /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/packages/sdk
+packages/sdk test:unit: > tsc -b
+apps/benchmark-runner test:unit: > @blobbus/benchmark-runner@1.0.0 build /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/benchmark-runner
+apps/benchmark-runner test:unit: > tsc -b
+packages/sdk test:unit: TAP version 13
+apps/benchmark-runner test:unit: TAP version 13
+apps/benchmark-runner test:unit: # Subtest: every paid canonical attempt is charged exactly once, including rejected content, full/partial duplicates, checkpoints and reverts
+apps/benchmark-runner test:unit: ok 1 - every paid canonical attempt is charged exactly once, including rejected content, full/partial duplicates, checkpoints and reverts
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1.727573
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: unknown and orphaned hashes remain unresolved until their family settles; provisional charged separately
+apps/benchmark-runner test:unit: ok 2 - unknown and orphaned hashes remain unresolved until their family settles; provisional charged separately
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.686434
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: payload denominators use the unique verified payload bytes including zero-sized records
+apps/benchmark-runner test:unit: ok 3 - payload denominators use the unique verified payload bytes including zero-sized records
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.285201
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: private paid duplicate fixture reproduces the saved accounting and unique payload denominator
+apps/benchmark-runner test:unit: ok 4 - private paid duplicate fixture reproduces the saved accounting and unique payload denominator
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 776.403093
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: FIFO baselines respect durable admission order, prefix, timeout and ABI framing
+apps/benchmark-runner test:unit: ok 5 - FIFO baselines respect durable admission order, prefix, timeout and ABI framing
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2.284366
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: B3 packs ready whole lane prefixes oldest first and skips a whole prefix that exceeds remaining space
+apps/benchmark-runner test:unit: ok 6 - B3 packs ready whole lane prefixes oldest first and skips a whole prefix that exceeds remaining space
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.476404
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: current-price baseline shares feasible integer-wei accounting and forced transports cannot borrow another path
+apps/benchmark-runner test:unit: ok 7 - current-price baseline shares feasible integer-wei accounting and forced transports cannot borrow another path
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.410837
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: B5 and B7 share exact EDF/DRR service; fair and predictor state stay tentative when a quote cannot publish
+apps/benchmark-runner test:unit: ok 8 - B5 and B7 share exact EDF/DRR service; fair and predictor state stay tentative when a quote cannot publish
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 26.256583
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: B6 ranks bounded whole lane prefixes and updates weights only on subsequent observed rounds
+apps/benchmark-runner test:unit: ok 9 - B6 ranks bounded whole lane prefixes and updates weights only on subsequent observed rounds
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2.940696
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: eight selectors replay the signed manifest against the exact common ABI
+apps/benchmark-runner test:unit: ok 10 - eight selectors replay the signed manifest against the exact common ABI
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 544.148102
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment
+apps/benchmark-runner test:unit: ok 11 - receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 566.751897
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits
+apps/benchmark-runner test:unit: ok 12 - the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.396547
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: paired generation preserves arrival, producer, class and length schedules when byte content changes
+apps/benchmark-runner test:unit: ok 13 - paired generation preserves arrival, producer, class and length schedules when byte content changes
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 649.530215
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: frozen W3 burst increases arrivals during its ten seconds; W5 classes and maximum payloads follow their own streams
+apps/benchmark-runner test:unit: ok 14 - frozen W3 burst increases arrivals during its ten seconds; W5 classes and maximum payloads follow their own streams
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 24.931284
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+packages/sdk test:unit: # Subtest: direct payer cannot be a producer on another authorized lane
+packages/sdk test:unit: ok 1 - direct payer cannot be a producer on another authorized lane
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 15.070101
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: direct calldata preserves the signed event, survives restart after send and charges exactly one finalized fee across replacements
+packages/sdk test:unit: ok 2 - direct calldata preserves the signed event, survives restart after send and charges exactly one finalized fee across replacements
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 3097.098911
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: manual default, stable waiting threshold, paid duplicate permission, budget cap and unknown nonce stop
+packages/sdk test:unit: ok 3 - manual default, stable waiting threshold, paid duplicate permission, budget cap and unknown nonce stop
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 199.867701
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: blob fallback persists separate signed type-3 transaction and network sidecar before the RPC call
+packages/sdk test:unit: ok 4 - blob fallback persists separate signed type-3 transaction and network sidecar before the RPC call
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 211.114218
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: reader content binds retained bytes, chosen evidence, lane and signed metadata even for an invalid record
+packages/sdk test:unit: ok 5 - reader content binds retained bytes, chosen evidence, lane and signed metadata even for an invalid record
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 332.020708
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: reader lane detail binds the portable key to the request and configured domain
+packages/sdk test:unit: ok 6 - reader lane detail binds the portable key to the request and configured domain
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 19.12968
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: publication detail binds its KZG commitment, Registry announcement and selected log
+packages/sdk test:unit: ok 7 - publication detail binds its KZG commitment, Registry announcement and selected log
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 20.508718
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: 1..7
+packages/sdk test:unit: # tests 7
+packages/sdk test:unit: # suites 0
+packages/sdk test:unit: # pass 7
+packages/sdk test:unit: # fail 0
+packages/sdk test:unit: # cancelled 0
+packages/sdk test:unit: # skipped 0
+packages/sdk test:unit: # todo 0
+packages/sdk test:unit: # duration_ms 4173.964897
+packages/sdk test:unit: Done
+apps/benchmark-runner test:unit: # Subtest: file verification rejects a missing footer, changed fee-independent input, oversized line and appended row
+apps/benchmark-runner test:unit: ok 15 - file verification rejects a missing footer, changed fee-independent input, oversized line and appended row
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 3184.1555
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: reviewed run writes the exact forecast cohort and enforces the selected budget at replay
+apps/benchmark-runner test:unit: ok 16 - reviewed run writes the exact forecast cohort and enforces the selected budget at replay
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 26704.957692
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: unfunded and gas-capped branches carry reasons and cannot authorize a reviewed run
+apps/benchmark-runner test:unit: ok 17 - unfunded and gas-capped branches carry reasons and cannot authorize a reviewed run
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 3049.663643
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: budget syntax and option grammar reject ambiguous or excessive values
+apps/benchmark-runner test:unit: ok 18 - budget syntax and option grammar reject ambiguous or excessive values
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 38.818804
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: nonce release follows mined inclusion and money follows finality
+apps/benchmark-runner test:unit: ok 19 - nonce release follows mined inclusion and money follows finality
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 20.328613
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: signed run reproduces all bytes, preserves unresolved costs and detects journal tampering
+apps/benchmark-runner test:unit: ok 20 - signed run reproduces all bytes, preserves unresolved costs and detects journal tampering
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 5473.033516
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: online decisions have the same prefix after changing future offers and fees
+apps/benchmark-runner test:unit: ok 21 - online decisions have the same prefix after changing future offers and fees
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 145.041106
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: the training grid executes each allowed setting on the paired input and exactly reproduces defaults
+apps/benchmark-runner test:unit: ok 22 - the training grid executes each allowed setting on the paired input and exactly reproduces defaults
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 8743.315485
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: actual stop command retains the generated prefix, reconciles prepared work and is repeatable
+apps/benchmark-runner test:unit: ok 23 - actual stop command retains the generated prefix, reconciles prepared work and is repeatable
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 8425.299879
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: stop before admission preserves the full review and a reproducible empty prefix
+apps/benchmark-runner test:unit: ok 24 - stop before admission preserves the full review and a reproducible empty prefix
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2931.507858
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: stop during drain retains all generated rows and unresolved fee reservations through horizon
+apps/benchmark-runner test:unit: ok 25 - stop during drain retains all generated rows and unresolved fee reservations through horizon
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2675.409855
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: hard worker loss retains its last snapshot and is distinguishable from a successful stop
+apps/benchmark-runner test:unit: ok 26 - hard worker loss retains its last snapshot and is distinguishable from a successful stop
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 858.636007
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: Weighted Jain counts eligible unserved producers, has no value without service, and preserves exact rational shares
+apps/benchmark-runner test:unit: ok 27 - Weighted Jain counts eligible unserved producers, has no value without service, and preserves exact rational shares
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 5.746192
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: W7 failure observations respect half-open intervals and one-shot reorgs
+apps/benchmark-runner test:unit: ok 28 - W7 failure observations respect half-open intervals and one-shot reorgs
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 65.192113
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: future outage substitutions cannot change earlier observations; overlapping intervals remain active
+apps/benchmark-runner test:unit: ok 29 - future outage substitutions cannot change earlier observations; overlapping intervals remain active
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.479118
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: W6 delivers the withheld bytes after a descendant and creates an independently authorized conflict at the same position
+apps/benchmark-runner test:unit: ok 30 - W6 delivers the withheld bytes after a descendant and creates an independently authorized conflict at the same position
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2004.231615
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: W8 preloads exactly 5000 scores per producer and enforces bounds without counting admission
+apps/benchmark-runner test:unit: ok 31 - W8 preloads exactly 5000 scores per producer and enforces bounds without counting admission
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2138.098007
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: reacquiring the run lock retains the partial output after abrupt managed worker exit
+apps/benchmark-runner test:unit: ok 32 - reacquiring the run lock retains the partial output after abrupt managed worker exit
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 3909.241645
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: each core and fault cohort gets eight presets and disjoint training and held-out seeds
+apps/benchmark-runner test:unit: ok 33 - each core and fault cohort gets eight presets and disjoint training and held-out seeds
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 98.843625
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: future substitution is invisible across the inclusive observed-at boundary
+apps/benchmark-runner test:unit: ok 34 - future substitution is invisible across the inclusive observed-at boundary
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1.806059
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: synthetic header chain preserves observation lag, gas bounds and parent-based fee changes
+apps/benchmark-runner test:unit: ok 35 - synthetic header chain preserves observation lag, gas bounds and parent-based fee changes
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 5.17622
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: training grid respects applicability and equal twelve-configuration budget for each preset
+apps/benchmark-runner test:unit: ok 36 - training grid respects applicability and equal twelve-configuration budget for each preset
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 42.205583
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: historical transport reports match signed BB-1 bytes and reject an altered journal
+apps/benchmark-runner test:unit: ok 37 - historical transport reports match signed BB-1 bytes and reject an altered journal
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1946.956476
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: the versioned catalog implements every frozen ablation and adverse input, with explicit controls and stable matrix hash
+apps/benchmark-runner test:unit: ok 38 - the versioned catalog implements every frozen ablation and adverse input, with explicit controls and stable matrix hash
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 898.489883
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: W6 actually rejects signature faults, returns duplicates idempotently, recovers gaps and blocks authentic conflicting lanes for all B0-B7
+apps/benchmark-runner test:unit: ok 39 - W6 actually rejects signature faults, returns duplicates idempotently, recovers gaps and blocks authentic conflicting lanes for all B0-B7
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2337.533014
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: RPC outages prevent execution, lost replies retain UNKNOWN without fabricated response timestamps, and reorgs reverse provisional costs
+apps/benchmark-runner test:unit: ok 40 - RPC outages prevent execution, lost replies retain UNKNOWN without fabricated response timestamps, and reorgs reverse provisional costs
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 11.864695
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: an invalid signature cannot poison the same logical event when a valid retry arrives later
+apps/benchmark-runner test:unit: ok 41 - an invalid signature cannot poison the same logical event when a valid retry arrives later
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 83.533689
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: archive failure changes actual verified availability and censoring; verification-off stays diagnostic with no verified denominator
+apps/benchmark-runner test:unit: ok 42 - archive failure changes actual verified availability and censoring; verification-off stays diagnostic with no verified denominator
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 824.181962
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: all sensitivity controls reach execution: transport/cost wait, alpha, selection, reserve, guard and B6 prefix
+apps/benchmark-runner test:unit: ok 43 - all sensitivity controls reach execution: transport/cost wait, alpha, selection, reserve, guard and B6 prefix
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 852.532034
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: adverse inputs get separate manifest hashes and change prices, tail intensity or resource ceilings explicitly
+apps/benchmark-runner test:unit: ok 44 - adverse inputs get separate manifest hashes and change prices, tail intensity or resource ceilings explicitly
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1748.272158
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: fresh versioned run has immutable input/provenance, independent ledger audit, byte replay and tamper detection
+apps/benchmark-runner test:unit: ok 45 - fresh versioned run has immutable input/provenance, independent ledger audit, byte replay and tamper detection
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 5147.172668
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: a complete one-command ablation pair checks matched inputs and refuses a savings ratio for unresolved debits
+apps/benchmark-runner test:unit: ok 46 - a complete one-command ablation pair checks matched inputs and refuses a savings ratio for unresolved debits
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 6956.818966
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: future fees, arrivals and failures cannot influence earlier research decisions
+apps/benchmark-runner test:unit: ok 47 - future fees, arrivals and failures cannot influence earlier research decisions
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 417.182075
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: 1..47
+apps/benchmark-runner test:unit: # tests 47
+apps/benchmark-runner test:unit: # suites 0
+apps/benchmark-runner test:unit: # pass 47
+apps/benchmark-runner test:unit: # fail 0
+apps/benchmark-runner test:unit: # cancelled 0
+apps/benchmark-runner test:unit: # skipped 0
+apps/benchmark-runner test:unit: # todo 0
+apps/benchmark-runner test:unit: # duration_ms 30437.833008
+apps/benchmark-runner test:unit: Done
+apps/dashboard test:unit$ node --test test/api-diagnostics.test.mjs test/method-metrics.test.mjs test/network-review-guards.test.mjs test/benchmark-network.test.mjs test/command-storage.test.mjs
+apps/demo-producer test:unit$ pnpm run build && node --test test/*.test.mjs
+apps/demo-consumer test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/ops test:unit$ pnpm --silent --filter @blobbus/chain run build && node --test test/*.test.mjs
+apps/dashboard test:unit: TAP version 13
+apps/dashboard test:unit: # Subtest: support diagnostics discard credentials, payloads and arbitrary upstream messages
+apps/dashboard test:unit: ok 1 - support diagnostics discard credentials, payloads and arbitrary upstream messages
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 2.03034
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: diagnostics memory is bounded and clears on session end
+apps/dashboard test:unit: ok 2 - diagnostics memory is bounded and clears on session end
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.337308
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/demo-producer test:unit: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/demo-producer
+apps/demo-producer test:unit: > tsc -b
+apps/demo-consumer test:unit: > @blobbus/demo-consumer@1.0.0 build /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/demo-consumer
+apps/demo-consumer test:unit: > tsc -b
+packages/ops test:unit: TAP version 13
+apps/dashboard test:unit: # Subtest: missing/invalid configuration is explicitly disabled; browser cannot supply an RPC, signer or unknown field
+apps/dashboard test:unit: ok 3 - missing/invalid configuration is explicitly disabled; browser cannot supply an RPC, signer or unknown field
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 9.693154
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: hard requested cap bounds the sender deployment ceiling and cannot subtract unresolved reservations
+apps/dashboard test:unit: ok 4 - hard requested cap bounds the sender deployment ceiling and cannot subtract unresolved reservations
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 8.838471
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/demo-producer test:unit: TAP version 13
+apps/dashboard test:unit: # Subtest: durable network start/replay observes paid reverted cost, preserves provenance and never exposes signatures or session
+apps/dashboard test:unit: ok 5 - durable network start/replay observes paid reverted cost, preserves provenance and never exposes signatures or session
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 30.521143
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: unknown admission survives restart and retries the same immutable envelope, without a new logical event
+apps/dashboard test:unit: ok 6 - unknown admission survives restart and retries the same immutable envelope, without a new logical event
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 29.189804
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: graceful stop prevents later admissions, has idempotent metadata and does not reopen workload on resume
+apps/dashboard test:unit: ok 7 - graceful stop prevents later admissions, has idempotent metadata and does not reopen workload on resume
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 29.990869
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/demo-consumer test:unit: TAP version 13
+packages/ops test:unit: # Subtest: Portable configuration verifies exact schema bytes after source loss and leaves external credentials to provisioning
+packages/ops test:unit: ok 1 - Portable configuration verifies exact schema bytes after source loss and leaves external credentials to provisioning
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 154.746023
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: published JSON schema follows the parser and resolves a profile selected through the environment
+packages/ops test:unit: ok 2 - published JSON schema follows the parser and resolves a profile selected through the environment
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 10.619834
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: profile, duplicate fields, unknown fields and incompatible live modes fail before opening a source
+packages/ops test:unit: ok 3 - profile, duplicate fields, unknown fields and incompatible live modes fail before opening a source
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 302.01294
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+apps/dashboard test:unit: # Subtest: durable STOP replay returns an unresolved result without reopening its observation window
+apps/dashboard test:unit: ok 8 - durable STOP replay returns an unresolved result without reopening its observation window
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 1109.188746
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: snapshot hash and explicit spend permission gate every network start
+apps/dashboard test:unit: ok 9 - snapshot hash and explicit spend permission gate every network start
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 3.799574
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: preflight has a server deadline and never returns an allowed stale result or publishes after it
+apps/dashboard test:unit: ok 10 - preflight has a server deadline and never returns an allowed stale result or publishes after it
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 35.010376
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: start revalidation deadline covers both inspection and the event-identity loop without a late admission
+apps/dashboard test:unit:     # Subtest: inspect
+apps/dashboard test:unit:     ok 1 - inspect
+apps/dashboard test:unit:       ---
+apps/dashboard test:unit:       duration_ms: 55.671193
+apps/dashboard test:unit:       type: 'test'
+apps/dashboard test:unit:       ...
+apps/dashboard test:unit:     # Subtest: isKnown
+apps/dashboard test:unit:     ok 2 - isKnown
+apps/dashboard test:unit:       ---
+apps/dashboard test:unit:       duration_ms: 58.765049
+apps/dashboard test:unit:       type: 'test'
+apps/dashboard test:unit:       ...
+apps/dashboard test:unit:     1..2
+apps/dashboard test:unit: ok 11 - start revalidation deadline covers both inspection and the event-identity loop without a late admission
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 115.409179
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: closing a runner interrupts a stalled observation and leaves a resumable durable run
+apps/dashboard test:unit: ok 12 - closing a runner interrupts a stalled observation and leaves a resumable durable run
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 8.782639
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: stop interrupts the current scan and reconciles without reopening admissions
+apps/dashboard test:unit: ok 13 - stop interrupts the current scan and reconciles without reopening admissions
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 28.285894
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId
+apps/demo-consumer test:unit: ok 1 - SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 950.298468
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery
+apps/demo-consumer test:unit: ok 2 - T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 54.110967
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs
+apps/demo-consumer test:unit: ok 3 - Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 334.464029
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor
+apps/demo-consumer test:unit: ok 4 - Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 50.299545
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts
+apps/demo-consumer test:unit: ok 5 - Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 43.33643
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor
+apps/demo-consumer test:unit: ok 6 - A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 32.45893
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: consumer receipts expose committed job metadata and independently acknowledge delivery
+apps/demo-consumer test:unit: ok 7 - consumer receipts expose committed job metadata and independently acknowledge delivery
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 139.332476
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: T-REL-011 lost HTTP response after a downstream commit, with and without a durable idempotency key
+apps/demo-consumer test:unit: ok 8 - T-REL-011 lost HTTP response after a downstream commit, with and without a durable idempotency key
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 204.491199
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: T-REL-008 application handler suspends after business DML, rolls back, retries and commits once across fresh leases
+apps/demo-consumer test:unit: ok 9 - T-REL-008 application handler suspends after business DML, rolls back, retries and commits once across fresh leases
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 120.215466
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: schema v1 with installed job trigger upgrades an existing UNKNOWN command and retains its downstream identity
+apps/demo-consumer test:unit: ok 10 - schema v1 with installed job trigger upgrades an existing UNKNOWN command and retains its downstream identity
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 18.504625
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: overlapping SQLite writers preserve a previously committed ACK settlement when another lane rolls back
+apps/demo-consumer test:unit: ok 11 - overlapping SQLite writers preserve a previously committed ACK settlement when another lane rolls back
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 52.274848
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: 1..11
+apps/demo-consumer test:unit: # tests 11
+apps/demo-consumer test:unit: # suites 0
+apps/demo-consumer test:unit: # pass 11
+apps/demo-consumer test:unit: # fail 0
+apps/demo-consumer test:unit: # cancelled 0
+apps/demo-consumer test:unit: # skipped 0
+apps/demo-consumer test:unit: # todo 0
+apps/demo-consumer test:unit: # duration_ms 2331.209318
+apps/demo-consumer test:unit: Done
+packages/ops test:unit: # Subtest: effective configuration is deterministic, validates exact bytes and enforces the B7 deadline floor
+packages/ops test:unit: ok 4 - effective configuration is deterministic, validates exact bytes and enforces the B7 deadline floor
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 1813.473953
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+apps/dashboard test:unit: # Subtest: provisional cost remains unresolved; later reconciliation preserves the earlier result and never repeats admission
+apps/dashboard test:unit: ok 14 - provisional cost remains unresolved; later reconciliation preserves the earlier result and never repeats admission
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 2035.94666
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+packages/ops test:unit: # Subtest: doctor diagnoses a busy port and a configured storage minimum independently
+packages/ops test:unit: ok 5 - doctor diagnoses a busy port and a configured storage minimum independently
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 2741.157513
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Version 1 upgrades existing GPU jobs and signed identities; a conflicting reservation rolls back the entire migration
+apps/demo-producer test:unit: ok 1 - Version 1 upgrades existing GPU jobs and signed identities; a conflicting reservation rolls back the entire migration
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 22.853531
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Publish rollback, restart replay and competing publish/delete serialize business, reservation, lane, outbox and draft receipt
+apps/demo-producer test:unit: ok 2 - Publish rollback, restart replay and competing publish/delete serialize business, reservation, lane, outbox and draft receipt
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 5266.162811
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Snapshot caps, invalid filters, revision bounds and publication replay retain independent current state
+apps/demo-producer test:unit: ok 3 - Snapshot caps, invalid filters, revision bounds and publication replay retain independent current state
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 21.889897
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: The all-state snapshot limit includes published rows; the active cap counts only drafts and a failed snapshot leaves no rows
+apps/demo-producer test:unit: ok 4 - The all-state snapshot limit includes published rows; the active cap counts only drafts and a failed snapshot leaves no rows
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 365.340676
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: SQLite online backup restores mutable drafts, a deleted receipt, a frozen publication and their reservations together
+apps/demo-producer test:unit: ok 5 - SQLite online backup restores mutable drafts, a deleted receipt, a frozen publication and their reservations together
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 9.230861
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+packages/ops test:unit: # Subtest: live preflight checks both sources, rejects changed registry code and redacts endpoint secrets
+packages/ops test:unit: ok 6 - live preflight checks both sources, rejects changed registry code and redacts endpoint secrets
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 1317.886021
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: the payer reads the exact pinned fee file and rejects unrepresentable policy values
+packages/ops test:unit: ok 7 - the payer reads the exact pinned fee file and rejects unrepresentable policy values
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 9.052668
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: 1..7
+packages/ops test:unit: # tests 7
+packages/ops test:unit: # suites 0
+packages/ops test:unit: # pass 7
+packages/ops test:unit: # fail 0
+packages/ops test:unit: # cancelled 0
+packages/ops test:unit: # skipped 0
+packages/ops test:unit: # todo 0
+packages/ops test:unit: # duration_ms 6630.440055
+packages/ops test:unit: Done
+apps/dashboard test:unit: # Subtest: durable RESUME replay does not open another window after UNRESOLVED or a crash before worker wake
+apps/dashboard test:unit: ok 15 - durable RESUME replay does not open another window after UNRESOLVED or a crash before worker wake
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 3149.939304
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Competing processes with the same revision serialize update/update, update/delete and update/publish
+apps/demo-producer test:unit: ok 6 - Competing processes with the same revision serialize update/update, update/delete and update/publish
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 1516.705192
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: draft detail projects the admission receipt only for the matching published event
+apps/demo-producer test:unit: ok 7 - draft detail projects the admission receipt only for the matching published event
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 9.179745
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: T-REL-001 crash before commit, after commit, and between signature and CAS
+apps/demo-producer test:unit: ok 8 - T-REL-001 crash before commit, after commit, and between signature and CAS
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 1564.828917
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Independent concurrent writers allocate contiguous positions and preserve command outcomes
+apps/demo-producer test:unit: ok 9 - Independent concurrent writers allocate contiguous positions and preserve command outcomes
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 831.363529
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+apps/demo-producer test:unit: ok 10 - Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 39.471839
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: SQLite backup restores committed outbox, lane and command outcome
+apps/demo-producer test:unit: ok 11 - SQLite backup restores committed outbox, lane and command outcome
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 12.949536
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+apps/demo-producer test:unit: ok 12 - Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 26.565046
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: 1..12
+apps/demo-producer test:unit: # tests 12
+apps/demo-producer test:unit: # suites 0
+apps/demo-producer test:unit: # pass 12
+apps/demo-producer test:unit: # fail 0
+apps/demo-producer test:unit: # cancelled 0
+apps/demo-producer test:unit: # skipped 0
+apps/demo-producer test:unit: # todo 0
+apps/demo-producer test:unit: # duration_ms 7887.877619
+apps/demo-producer test:unit: Done
+apps/dashboard test:unit: # Subtest: production HTTP adapter qualifies pinned EL/CL/domain and reads real-shaped receipts without publishing during preflight
+apps/dashboard test:unit: ok 16 - production HTTP adapter qualifies pinned EL/CL/domain and reads real-shaped receipts without publishing during preflight
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 2386.955896
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: corrupt and incompatible commands stay blocked until an explicit confirmed local reset
+apps/dashboard test:unit: ok 17 - corrupt and incompatible commands stay blocked until an explicit confirmed local reset
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 5.345679
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: a corrupt record replaced by a valid command is never deleted by an older confirmation
+apps/dashboard test:unit: ok 18 - a corrupt record replaced by a valid command is never deleted by an older confirmation
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 3.64046
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: read-only storage reports reset failure and can recover after access is restored
+apps/dashboard test:unit: ok 19 - read-only storage reports reset failure and can recover after access is restored
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.532907
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: unavailable storage is retried without fabricating an empty command or deleting its original key
+apps/dashboard test:unit: ok 20 - unavailable storage is retried without fabricating an empty command or deleting its original key
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.478357
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: an already durable ticket permits exact retry with read-only storage; a new ticket cannot be sent
+apps/dashboard test:unit: ok 21 - an already durable ticket permits exact retry with read-only storage; a new ticket cannot be sent
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 1.299901
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: durable command persistence and cleanup cannot overwrite or erase another command
+apps/dashboard test:unit: ok 22 - durable command persistence and cleanup cannot overwrite or erase another command
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 1.451595
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: method comparison keeps wei above the Number precision limit exact and shows losses
+apps/dashboard test:unit: ok 23 - method comparison keeps wei above the Number precision limit exact and shows losses
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 30.18811
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: savings are unavailable when coverage, application or financial settlement is incomplete
+apps/dashboard test:unit: ok 24 - savings are unavailable when coverage, application or financial settlement is incomplete
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.372561
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: zero denominators have no savings percentage and relative bars stay bounded
+apps/dashboard test:unit: ok 25 - zero denominators have no savings percentage and relative bars stay bounded
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.390647
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: network spending limit is an exact decimal string, never a floating-point amount
+apps/dashboard test:unit: ok 26 - network spending limit is an exact decimal string, never a floating-point amount
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 4.234498
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: network start requires a successful, unexpired preflight for every exact selection field
+apps/dashboard test:unit: ok 27 - network start requires a successful, unexpired preflight for every exact selection field
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.300224
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: network command cannot omit the reviewed identity, digest, explicit source or reason
+apps/dashboard test:unit: ok 28 - network command cannot omit the reviewed identity, digest, explicit source or reason
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 1.328944
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: 1..28
+apps/dashboard test:unit: # tests 30
+apps/dashboard test:unit: # suites 0
+apps/dashboard test:unit: # pass 30
+apps/dashboard test:unit: # fail 0
+apps/dashboard test:unit: # cancelled 0
+apps/dashboard test:unit: # skipped 0
+apps/dashboard test:unit: # todo 0
+apps/dashboard test:unit: # duration_ms 9568.694195
+apps/dashboard test:unit: Done

@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer
+ok 1 - Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer
+  ---
+  duration_ms: 35427.209528
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36514.168286

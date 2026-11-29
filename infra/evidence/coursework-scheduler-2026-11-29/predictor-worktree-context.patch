@@ -1,0 +1,58 @@
+diff --git a/packages/scheduler/src/predictor.ts b/packages/scheduler/src/predictor.ts
+index b5c775a..39d5016 100644
+--- a/packages/scheduler/src/predictor.ts
++++ b/packages/scheduler/src/predictor.ts
+@@ -31,12 +31,21 @@ export function coldPredictor(): Predictor {
+     lastHead: null,
+   }
+ }
+-const ewma = (level: bigint, sample: bigint) => (4n * level + sample) / 5n
++// Explicit research sensitivity; omitting the parameter preserves the frozen
++// production alpha=0.2 integer arithmetic exactly.
++const ewma = (level: bigint, sample: bigint, alphaTenths: number) =>
++  (BigInt(10 - alphaTenths) * level + BigInt(alphaTenths) * sample) / 10n
++function checkAlpha(alphaTenths: number) {
++  if (!Number.isInteger(alphaTenths) || alphaTenths < 1 || alphaTenths > 10)
++    throw new Error('INVALID_EWMA_ALPHA')
++}
+ export function observeBin(
+   s: Predictor,
+   bin: bigint,
+   acceptedBytes: bigint,
++  alphaTenths = 2,
+ ): Predictor {
++  checkAlpha(alphaTenths)
+   if (bin < 0n || acceptedBytes < 0n) throw new Error('INVALID_RATE_SAMPLE')
+   if (s.lastBin !== null && bin <= s.lastBin) return s
+   const contiguous = s.lastBin !== null && bin === s.lastBin + 1n
+@@ -44,7 +53,7 @@ export function observeBin(
+     ...s,
+     lastBin: bin,
+     bins: contiguous ? Math.min(s.bins + 1, 5) : 1,
+-    rate: contiguous ? ewma(s.rate, acceptedBytes) : acceptedBytes,
++    rate: contiguous ? ewma(s.rate, acceptedBytes, alphaTenths) : acceptedBytes,
+   }
+ }
+ export function observeHead(
+@@ -53,7 +62,9 @@ export function observeHead(
+   execPrice: bigint,
+   blobPrice: bigint,
+   previousStillCanonical: boolean,
++  alphaTenths = 2,
+ ): Predictor {
++  checkAlpha(alphaTenths)
+   if (head.number < 0n || execPrice < 0n || blobPrice < 0n)
+     throw new Error('INVALID_FEE_SAMPLE')
+   const s = previousStillCanonical ? previous : coldPredictor()
+@@ -66,9 +77,9 @@ export function observeHead(
+     lastHead: { ...head },
+     feeSamples: Math.min(s.feeSamples + 1, 3),
+     executionLevel: s.feeSamples
+-      ? ewma(s.executionLevel, execPrice)
++      ? ewma(s.executionLevel, execPrice, alphaTenths)
+       : execPrice,
+-    blobLevel: s.feeSamples ? ewma(s.blobLevel, blobPrice) : blobPrice,
++    blobLevel: s.feeSamples ? ewma(s.blobLevel, blobPrice, alphaTenths) : blobPrice,
+   }
+ }
+ 

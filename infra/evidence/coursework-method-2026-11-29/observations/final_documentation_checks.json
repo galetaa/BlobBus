@@ -1,0 +1,36 @@
+[
+  {
+    "name": "docs_build_delivery",
+    "command": [
+      "pnpm",
+      "docs:build"
+    ],
+    "startedAt": "2026-11-29T16:30:13.389813+00:00",
+    "exitCode": 0,
+    "durationSeconds": 0.684,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/docs_build_delivery.log"
+  },
+  {
+    "name": "docs_check_delivery",
+    "command": [
+      "pnpm",
+      "docs:check"
+    ],
+    "startedAt": "2026-11-29T16:30:14.074339+00:00",
+    "exitCode": 0,
+    "durationSeconds": 0.531,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/docs_check_delivery.log"
+  },
+  {
+    "name": "diff_check_delivery",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "startedAt": "2026-11-29T16:30:14.605897+00:00",
+    "exitCode": 0,
+    "durationSeconds": 0.022,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/diff_check_delivery.log"
+  }
+]

@@ -1,0 +1,38 @@
+TAP version 13
+# ✓ Running next.config.mjs took 23ms
+# CLOUD_CONNECTION_LOST
+# CLOUD_CONNECTION_LOST
+# Subtest: Workspace BFF with separate control/application databases checks current sessions, membership, two concurrent profile revisions and safe command replay
+not ok 1 - Workspace BFF with separate control/application databases checks current sessions, membership, two concurrent profile revisions and safe command replay
+  ---
+  duration_ms: 9866.713212
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/dashboard/test/cloud-workspace.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/dashboard/test/cloud-browser.mjs:145:14
+    async withRuntimeOutage (file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/dashboard/test/cloud-workspace.mjs:131:19)
+    async Module.editProfileInTwoSessions (file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/dashboard/test/cloud-browser.mjs:122:5)
+    async TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/dashboard/test/cloud-workspace.mjs:512:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11039.426963

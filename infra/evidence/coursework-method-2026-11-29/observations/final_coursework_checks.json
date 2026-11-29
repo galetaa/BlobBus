@@ -1,0 +1,139 @@
+[
+  {
+    "name": "lint",
+    "command": [
+      "pnpm",
+      "lint"
+    ],
+    "startedAt": "2026-11-29T16:19:29.170338+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 7.341,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_lint.log"
+  },
+  {
+    "name": "typecheck",
+    "command": [
+      "pnpm",
+      "typecheck"
+    ],
+    "startedAt": "2026-11-29T16:19:36.511900+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 9.482,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_typecheck.log"
+  },
+  {
+    "name": "build",
+    "command": [
+      "pnpm",
+      "build"
+    ],
+    "startedAt": "2026-11-29T16:19:45.994426+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 21.866,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_build.log"
+  },
+  {
+    "name": "unit",
+    "command": [
+      "pnpm",
+      "test:unit"
+    ],
+    "startedAt": "2026-11-29T16:20:07.861214+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 47.891,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_unit.log"
+  },
+  {
+    "name": "contracts",
+    "command": [
+      "pnpm",
+      "test:contracts"
+    ],
+    "startedAt": "2026-11-29T16:20:55.752697+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 1.286,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_contracts.log"
+  },
+  {
+    "name": "analysis",
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "apps/benchmark-runner/analysis"
+    ],
+    "startedAt": "2026-11-29T16:20:57.039000+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 1.019,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_analysis.log"
+  },
+  {
+    "name": "dev",
+    "command": [
+      "pnpm",
+      "test:dev"
+    ],
+    "startedAt": "2026-11-29T16:20:58.058306+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 1,
+    "status": "FAIL",
+    "durationSeconds": 1.229,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_dev.log"
+  },
+  {
+    "name": "docs",
+    "command": [
+      "pnpm",
+      "docs:check"
+    ],
+    "startedAt": "2026-11-29T16:21:50.238919+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 0.571,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_docs.log"
+  },
+  {
+    "name": "course_integrity",
+    "command": [
+      "pnpm",
+      "course:check",
+      "--integrity-only"
+    ],
+    "startedAt": "2026-11-29T16:21:50.810937+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 0.52,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_course_integrity.log"
+  },
+  {
+    "name": "frozen_inputs",
+    "command": [
+      "sha256sum",
+      "-c",
+      "apps/benchmark-runner/protocol/SHA256SUMS"
+    ],
+    "startedAt": "2026-11-29T16:21:51.330918+00:00",
+    "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+    "exitCode": 0,
+    "status": "PASS",
+    "durationSeconds": 0.006,
+    "log": "/workspace/scratch/988189d51dc5/audit/logs/final_frozen_inputs.log"
+  }
+]

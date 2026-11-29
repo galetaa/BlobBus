@@ -1,0 +1,45 @@
+--- a/packages/protocol/src/identity.ts
++++ b/packages/protocol/src/identity.ts
+@@ -8,6 +8,8 @@
+   type Hex,
+ } from 'viem'
+ import { bytes32, type Address, type Bytes32, type Domain } from './values.js'
++
++const laneParameters = parseAbiParameters('uint256,address,bytes32,address,uint64,bytes32')
+ 
+ const lane = [
+   { name: 'appId', type: 'bytes32' },
+@@ -78,7 +80,7 @@
+   return bytes32(
+     keccak256(
+       encodeAbiParameters(
+-        parseAbiParameters('uint256,address,bytes32,address,uint64,bytes32'),
++        laneParameters,
+         [
+           domain.chainId,
+           domain.verifyingContract,
+--- a/apps/publisher/src/queue-plan.ts
++++ b/apps/publisher/src/queue-plan.ts
+@@ -38,8 +38,9 @@
+     new Set(ids).size !== ids.length
+   )
+     throw new Error('INVALID_SELECTION')
+-  const { rows } = await db.query(
+-    `SELECT q.event_id,q.revision,q.admission_size,q.lane_pk,e.sequence,e.previous_event_id,e.schema_id,e.event_type,
++  const { rows } = await db.query({
++    name: 'bb_selected_queue_records_v1',
++    text: `SELECT q.event_id,q.revision,q.admission_size,q.lane_pk,e.sequence,e.previous_event_id,e.schema_id,e.event_type,
+       e.created_at_ms,e.service_class,e.payload,l.producer,l.producer_epoch,l.stream_id,s.signature,s.id AS signature_id
+     FROM unnest($2::bytea[]) WITH ORDINALITY chosen(id,ord)
+     JOIN publisher.queue_items q ON q.event_id=chosen.id AND q.context_id=$1
+@@ -49,8 +50,8 @@
+     JOIN LATERAL (SELECT s.signature,s.id FROM publisher.event_signatures s WHERE s.context_id=q.context_id AND s.event_id=q.event_id
+       AND crypto_result='VALID' ORDER BY checked_at,id LIMIT 1) s ON true
+     WHERE q.state='QUEUED' AND q.not_before<=clock_timestamp() AND a.blocked_reason IS NULL ORDER BY chosen.ord`,
+-    [ctx, ids.map(dbBytes)],
+-  )
++    values: [ctx, ids.map(dbBytes)],
++  })
+   if (rows.length !== ids.length) throw new Error('STALE_PLAN')
+   const envelopes = rows.map((row) => ({
+     protocolVersion: 1,

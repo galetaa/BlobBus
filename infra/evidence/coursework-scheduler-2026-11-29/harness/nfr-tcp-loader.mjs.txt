@@ -1,0 +1,15 @@
+// Audit-only transport adaptation: PGHOST is a TCP address on this host.
+// Preserve all production code, timing boundaries, fixture sizes and assertions.
+import { load as cloudLoad } from './cloud-ca-loader.mjs'
+export async function load(url, context, nextLoad) {
+  const result = await cloudLoad(url, context, nextLoad)
+  if (url.endsWith('/apps/publisher/test/nfr-host.mjs'))
+    return { ...result, source: String(result.source).replace(
+      'const pgdir = process.env.PGHOST',
+      'const pgdir = process.env.BB_AUDIT_PG_RUN_DIR ?? process.env.PGHOST',
+    ).replace(
+      "cmd('lsblk', '-ndo', 'ROTA', disk)",
+      "(() => { try { return cmd('lsblk', '-ndo', 'ROTA', disk) } catch { return null } })()",
+    ) }
+  return result
+}

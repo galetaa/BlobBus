@@ -111,6 +111,8 @@
 
 Исходные BB-001–070 сохранены. ДополнительныеP1 задачи обязательны адаптированной поставке; BB-088 фиксирует внешний учебный факт после готовности release и не является зависимостью технической сборки. Требования и оценки из PDF не заменяют полный инженерный scope.
 
+Для BB-077–082 применяется подтверждённая владельцем топология §24.1–24.2: сервер и настоящая PostgreSQL на машине A, физически другой клиент B. Hosted provider и третий узел необязательны. Логическое разделение stores, TLS/RLS/CAS, visibility и изолированный restore сохраняются. Источник прежнего двухмашинного запуска — `USER_CONFIRMED`; это не подмена новых измерений или фактических outcomes отдельных тестов.
+
 | Ticket | Pri / owner | Работа и конкретный результат | Зависимости | Acceptance/evidence |
 |---|---|---|---|---|
 | BB-071 | P1 TL | Матрица12критериев, metadata темы/подразделения/личного календаря и полный scope v1.1 | Нет | C0, REQ-COURSE-001,002; unknown значения явно отмечены |
@@ -119,7 +121,7 @@
 | BB-074 | P1 BE | Private CRUD API, granular jobGrants, revision/idempotency/quota, trusted BFF actor | BB-073,049 | REQ-APP-002,004,008,010,013; T-APP-002,004,008,009,012 |
 | BB-075 | P1 BE | Publish атомарно связывает draft/business/outbox/lane/receipt; crash/delete/publish races | BB-074,022 | REQ-APP-006,007,009,017,018; T-APP-006,007,008 |
 | BB-076 | P1 FE | Jobs/new/detail CRUD и публикация, самостоятельный Users onboarding, local status UI | BB-075,050,051 | REQ-APP-002,011,015,016; T-APP-002,009,010 |
-| BB-077 | P1 CH | Квалифицировать реальную remote Supabase PostgreSQL, schema/roles/TLS/migrations | BB-071,014 | REQ-CLOUD-001..005; не localhost simulation |
+| BB-077 | P1 CH | Квалифицировать настоящую общую PostgreSQL на сервере A либо у hosted provider, отдельные schema/roles, TLS и migrations | BB-071,014 | REQ-CLOUD-001..005; реальные persistence/RLS и доступ клиента B через BFF, Supabase необязателен; mock и один test host не подменяют двухмашинную топологию |
 | BB-078 | P1 BE | Cloud repositories/views/notes/profile, context/RLS, CAS, quota locks, sanitized receipts | BB-077,049 | REQ-CLOUD-002,004..007,010..012; T-CLOUD-002,004..007,010 |
 | BB-079 | P1 BE | Owner provisioning и local/cloud partial-failure recovery без distributed ACID | BB-078,074 | REQ-CLOUD-014, T-CLOUD-011; session revoke и grants |
 | BB-080 | P1 FE | Workspace/profile/shared views/notes UI, second-device refresh и conflict/outage states | BB-078,079,050 | REQ-CLOUD-008,009,016,018; T-CLOUD-007..009 |

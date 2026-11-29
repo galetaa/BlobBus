@@ -36,6 +36,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/blobbus-properties"
           pnpm protocol:properties --cases 128 --output "$RUNNER_TEMP/blobbus-properties/identity.json"
+          pnpm bench:fee-prefix-properties --cases 64 --output "$RUNNER_TEMP/blobbus-properties/fee-prefix.json"
           pnpm scheduler:properties --cases 128 --output "$RUNNER_TEMP/blobbus-properties/stream-share.json"
           pnpm wire:properties --suite codec --cases 128 --output "$RUNNER_TEMP/blobbus-properties/codec.json"
           pnpm wire:properties --suite api --cases 128 --output "$RUNNER_TEMP/blobbus-properties/api.json"

@@ -33,3 +33,11 @@ TMPDIR=/tmp pnpm consumer:properties --episodes 400 --output /tmp/bb-consumer.js
 ```
 
 Тест открытия SQLite выполняет штатное закрытие соединения. Остановка процесса внутри транзакции и после commit проверяется отдельным fault-тестом. Время этих запусков не используется для G6. Требование §12.4 о временных бюджетах fuzz для decoder, API parser и transition harness проверяется отдельно. [Fault-тест SQLite](../../../apps/demo-consumer/test/consumer.test.mjs) · [Требования к кампании](../../../docs/12_TEST_STRATEGY.md)
+
+## Доля producer при разделении на streams
+
+Для T-SCH-003 и REQ-SCH-004 проверены 10 000 пар очередей ordinary-трафика с 2–5 producers. В каждой очереди producer предлагал 512 записей. Веса, начальные остатки deficit, размер записи у каждого producer, курсор и лимит обхода менялись между случаями. Внутри пары различалось только распределение записей одного producer между 1 и 2–100 streams. На обеих раскладках совпали упорядоченные списки обслуженных producers и байтов, начисленный кредит, итоговые остатки, курсор и размер пакета. Для каждого producer также сверена сумма начального остатка и начислений за вычетом выбранных байтов. Два запуска выбрали по 357 020 записей на раскладку и дали один SHA-256 трассы. Для повтора используйте `pnpm scheduler:properties --cases 10000 --output /tmp/bb-stream-share.json`. [Первый прогон](stream-share-1.json) · [Повтор](stream-share-2.json)
+
+## Покрытие строк
+
+На коммите `57a82bc` Node.js 22.21.1 сопоставил исполненные участки JavaScript с TypeScript через source maps. Для 16 загруженных модулей по пути protocol → envelope → Consumer SDK → SQLite отчёт LCOV содержит 1847 из 1880 строк и 382 из 423 ветвей. Для batch.ts зафиксированы 155 из 155 строк, для consumer-transaction.ts — 160 из 161. Отчёт относится к перечисленным в нём модулям и запущенным тестам. Команда `bash scripts/test/coverage.sh > /tmp/bb-protocol-consumer.lcov` пересобирает данные. [Построчный отчёт LCOV](protocol-consumer.lcov.gz) · [Состав запуска](../../../scripts/test/coverage.sh)

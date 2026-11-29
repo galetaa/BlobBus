@@ -1,0 +1,24 @@
+{
+  "requirement": "REQ-SCH-004",
+  "test": "T-SCH-003",
+  "seed": "bb-stream-split-v1",
+  "start": 0,
+  "requested": 10000,
+  "completed": 10000,
+  "selectionsPerLayout": 357020,
+  "offeredPerProducer": 512,
+  "timing": {
+    "durationSeconds": null,
+    "startedAt": "2026-11-29T01:50:44.846Z",
+    "finishedAt": "2026-11-29T01:50:48.948Z",
+    "elapsedMs": 4102.251939,
+    "cpuMicros": {
+      "user": 4265975,
+      "system": 47070
+    }
+  },
+  "traceSha256": "1502f508fc1750f692b16d84457798501001b5c69aaab0edd26f54fd34b9160e",
+  "node": "v22.21.1",
+  "commit": "442fc83233b59ef6113c229dea981cbe0e68e63e",
+  "trackedChanges": false
+}

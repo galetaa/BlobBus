@@ -1,0 +1,23 @@
+{
+  "codeCommit": "7f71f951e75472f375f62e704e882d6c0f3f286d",
+  "archiveSha256": "acebd6ab606fc620b97dc8c6c164339aa074a20dc5ee3e4bde200194e0b4fc22",
+  "manifestSha256": "26818653c87b689777efae34ad42be4d88ac8ff5c7f04787cfcfaf1fbd3172a1",
+  "checks": [
+    "pinned original",
+    "incomplete release decision",
+    "wrong manifest pin",
+    "source/package.json",
+    "build/apps/reader/dist/cli.js",
+    "configuration/profile.json",
+    "inventory/third-party-notices.txt",
+    "migrations.json",
+    "linked file",
+    "foreign-genesis",
+    "missing-calldata",
+    "wrong-registry-bytecode",
+    "reverted-deployment"
+  ],
+  "verifiedFromExtractedArchive": true,
+  "integrityExit": 0,
+  "r1Exit": 6
+}

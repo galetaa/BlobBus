@@ -162,7 +162,13 @@ test('measure complete production dispatch decisions on a durably admitted queue
   assert(!(smoke && diagnostic), 'choose one campaign size')
   const mode = smoke ? 'smoke' : diagnostic ? 'full-diagnostic' : 'reference'
   const count = smoke ? 400 : 100000
-  const ticks = smoke ? 4 : 600
+  const smokeTicks = process.env.BB_NFR_SMOKE_TICKS
+  assert(
+    smokeTicks === undefined ||
+      (smoke && /^(?:[1-9]|[1-9][0-9]|100)$/.test(smokeTicks)),
+    'BB_NFR_SMOKE_TICKS must be 1–100 and requires smoke mode',
+  )
+  const ticks = smoke ? Number(smokeTicks ?? 4) : 600
   const output = process.env.BB_NFR_OUTPUT
   assert(output, 'BB_NFR_OUTPUT must name a new report')
   const { profile, referenceSize } = hostProfile()

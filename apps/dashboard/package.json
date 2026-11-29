@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:unit": "node --test test/api-diagnostics.test.mjs test/method-metrics.test.mjs test/network-review-guards.test.mjs test/benchmark-network.test.mjs test/command-storage.test.mjs",
+    "test:unit": "node --test test/api-diagnostics.test.mjs test/method-metrics.test.mjs test/network-review-guards.test.mjs test/benchmark-network.test.mjs test/command-storage.test.mjs test/web-assets.test.mjs",
     "build": "tsc -b && next build web --webpack",
     "typecheck": "tsc -b && tsc --noEmit -p web",
     "bff": "node dist/cli.js",

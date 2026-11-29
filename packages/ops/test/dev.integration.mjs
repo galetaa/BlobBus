@@ -243,7 +243,31 @@ test(
     let before = await start(Boolean(installed))
     const page = await globalThis.fetch(origin)
     assert.equal(page.status, 200)
-    assert.match(await page.text(), liveProfile ? /Electra/ : /fixture/)
+    const initialHtml = await page.text()
+    assert.match(initialHtml, liveProfile ? /Electra/ : /fixture/)
+    const initialAssets = [...new Set(
+      [...initialHtml.matchAll(/\b(?:src|href)="(\/_next\/static\/[^"<>]+)"/g)]
+        .map((match) => match[1])
+        .filter((path) => /\.(js|css)$/.test(path)),
+    )]
+    assert.ok(initialAssets.some((path) => path.endsWith('.js')))
+    assert.ok(initialAssets.some((path) => path.endsWith('.css')))
+    for (const path of initialAssets) {
+      const asset = await globalThis.fetch(origin + path)
+      assert.equal(asset.status, 200, path)
+      assert.match(
+        asset.headers.get('content-type') ?? '',
+        path.endsWith('.css') ? /^text\/css/ : /^(application|text)\/javascript/,
+        path,
+      )
+      assert.ok((await asset.arrayBuffer()).byteLength > 0, path)
+    }
+    const missingAsset = await globalThis.fetch(
+      origin + '/_next/static/chunks/missing-blobbus-test.js',
+    )
+    assert.equal(missingAsset.status, 404)
+    assert.doesNotMatch(missingAsset.headers.get('content-type') ?? '', /text\/html/)
+    await missingAsset.text()
     const login = await globalThis.fetch(origin + '/bff/v1/auth/login', {
       method: 'POST',
       headers: { origin, 'content-type': 'application/json' },

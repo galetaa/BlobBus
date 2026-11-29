@@ -99,7 +99,7 @@ BB_ALLOW_LOCAL_HTTP=true pnpm dev -- --profile local-demo --json
 
 ## Проверка готовности приложений
 
-У gateway и приватного producer есть `GET /health/live` и `GET /health/ready`. Первая команда проверяет, отвечает ли процесс. Вторая проверяет зависимости, необходимые для работы с черновиками. Producer сверяет версии и хеши миграций открытой SQLite и вызывает функцию проверки сессии от имени своей роли PostgreSQL. Gateway сверяет схему control и опрашивает producer со своим служебным токеном и хешем application manifest. `pnpm dev` выводит `READY` после успешной проверки gateway.
+У gateway и приватного producer есть `GET /health/live` и `GET /health/ready`. Первая команда проверяет, отвечает ли процесс. Вторая проверяет зависимости, необходимые для работы с черновиками. Producer сверяет версии и хеши миграций открытой SQLite и вызывает функцию проверки сессии от имени своей роли PostgreSQL. Gateway сверяет схему control и опрашивает producer со своим служебным токеном и хешем application manifest. `pnpm dev` выводит `READY` после успешной проверки gateway и HTTP-проверки JS/CSS, на которые ссылается текущая HTML-страница `/method`. При недостающих файлах, неверном MIME или HTML вместо asset команда завершается с `DASHBOARD_ASSETS_UNAVAILABLE` (exit 4).
 
 У HTTP API независимого reader readiness проверяет свою схему, контекст и manifest, состояние scan cursor, доступ к хранилищу API grants и канонический EL/CL deployment. При `HALT` callback проверки цепочки не вызывается. Доступность конкретного исторического blob видна в записи события. При недоступности зависимости readiness возвращает HTTP 503 с краткой причиной и `Retry-After`. Liveness продолжает отвечать без обращения к БД и RPC.
 
@@ -161,3 +161,12 @@ Consumer хранит inbox, бизнес-таблицы, локальный н�
 4. В Benchmark Lab откройте «Подготовить прогон», запомните исходный лимит бюджета и проверьте значение 0. Верните исходный лимит, повторите проверку и запустите симуляцию. Для сравнения восьми политик на одной нагрузке откройте импортированную контрольную серию.
 
 Для самостоятельного размещения рабочей PostgreSQL за Tailscale оба браузера используют один HTTPS origin панели. BFF подключается к БД с проверкой TLS и раздельными ролями. При частном центре сертификации передайте клиенту доверенным способом только его публичный сертификат. Учебный критерий удалённой облачной БД учитывается по действующей редакции главы 22 и согласованной топологии. [Результат прогона на частной Electra](../evidence/course-interactive/run.json) · [Очередь диспетчера](../evidence/course-interactive/desk-queue.png) · [Журнал передачи](../evidence/course-interactive/desk-handoff.png) · [Фактическая квитанция](../evidence/course-interactive/desk-delivery.json) · [Конфликт правок](../evidence/course-interactive/workspace-conflict.png)
+
+
+### Восстановление загрузки панели (Next.js assets)
+
+Если `/health/ready` отвечает 200, а браузер остаётся на «Загрузка…», проверьте Console/Network: ответ `text/html` на `/_next/static/*.js` или `.css` не является допустимым JavaScript/CSS. Не отключайте `nosniff`/CSP. Для production UI статические файлы выдаются отдельным маршрутом только из `apps/dashboard/web/.next/static`; отсутствующий файл возвращает 404 вместо HTML. Проверка пути отвергает traversal и symlinks за пределы каталога.
+
+Перед сборкой остановите работающий launcher (`Ctrl+C`), убедитесь, что прежний процесс освободил порт gateway, затем выполните `pnpm --filter @blobbus/dashboard build` и `BB_ALLOW_LOCAL_HTTP=true node packages/ops/src/dev.ts serve --profile local-demo --json`. Не меняйте файлы `.next` под запущенным Next.js. При несовпадении хешей сборки можно перенести только сгенерированный `.next` в резервный временный каталог перед новой сборкой. Не удаляйте `.env`, credential files, SQLite и Docker volumes. Перезагрузите браузер без кэша после READY.
+
+Проверка относится к REQ-UI-001/011/022 и REQ-OPS-003. Изолированные тесты: `node --test apps/dashboard/test/web-assets.test.mjs packages/ops/test/web-readiness.test.mjs` из корня на закреплённом Node. `pnpm test:dev` дополнительно выполняет GET каждого JS/CSS из страницы и проверяет 404 для отсутствующего chunk. Эти тесты не подменяют реальный браузерный прогон.

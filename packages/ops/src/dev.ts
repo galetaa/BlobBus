@@ -6,6 +6,7 @@ import { promisify } from 'node:util'
 import { z } from 'zod'
 import { gatewayTransport } from '@blobbus/config/gateway'
 import { LocalProcesses } from './local-processes.ts'
+import { verifyDashboardAssets } from './web-readiness.ts'
 import { startChainServices } from './local-chain.ts'
 import { validateProfile } from './configuration.ts'
 import { Failure, root, run, type Loaded } from './profile.ts'
@@ -285,6 +286,9 @@ async function launch(loaded: Loaded) {
         .safeParse(report).success
     )
       throw new Failure(4, 'DASHBOARD_UNREADY')
+    await services.wait(
+      verifyDashboardAssets('http://' + host + ':' + config.gatewayPort),
+    )
     process.stdout.write(
       JSON.stringify({
         state: 'READY',

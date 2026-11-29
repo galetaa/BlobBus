@@ -59,10 +59,10 @@ function run(input, splitCount) {
   }
   const initial = Array.from(lanes.values(), (lane) => head(lane, 1))
   const accounts = input.producers.map(({ id, weight, deficit }) => ({
-    producer: id, weight, deficit, lastCreditedRound: -1n, lastLane: null,
+    producer: id, weight, deficit, lastCreditedRound: 0n, lastLane: null,
   }))
   const iterator = selectWeighted(initial, {
-    round: 0n, cursor: input.cursor, accounts,
+    round: 1n, cursor: input.cursor, accounts,
   }, { nowMs: 100, visitLimit: input.visitLimit })
   let step = iterator.next()
   while (!step.done) {

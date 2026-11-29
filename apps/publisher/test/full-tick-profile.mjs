@@ -220,7 +220,19 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const observer = new ArrivalObserver(listen, ctx)
   await observer.connect()
   const scans = await observeDiscovery(worker)
-  const store = new DispatchStore(scans.db, ctx, manifest, config.digest)
+  // The real store still performs each operation, including its SQL and KZG work.
+  const marks = {}
+  class TimedStore extends DispatchStore {
+    funds(accountId) {
+      marks.funds = performance.now()
+      return super.funds(accountId)
+    }
+    prepare(lease, input) {
+      marks.prepare = performance.now()
+      return super.prepare(lease, input)
+    }
+  }
+  const store = new TimedStore(scans.db, ctx, manifest, config.digest)
   const initStart = performance.now()
   prepareElectraKzg()
   const setupMs = performance.now() - initStart
@@ -259,19 +271,21 @@ test('measure complete production dispatch decisions on a durably admitted queue
       await renewSender(worker, lease, 60000)
       const before = await rowCounters(worker, metrics)
       observer.startTick()
+      marks.funds = marks.prepare = undefined
       const start = performance.now()
       const result = await profileTick(
         () => dispatchTick(store, lease, network),
         cpuPrefix ? cpuPrefix + '-' + i + '.cpuprofile' : undefined,
       )
-      const elapsedMs = performance.now() - start
+      const end = performance.now()
+      const elapsedMs = end - start
       const memory = process.memoryUsage()
       const after = await rowCounters(worker, metrics)
       assert.equal(result.state, 'PREPARED')
       const {
         rows: [batch],
       } = await metrics.query(
-        `SELECT b.message_count,b.byte_length,
+        `SELECT b.message_count,b.byte_length,b.batch_hash,b.transport,
         b.decision->'selection' AS selection, b.decision->>'algorithm' AS algorithm,
         (SELECT sum(octet_length(e.payload))::int FROM publisher.batch_members m
          JOIN publisher.event_contents e USING(context_id,event_id) WHERE m.batch_id=b.id) AS payload_bytes
@@ -296,12 +310,36 @@ test('measure complete production dispatch decisions on a durably admitted queue
           .map(([table, n]) => [table, n - before.get(table)])
           .filter(([, n]) => n),
       )
-      const discovery = scans.take()
+      const { startedAt, committedAt, ...discovery } = scans.take()
+      const boundaries = [
+        start,
+        startedAt,
+        committedAt,
+        marks.funds,
+        marks.prepare,
+        end,
+      ]
+      assert(
+        boundaries.every(
+          (n, i) => Number.isFinite(n) && (i === 0 || n >= boundaries[i - 1]),
+        ),
+        'incomplete dispatch phase timing',
+      )
+      const phasesMs = {
+        beforeDiscovery: startedAt - start,
+        discovery: committedAt - startedAt,
+        selectionToVerifiedBatch: marks.funds - committedAt,
+        pricingAndPrediction: marks.prepare - marks.funds,
+        prepareToCommit: end - marks.prepare,
+      }
       assert(
         discovery.rowsRead >= initial.length,
         'discovery scan counters did not cover the heads',
       )
       samples.push({
+        phasesMs,
+        transport: batch.transport,
+        batchHash: bytesToHex(batch.batch_hash),
         discovery,
         elapsedMs,
         heads: initial.length,

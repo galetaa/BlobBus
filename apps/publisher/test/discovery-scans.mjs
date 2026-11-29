@@ -37,6 +37,7 @@ export async function observeDiscovery(pool, schema = 'publisher') {
       async connect() {
         const client = await pool.connect()
         let before
+        let startedAt
         let probeMs = 0
         async function measure() {
           const start = performance.now()
@@ -47,6 +48,7 @@ export async function observeDiscovery(pool, schema = 'publisher') {
         return {
           async query(sql, args) {
             if (sql === isolation) {
+              startedAt = performance.now()
               const result = await client.query(sql, args)
               before = await measure()
               return result
@@ -70,7 +72,13 @@ export async function observeDiscovery(pool, schema = 'publisher') {
                 rowsRead += delta
               }
               const result = await client.query(sql, args)
-              readings.push({ rowsRead, byTable, probeMs })
+              readings.push({
+                rowsRead,
+                byTable,
+                probeMs,
+                startedAt,
+                committedAt: performance.now(),
+              })
               return result
             }
             return client.query(sql, args)

@@ -4,11 +4,11 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 
 | Файл | Bytes | SHA-256 |
 |---|---:|---|
-| [AGENTS.md](AGENTS.md) | 61049 | `53355105e1865dad532a6ad66bd574f5fa3224a86f934a550ad132eb049b9236` |
-| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1154696 | `03c3a413fda4a617e14142a7f1b44e507a7adb00b52722b6cffd7860aaf637ec` |
+| [AGENTS.md](AGENTS.md) | 61862 | `1166ae796ef5c7ef02c92a310d4e7e58ef979a6f08b0e4946d7645f91e91ff31` |
+| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1155120 | `deaf3cbdad2e010b3ff41ebf8c9ad77f83e5adafb839e869389238f66696fb98` |
 | [CHANGELOG.md](CHANGELOG.md) | 28025 | `0c863c5fbd88a609a4c5a281da6783e679e11a14cd729033d5bb91dc323982a2` |
 | [README.md](README.md) | 18335 | `82bce97e9dc1a4a6c2e457c25eec0cb0e6df8a9119855c251b69c844406fc392` |
-| [SPEC_BASELINE.md](SPEC_BASELINE.md) | 28706 | `bdbfdc5689e0343fafa012bbecd0b455767debb6710682f96ecda0bf73d89ffe` |
+| [SPEC_BASELINE.md](SPEC_BASELINE.md) | 28317 | `c02ddbbe18b4c46cad91a7fbdc4695ac57b2e886e3c8a9be58c0f695e4f4da8c` |
 | [appendices/A_GLOSSARY.md](appendices/A_GLOSSARY.md) | 5591 | `ca9722a04b6187408b2171c8b6c769f0bc2413fda52aeadf3643135759fe87e9` |
 | [appendices/B_CONFIGURATION.md](appendices/B_CONFIGURATION.md) | 8988 | `b5066aa80572fa0c455b3090dab273bc3e2c38daffbecf10f4c02ee518e34f7c` |
 | [appendices/C_REFERENCE_VECTORS.md](appendices/C_REFERENCE_VECTORS.md) | 9358 | `52ebd4c541a71e0c9c422e9bc962f2e5606677a28da3784d18d1ddb669631127` |

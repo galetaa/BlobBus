@@ -298,7 +298,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
       const {
         rows: [batch],
       } = await metrics.query(
-        `SELECT b.message_count,b.byte_length,b.batch_hash,b.transport,
+        `SELECT b.message_count,b.byte_length,b.batch_hash,b.transport,f.blob_versioned_hash,
         b.decision->'selection' AS selection, b.decision->>'algorithm' AS algorithm,
         (SELECT sum(octet_length(e.payload))::int FROM publisher.batch_members m
          JOIN publisher.event_contents e USING(context_id,event_id) WHERE m.batch_id=b.id) AS payload_bytes
@@ -313,6 +313,12 @@ test('measure complete production dispatch decisions on a durably admitted queue
         queueCount,
       } = batch.selection
       if (requiredTransport) assert.equal(batch.transport, requiredTransport)
+      if (batch.transport === 'BLOB') {
+        assert.equal(batch.blob_versioned_hash?.length, 32)
+        assert.equal(batch.blob_versioned_hash[0], 1)
+      } else {
+        assert.equal(batch.blob_versioned_hash, null)
+      }
       assert.equal(queueCount, count)
       assert(
         decision.headsExamined <= 1024 &&
@@ -354,6 +360,9 @@ test('measure complete production dispatch decisions on a durably admitted queue
         phasesMs,
         transport: batch.transport,
         batchHash: bytesToHex(batch.batch_hash),
+        blobVersionedHash: batch.blob_versioned_hash
+          ? bytesToHex(batch.blob_versioned_hash)
+          : null,
         discovery,
         elapsedMs,
         heads: initial.length,

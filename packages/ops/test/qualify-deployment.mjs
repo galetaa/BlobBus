@@ -83,6 +83,12 @@ async function qualify() {
     const accepted = await probe()
     assert.equal(accepted.status, 0)
     assert.equal(accepted.state, 'PASSED')
+    if (process.argv[2] === '--release') {
+      const directory = process.env.BB_DEVNET_DIR
+      await writeFile(join(directory, 'release-application.json'), bytes, { flag: 'wx' })
+      const release = { ...profile, application: { ...profile.application, manifest: 'release-application.json' } }
+      await writeFile(join(directory, 'release-profile.json'), JSON.stringify(release, null, 2) + '\n', { flag: 'wx' })
+    }
     if (['--applications', '--sender-recovery'].includes(process.argv[2])) {
       const log = await open(
         join(process.env.BB_DEVNET_DIR, 'application.tap'),

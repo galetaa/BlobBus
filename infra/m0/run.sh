@@ -4,10 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [[ $# == 0 ]]; then
   run_dir=$(node prepare-devnet.mts)
-elif [[ $# == 1 && ( $1 == --applications || $1 == --sender-recovery ) ]]; then
+elif [[ $# == 1 && ( $1 == --applications || $1 == --sender-recovery || $1 == --release ) ]]; then
   run_dir=$(node prepare-devnet.mts --second-publisher)
 else
-  echo "Usage: run.sh [--applications|--sender-recovery]" >&2
+  echo "Usage: run.sh [--applications|--sender-recovery|--release]" >&2
   exit 2
 fi
 enclave=$(basename "$run_dir" | tr '[:upper:]' '[:lower:]')
@@ -47,7 +47,7 @@ if [[ $# == 1 ]]; then
   pnpm --dir ../.. --filter @blobbus/contracts build >&2
   pnpm --dir ../.. --filter @blobbus/chain... run build >&2
   node ../../contracts/scripts/deploy.mts >"$run_dir/deployment.json"
-  node ../../contracts/scripts/verify.mts "$run_dir/deployment.json" >&2
+  node ../../contracts/scripts/verify.mts "$run_dir/deployment.json" "$run_dir/registry-observation.json" >&2
   export BB_DEPLOYMENT_MANIFEST_FILE="$run_dir/deployment.json"
   BB_DEPLOYMENT_MANIFEST_SHA256=$(sha256sum "$BB_DEPLOYMENT_MANIFEST_FILE" | cut -d ' ' -f 1)
   export BB_DEPLOYMENT_MANIFEST_SHA256
@@ -58,8 +58,16 @@ if [[ $# == 1 ]]; then
   printf '%s' "$M0_EL" >"$BB_EL_URL_FILE"
   printf '%s' "$M0_CL" >"$BB_CL_URL_FILE"
   export BB_TEST_LOCAL_ELECTRA_RESULT="$run_dir/application.json"
+  if [[ $1 == --release ]]; then
+    node qualify.mts >"$run_dir/capabilities.json"
+    cp ../../contracts/out/BlobBusRegistry.sol/BlobBusRegistry.json "$run_dir/deployment-artifact.json"
+  fi
   node ../../packages/ops/test/qualify-deployment.mjs "$1" >"$run_dir/result.tmp"
-  echo "Application evidence: $BB_TEST_LOCAL_ELECTRA_RESULT"
+  if [[ $1 == --release ]]; then
+    echo "Release profile: $run_dir/release-profile.json"
+  else
+    echo "Application evidence: $BB_TEST_LOCAL_ELECTRA_RESULT"
+  fi
 else
   node qualify.mts >"$run_dir/result.tmp"
 fi

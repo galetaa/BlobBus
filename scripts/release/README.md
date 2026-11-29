@@ -1,0 +1,52 @@
+# Сборка и проверка кандидата BlobBus
+
+Из доверенной рабочей копии установите зависимости по lockfile. Для сборки нужны закреплённые Node.js/pnpm, нативная сборка c-kzg и инструменты PostgreSQL для временного кластера, как в интеграционных тестах. Для проверки нужны также Python 3.11+, Git с объектами проверяемого коммита и собранные workspace-пакеты (`pnpm build`).
+
+```sh
+pnpm --silent release:prepare --commit HEAD --output /tmp/bb-candidate
+pnpm --silent release:verify --bundle /tmp/bb-candidate --sha256 "$CANDIDATE_SHA256" --integrity-only
+```
+
+Первая команда архивирует выбранный Git-коммит, устанавливает оба frozen lockfile, собирает приложения, проверяет protocol vectors и контракт, формирует CycloneDX и notices, запускает миграции в свежих PostgreSQL/SQLite и проверяет их повтор. Она публикует каталог только после успеха и печатает SHA-256 файла `release.json`. Передайте этот хеш проверяющему отдельно. С `--offline` требуется заполненный pnpm store. Флаг `--config` принимает профиль выпуска. По умолчанию используется fixture-профиль CI. Уже существующий каталог назначения вызывает ошибку.
+
+Проверка читает файлы кандидата как данные. Она сверяет его исходники и исполняемые биты с Git, состав и хеши файлов с закреплённым manifest, runtime exports и Next.js с результатом сборки, Solidity с Foundry, npm и OCI pins с SBOM, семь migration ledgers с исходным SQL и portable configuration с точными schema bytes. После успеха режим `--integrity-only` возвращает `INTEGRITY_VERIFIED`. Отдельные сборки могут отличаться Next BUILD_ID и картами исходного кода Solidity. Для передачи используется digest конкретной сборки.
+
+## Проверка приватной Electra
+
+`bash infra/m0/run.sh --release` запускает одноразовую приватную сеть с тестовыми средствами, развёртывает Registry, проверяет его адрес, код и domain, выполняет calldata/blob round-trip и независимо получает blob через CL. Команда печатает путь к `release-profile.json`. В каталоге прогона находятся `capabilities.json`, `registry-observation.json` с исходной квитанцией EL и кодом, а также `deployment-artifact.json`. Публиковать можно только поименованные публичные артефакты. Рабочий каталог также используется для локального состояния sender.
+
+```sh
+pnpm --silent release:prepare --config "$RUN/release-profile.json" --output "$CANDIDATE"
+pnpm --silent release:verify --bundle "$CANDIDATE" --sha256 "$CANDIDATE_SHA256" --integrity-only \
+  --capabilities "$RUN/capabilities.json" --registry-observation "$RUN/registry-observation.json" \
+  --deployment-artifact "$RUN/deployment-artifact.json"
+```
+
+Проверяющий сопоставляет genesis, fork, chainId, версии клиентов/bindings и setup из наблюдений и конфигурации, хеши сетевых входов, обе квитанции, параметры CL retrieval, deployment transaction, адрес, ABI, compiler settings, creation bytecode и on-chain runtime. При различии SHA-256 файлов Foundry предоставьте оригинал с пином из deployment manifest. Принимается совпадение metadata, ABI, обоих bytecode, link references и immutable references. После проверки хеша полученного runtime скомпилированный шаблон сравнивается с ним вне объявленных immutable slots. Верификация сохранённых наблюдений выполняется офлайн. Время наблюдения и актуальность для выпуска оценивает reviewer.
+
+## Решение о технической приёмке
+
+`pnpm release:verify` по умолчанию проверяет R1. Для MVP укажите `--scope MVP`. При отсутствии комплекта, отдельного пина, доверенного списка подписантов либо живого профиля команда возвращает `BLOCKED` и exit 6. При подмене или несовместимости материалов возвращается `INVALID` и exit 1. Успешно проверенная подпись и комплект дают `REVIEW_VERIFIED`. Производственное развёртывание и учебная защита требуют отдельных действий владельца.
+
+Проверяющий формирует каталог из файлов доказательств, решения `acceptance.json` и detached SSH-подписи `acceptance.sig`. Публичные ключи с разрешёнными principals передаются через отдельный файл OpenSSH allowed signers. В `acceptance.json` указываются следующие поля.
+
+| Поле | Содержание |
+| --- | --- |
+| `format`, `scope`, `decision` | `blobbus-release-review-v1`, `MVP` или `R1`, решение ответственного `ACCEPT`. |
+| `candidateSha256`, `commit`, `buildSha256`, `configSha256`, `tag` | Пин release.json, полный коммит, digest сборки и конфигурации, Git tag на этот коммит. |
+| `reviewedAt`, `reviewer`, `owner` | Дата и время с часовым поясом, principal проверяющего и ответственный за решение. |
+| `files` | Объект с относительными POSIX-путями и SHA-256 всех файлов доказательств. Решение и его подпись находятся вне индекса. |
+| `capabilities`, `deployedRegistry`, `deploymentArtifact`, `targetMigrations` | Пути к qualification report, исходным receipt/runtime и при необходимости исходному Foundry artifact, а также к фактически считанному после развёртывания объекту `stores` в формате `migrations.json`. Reviewer проверяет происхождение журнала целевой установки. |
+| `requirements`, `tests`, `gates` | Три объекта с записями по ID. Каждая содержит `status`, конкретную `assertion` и массив `evidence` из индекса. Для requirement обязательны также массив путей `implementation` относительно `source/` и массив имён `tests`. |
+| `defects` | Массив карточек `id`, `severity`, `status`, `disposition`, `evidence`. Пустой массив означает явное отсутствие известных дефектов. Для S0/S1 требуется `RESOLVED`. Для S2/S3 допускается документированное решение `ACCEPTED`. |
+
+Для R1 проверяются технические P0/P1 из главы 21, все тесты главы 12, включая APP и CLOUD, и gates G0–G8. Учебные C0–C5 и T-COURSE оцениваются по главам 22–23 через отдельный coursework record. Для MVP проверяются P0, связанные технические сценарии и G0–G4. Reviewer связывает конкретные assertions с логами и измерениями, проверяет происхождение, даты, применимость прежних измерений к сборке, ограничения и действительные результаты. Его подпись выражает это решение. Команда проверяет структуру ссылок, целостность, домен, подпись и полноту покрытия.
+
+```sh
+ssh-keygen -Y sign -f "$REVIEWER_KEY" -n blobbus-release "$DOSSIER/acceptance.json"
+mv "$DOSSIER/acceptance.json.sig" "$DOSSIER/acceptance.sig"
+pnpm --silent release:verify --bundle "$CANDIDATE" --sha256 "$CANDIDATE_SHA256" \
+  --acceptance "$DOSSIER" --acceptance-sha256 "$ACCEPTANCE_SHA256" --allowed-signers "$TRUSTED_SIGNERS"
+```
+
+Для проверки регрессий выполните `python3 -B -m unittest discover -s scripts/release`. Команда `python3 -B scripts/release/qualify.py --bundle "$CANDIDATE" --sha256 "$CANDIDATE_SHA256"` дополнительно проверяет исходный комплект и намеренно изменённые временные копии.

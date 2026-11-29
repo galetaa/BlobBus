@@ -1,0 +1,70 @@
+"""Regression cases for release review. All review records here are synthetic."""
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from acceptance import check_capabilities, check_coverage
+from bundle import ROOT, members
+from verify import check_migrations
+
+
+class ReleaseReviewTests(unittest.TestCase):
+    def test_common_migration_cannot_move_between_stores(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "migrations.json").write_text(json.dumps({
+                "scope": "disposable-postgresql-and-sqlite",
+                "stores": {name: [] for name in ["publisher", "reader", "control", "bb_cloud", "producer", "consumer", "direct"]},
+            }))
+            with self.assertRaisesRegex(ValueError, "publisher"):
+                check_migrations(root, ROOT)
+
+    def test_links_are_rejected_before_hashing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "evidence").symlink_to(ROOT, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "linked directory"):
+                members(root)
+
+    def test_roundtrip_must_belong_to_deployment_and_include_retrieval(self):
+        matrix = json.loads((ROOT / "infra/m0/electra-clean-repeat.json").read_bytes())
+        deploy = {k: matrix[k] for k in ["genesisHash", "chainId", "activeFork", "setupSha256", "wrapper"]}
+        deploy["kzgBinding"] = matrix["kzg"]
+        check_capabilities(matrix, deploy, matrix["node"][1:])
+        with self.assertRaisesRegex(ValueError, "genesisHash"):
+            check_capabilities(matrix, {**deploy, "genesisHash": "0x" + "00" * 32}, matrix["node"][1:])
+        matrix["transactions"][-1]["retrieval"]["bytes"] = 32
+        with self.assertRaisesRegex(ValueError, "blob retrieval"):
+            check_capabilities(matrix, deploy, matrix["node"][1:])
+
+    def test_r1_scope_and_trace(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder)
+            docs = source / "docs"
+            docs.mkdir()
+            (docs / "21_TRACEABILITY.md").write_text(
+                "| [REQ-CORE-001](00.md) | P0 | QA | T-REL-001 | G0 |\n"
+                "| [REQ-APP-001](24.md) | P1 | QA | T-APP-001 | G4 |\n")
+            (docs / "12_TEST_STRATEGY.md").write_text("| T-REL-001 | x |\n| T-APP-001 | x |\n")
+            source_file = "implementation.ts"
+            (source / source_file).touch()
+            index = {"test.log": "sample"}
+            row = {"status": "PASS", "evidence": ["test.log"], "assertion": "sample observation"}
+            record = {"tests": {n: row for n in ("T-REL-001", "T-APP-001")},
+                      "gates": {"G" + str(i): row for i in range(9)},
+                      "requirements": {req: {**row, "implementation": [source_file], "tests": [test]}
+                        for req, test in [("REQ-CORE-001", "T-REL-001"), ("REQ-APP-001", "T-APP-001")]}}
+            check_coverage(source, record, index, "R1")
+            for key, item in [("tests", "T-APP-001"), ("requirements", "REQ-APP-001"), ("gates", "G6")]:
+                short = copy.deepcopy(record)
+                del short[key][item]
+                with self.assertRaises(ValueError):
+                    check_coverage(source, short, index, "R1")
+            broken = copy.deepcopy(record)
+            broken["requirements"]["REQ-APP-001"]["tests"] = ["T-REL-001"]
+            with self.assertRaisesRegex(ValueError, "linked tests"):
+                check_coverage(source, broken, index, "R1")
+            with self.assertRaisesRegex(ValueError, "reference"):
+                check_coverage(source, record, {}, "R1")

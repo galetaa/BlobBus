@@ -102,3 +102,9 @@ def file_index(base, exclude=()):
 def index_hash(index):
     return hashlib.sha256(json.dumps(index, ensure_ascii=False, sort_keys=True,
                           separators=(",", ":")).encode()).hexdigest()
+
+
+def trusted_node(script, *args):
+    proc = subprocess.run(["node", ROOT / script, *args], cwd=ROOT, capture_output=True)
+    require(proc.returncode == 0, "verification failed in " + script)
+    return proc.stdout

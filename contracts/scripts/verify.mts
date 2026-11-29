@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import {
   createPublicClient,
   http,
@@ -36,6 +36,7 @@ const manifestSchema = z.object({
   maxBatchBytes: z.literal(126972),
 })
 async function verify() {
+  assert(process.argv.length === 3 || process.argv.length === 4)
   const url = new URL(process.env.M0_EL ?? '')
   assert(
     url.protocol === 'http:' &&
@@ -85,7 +86,7 @@ async function verify() {
   const creation = await client.getTransaction({ hash: manifest.deploymentTx })
   assert.equal(creation.to, null)
   assert.equal(keccak256(creation.input), manifest.creationBytecodeHash)
-  const code = await client.getCode({ address: manifest.registryAddress })
+  const code = await client.getCode({ address: manifest.registryAddress, blockNumber })
   assert(code && code !== '0x')
   assert.equal(keccak256(code), manifest.runtimeBytecodeHash)
   const separator = await client.readContract({
@@ -94,6 +95,16 @@ async function verify() {
     functionName: 'domainSeparator',
   })
   assert.equal(separator, manifest.domainSeparator)
+  if (process.argv[3]) {
+    const raw = await client.request({
+      method: 'eth_getTransactionReceipt',
+      params: [manifest.deploymentTx],
+    })
+    assert.equal(raw?.blockHash, receipt.blockHash)
+    assert.equal(raw?.transactionHash, manifest.deploymentTx)
+    assert.equal((await client.getBlock({ blockNumber })).hash, receipt.blockHash)
+    writeFileSync(process.argv[3], JSON.stringify({receipt: raw, runtimeBytecode: code}, null, 2) + '\n', {flag: 'wx'})
+  }
 }
 verify()
   .then(() => console.log('Registry identity verified'))

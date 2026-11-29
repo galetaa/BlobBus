@@ -28,14 +28,14 @@ export function registryBatch(
   records: readonly VerifiedRecord[],
 ) {
   const bytes = encodeBatch(context, records)
-  const data = bytesToHex(bytes)
+  const data: Hex = `0x${Buffer.from(bytes).toString('hex')}`
   const appId = bytes32(context.appId)
   const batch = Object.freeze({
     chainId: context.chainId,
     registry: address(context.registry.toLowerCase()),
     appId,
     bytes: data,
-    hash: bytes32(keccak256(data)),
+    hash: bytes32(keccak256(bytes)),
     byteLength: bytes.length,
     messageCount: records.length,
     eventIds: Object.freeze(records.map((record) => record.eventId)),

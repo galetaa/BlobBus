@@ -165,14 +165,6 @@ test(
     await button('Войти').waitFor()
     await shot('sc-001-login')
     await login('studio.owner', ownerPass)
-    await link('Как работает BlobBus').click()
-    await page.getByRole('link', { name: /Попробовать подмену/ }).click()
-    await page.getByText('Подпись совпала', { exact: true }).waitFor()
-    await button('Изменить копию').click()
-    await page.getByText('Подмена обнаружена', { exact: true }).waitFor()
-    await button('Восстановить оригинал').click()
-    await page.getByText('Подпись совпала', { exact: true }).waitFor()
-    await button('Разделы системы').click()
     const listRoute = '**/bff/v1/benchmark-runs'
     await page.route(listRoute, (route) => route.abort('failed'), { times: 1 })
     await link('Benchmark Lab').click()
@@ -704,6 +696,11 @@ test(
       await page
         .getByLabel('Исполнитель', { exact: true })
         .fill('gpu-worker-01')
+      await page.getByLabel('Входной файл расчёта').setInputFiles({
+        name: 'mesh.in', mimeType: 'application/octet-stream', buffer: Buffer.from('abc'),
+      })
+      await page.waitForFunction(() => globalThis.document.querySelector('input[placeholder^="0x"]')?.value ===
+        '0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')
       await page.getByLabel('Хеш входного задания').fill('0x' + 'f1'.repeat(32))
       await page.getByLabel('Единицы работы').fill('12')
       await page.getByLabel('Класс обслуживания').selectOption('2')
@@ -751,6 +748,9 @@ test(
     await shot('sc-011-reread')
     await link('Задания').click()
     await page.getByRole('link', { name: /Проверка матрицы/ }).waitFor()
+    const row = page.getByRole('row').filter({ hasText: 'Проверка матрицы' })
+    await row.getByText('Оператор GPU', {exact:true}).waitFor()
+    await row.getByText('Черновик', {exact:true}).waitFor()
     await shot('sc-008-jobs')
     await page.getByRole('link', { name: /Проверка матрицы/ }).click()
     await link('Изменить').click()

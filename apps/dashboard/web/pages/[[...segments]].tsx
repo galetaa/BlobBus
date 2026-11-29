@@ -28,7 +28,6 @@ import {
 import { Copy, ErrorBox, Heading, Loading } from '../ui/shared'
 import { Keys } from '../ui/keys'
 import { Login, Profile, Users } from '../ui/accounts'
-import { Overview } from '../ui/overview'
 import { JobDetail, JobForm, JobList } from '../ui/jobs'
 type Environment = { name: string; profile: string; localHttp: boolean }
 export const getServerSideProps: GetServerSideProps<Environment> = async ({
@@ -136,8 +135,16 @@ function Workspace({
 }) {
   const router = useRouter(),
     segments = router.query.segments ?? [],
-    [section = 'overview', id, mode] =
-      typeof segments === 'string' ? [segments] : segments
+    [route, id, mode] = typeof segments === 'string' ? [segments] : segments
+  const readJobs = s.scopes.includes('jobs:read')
+  const home = readJobs
+    ? 'jobs'
+    : s.scopes.includes('benchmarks:read')
+      ? 'benchmarks'
+      : s.scopes.includes('events:read')
+        ? 'events'
+        : 'profile'
+  const section = !route || route === 'overview' ? home : route
   const attemptsPage =
     section === 'events' && (id === 'attempts' || id === 'batch')
   const inspect =
@@ -171,8 +178,7 @@ function Workspace({
     [nav, setNav] = useState(false),
     [error, setError] = useState('')
   const links = [
-    ['overview', 'Как работает BlobBus'],
-    ['jobs', 'Задания'],
+    ...(readJobs ? [['jobs', 'Задания']] : []),
     ['workspaces', 'Рабочие пространства'],
     ['streams', 'Потоки'],
     ...(s.scopes.includes('config:read')
@@ -204,7 +210,7 @@ function Workspace({
         : section
   const label = links.find((x) => x[0] === navigationPath)?.[1] ?? 'Страница'
   return (
-    <div className={section === 'overview' ? 'shell showcase-shell' : 'shell'}>
+    <div className="shell">
       <a className="skip" href="#content">
         К содержимому
       </a>
@@ -217,7 +223,7 @@ function Workspace({
           aria-expanded={nav}
           onClick={() => setNav(!nav)}
         >
-          {section === 'overview' ? 'Разделы системы' : 'Меню'}
+          Меню
         </button>
         <nav aria-label="Основная навигация">
           {links.map(([path, name]) => (
@@ -267,9 +273,7 @@ function Workspace({
         </header>
         <div className="workspace">
           <ErrorBox message={error} />
-          {section === 'overview' ? (
-            <Overview s={s} appId={c.data?.appId} catalogError={c.error} />
-          ) : attemptsPage ? (
+          {attemptsPage ? (
             inspect ? (
               mode ? (
                 id === 'batch' ? (
@@ -368,7 +372,7 @@ function Workspace({
             ) : id ? (
               <JobDetail key={id + mode} s={s} c={c.data} id={id} mode={mode} />
             ) : (
-              <JobList s={s} c={c.data} />
+              <JobList s={s} c={c.data} active={sessionActive} />
             )
           ) : section === 'users' && s.role === 'owner' ? (
             <Users s={s} c={c.data} />

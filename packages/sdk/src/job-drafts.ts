@@ -171,6 +171,7 @@ export class JobDraftClient {
     filters: {
       appId?: string | undefined
       state?: 'DRAFT' | 'PUBLISHED' | undefined
+      mine?: '1' | undefined
       search?: string | undefined
       limit?: string | undefined
       cursor?: string | undefined

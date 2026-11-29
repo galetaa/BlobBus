@@ -36,7 +36,7 @@ export function Login({
           {environment.name} · {environment.profile}
           {environment.localHttp && ' · HTTP без шифрования'}
         </small>
-        <p>Здесь можно отправить задание, проверить его подпись и увидеть квитанцию получателя. Войдите с учётной записью, выданной владельцем.</p>
+        <p>Войдите с рабочей учётной записью.</p>
         <form
           onSubmit={async (e) => {
             e.preventDefault()

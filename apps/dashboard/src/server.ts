@@ -52,6 +52,7 @@ const filters = z.strictObject({
   appId: fields.shape.appId.optional(),
   state: z.enum(['DRAFT', 'PUBLISHED']).optional(),
   search: z.string().max(480).optional(),
+  mine: z.literal('1').optional(),
   limit: z
     .string()
     .regex(/^[1-9][0-9]{0,2}$/)
@@ -628,6 +629,80 @@ export function dashboardServer(
       requestId: r.id,
     }
   })
+  async function staffNames(items: { createdBy: string; updatedBy: string }[]) {
+    const ids = [
+      ...new Set(items.flatMap((item) => [item.createdBy, item.updatedBy])),
+    ]
+    if (!ids.length) return {}
+    const rows = await auth.pool.query<{ id: string; display_name: string }>(
+      'SELECT id,display_name FROM control.users WHERE id=ANY($1::uuid[]) AND $2::bytea=ANY(app_ids)',
+      [ids, Buffer.from(auth.manifest.appId.slice(2), 'hex')],
+    )
+    return Object.fromEntries(
+      rows.rows.map((user) => [user.id, user.display_name]),
+    )
+  }
+  api.get('/bff/v1/jobs/queue', async (r) => {
+    const filter = filters.parse(r.query)
+    const session = token(r)
+    if (!session) throw new AuthError(401, 'SESSION_INVALID')
+    const actor = await auth.session(session, undefined, false)
+    if (
+      !actor.scopes.includes('jobs:read') ||
+      !actor.appIds.includes(auth.manifest.appId)
+    )
+      throw new AuthError(403, 'SCOPE_DENIED')
+    if (filter.appId && filter.appId !== auth.manifest.appId)
+      throw new AuthError(403, 'SCOPE_DENIED')
+    const page = await jobs.list(session, {
+      ...filter,
+      appId: auth.manifest.appId,
+    })
+    const people = await staffNames(page.items)
+    const base = { ...page, people, requestId: r.id }
+    if (
+      !['owner', 'operator', 'viewer'].includes(actor.role) ||
+      !actor.scopes.includes('deliveries:read') ||
+      !actor.scopes.includes('events:read')
+    )
+      return { ...base, receiptSource: 'RESTRICTED', states: {} }
+    if (!consumer)
+      return { ...base, receiptSource: 'NOT_CONFIGURED', states: {} }
+    const eventIds = page.items.flatMap((item) =>
+      item.publishedEventId ? [item.publishedEventId] : [],
+    )
+    if (!eventIds.length)
+      return { ...base, receiptSource: 'AVAILABLE', states: {} }
+    try {
+      const response = await fetch(consumer.origin + '/v1/receipts/summary', {
+        method: 'POST',
+        headers: {
+          authorization: 'Bearer ' + consumer.key,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ eventIds }),
+        redirect: 'error',
+        signal: AbortSignal.timeout(3000),
+      })
+      if (!response.ok) throw new Error('CONSUMER_READ_FAILED')
+      const { states } = z
+        .strictObject({
+          states: z.record(
+            z.string(),
+            z.enum(['WAITING', 'APPLIED', 'ACKNOWLEDGED']),
+          ),
+        })
+        .parse(await response.json())
+      if (
+        Object.keys(states).length !== new Set(eventIds).size ||
+        eventIds.some((id) => !Object.hasOwn(states, id))
+      )
+        throw new Error('CONSUMER_EVENT_MISMATCH')
+      return { ...base, receiptSource: 'AVAILABLE', states }
+    } catch {
+      return { ...base, receiptSource: 'UNAVAILABLE', states: {} }
+    }
+  })
   api.get(drafts, async (r) => {
     const f = filters.parse(r.query)
     return {
@@ -637,10 +712,8 @@ export function dashboardServer(
   })
   api.get(drafts + '/:id', async (r) => {
     empty.parse(r.query)
-    return {
-      ...(await jobs.get(await authorize(r, 'jobs:read'), id(r))),
-      requestId: r.id,
-    }
+    const item = await jobs.get(await authorize(r, 'jobs:read'), id(r))
+    return { ...item, people: await staffNames([item.draft]), requestId: r.id }
   })
   api.get(drafts + '/:id/consumer', async (r) => {
     empty.parse(r.query)

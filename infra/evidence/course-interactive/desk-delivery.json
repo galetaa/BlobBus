@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-11-29T13:24:00.360Z",
+  "draftId": "8e476cf0-825f-4517-b7ee-832d588deacf",
+  "jobId": "thermal-case-017",
+  "title": "Тепловой расчёт корпуса",
+  "createdBy": "Диспетчер расчётов",
+  "publishedBy": "Оператор публикации",
+  "executorId": "gpu-node-03",
+  "requestedUnits": "48",
+  "eventId": "0x8eecfe9ccb925b38228ead16cbee23f05db5813efdf358ca88c46ac54cdf6a10",
+  "verification": "VALID",
+  "block": "1490",
+  "transport": "BLOB",
+  "chainState": "FINALIZED",
+  "availability": "AVAILABLE",
+  "transactionHash": "0x1abdd9ff5dba3236550581acb4b92dc0d3569bbaf8c86948c23a51ef0671f9a2",
+  "finalizedAt": "2026-11-29T13:19:17.270Z",
+  "receipt": {
+    "state": "APPLIED",
+    "eventId": "0x8eecfe9ccb925b38228ead16cbee23f05db5813efdf358ca88c46ac54cdf6a10",
+    "commitId": "ea7acf8c-6167-4ef4-8bf9-f073ca443cd2",
+    "committedAt": "2026-11-29T13:19:17.438Z",
+    "sequence": "3",
+    "jobState": "CREATED",
+    "acknowledged": true
+  }
+}

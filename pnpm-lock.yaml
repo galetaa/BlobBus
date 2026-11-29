@@ -59,9 +59,6 @@ importers:
       '@blobbus/observability':
         specifier: workspace:*
         version: link:../../packages/observability
-      '@blobbus/protocol':
-        specifier: workspace:*
-        version: link:../../packages/protocol
       '@blobbus/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk

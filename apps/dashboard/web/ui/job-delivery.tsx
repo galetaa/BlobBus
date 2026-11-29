@@ -1,5 +1,3 @@
-import Link from 'next/link'
-import { useState, type ReactNode } from 'react'
 import {
   consumerReceipt,
   type publicationStatus,
@@ -9,9 +7,6 @@ import type { z } from 'zod'
 import { ApiError, call, date, useRead } from './api'
 import { Copy, ErrorBox } from './shared'
 
-const stages = ['Отправитель', 'Ethereum', 'Проверка', 'Получатель'] as const
-type Stage = (typeof stages)[number]
-const icons = ['origin', 'chain', 'verify', 'store']
 const verification = {
   VALID: 'Подлинность подтверждена',
   INVALID: 'Проверка отклонена',
@@ -41,17 +36,14 @@ export function JobDelivery({
   eventId,
   showConsumer,
   publication,
-  jobTitle,
   onRefresh,
 }: {
   draftId: string
   eventId: string
   showConsumer: boolean
   publication?: z.infer<typeof publicationStatus>
-  jobTitle?: string
   onRefresh?: () => void
 }) {
-  const [choice, select] = useState<Stage>()
   const event = useRead(async () => {
     try {
       return await call('events/' + eventId, readerEvent)
@@ -92,153 +84,82 @@ export function JobDelivery({
     consumerStatus = 'Сервис не подключён'
   else if (applied)
     consumerStatus = confirmed ? 'Доставка подтверждена' : 'Сохранено локально'
-  const statuses = [
-    signed
-      ? 'Событие подписано'
-      : publication?.outboxState === 'ATTENTION_REQUIRED'
-        ? 'Нужна проверка'
-        : 'Сохранено локально',
-    occurrence ? chainState[occurrence.chainState] : missing,
-    e ? verification[e.verification] : missing,
-    consumerStatus,
-  ]
-  const done = [
-    signed,
-    occurrence?.chainState === 'FINALIZED',
-    e?.verification === 'VALID',
-    confirmed,
-  ]
-  const facts: Record<
-    Stage,
-    { title: string; text: string; evidence: ReactNode }
-  > = {
-    Отправитель: {
-      title: 'Кто выдал задание?',
-      text: 'Диспетчер фиксирует параметры задания и подписывает событие своим ключом. По идентификатору этого события его можно найти и у получателя.',
-      evidence: (
-        <>
-          {publication?.admission && (
-            <p>
-              Сервис публикации принял событие{' '}
-              {date(publication.admission.acceptedAt)}.
-            </p>
-          )}
-          <details>
-            <summary>Идентификатор события</summary>
-            <Copy value={eventId} />
-          </details>
-        </>
-      ),
-    },
-    Ethereum: {
-      title: 'Где опубликовано задание?',
-      text: 'Сервис собирает события в пакеты и отправляет их в Ethereum. Сначала пакет попадает в блок. Позже сеть подтверждает финальность этого блока.',
-      evidence: occurrence ? (
-        <>
-          <p>
-            Блок <b>{occurrence.blockNumber}</b> · {occurrence.transport} ·{' '}
-            {chainState[occurrence.chainState]} ·{' '}
-            {availability[occurrence.availability]}
-          </p>
-          <details>
-            <summary>Транзакция в сети</summary>
-            <Copy value={occurrence.transactionHash} />
-          </details>
-        </>
-      ) : (
-        <p>{missing}</p>
-      ),
-    },
-    Проверка: {
-      title: 'Как обнаружить подмену?',
-      text: 'Независимый читатель извлекает запись из сети, проверяет подпись отправителя, его полномочия и содержимое события.',
-      evidence: (
-        <>
-          <p>{e ? verification[e.verification] : missing}</p>
-          <Link href={'/events/' + eventId}>
-            Посмотреть результат независимой проверки →
-          </Link>
-        </>
-      ),
-    },
-    Получатель: {
-      title: 'Дошло ли задание до другой системы?',
-      text: 'Квитанция появляется, когда система исполнителя сохранила заказ в своей базе. Даже если связь оборвётся и заказ придёт повторно, в базе останется одно задание.',
-      evidence: applied ? (
-        <>
-          <p>
-            Задание у получателя {jobStates[local.jobState]} ·{' '}
-            {date(local.committedAt)} · позиция {local.sequence}.
-          </p>
-          <p>
-            {confirmed
-              ? 'Доставка подтверждена (ACK)'
-              : 'Ожидается подтверждение доставки'}
-          </p>
-          <details>
-            <summary>Квитанция локальной транзакции</summary>
-            <Copy value={local.commitId} />
-          </details>
-        </>
-      ) : (
-        <p>{consumerStatus}</p>
-      ),
-    },
-  }
-  const stage = choice ?? (applied ? 'Получатель' : 'Отправитель')
-  const selected = facts[stage]
   return (
-    <section className="journey" aria-label="Путь задания">
-      <div className="journey-map">
-        <div className="journey-heading">
-          <div>
-            <h2>Путь задания</h2>
-            {jobTitle && <p>{jobTitle}</p>}
-          </div>
-          <button
-            className="journey-refresh"
-            onClick={() => {
-              event.refreshMetadata()
-              receipt.refreshMetadata()
-              onRefresh?.()
-            }}
-          >
-            Обновить этапы
-          </button>
-        </div>
-        <div
-          className="journey-stages"
-          role="group"
-          aria-label="Выберите этап доставки"
+    <section className="panel desk-log" aria-label="Журнал передачи">
+      <div className="paneltitle">
+        <h2>Журнал передачи</h2>
+        <button
+          onClick={() => {
+            event.refreshMetadata()
+            receipt.refreshMetadata()
+            onRefresh?.()
+          }}
         >
-          {stages.map((name, i) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={stage === name}
-              onClick={() => select(name)}
-              className="journey-stop"
-            >
-              <span
-                className={'journey-symbol ico-' + icons[i]}
-                aria-hidden="true"
-              >
-                <i />
-              </span>
-              <strong>{name}</strong>
-              <span className={'journey-status' + (done[i] ? ' observed' : '')}>
-                {done[i] && <span aria-hidden="true">✓ </span>}
-                {statuses[i]}
-              </span>
-            </button>
-          ))}
-        </div>
+          Обновить журнал
+        </button>
       </div>
-      <div className="journey-proof" aria-live="polite">
-        <h3>{selected.title}</h3>
-        <p>{selected.text}</p>
-        <div className="journey-evidence">{selected.evidence}</div>
-      </div>
+      <ol>
+        <li>
+          <span>Отправитель</span>
+          <div>
+            <strong>
+              {publication?.admission
+                ? 'Подписанное задание принято к отправке'
+                : signed
+                  ? 'Задание подписано'
+                  : publication?.outboxState === 'ATTENTION_REQUIRED'
+                    ? 'Требуется проверка отправки'
+                    : 'Ожидает подписи'}
+            </strong>
+            {publication?.admission && (
+              <small>{date(publication.admission.acceptedAt)}</small>
+            )}
+          </div>
+        </li>
+        <li>
+          <span>Ethereum</span>
+          <div>
+            <strong>
+              {occurrence ? chainState[occurrence.chainState] : missing}
+            </strong>
+            {occurrence && (
+              <small>
+                Блок {occurrence.blockNumber} · {occurrence.transport} ·{' '}
+                {date(occurrence.finalizedAt ?? occurrence.observedAt)}
+              </small>
+            )}
+          </div>
+        </li>
+        <li>
+          <span>Независимая проверка</span>
+          <div>
+            <strong>{e ? verification[e.verification] : missing}</strong>
+            {occurrence && (
+              <small>{availability[occurrence.availability]}</small>
+            )}
+          </div>
+        </li>
+        <li>
+          <span>Получатель</span>
+          <div>
+            <strong className={confirmed ? 'desk-confirmed' : ''}>
+              {consumerStatus}
+            </strong>
+            {applied && (
+              <>
+                <small>
+                  Задание {jobStates[local.jobState]} · сохранено{' '}
+                  {date(local.committedAt)}
+                </small>
+                <details>
+                  <summary>Квитанция получателя</summary>
+                  <Copy value={local.commitId} />
+                </details>
+              </>
+            )}
+          </div>
+        </li>
+      </ol>
       <ErrorBox message={event.error || receipt.error} />
     </section>
   )

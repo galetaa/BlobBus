@@ -22,6 +22,7 @@ const query = z.strictObject({
     .regex(/^0x[0-9a-f]{64}$/)
     .optional(),
   state: z.enum(['DRAFT', 'PUBLISHED']).optional(),
+  mine: z.literal('1').optional(),
   search: z.string().max(480).optional(),
   limit: z
     .string()
@@ -109,6 +110,7 @@ export class DraftPages {
           appId: q.appId,
           state: q.state ?? null,
           search: q.search ?? null,
+          mine: q.mine ?? null,
           sort: 'updatedAt DESC,draftId ASC',
         })
         db.prepare(
@@ -124,7 +126,7 @@ export class DraftPages {
           iso,
           new Date(now.getTime() + 300000).toISOString(),
         )
-        const sql = `SELECT ${draftColumns} FROM job_drafts WHERE app_id=? AND (? IS NULL OR state=?) AND (? IS NULL OR instr(job_id,?)>0 OR instr(title,?)>0) ORDER BY updated_at DESC,draft_id LIMIT 10001`
+        const sql = `SELECT ${draftColumns} FROM job_drafts WHERE app_id=? AND (? IS NULL OR created_by=?) AND (? IS NULL OR state=?) AND (? IS NULL OR instr(job_id,?)>0 OR instr(title,?)>0) ORDER BY updated_at DESC,draft_id LIMIT 10001`
         const add = db.prepare(
           'INSERT INTO job_list_snapshot_rows VALUES(?,?,?)',
         )
@@ -134,6 +136,8 @@ export class DraftPages {
           .prepare(sql)
           .iterate(
             binary(q.appId),
+            q.mine ?? null,
+            actor.id,
             q.state ?? null,
             q.state ?? null,
             q.search ?? null,
@@ -158,11 +162,13 @@ export class DraftPages {
         appId: string
         state: string | null
         search: string | null
+        mine?: string | null
       }
       requireScope(actor, f.appId, 'jobs:read')
       if (
         (q.appId !== undefined && q.appId !== f.appId) ||
         (q.state !== undefined && q.state !== f.state) ||
+        (q.mine !== undefined && q.mine !== f.mine) ||
         (q.search !== undefined && q.search !== f.search) ||
         (q.limit !== undefined && q.limit !== s.page_size)
       )

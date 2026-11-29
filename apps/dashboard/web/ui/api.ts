@@ -58,11 +58,13 @@ export const draft = z.object({
   revision: z.string(),
   updatedAt: z.string(),
   publishedEventId: z.string().nullable(),
+  createdBy: z.string(), updatedBy: z.string(), createdAt: z.string(), publishedAt: z.string().nullable(),
 })
 export type Draft = z.infer<typeof draft>
 export const detail = z.object({
   draft,
   publicationStatus: publicationStatus.optional(),
+  people: z.record(z.string(),z.string()).optional(),
 })
 export const receipt = z.object({
   draftId: z.string(),

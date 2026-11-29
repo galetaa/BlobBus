@@ -12,7 +12,7 @@ export async function serveReceipts(
 ) {
   // An independent read-only connection sees only committed inbox and projection rows.
   const db = new DatabaseSync(file, { readOnly: true })
-  const api = Fastify({ logger: false, bodyLimit: 1024 })
+  const api = Fastify({ logger: false, bodyLimit: 16384 })
   api.addHook('onClose', async () => {
     db.close()
   })
@@ -33,20 +33,44 @@ export async function serveReceipts(
           .regex(/^[a-f0-9]{64}$/)
           .parse(key),
     )
-    api.get<{
-      Params: { eventId: string }
-      Querystring: Record<string, unknown>
-    }>('/v1/receipts/:eventId', async (r, reply) => {
+    api.addHook('onRequest', async (r, reply) => {
       const supplied = Buffer.from(r.headers.authorization ?? '')
       if (
         supplied.length !== bearer.length ||
         !timingSafeEqual(supplied, bearer)
       )
         return reply.code(403).send()
-      const id = z
-        .string()
-        .regex(/^0x[0-9a-f]{64}$/)
-        .safeParse(r.params.eventId)
+    })
+    const eventId = z.string().regex(/^0x[0-9a-f]{64}$/)
+    api.post('/v1/receipts/summary', async (r, reply) => {
+      const ids = z
+        .strictObject({ eventIds: z.array(eventId).max(200) })
+        .safeParse(r.body)
+      if (!ids.success || Object.keys(r.query as object).length)
+        return reply.code(400).send()
+      const states: Record<string, 'WAITING' | 'APPLIED' | 'ACKNOWLEDGED'> = {}
+      db.exec('BEGIN')
+      try {
+        for (const id of new Set(ids.data.eventIds)) {
+          const row = receipt.get(appId, sub, Buffer.from(id.slice(2), 'hex'))
+          states[id] = !row
+            ? 'WAITING'
+            : row.acknowledged === 1
+              ? 'ACKNOWLEDGED'
+              : 'APPLIED'
+        }
+        db.exec('COMMIT')
+      } catch (error) {
+        if (db.isTransaction) db.exec('ROLLBACK')
+        throw error
+      }
+      return { states }
+    })
+    api.get<{
+      Params: { eventId: string }
+      Querystring: Record<string, unknown>
+    }>('/v1/receipts/:eventId', async (r, reply) => {
+      const id = eventId.safeParse(r.params.eventId)
       if (!id.success || Object.keys(r.query).length)
         return reply.code(400).send()
       const row = receipt.get(appId, sub, Buffer.from(id.data.slice(2), 'hex'))

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { JobDelivery } from './job-delivery'
 import { useRouter } from 'next/router'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import {
   call,
@@ -26,15 +26,41 @@ function mayWrite(s: Session) {
 }
 const list = z.object({
   items: z.array(draft),
+  people: z.record(z.string(), z.string()),
+  states: z.record(z.string(), z.enum(['WAITING', 'APPLIED', 'ACKNOWLEDGED'])),
+  receiptSource: z.enum([
+    'AVAILABLE',
+    'UNAVAILABLE',
+    'RESTRICTED',
+    'NOT_CONFIGURED',
+  ]),
   totalMatched: z.string(),
   snapshotAt: z.string(),
   nextCursor: z.string().optional(),
 })
-export function JobList({ s, c }: Props) {
+function deliveryLabel(item: Draft, page: z.infer<typeof list>) {
+  if (item.state === 'DRAFT') return ['draft', 'Черновик']
+  const state = page.states[item.publishedEventId ?? '']
+  if (state === 'ACKNOWLEDGED') return ['done', 'Доставлено']
+  if (state === 'APPLIED') return ['done', 'Сохранено получателем']
+  if (state === 'WAITING') return ['pending', 'Ожидает получателя']
+  return [
+    'unknown',
+    {
+      UNAVAILABLE: 'Получатель недоступен',
+      NOT_CONFIGURED: 'Получатель не подключён',
+      RESTRICTED: 'Передано на публикацию',
+      AVAILABLE: 'Передано на публикацию',
+    }[page.receiptSource],
+  ]
+}
+export function JobList({ s, c, active }: Props & { active: boolean }) {
   const router = useRouter(),
     search = String(router.query.search ?? ''),
     state = String(router.query.state ?? ''),
     cursor = String(router.query.cursor ?? '')
+  const defaultMine = mayWrite(s) && !s.scopes.includes('jobs:publish')
+  const mine = router.query.view ? router.query.view === 'mine' : defaultMine
   const [term, setTerm] = useState(search)
   const query = new URLSearchParams(
     cursor
@@ -42,17 +68,40 @@ export function JobList({ s, c }: Props) {
       : {
           appId: c.appId,
           limit: '50',
+          ...(mine ? { mine: '1' } : {}),
           ...(search ? { search } : {}),
           ...(state ? { state } : {}),
         },
   )
   const result = useRead(
-    () => call('jobs/drafts?' + query, list),
+    () => call('jobs/queue?' + query, list),
     query.toString(),
   )
-  const href = (search: string, state: string, cursor?: string) => ({
+  const refresh = useRef(result.refreshMetadata)
+  refresh.current = result.refreshMetadata
+  const auto = active && !cursor && !!result.data && !result.data.nextCursor
+  useEffect(() => {
+    if (!auto) return
+    const update = () => {
+      if (!document.hidden) refresh.current()
+    }
+    const timer = window.setInterval(update, 15000)
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [auto])
+  useEffect(() => setTerm(search), [search])
+  const href = (
+    search: string,
+    state: string,
+    cursor?: string,
+    own = mine,
+  ) => ({
     pathname: '/jobs',
     query: {
+      view: own ? 'mine' : 'all',
       ...(search ? { search } : {}),
       ...(state ? { state } : {}),
       ...(cursor ? { cursor } : {}),
@@ -60,19 +109,28 @@ export function JobList({ s, c }: Props) {
   })
   return (
     <>
-      <Heading title="Задания">
-        <Link href="/overview">Как проверить доставку?</Link>
+      <Heading title="Очередь заданий">
         {mayWrite(s) && (
           <Link className="primary" href="/jobs/new">
             Создать черновик
           </Link>
         )}
       </Heading>
-      <section className="panel">
-        <div className="paneltitle">
-          <h2>Локальный каталог</h2>
-          <button onClick={result.refresh}>Обновить</button>
-        </div>
+      <section className="panel desk-queue" aria-label="Очередь заданий">
+        <nav className="desk-views" aria-label="Состав очереди">
+          <Link
+            href={href(search, state, undefined, true)}
+            aria-current={mine ? 'page' : undefined}
+          >
+            Мои задания
+          </Link>
+          <Link
+            href={href(search, state, undefined, false)}
+            aria-current={!mine ? 'page' : undefined}
+          >
+            Вся очередь
+          </Link>
+        </nav>
         <form
           className="toolbar"
           onSubmit={(e) => {
@@ -88,35 +146,81 @@ export function JobList({ s, c }: Props) {
               onChange={(e) => setTerm(e.target.value)}
             />
           </Field>
-          <Field title="Состояние">
+          <Field title="Публикация">
             <select
               value={state}
               onChange={(e) => void router.push(href(term, e.target.value))}
             >
-              <option value="">Все состояния</option>
+              <option value="">Все задания</option>
               <option value="DRAFT">Черновики</option>
               <option value="PUBLISHED">Опубликованные</option>
             </select>
           </Field>
           <button>Найти</button>
+          <button
+            className="desk-refresh"
+            type="button"
+            onClick={result.refreshMetadata}
+          >
+            Обновить
+          </button>
         </form>
         <ErrorBox message={result.error} />
         {!result.error && !result.data && <Loading />}
         {result.data && (
           <>
             {result.data.items.length ? (
-              <ul className="rows">
-                {result.data.items.map((d) => (
-                  <li key={d.draftId}>
-                    <Link href={'/jobs/' + d.draftId}>
-                      <strong>{d.title}</strong>
-                      <small>{d.jobId}</small>
-                    </Link>
-                    <State published={d.state === 'PUBLISHED'} />
-                    <time>{date(d.updatedAt)}</time>
-                  </li>
-                ))}
-              </ul>
+              <table className="desk-table">
+                <thead>
+                  <tr>
+                    {[
+                      'Задание',
+                      'Инициатор',
+                      'Узел',
+                      'Состояние',
+                      'Изменено',
+                    ].map((label) => (
+                      <th scope="col" key={label}>
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.data.items.map((d) => {
+                    const page = result.data!
+                    const [tone, label] = deliveryLabel(d, page)
+                    return (
+                      <tr key={d.draftId}>
+                        <td>
+                          <Link
+                            className="desk-job"
+                            href={'/jobs/' + d.draftId}
+                          >
+                            {d.title}
+                          </Link>
+                          <small>{d.jobId}</small>
+                        </td>
+                        <td data-label="Инициатор">
+                          {page.people[d.createdBy] ?? 'Участник приложения'}
+                        </td>
+                        <td data-label="Узел">
+                          {d.executorId}
+                          <small>{d.requestedUnits} ед. работы</small>
+                        </td>
+                        <td data-label="Состояние">
+                          <span className={'desk-state ' + tone}>{label}</span>
+                        </td>
+                        <td data-label="Изменено">
+                          <time dateTime={d.updatedAt}>
+                            {date(d.updatedAt)}
+                          </time>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
             ) : (
               <div className="empty">
                 <h3>
@@ -127,13 +231,16 @@ export function JobList({ s, c }: Props) {
                 <p>
                   {search || state
                     ? 'Измените условия поиска.'
-                    : 'Здесь появятся сохранённые черновики этой установки.'}
+                    : mine
+                      ? 'Здесь появятся задания, которые вы оформили.'
+                      : 'Здесь появятся сохранённые задания этой установки.'}
                 </p>
               </div>
             )}
             <footer className="listfoot">
-              Найдено {result.data.totalMatched} · Снимок от{' '}
-              {date(result.data.snapshotAt)}{' '}
+              Заданий по фильтру: {result.data.totalMatched} · Обновлено{' '}
+              {date(result.data.snapshotAt)}
+              {auto && ' · Автообновление каждые 15 с'}{' '}
               {result.data.nextCursor && (
                 <Link href={href(search, state, result.data.nextCursor)}>
                   Следующая страница
@@ -179,6 +286,35 @@ export function JobForm({
     requestedUnits: d?.requestedUnits ?? '1',
     reason: '',
   })
+  const [hashing, setHashing] = useState(false)
+  const [fileError, setFileError] = useState('')
+  async function readInput(file?: File) {
+    if (!file) return
+    setFileError('')
+    set((previous) => ({ ...previous, taskDigest: '' }))
+    if (file.size > 32 * 1024 * 1024) {
+      setFileError('Для файла больше 32 МиБ введите готовый хеш в поле ниже.')
+      return
+    }
+    setHashing(true)
+    try {
+      const digest = await crypto.subtle.digest(
+        'SHA-256',
+        await file.arrayBuffer(),
+      )
+      const hex = Array.from(new Uint8Array(digest), (b) =>
+        b.toString(16).padStart(2, '0'),
+      ).join('')
+      set((previous) => ({ ...previous, taskDigest: '0x' + hex }))
+      setErrors((previous) => ({ ...previous, taskDigest: '' }))
+    } catch {
+      setFileError(
+        'Не удалось прочитать файл. Выберите его ещё раз или введите готовый хеш.',
+      )
+    } finally {
+      setHashing(false)
+    }
+  }
   const [base, setBase] = useState(d?.revision),
     [current, setCurrent] = useState<Draft>(),
     [conflictError, setConflictError] = useState('')
@@ -247,7 +383,7 @@ export function JobForm({
           )
         }}
       >
-        <fieldset disabled={w.busy || w.uncertain}>
+        <fieldset disabled={w.busy || w.uncertain || hashing}>
           <legend>Параметры задания</legend>
           {input('title', 'Название', { maxLength: 240 })}
           <div className="pair">
@@ -270,6 +406,23 @@ export function JobForm({
               identifierHint,
             )}
           </div>
+          <Field title="Входной файл расчёта">
+            <input
+              type="file"
+              aria-describedby="input-digest-note"
+              onChange={(e) => {
+                const file = e.currentTarget.files?.[0]
+                e.currentTarget.value = ''
+                void readInput(file)
+              }}
+            />
+          </Field>
+          <small id="input-digest-note" role="status">
+            {hashing
+              ? 'Вычисляется SHA-256…'
+              : 'Браузер вычислит SHA-256 на этом устройстве. В задание попадёт только хеш. Можно также ввести готовый хеш ниже.'}
+          </small>
+          <ErrorBox message={fileError} />
           {input(
             'taskDigest',
             'Хеш входного задания',
@@ -369,7 +522,7 @@ export function JobForm({
             )}
           </div>
         )}
-        <button className="primary" disabled={w.busy}>
+        <button className="primary" disabled={w.busy || hashing}>
           {w.uncertain ? 'Повторить сохранение' : 'Сохранить черновик'}
         </button>
       </form>
@@ -414,8 +567,36 @@ export function JobDetail({
       <Heading title={d.title}>
         <State published={published} />
       </Heading>
+      <div className="desk-assignment">
+        <div>
+          <small>Назначение</small>
+          <strong>
+            {d.executorId} · {d.requestedUnits} ед. работы
+          </strong>
+        </div>
+        <div>
+          <small>Оформил</small>
+          <strong>
+            {r.data.people?.[d.createdBy] ?? 'Участник приложения'}
+          </strong>
+        </div>
+        {published && (
+          <div>
+            <small>Передал на публикацию</small>
+            <strong>
+              {r.data.people?.[d.updatedBy] ?? 'Участник приложения'}
+            </strong>
+          </div>
+        )}
+      </div>
       {published && d.publishedEventId && s.scopes.includes('events:read') && (
-        <JobDelivery draftId={id} eventId={d.publishedEventId} showConsumer={s.scopes.includes('deliveries:read')} publication={r.data.publicationStatus} onRefresh={r.refreshMetadata}/>
+        <JobDelivery
+          draftId={id}
+          eventId={d.publishedEventId}
+          showConsumer={s.scopes.includes('deliveries:read')}
+          publication={r.data.publicationStatus}
+          onRefresh={r.refreshMetadata}
+        />
       )}
       <section className="panel form">
         <div className="paneltitle">
@@ -424,9 +605,8 @@ export function JobDetail({
         </div>
         <dl className="facts">
           {[
+            ['Создано', date(d.createdAt)],
             ['Job ID', d.jobId],
-            ['Исполнитель', d.executorId],
-            ['Единицы работы', d.requestedUnits],
             ['Класс обслуживания', d.serviceClass],
             ['Изменено', date(d.updatedAt)],
           ].map(([k, v]) => (
@@ -453,13 +633,16 @@ export function JobDetail({
         {published && (
           <div className="publication">
             <h3>Публикация зафиксирована локально</h3>
-            <p>{r.data.publicationStatus && {
-              PENDING_SIGNATURE: 'Производитель готовит подпись.',
-              READY_TO_SEND: 'Событие подписано и ожидает отправки.',
-              ADMITTED: 'Publisher принял подписанное событие.',
-              CONFIRMED: 'Производитель подтвердил отправку.',
-              ATTENTION_REQUIRED: 'Отправка требует проверки оператора.',
-            }[r.data.publicationStatus.outboxState]}</p>
+            <p>
+              {r.data.publicationStatus &&
+                {
+                  PENDING_SIGNATURE: 'Производитель готовит подпись.',
+                  READY_TO_SEND: 'Событие подписано и ожидает отправки.',
+                  ADMITTED: 'Publisher принял подписанное событие.',
+                  CONFIRMED: 'Производитель подтвердил отправку.',
+                  ATTENTION_REQUIRED: 'Отправка требует проверки оператора.',
+                }[r.data.publicationStatus.outboxState]}
+            </p>
             <small>Outbox · {r.data.publicationStatus?.outboxState}</small>
             {admission && (
               <section>
@@ -481,7 +664,9 @@ export function JobDetail({
             )}
             <Copy value={d.publishedEventId ?? ''} />
             {s.scopes.includes('events:read') && d.publishedEventId && (
-              <Link href={'/events/' + d.publishedEventId}>Открыть событие в reader</Link>
+              <Link href={'/events/' + d.publishedEventId}>
+                Открыть событие в reader
+              </Link>
             )}
             <button onClick={r.refresh}>Проверить состояние</button>
           </div>

@@ -1,0 +1,71 @@
+{
+  "test": "T-REL-016",
+  "observedAt": "2026-11-29T01:46:35.425Z",
+  "commit": "0184aa7855a703ec9c27452bf1ab8eddfc677eaa",
+  "trackedChanges": false,
+  "node": "v22.21.1",
+  "sqlite": "3.50.4",
+  "journalMode": "wal",
+  "synchronous": 2,
+  "strace": "strace -- version 6.13",
+  "injectedWalEio": [
+    "fsync"
+  ],
+  "failedDelivery": {
+    "received": 1,
+    "applied": 0,
+    "duplicates": 0,
+    "rejected": 1,
+    "recovered": {
+      "acknowledged": 0,
+      "stale": 0,
+      "pending": 0
+    },
+    "sent": {
+      "acknowledged": 0,
+      "stale": 0,
+      "pending": 0
+    }
+  },
+  "nackReasons": [
+    "LOCAL_STORAGE_ERROR"
+  ],
+  "afterRestart": {
+    "inbox": 0,
+    "jobs": 0,
+    "local_cursors": 0,
+    "ack_outbox": 0
+  },
+  "retry": {
+    "received": 1,
+    "applied": 1,
+    "duplicates": 0,
+    "rejected": 0,
+    "recovered": {
+      "acknowledged": 0,
+      "stale": 0,
+      "pending": 0
+    },
+    "sent": {
+      "acknowledged": 1,
+      "stale": 0,
+      "pending": 0
+    }
+  },
+  "repeat": {
+    "received": 1,
+    "applied": 0,
+    "duplicates": 1,
+    "rejected": 0,
+    "recovered": {
+      "acknowledged": 0,
+      "stale": 0,
+      "pending": 0
+    },
+    "sent": {
+      "acknowledged": 1,
+      "stale": 0,
+      "pending": 0
+    }
+  }
+}

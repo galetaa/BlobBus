@@ -21,3 +21,11 @@ BB_READER_RESTART_EVIDENCE="$result_dir/reader.json" \
 BB_CONSUMER_RESTART_EVIDENCE="$result_dir/consumer.json" \
 pnpm test:fault
 ```
+
+## Отказы хранилища T-REL-016
+
+В тесте publisher запрос к подписанному событию прошёл авторизацию, когда сокет PostgreSQL хранилища admission был недоступен. Fastify вернул 503 с retryable=true. В БД было ноль квитанций. При доступном сокете тот же запрос получил 202, следующий повтор — 200 с исходными acceptedAt и deadlineAt. В БД осталась одна квитанция. [Интеграционная проверка publisher](../../apps/publisher/test/admission.test.mjs)
+
+В файловой SQLite ограничение max_page_count вызвало SQLITE_FULL при записи намерения ACK после изменения бизнес-строки и курсора. Consumer ответил LOCAL_STORAGE_ERROR. После повторного открытия четыре таблицы совпали с состоянием до ошибки. При снятом ограничении событие применилось один раз, повтор вернул тот же localCommitId. [Тест исчерпания страниц](../../apps/demo-consumer/test/consumer.test.mjs)
+
+Отдельный тест запустил дочерний consumer под Linux со strace 6.13. Первая синхронизация временного файла SQLite WAL получила EIO. Consumer не отправил ACK, а после открытия базы в inbox, jobs, local_cursors и ack_outbox оказалось по ноль строк. Повтор записал одно изменение и отправил ACK. Ещё одна доставка подтвердила прежний localCommitId. SQLite 3.50.4 работала в WAL с synchronous=FULL. Для повтора после сборки demo-consumer выполните `node apps/demo-consumer/test/wal-sync-fault.mjs` в корне репозитория. Сценарий также входит в `pnpm test:fault`. [Результат с версией и исходами](consumer-wal-sync.json) · [Сценарий](../../apps/demo-consumer/test/wal-sync-fault.mjs)

@@ -33,6 +33,7 @@ import {
 } from '../dist/sender-account.js'
 import { profileTick } from './tick-cpu-profile.mjs'
 import { schedulerQueryPlans } from './scheduler-query-plans.mjs'
+import { observeDiscovery } from './discovery-scans.mjs'
 import { hostProfile } from './nfr-host.mjs'
 
 const hex32 = (n) => numberToHex(n, { size: 32 })
@@ -201,7 +202,8 @@ test('measure complete production dispatch decisions on a durably admitted queue
   }
   const observer = new ArrivalObserver(listen, ctx)
   await observer.connect()
-  const store = new DispatchStore(worker, ctx, manifest, config.digest)
+  const scans = await observeDiscovery(worker)
+  const store = new DispatchStore(scans.db, ctx, manifest, config.digest)
   const initStart = performance.now()
   prepareElectraKzg()
   const setupMs = performance.now() - initStart
@@ -276,7 +278,13 @@ test('measure complete production dispatch decisions on a durably admitted queue
           .map(([table, n]) => [table, n - before.get(table)])
           .filter(([, n]) => n),
       )
+      const discovery = scans.take()
+      assert(
+        discovery.rowsRead >= initial.length,
+        'discovery scan counters did not cover the heads',
+      )
       samples.push({
+        discovery,
         elapsedMs,
         heads: initial.length,
         candidates: decision.headsExamined,
@@ -322,6 +330,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
     verificationStartupMs,
     verificationThreads: verificationPool.threadCount,
     cpuSampling: Boolean(cpuPrefix),
+    maxDiscoveryRows: Math.max(...samples.map((s) => s.discovery.rowsRead)),
     queryPlans,
     rpc: 'fixed local observations; no broadcast',
     inputState:
@@ -342,7 +351,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
   t.diagnostic(JSON.stringify({ mode: report.mode, rows: count, ticks, p95Ms }))
   if (!smoke) {
     assert(
-      queryPlans.scanRows <= 4096,
+      report.maxDiscoveryRows <= 4096,
       'discovery scan limit exceeded; plans retained',
     )
     assert(

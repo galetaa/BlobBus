@@ -1,3 +1,6 @@
+import { observeDiscovery } from './discovery-scans.mjs'
+import { hostProfile } from './nfr-host.mjs'
+import { execFileSync } from 'node:child_process'
 import { Buffer } from 'node:buffer'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -68,6 +71,8 @@ test('100000 durable queue rows, an urgent lane outside the rotating page and 60
     'SELECT count(*) AS rows,count(DISTINCT l.producer) AS producers FROM publisher.queue_items q JOIN publisher.lanes l ON l.id=q.lane_pk',
   )
   assert.deepEqual(sizes.rows[0], { rows: '100000', producers: '20' })
+  const monitor = await observeDiscovery(runtime)
+  const scans = []
   const durations = [],
     probes = [],
     selectedBytes = [],
@@ -77,8 +82,11 @@ test('100000 durable queue rows, an urgent lane outside the rotating page and 60
   const marker = new Set()
   for (let i = 0; i < 600; i++) {
     const start = performance.now()
-    const plan = await discoverWeightedPlan(runtime, ctx, now, {})
+    const plan = await discoverWeightedPlan(monitor.db, ctx, now, {})
     durations.push(performance.now() - start)
+    const discovery = monitor.take()
+    assert(discovery.rowsRead >= plan.initial.length)
+    scans.push(discovery)
     const memory = process.memoryUsage()
     heap.push(memory.heapUsed)
     rss.push(memory.rss)
@@ -104,6 +112,15 @@ test('100000 durable queue rows, an urgent lane outside the rotating page and 60
   const d = [...durations].sort((a, b) => a - b)
   const report = {
     kind: 'frozen-queue-metadata-selection',
+    commit: execFileSync('git', ['rev-parse', 'HEAD'], {
+      encoding: 'utf8',
+    }).trim(),
+    trackedChanges: Boolean(
+      execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], {
+        encoding: 'utf8',
+      }).trim(),
+    ),
+    profile: hostProfile().profile,
     queueRows: 100000,
     producers: 20,
     lanes: 400,
@@ -118,6 +135,8 @@ test('100000 durable queue rows, an urgent lane outside the rotating page and 60
     p99Ms: d[593],
     maxMs: d[599],
     maxCandidates: Math.max(...probes),
+    maxDiscoveryRows: Math.max(...scans.map((s) => s.rowsRead)),
+    scans,
     traceSha256: trace.digest('hex'),
     durationsMs: durations,
     headsExamined: probes,
@@ -140,4 +159,8 @@ test('100000 durable queue rows, an urgent lane outside the rotating page and 60
       JSON.stringify(report) + '\n',
       { flag: 'wx' },
     )
+  assert(
+    report.maxDiscoveryRows <= 4096,
+    'discovery scan limit exceeded; raw counts retained',
+  )
 })

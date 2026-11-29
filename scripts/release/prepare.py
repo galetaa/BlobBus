@@ -56,6 +56,7 @@ def build(dest, commit, config, offline):
         for folder in [checkout, checkout / "infra/m0"]:
             run(folder, env, install)
         run(checkout, env, ["pnpm", "build"])
+        run(checkout, env, ["node", "--test", "packages/protocol/test/recovery-backends.test.mjs"])
         run(checkout, env, ["pnpm", "protocol:vectors"])
         run(checkout, env, ["pnpm", "test:contracts"])
         run(checkout, env, ["node", "scripts/release/inventory.mjs", "--with-m0", str(bundle / "inventory")])

@@ -7,11 +7,13 @@
 Пользователь должен управлять реальными демонстрационными заданиями, наблюдать их публикацию через BlobBus, проверять историю и совместно исследовать её с другого устройства. Поэтому добавляются два согласованных прикладных контура:
 
 1. **Локальный JobDraft** — черновик задания в SQLite demo-producer. До выпуска события пользователь выполняет полный CRUD. Публикация атомарно превращает выбранную редакцию в неизменяемые business/outbox данные. Работа с черновиком не требует облака.
-2. **Облачное рабочее пространство** — размещённая у провайдера PostgreSQL для профилей, участников, сохранённых представлений Explorer/Benchmark и заметок. BFF получает доступ по TLS; браузеры работают через HTTPS-приложение. Сохранённое изменение читается вторым устройством из той же удалённой БД.
+2. **Общее сетевое рабочее пространство** — PostgreSQL для профилей, участников, сохранённых представлений Explorer/Benchmark и заметок. Размещение допускается у провайдера или на собственном серверном узле. BFF получает доступ по TLS; браузеры работают через HTTPS-приложение. Сохранённое изменение читается вторым устройством из той же серверной БД.
 
 Эти функции связаны с основной задачей системы. Черновик управляет источником JobCreated, а совместные представления и заметки помогают разбирать результаты и аномалии. Заметка не устанавливает VALID/FINALIZED, не изменяет payload и не заменяет доказательства reader. Ethereum, RPC и S3 остаются своими компонентами и не засчитываются как облачная прикладная БД.
 
-Reference provider — **Supabase hosted PostgreSQL**. Используется SQL-подключение постоянного серверного BFF, без Supabase Auth/Data API/Realtime как обязательных зависимостей. Локальный Supabase/Docker допустим для автоматических тестов, но не закрывает демонстрацию облака. Точный план, регион, версия сервера, endpoint и ограничения провайдера проверяются и фиксируются при развёртывании; стоимость и доступность бесплатного тарифа не обещаются. Возможности SQL-подключения, TLS и RLS проверены по официальным руководствам [S38–S39](20_SOURCES.md). Дальнейшие численные ограничения — решения данного проекта, не лимиты Supabase.
+Reference provider — **Supabase hosted PostgreSQL**; это вариант размещения, а не обязательный поставщик. Поддерживается также собственный PostgreSQL на сервере приложения. Используется SQL-подключение постоянного серверного BFF, без Supabase Auth/Data API/Realtime как обязательных зависимостей. Две вкладки на одном физическом устройстве подтверждают только изоляцию сессий. Сервер и БД на машине A плюс обращение через продуктовый UI с машины B составляют допустимый двухмашинный стенд курсовой. Третий узел и платный managed provider не требуются. При размещении у провайдера его версия, endpoint и ограничения фиксируются при развёртывании. Возможности SQL-подключения, TLS и RLS описаны в [S38–S39](20_SOURCES.md). Дальнейшие численные ограничения — решения проекта, не лимиты Supabase.
+
+**Уточнение владельца от 29.11.2026.** Пользователь подтвердил, что ранее запускал сервер и БД на одной машине, а со второй обращался к серверу. Это принимается как подтверждение двух физических машин для учебного сценария. Источник факта — сообщение владельца; новая независимая инструментальная проверка такой топологии в текущем окружении не заявляется. Архивные однокомпьютерные browser fixtures и их `physicalDevices: 1` остаются неизменными. Логическое разделение локальных protocol stores и общей `bb_cloud`, полномочия, TLS, CAS и реальные commit сохраняются при совместном физическом размещении.
 
 ## 24.2. Границы владения и развёртывания
 
@@ -24,7 +26,7 @@ Reference provider — **Supabase hosted PostgreSQL**. Используется 
 | Workspace, membership, профиль, saved view, заметки | Remote PostgreSQL schema bb_cloud | BFF cloud repository | Отключаются совместные функции; локальная публикация и reader не зависят от cloud |
 | Blob bytes, research exports | S3-compatible archive | По исходным правилам | Не является прикладной БД; сохраняет собственную проверку целостности |
 
-Профиль `course-demo` сохраняет local PostgreSQL и SQLite на volume учебного узла. Dashboard/BFF доступны ноутбуку и телефону через один настроенный HTTPS origin; только gateway публикует необходимые web ports. Приватные ports DB, producer, signer и admin tooling в интернет не открываются. Удалённая PostgreSQL размещается вне этого узла в реальном проекте провайдера. Допустим защищённый общий учебный сервер с этими local volumes: в отчёте точно указать физическое расположение каждой БД и не называть cloud SQLite на диске этого сервера.
+Профиль `course-demo` сохраняет PostgreSQL и SQLite на volume учебного серверного узла A. Dashboard/BFF доступны устройству B через один настроенный HTTPS origin; только gateway публикует необходимые web ports. Приватные ports DB, producer, signer и admin tooling в интернет не открываются. Общая PostgreSQL может находиться на узле A или у провайдера. Отдельные schema/roles/pools и migration/backup boundaries сохраняются при любом размещении; `bb_cloud` не подменяется SQLite, browser cache или таблицами протокола. Фактическую топологию указывают явно.
 
 Для локальной разработки `cloud-enabled=false` разрешён, UI честно показывает недоступный контур. Course gate требует `cloud-enabled=true`, реальный endpoint, успешный cross-device сценарий и запись версии миграций. Нельзя подменять готовность cloud условием «порт localhost открыт».
 
@@ -239,7 +241,7 @@ Modal подтверждения удаления или publish не счита
 
 CRUD путь: `/jobs` → «Создать» → заполнить → «Сохранить» → persisted detail → «Изменить» → «Сохранить» → reload/restart proof → «Удалить черновик» → review reason/confirmation → список без записи. Отдельный второй draft публикуется; показать заблокированные edit/delete, stable eventId, поступление в Explorer и finalized consumer projection. Все действия доступны кнопками/ссылками; ввод URL вручную не требуется.
 
-Cloud путь: owner создал member → member login на устройствеA → profile/view/note save → receipt/revision → устройствоB с тем же или разрешённым вторым account refresh → те же id/value/revision. Затем конкурентный edit показывает409; browser caches очищаются и data остаётся. Для доказательства удалённости фиксируются redacted provider project metadata, migration revision и deployment topology; экран с INSERT SQL не заменяет пользовательский путь.
+Cloud путь: owner создал member → member login на устройстве A → profile/view/note save → receipt/revision → устройство B с тем же или разрешённым вторым account refresh → те же id/value/revision. Затем конкурентный edit показывает409; browser caches очищаются и data остаётся. Для подтверждения топологии фиксируются server deployment reference (или provider project), migration revision и роли двух физических машин; экран с INSERT SQL не заменяет пользовательский путь. Если факт предоставлен владельцем, evidence прямо помечается `USER_CONFIRMED`, отдельно от нового измерения.
 
 ## 24.9. Нормативные требования APP и CLOUD
 
@@ -263,7 +265,7 @@ Cloud путь: owner создал member → member login на устройст
 | REQ-APP-016 | Сохранять все исходные UI sections и добавить самостоятельные jobs/workspace/user routes | P1 | T-COURSE-009, T-APP-002 |
 | REQ-APP-017 | Успешный HTTP response следует commit; UNKNOWN outcome не объявляется rollback | P1 | T-APP-006, T-APP-008 |
 | REQ-APP-018 | Сделать безопасный end-to-end путь draft→signed event→reader→consumer с фактическим evidence | P1 | T-APP-007, T-APP-010, T-COURSE-010 |
-| REQ-CLOUD-001 | Course deployment использует реальную remote PostgreSQL, отдельно от local DB/RPC/S3 | P1 | T-CLOUD-001 |
+| REQ-CLOUD-001 | Course deployment использует реальную общую PostgreSQL через BFF; отдельные schema/roles от protocol DB/RPC/S3, допустимо совместное размещение БД и сервера на машине A при клиенте B | P1 | T-CLOUD-001 |
 | REQ-CLOUD-002 | Реализовать workspaces/memberships/profiles/saved_views/event_notes/receipts/audit | P1 | T-CLOUD-002, migration/schema review |
 | REQ-CLOUD-003 | BFF использует TLS с CA/hostname verification и least-privilege server role | P1 | T-CLOUD-003 |
 | REQ-CLOUD-004 | RLS и BFF ограничивают actor/workspace/app; runtime не owner/BYPASSRLS | P1 | T-CLOUD-004 |

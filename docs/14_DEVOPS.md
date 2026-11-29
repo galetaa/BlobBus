@@ -112,7 +112,7 @@ Fallback runtime хранит отдельный nonce ledger в producer SQLite
 | local-full | Закрепленная совместимая EL+CL связка | Полный blob roundtrip и reorg/crash tests | Один execution dev node сам по себе не доказывает blob retrieval |
 | testnet | Explicit selected network и tested retriever | Проверка integration и actual receipts | Funds cap, rate limits, network variability в отчете |
 | prod-like | Тот же release с auth/TLS/backup/secrets | Репетиция эксплуатации R1 | Не означает обещание промышленного SLA |
-| course-demo | Квалифицированный devnet/testnet с явной маркировкой | Local PG/SQLite + реальная remote Supabase PostgreSQL, HTTPS UI на двух устройствах | Все обязательные R1 функции; доказательства и exact release; recording не заменяет live demo |
+| course-demo | Квалифицированный devnet/testnet с явной маркировкой | PG/SQLite + общая PostgreSQL, HTTPS UI на двух устройствах; server+DB на A и клиент B допустимы, hosted provider опционален | Все обязательные R1 функции; доказательства и exact release; recording не заменяет live demo |
 
 ## 14.5. Docker, запуск и остановка
 

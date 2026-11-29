@@ -62,7 +62,7 @@
 
 ## 2. Стек и границы
 
-TypeScript strict, Node.js LTS (точная версия закрепляется в проверяемом lock после M0), pnpm workspace, Fastify для HTTP, viem, совместимые c-kzg bindings, Solidity + Foundry, локальная PostgreSQL для publisher/reader/control data с отдельными схемами/ролями, SQLite WAL для demo producer JobDraft/business/outbox и consumer inbox/business data, удалённая Supabase PostgreSQL для workspace/profile/views/notes через server BFF, S3-compatible MinIO для отдельного архива, Next.js + React для UI, Docker Compose, GitHub Actions. Использовать один HTTP framework. Версии и image digests фиксируются на M0; запрещены latest и плавающие зависимости в релизе.
+TypeScript strict, Node.js LTS (точная версия закрепляется в проверяемом lock после M0), pnpm workspace, Fastify для HTTP, viem, совместимые c-kzg bindings, Solidity + Foundry, локальная PostgreSQL для publisher/reader/control data с отдельными схемами/ролями, SQLite WAL для demo producer JobDraft/business/outbox и consumer inbox/business data, общая PostgreSQL для workspace/profile/views/notes через server BFF (собственный сервер или Supabase), S3-compatible MinIO для отдельного архива, Next.js + React для UI, Docker Compose, GitHub Actions. Использовать один HTTP framework. Версии и image digests фиксируются на M0; запрещены latest и плавающие зависимости в релизе.
 
 Приложения: publisher, reader, dashboard, demo-producer, demo-consumer, benchmark-runner. Archive adapter — модуль reader/publisher, отдельный archive daemon не требуется. Reader не читает БД publisher. Consumer не пишет в БД reader. UI обращается к BFF/API, не к приватным ключам и БД напрямую.
 
@@ -199,7 +199,7 @@ NFR ориентиры R1 на явно описанном reference host 4 vCPU
 Полный исходный R1 сохраняется; все его258 REQ-ID присутствуют в актуальном каталоге. Добавлены обязательные P1 прикладные и учебные требования, не меняющие BB-1 wire/domain/ABI. Исходные256-bit identifiers, schema bytes и reference vectors не перегенерируются ради оформления.
 
 - Локальная ключевая сущность JobDraft хранится в той же SQLite, что producer business/outbox. Полный UI CRUD действует только для DRAFT; DELETE физически удаляет mutable строку, а audit/receipt сохраняет факт операции. Publish атомарно создаёт business/outbox, lane head, PUBLISHED snapshot и command receipt. Подписанные данные, occurrences, inbox и история не удаляются ради CRUD.
-- Отдельная реальная удалённая Supabase PostgreSQL хранит workspace/profile/saved views/event notes. BFF выполняет SQL по проверенному TLS с минимальными grants/RLS; browser не получает DSN. Cloud metadata не устанавливает validity/finality/cursor и не требуется core pipeline. Cross-device persistence — обязательный сценарий course-demo.
+- Реальная общая PostgreSQL хранит workspace/profile/saved views/event notes в отдельной схеме и с отдельными ролями. BFF выполняет SQL по проверенному TLS с минимальными grants/RLS; browser не получает DSN. Сервер и БД могут находиться на машине A, клиент — на машине B: это допустимый двухмашинный стенд по уточнению владельца от 29.11.2026 (§24.1). Hosted provider и третий хост не обязательны. Cloud metadata не устанавливает validity/finality/cursor и не требуется core pipeline. Cross-device persistence — обязательный сценарий course-demo.
 - Интерфейс сохраняет потоки/политики, Explorer/recovery и полноценный Benchmark Lab, дополняется самостоятельными jobs/detail/workspace/users routes. Три работающих экрана — нижняя учебная граница; modal, disabled shell и screenshot не заменяют реализацию.
 - Регистрация остаётся owner-provisioned: показать owner создание account, первый login, смену пароля и cloud profile provisioning; public signup не добавляется. Полная процедура и ошибки являются частью инструкции.
 - Полный технический выпуск проходит G0–G8; учебный комплект проходит C0–C5 по главе22. Отчёт/презентация/доказательства обязательны поставке курсовой, фактическая сдача/оценка подтверждаются отдельно. Нельзя объявлять R1 или защиту выполненными по готовности ТЗ.
@@ -3785,7 +3785,7 @@ Fallback runtime хранит отдельный nonce ledger в producer SQLite
 | local-full | Закрепленная совместимая EL+CL связка | Полный blob roundtrip и reorg/crash tests | Один execution dev node сам по себе не доказывает blob retrieval |
 | testnet | Explicit selected network и tested retriever | Проверка integration и actual receipts | Funds cap, rate limits, network variability в отчете |
 | prod-like | Тот же release с auth/TLS/backup/secrets | Репетиция эксплуатации R1 | Не означает обещание промышленного SLA |
-| course-demo | Квалифицированный devnet/testnet с явной маркировкой | Local PG/SQLite + реальная remote Supabase PostgreSQL, HTTPS UI на двух устройствах | Все обязательные R1 функции; доказательства и exact release; recording не заменяет live demo |
+| course-demo | Квалифицированный devnet/testnet с явной маркировкой | PG/SQLite + общая PostgreSQL, HTTPS UI на двух устройствах; server+DB на A и клиент B допустимы, hosted provider опционален | Все обязательные R1 функции; доказательства и exact release; recording не заменяет live demo |
 
 ## 14.5. Docker, запуск и остановка
 
@@ -5372,7 +5372,7 @@ Test IDs ведут к [основному каталогу](docs/12_TEST_STRATE
 | Область | Сохраняемый результат | Добавляемое требование | Граница, которую нельзя нарушать |
 | --- | --- | --- | --- |
 | Прикладной процесс | GPU job events, business projection, atomic outbox/inbox | Черновик задания JobDraft с полным CRUD через UI, сохранением в локальной SQLite и публикацией в основной pipeline | Изменение/удаление допускается до публикации; signed events и опубликованный snapshot не редактируются ради CRUD |
-| Облачные данные | Локальные PostgreSQL/SQLite и отдельный архив | Реальная удалённая Supabase PostgreSQL для профилей рабочего пространства, сохранённых представлений и заметок; доступ через BFF | Ethereum RPC, blockchain state, локальный Docker Postgres и S3/MinIO сами по себе не выполняют роль требуемой облачной прикладной БД |
+| Облачные данные | Локальные PostgreSQL/SQLite и отдельный архив | Реальная общая PostgreSQL для профилей рабочего пространства, сохранённых представлений и заметок; доступ через BFF с другого устройства, собственный сервер или Supabase | Ethereum RPC, blockchain state и S3/MinIO сами по себе не выполняют роль общей прикладной БД; сервер и БД могут находиться на одной машине |
 | UI | Потоки и политики, события и восстановление, полноценный Benchmark Lab | Рабочие экраны списка/карточки заданий и облачного рабочего пространства, понятная навигация, документированный account lifecycle | Минимум три самостоятельных экрана — нижняя граница; модальные окна и неработающие заглушки не засчитываются как функциональные экраны |
 | Архитектура | Разделение publisher, reader, producer, consumer и BFF | Как минимум две формальные UML-модели с объяснением, локальная и облачная структуры данных | Простая блок-схема не объявляется автоматически выполнением требования UML |
 | Исследование | Сильные baselines, frozen method, raw evidence, отрицательные результаты | Изложение предметной области, обоснование собственного вклада и объяснение результатов на защите | Не приписывать новизну базовой идее blob messaging, не переносить чужие выигрыши на BlobBus |
@@ -5422,7 +5422,7 @@ Test IDs ведут к [основному каталогу](docs/12_TEST_STRATE
 | 8 | Визуальный дизайн — 10 | с. 7–8, 20 | REQ-COURSE-010 | Design tokens, композиция, единый visual language, desktop/mobile/error states | T-COURSE-008; EV-COURSE-009, EV-COURSE-015 |
 | 9 | Экраны и навигация — 5 | с. 8, 20 | REQ-COURSE-010, REQ-COURSE-011 | Полноценные Jobs/карточка, Streams, Events, Benchmark Lab, Workspace и account flow | T-COURSE-009; EV-COURSE-016 |
 | 10 | Локальная БД — 5 | с. 8, 13, 20 | REQ-COURSE-012 | UI → BFF → demo-producer → SQLite JobDraft; create/read/update/delete и publish boundary | T-COURSE-010; EV-COURSE-017, EV-COURSE-018 |
-| 11 | Облачная БД — 5 | с. 9, 20 | REQ-COURSE-013 | BFF → remote Supabase PostgreSQL; общие профиль/представления/заметки | T-COURSE-011; EV-COURSE-019, EV-COURSE-020 |
+| 11 | Облачная БД — 5 | с. 9, 20 | REQ-COURSE-013 | BFF → общая PostgreSQL; server+DB на A и клиент B либо hosted provider | T-COURSE-011; EV-COURSE-019, EV-COURSE-020 |
 | 12 | Доклад, презентация, ответы — 20 | с. 18–21 | REQ-COURSE-002, REQ-COURSE-019, REQ-COURSE-020 | Презентация, живой стенд, репетиция, объяснение архитектуры, результатов и ограничений | T-COURSE-012; EV-COURSE-021, EV-COURSE-022, EV-COURSE-023, EV-COURSE-024 |
 
 Полный каталог EV-COURSE и правила его заполнения приведены в [F_COURSEWORK_EVIDENCE.md](appendices/F_COURSEWORK_EVIDENCE.md). Статус требования задаёт качественную готовность; таблица не вычисляет оценку преподавателя и не обещает максимальный балл.
@@ -5444,6 +5444,8 @@ SQL inspection используется как дополнительное по
 ### 22.5.3. Реальная облачная прикладная БД
 
 «Общедоступная» в контексте требования с. 9 означает доступность изменений с разных устройств. Из этого не следует требование открыть анонимный SQL endpoint или отключить аутентификацию. В проекте принимается защищённая remote PostgreSQL с BFF, TLS и ограниченными правами. Проверяющий видит результат на двух устройствах через разрешённый аккаунт/рабочее пространство. [COURSE-2026, с. 9; реализация защиты — проектное решение]
+
+Для текущей ветки курсовой принято уточнение владельца от 29.11.2026: машина A размещает сервер и БД, машина B обращается к серверу. Эта топология считается двумя машинами; отдельный третий хост БД или коммерческий provider не являются дополнительным критерием. Владелец подтвердил прежний запуск такой конфигурации. Это пользовательское подтверждение, а не новое автоматическое измерение; старые результаты одного физического test host не переименовываются. Точные технические условия — §24.1–24.2.
 
 Источник canonicality Ethereum, протокольные подписи, durable local outbox/inbox и работа consumer остаются отдельными контурами. Изменение заметки в облаке не делает event VALID, FINALIZED либо APPLIED. Outage облачной UI-функции не оправдывает подстановку mock rows и не должен останавливать уже работающий подписанный pipeline.
 
@@ -5473,7 +5475,7 @@ EWMA, EDF, DRR, арифметические эвристики и исполь�
 | T-COURSE-008 | Открыть реальные экраны на ноутбуке и телефоне, основные error/loading/empty states; пройти клавиатурой ключевые формы, проверить design tokens и читаемость. | Иерархия, палитра, типографика, spacing и responsive layout согласованы; данные и действия доступны; invalid/unavailable не скрыты красивыми макетами. | Только desktop screenshot, горизонтальный overflow всего интерфейса, перекрытые кнопки, нечитаемые состояния или декоративные фиктивные цифры. |
 | T-COURSE-009 | Войти и обойти все основные routes через меню/кнопки; открыть карточку, вернуться, обновить страницу, использовать back/forward. | Как минимум три функционально самостоятельных экрана реально работают; Jobs, Events, Streams, Benchmark Lab и Workspace доступны согласно роли; навигация не требует ручного URL. | Пустой shell считается экраном, основная связь только URL вручную, модальные окна объявлены самостоятельными pages. |
 | T-COURSE-010 | Через UI создать отдельный draft, прочитать после refresh, изменить, повторно открыть, удалить и проверить отсутствие после перезапуска; другой draft опубликовать и попытаться изменить/удалить. | Непубликованный draft проходит полноценный CRUD в локальной БД; physical deletion подтверждён; опубликованный snapshot, outbox и события защищены, отрицательные операции не изменяют историю. | Browser-only state, delete только скрывает строку без заданной semantics, CRUD выполнен SQL-командой, удаление затронуло signed history. |
-| T-COURSE-011 | Устройство A изменяет разрешённую cloud запись; B читает её в новой сессии/после refresh; затем проверить stale revision, чужой scope и недоступность remote DB. | B видит подтверждённую revision A из remote DB; stale write отклонён; чужие данные недоступны; outage честно показан без mock success; локальный основной pipeline не изменён. | Только localhost DB/две вкладки без доказательства remote deployment, cloud пишется лишь в cache, открыты credentials, outage выдаётся за save success. |
+| T-COURSE-011 | Устройство A изменяет разрешённую общую запись; B читает её в новой сессии/после refresh; затем проверить stale revision, чужой scope и недоступность общей DB. Сервер и БД могут находиться на A. | B видит подтверждённую revision A из серверной DB; stale write отклонён; чужие данные недоступны; outage честно показан без mock success; локальный основной pipeline не изменён. | Только две вкладки одного устройства без подтверждения второго; запись лишь в browser cache; открыты credentials; outage выдаётся за save success. |
 | T-COURSE-012 | Провести репетицию по презентации, запустить стенд по документации, выполнить live CRUD/cloud/event/benchmark/recovery сценарии по запросу проверяющего и ответить на вопросы. | Обучающийся объясняет область, architecture, trust, реализованные функции, результаты и ограничения; стенд runnable; слайды и evidence относятся к одному release; сроки/подача отмечены фактически. | Только видео или слайды, невозможность запустить функцию, незнание ключевых решений, ложные заявления о бонусах/оценке/сданной работе. |
 
 ## 22.7. Проходы учебной приёмки
@@ -5937,11 +5939,13 @@ SC-045 имеет статус `OPTIONAL_NOT_IMPLEMENTED` до реальной 
 Пользователь должен управлять реальными демонстрационными заданиями, наблюдать их публикацию через BlobBus, проверять историю и совместно исследовать её с другого устройства. Поэтому добавляются два согласованных прикладных контура:
 
 1. **Локальный JobDraft** — черновик задания в SQLite demo-producer. До выпуска события пользователь выполняет полный CRUD. Публикация атомарно превращает выбранную редакцию в неизменяемые business/outbox данные. Работа с черновиком не требует облака.
-2. **Облачное рабочее пространство** — размещённая у провайдера PostgreSQL для профилей, участников, сохранённых представлений Explorer/Benchmark и заметок. BFF получает доступ по TLS; браузеры работают через HTTPS-приложение. Сохранённое изменение читается вторым устройством из той же удалённой БД.
+2. **Общее сетевое рабочее пространство** — PostgreSQL для профилей, участников, сохранённых представлений Explorer/Benchmark и заметок. Размещение допускается у провайдера или на собственном серверном узле. BFF получает доступ по TLS; браузеры работают через HTTPS-приложение. Сохранённое изменение читается вторым устройством из той же серверной БД.
 
 Эти функции связаны с основной задачей системы. Черновик управляет источником JobCreated, а совместные представления и заметки помогают разбирать результаты и аномалии. Заметка не устанавливает VALID/FINALIZED, не изменяет payload и не заменяет доказательства reader. Ethereum, RPC и S3 остаются своими компонентами и не засчитываются как облачная прикладная БД.
 
-Reference provider — **Supabase hosted PostgreSQL**. Используется SQL-подключение постоянного серверного BFF, без Supabase Auth/Data API/Realtime как обязательных зависимостей. Локальный Supabase/Docker допустим для автоматических тестов, но не закрывает демонстрацию облака. Точный план, регион, версия сервера, endpoint и ограничения провайдера проверяются и фиксируются при развёртывании; стоимость и доступность бесплатного тарифа не обещаются. Возможности SQL-подключения, TLS и RLS проверены по официальным руководствам [S38–S39](docs/20_SOURCES.md). Дальнейшие численные ограничения — решения данного проекта, не лимиты Supabase.
+Reference provider — **Supabase hosted PostgreSQL**; это вариант размещения, а не обязательный поставщик. Поддерживается также собственный PostgreSQL на сервере приложения. Используется SQL-подключение постоянного серверного BFF, без Supabase Auth/Data API/Realtime как обязательных зависимостей. Две вкладки на одном физическом устройстве подтверждают только изоляцию сессий. Сервер и БД на машине A плюс обращение через продуктовый UI с машины B составляют допустимый двухмашинный стенд курсовой. Третий узел и платный managed provider не требуются. При размещении у провайдера его версия, endpoint и ограничения фиксируются при развёртывании. Возможности SQL-подключения, TLS и RLS описаны в [S38–S39](docs/20_SOURCES.md). Дальнейшие численные ограничения — решения проекта, не лимиты Supabase.
+
+**Уточнение владельца от 29.11.2026.** Пользователь подтвердил, что ранее запускал сервер и БД на одной машине, а со второй обращался к серверу. Это принимается как подтверждение двух физических машин для учебного сценария. Источник факта — сообщение владельца; новая независимая инструментальная проверка такой топологии в текущем окружении не заявляется. Архивные однокомпьютерные browser fixtures и их `physicalDevices: 1` остаются неизменными. Логическое разделение локальных protocol stores и общей `bb_cloud`, полномочия, TLS, CAS и реальные commit сохраняются при совместном физическом размещении.
 
 ## 24.2. Границы владения и развёртывания
 
@@ -5954,7 +5958,7 @@ Reference provider — **Supabase hosted PostgreSQL**. Используется 
 | Workspace, membership, профиль, saved view, заметки | Remote PostgreSQL schema bb_cloud | BFF cloud repository | Отключаются совместные функции; локальная публикация и reader не зависят от cloud |
 | Blob bytes, research exports | S3-compatible archive | По исходным правилам | Не является прикладной БД; сохраняет собственную проверку целостности |
 
-Профиль `course-demo` сохраняет local PostgreSQL и SQLite на volume учебного узла. Dashboard/BFF доступны ноутбуку и телефону через один настроенный HTTPS origin; только gateway публикует необходимые web ports. Приватные ports DB, producer, signer и admin tooling в интернет не открываются. Удалённая PostgreSQL размещается вне этого узла в реальном проекте провайдера. Допустим защищённый общий учебный сервер с этими local volumes: в отчёте точно указать физическое расположение каждой БД и не называть cloud SQLite на диске этого сервера.
+Профиль `course-demo` сохраняет PostgreSQL и SQLite на volume учебного серверного узла A. Dashboard/BFF доступны устройству B через один настроенный HTTPS origin; только gateway публикует необходимые web ports. Приватные ports DB, producer, signer и admin tooling в интернет не открываются. Общая PostgreSQL может находиться на узле A или у провайдера. Отдельные schema/roles/pools и migration/backup boundaries сохраняются при любом размещении; `bb_cloud` не подменяется SQLite, browser cache или таблицами протокола. Фактическую топологию указывают явно.
 
 Для локальной разработки `cloud-enabled=false` разрешён, UI честно показывает недоступный контур. Course gate требует `cloud-enabled=true`, реальный endpoint, успешный cross-device сценарий и запись версии миграций. Нельзя подменять готовность cloud условием «порт localhost открыт».
 
@@ -6169,7 +6173,7 @@ Modal подтверждения удаления или publish не счита
 
 CRUD путь: `/jobs` → «Создать» → заполнить → «Сохранить» → persisted detail → «Изменить» → «Сохранить» → reload/restart proof → «Удалить черновик» → review reason/confirmation → список без записи. Отдельный второй draft публикуется; показать заблокированные edit/delete, stable eventId, поступление в Explorer и finalized consumer projection. Все действия доступны кнопками/ссылками; ввод URL вручную не требуется.
 
-Cloud путь: owner создал member → member login на устройствеA → profile/view/note save → receipt/revision → устройствоB с тем же или разрешённым вторым account refresh → те же id/value/revision. Затем конкурентный edit показывает409; browser caches очищаются и data остаётся. Для доказательства удалённости фиксируются redacted provider project metadata, migration revision и deployment topology; экран с INSERT SQL не заменяет пользовательский путь.
+Cloud путь: owner создал member → member login на устройстве A → profile/view/note save → receipt/revision → устройство B с тем же или разрешённым вторым account refresh → те же id/value/revision. Затем конкурентный edit показывает409; browser caches очищаются и data остаётся. Для подтверждения топологии фиксируются server deployment reference (или provider project), migration revision и роли двух физических машин; экран с INSERT SQL не заменяет пользовательский путь. Если факт предоставлен владельцем, evidence прямо помечается `USER_CONFIRMED`, отдельно от нового измерения.
 
 ## 24.9. Нормативные требования APP и CLOUD
 
@@ -6193,7 +6197,7 @@ Cloud путь: owner создал member → member login на устройст
 | REQ-APP-016 | Сохранять все исходные UI sections и добавить самостоятельные jobs/workspace/user routes | P1 | T-COURSE-009, T-APP-002 |
 | REQ-APP-017 | Успешный HTTP response следует commit; UNKNOWN outcome не объявляется rollback | P1 | T-APP-006, T-APP-008 |
 | REQ-APP-018 | Сделать безопасный end-to-end путь draft→signed event→reader→consumer с фактическим evidence | P1 | T-APP-007, T-APP-010, T-COURSE-010 |
-| REQ-CLOUD-001 | Course deployment использует реальную remote PostgreSQL, отдельно от local DB/RPC/S3 | P1 | T-CLOUD-001 |
+| REQ-CLOUD-001 | Course deployment использует реальную общую PostgreSQL через BFF; отдельные schema/roles от protocol DB/RPC/S3, допустимо совместное размещение БД и сервера на машине A при клиенте B | P1 | T-CLOUD-001 |
 | REQ-CLOUD-002 | Реализовать workspaces/memberships/profiles/saved_views/event_notes/receipts/audit | P1 | T-CLOUD-002, migration/schema review |
 | REQ-CLOUD-003 | BFF использует TLS с CA/hostname verification и least-privilege server role | P1 | T-CLOUD-003 |
 | REQ-CLOUD-004 | RLS и BFF ограничивают actor/workspace/app; runtime не owner/BYPASSRLS | P1 | T-CLOUD-004 |
@@ -6964,11 +6968,11 @@ Outage даёт явную ошибку; несохранённый текст �
 
 ### Предусловия
 
-Используется фактическая удалённая Supabase PostgreSQL, приложение доступно по разрешённому HTTPS адресу, BFF имеет server-side least-privilege credential. На устройстве A и физически отдельном устройстве B доступны разрешённые аккаунты одного workspace/scope. Два аккаунта не требуются сами по себе для межустройственной видимости; для access-control case применяется отдельный запрещённый scope.
+Используется фактическая общая PostgreSQL на сервере приложения либо у провайдера (включая Supabase), приложение доступно по разрешённому HTTPS адресу, BFF имеет server-side least-privilege credential. На устройстве A и физически отдельном устройстве B доступны разрешённые аккаунты одного workspace/scope. Сервер и БД на A плюс клиент B — допустимая топология; третья машина не требуется. Два аккаунта не требуются сами по себе для межустройственной видимости; для access-control case применяется отдельный запрещённый scope. Подтверждение владельца от 29.11.2026 хранится отдельно в `coursework/evidence/two-machine-owner-confirmation.json`; оно не меняет происхождение прежних однокомпьютерных fixtures.
 
 ### Последовательность
 
-1. Зафиксировать sanitized cloud project reference, schema/migration version и connection verification без пароля/URI secret.
+1. Зафиксировать sanitized server/provider reference, роли машин A/B, schema/migration version и connection verification без пароля/URI secret.
 2. На A прочитать исходную запись и revision; на B открыть её независимо и зафиксировать исходное значение.
 3. На A выполнить разрешённое изменение через UI и дождаться подтверждённого commit/new revision.
 4. На B обновить данные штатным refetch, получить новую revision и то же значение; не передавать ответ A напрямую в B.

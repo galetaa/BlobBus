@@ -6,8 +6,8 @@
   },
   "C1": {
     "status": "BLOCKED",
-    "open": "Предстоят проверка прикладной БД на удалённом проекте с двух физических устройств и сверка полного R1.",
-    "sources": ["coursework/evidence/local-crud-acceptance.json", "infra/evidence/workspace-profile.md", "infra/evidence/workspace-restore.json", "coursework/uml/README.md"]
+    "open": "Двухмашинная топология подтверждена владельцем: server+DB на A, клиент B; отдельный provider/третий узел не требуются. Остаётся сводная приёмка полного R1 на текущем release, включая нормативные G6/G7; статус C1 не является оценкой отчёта или защиты.",
+    "sources": ["coursework/evidence/two-machine-owner-confirmation.json", "coursework/evidence/local-crud-acceptance.json", "infra/evidence/workspace-profile.md", "infra/evidence/workspace-restore.json", "coursework/uml/README.md"]
   },
   "C2": {
     "status": "BLOCKED",

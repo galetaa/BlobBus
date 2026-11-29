@@ -32,7 +32,7 @@ pnpm config:validate -- --profile local-demo --json
 
 Резервные копии локальных БД создают команды `pnpm backup:sqlite` и `pnpm backup:postgres`. Обе проверяют восстановление перед публикацией комплекта. [Восстановление в изолированный каталог](infra/recovery/README.md)
 
-Для проверки идентичности, кодирования BB-1, входных DTO и локального применения событий доступны `pnpm protocol:properties`, `pnpm wire:properties` и `pnpm consumer:properties`. Отчёты содержат версию исходников, seed и хеш последовательности результатов. [Команды и результаты](infra/evidence/qa-properties/README.md)
+Для проверки идентичности, кодирования BB-1, входных DTO, локального применения и доли каждого producer доступны `pnpm protocol:properties`, `pnpm wire:properties`, `pnpm consumer:properties` и `pnpm scheduler:properties`. Отчёты содержат версию исходников, seed и хеш последовательности результатов. [Команды и результаты](infra/evidence/qa-properties/README.md)
 
 Полный такт планировщика на 100 000 подписанных событиях и HTTP-приём через Fastify измеряются отдельно. В отчётах указаны длительность, профиль хоста и достигнутые значения для T-NFR-001/002. [Планировщик](infra/evidence/scheduler-full-tick/README.md) · [HTTP-приём](infra/evidence/admission-performance.md)
 

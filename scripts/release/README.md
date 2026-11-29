@@ -11,6 +11,8 @@ pnpm --silent release:verify --bundle /tmp/bb-candidate --sha256 "$CANDIDATE_SHA
 
 Проверка читает файлы кандидата как данные. Она сверяет его исходники и исполняемые биты с Git, состав и хеши файлов с закреплённым manifest, runtime exports и Next.js с результатом сборки, ABI и Keccak-256 исходников Registry/OpenZeppelin с metadata Foundry, зависимости и обязательные связи обоих lockfile с SBOM, OCI pins с Compose/M0, семь migration ledgers с исходным SQL и portable configuration с точными schema bytes. После успеха режим `--integrity-only` возвращает `INTEGRITY_VERIFIED`. Отдельные сборки могут отличаться Next BUILD_ID и картами исходного кода Solidity. Для передачи используется digest конкретной сборки.
 
+В переносимую сборку входят рабочие данные Benchmark Lab из `scripts/release/benchmark-inputs.txt` в выбранном Git-коммите. Это подписанные когорты и журналы контрольных прогонов, наблюдения для калибровки газа и файлы для повторной сборки экспортов. Перед публикацией сборщик читает все контрольные прогоны через модуль панели и заново создаёт обычный и содержащий payload ZIP в каталоге без истории Git. Верификатор сравнивает поставленные данные с Git вместе с исходниками.
+
 ## Проверка приватной Electra
 
 `bash infra/m0/run.sh --release` запускает одноразовую приватную сеть с тестовыми средствами, развёртывает Registry, проверяет его адрес, код и domain, выполняет calldata/blob round-trip и независимо получает blob через CL. Команда печатает путь к `release-profile.json`. В каталоге прогона находятся `capabilities.json`, `registry-observation.json` с исходной квитанцией EL и кодом, а также `deployment-artifact.json`. Публиковать можно только поименованные публичные артефакты. Рабочий каталог также используется для локального состояния sender.

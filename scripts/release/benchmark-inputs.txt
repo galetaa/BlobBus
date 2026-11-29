@@ -1,0 +1,10 @@
+infra/evidence/a3-electra.json
+infra/evidence/benchmark-core
+infra/evidence/benchmark-export/payload-archives.json
+infra/evidence/benchmark-export/stopped.zip
+infra/evidence/benchmark-export/verification.json
+infra/evidence/benchmark-gas-electra.json
+infra/evidence/benchmark-preflight/verification.json
+infra/evidence/benchmark-stop/verification.json
+infra/evidence/direct-fallback-electra.json
+infra/evidence/registry-batches-electra.json

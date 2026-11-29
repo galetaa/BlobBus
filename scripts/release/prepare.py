@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from bundle import APPS, FORMAT, GIT_PATHS, ROOT, file_index, git, index_hash, read, require, save, sha
+from bundle import APPS, BENCHMARK_INPUTS, FORMAT, ROOT, file_index, git, index_hash, read, require, save, sha, source_paths
 
 
 def run(cwd, env, args, *, capture=False):
@@ -35,7 +35,7 @@ def build(dest, commit, config, offline):
         bundle = Path(stage) / "bundle"
         bundle.mkdir()
         with tempfile.TemporaryFile() as archive:
-            subprocess.run(["git", "-C", ROOT, "archive", "--format=tar", commit, "--", *GIT_PATHS],
+            subprocess.run(["git", "-C", ROOT, "archive", "--format=tar", commit, "--", *source_paths(commit)],
                            stdout=archive, check=True)
             archive.seek(0)
             subprocess.run(["tar", "-xf", "-", "-C", checkout], stdin=archive, check=True)
@@ -56,7 +56,10 @@ def build(dest, commit, config, offline):
         for folder in [checkout, checkout / "infra/m0"]:
             run(folder, env, install)
         run(checkout, env, ["pnpm", "build"])
-        run(checkout, env, ["node", "--test", "packages/protocol/test/recovery-backends.test.mjs"])
+        if "tiny-secp256k1" in read(checkout / "packages/protocol/package.json")["dependencies"]:
+            run(checkout, env, ["node", "--test", "packages/protocol/test/recovery-backends.test.mjs"])
+        if (checkout / BENCHMARK_INPUTS).is_file():
+            run(checkout, env, ["node", "--test", "scripts/release/benchmark-inputs.test.mjs"])
         run(checkout, env, ["pnpm", "protocol:vectors"])
         run(checkout, env, ["pnpm", "test:contracts"])
         run(checkout, env, ["node", "scripts/release/inventory.mjs", "--with-m0", str(bundle / "inventory")])

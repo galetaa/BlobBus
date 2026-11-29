@@ -10,10 +10,11 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 FORMAT = "blobbus-release-candidate-v1"
-GIT_PATHS = [".node-version", ".github", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
+SOURCE_ROOTS = [".node-version", ".github", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
              "tsconfig.base.json", "eslint.config.js", "apps", "contracts", "packages", "fixtures",
-             "scripts", "infra", "docs", "appendices", "AGENTS.md", "SPEC_BASELINE.md",
-             "README.md", "CHANGELOG.md", ":(exclude)infra/evidence/**"]
+             "scripts", "docs", "appendices", "AGENTS.md", "SPEC_BASELINE.md",
+             "README.md", "CHANGELOG.md"]
+BENCHMARK_INPUTS = "scripts/release/benchmark-inputs.txt"
 APPS = ["publisher", "reader", "dashboard", "demo-producer", "demo-consumer", "benchmark-runner"]
 STORES = {"publisher", "reader", "control", "bb_cloud", "producer", "consumer", "direct"}
 
@@ -68,19 +69,30 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args])
 
 
+def source_paths(commit):
+    require(re.fullmatch("[0-9a-f]{40}", commit), "invalid source revision")
+    infra = git("ls-tree", "-z", "--name-only", commit + ":infra").split(b"\0")
+    paths = SOURCE_ROOTS + ["infra/" + path_name(name.decode()) for name in infra if name and name != b"evidence"]
+    # Older candidates predate the packaged Benchmark Lab inputs.
+    if git("ls-tree", commit, "--", BENCHMARK_INPUTS):
+        inputs = git("show", commit + ":" + BENCHMARK_INPUTS).decode().splitlines()
+        require(inputs and len(set(inputs)) == len(inputs), "empty or duplicate benchmark input")
+        for name in inputs:
+            require(re.fullmatch(r"infra/evidence/[A-Za-z0-9._/-]+", name), "invalid benchmark input path")
+            paths.append(path_name(name))
+    return paths
+
+
 def source_files(commit):
     require(re.fullmatch("[0-9a-f]{40}", commit) and
             git("cat-file", "-t", commit).strip() == b"commit", "unknown source commit")
-    # ls-tree accepts literal pathspecs only. Match the archive's source directories.
-    output = git("ls-tree", "-rz", "--full-tree", commit, "--", *GIT_PATHS[:-1])
+    output = git("ls-tree", "-rz", "--full-tree", commit, "--", *source_paths(commit))
     result = {}
     for entry in output.split(b"\0"):
         if not entry:
             continue
         meta, name = entry.split(b"\t", 1)
         path = path_name(name.decode())
-        if path.startswith("infra/evidence/"):
-            continue
         mode, kind, identifier = meta.decode().split()
         require(kind == "blob" and mode in ("100644", "100755"), "unsupported source member")
         result[path] = (identifier, mode == "100755")

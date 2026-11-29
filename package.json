@@ -19,6 +19,7 @@
     "release:prepare": "python3 -B scripts/release/prepare.py",
     "release:verify": "python3 -B scripts/release/verify.py",
     "release:inventory": "node scripts/release/inventory.mjs",
+    "consumer:properties": "pnpm --silent --filter @blobbus/demo-consumer... run build && node apps/demo-consumer/test/state-properties.mjs",
     "protocol:properties": "pnpm --silent --filter @blobbus/protocol run build && node packages/protocol/test/identity-properties.mjs",
     "protocol:vectors": "pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors",
     "test:restart:reader": "pnpm --silent --filter @blobbus/reader --filter @blobbus/demo-consumer run build && bash packages/db/test/postgres.sh ../../apps/reader/test/reader-restart.mjs",

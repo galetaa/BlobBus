@@ -24,7 +24,8 @@ export async function checkSignedIntent(db, familyId, payer) {
   assert.equal(await recoverTransactionAddress({ serializedTransaction: raw }), payer)
   const wire = parseTransaction(bytesToHex(row.network_bytes))
   const tx = parseTransaction(raw)
-  assert.equal(wire.data, tx.data)
+  const { sidecars, ...signedFields } = wire
+  assert.deepEqual(signedFields, tx)
   assert.equal(keccak256(row.batch_bytes), bytesToHex(row.batch_hash))
   const call = decodeFunctionData({ abi: publicationAbi, data: tx.data })
   if (row.transport === 'BLOB') {
@@ -35,8 +36,8 @@ export async function checkSignedIntent(db, familyId, payer) {
     const expected = bytesToHex(row.blob_versioned_hash)
     assert.deepEqual(tx.blobVersionedHashes, [expected])
     assert.deepEqual(wire.blobVersionedHashes, [expected])
-    assert.equal(wire.sidecars.length, 1)
-    const [{ blob, commitment, proof }] = wire.sidecars
+    assert.equal(sidecars.length, 1)
+    const [{ blob, commitment, proof }] = sidecars
     const bytes = hexToBytes(blob)
     verifyElectraBlob(bytes, hexToBytes(commitment), hexToBytes(proof), expected)
     assert.deepEqual(Buffer.from(unpackBlob(bytes)), row.batch_bytes)

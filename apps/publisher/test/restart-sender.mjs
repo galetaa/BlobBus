@@ -2,6 +2,7 @@
 // transaction, worker lifecycle, lease expiry and reconciliation are real.
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
+import { spawnSync } from 'node:child_process'
 import { restartWorker } from '../../../scripts/test/restart-worker.mjs'
 import { once } from 'node:events'
 import { writeFile, mkdtemp } from 'node:fs/promises'
@@ -295,12 +296,26 @@ export async function qualifySenderRestart(
     sends,
     leaseExpiryObserved: true,
   }
-  if (process.env.BB_SENDER_RESTART_EVIDENCE)
+  if (process.env.BB_SENDER_RESTART_EVIDENCE) {
+    const git = (...args) => {
+      const result = spawnSync('git', args, { encoding: 'utf8' })
+      return result.status === 0 ? result.stdout.trim() : null
+    }
+    const status = git('status', '--porcelain', '--untracked-files=no')
+    const provenance = {
+      commit: git('rev-parse', 'HEAD'),
+      trackedChanges: status === null ? null : status !== '',
+      observedAt: new Date().toISOString(),
+      node: process.version,
+      postgres: (await pool.query('SHOW server_version')).rows[0].server_version,
+      manifestDigest: store.manifest.digest,
+    }
     await writeFile(
       process.env.BB_SENDER_RESTART_EVIDENCE,
-      JSON.stringify(report, null, 2) + '\n',
+      JSON.stringify({ ...report, ...provenance }, null, 2) + '\n',
       { flag: 'wx' },
     )
+  }
   t.diagnostic(
     JSON.stringify({ readyMs, continuedMs, queueState: settled.state }),
   )

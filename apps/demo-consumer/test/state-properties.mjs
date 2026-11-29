@@ -1,5 +1,9 @@
 // REQ-TEST-003. Compare the actual file-backed consumer to six independent prefix counters.
 import assert from 'node:assert/strict'
+import {
+  campaignBudget,
+  campaignInteger,
+} from '../../../scripts/test/campaign-budget.mjs'
 import console from 'node:console'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -19,17 +23,12 @@ import { delivery, events, expected, open, root } from './support.mjs'
 const { values } = parseArgs({
   options: {
     start: { type: 'string', default: '0' },
-    episodes: { type: 'string', default: '400' },
+    episodes: { type: 'string' },
+    seconds: { type: 'string' },
     output: { type: 'string' },
   },
 })
-function integer(v, min, max) {
-  const n = Number(v)
-  assert(Number.isSafeInteger(n) && String(n) === v && n >= min && n <= max)
-  return n
-}
-const start = integer(values.start, 0, 999999),
-  episodes = integer(values.episodes, 1, 10000)
+const start = campaignInteger(values.start, 0, Number.MAX_SAFE_INTEGER)
 assert(values.output)
 const seeds = [
   'gpu-consumer-a',
@@ -243,7 +242,6 @@ const report = {
   tests: ['T-PROTO-012', 'T-PROTO-014', 'T-REL-008'],
   seeds,
   start,
-  episodes,
   stepsPerEpisode: 250,
   completedEpisodes: 0,
   checkedActions: 0,
@@ -260,7 +258,10 @@ const report = {
     }).trim(),
   ),
 }
-for (let episode = start; episode < start + episodes; episode++) {
+const budget = campaignBudget(values.episodes, values.seconds, 400)
+report.episodes = budget.requested
+for (let episode = start; budget.more(report.completedEpisodes); episode++) {
+  assert(Number.isSafeInteger(episode))
   const history = []
   try {
     await run(
@@ -286,6 +287,7 @@ for (let episode = start; episode < start + episodes; episode++) {
     break
   }
 }
+report.timing = budget.timing()
 report.traceSha256 = trace.digest('hex')
 writeFileSync(values.output, JSON.stringify(report, null, 2) + '\n', {
   flag: 'wx',

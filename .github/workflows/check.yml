@@ -39,6 +39,7 @@ jobs:
           pnpm wire:properties --suite codec --cases 128 --output "$RUNNER_TEMP/blobbus-properties/codec.json"
           pnpm wire:properties --suite api --cases 128 --output "$RUNNER_TEMP/blobbus-properties/api.json"
           pnpm consumer:properties --episodes 4 --output "$RUNNER_TEMP/blobbus-properties/consumer.json"
+          bash scripts/test/coverage.sh > "$RUNNER_TEMP/blobbus-properties/protocol-consumer.lcov"
       - name: Preserve property seeds and results
         if: success() || steps.properties.outcome == 'failure'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

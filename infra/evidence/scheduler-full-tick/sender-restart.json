@@ -1,0 +1,23 @@
+{
+  "test": "T-NFR-003",
+  "scope": "publisher sender",
+  "source": "controlled loopback EL/CL fixture, PostgreSQL runtime role",
+  "fault": "SIGKILL after raw bytes reached RPC, before reply",
+  "entry": "apps/publisher/dist/cli.js dispatch-worker",
+  "readyMs": 16054.744262999999,
+  "continuedMs": 16109.645826999998,
+  "limitMs": 60000,
+  "originalState": "SUBMITTING",
+  "recoveredState": "SUBMITTED",
+  "finalResolution": "FINAL_SUCCESS",
+  "queueState": "SETTLED",
+  "finalizedWei": "63000",
+  "reservedWei": "0",
+  "familyId": "3fa8c0ef-3971-4ec3-84db-4852a409e690",
+  "transactionHash": "0x6427363c07d29d2ad2ea701d7d3bf808717cfae9009dc26e5cf47d5e864771cc",
+  "eventId": "0xdd02642fe40a0284236baf1a6d918ebe0c7b934893279ea34629c352ad2cc6b8",
+  "accountNonce": "0",
+  "nextNonce": "1",
+  "sends": 1,
+  "leaseExpiryObserved": true
+}

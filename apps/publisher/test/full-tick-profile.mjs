@@ -32,6 +32,7 @@ import {
   provisionSender,
   renewSender,
 } from '../dist/sender-account.js'
+import { checkSignedIntent } from './tick-signed-intent.mjs'
 import { profileTick } from './tick-cpu-profile.mjs'
 import { schedulerQueryPlans } from './scheduler-query-plans.mjs'
 import { observeDiscovery } from './discovery-scans.mjs'
@@ -167,6 +168,8 @@ test('measure complete production dispatch decisions on a durably admitted queue
       ((smoke || diagnostic) && ['CALLDATA', 'BLOB'].includes(requiredTransport)),
     'a fixed transport requires a diagnostic profile and CALLDATA or BLOB',
   )
+  const signLast = process.env.BB_NFR_SIGN_LAST === '1'
+  assert(!signLast || smoke, 'signing the final sample requires smoke mode')
   const count = smoke ? 400 : 100000
   const smokeTicks = process.env.BB_NFR_SMOKE_TICKS
   assert(
@@ -256,6 +259,7 @@ test('measure complete production dispatch decisions on a durably admitted queue
   const lease = await claimSender(worker, account, randomUUID(), 60000)
   assert(lease)
   const loadBeforeTicks = loadavg()
+  let signedSample
   const samples = []
   const cpuPrefix = process.env.BB_NFR_CPU_PREFIX
   const network = {
@@ -379,7 +383,23 @@ test('measure complete production dispatch decisions on a durably admitted queue
         heapBytes: memory.heapUsed,
       })
       // Outside the timed interval, release only an unsigned PREPARED family.
-      await cancelPrepared(worker, ctx, lease, result.familyId)
+      if (signLast && i === ticks - 1) {
+        // Reopen from durable bytes. Exclude the SQL measurement reads between ticks.
+        const reopened = new DispatchStore(worker, ctx, manifest, config.digest)
+        const signStart = performance.now()
+        const signed = await dispatchTick(reopened, lease, {
+          ...network, sign: (hash) => payer.sign({ hash }),
+        })
+        const signTickMs = performance.now() - signStart
+        assert.deepEqual(signed, { state: 'SIGNED', familyId: result.familyId })
+        signedSample = {
+          ...await checkSignedIntent(metrics, result.familyId, payer.address),
+          signTickMs, prepareTickMs: elapsedMs, activeMs: elapsedMs + signTickMs,
+        }
+        assert.equal(signedSample.batchHash, bytesToHex(batch.batch_hash))
+      } else {
+        await cancelPrepared(worker, ctx, lease, result.familyId)
+      }
       if ((i + 1) % 100 === 0)
         process.stderr.write(`measured ${i + 1}/${ticks} ticks\n`)
     }
@@ -393,13 +413,14 @@ test('measure complete production dispatch decisions on a durably admitted queue
     "SELECT count(*) AS queued FROM publisher.queue_items WHERE context_id=$1 AND state='QUEUED'",
     [ctx],
   )
-  assert.equal(Number(final.queued), count)
+  assert.equal(Number(final.queued), count - (signedSample?.records ?? 0))
   const ordered = samples.map((s) => s.elapsedMs).sort((a, b) => a - b)
   const p95Ms = ordered[Math.ceil(ordered.length * 0.95) - 1]
   const report = {
     test: 'T-NFR-002',
     mode,
     requiredTransport: requiredTransport ?? null,
+    signedSample,
     referenceSize,
     settings,
     seedMs,

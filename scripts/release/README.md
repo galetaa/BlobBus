@@ -32,6 +32,23 @@ TMPDIR=/tmp bash packages/db/test/postgres.sh ../../apps/dashboard/test/browser.
 
 ## Проверка приватной Electra
 
+Чтобы провести публикацию прямо из проверенного архива, запустите `pnpm release:test:electra` из доверенной рабочей копии. Нужны закреплённая версия Kurtosis, Docker, Chromium, установленные инструменты рабочей копии и локальные зависимости в `infra/m0`. Команда устанавливает кандидат во временный каталог, проверяет файлы по манифесту и запускает отдельные Geth, Lighthouse и валидатор с тестовыми средствами. Registry развёртывается из поставленного Foundry-артефакта. Панель, publisher, reader, producer и consumer запускаются из установки. Прогон ждёт естественной финальности и сверяет применение события, ACK и расходы. Перед завершением он повторно проверяет файлы установки и воспроизводит публикацию по сохранённым ответам EL/CL.
+
+```sh
+pnpm --silent release:test:electra --bundle "$CANDIDATE" --sha256 "$CANDIDATE_SHA256" --offline
+```
+
+Флаг `--offline` относится к установке зависимостей pnpm. Kurtosis использует закреплённый ethereum-package и образы из конфигурации M0.
+
+В результате указано расположение закрытого каталога прогона. Подкаталог `profile` содержит переносимый профиль новой сети. Публичные результаты включают `installed-application.json`, `publication.json.gz`, `publication-replay.json`, `capabilities.json`, `registry-observation.json` и снимок квитанции браузера. Рабочие базы sender и файлы подключения остаются в закрытом каталоге. Для отдельного манифеста той же сборки укажите переносимый профиль и свободное имя выходного каталога. Команда проверяет исходный пин, сверяет все файлы за пределами конфигурации и проверяет новую поставку перед её записью.
+
+```sh
+pnpm --silent release:configure --bundle "$CANDIDATE" --sha256 "$CANDIDATE_SHA256" \
+  --config "$RUN/profile/profile.json" --output "$NEW_CANDIDATE"
+node apps/reader/test/replay-installed-publication.mjs "$RUN/profile" \
+  "$RUN/publication.json.gz" "$RUN/installed-application.json"
+```
+
 `bash infra/m0/run.sh --release` запускает одноразовую приватную сеть с тестовыми средствами, развёртывает Registry, проверяет его адрес, код и domain, выполняет calldata/blob round-trip и независимо получает blob через CL. Команда печатает путь к `release-profile.json`. В каталоге прогона находятся `capabilities.json`, `registry-observation.json` с исходной квитанцией EL и кодом, а также `deployment-artifact.json`. Публиковать можно только поименованные публичные артефакты. Рабочий каталог также используется для локального состояния sender.
 
 ```sh

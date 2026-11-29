@@ -11,11 +11,13 @@ import console from 'node:console'
 import { promisify } from 'node:util'
 import { parseExactJson } from '@blobbus/config'
 import { readBounded } from '@blobbus/config/files'
-import { root } from '../src/profile.ts'
+import { root as checkout } from '../src/profile.ts'
 
 const exec = promisify(execFile)
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 async function qualify() {
+  const installed = process.env.BB_TEST_INSTALLED_ROOT
+  const root = installed || checkout
   const file = resolve(process.env.BB_DEPLOYMENT_MANIFEST_FILE)
   const raw = readBounded(file, 131072)
   assert.equal(digest(raw), process.env.BB_DEPLOYMENT_MANIFEST_SHA256)
@@ -60,10 +62,9 @@ async function qualify() {
       try {
         output = (
           await exec(
-            'pnpm',
+            installed ? process.execPath : 'pnpm',
             [
-              '--silent',
-              'config:validate',
+              ...(installed ? [join(root, 'packages/ops/src/validate.ts')] : ['--silent', 'config:validate']),
               '--',
               '--profile',
               'local-full',
@@ -83,7 +84,7 @@ async function qualify() {
     const accepted = await probe()
     assert.equal(accepted.status, 0)
     assert.equal(accepted.state, 'PASSED')
-    if (process.argv[2] === '--release') {
+    if (process.argv[2] === '--release' || installed) {
       const directory = process.env.BB_DEVNET_DIR
       await writeFile(join(directory, 'release-application.json'), bytes, { flag: 'wx' })
       const release = { ...profile, application: { ...profile.application, manifest: 'release-application.json' } }
@@ -98,7 +99,7 @@ async function qualify() {
       try {
         const suite = spawn(
           process.execPath,
-          ['--test', join(root, 'packages/ops/test/dev.integration.mjs')],
+          ['--test', join(checkout, 'packages/ops/test/dev.integration.mjs')],
           {
             cwd: root,
             stdio: ['ignore', log.fd, log.fd],

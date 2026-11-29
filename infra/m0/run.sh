@@ -44,9 +44,14 @@ if [[ $# == 1 ]]; then
   export BB_DEVNET_DIR="$run_dir"
   BB_GENESIS_HASH=$(curl -fsS --max-time 8 -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"eth_getBlockByNumber","params":["0x0",false]}' "$M0_EL" | jq -er '.result.hash')
   export BB_GENESIS_HASH
-  pnpm --dir ../.. --filter @blobbus/contracts build >&2
-  pnpm --dir ../.. --filter @blobbus/chain... run build >&2
-  node ../../contracts/scripts/deploy.mts >"$run_dir/deployment.json"
+  artifact=../../contracts/out/BlobBusRegistry.sol/BlobBusRegistry.json
+  if [[ -n ${BB_TEST_INSTALLED_ROOT:-} ]]; then
+    artifact="$BB_TEST_INSTALLED_ROOT/contracts/out/BlobBusRegistry.sol/BlobBusRegistry.json"
+  else
+    pnpm --dir ../.. --filter @blobbus/contracts build >&2
+    pnpm --dir ../.. --filter @blobbus/chain... run build >&2
+  fi
+  node ../../contracts/scripts/deploy.mts "$artifact" >"$run_dir/deployment.json"
   node ../../contracts/scripts/verify.mts "$run_dir/deployment.json" "$run_dir/registry-observation.json" >&2
   export BB_DEPLOYMENT_MANIFEST_FILE="$run_dir/deployment.json"
   BB_DEPLOYMENT_MANIFEST_SHA256=$(sha256sum "$BB_DEPLOYMENT_MANIFEST_FILE" | cut -d ' ' -f 1)
@@ -58,11 +63,15 @@ if [[ $# == 1 ]]; then
   printf '%s' "$M0_EL" >"$BB_EL_URL_FILE"
   printf '%s' "$M0_CL" >"$BB_CL_URL_FILE"
   export BB_TEST_LOCAL_ELECTRA_RESULT="$run_dir/application.json"
-  if [[ $1 == --release ]]; then
+  if [[ $1 == --release || -n ${BB_TEST_INSTALLED_ROOT:-} ]]; then
     node qualify.mts >"$run_dir/capabilities.json"
-    cp ../../contracts/out/BlobBusRegistry.sol/BlobBusRegistry.json "$run_dir/deployment-artifact.json"
+    cp "$artifact" "$run_dir/deployment-artifact.json"
   fi
   node ../../packages/ops/test/qualify-deployment.mjs "$1" >"$run_dir/result.tmp"
+  if [[ -n ${BB_TEST_INSTALLED_ROOT:-} && $1 == --applications ]]; then
+    tx=$(jq -er '.publication.occurrence.transactionHash' "$run_dir/application.json")
+    python3 -B ../../scripts/release/capture-electra.py "$run_dir" "$tx" "$run_dir/publication.json.gz"
+  fi
   if [[ $1 == --release ]]; then
     echo "Release profile: $run_dir/release-profile.json"
   else

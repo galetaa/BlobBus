@@ -31,7 +31,7 @@ export async function provisionConsumer({
   )
   const { stdout } = await promisify(execFile)(
     process.execPath,
-    [join(root, 'apps/reader/dist/cli.js'), 'provision-subscription'],
+    [join(process.env.BB_TEST_INSTALLED_ROOT || root, 'apps/reader/dist/cli.js'), 'provision-subscription'],
     {
       env: {
         PATH: process.env.PATH,
@@ -77,6 +77,36 @@ export async function provisionConsumer({
     credentialFile,
     capacity: 1,
   }
+}
+
+export async function observeBeforeFinality(state, reader, eventId, txHash) {
+  const event = Buffer.from(eventId.slice(2), 'hex')
+  const position = () => reader.query(
+    `SELECT o.chain_state,o.eligible,o.number::text,c.last_number::text AS head,
+      (SELECT count(*)::int FROM reader.ack_receipts a JOIN reader.deliveries d ON d.id=a.delivery_id
+       WHERE d.event_id=o.event_id AND d.context_id=o.context_id) AS acknowledgements
+     FROM reader.event_occurrence_states o JOIN reader.scan_cursors c USING(context_id)
+     WHERE o.event_id=$1 AND o.tx_hash=decode($2,'hex')`, [event, txHash.slice(2)])
+  const before = (await position()).rows[0]
+  if (before?.chain_state !== 'INCLUDED') return null
+  const db = new DatabaseSync(join(state.directory, 'apps', 'consumer.sqlite'), { readOnly: true })
+  let local
+  try {
+    local = db.prepare(`SELECT (SELECT count(*) FROM inbox WHERE event_id=$id) AS inbox,
+      (SELECT count(*) FROM jobs WHERE last_event_id=$id) AS jobs,
+      (SELECT count(*) FROM local_cursors WHERE last_event_id=$id) AS cursors,
+      (SELECT count(*) FROM ack_outbox WHERE event_id=$id) AS ackIntents`).get({ $id: event })
+  } finally {
+    db.close()
+  }
+  const after = (await position()).rows[0]
+  if (after?.chain_state !== 'INCLUDED' || after.number !== before.number) return null
+  assert.equal(before.eligible || after.eligible, false)
+  assert.equal(before.acknowledgements + after.acknowledgements, 0)
+  assert.deepEqual({ ...local }, { inbox: 0, jobs: 0, cursors: 0, ackIntents: 0 })
+  return { observedAt: new Date().toISOString(), eventId, transactionHash: txHash, blockNumber: after.number,
+    headBefore: before.head, headAfter: after.head, chainState: after.chain_state, eligible: after.eligible,
+    local, remoteAckReceipts: after.acknowledgements }
 }
 
 export async function verifyConsumer(state, reader, sub, eventId, jobId) {

@@ -19,6 +19,8 @@
     "test:contracts": "pnpm --filter @blobbus/contracts run test:contracts",
     "test:inventory": "node --test scripts/release/inventory.test.mjs",
     "release:prepare": "python3 -B scripts/release/prepare.py",
+    "release:configure": "python3 -B scripts/release/configure.py",
+    "release:test:electra": "python3 -B scripts/release/installed_electra.py",
     "release:verify": "python3 -B scripts/release/verify.py",
     "release:inventory": "node scripts/release/inventory.mjs",
     "bench:fee-prefix-properties": "pnpm --silent --filter @blobbus/benchmark-runner run build && node apps/benchmark-runner/test/fee-prefix-properties.mjs",

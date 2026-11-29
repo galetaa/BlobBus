@@ -142,8 +142,9 @@ async function run() {
     .object({ data: z.object({ version: z.string() }) })
     .parse(await versionResponse.json())
   assert.equal(clVersion.data.version, qualification.consensusClient)
+  assert(process.argv.length === 2 || process.argv.length === 3)
   const artifactBytes = readFileSync(
-    new URL('../out/BlobBusRegistry.sol/BlobBusRegistry.json', import.meta.url),
+    process.argv[2] ?? new URL('../out/BlobBusRegistry.sol/BlobBusRegistry.json', import.meta.url),
   )
   const artifact = artifactSchema.parse(JSON.parse(artifactBytes.toString()))
   const contractRoot = fileURLToPath(new URL('../', import.meta.url))

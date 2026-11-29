@@ -13,6 +13,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import pg from 'pg'
 import { Buffer } from 'node:buffer'
 import {
+  observeBeforeFinality,
   provisionConsumer,
   verifyConsumer,
   verifyPaidSettlement,
@@ -22,7 +23,7 @@ import {
   recoverPrivateBlob,
 } from './retrieval-qualification.mjs'
 import { promisify } from 'node:util'
-import { root } from '../src/profile.ts'
+import { root as checkout } from '../src/profile.ts'
 import { storage } from '../src/storage.ts'
 
 const exec = promisify(execFile)
@@ -30,6 +31,8 @@ test(
   'local launcher boots the owner and preserves an authenticated SQLite draft across child restarts',
   { timeout: process.env.BB_TEST_LOCAL_CONSUMER === '1' ? 1500000 : 300000 },
   async (t) => {
+    const installed = process.env.BB_TEST_INSTALLED_ROOT
+    const root = installed || checkout
     const base = await mkdtemp(join(tmpdir(), 'bb-ui-'))
     process.env.BB_INFRA_STATE_DIR = base
     const state = storage('local-demo')
@@ -139,14 +142,17 @@ test(
       await rm(base, { recursive: true, force: true })
     })
     async function cli(action, extra = {}) {
-      return JSON.parse(
-        (
-          await exec('pnpm', ['--silent', action, ...args], {
-            ...options,
-            env: { ...env, ...extra },
-          })
-        ).stdout,
-      )
+      const entry = {
+        'infra:up': ['packages/ops/src/compose.ts', 'up'],
+        'db:migrate': ['packages/ops/src/migrate.ts'],
+        'owner:bootstrap': ['packages/ops/src/dev.ts', 'bootstrap-owner'],
+      }
+      const command = installed ? process.execPath : 'pnpm'
+      const prefix = installed ? entry[action] : ['--silent', action]
+      const { stdout } = await exec(command, [...prefix, ...args], {
+        ...options, env: { ...env, ...extra },
+      })
+      return JSON.parse(stdout)
     }
     assert.equal((await cli('infra:up')).state, 'PASSED')
     assert.equal((await cli('db:migrate')).state, 'PASSED')
@@ -234,7 +240,7 @@ test(
         lines.close()
       }
     }
-    let before = await start(false)
+    let before = await start(Boolean(installed))
     const page = await globalThis.fetch(origin)
     assert.equal(page.status, 200)
     assert.match(await page.text(), liveProfile ? /Electra/ : /fixture/)
@@ -643,6 +649,10 @@ test(
               const observed = await observePublication(occurrence)
               if (observed.chainState === 'INCLUDED')
                 publication.includedReaderEvidence = observed
+              if (installed && consume)
+                publication.beforeFinality = await observeBeforeFinality(
+                  state, readerDb, publication.eventId, occurrence.transactionHash,
+                )
               const paused = await moneyCheck.runtime('pause', 'both')
               assert.equal(paused.result.dispatchPaused, true)
               assert.equal(paused.result.intakePaused, true)

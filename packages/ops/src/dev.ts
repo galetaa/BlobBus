@@ -223,18 +223,24 @@ async function launch(loaded: Loaded) {
         env: { PATH: process.env.PATH, BB_CONSUMER_SQLITE: consumerDb },
         timeout: 30000,
       })
-      await services.worker('demo-consumer', consumer, ['worker'], {
+      const key = await serviceKey(runtime, 'consumer-receipt.key')
+      const receiptOrigin = await services.worker('demo-consumer', consumer, ['worker'], {
         ...common,
         BB_CONSUMER_SQLITE: consumerDb,
         BB_READER_ORIGIN: chain.readerOrigin,
         BB_SUBSCRIPTION_ID: config.consumer.subscriptionId,
         BB_CONSUMER_ID: config.consumer.consumerId,
+        BB_CONSUMER_RECEIPT_KEY_FILE: key,
         BB_CONSUMER_CAPACITY: String(config.consumer.capacity),
         BB_CONSUMER_API_KEY_FILE: resolve(
           directory,
           config.consumer.credentialFile,
         ),
       })
+      if (receiptOrigin) {
+        optional.BB_CONSUMER_RECEIPT_ORIGIN = receiptOrigin
+        optional.BB_CONSUMER_RECEIPT_KEY_FILE = key
+      }
     }
     await services.http('dashboard', dashboard, ['serve-ui'], {
       ...gateway,

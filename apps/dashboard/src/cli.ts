@@ -216,6 +216,10 @@ async function main() {
             auth.manifest.appId,
           )
         : undefined,
+      process.env.BB_CONSUMER_RECEIPT_ORIGIN ? {
+        origin: env('BB_CONSUMER_RECEIPT_ORIGIN'),
+        key: file('BB_CONSUMER_RECEIPT_KEY_FILE'),
+      } : undefined,
     )
     if (members) api.addHook('onClose', async () => members.remote.end())
     if (remote) api.addHook('onClose', async () => remote.db.end())

@@ -5,6 +5,7 @@ import {
   type PolicyAction,
 } from '@blobbus/config/policy-view'
 import { PolicyServiceFailure, type PublisherPolicyClient } from '@blobbus/sdk/publisher-policy'
+import { consumerReceipt } from '@blobbus/config/publication'
 import { dashboardNotifications } from './notifications.js'
 import {
   deliveryReplayRequest,
@@ -85,6 +86,7 @@ export function dashboardServer(
   cloud?: WorkspaceCloud,
   members?: CloudMembers,
   policy?: PublisherPolicyClient,
+  consumer?: { origin: string; key: string },
 ) {
   const profile = browserOrigin(origin, local)
   const api = Fastify({
@@ -638,6 +640,30 @@ export function dashboardServer(
     return {
       ...(await jobs.get(await authorize(r, 'jobs:read'), id(r))),
       requestId: r.id,
+    }
+  })
+  api.get(drafts + '/:id/consumer', async (r) => {
+    empty.parse(r.query)
+    const session = await authorize(r, 'jobs:read', auth.manifest.appId)
+    const actor = await auth.session(session)
+    if (!['owner', 'operator', 'viewer'].includes(actor.role) ||
+      !actor.scopes.includes('deliveries:read') || !actor.scopes.includes('events:read'))
+      throw new AuthError(403, 'SCOPE_DENIED')
+    const { draft } = await jobs.get(session, id(r))
+    if (!consumer) return { state: 'NOT_CONFIGURED' }
+    if (!draft.publishedEventId) return { state: 'WAITING' }
+    try {
+      const res = await fetch(consumer.origin + '/v1/receipts/' + draft.publishedEventId, {
+        headers: { authorization: 'Bearer ' + consumer.key }, redirect: 'error',
+        signal: AbortSignal.timeout(3000),
+      })
+      if (!res.ok) throw new Error('CONSUMER_READ_FAILED')
+      const receipt = consumerReceipt.parse(await res.json())
+      if (receipt.state === 'APPLIED' && receipt.eventId !== draft.publishedEventId)
+        throw new Error('CONSUMER_EVENT_MISMATCH')
+      return receipt
+    } catch {
+      throw new AuthError(503, 'CONSUMER_UNAVAILABLE')
     }
   })
   api.get('/bff/v1/jobs/commands/:id', async (r) => {

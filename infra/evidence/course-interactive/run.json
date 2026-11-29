@@ -1,0 +1,66 @@
+{
+  "environment": "private Electra, self-hosted PostgreSQL, Tailscale HTTPS",
+  "chainId": "4311928",
+  "genesisHash": "0xa46ffcb46022a25749e51270cf24bc105b8c0f9d4fc16ef88c1cd180d33eb8c3",
+  "registry": "0x41f2B6BAc1Cbf9BF107572088cD55E8b1c1aB57D",
+  "sourceHashes": {
+    "apps/dashboard/src/cli.ts": "d437533b9ab79f637816bf62c9f2b91dfcc664c938482c535b58549b57e98bc9",
+    "apps/dashboard/src/server.ts": "f4c8d0c1b558dba09d0739e6822c0a665d1d88d4702c72c84901b953b6e6cc8d",
+    "apps/dashboard/web/ui/jobs.tsx": "ea5912a94440ac74efbcf646c5453476b8f5f700a38f3fc48e9facf9b6fd44ff",
+    "apps/dashboard/web/ui/job-delivery.tsx": "4ed370feb3b7cedf758d52945550ec9bbbebb48ccb07eb92c6450bcb713a17ed",
+    "apps/demo-consumer/src/cli.ts": "7cab19eb5ccc112052c965e4f72f1a45f5a019042bd477a4d928ff6f1f4fba6d",
+    "apps/demo-consumer/src/database.ts": "227d08c7914648a89b30b430e6043cec1021260acfbcebd015205c8596e8b19f",
+    "apps/demo-consumer/src/receipts.ts": "bc3a3377cc8308aed60ca3f1264e93eb7980550d810150dc3ea25032e02e7df8",
+    "apps/demo-consumer/migrations/003_ack_receipt_index.sql": "3f1aac4371dc12d2b71a233bc2d5c50bceb23e023bdfd67ac2b83d1a4960b16f",
+    "packages/ops/src/local-processes.ts": "b9e6ca0add53c1b06e3ad761e2c86818ddae537f297a4eed8dd9987ca251cce0",
+    "packages/ops/src/dev.ts": "ecb280c38586b0ce0c33bb3e31d10de2b39c89bfde4654e982ca6e7da9188517",
+    "packages/config/src/worker-lifecycle.ts": "f6af7b6dc2bbce5f68428fbb8ffea06ace5a3d992200f2ca85fa202b47d3e01f",
+    "packages/config/src/publication.ts": "0c64a7dee38d28b7722247fd8c6b22420c6fece00c22407595394ab065222d4a"
+  },
+  "publication": {
+    "event": "0x9dc5f3cd7e19090cb7e0b83ddaa35107632b6e6be72c716bcb111c334a015da9",
+    "verification": "VALID",
+    "occurrence": {
+      "publicationId": "38381450-e07b-4bd8-91af-b3bd2eef7498",
+      "recordIndex": 0,
+      "transport": "BLOB",
+      "transactionHash": "0x4429a6d1264ac8a4d03035b3ada546723c7e21525c8abada1d2bf73a9acbdc44",
+      "blockHash": "0x42e7ca5b18157d1587efbba9c8f4ae9fa8640b57da6f4d08c8c5be12dbe037ed",
+      "blockNumber": "42",
+      "logIndex": 0,
+      "chainState": "FINALIZED",
+      "availability": "AVAILABLE",
+      "publisher": "0xbc344ce2c83367e8517e9fb9c615339b889606e8",
+      "observedAt": "2026-11-29T10:46:41.749Z",
+      "finalizedAt": "2026-11-29T10:55:17.054Z",
+      "finalityAnchor": {
+        "blockHash": "0x034506545f2addafa0218a39a1a980f07c2c5794dddc2b5f934a6df2f205e12b",
+        "blockNumber": "64",
+        "sourceId": "local-electra"
+      }
+    },
+    "receipt": {
+      "state": "APPLIED",
+      "eventId": "0x9dc5f3cd7e19090cb7e0b83ddaa35107632b6e6be72c716bcb111c334a015da9",
+      "commitId": "8dae42ad-3c6e-4b09-bfaa-484431a0a6c7",
+      "committedAt": "2026-11-29T10:55:17.270Z",
+      "sequence": "1",
+      "jobState": "CREATED",
+      "acknowledged": true
+    }
+  },
+  "workspace": {
+    "browserSessions": 2,
+    "physicalDevices": 1,
+    "staleWriteStatus": 409,
+    "inputPreserved": true
+  },
+  "benchmark": {
+    "runId": "99e99c0a-a6e4-4193-84a3-4b8f34e433a3",
+    "zeroBudgetBlocked": true,
+    "status": "COMPLETED",
+    "scenario": "W1-01",
+    "seed": "1",
+    "finishedAt": "2026-11-29T10:50:47.415Z"
+  }
+}

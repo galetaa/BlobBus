@@ -1,4 +1,5 @@
 import { workerLifecycle } from '@blobbus/config/worker-lifecycle'
+import { serveReceipts } from './receipts.js'
 import { z } from 'zod'
 import { setTimeout as delay } from 'node:timers/promises'
 import { readApplication, readBounded } from '@blobbus/config/files'
@@ -46,7 +47,10 @@ async function main() {
   const db = openConsumer(path),
     abort = new AbortController(),
     lifecycle = workerLifecycle(() => abort.abort())
+  let receipts: Awaited<ReturnType<typeof serveReceipts>> | undefined
   try {
+    if (action === 'worker' && process.env.BB_CONSUMER_RECEIPT_KEY_FILE)
+      receipts = await serveReceipts(path, sub, manifest.appId, secret('BB_CONSUMER_RECEIPT_KEY_FILE'))
     const store = new ConsumerStore(db, sub, manifest)
     const runner = new ConsumerRunner({
       subscriptionId: sub,
@@ -62,7 +66,7 @@ async function main() {
     do {
       try {
         const out = await runner.tick(action === 'worker' ? 1000 : 0)
-        lifecycle.ready()
+        lifecycle.ready(receipts?.port)
         if (out.received || out.recovered.acknowledged || action === 'tick')
           console.log(JSON.stringify(out))
       } catch (error) {
@@ -77,6 +81,7 @@ async function main() {
       }
     } while (action === 'worker' && !abort.signal.aborted)
   } finally {
+    await receipts?.close()
     lifecycle.close()
     db.close()
   }

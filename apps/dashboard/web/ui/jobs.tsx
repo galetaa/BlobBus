@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { JobDelivery } from './job-delivery'
 import { useRouter } from 'next/router'
 import { useState } from 'react'
 import { z } from 'zod'
@@ -60,6 +61,7 @@ export function JobList({ s, c }: Props) {
   return (
     <>
       <Heading title="Задания">
+        <Link href="/overview">Как проверить доставку?</Link>
         {mayWrite(s) && (
           <Link className="primary" href="/jobs/new">
             Создать черновик
@@ -412,6 +414,9 @@ export function JobDetail({
       <Heading title={d.title}>
         <State published={published} />
       </Heading>
+      {published && d.publishedEventId && s.scopes.includes('events:read') && (
+        <JobDelivery draftId={id} eventId={d.publishedEventId} showConsumer={s.scopes.includes('deliveries:read')} publication={r.data.publicationStatus} onRefresh={r.refreshMetadata}/>
+      )}
       <section className="panel form">
         <div className="paneltitle">
           <h2>Карточка задания</h2>
@@ -448,7 +453,14 @@ export function JobDetail({
         {published && (
           <div className="publication">
             <h3>Публикация зафиксирована локально</h3>
-            <p>Outbox · {r.data.publicationStatus?.outboxState}</p>
+            <p>{r.data.publicationStatus && {
+              PENDING_SIGNATURE: 'Производитель готовит подпись.',
+              READY_TO_SEND: 'Событие подписано и ожидает отправки.',
+              ADMITTED: 'Publisher принял подписанное событие.',
+              CONFIRMED: 'Производитель подтвердил отправку.',
+              ATTENTION_REQUIRED: 'Отправка требует проверки оператора.',
+            }[r.data.publicationStatus.outboxState]}</p>
+            <small>Outbox · {r.data.publicationStatus?.outboxState}</small>
             {admission && (
               <section>
                 <h4>Квитанция приёма publisher</h4>
@@ -469,9 +481,7 @@ export function JobDetail({
             )}
             <Copy value={d.publishedEventId ?? ''} />
             {s.scopes.includes('events:read') && d.publishedEventId && (
-              <Link href={'/events/' + d.publishedEventId}>
-                Открыть событие в reader
-              </Link>
+              <Link href={'/events/' + d.publishedEventId}>Открыть событие в reader</Link>
             )}
             <button onClick={r.refresh}>Проверить состояние</button>
           </div>

@@ -23,3 +23,17 @@ export const publicationStatus = z.strictObject({
   ]),
   admission: admissionSummary.strict().optional(),
 })
+
+export const consumerReceipt = z.discriminatedUnion('state', [
+  z.strictObject({ state: z.literal('NOT_CONFIGURED') }),
+  z.strictObject({ state: z.literal('WAITING') }),
+  z.strictObject({
+    state: z.literal('APPLIED'),
+    eventId: z.string().regex(/^0x[0-9a-f]{64}$/),
+    commitId: z.uuid(),
+    committedAt: z.iso.datetime(),
+    sequence: z.string().regex(/^[1-9][0-9]*$/),
+    jobState: z.enum(['CREATED', 'STARTED', 'COMPLETED', 'FAILED']),
+    acknowledged: z.boolean(),
+  }),
+])

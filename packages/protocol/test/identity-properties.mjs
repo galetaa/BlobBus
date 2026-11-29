@@ -1,5 +1,6 @@
 // Offline REQ-TEST-003 campaign. Each case is addressable independently of run length.
 import assert from 'node:assert/strict'
+import console from 'node:console'
 import { Buffer } from 'node:buffer'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -20,7 +21,6 @@ import { privateKeyToAccount } from 'viem/accounts'
 import fixture from '../../../fixtures/bb1/appendix-c.json' with { type: 'json' }
 import {
   decodeCanonicalBatch,
-  domain,
   encodeBatch,
   packBlob,
   reencodeDecodedBatch,
@@ -60,7 +60,6 @@ const boundaries = [
 ]
 const sizes = [0, 1, 30, 31, 32, 33, 63, 64, 65, 255, 1024, 8191, 8192]
 const context = decodeCanonicalBatch(hexToBytes(fixture.batchBytes))
-const signing = domain(String(context.chainId), context.registry)
 const testAccounts = [1, 2, 3].map((i) =>
   privateKeyToAccount(numberToHex(i, { size: 32 })),
 )

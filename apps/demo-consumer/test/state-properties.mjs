@@ -1,5 +1,6 @@
 // REQ-TEST-003. Compare the actual file-backed consumer to six independent prefix counters.
 import assert from 'node:assert/strict'
+import console from 'node:console'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -142,7 +143,13 @@ async function run(episode, actions, visit, finish) {
         queries = statements(store)
       } else {
         const source = templates[(seq - 1) * 6 + lane]
-        const item = structuredClone(source)
+        const item = {
+          ...source,
+          eligibility: {
+            ...source.eligibility,
+            occurrence: { ...source.eligibility.occurrence },
+          },
+        }
         const bytes = entropy(episode, step)
         const id = String(step + 1).padStart(12, '0')
         item.deliveryId = '80000000-0000-4000-8000-' + id

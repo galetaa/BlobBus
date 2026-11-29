@@ -16,8 +16,8 @@
   },
   "C3": {
     "status": "NOT_RUN",
-    "open": "Требуется свести свидетельства, код и исследование на одном зафиксированном выпуске.",
-    "sources": ["infra/evidence/benchmark-heldout/REPORT.md", "coursework/report/evidence.json"]
+    "open": "Архив кандидата 78ee25a и его Electra evidence сверены. Требуется связать с ним исследование, реальные cloud-сценарии и результаты независимого воспроизведения.",
+    "sources": ["infra/evidence/release-electra-78ee25a/qualification.json", "infra/evidence/benchmark-heldout/REPORT.md", "coursework/report/evidence.json"]
   },
   "C4": {
     "status": "NOT_RUN",

@@ -1,0 +1,41 @@
+{
+  "commit": "78ee25a045712d1d5334f5e93a2c5436db013a1f",
+  "manifestSha256": "9d2de3f1ec05543f18e879b9bd087aaa5e54c790fe8357ef0da7d1f00afa55b5",
+  "frozenInstall": [
+    ".",
+    "infra/m0"
+  ],
+  "commands": {
+    "pnpm build": {
+      "exit": 0
+    },
+    "pnpm protocol:vectors": {
+      "exit": 0,
+      "passed": [
+        "Appendix C EIP-712 digests, lane and producer recovery",
+        "Appendix C exact record, ABI bytes and 31-byte frame",
+        "ABI structural failures reject the entire batch; bounded semantic errors survive decode",
+        "Physical byte cap is independent of record count and payload size",
+        "BB-1 outbound bytes require a verified record in the same context",
+        "Decoder bounds the array and each dynamic offset/length at every high-byte position"
+      ]
+    },
+    "pnpm test:contracts": {
+      "exit": 0,
+      "passed": [
+        "testAppendixCABI",
+        "testAppendixCEventCheckpointAndLane",
+        "testBlobLogAndCardinality",
+        "testCheckpointReplayAndValidation",
+        "testFuzzCalldataHash",
+        "testHeaderValidationOrder"
+      ]
+    },
+    "release migration trial": {
+      "exit": 0,
+      "passed": [
+        "record applied SQL checksums on fresh stores, verify runtime access and repeat each migration"
+      ]
+    }
+  }
+}

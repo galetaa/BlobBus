@@ -1,0 +1,84 @@
+{
+  "scope": "live private application E2E; typed projection of public run observations",
+  "qualificationCheckout": "86cca74d0ba2a4edd233893ca71e7eab16cd7bcb",
+  "candidateCommit": "78ee25a045712d1d5334f5e93a2c5436db013a1f",
+  "identicalGitPaths": [
+    "apps",
+    "packages",
+    "contracts",
+    "fixtures",
+    "pnpm-lock.yaml",
+    ".node-version"
+  ],
+  "sourceReportSha256": "1be145dee4f6589fc346bebe7fa94679d6d81899d6e97de881c5303573bb010f",
+  "chainId": "4311928",
+  "genesisHash": "0x0291c1799b5300403092fecb9e1f3a1b108983aa1c0d9fb67580d41da6f0d2ed",
+  "registry": "0xa15f513611efd84e85532042450fc65782d0bb56",
+  "deploymentTx": "0x603a10dfd7a9aec1a1b4bafa87756785e3f1f98a34dfd563d83c0c435a1885e9",
+  "eventId": "0x66416c11d264ad5760bd00cb30595936a612ca776acf08505c8bdce8eacb559e",
+  "outboxState": "ADMITTED",
+  "admission": {
+    "state": "QUEUED",
+    "accepted_at": "2026-11-29T00:28:38.872Z",
+    "deadline_at": "2026-11-29T00:29:38.872Z",
+    "policy_version": 1,
+    "signature_bytes": 65,
+    "crypto_result": "VALID"
+  },
+  "occurrence": {
+    "publicationId": "a9b9ca53-c844-4f3f-a907-4576d5d65395",
+    "recordIndex": 0,
+    "transport": "BLOB",
+    "transactionHash": "0x1bd133c17539c2443c6f947a7945298d72e9274b888fb780accbad9e33cfd15a",
+    "blockHash": "0x491ace5d0d52461bcdc57f33e5c8bcf6998c5b9b59d4cb2ff7212b3c94e06339",
+    "blockNumber": "11",
+    "logIndex": 0,
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "publisher": "0x3c4b708e9ae14a302625139776bd382e326ddd15",
+    "observedAt": "2026-11-29T00:28:55.870Z",
+    "finalizedAt": "2026-11-29T00:40:37.220Z",
+    "finalityAnchor": {
+      "blockHash": "0xd18e248a3d4cc0655d46d9630336f79b8fcfd1a8fcbda078e6473a2d7ece15e8",
+      "blockNumber": "64",
+      "sourceId": "local-electra"
+    }
+  },
+  "consumer": {
+    "eventId": "0x66416c11d264ad5760bd00cb30595936a612ca776acf08505c8bdce8eacb559e",
+    "localCommitId": "88e6bbb2-c408-4243-a233-44b4445cf9b1",
+    "localCursor": "1",
+    "jobState": "CREATED",
+    "ackState": "ACKNOWLEDGED",
+    "remoteCursor": "1"
+  },
+  "settlement": {
+    "eventId": "0x66416c11d264ad5760bd00cb30595936a612ca776acf08505c8bdce8eacb559e",
+    "transactionHash": "0x1bd133c17539c2443c6f947a7945298d72e9274b888fb780accbad9e33cfd15a",
+    "familyId": "d2e8cd78-de75-48d9-89a4-425a7b645b44",
+    "signedFeeCap": "4000000000",
+    "signedTip": "600000000",
+    "signedBlobFeeCap": "700000000",
+    "state": "SETTLED",
+    "resolution": "FINAL_SUCCESS",
+    "budgetWei": "9007199254740993",
+    "reservedWei": "0",
+    "executionWei": "21728826926946",
+    "blobWei": "131072",
+    "finalizedWei": "21728827058018"
+  },
+  "schedulerFlush": {
+    "operationId": "d2e8cd78-de75-48d9-89a4-425a7b645b44",
+    "result": {
+      "state": "PREPARED",
+      "familyId": "d2e8cd78-de75-48d9-89a4-425a7b645b44"
+    },
+    "recoveredAfterPublisherRestart": true
+  },
+  "readerReadyHttp": 200,
+  "contextIdsPreserved": true,
+  "draftPreserved": true,
+  "ownerSessionPreserved": true,
+  "changedRuntimeRejected": "CHAIN_VERIFICATION_FAILED",
+  "applicationTestExit": 0
+}

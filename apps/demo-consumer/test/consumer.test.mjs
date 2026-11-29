@@ -67,6 +67,68 @@ test('SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survi
     0,
   )
 })
+test('T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery', async (t) => {
+  const { consumeOnce } = await import('@blobbus/sdk')
+  const path = database(t)
+  let store = open(path)
+  t.after(() => store.db.close())
+  const [first, next] = await Promise.all([events[0], events[6]].map(delivery))
+  let item = first
+  const acks = []
+  const nacks = []
+  const reader = {
+    subscriptionId: first.subscriptionId,
+    poll: async () => [item],
+    acknowledge: async (intent) => {
+      assert.equal(store.db.isTransaction, false)
+      acks.push([intent.eventId, intent.localCommitId])
+    },
+    nack: async (ref, reason) => nacks.push([ref.deliveryId, reason]),
+  }
+  const tick = () => consumeOnce(store, reader, randomUUID(), 1)
+  assert.equal((await tick()).applied, 1)
+  const snapshot = () =>
+    ['inbox', 'jobs', 'local_cursors', 'ack_outbox'].map((table) =>
+      store.db.prepare('SELECT * FROM ' + table + ' ORDER BY rowid').all(),
+    )
+  const previous = snapshot()
+  store.db.exec('CREATE TABLE capacity_probe (padding BLOB)')
+  // Grow this disposable database only after the business effect, cursor and
+  // ACK intent have been written, before the surrounding transaction commits.
+  const pages = store.db.prepare('PRAGMA page_count').get().page_count
+  store.db.exec('PRAGMA max_page_count=' + pages)
+  assert.equal(
+    store.db.prepare('PRAGMA max_page_count').get().max_page_count,
+    pages,
+  )
+  store.db.exec(`
+    CREATE TEMP TRIGGER exhaust_capacity AFTER INSERT ON ack_outbox BEGIN
+      INSERT INTO capacity_probe VALUES(zeroblob(1048576));
+    END`)
+  item = next
+  await assert.rejects(store.apply(item), { errcode: 13 })
+  assert.equal((await tick()).rejected, 1)
+  assert.deepEqual(nacks, [[next.deliveryId, 'LOCAL_STORAGE_ERROR']])
+  assert.deepEqual(acks.map(([id]) => id), [first.eventId])
+  assert.deepEqual(snapshot(), previous)
+  store.db.close()
+  store = open(path)
+  assert.deepEqual(snapshot(), previous)
+  assert.equal((await tick()).applied, 1)
+  item = { ...next, leaseToken: randomBytes(32).toString('base64url') }
+  assert.equal((await tick()).duplicates, 1)
+  assert.deepEqual(acks.map(([id]) => id), [
+    first.eventId,
+    next.eventId,
+    next.eventId,
+  ])
+  assert.equal(acks[1][1], acks[2][1])
+  assert.equal(store.db.prepare('SELECT count(*) n FROM inbox').get().n, 2)
+  assert.equal(
+    store.db.prepare('SELECT last_sequence FROM local_cursors').get().last_sequence,
+    '2',
+  )
+})
 test('Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs', async (t) => {
   assert.equal(
     sha256Hex(readFileSync(new URL('events.json', root))),

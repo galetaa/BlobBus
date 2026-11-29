@@ -70,6 +70,34 @@ async function setup(t, index, policy = {}) {
   return { pool, ctx, store, signed, owner, raw }
 }
 
+async function grantTestPublisher(owner) {
+  const { randomUUID, randomBytes, createHash } = await import('node:crypto')
+  const user = randomUUID(),
+    key = randomUUID(),
+    secret = randomBytes(32)
+  await owner.query(
+    "INSERT INTO control.users(id,login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES($1::uuid,$1::uuid::text,$1::uuid::text,'test','disabled-test-login','{}','owner','ACTIVE')",
+    [user],
+  )
+  await owner.query(
+    "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$3,'test','local-demo')",
+    [key, createHash('sha256').update(secret).digest(), user],
+  )
+  const grant = [
+    key,
+    Buffer.from(fixture.appId.slice(2), 'hex'),
+    Buffer.from(fixture.producer.slice(2), 'hex'),
+    fixture.producerEpoch,
+    fixture.serviceClass,
+  ]
+  await owner.query(
+    "INSERT INTO control.principal_grants VALUES($1,$2,'events:publish',$3,$4,$5)",
+    grant,
+  )
+  const bearer = formatApiKey(key, secret)
+  return { key, grant, bearer }
+}
+
 test('Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit', async (t) => {
   const { store, ctx, pool, signed, owner } = await setup(t, 20, {
     globalRate: 1,
@@ -204,6 +232,69 @@ test('Matching delayed predecessor unlocks replay; byte tokens and slot quotas a
   )
 })
 
+test('T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once', async (t) => {
+  const { publisherServer } = await import('../dist/server.js')
+  const { ApiKeyAuth } = await import('../dist/auth.js')
+  const { mkdtempSync, rmSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const { store, owner, ctx, signed } = await setup(t, 96)
+  await migrateStore(owner, 'control')
+  const { bearer } = await grantTestPublisher(owner)
+  const socketDir = mkdtempSync(join(tmpdir(), 'bb-absent-pg-'))
+  const unavailable = new pg.Pool({ user: 'bb_test_publisher', host: socketDir })
+  const auth = new pg.Pool({ user: 'bb_test_intake_auth' })
+  const offline = publisherServer(
+    new AdmissionStore(unavailable, ctx, store.manifest, store.config),
+    new ApiKeyAuth(auth),
+    100,
+  )
+  const restored = publisherServer(store, new ApiKeyAuth(auth), 100)
+  t.after(async () => {
+    await Promise.all([offline.close(), restored.close()])
+    await Promise.all([unavailable.end(), auth.end()])
+    rmSync(socketDir, { recursive: true, force: true })
+  })
+  const e = await signed()
+  const request = {
+    method: 'POST',
+    url: '/v1/events',
+    payload: JSON.stringify(e),
+    headers: {
+      authorization: 'Bearer ' + bearer,
+      'content-type': 'application/json',
+      'idempotency-key': e.expectedEventId,
+    },
+  }
+  const failed = await offline.inject(request)
+  assert.equal(failed.statusCode, 503)
+  assert.deepEqual(failed.json().error, {
+    code: 'DEPENDENCY_UNAVAILABLE',
+    message: 'DEPENDENCY_UNAVAILABLE',
+    retryable: true,
+    requestId: failed.headers['x-request-id'],
+    details: {},
+  })
+  const counts = async () =>
+    (
+      await owner.query(
+        `SELECT global_count, (SELECT count(*)::int FROM publisher.queue_items WHERE context_id=$1) receipts
+         FROM publisher.admission_counters WHERE context_id=$1`,
+        [ctx],
+      )
+    ).rows[0]
+  assert.deepEqual(await counts(), { global_count: 0, receipts: 0 })
+  const accepted = await restored.inject(request)
+  assert.equal(accepted.statusCode, 202)
+  assert.equal(accepted.json().eventId, e.expectedEventId)
+  const duplicate = await restored.inject(request)
+  assert.equal(duplicate.statusCode, 200)
+  assert.equal(duplicate.json().result, 'DUPLICATE')
+  assert.equal(duplicate.json().acceptedAt, accepted.json().acceptedAt)
+  assert.equal(duplicate.json().deadlineAt, accepted.json().deadlineAt)
+  assert.deepEqual(await counts(), { global_count: 1, receipts: 1 })
+})
+
 test('Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation', async (t) => {
   const { publisherServer } = await import('../dist/server.js')
   const { ApiKeyAuth } = await import('../dist/auth.js')
@@ -215,7 +306,7 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
     ProducerCheckpoints,
     dispatchNext,
   } = await import('../../demo-producer/dist/index.js')
-  const { randomUUID, randomBytes, createHash } = await import('node:crypto')
+  const { randomUUID } = await import('node:crypto')
   const { tmpdir } = await import('node:os'),
     { join } = await import('node:path'),
     { mkdtempSync, rmSync } = await import('node:fs')
@@ -229,29 +320,7 @@ test('Real HTTP, durable admission, lost 202, identical redelivery, prefix order
     await app.close()
     await authPool.end()
   })
-  const user = randomUUID(),
-    key = randomUUID(),
-    secret = randomBytes(32)
-  await owner.query(
-    "INSERT INTO control.users(id,login,normalized_login,display_name,password_hash,password_parameters,role,status) VALUES($1::uuid,$1::uuid::text,$1::uuid::text,'test','disabled-test-login','{}','owner','ACTIVE')",
-    [user],
-  )
-  await owner.query(
-    "INSERT INTO control.api_keys(key_id,secret_digest,owner_id,label,profile) VALUES($1,$2,$3,'test','local-demo')",
-    [key, createHash('sha256').update(secret).digest(), user],
-  )
-  const grant = [
-    key,
-    Buffer.from(fixture.appId.slice(2), 'hex'),
-    Buffer.from(fixture.producer.slice(2), 'hex'),
-    fixture.producerEpoch,
-    fixture.serviceClass,
-  ]
-  await owner.query(
-    "INSERT INTO control.principal_grants VALUES($1,$2,'events:publish',$3,$4,$5)",
-    grant,
-  )
-  const bearer = formatApiKey(key, secret)
+  const { key, grant, bearer } = await grantTestPublisher(owner)
   const directory = mkdtempSync(join(tmpdir(), 'bb-http-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const path = join(directory, 'db')

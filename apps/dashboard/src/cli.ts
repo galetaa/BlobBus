@@ -13,6 +13,7 @@ import { parseExactJson } from '@blobbus/config'
 import { JobDraftClient } from '@blobbus/sdk/job-drafts'
 import { DashboardAuth } from './auth.js'
 import { Passwords } from './password.js'
+import { readSetupKey } from './initial-setup.js'
 import { gatewayTransport, dashboardServer } from './server.js'
 
 const env = (name: string) => z.string().min(1).parse(process.env[name])
@@ -41,6 +42,10 @@ async function main() {
       ),
     )
     const action = process.argv[2]
+    if (action === 'setup-status') {
+      console.log(JSON.stringify({ setupRequired: !(await auth.hasOwner()) }))
+      return
+    }
     if (action === 'bootstrap-owner') {
       const profile = parseExactJson(
         readBounded(env('BB_OWNER_PROFILE_FILE'), 32768),
@@ -220,6 +225,7 @@ async function main() {
         origin: env('BB_CONSUMER_RECEIPT_ORIGIN'),
         key: file('BB_CONSUMER_RECEIPT_KEY_FILE'),
       } : undefined,
+      await readSetupKey(process.env.BB_SETUP_KEY_FILE),
     )
     if (members) api.addHook('onClose', async () => members.remote.end())
     if (remote) api.addHook('onClose', async () => remote.db.end())

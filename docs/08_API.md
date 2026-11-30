@@ -517,3 +517,14 @@ Breaking changes envelope, hash/formula или semantic meaning требуют �
 Research UI ограничен seed 1, pseudorandom/medium, разрешёнными сценариями, 10 000 предложений и 30 000 операций «предложение × политика», 512 MiB heap, 256 MiB output, 600 секундами плюс 30 секундами на завершение. Полная матрица training/held-out выполняется отдельными CLI-командами. Ошибки лимитов, несовместимые сочетания, stale preview, busy run и недоступность storage различаются кодами. Это ограничение интерактивного сервиса не отменяет полного исследовательского объёма.
 
 Сетевой исполнитель использует реальный production publisher B7 и независимый reader. `applied: null` прямо обозначает отсутствие наблюдения consumer. Полный расход относится к выделенному payer в окне; дополнительный трафик этого payer исключает утверждение о точной стоимости выбранного workload. Настройка, команды подготовки и границы измерения приведены в [NETWORK_BENCHMARKS.md](../apps/dashboard/NETWORK_BENCHMARKS.md), research CLI — в [README runner](../apps/benchmark-runner/README.md).
+
+## 8.13. Первоначальная настройка администратора
+
+| Endpoint | Контракт |
+|---|---|
+| `GET /bff/v1/auth/setup` | Публичный no-store статус `REQUIRED`, `COMPLETE` или `DISABLED` и `canEnablePublishing`. Не возвращает код, имена существующих пользователей или конфигурационные секреты. |
+| `POST /bff/v1/auth/setup` | Только до первого owner, точный Origin и 256-bit setup code. Строгий DTO `{setupCode, login, displayName, password, allowPublishing}`; 201 `{created:true, login, requestId}`. Роль, app/scopes и lanes задаёт сервер. |
+
+Неверный код даёт 403 `SETUP_CODE_INVALID`; существующий владелец — 409 `OWNER_EXISTS`; отключённый web bootstrap — 503 `SETUP_DISABLED`; превышение лимита — 429 `LOGIN_RATE_LIMITED`. Неверный DTO и лишние поля отклоняются. До password hashing применяются постоянные rate limits и constant-time code comparison. Отдельной HTTP-команды восстановления владельца нет. CLI и HTTP bootstrap используют одну DB lock и append-only `BOOTSTRAP_OWNER` audit. После 201 интерфейс вызывает обычный `/auth/login`; создание owner не выдаёт браузеру особую сессию и не обходит cookie/CSRF правила. При неизвестном исходе клиент предлагает обычный вход, сохраняя введённый логин, без автоматического повторного создания.
+
+`BB_SETUP_KEY_FILE` — закрытый серверный файл кода; локальный launcher создаёт его атомарно. `make setup-code` раскрывает код только явному локальному оператору и только пока owner отсутствует. Лог обычного запуска и публичный статус кода не содержат.

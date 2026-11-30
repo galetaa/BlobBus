@@ -43,6 +43,7 @@ import {
 import { OwnerUsers } from './users.js'
 import { DashboardAuth } from './auth.js'
 import { AuthError, password, newPassword } from './password.js'
+import { InitialSetup } from './initial-setup.js'
 
 import { browserOrigin } from '@blobbus/config/gateway'
 export { browserOrigin, gatewayTransport } from '@blobbus/config/gateway'
@@ -90,6 +91,7 @@ export function dashboardServer(
   members?: CloudMembers,
   policy?: PublisherPolicyClient,
   consumer?: { origin: string; key: string },
+  setupKey?: Buffer,
 ) {
   const profile = browserOrigin(origin, local)
   const api = Fastify({
@@ -215,6 +217,17 @@ export function dashboardServer(
   networkBenchmarkRoutes(api, auth, token)
   researchBenchmarkRoutes(api, auth, token)
   const authPath = '/bff/v1/auth'
+  const setup = new InitialSetup(auth, setupKey)
+  api.get(authPath + '/setup', async (r) => {
+    empty.parse(r.query)
+    return { ...(await setup.status()), requestId: r.id }
+  })
+  api.post(authPath + '/setup', async (r, reply) => {
+    empty.parse(r.query)
+    return reply.code(201).send({
+      ...(await setup.create(r.body, r.ip)), requestId: r.id,
+    })
+  })
   api.post(authPath + '/login', async (r, reply) => {
     empty.parse(r.query)
     const f = login.parse(r.body),

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:unit": "node --test test/api-diagnostics.test.mjs test/method-metrics.test.mjs test/network-review-guards.test.mjs test/benchmark-network.test.mjs test/command-storage.test.mjs test/web-assets.test.mjs",
+    "test:unit": "node --test test/api-diagnostics.test.mjs test/method-metrics.test.mjs test/network-review-guards.test.mjs test/benchmark-network.test.mjs test/command-storage.test.mjs test/web-assets.test.mjs test/initial-setup-key.test.mjs",
     "build": "tsc -b && next build web --webpack",
     "typecheck": "tsc -b && tsc --noEmit -p web",
     "bff": "node dist/cli.js",
@@ -15,22 +15,25 @@
     "test:policy": "pnpm run build && pnpm --filter @blobbus/demo-producer --filter @blobbus/publisher run build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/policy-browser.mjs",
     "test:event-content": "pnpm run build && pnpm --filter @blobbus/reader --filter @blobbus/demo-producer --filter @blobbus/demo-consumer run build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/event-content.mjs",
     "test:e2e": "pnpm run test:jobs-browser && pnpm --filter @blobbus/reader --filter @blobbus/publisher --filter @blobbus/demo-consumer run build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/policy-browser.mjs && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/event-content.mjs && BB_TEST_CLOUD_BROWSER=1 BB_TEST_CLOUD_TLS=1 bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs",
-    "test:cloud": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs"
+    "test:cloud": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs",
+    "test:setup": "tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/initial-setup.mjs",
+    "test:setup-browser": "pnpm run build && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/initial-setup-browser.mjs && BB_TEST_SETUP_LOST_RESPONSE=1 bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/initial-setup-browser.mjs"
   },
   "dependencies": {
     "@blobbus/chain": "workspace:*",
     "@blobbus/config": "workspace:*",
     "@blobbus/db": "workspace:*",
+    "@blobbus/observability": "workspace:*",
     "@blobbus/sdk": "workspace:*",
+    "@fontsource/inter": "5.3.0",
+    "@noble/hashes": "1.8.0",
     "argon2": "0.45.2",
     "fastify": "5.6.2",
-    "pg": "8.16.3",
-    "zod": "4.1.13",
     "next": "16.4.6",
+    "pg": "8.16.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@fontsource/inter": "5.3.0",
-    "@blobbus/observability": "workspace:*"
+    "zod": "4.1.13"
   },
   "devDependencies": {
     "@types/pg": "8.15.6",

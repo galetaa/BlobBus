@@ -48,3 +48,4 @@ test('rejects traversal and symlinks escaping the production static directory', 
     '/_next/static/../secret.js', '/_next/static/%2e%2e/secret.js', '/_next/static/%2e%2e%2fsecret.js', '/_next/static/secret-link.js',
   ]) assert.equal(await webAsset(root, path), undefined, path)
 })
+import { Buffer } from 'node:buffer'

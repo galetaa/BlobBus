@@ -43,6 +43,15 @@ export class DashboardAuth {
       .update(value)
       .digest()
   }
+  async hasOwner() {
+    return Boolean((await this.pool.query(
+      "SELECT 1 FROM control.users WHERE role='owner' LIMIT 1",
+    )).rowCount)
+  }
+  allowSetup(peer: string) {
+    // A separate, non-login namespace; persisted limits survive BFF restarts.
+    return this.allowLogin(peer, '\0initial-setup')
+  }
   async bootstrap(input: unknown, secret: string) {
     const f = bootstrapProfile.parse(input)
     validateUserGrants(this.manifest, f.appIds, f.jobGrants)

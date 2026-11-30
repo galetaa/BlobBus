@@ -11,6 +11,7 @@ import { z } from 'zod'
 import { benchmarkDetail, benchmarkPage } from '@blobbus/config/benchmark-view'
 import { call, date, useRead, useWrite, type Session } from './api'
 import { ErrorBox, Heading, Loading } from './shared'
+import { MethodEvidence } from './method-evidence'
 
 const runDetail = z.union([executionDetail, benchmarkDetail])
 const state = {
@@ -38,11 +39,11 @@ export function BenchmarkList({ s }: { s: Session }) {
   const writer = useWrite(s.csrfToken)
   return (
     <>
-      <Heading title="Benchmark Lab" />
-      <section className="panel form">
-        <h2>Проверить вклад метода</h2>
-        <p>W6/W7 исполняют повторы, потерю ответа RPC, реорганизацию и отказ архива. Абляции показывают, что меняется при отключении отдельных механизмов или изменении параметра.</p>
-        <Link className="button quiet" href="/benchmarks/research">Открыть исследование метода</Link>
+      <Heading title="Исследования" />
+      <p className="page-intro">Сравните способы доставки на одной нагрузке и проверьте поведение при отказах.</p>
+      <section className="experiment-entry">
+        <div><h2>Новый эксперимент</h2><p>Выберите сценарий, сравните политики или измените один механизм BlobBus.</p></div>
+        <Link className="primary" href="/benchmarks/research">Подготовить эксперимент</Link>
       </section>
       <BenchmarkModes mode={mode} choose={(source) => { void router.replace({ pathname: '/benchmarks', query: source === 'SIMULATION' ? {} : { source } }, undefined, { shallow: true }) }} />
       {mode === 'SIMULATION' ? <>
@@ -90,7 +91,7 @@ export function BenchmarkList({ s }: { s: Session }) {
         ) : !read.data ? (
           <Loading />
         ) : !read.data.items.length ? (
-          <p>В этом стенде пока нет сохранённых прогонов.</p>
+          <p>Сохранённых прогонов пока нет. Подготовьте первый эксперимент выше.</p>
         ) : (
           <>
             <ul className="bench-runs">
@@ -127,6 +128,7 @@ export function BenchmarkList({ s }: { s: Session }) {
           </>
         )}
       </section>
+      {!!read.data?.items.length && <MethodEvidence s={s} />}
       </> : <NetworkBenchmarks key={mode} s={s} source={mode} />}
     </>
   )

@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { gatewayTransport } from '@blobbus/config/gateway'
 import { LocalProcesses } from './local-processes.ts'
 import { verifyDashboardAssets } from './web-readiness.ts'
+import { controlLocalLauncher, localLauncherControl } from './local-launcher-control.ts'
 import { startChainServices } from './local-chain.ts'
 import { validateProfile } from './configuration.ts'
 import { Failure, root, run, type Loaded } from './profile.ts'
@@ -53,12 +54,16 @@ async function serviceKey(directory: string, name: string) {
 
 async function launch(loaded: Loaded) {
   const { config, directory } = loaded
+  if (!['serve', 'bootstrap-owner', 'setup-code', 'status', 'stop'].includes(action ?? ''))
+    throw new Failure(2, 'INVALID_LOCAL_ACTION')
   if (!['local-demo', 'local-full'].includes(config.profile))
     throw new Failure(2, 'LOCAL_PROFILE_REQUIRED')
-  const checked = await validateProfile(loaded)
   const state = storage(config.profile)
-  const control = await verifyRoleFile(state, 'control')
   const runtime = join(state.directory, 'apps')
+  if (action === 'status' || action === 'stop')
+    return { status: 0 as const, data: await controlLocalLauncher(runtime, action) }
+  const checked = await validateProfile(loaded)
+  const control = await verifyRoleFile(state, 'control')
   await mkdir(runtime, { mode: 0o700, recursive: true })
   const info = await lstat(runtime)
   if (
@@ -82,6 +87,15 @@ async function launch(loaded: Loaded) {
     ...common,
     BB_CONTROL_DB_URL_FILE: control,
     BB_SESSION_KEY_FILE: await serviceKey(runtime, 'session.key'),
+  }
+  if (action === 'setup-code') {
+    const { stdout } = await exec(process.execPath, [dashboard, 'setup-status'], { env: gateway, timeout: 30000 })
+    const status = z.strictObject({ setupRequired: z.boolean() }).parse(JSON.parse(stdout))
+    if (!status.setupRequired) return { status: 0 as const, data: { setupRequired: false, message: 'Администратор уже создан. Используйте обычный вход.' } }
+    // Deliberately revealed only by this explicit local operator command.
+    // Normal startup reports, HTML and public status never contain the key.
+    const setupCode = await readFile(await serviceKey(runtime, 'setup.key'), 'utf8')
+    return { status: 0 as const, data: { setupRequired: true, setupCode } }
   }
   if (action === 'bootstrap-owner') {
     const profile = process.env.BB_OWNER_PROFILE_FILE,
@@ -164,7 +178,10 @@ async function launch(loaded: Loaded) {
     timeout: 30000,
   })
   const services = new LocalProcesses()
+  let ready = false
+  let launcher: Awaited<ReturnType<typeof localLauncherControl>> | undefined
   try {
+    launcher = await localLauncherControl(runtime, services.stop, () => ({ ready, origin, services: services.names }))
     const chain = await startChainServices(
       loaded,
       state,
@@ -253,9 +270,8 @@ async function launch(loaded: Loaded) {
       BB_PUBLIC_ORIGIN: origin,
       BB_ALLOW_LOCAL_HTTP: httpFlag,
       BB_DEPLOYMENT_NAME:
-        config.chain.mode === 'fixture'
-          ? 'Локальный стенд · данные fixture'
-          : 'Локальный стенд · Electra',
+        process.env.BB_DEPLOYMENT_NAME ?? 'BlobBus',
+      BB_SETUP_KEY_FILE: await serviceKey(runtime, 'setup.key'),
       BB_BENCHMARK_RUN_DIR: join(runtime, 'benchmark-runs'),
       ...(chain && policyKey
         ? {
@@ -289,6 +305,7 @@ async function launch(loaded: Loaded) {
     await services.wait(
       verifyDashboardAssets('http://' + host + ':' + config.gatewayPort),
     )
+    ready = true
     process.stdout.write(
       JSON.stringify({
         state: 'READY',
@@ -306,8 +323,9 @@ async function launch(loaded: Loaded) {
     if (!(error instanceof Failure && error.message === 'STOP_REQUESTED'))
       throw error
   } finally {
-    await services.close()
+    try { await services.close() }
+    finally { await launcher?.close() }
   }
   return { status: 0 as const, data: { stopped: true } }
 }
-await run(action === 'bootstrap-owner' ? 'owner:bootstrap' : 'dev', launch)
+await run(action === 'bootstrap-owner' ? 'owner:bootstrap' : action === 'serve' ? 'dev' : 'dev:' + action, launch)

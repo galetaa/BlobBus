@@ -307,6 +307,9 @@ function SavedViewLink({ row, context, session }: {
     query[key] = String(value)
   }
   if (query.appId !== context.appId) return <p>Приложение фильтра не совпадает с контекстом.</p>
+  // The saved document binds the application above; the reader's query schema
+  // contains only filters and always uses the current authenticated manifest.
+  if (row.viewKind === 'EVENTS') delete query.appId
   if (row.viewKind === 'EVENTS' ? !eventSearchFilters.safeParse(query).success : Object.keys(query).some(k => k !== 'appId'))
     return <p>Фильтр несовместим с текущей версией приложения.</p>
   return <Link className="button quiet" href={{ pathname: row.viewKind === 'EVENTS' ? '/events' : '/benchmarks', query }}>

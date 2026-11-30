@@ -100,3 +100,5 @@ test('a partially converted legacy set can safely resume without rotating secret
   for (const role of roles) await verifyRoleFile(mac, role)
   assert.deepEqual(await secrets(mac), before)
 })
+import process from 'node:process'
+import { URL } from 'node:url'

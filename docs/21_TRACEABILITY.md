@@ -239,7 +239,7 @@ Test IDs ведут к [основному каталогу](12_TEST_STRATEGY.md
 | Требование / источник | Pri | Owner / задачи | План проверок | Gate / дополнительное evidence |
 |---|---|---|---|---|
 | [REQ-UI-001](11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Browser navigation, refresh, back/forward |
-| [REQ-UI-002](11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Скриншоты каждого режима |
+| [REQ-UI-002](11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Раскрытие подключения и скриншоты источников исследования |
 | [REQ-UI-003](11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Смешанные статусы одного event |
 | [REQ-UI-004](11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Все роли и прямые API requests |
 | [REQ-UI-005](11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Конкурентная активация и rollback policy |

@@ -33,26 +33,24 @@ export function MethodEvidence({ s }: { s: Session }) {
   return (
     <section className="method-evidence" aria-labelledby="method-evidence-title">
       <div className="method-section-top">
-        <div><p className="method-eyebrow">Проверяемый результат</p><h2 id="method-evidence-title">Что меняет метод на одинаковом входе</h2></div>
-        <Link className="method-text-link" href="/benchmarks">Открыть Benchmark Lab <MethodArrow direction="up-right" /></Link>
+        <div><h2 id="method-evidence-title">Сравнение с BlobBus</h2></div>
       </div>
       <p className="method-intro">Выберите сохранённый прогон и контрольную политику. Стоимость рассматривается вместе с доставкой и задержкой; эффект зависит от нагрузки и комиссий.</p>
-      <p className="method-source-note"><Link href="/benchmarks/research">Сценарии W6/W7 и абляции метода <MethodArrow direction="right" /></Link></p>
-      <SnapshotStatus lastSuccessAt={runs.lastSuccessAt} stale={runs.stale} />
+      {runs.stale && <SnapshotStatus lastSuccessAt={runs.lastSuccessAt} stale />}
       <ErrorBox message={runs.error} />
       {runs.error && <button onClick={runs.refresh}>Повторить чтение прогонов</button>}
       {!runs.data && !runs.error && <Loading />}
       {runs.data && !completed.length && (
         <div className="method-no-evidence">
           <div className="method-empty-orbit" aria-hidden="true">B7</div>
-          <div><h3>Первое сравнение начинается с прогона</h3><p>Завершённых результатов в доступном снимке пока нет. Запустите сравнение политик в Benchmark Lab — здесь появятся измеренные стоимость, охват и задержка.</p><Link href="/benchmarks">Подготовить исследование <MethodArrow direction="right" /></Link></div>
+          <div><h3>Сравнение появится после завершения прогона</h3><p>Здесь будут показаны стоимость, охват и задержка для одинаковой нагрузки.</p><Link href="/benchmarks/research">Подготовить эксперимент <MethodArrow direction="right" /></Link></div>
         </div>
       )}
       {run && (
         <>
           <div className="method-run-controls">
             <Field title="Сохранённый прогон"><select value={run.runId} onChange={(e) => setChoice(e.target.value)}>{completed.map((r) => <option key={r.runId} value={r.runId}>{r.scenario} · seed {r.seed} · {r.fee} · {date(r.createdAt)}</option>)}</select></Field>
-            <div><span className="method-chip simulation">Модельные данные</span><p>Источник: {run.source}. Один seed, без заявления о выигрыше на mainnet.</p></div>
+            <div><span className="method-chip simulation">Модельный прогон</span><p>Один seed. Для статистического вывода нужны независимые повторы.</p></div>
           </div>
           <ErrorBox message={analysis.error} />
           {analysis.error && <button onClick={analysis.refresh}>Повторить чтение результата</button>}
@@ -76,7 +74,7 @@ function RunComparison({ runId, policies }: { runId: string; policies: Policy[] 
   const positive = difference >= 0n
   const maximum = policies.reduce((m, p) => cost(p) > m ? cost(p) : m, 0n)
   const summary = !comparable
-    ? 'Охват важнее одного процента'
+    ? 'Сравнение стоимости пока неполное'
     : absoluteHundredths === null ? 'Расход контроля — 0 wei'
     : difference === 0n ? 'Расход одинаковый'
       : absoluteHundredths === 0n ? 'Расход ' + (positive ? 'ниже' : 'выше') + ' менее чем на 0,01%'

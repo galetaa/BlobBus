@@ -361,6 +361,19 @@ test('Workspace BFF with separate control/application databases checks current s
     },
   }
   const viewCreateKey = randomUUID()
+  const foreignApp = '0x' + 'ff'.repeat(32)
+  const foreignView = await a('POST', views, {
+    ...baseView, appId: foreignApp,
+    filters: { schemaVersion: 1, appId: foreignApp },
+  })
+  assert.equal(foreignView.statusCode, 403)
+  assert.equal(foreignView.json().error.code, 'APP_SCOPE_DENIED')
+  assert.equal((await a('GET', views + '?appId=' + foreignApp)).statusCode, 403)
+  const mismatchedFilter = await a('POST', views, {
+    ...baseView, filters: { schemaVersion: 1, appId: foreignApp },
+  })
+  assert.equal(mismatchedFilter.statusCode, 400)
+  assert.equal(mismatchedFilter.json().error.code, 'INVALID_SAVED_FILTER')
   const make = await a('POST', views, baseView, viewCreateKey)
   assert.equal(make.statusCode, 201, make.body)
   const viewPath = views + '/' + make.json().resourceId

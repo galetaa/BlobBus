@@ -31,19 +31,22 @@ import { Copy, ErrorBox, Heading, Loading } from '../ui/shared'
 import { Keys } from '../ui/keys'
 import { Login, Profile, Users } from '../ui/accounts'
 import { JobDetail, JobForm, JobList } from '../ui/jobs'
-import { MethodOverview } from '../ui/method-overview'
 import { DeploymentContext } from '../ui/deployment-context'
 import { confirmPendingChanges } from '../ui/unsaved-changes'
 type Environment = { name: string; profile: string; localHttp: boolean }
 export const getServerSideProps: GetServerSideProps<Environment> = async ({
-  req,
-}) => ({
-  props: {
+  req, params,
+}) => {
+  const segments = params?.segments
+  const first = Array.isArray(segments) ? segments[0] : segments
+  if (!first || ['method', 'overview', 'home'].includes(first))
+    return { redirect: { destination: '/jobs', permanent: false } }
+  return { props: {
     name: decodeURIComponent(String(req.headers['x-bb-ui-name'])),
     profile: String(req.headers['x-bb-ui-profile']),
     localHttp: req.headers['x-bb-ui-local-http'] === 'true',
-  },
-})
+  } }
+}
 export default function Dashboard(environment: Environment) {
   const [s, set] = useState<Session | null>(),
     [error, setError] = useState(''),
@@ -73,7 +76,7 @@ export default function Dashboard(environment: Environment) {
   return (
     <>
       <Head>
-        <title>BlobBus · Стоимость, сроки, проверяемая доставка</title>
+        <title>BlobBus</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       {error ? (
@@ -142,7 +145,7 @@ function Workspace({
     segments = router.query.segments ?? [],
     [route, id, mode] = typeof segments === 'string' ? [segments] : segments
   const readJobs = s.scopes.includes('jobs:read')
-  const section = !route || route === 'overview' || route === 'home' ? 'method' : route
+  const section = !route || ['method', 'overview', 'home'].includes(route) ? 'jobs' : route
   const attemptsPage =
     section === 'events' && (id === 'attempts' || id === 'batch')
   const inspect =
@@ -152,45 +155,37 @@ function Workspace({
   const readDeliveries =
     s.scopes.includes('deliveries:read') &&
     ['owner', 'operator', 'viewer'].includes(s.role)
-  const eventPage = section === 'events' && s.scopes.includes('events:read')
   const policyPage =
     section === 'streams' && id === 'policy' && s.scopes.includes('config:read')
   const canFlush =
     s.scopes.includes('scheduler:operate') &&
     ['owner', 'operator'].includes(s.role)
   const dispatchPage = section === 'streams' && id === 'dispatch'
+  const needsCatalog = (section === 'jobs' && readJobs) ||
+    ['workspaces', 'users', 'api-keys'].includes(section) ||
+    (section === 'streams' && !policyPage && !dispatchPage)
   const c = useRead(
-      () =>
-        section === 'method' || section === 'benchmarks' || deliveryPage || eventPage || policyPage || dispatchPage || attemptsPage
-          ? Promise.resolve(null)
-          : call('jobs/catalog', catalog),
-      s.userId +
-        String(
-            section === 'method' || section === 'benchmarks' || deliveryPage ||
-            eventPage ||
-            policyPage ||
-            dispatchPage ||
-            attemptsPage,
-        ),
+      () => needsCatalog ? call('jobs/catalog', catalog) : Promise.resolve(null),
+      s.userId + String(needsCatalog),
     ),
     [nav, setNav] = useState(false),
+    [toolsOpen, setToolsOpen] = useState(false),
     [error, setError] = useState('')
+  useEffect(() => {
+    if (section === 'jobs' && !readJobs)
+      void router.replace(s.scopes.includes('benchmarks:read') ? '/benchmarks' : '/profile')
+  }, [section, readJobs, router, s.scopes])
   const links = [
-    ['method', 'Метод BlobBus'],
-    ...(s.scopes.includes('benchmarks:read')
-      ? [['benchmarks', 'Benchmark Lab']]
-      : []),
     ...(readJobs ? [['jobs', 'Задания']] : []),
-    ['workspaces', 'Рабочие пространства'],
+    ...(s.scopes.includes('events:read') ? [['events', 'События']] : []),
+    ...(s.scopes.includes('benchmarks:read') ? [['benchmarks', 'Исследования']] : []),
+    ['workspaces', 'Общие данные'],
     ['streams', 'Потоки'],
     ...(s.scopes.includes('config:read')
-      ? [['streams/policy', 'Действующая политика']]
+      ? [['streams/policy', 'Политика отправки']]
       : []),
     ...(canFlush ? [['streams/dispatch', 'Проверка отправки']] : []),
-    ...(s.scopes.includes('events:read')
-      ? [['events', 'События и восстановление']]
-      : []),
-    ...(readDeliveries ? [['deliveries', 'Доставки и DLQ']] : []),
+    ...(readDeliveries ? [['deliveries', 'Проблемы доставки']] : []),
     ...(inspect ? [['events/attempts', 'Отправки']] : []),
     ...(s.role === 'owner'
       ? [
@@ -198,7 +193,7 @@ function Workspace({
           ['api-keys', 'Ключи API'],
         ]
       : []),
-    ['profile', 'Профиль'],
+    ['profile', 'Мой профиль'],
   ]
   const navigationPath = attemptsPage
     ? 'events/attempts'
@@ -209,19 +204,22 @@ function Workspace({
         : section
   const label = links.find((x) => x[0] === navigationPath)?.[1] ?? 'Страница'
   const groups = [
-    { title: 'Метод и исследование', paths: ['method', 'benchmarks'] },
-    { title: 'Поток событий', paths: ['jobs', 'streams', 'streams/policy', 'streams/dispatch', 'events', 'deliveries', 'events/attempts'] },
-    { title: 'Совместная работа', paths: ['workspaces', 'users', 'api-keys', 'profile'] },
+    { title: 'Рабочая область', paths: ['jobs', 'events', 'benchmarks', 'workspaces'] },
+    { title: 'Управление', paths: ['streams/policy', 'users'] },
   ]
+  const toolPaths = ['streams', 'streams/dispatch', 'deliveries', 'events/attempts', 'api-keys']
+  useEffect(() => {
+    if (['streams', 'streams/dispatch', 'deliveries', 'events/attempts', 'api-keys'].includes(navigationPath)) setToolsOpen(true)
+  }, [navigationPath])
   return (
-    <div className={'shell ' + (section === 'method' ? 'method-shell' : '')}>
+    <div className="shell workbench-shell">
       <a className="skip" href="#content">
         К содержимому
       </a>
       <aside className={'sidebar ' + (nav ? 'open' : '')}>
-        <Link href="/method" className="brand" onClick={() => setNav(false)}>
+        <Link href={readJobs ? '/jobs' : s.scopes.includes('benchmarks:read') ? '/benchmarks' : '/profile'} className="brand" onClick={() => setNav(false)}>
           <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" opacity=".12" /><g fill="currentColor"><rect x="8" y="8" width="6" height="6" rx="1.5" /><rect x="18" y="8" width="6" height="6" rx="1.5" /><rect x="8" y="18" width="6" height="6" rx="1.5" /><rect x="18" y="18" width="6" height="6" rx="1.5" /></g></svg>
-          <span>BlobBus<small>События. Сроки. Доказательства.</small></span>
+          <span>BlobBus</span>
         </Link>
         <button
           className="menu"
@@ -239,9 +237,17 @@ function Workspace({
               </Link>
             ))}
           </div>)}
+          <details className="nav-tools" open={toolsOpen} onToggle={(e) => setToolsOpen(e.currentTarget.open)}>
+            <summary>Инструменты</summary>
+            {links.filter(([path]) => toolPaths.includes(path!)).map(([path, name]) => (
+              <Link key={path} href={'/' + path} aria-current={navigationPath === path ? 'page' : undefined} onClick={() => setNav(false)}>
+                <NavIcon path={path!} /><span>{name}</span>
+              </Link>
+            ))}
+          </details>
         </nav>
         <div className="identity">
-          <strong>{s.displayName}</strong>
+          <Link href="/profile" className="identity-name" onClick={() => setNav(false)}><span className="avatar" aria-hidden="true">{s.displayName.slice(0, 1).toUpperCase()}</span><strong>{s.displayName}</strong></Link>
           <small>{roles[s.role]}</small>
           <button
             onClick={async () => {
@@ -266,18 +272,14 @@ function Workspace({
       </aside>
       <main id="content">
         <header className="crumb">
-          <span>{environment.name}</span>
+          <span>Рабочая область</span>
           <span aria-hidden="true">/</span>
           <strong>{label}</strong>
-          <small className="network">
-            {environment.profile}
-            {environment.localHttp && ' · HTTP без шифрования'}
-          </small>
+          <DeploymentContext session={s} />
         </header>
-        <DeploymentContext session={s} profile={environment.profile} />
         <div className="workspace">
           <ErrorBox message={error} />
-          {section === 'method' ? <MethodOverview s={s} /> : attemptsPage ? (
+          {attemptsPage ? (
             inspect ? (
               mode ? (
                 id === 'batch' ? (
@@ -378,7 +380,7 @@ function Workspace({
             id === 'new' ? (
               <JobForm s={s} c={c.data} />
             ) : id ? (
-              <JobDetail key={id + mode} s={s} c={c.data} id={id} mode={mode} />
+              <JobDetail key={id + mode} s={s} c={c.data} id={id} mode={mode} active={sessionActive} />
             ) : (
               <JobList s={s} c={c.data} active={sessionActive} />
             )

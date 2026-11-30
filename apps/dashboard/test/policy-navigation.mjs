@@ -31,11 +31,11 @@ export async function checkPolicyNavigation(page, { evidenceDir } = {}) {
   const click = page.locator('a.brand').click()
   await (await accepted).accept()
   await click
-  await page.waitForURL('**/method')
-  await page.getByRole('heading', { name: /Стоимость и сроки\./ }).waitFor()
+  await page.waitForURL('**/profile')
+  await page.getByRole('heading', { name: 'Профиль', exact: true }).waitFor()
   if (evidenceDir) {
     await mkdir(evidenceDir, { recursive: true })
-    await page.screenshot({ path: join(evidenceDir, 'method-svg-mobile.png'), animations: 'disabled' })
+    await page.screenshot({ path: join(evidenceDir, 'profile-mobile.png'), animations: 'disabled' })
   }
   await page.goBack()
   await field.waitFor()

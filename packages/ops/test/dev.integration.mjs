@@ -241,10 +241,11 @@ test(
       }
     }
     let before = await start(Boolean(installed))
-    const page = await globalThis.fetch(origin)
+    const page = await globalThis.fetch(origin + '/jobs')
     assert.equal(page.status, 200)
     const initialHtml = await page.text()
-    assert.match(initialHtml, liveProfile ? /Electra/ : /fixture/)
+    assert.match(initialHtml, /BlobBus/)
+    assert.equal((await (await globalThis.fetch(origin + '/bff/v1/auth/setup')).json()).state, 'COMPLETE')
     const initialAssets = [...new Set(
       [...initialHtml.matchAll(/\b(?:src|href)="(\/_next\/static\/[^"<>]+)"/g)]
         .map((match) => match[1])

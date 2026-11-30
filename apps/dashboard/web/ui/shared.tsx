@@ -115,7 +115,7 @@ export function State({ published }: { published: boolean }) {
   return (
     <span className={'state ' + (published ? 'published' : '')}>
       <i aria-hidden="true" />
-      {published ? 'Опубликовано локально' : 'Черновик'}
+      {published ? 'Передано на публикацию' : 'Черновик'}
     </span>
   )
 }

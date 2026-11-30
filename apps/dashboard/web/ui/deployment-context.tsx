@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useState } from 'react'
 import { z } from 'zod'
-import { call, short, useRead, type Session } from './api'
+import { call, useRead, type Session } from './api'
 import { Copy, ErrorBox, SnapshotStatus } from './shared'
+import { useActivePolling } from './use-active-polling'
 
 const deployment = z.object({
   appId: z.string().regex(/^0x[0-9a-fA-F]{64}$/),
@@ -17,48 +18,40 @@ const deployment = z.object({
   requestId: z.string(),
 })
 
-export function DeploymentContext({ session, profile }: { session: Session; profile: string }) {
+/** Connection details stay available without occupying the working canvas. */
+export function DeploymentContext({ session }: { session: Session }) {
+  const [open, setOpen] = useState(false)
   const r = useRead(() => call('deployment-context', deployment), session.userId + session.authRevision)
-  const latest = useRef(r)
-  latest.current = r
-  useEffect(() => {
-    let timer: number, delay = 5000
-    const poll = () => {
-      if (document.visibilityState === 'visible') {
-        latest.current.refreshMetadata()
-        delay = latest.current.error ? Math.min(60000, delay * 2) : 5000
-      }
-      timer = window.setTimeout(poll, delay)
-    }
-    timer = window.setTimeout(poll, delay)
-    return () => window.clearTimeout(timer)
-  }, [session.userId, session.authRevision])
-  const local = ['local-demo', 'local-full', 'course-demo'].includes(profile)
-  return <section className={'deployment-context' + (r.stale ? ' is-stale' : '')} aria-label="Контекст сети и источников">
-    <div className="deployment-summary">
-      <span className="deployment-kind">{local ? 'Локальный стенд' : 'Рабочий стенд'}</span>
+  useActivePolling(r.refreshMetadata, session.userId, !!r.error, open)
+  return <details className={'connection-menu' + (r.stale || r.error ? ' is-stale' : '')}
+    open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+    <summary aria-label="Подключение и источники данных">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5M7 9h10"/></svg>
+      Подключение
+      {(r.stale || r.error) && <span className="connection-alert" aria-label="Требует внимания">!</span>}
+    </summary>
+    <div className="connection-popover" aria-label="Контекст сети и источников">
+      <div className="paneltitle"><h2>Подключение</h2><button className="quiet" onClick={() => setOpen(false)} aria-label="Закрыть подключение">Закрыть</button></div>
       {r.data ? <>
-        <span>Chain ID <strong>{r.data.chainId}</strong></span>
-        <span>Registry <code title={r.data.registry}>{short(r.data.registry)}</code></span>
-        <span className="deployment-connection">{r.stale ? 'Связь с BFF потеряна' : 'BFF доступен'}</span>
-      </> : <span>{r.error ? 'Контекст недоступен' : 'Загрузка контекста…'}</span>}
+        <dl className="facts">
+          <div><dt>Сеть Ethereum</dt><dd>Chain ID {r.data.chainId}</dd></div>
+          <div><dt>Отправка</dt><dd>{r.data.publisherConfigured ? 'Сервис настроен' : 'Не подключена'}</dd></div>
+          <div><dt>Проверка событий</dt><dd>{r.data.readerConfigured ? 'Сервис настроен' : 'Не подключена'}</dd></div>
+        </dl>
+        <details><summary>Идентификаторы и источник проверки</summary>
+          <dl className="connection-identifiers">
+            <dt>Registry</dt><dd><Copy value={r.data.registry} /></dd>
+            <dt>Приложение</dt><dd><Copy value={r.data.appId} /></dd>
+            <dt>SHA-256 манифеста</dt><dd><Copy value={r.data.manifestSha256} /></dd>
+            <dt>Источник проверки цепочки</dt><dd>{r.data.canonicalitySource === 'CONFIGURED_READER_RPC'
+              ? 'RPC независимого reader' + (r.data.rpcSourceId ? ' · ' + r.data.rpcSourceId : '') : 'Не подключён'}</dd>
+          </dl>
+          <p className="muted">Параметры подключения не подтверждают финальность конкретного события. Его состояние показано в карточке.</p>
+        </details>
+      </> : !r.error && <p>Загрузка подключения…</p>}
+      <SnapshotStatus lastSuccessAt={r.lastSuccessAt} stale={r.stale} />
+      <ErrorBox message={r.error} />
+      {r.error && <button onClick={r.refresh}>Проверить подключение</button>}
     </div>
-    {r.data && <details className="deployment-details">
-      <summary>Источники и точные идентификаторы</summary>
-      <p>Контекст взят из манифеста приложения. Наличие настроенного сервиса не подтверждает его текущее состояние или финальность событий.</p>
-      <dl className="facts">
-        <dt>Registry</dt><dd><Copy value={r.data.registry} /></dd>
-        <dt>Приложение</dt><dd><Copy value={r.data.appId} /></dd>
-        <dt>SHA-256 манифеста</dt><dd><Copy value={r.data.manifestSha256} /></dd>
-        <dt>Источник canonicality</dt><dd>{r.data.canonicalitySource === 'CONFIGURED_READER_RPC'
-          ? 'RPC, настроенный для независимого reader' + (r.data.rpcSourceId ? ' · ' + r.data.rpcSourceId : '')
-          : 'Reader не подключён'}</dd>
-        <dt>Publisher</dt><dd>{r.data.publisherConfigured ? 'Подключён в конфигурации' : 'Не подключён'}</dd>
-        <dt>Источник измерений</dt><dd>Указан у каждого результата: модель, локальная сеть или testnet.</dd>
-      </dl>
-    </details>}
-    <SnapshotStatus lastSuccessAt={r.lastSuccessAt} stale={r.stale} />
-    <ErrorBox message={r.error} />
-    {r.error && <button className="quiet" onClick={r.refresh}>Повторить чтение контекста</button>}
-  </section>
+  </details>
 }

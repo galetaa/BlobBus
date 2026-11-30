@@ -9,7 +9,7 @@ async function fakeDashboard(t, behavior) {
   const server = createServer((req, res) => {
     requests.push([req.method, req.url])
     const html = '<html><link rel="stylesheet" href="/_next/static/css/hash.css"><script src="/_next/static/chunks/pages/%5B%5B...segments%5D%5D-hash.js"></script></html>'
-    if (req.url === '/method') {
+    if (req.url === '/jobs') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
       return res.end(behavior === 'missing-manifest' ? '<html>Loading</html>' : html)
     }
@@ -29,7 +29,7 @@ test('readiness checks CSS and percent-encoded JS URLs from actual HTML', async 
   const { origin, requests } = await fakeDashboard(t, 'ready')
   await verifyDashboardAssets(origin)
   assert.deepEqual(requests.sort(), [
-    ['GET', '/method'],
+    ['GET', '/jobs'],
     ['HEAD', '/_next/static/chunks/pages/%5B%5B...segments%5D%5D-hash.js'],
     ['HEAD', '/_next/static/css/hash.css'],
   ])

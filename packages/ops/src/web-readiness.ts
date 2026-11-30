@@ -4,7 +4,7 @@ import { Failure } from './failure.ts'
 export async function verifyDashboardAssets(origin: string) {
   try {
     const signal = AbortSignal.timeout(20000)
-    const page = await fetch(new URL('/method', origin), {
+    const page = await fetch(new URL('/jobs', origin), {
       redirect: 'error',
       signal,
     })

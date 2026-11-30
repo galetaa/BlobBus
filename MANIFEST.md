@@ -4,10 +4,10 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 
 | Файл | Bytes | SHA-256 |
 |---|---:|---|
-| [AGENTS.md](AGENTS.md) | 64926 | `60dd4b97a21c7fbafbcb06913b3a832ce8b9749f8803ac0959e3a0dbef67da66` |
-| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1185346 | `7cabd98f1c7315a9e9d0324ccfa469f0dc7e9b68e68665dd0ac76e32292d8b4e` |
+| [AGENTS.md](AGENTS.md) | 64990 | `06e130f076dea4fe3296d120ccad9faf5135c1e4e44845f211a3bc0ea4bcfb71` |
+| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1185644 | `be1bfd91691cc77dcddafef7a389aa617eba298ceeee1d228b4d4be03fc8eb26` |
 | [CHANGELOG.md](CHANGELOG.md) | 29945 | `947792dd238369fd1d97c38ba1bb087bb491d3afa885adef6af5ffd04abcb732` |
-| [README.md](README.md) | 22938 | `f6232dcdb578e1adeb914f3c3eba82abe6d94c9bd640cebff76c59cc60be8d13` |
+| [README.md](README.md) | 23529 | `b841823ac32f4d08a82b7004e6bcfce548086d2b2d344d3e4402e31286224e10` |
 | [SPEC_BASELINE.md](SPEC_BASELINE.md) | 28317 | `c02ddbbe18b4c46cad91a7fbdc4695ac57b2e886e3c8a9be58c0f695e4f4da8c` |
 | [appendices/A_GLOSSARY.md](appendices/A_GLOSSARY.md) | 5591 | `ca9722a04b6187408b2171c8b6c769f0bc2413fda52aeadf3643135759fe87e9` |
 | [appendices/B_CONFIGURATION.md](appendices/B_CONFIGURATION.md) | 8988 | `b5066aa80572fa0c455b3090dab273bc3e2c38daffbecf10f4c02ee518e34f7c` |
@@ -38,5 +38,5 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 | [docs/20_SOURCES.md](docs/20_SOURCES.md) | 16341 | `87ac1cbb45c9f0d0ed1ba916b0e837a06d0369282a17bbb693b7fbbe492ae640` |
 | [docs/21_TRACEABILITY.md](docs/21_TRACEABILITY.md) | 62869 | `86b08ca2e00cc2dabb42071afb43cbdedc7a8f948fb25cf7f182c92bf00a7fed` |
 | [docs/22_COURSEWORK_ALIGNMENT.md](docs/22_COURSEWORK_ALIGNMENT.md) | 46484 | `698e1eb628302bfca6e0f32b88d9599bc278cbc02dc3eba0aefd825f6e09732f` |
-| [docs/23_REPORT_AND_DEFENSE.md](docs/23_REPORT_AND_DEFENSE.md) | 73834 | `eb26fb582305d68c12bbbfde971c5fb1b5fc4b30fe732f6bcf941e2a8ed1bc32` |
+| [docs/23_REPORT_AND_DEFENSE.md](docs/23_REPORT_AND_DEFENSE.md) | 74068 | `b575086e45a4ad21aad77e6e116b129dbbb591ee7e93dcdf4709012107871c16` |
 | [docs/24_LOCAL_CRUD_AND_CLOUD.md](docs/24_LOCAL_CRUD_AND_CLOUD.md) | 67556 | `dc3460162ecc4e6a9bd9914281f7cf38c1011cd3f6d2f4b9fa605984397c1262` |

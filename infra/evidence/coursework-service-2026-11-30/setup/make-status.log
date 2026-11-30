@@ -1,0 +1,2 @@
+node packages/ops/src/dev.ts status --profile "local-demo"  --json
+{"state":"STOPPED","operationId":"dev:status","requestId":"6613decb-270e-4f5b-af30-bddaeafa4cc0","retryable":false,"profile":"local-demo","running":false}

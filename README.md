@@ -12,7 +12,9 @@
 
 Принята двухмашинная топология: **A — сервер и настоящая PostgreSQL; B — физически другой клиент приложения**. Supabase, managed provider или третья машина необязательны. Подтверждение прежнего запуска владельцем сохранено отдельно от новых измерений. Схемы, роли, TLS/RLS и транзакционные границы продолжают действовать.
 
-[Изменения кода, проверка и открытые условия приёмки](coursework/CODE_UPDATE_2026-11-29.md) · [Настройка сетевых прогонов](apps/dashboard/NETWORK_BENCHMARKS.md) · [Исследовательские команды](apps/benchmark-runner/README.md#исполняемые-w6w7-и-версия-исследовательского-расширения)
+[Текущие изменения, проверка и открытые условия](coursework/CODE_UPDATE_2026-11-30.md) · [Предыдущая доработка](coursework/CODE_UPDATE_2026-11-29.md) · [Настройка сетевых прогонов](apps/dashboard/NETWORK_BENCHMARKS.md) · [Исследовательские команды](apps/benchmark-runner/README.md#исполняемые-w6w7-и-версия-исследовательского-расширения)
+
+[Отчёт по предоставленному образцу](coursework/report/2026-11-30/BlobBus_Coursework_Report.docx) · [Презентация по предоставленному образцу](coursework/defense/2026-11-30/BlobBus_Coursework_Presentation.pptx) · [Реестр актуальных документов и исходников](coursework/evidence/deliverables-2026-11-30.json) · [Повторная проверка кода](infra/evidence/coursework-service-2026-11-30/README.md)
 
 ## Быстрый запуск
 

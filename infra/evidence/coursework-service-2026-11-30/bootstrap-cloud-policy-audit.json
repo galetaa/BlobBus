@@ -1,0 +1,53 @@
+{
+  "recordedAt": "2026-11-30T00:30:16.977413+00:00",
+  "codeCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "headAtSummary": "46e08732b6c029f00ec89165ddb650f77f2acb7f",
+  "laterTestOnlyChanges": [
+    "apps/dashboard/test/event-content.mjs"
+  ],
+  "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+  "runtimeChangesSinceCodeCommit": [],
+  "runtime": {
+    "node": "v22.21.1",
+    "pnpm": "10.18.3",
+    "postgres": "postgres (PostgreSQL) 17.12"
+  },
+  "browser": "143.0.7499.0",
+  "transport": "One disposable PostgreSQL 17.12 cluster per invocation over loopback TCP. Test-local socket/CA paths and dynamic ports are adapted; production grants and TLS verification are unchanged.",
+  "harnessSha256": {
+    "postgres-tcp.sh": "915dec5a9290ddf1ddcb8654787e101f57a75e8e9943a3cfe9759bf86faeb689",
+    "cloud-ca-loader.mjs": "660d13308d8d7a33242b7d5e07e1b0c1da53bcef681ae2680a845201c78c265b",
+    "policy-ui-subset-loader.mjs": "bf16cab8e3b02a606e793bbe900fdea7aeaa93884cf532381509323f64d5bab7"
+  },
+  "browserBuildManifestSha256": "f93a9e78c85614ba64c4d753a36c655f1d69a230a836e45edb09221691c2e118",
+  "state": "PASS_WITH_EXPLICIT_POLICY_SUBSET",
+  "browserExecutions": [
+    {
+      "name": "initial-setup",
+      "state": "PASS",
+      "log": "setup/browser-test.log"
+    },
+    {
+      "name": "initial-setup-lost-response",
+      "state": "PASS",
+      "log": "setup-lost-response/browser-test.log"
+    },
+    {
+      "name": "cloud-tls-browser",
+      "state": "PASS",
+      "log": "cloud/browser-test.log"
+    },
+    {
+      "name": "policy-ui",
+      "state": "PASS_SUBSET",
+      "log": "policy/browser-test.log"
+    }
+  ],
+  "screenshotFiles": 24,
+  "summaries": {
+    "setup/summary.json": "b62e34a8588b1a3602bc4d5a5f30b4899eb860d63c0628f941a79733d1de2058",
+    "cloud/audit-summary.json": "454de6d9663dc7cd712bfe923e62f19177328e9b6d9f102baf026fcd60344739",
+    "policy/audit-summary.json": "ec65fe1e0ba6eec8c74d10f76874b560c9c2315c1a2cdecde05211c1398faed5"
+  },
+  "savedViewRegression": "Fixed strict filter validation treating appId context as a reader query field. appId is checked before omission; foreign-app and filter-mismatch refusals remain enforced."
+}

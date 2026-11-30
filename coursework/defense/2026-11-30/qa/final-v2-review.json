@@ -1,0 +1,13 @@
+{
+  "changedVisibleSlides": [],
+  "allElevenPixelIdentical": true,
+  "pptx": "/workspace/scratch/988189d51dc5/work/slides/output/BlobBus_coursework_presentation_v2.pptx",
+  "pptxBytes": 2237494,
+  "pptxSha256": "3327f954b18a508faf17cc68a8889fbb6f2417de82e5d4ab9fce8cfeec9df39d",
+  "sourceZip": "/workspace/scratch/988189d51dc5/work/slides/output/BlobBus_presentation_source_v2.zip",
+  "sourceZipBytes": 3039627,
+  "sourceZipSha256": "11ec491ee4de1d80f0adf084edbd6f37030766deef75e3b7345a0e5b08e34084",
+  "correctedPolicyNotes": true,
+  "sourceVerificationSha256": "a8a81a87788c0526a47e5903be71a14f3be8924b18528b96da18c465e0b18bff",
+  "sourceRefreshReason": "Runtime verification frozen after source-fingerprint and documentation-tooling metadata update; PPTX unchanged."
+}

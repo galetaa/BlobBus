@@ -1,0 +1,25 @@
+{
+  "referencePptxSha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+  "finalPptxSha256": "813c62a470c7df28c47d7f7ae09ac7de73adc5aba519b8af7c49cee24d50d567",
+  "sameExistingObjectStylesAndPositions": 181,
+  "unexpectedStyleOrPositionChanges": [],
+  "allFinalSlidesRenderedAndViewedAtPixels": [
+    1600,
+    900
+  ],
+  "slidesViewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "subjectResidue": [],
+  "nativeApplicationOpened": false
+}

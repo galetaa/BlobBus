@@ -1,0 +1,19 @@
+{
+  "source": "LOCAL_POSTGRESQL_READER_BFF_OPERATOR_CLI",
+  "operationId": "fed1c96d-cf7b-4b93-a581-8041692ac311",
+  "deliveryId": "2d23382a-67aa-42e5-8b7c-6f309dbf4906",
+  "subscriptionId": "40208abd-5ad7-4dde-9464-1396ebe1e2bd",
+  "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+  "totalAttempts": "10",
+  "before": "DLQ",
+  "after": "RETRY",
+  "previousGeneration": 0,
+  "replayGeneration": 1,
+  "stalePreview": "REVISION_CONFLICT",
+  "wrongSubscriptionGrant": "SCOPE_DENIED",
+  "duplicateReceipts": [
+    "fed1c96d-cf7b-4b93-a581-8041692ac311",
+    "fed1c96d-cf7b-4b93-a581-8041692ac311"
+  ],
+  "status": "SUCCEEDED"
+}

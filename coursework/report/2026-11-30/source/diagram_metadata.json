@@ -1,0 +1,78 @@
+{
+  "renderer": "Mermaid core bundled in @oai/artifact-tool",
+  "package_version": "2.8.194",
+  "browser": "Chromium 143.0.7499.0",
+  "font": "Times New Roman",
+  "raster_scale": 2,
+  "source": "Formal source diagrams authored from project implementation; no generated approximations",
+  "diagrams": [
+    {
+      "name": "architecture",
+      "files": {
+        "mmd": {
+          "path": "figures/architecture.mmd",
+          "sha256": "9c0f461cf29dfc5393d8ae48d09da350b6f0fd11ecb986c0579c9fcbcc9d9339"
+        },
+        "svg": {
+          "path": "figures/architecture.svg",
+          "sha256": "29f21c7aae2ccee41351971b9c1f78400409d8594dcb7934e673618fc009e8a7"
+        },
+        "png": {
+          "path": "figures/architecture.png",
+          "sha256": "62f9a060701b83019b23ebe011a5f2670045332726088ad85e5817d6a5317853"
+        }
+      }
+    },
+    {
+      "name": "local_classes",
+      "files": {
+        "mmd": {
+          "path": "figures/local_classes.mmd",
+          "sha256": "045a9dc2bfd5e1862fb145634b0b3e9ed0e06187ff58bc6d6acbb570de2f74a9"
+        },
+        "svg": {
+          "path": "figures/local_classes.svg",
+          "sha256": "6e2d82b7dcc72c6cc95a9a08a88826f49e9d3494bde2eba489ebf7cfea97329a"
+        },
+        "png": {
+          "path": "figures/local_classes.png",
+          "sha256": "b1bf4c5405fc5329107357ea4d1f095711ad3c17f92f22079cbf5992ff1e49d5"
+        }
+      }
+    },
+    {
+      "name": "local_sequence",
+      "files": {
+        "mmd": {
+          "path": "figures/local_sequence.mmd",
+          "sha256": "fe93a00f2e37ae1dacf525796e91314fbc54916608cc745f8eeb5a63c4812ca5"
+        },
+        "svg": {
+          "path": "figures/local_sequence.svg",
+          "sha256": "509341162aa10c6a5c08573fbaff9ff25e84719fd12170d6efc7b285390c1536"
+        },
+        "png": {
+          "path": "figures/local_sequence.png",
+          "sha256": "e1a3f6c56e5983f4d843d523b9274b5cea0d2a0721659b7a454599868b841b04"
+        }
+      }
+    },
+    {
+      "name": "cloud_classes",
+      "files": {
+        "mmd": {
+          "path": "figures/cloud_classes.mmd",
+          "sha256": "3a38ef262265015613f2e85371c257beede07500dbdca5b7337c56aeafe35f54"
+        },
+        "svg": {
+          "path": "figures/cloud_classes.svg",
+          "sha256": "8a6573b1c5ff43a72d629957fc487ab68b19f9eec1a91ac4ced84489b947db5e"
+        },
+        "png": {
+          "path": "figures/cloud_classes.png",
+          "sha256": "70368099a7f428300aa59d8ed5b3c2b94056f7e4fec68a88c727064f538b7915"
+        }
+      }
+    }
+  ]
+}

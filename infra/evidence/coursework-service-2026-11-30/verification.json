@@ -1,0 +1,312 @@
+{
+  "format": "blobbus-coursework-service-verification-v1",
+  "date": "2026-11-30",
+  "userTimezone": "Europe/Amsterdam",
+  "assembledAt": "2026-11-30T00:33:13.242982+00:00",
+  "branch": "coursework/operations-desk",
+  "inputCommit": "0f5f90047e96f1fafaf7cdd28e23018b2d61ecfb",
+  "testedRuntimeCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "testLocatorCommit": "46e08732b6c029f00ec89165ddb650f77f2acb7f",
+  "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+  "status": "UPDATE_VERIFIED_WITH_OPEN_QUALIFICATION",
+  "fullR1Acceptance": "BLOCKED",
+  "runtimeChangedAfterBrowserBuild": false,
+  "readerTestNote": "The final reader check used the subsequently committed one-line exact text selector from 46e0873. The runtime was unchanged; no assertion, permission or payload check was removed.",
+  "environment": {
+    "node": "22.21.1",
+    "pnpm": "10.18.3",
+    "postgresql": "17.12",
+    "foundry": "1.7.1",
+    "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+    "playwright": "1.58.2",
+    "chromium": "143.0.7499.0",
+    "pinnedChromium145Qualified": false,
+    "postgresTransport": "Disposable real loopback TCP clusters. Audit loader adapts temporary-file and TLS-port assumptions; product TLS/RLS/auth unchanged.",
+    "dockerAvailable": false,
+    "nodeWarnings": "NODE_NO_WARNINGS=1 in final orchestration, to keep experimental host-proxy/loader warnings out of structured CLI stderr; application errors remain enabled."
+  },
+  "testCounts": {
+    "unit": {
+      "passed": 161,
+      "failed": 0,
+      "byPackage": {
+        "packages/protocol": 9,
+        "packages/scheduler": 9,
+        "packages/config": 12,
+        "packages/chain": 3,
+        "packages/sdk": 7,
+        "apps/benchmark-runner": 47,
+        "apps/demo-consumer": 11,
+        "packages/ops": 17,
+        "apps/demo-producer": 12,
+        "apps/dashboard": 34
+      }
+    },
+    "contracts": {
+      "passed": 6,
+      "failed": 0,
+      "fuzzRuns": 256
+    },
+    "pythonAnalysis": {
+      "passed": 22,
+      "failed": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "contracts",
+      "command": [
+        "pnpm",
+        "test:contracts"
+      ],
+      "startedAt": "2026-11-30T00:25:40.063795+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 1.518,
+      "log": "contracts.log"
+    },
+    {
+      "name": "docs",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/spec/build.py",
+        "--check"
+      ],
+      "startedAt": "2026-11-30T00:25:40.056472+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 0.122,
+      "log": "docs.log"
+    },
+    {
+      "name": "frozen",
+      "command": [
+        "sha256sum",
+        "-c",
+        "apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "startedAt": "2026-11-30T00:25:40.012641+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 0.01,
+      "log": "frozen.log"
+    },
+    {
+      "name": "jobs-browser",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/work/tools/coursework-harness/postgres-tcp.sh",
+        "../../apps/dashboard/test/browser.test.mjs"
+      ],
+      "startedAt": "2026-11-30T00:25:54.220561+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 50.397,
+      "log": "jobs-browser.log"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "startedAt": "2026-11-30T00:25:40.009164+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 6.189,
+      "log": "lint.log"
+    },
+    {
+      "name": "python",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "apps/benchmark-runner/analysis",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "startedAt": "2026-11-30T00:25:40.078938+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 0.821,
+      "log": "python.log"
+    },
+    {
+      "name": "reader-browser",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/work/tools/coursework-harness/postgres-tcp.sh",
+        "../../apps/dashboard/test/event-content.mjs"
+      ],
+      "startedAt": "2026-11-30T00:27:26.447102+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 64.382,
+      "log": "reader-browser.log"
+    },
+    {
+      "name": "research-browser",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/work/tools/coursework-harness/postgres-tcp.sh",
+        "../../apps/dashboard/test/benchmark-research.mjs"
+      ],
+      "startedAt": "2026-11-30T00:25:54.222685+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 23.244,
+      "log": "research-browser.log"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "startedAt": "2026-11-30T00:25:40.053804+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 4.733,
+      "log": "typecheck.log"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "pnpm",
+        "test:unit"
+      ],
+      "startedAt": "2026-11-30T00:25:40.012642+00:00",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationSeconds": 36.663,
+      "log": "unit.log"
+    },
+    {
+      "name": "initial-setup",
+      "state": "PASS",
+      "log": "setup/browser-test.log"
+    },
+    {
+      "name": "initial-setup-lost-response",
+      "state": "PASS",
+      "log": "setup-lost-response/browser-test.log"
+    },
+    {
+      "name": "cloud-tls-browser",
+      "state": "PASS",
+      "log": "cloud/browser-test.log"
+    },
+    {
+      "name": "policy-ui",
+      "state": "PASS_SUBSET",
+      "log": "policy/browser-test.log"
+    },
+    {
+      "name": "production-build",
+      "status": "PASS",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "log": "build.log",
+      "note": "Full workspace build passed; final UI was then rebuilt after workspace-link correction, with identical compiled package sources."
+    },
+    {
+      "name": "auth-api",
+      "status": "PASS",
+      "log": "auth.log"
+    },
+    {
+      "name": "initial-setup-api",
+      "status": "PASS",
+      "log": "setup/api-test.log"
+    },
+    {
+      "name": "clean-clone-offline-install",
+      "status": "PASS",
+      "log": "clean-install-dependencies.log",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "command": [
+        "pnpm",
+        "install",
+        "--offline",
+        "--frozen-lockfile"
+      ]
+    },
+    {
+      "name": "clean-clone-full-build",
+      "status": "PASS",
+      "log": "clean-install-build.log",
+      "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+      "command": [
+        "pnpm",
+        "build"
+      ]
+    }
+  ],
+  "sourceFingerprint": {
+    "path": "source-files-sha256.json",
+    "sha256": "4fc03c7b54350cb70594dfaf9110f04a76c57f32a89c6ee96960a94b5220513d",
+    "fileCount": 698
+  },
+  "scope": {
+    "jobs": "Real BFF/PostgreSQL/SQLite; synthetic jobs; file hashing, CRUD, CAS conflict, delete, idempotent publication, four-stage UI, browser exports, mobile reflow. No live chain or applied-consumer claim for these screenshots.",
+    "research": "Real sessions/BFF/PostgreSQL/detached worker/replay/pinned JSON export. The workload network is explicitly simulated.",
+    "reader": "Real PostgreSQL/SQLite/reader/BFF/KZG, synthetic EL/CL observations and retrieval fixtures. Full test passed, including delivery/retrieval replay and scopes.",
+    "cloud": "Real separate control and application databases with TLS and RLS, two browser contexts on one machine, outage/replay/CAS/saved-view application and foreign-app refusals.",
+    "policy": "PASS_SUBSET through publisher/UI checks before reader migration; native PostgreSQL recovery drill and subsequent policy role/scope-revocation tail were excluded.",
+    "twoMachines": "Historical A=server+PostgreSQL, B=client execution confirmed by user. Not relabeled as a fresh physical two-machine observation."
+  },
+  "openQualification": [
+    "G6: full normative performance run on reference 4CPU/8GiB/SSD environment",
+    "G7: full frozen training/held-out statistical campaign",
+    "Fresh live EL/CL qualification of this complete release",
+    "Pinned Chromium145",
+    "Full Docker Compose lifecycle and native recovery tail",
+    "C0 personal/approved metadata, C4 live rehearsal, C5 submission/defense"
+  ],
+  "bundleIntegrated": {
+    "commits": [
+      "62c990c",
+      "81fe046",
+      "0f5f900"
+    ],
+    "features": [
+      "macOS standalone Compose and TCP storage transport",
+      "separate Next JS/CSS streaming with traversal protection and correct MIME",
+      "HTML and static-resource readiness checks"
+    ]
+  },
+  "independentCodeReview": {
+    "path": "final-code-review.md",
+    "sha256": "41e82f0b678ec97ec6f592057621caa7bc26d56325bfdc718572c69a2c577305",
+    "scope": "Coursework criteria 8–11 and last user request, read-only review; no new physical two-host claim."
+  },
+  "postRuntimeDocumentationTooling": "scripts/course/check.py additionally validates the delivered report/presentation and source manifest; this does not change application runtime or the recorded browser build."
+}

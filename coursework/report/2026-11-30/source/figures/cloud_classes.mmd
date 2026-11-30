@@ -1,0 +1,41 @@
+classDiagram
+    direction TB
+    class CloudWorkspace {
+        +UUID id
+        +UUID installationId
+        +string name
+        +int revision
+    }
+    class Membership {
+        +UUID workspaceId
+        +UUID localUserId
+        +string status
+    }
+    class Profile {
+        +UUID workspaceId
+        +UUID localUserId
+        +string displayName
+        +string locale
+        +string timezone
+        +int revision
+    }
+    class SavedView {
+        +UUID id
+        +bytes32 appId
+        +UUID ownerUserId
+        +string visibility
+        +json filters
+        +int revision
+    }
+    class EventNote {
+        +UUID id
+        +bytes32 appId
+        +bytes32 eventId
+        +UUID authorUserId
+        +string body
+        +int revision
+    }
+    CloudWorkspace "1" --> "0..*" Membership : members
+    Membership "1" --> "0..1" Profile : own profile
+    CloudWorkspace "1" --> "0..*" SavedView : saved queries
+    CloudWorkspace "1" --> "0..*" EventNote : annotations

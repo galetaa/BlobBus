@@ -176,6 +176,49 @@ def validate_documents(screens):
     }
 
 
+def validate_current_documents():
+    """Check the current delivery without replacing historical evidence checks."""
+    manifest = read(EVIDENCE / "deliverables-2026-11-30.json")
+    require(
+        manifest["format"] == "blobbus-coursework-deliverables-v1",
+        "Unknown current deliverables manifest",
+    )
+    for item in manifest["artifacts"] + manifest["sourceFiles"]:
+        digest(ROOT, item["path"], item["sha256"])
+    report = artifact(ROOT, manifest["report"]["path"])
+    with ZipFile(report) as document:
+        require(document.testzip() is None, "Current report archive corruption")
+        require(
+            {"word/document.xml", "word/styles.xml"}.issubset(document.namelist()),
+            "Current report lacks its document or styles",
+        )
+    presentation = artifact(ROOT, manifest["presentation"]["path"])
+    with ZipFile(presentation) as deck:
+        require(deck.testzip() is None, "Current presentation archive corruption")
+        slides = {
+            int(x)
+            for name in deck.namelist()
+            for x in re.findall(r"^ppt/slides/slide(\d+)\.xml$", name)
+        }
+        notes = {
+            int(x)
+            for name in deck.namelist()
+            for x in re.findall(r"^ppt/notesSlides/notesSlide(\d+)\.xml$", name)
+        }
+        require(
+            len(slides) == manifest["presentation"]["slides"] and slides == notes,
+            "Current presentation slide or speaker-note index mismatch",
+        )
+    return {
+        "integrity": "VERIFIED",
+        "runtimeCommit": manifest["runtimeCommit"],
+        "report": manifest["report"],
+        "presentation": manifest["presentation"],
+        "checkedSourceFiles": len(manifest["sourceFiles"]),
+        "readiness": manifest["readiness"],
+    }
+
+
 def check():
     metadata = read(EVIDENCE / "course-metadata.json")
     records = read(EVIDENCE / "gates.json")
@@ -254,6 +297,7 @@ def check():
         "missingConfirmedMetadata": missing,
         "screenshots": screens,
         "documents": validate_documents(figures),
+        "currentDocuments": validate_current_documents(),
     }
 
 
@@ -273,6 +317,9 @@ if __name__ == "__main__":
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
+        current = result["currentDocuments"]
+        print("Текущий отчёт:", current["report"]["path"])
+        print("Текущая презентация:", current["presentation"]["path"])
         for gate, row in result["gates"].items():
             print(gate, row["status"], row.get("open", ""))
         shots = result["screenshots"]

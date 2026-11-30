@@ -1,0 +1,27 @@
+{
+  "source_file": "benchmark_chart_evidence.json",
+  "source_sha256": "9be8f0f5505dac322c18a121e879f8eeaf6f9b9b32cec8e71e5468c1eb14c626",
+  "label_rounding": "Decimal(str(value)).quantize(0.01, ROUND_HALF_UP)",
+  "values_B5": [
+    58.7725,
+    58.7725,
+    58.7725
+  ],
+  "values_B7": [
+    24.7695,
+    27.575,
+    15.067
+  ],
+  "labels_B7": [
+    "24,77",
+    "27,58",
+    "15,07"
+  ],
+  "metric": "Median of 20 per-run conditional accepted-to-RPC p95 values, seconds",
+  "complete_cost_pairs": 0,
+  "financial_outcomes": "UNRESOLVED",
+  "exports": {
+    "png": "3efd91fc464575ebc6e95fc7673a1a71d5d5f32c4de26005b887ab60f4383a00",
+    "svg": "d8aab9246883178af517ad0488f1d2b3d9d48a74517aaf04af74a7464b019674"
+  }
+}

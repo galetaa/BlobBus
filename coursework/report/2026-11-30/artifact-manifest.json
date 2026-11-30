@@ -1,0 +1,18 @@
+{
+  "artifact": "BlobBus_Coursework_Report.docx",
+  "sha256": "2bd4d4b418cf6cc24e9685aa126e83ff9526d1b80e7e7f793c882a0a9f33c135",
+  "bytes": 2787143,
+  "pages": 82,
+  "headings": 52,
+  "figures": 40,
+  "numberedTables": 15,
+  "uiCaptures": 35,
+  "formalUmlDiagrams": 3,
+  "references": 13,
+  "sourceFiles": 41,
+  "sourceDirectory": "source",
+  "formatValidation": "source/format-validation.json",
+  "visualReview": "source/page-review.json",
+  "runtimeCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "finalVerificationSha256": "a8a81a87788c0526a47e5903be71a14f3be8924b18528b96da18c465e0b18bff"
+}

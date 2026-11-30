@@ -1,0 +1,72 @@
+{
+  "environment": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM_FIXTURE_EL_CL_REAL_KZG",
+  "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "trackedChanges": true,
+  "configHash": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+  "browser": "143.0.7499.0",
+  "captures": [
+    {
+      "id": "SC-024",
+      "file": "SC-024.png",
+      "capturedAt": "2026-11-30T00:27:30.668Z",
+      "role": "viewer",
+      "route": "/events/publication/82822d6d-12fa-4628-8c70-2a2ad475652b",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "caption": "Из истории события открыта конкретная публикация, привязанная к блоку и транзакции.",
+      "sha256": "e553f15689346a9e1a34d17fe9c3cf7de186fc98b2ca1f354b1ebe5160b455c9",
+      "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+      "publicationId": "82822d6d-12fa-4628-8c70-2a2ad475652b"
+    },
+    {
+      "id": "SC-020",
+      "file": "SC-020.png",
+      "capturedAt": "2026-11-30T00:27:57.446Z",
+      "role": "viewer",
+      "route": "/events/lane/0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "caption": "Позиции и первый пропуск показаны в границах выбранного потока.",
+      "sha256": "38d8b5bb2f16a5a726ae2912786135f310968c4157cfff0783356c952f38171a",
+      "laneId": "0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4"
+    },
+    {
+      "id": "SC-025",
+      "file": "SC-025.png",
+      "capturedAt": "2026-11-30T00:27:57.830Z",
+      "role": "viewer",
+      "route": "/events/lane/0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "caption": "Две подписанные версии одной позиции остановили продвижение потока.",
+      "sha256": "af72f8fd85580c8b5485f7f5f0a0a6114e65c656b15b584166c8e15b2f694107",
+      "laneId": "0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4",
+      "candidateIds": [
+        "0x6eac6cb3c0447e253d51d0f6a8e3f843717674811a18ee26136a4ca25da6f464",
+        "0xd6ad8c2743c65b0a56730b5aab1f803f3c7bf60e6d6fe404ca4d2e00484b15e3"
+      ]
+    },
+    {
+      "id": "SC-026",
+      "file": "SC-026.png",
+      "capturedAt": "2026-11-30T00:28:30.516Z",
+      "role": "owner",
+      "route": "/events/publication/79b05a6d-0a30-4391-965c-30caf5df753f",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "caption": "После управляемого повтора reader проверил KZG, исход повреждённого получения сохранился в истории.",
+      "sha256": "f1f246e6061ad8cc2819b8320bb6acd8fd802b8752497dbf64cc802c5e21c2a0",
+      "operationId": "ebf41d8a-0dc6-4097-a562-ea0a57d4a9dd",
+      "publicationId": "79b05a6d-0a30-4391-965c-30caf5df753f",
+      "result": "RETRIEVED"
+    }
+  ]
+}

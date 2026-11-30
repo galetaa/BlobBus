@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "method": "Rebuilt from packaged source with explicit repository path, compared every uncompressed OOXML package member",
+  "parts": 54,
+  "all_parts_identical": true,
+  "docx_sha256": "2bd4d4b418cf6cc24e9685aa126e83ff9526d1b80e7e7f793c882a0a9f33c135",
+  "rebuild_sha256": "f398378511df16c8eab4e6d7db3318b10c623efedbf68d3f2802f361dd662e7d",
+  "note": "ZIP entry timestamps can differ while all OOXML and image payloads remain byte-identical."
+}

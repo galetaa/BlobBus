@@ -1,0 +1,35 @@
+{
+  "source": "LOCAL_POSTGRESQL_SQLITE_READER_BFF_CHROMIUM",
+  "status": "SUCCEEDED",
+  "receipt": {
+    "operationId": "9a1a7aef-4368-4733-9b65-093b4009bf71",
+    "action": "REPLAY_DELIVERY",
+    "actorId": "28eac489-bcaf-47a0-b72a-a3417641b150",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "subscriptionId": "3296484f-bfc7-449b-85ee-e3a438473d1e",
+    "deliveryId": "4587a7aa-d5af-43d2-9c64-61d12470b1b2",
+    "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+    "laneId": "0x8d938beeb135abd1e70a2c8c694b1ae5d0261057bc7f3aee2c6f30df4ea517b4",
+    "sequence": "1",
+    "previousGeneration": 0,
+    "reason": "Исправлено локальное хранилище",
+    "submittedAt": "2026-11-30T00:27:40.786Z",
+    "expiresAt": "2026-11-30T00:32:40.786Z",
+    "requestId": "92dc960a-e798-4852-86ff-27496e124597",
+    "statusUrl": "/bff/v1/delivery-operations/9a1a7aef-4368-4733-9b65-093b4009bf71",
+    "status": "SUCCEEDED",
+    "finishedAt": "2026-11-30T00:27:44.528Z",
+    "result": {
+      "replayGeneration": 1
+    }
+  },
+  "attemptsBeforeReplay": "10",
+  "remoteCursorBeforeConsumerAck": "0",
+  "nextClaimAttempt": 1,
+  "unknownResponseRetriedWithOriginalKey": true,
+  "localInboxRows": 1,
+  "localJobs": 1,
+  "consumerReplayResult": "DUPLICATE",
+  "remoteCursorAfterAck": "1",
+  "originalLeaseOutcome": "STALE"
+}

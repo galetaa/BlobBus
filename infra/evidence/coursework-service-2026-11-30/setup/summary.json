@@ -1,0 +1,200 @@
+{
+  "recordedAt": "2026-11-30T00:30:16.977413+00:00",
+  "branch": "coursework/operations-desk",
+  "basisCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "workingTreeChanges": false,
+  "scope": "initial-administrator-setup-and-make-launcher-control",
+  "runtime": {
+    "node": "v22.21.1",
+    "pnpm": "10.18.3",
+    "postgres": "postgres (PostgreSQL) 17.12"
+  },
+  "browser": "143.0.7499.0",
+  "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+  "transport": "One disposable PostgreSQL 17.12 cluster per invocation over loopback TCP. Test-local socket/CA paths and dynamic ports are adapted; production grants and TLS verification are unchanged.",
+  "checks": {
+    "unit": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 506.835499,
+      "log": "setup/unit-test.log",
+      "logSha256": "4cd3c714aeb100dcb4167df0ddc58a151462ce5a53b9aedc4624c368d665fafd"
+    },
+    "api": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 1382.680407,
+      "log": "setup/api-test.log",
+      "logSha256": "b717cd0dfd02d7517ba659e8be01bd7c74d38d8f1a0e409efc2a503d954ac8b0"
+    },
+    "browser": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 3959.078838,
+      "log": "setup/browser-test.log",
+      "logSha256": "2909a74640947f195c8a3c5d60f2d7c5a1562ad0c8eeece4caf110c4e53acb0d"
+    },
+    "browserLostResponse": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 4106.70861,
+      "log": "setup-lost-response/browser-test.log",
+      "logSha256": "14a8458d62abb635b69e0bde73c809cc7101b8b94f5be37105423cc1945657e7"
+    },
+    "scopedEslint": {
+      "exitCode": 0,
+      "log": "setup/scoped-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "opsTypecheck": {
+      "exitCode": 0,
+      "log": "setup/ops-typecheck.log",
+      "sourcesUnchangedSinceCheck": true
+    },
+    "makeHelp": {
+      "exitCode": 0,
+      "log": "setup/make-help.log"
+    },
+    "makeStatusStopped": {
+      "exitCode": 0,
+      "log": "setup/make-status.log"
+    }
+  },
+  "apiAssertions": [
+    "web setup disabled without explicit key",
+    "wrong Origin denied",
+    "strict payload schema",
+    "incorrect code denied",
+    "persisted attempt limit",
+    "concurrent first-owner requests yield 201 and 409",
+    "exactly one owner row",
+    "empty default job grants",
+    "ordinary login and Secure/HttpOnly/SameSite cookie",
+    "completed setup remains closed after BFF restart",
+    "exactly one BOOTSTRAP_OWNER audit"
+  ],
+  "browserEvidence": [
+    {
+      "recordedAt": "2026-11-30T00:25:09.145Z",
+      "browser": "143.0.7499.0",
+      "source": "REAL_POSTGRES_BFF_CHROMIUM",
+      "setupDefaultPublishing": false,
+      "explicitPublishingEnabled": true,
+      "normalSessionCreated": true,
+      "ownerCount": 1,
+      "staleSetupRejected": true,
+      "staleLoginPreserved": true,
+      "setupResponseLost": false,
+      "setupRequests": 1,
+      "noBootstrapRetry": true,
+      "loginAfterCompletion": true,
+      "mobileReflow": true,
+      "pageErrors": []
+    },
+    {
+      "recordedAt": "2026-11-30T00:25:09.308Z",
+      "browser": "143.0.7499.0",
+      "source": "REAL_POSTGRES_BFF_CHROMIUM",
+      "setupDefaultPublishing": false,
+      "explicitPublishingEnabled": true,
+      "normalSessionCreated": true,
+      "ownerCount": 1,
+      "staleSetupRejected": true,
+      "staleLoginPreserved": true,
+      "setupResponseLost": true,
+      "setupRequests": 1,
+      "noBootstrapRetry": true,
+      "loginAfterCompletion": true,
+      "mobileReflow": true,
+      "pageErrors": []
+    }
+  ],
+  "visualReview": {
+    "desktop": "1366x950",
+    "mobile": "390x900",
+    "horizontalOverflow": false,
+    "reviewed": [
+      "setup/first-admin.png",
+      "setup/first-admin-mobile.png",
+      "setup/login.png"
+    ],
+    "result": "Labels, input fields, checkboxes and actions are legible and aligned; mobile form reflows into one column."
+  },
+  "limitations": [
+    "Compose up/down and full make setup/start lifecycle were not executed because Docker is unavailable in this environment.",
+    "Launcher control status/stop was exercised against a real private HTTP control channel, independently of Compose.",
+    "Browser transport fault is deliberately injected only after the real PostgreSQL-backed setup handler commits; no fake authentication result is used.",
+    "No live chain transaction or public network publication is part of this scope."
+  ],
+  "sourceSha256": {
+    "Makefile": "905c18a6d3c276697fe5eadde871ba1943abc1003019c7a2a897edaef1229839",
+    "apps/dashboard/src/auth.ts": "8d187a9d60084589b75a724c191b6e9b24b5767e57b9383c0274c0fb999319b9",
+    "apps/dashboard/src/initial-setup.ts": "07daec041c22270a1cd6d3568d6c762ef42387776a67e7cdbf80e19ea07df9d4",
+    "apps/dashboard/src/cli.ts": "800ff2581c91b03858976ecb9d71d1a233176105115e0ee8fe09ece3cf7ba1fa",
+    "apps/dashboard/src/server.ts": "62fa1d7d77b229d868d6a037a99a9cd93709b4eb45dac09c4dd9b45eaec424f2",
+    "apps/dashboard/web/ui/accounts.tsx": "53487a472cdc12faa9d07598cf1c0d678d7418baf58ae3cb1546ff6156320a1b",
+    "apps/dashboard/web/ui/admin-setup.tsx": "e5b793458ec6620c27005ca7d8949852337a4c657d78cc67b4dd7a7ac2fb53e7",
+    "apps/dashboard/test/initial-setup.mjs": "07d66ece7885692fe5d8154d7b3386c2a7706eff9549e3d2f1c45a2473ed0656",
+    "apps/dashboard/test/initial-setup-browser.mjs": "60b4f51d93b7519131c5b6ebe55b2773c0e9bdf8dd3abd59a7c3a363ab2c348d",
+    "apps/dashboard/test/initial-setup-key.test.mjs": "636420217e687a235372c8019741567e120622d0b1e40bbd995f28845173febb",
+    "packages/ops/src/dev.ts": "c14183109f5bb666bbf97c059ce818a414c925dc763400e65370695399a0e2f0",
+    "packages/ops/src/local-launcher-control.ts": "27d398b78818514f99e2ef2ee114753a8f6a0aed0428eab937eaa9cf414a3c7e",
+    "packages/ops/src/web-readiness.ts": "1c4b4eabc41720ddb8d6fdcb1ed86b2bedd21adfbb468327d2a541214d0e6628",
+    "packages/ops/test/local-launcher-control.test.mjs": "9f23361278302b6038042db93afda41b343f2fc3aac70655d1c209e250b0b012",
+    "packages/ops/test/web-readiness.test.mjs": "fd34ab045d27f85dd502d1cd27079f12b2227d282505fbe7aad5b21b47a6020c",
+    "packages/ops/test/dev.integration.mjs": "1f3ebac4af8940d222c50cbae6b380af6b480a43148e1bcfac913d6e92f5cf0a",
+    "docs/08_API.md": "76b0eb17851595d2c7a0728fc12b7d794bbe89077313557af83a6798452bf449",
+    "docs/10_SECURITY.md": "7c7ae1acb3c30089758d51f3123fd2405b71a57ff1c5cab13fbcd3daf03550d0",
+    "infra/profiles/README.md": "dd4c32b3f7452e4f38ee34c8a8e0681202d197cb22656b61224005da53d5bbd8",
+    "apps/dashboard/web/pages/[[...segments]].tsx": "65d9e110d51d4b488901ee6cd51935a3c0ffb9f7088177d5d4b3dbbf989629da",
+    "apps/dashboard/web/ui/workbench.css": "2c4b919198ef843871dfe10f40e9277991f7e159f51f3b6d3bd6f7c279ea1b34"
+  },
+  "artifactSha256": {
+    "setup/after-admin-created.png": "cb7d167d2daa74bf65abc3e66b65b324b6699437634b0283b549465562c9aff7",
+    "setup/api-test.log": "b717cd0dfd02d7517ba659e8be01bd7c74d38d8f1a0e409efc2a503d954ac8b0",
+    "setup/browser-test.log": "2909a74640947f195c8a3c5d60f2d7c5a1562ad0c8eeece4caf110c4e53acb0d",
+    "setup/first-admin-mobile.png": "5164aee821f63559b0c018940a4ce3c72fedda4057b0af0f8b425982166402a7",
+    "setup/first-admin.png": "ce541d717edab5e96e4f7f30d74daf6a9dafd0cb7b37092e4e10251c8962bea2",
+    "setup/initial-setup-browser-evidence.json": "1f4e3c656f29e44090cb6f08c96971b0febca341b0f296ce6133659d147ef45c",
+    "setup/login.png": "8275bf439271f05c99758d0c8b2e9ddd4a4d9001abd56aeb2e0b02a1baaaa095",
+    "setup/make-help.log": "8847f26096642f40aae5c9c28c79898822e6c248b57ada96b22b2889d78dbe0c",
+    "setup/make-status.log": "038d6d3f2529dbf9b8e5a225b97878e1947a20cc622f9e5366dd0bebf73ba55a",
+    "setup/ops-typecheck.log": "db12ad97221988bf346c55d06788e21a01bb6a683d69266bf732ed4d6d9763c8",
+    "setup/scoped-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "setup/unit-test.log": "4cd3c714aeb100dcb4167df0ddc58a151462ce5a53b9aedc4624c368d665fafd",
+    "setup-lost-response/browser-test.log": "14a8458d62abb635b69e0bde73c809cc7101b8b94f5be37105423cc1945657e7",
+    "setup-lost-response/lost-response-after-admin-created.png": "cb7d167d2daa74bf65abc3e66b65b324b6699437634b0283b549465562c9aff7",
+    "setup-lost-response/lost-response-first-admin-mobile.png": "5164aee821f63559b0c018940a4ce3c72fedda4057b0af0f8b425982166402a7",
+    "setup-lost-response/lost-response-first-admin.png": "ce541d717edab5e96e4f7f30d74daf6a9dafd0cb7b37092e4e10251c8962bea2",
+    "setup-lost-response/lost-response-initial-setup-browser-evidence.json": "5d4f18226df584244808e8bae4fe7e786b4b57d17cb103e4f8cc1e92fb9eeccf",
+    "setup-lost-response/lost-response-login.png": "dd935fcf83d50537b49beb14e592fb2e2fbb3690bf17ab029257565b67a0c908"
+  },
+  "codeCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "headAtSummary": "46e08732b6c029f00ec89165ddb650f77f2acb7f",
+  "laterTestOnlyChanges": [
+    "apps/dashboard/test/event-content.mjs"
+  ],
+  "runtimeChangesSinceCodeCommit": [],
+  "harnessSha256": {
+    "postgres-tcp.sh": "915dec5a9290ddf1ddcb8654787e101f57a75e8e9943a3cfe9759bf86faeb689",
+    "cloud-ca-loader.mjs": "660d13308d8d7a33242b7d5e07e1b0c1da53bcef681ae2680a845201c78c265b",
+    "policy-ui-subset-loader.mjs": "bf16cab8e3b02a606e793bbe900fdea7aeaa93884cf532381509323f64d5bab7"
+  },
+  "browserBuildManifestSha256": "f93a9e78c85614ba64c4d753a36c655f1d69a230a836e45edb09221691c2e118"
+}

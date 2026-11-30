@@ -1,0 +1,409 @@
+{
+  "reference_filename": "ТП_Отчет_по_КР_fix3.docx",
+  "reference_sha256": "f23b8380c942f08fb015c8f732753ab25f83d59d12d80fd5dbf1a0e03f18330c",
+  "reference_pages": 100,
+  "reusable_reference_sha256": "188f31885437fa77cce021edc60b5ae6b93336893998d5f8becb06c0abd83abf",
+  "sections": [
+    {
+      "index": 0,
+      "page_mm": [
+        210.06152777777777,
+        296.93305555555554
+      ],
+      "margins_mm": {
+        "top": 20.0025,
+        "bottom": 20.0025,
+        "left": 30.00375,
+        "right": 15.010694444444445
+      },
+      "header_mm": 5.009444444444444,
+      "footer_mm": 5.009444444444444,
+      "different_first_page": true,
+      "section_xml": "<w:sectPr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:cx=\"http://schemas.microsoft.com/office/drawing/2014/chartex\" xmlns:cx1=\"http://schemas.microsoft.com/office/drawing/2015/9/8/chartex\" xmlns:cx2=\"http://schemas.microsoft.com/office/drawing/2015/10/21/chartex\" xmlns:cx3=\"http://schemas.microsoft.com/office/drawing/2016/5/9/chartex\" xmlns:cx4=\"http://schemas.microsoft.com/office/drawing/2016/5/10/chartex\" xmlns:cx5=\"http://schemas.microsoft.com/office/drawing/2016/5/11/chartex\" xmlns:cx6=\"http://schemas.microsoft.com/office/drawing/2016/5/12/chartex\" xmlns:cx7=\"http://schemas.microsoft.com/office/drawing/2016/5/13/chartex\" xmlns:cx8=\"http://schemas.microsoft.com/office/drawing/2016/5/14/chartex\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:aink=\"http://schemas.microsoft.com/office/drawing/2016/ink\" xmlns:am3d=\"http://schemas.microsoft.com/office/drawing/2017/model3d\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:oel=\"http://schemas.microsoft.com/office/2019/extlst\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" w:rsidR=\"00F84D3B\" w:rsidRPr=\"008846B1\" w:rsidSect=\"0086462E\">\n  <w:footerReference w:type=\"default\" r:id=\"rId49\"/>\n  <w:pgSz w:w=\"11909\" w:h=\"16834\"/>\n  <w:pgMar w:top=\"1134\" w:right=\"851\" w:bottom=\"1134\" w:left=\"1701\" w:header=\"284\" w:footer=\"284\" w:gutter=\"0\"/>\n  <w:cols w:space=\"720\"/>\n  <w:noEndnote/>\n  <w:titlePg/>\n  <w:docGrid w:linePitch=\"326\"/>\n</w:sectPr>\n"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Normal",
+      "id": "a0",
+      "base": null,
+      "font": {
+        "name": "Times New Roman",
+        "size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:default=\"1\" w:styleId=\"a0\">\n  <w:name w:val=\"Normal\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"00A30516\"/>\n  <w:pPr>\n    <w:spacing w:after=\"0\" w:line=\"360\" w:lineRule=\"auto\"/>\n    <w:ind w:firstLine=\"709\"/>\n    <w:jc w:val=\"both\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/>\n    <w:sz w:val=\"24\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Heading 1",
+      "id": "1",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": true,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"1\">\n  <w:name w:val=\"heading 1\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:link w:val=\"11\"/>\n  <w:uiPriority w:val=\"99\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"00731410\"/>\n  <w:pPr>\n    <w:keepNext/>\n    <w:widowControl w:val=\"0\"/>\n    <w:numPr>\n      <w:numId w:val=\"3\"/>\n    </w:numPr>\n    <w:autoSpaceDE w:val=\"0\"/>\n    <w:autoSpaceDN w:val=\"0\"/>\n    <w:adjustRightInd w:val=\"0\"/>\n    <w:outlineLvl w:val=\"0\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:eastAsia=\"Times New Roman\" w:cs=\"Times New Roman\"/>\n    <w:b/>\n    <w:bCs/>\n    <w:szCs w:val=\"28\"/>\n    <w:lang w:eastAsia=\"ru-RU\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Heading 2",
+      "id": "2",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": true,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"2\">\n  <w:name w:val=\"heading 2\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:link w:val=\"21\"/>\n  <w:uiPriority w:val=\"9\"/>\n  <w:unhideWhenUsed/>\n  <w:qFormat/>\n  <w:rsid w:val=\"0079088C\"/>\n  <w:pPr>\n    <w:keepNext/>\n    <w:keepLines/>\n    <w:numPr>\n      <w:ilvl w:val=\"1\"/>\n      <w:numId w:val=\"3\"/>\n    </w:numPr>\n    <w:outlineLvl w:val=\"1\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:eastAsiaTheme=\"majorEastAsia\" w:cstheme=\"majorBidi\"/>\n    <w:b/>\n    <w:szCs w:val=\"26\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Heading 3",
+      "id": "3",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": true,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"3\">\n  <w:name w:val=\"heading 3\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:link w:val=\"30\"/>\n  <w:uiPriority w:val=\"99\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"0079088C\"/>\n  <w:pPr>\n    <w:keepNext/>\n    <w:widowControl w:val=\"0\"/>\n    <w:numPr>\n      <w:ilvl w:val=\"2\"/>\n      <w:numId w:val=\"3\"/>\n    </w:numPr>\n    <w:autoSpaceDE w:val=\"0\"/>\n    <w:autoSpaceDN w:val=\"0\"/>\n    <w:adjustRightInd w:val=\"0\"/>\n    <w:jc w:val=\"left\"/>\n    <w:outlineLvl w:val=\"2\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:eastAsia=\"Times New Roman\" w:cs=\"Times New Roman\"/>\n    <w:b/>\n    <w:szCs w:val=\"32\"/>\n    <w:lang w:val=\"en-US\" w:eastAsia=\"ru-RU\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Heading 4",
+      "id": "4",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": true,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"4\">\n  <w:name w:val=\"heading 4\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:link w:val=\"40\"/>\n  <w:uiPriority w:val=\"9\"/>\n  <w:semiHidden/>\n  <w:unhideWhenUsed/>\n  <w:qFormat/>\n  <w:rsid w:val=\"0079088C\"/>\n  <w:pPr>\n    <w:keepNext/>\n    <w:keepLines/>\n    <w:numPr>\n      <w:ilvl w:val=\"3\"/>\n      <w:numId w:val=\"3\"/>\n    </w:numPr>\n    <w:spacing w:before=\"40\"/>\n    <w:outlineLvl w:val=\"3\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:asciiTheme=\"majorHAnsi\" w:eastAsiaTheme=\"majorEastAsia\" w:hAnsiTheme=\"majorHAnsi\" w:cstheme=\"majorBidi\"/>\n    <w:i/>\n    <w:iCs/>\n    <w:color w:val=\"2F5496\" w:themeColor=\"accent1\" w:themeShade=\"BF\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Body Text",
+      "id": "a4",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": 14.0,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"a4\">\n  <w:name w:val=\"Body Text\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:link w:val=\"a5\"/>\n  <w:uiPriority w:val=\"99\"/>\n  <w:rsid w:val=\"000C18DA\"/>\n  <w:pPr>\n    <w:widowControl w:val=\"0\"/>\n    <w:autoSpaceDE w:val=\"0\"/>\n    <w:autoSpaceDN w:val=\"0\"/>\n    <w:adjustRightInd w:val=\"0\"/>\n    <w:spacing w:before=\"1200\" w:line=\"240\" w:lineRule=\"auto\"/>\n    <w:ind w:firstLine=\"0\"/>\n    <w:jc w:val=\"center\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:eastAsia=\"Times New Roman\" w:cs=\"Times New Roman\"/>\n    <w:sz w:val=\"28\"/>\n    <w:szCs w:val=\"28\"/>\n    <w:lang w:eastAsia=\"ru-RU\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Header",
+      "id": "a6",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"a6\">\n  <w:name w:val=\"header\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:link w:val=\"a7\"/>\n  <w:uiPriority w:val=\"99\"/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"00C17C43\"/>\n  <w:pPr>\n    <w:tabs>\n      <w:tab w:val=\"center\" w:pos=\"4677\"/>\n      <w:tab w:val=\"right\" w:pos=\"9355\"/>\n    </w:tabs>\n    <w:spacing w:line=\"240\" w:lineRule=\"auto\"/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "Footer",
+      "id": "a8",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"a8\">\n  <w:name w:val=\"footer\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:link w:val=\"a9\"/>\n  <w:uiPriority w:val=\"99\"/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"00C17C43\"/>\n  <w:pPr>\n    <w:tabs>\n      <w:tab w:val=\"center\" w:pos=\"4677\"/>\n      <w:tab w:val=\"right\" w:pos=\"9355\"/>\n    </w:tabs>\n    <w:spacing w:line=\"240\" w:lineRule=\"auto\"/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "No Spacing",
+      "id": "aa",
+      "base": null,
+      "font": {
+        "name": "Times New Roman",
+        "size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"aa\">\n  <w:name w:val=\"No Spacing\"/>\n  <w:uiPriority w:val=\"1\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"00314542\"/>\n  <w:pPr>\n    <w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/>\n    <w:ind w:firstLine=\"709\"/>\n    <w:jc w:val=\"both\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/>\n    <w:sz w:val=\"24\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Нумерация",
+      "id": "a",
+      "base": "List Paragraph",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:customStyle=\"1\" w:styleId=\"a\">\n  <w:name w:val=\"Нумерация\"/>\n  <w:basedOn w:val=\"ab\"/>\n  <w:link w:val=\"ac\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"004A6F4D\"/>\n  <w:pPr>\n    <w:numPr>\n      <w:numId w:val=\"13\"/>\n    </w:numPr>\n  </w:pPr>\n  <w:rPr>\n    <w:lang w:val=\"en-US\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Title",
+      "id": "ad",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": 14.0,
+        "bold": true,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"ad\">\n  <w:name w:val=\"Title\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:link w:val=\"ae\"/>\n  <w:uiPriority w:val=\"10\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"004F1F33\"/>\n  <w:pPr>\n    <w:contextualSpacing/>\n    <w:jc w:val=\"center\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:eastAsiaTheme=\"majorEastAsia\" w:cstheme=\"majorBidi\"/>\n    <w:b/>\n    <w:caps/>\n    <w:sz w:val=\"28\"/>\n    <w:szCs w:val=\"56\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "List Paragraph",
+      "id": "ab",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"ab\">\n  <w:name w:val=\"List Paragraph\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:uiPriority w:val=\"34\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"003F1FA7\"/>\n  <w:pPr>\n    <w:ind w:left=\"720\"/>\n    <w:contextualSpacing/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "toc 1",
+      "id": "12",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"12\">\n  <w:name w:val=\"toc 1\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:autoRedefine/>\n  <w:uiPriority w:val=\"39\"/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"00A42D5D\"/>\n  <w:pPr>\n    <w:tabs>\n      <w:tab w:val=\"right\" w:leader=\"dot\" w:pos=\"9347\"/>\n    </w:tabs>\n    <w:jc w:val=\"left\"/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "toc 2",
+      "id": "22",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"22\">\n  <w:name w:val=\"toc 2\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:autoRedefine/>\n  <w:uiPriority w:val=\"39\"/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"0072470C\"/>\n  <w:pPr>\n    <w:spacing w:after=\"100\"/>\n    <w:ind w:left=\"240\"/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "toc 3",
+      "id": "31",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"31\">\n  <w:name w:val=\"toc 3\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:autoRedefine/>\n  <w:uiPriority w:val=\"39\"/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"0072470C\"/>\n  <w:pPr>\n    <w:spacing w:after=\"100\"/>\n    <w:ind w:left=\"480\"/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "TOC Heading",
+      "id": "af1",
+      "base": "Heading 1",
+      "font": {
+        "name": null,
+        "size_pt": 14.0,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"af1\">\n  <w:name w:val=\"TOC Heading\"/>\n  <w:basedOn w:val=\"1\"/>\n  <w:next w:val=\"a0\"/>\n  <w:uiPriority w:val=\"39\"/>\n  <w:unhideWhenUsed/>\n  <w:qFormat/>\n  <w:rsid w:val=\"00537FDE\"/>\n  <w:pPr>\n    <w:keepLines/>\n    <w:widowControl/>\n    <w:numPr>\n      <w:numId w:val=\"0\"/>\n    </w:numPr>\n    <w:autoSpaceDE/>\n    <w:autoSpaceDN/>\n    <w:adjustRightInd/>\n    <w:spacing w:line=\"259\" w:lineRule=\"auto\"/>\n    <w:ind w:firstLine=\"709\"/>\n    <w:jc w:val=\"center\"/>\n    <w:outlineLvl w:val=\"9\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:eastAsiaTheme=\"majorEastAsia\" w:cstheme=\"majorBidi\"/>\n    <w:bCs w:val=\"0\"/>\n    <w:caps/>\n    <w:sz w:val=\"28\"/>\n    <w:szCs w:val=\"32\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "toc 9",
+      "id": "9",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"9\">\n  <w:name w:val=\"toc 9\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:autoRedefine/>\n  <w:uiPriority w:val=\"39\"/>\n  <w:semiHidden/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"00B33862\"/>\n  <w:pPr>\n    <w:spacing w:after=\"100\"/>\n    <w:ind w:left=\"1920\"/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "Рисунок",
+      "id": "af2",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:customStyle=\"1\" w:styleId=\"af2\">\n  <w:name w:val=\"Рисунок\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:link w:val=\"af3\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"00D83915\"/>\n  <w:pPr>\n    <w:ind w:firstLine=\"0\"/>\n    <w:jc w:val=\"center\"/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "Code",
+      "id": "Code",
+      "base": "Normal",
+      "font": {
+        "name": "Courier New",
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:customStyle=\"1\" w:styleId=\"Code\">\n  <w:name w:val=\"Code\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"00B83FD6\"/>\n  <w:pPr>\n    <w:spacing w:line=\"240\" w:lineRule=\"auto\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:ascii=\"Courier New\" w:hAnsi=\"Courier New\"/>\n    <w:lang w:val=\"en-US\" w:eastAsia=\"ru-RU\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Link Head",
+      "id": "LinkHead",
+      "base": "TOC Heading",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:customStyle=\"1\" w:styleId=\"LinkHead\">\n  <w:name w:val=\"Link Head\"/>\n  <w:basedOn w:val=\"af1\"/>\n  <w:next w:val=\"a0\"/>\n  <w:link w:val=\"LinkHeadChar\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"00577BD2\"/>\n  <w:pPr>\n    <w:spacing w:after=\"240\"/>\n    <w:ind w:firstLine=\"0\"/>\n  </w:pPr>\n</w:style>\n"
+    },
+    {
+      "name": "source-style",
+      "id": "source-style",
+      "base": "Нумерация",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:customStyle=\"1\" w:styleId=\"source-style\">\n  <w:name w:val=\"source-style\"/>\n  <w:basedOn w:val=\"a\"/>\n  <w:qFormat/>\n  <w:rsid w:val=\"00576F2F\"/>\n  <w:pPr>\n    <w:numPr>\n      <w:numId w:val=\"18\"/>\n    </w:numPr>\n  </w:pPr>\n  <w:rPr>\n    <w:lang w:eastAsia=\"ru-RU\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Normal (Web)",
+      "id": "af4",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"af4\">\n  <w:name w:val=\"Normal (Web)\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:uiPriority w:val=\"99\"/>\n  <w:semiHidden/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"00F152AF\"/>\n  <w:pPr>\n    <w:spacing w:before=\"100\" w:beforeAutospacing=\"1\" w:after=\"100\" w:afterAutospacing=\"1\" w:line=\"240\" w:lineRule=\"auto\"/>\n    <w:ind w:firstLine=\"0\"/>\n    <w:jc w:val=\"left\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:rFonts w:eastAsia=\"Times New Roman\" w:cs=\"Times New Roman\"/>\n    <w:szCs w:val=\"24\"/>\n    <w:lang w:eastAsia=\"ru-RU\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "Caption",
+      "id": "af8",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": 9.0,
+        "bold": null,
+        "italic": true,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"af8\">\n  <w:name w:val=\"caption\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:next w:val=\"a0\"/>\n  <w:uiPriority w:val=\"35\"/>\n  <w:unhideWhenUsed/>\n  <w:qFormat/>\n  <w:rsid w:val=\"008846B1\"/>\n  <w:pPr>\n    <w:spacing w:after=\"200\" w:line=\"240\" w:lineRule=\"auto\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:i/>\n    <w:iCs/>\n    <w:color w:val=\"44546A\" w:themeColor=\"text2\"/>\n    <w:sz w:val=\"18\"/>\n    <w:szCs w:val=\"18\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "annotation text",
+      "id": "afa",
+      "base": "Normal",
+      "font": {
+        "name": null,
+        "size_pt": 10.0,
+        "bold": null,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"afa\">\n  <w:name w:val=\"annotation text\"/>\n  <w:basedOn w:val=\"a0\"/>\n  <w:link w:val=\"afb\"/>\n  <w:uiPriority w:val=\"99\"/>\n  <w:semiHidden/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"00B86EF7\"/>\n  <w:pPr>\n    <w:spacing w:line=\"240\" w:lineRule=\"auto\"/>\n  </w:pPr>\n  <w:rPr>\n    <w:sz w:val=\"20\"/>\n    <w:szCs w:val=\"20\"/>\n  </w:rPr>\n</w:style>\n"
+    },
+    {
+      "name": "annotation subject",
+      "id": "afc",
+      "base": "annotation text",
+      "font": {
+        "name": null,
+        "size_pt": null,
+        "bold": true,
+        "italic": null,
+        "underline": "None"
+      },
+      "xml": "<w:style xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" w:type=\"paragraph\" w:styleId=\"afc\">\n  <w:name w:val=\"annotation subject\"/>\n  <w:basedOn w:val=\"afa\"/>\n  <w:next w:val=\"afa\"/>\n  <w:link w:val=\"afd\"/>\n  <w:uiPriority w:val=\"99\"/>\n  <w:semiHidden/>\n  <w:unhideWhenUsed/>\n  <w:rsid w:val=\"00B86EF7\"/>\n  <w:rPr>\n    <w:b/>\n    <w:bCs/>\n  </w:rPr>\n</w:style>\n"
+    }
+  ],
+  "applied_direct_formatting": {
+    "body": {
+      "font": "Times New Roman",
+      "pt": 12,
+      "line_spacing": 1.5,
+      "first_line_twips": 709
+    },
+    "heading1": {
+      "pt": 14,
+      "bold": true,
+      "alignment": "center",
+      "first_line_twips": 0,
+      "left_twips": 0,
+      "page_break_before": true
+    },
+    "heading2": {
+      "pt": 12,
+      "bold": true
+    },
+    "figure_caption": {
+      "pt": 12,
+      "alignment": "center",
+      "first_line_twips": 0
+    },
+    "toc": {
+      "right_tab_twips": 9347,
+      "leader": "dot",
+      "field": "TOC \\o \"1-2\" \\h \\z \\u",
+      "cached_PAGE_REF": true
+    },
+    "tables": {
+      "analog_font_pt": 9,
+      "other_font_pt": 10,
+      "first_line_twips": 0,
+      "repeat_header": true,
+      "do_not_split_rows": true
+    },
+    "code": {
+      "font": "Courier New",
+      "pt": 12,
+      "line_spacing": 1,
+      "alignment": "left",
+      "first_line_twips": 0
+    }
+  },
+  "intentional_adaptations": [
+    "Discipline and three main chapters follow actual PIS criteria; sample controls the visual format.",
+    "Unknown personal/title metadata remains blank.",
+    "Code is left-aligned to avoid expanded literal spaces.",
+    "Two table identifiers have a zero-width wrap opportunity at an underscore.",
+    "Screenshots use native OOXML crop with unchanged original pixels.",
+    "TOC cache is updated from checked page bookmarks."
+  ],
+  "limits": [
+    "Rendered with LibreOffice and installed genuine Times New Roman/Courier New fonts; other renderers or font substitution may alter pagination.",
+    "Approved topic, student, group, unit and supervisor must be confirmed before submission."
+  ]
+}

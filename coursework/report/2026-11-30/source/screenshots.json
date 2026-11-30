@@ -1,0 +1,685 @@
+{
+  "setup": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/setup/first-admin.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/setup/first-admin.png",
+    "route": "/jobs — первый запуск",
+    "scenario": "Создание первого owner без ранее созданных пользователей",
+    "source": "REAL_POSTGRES_BFF_CHROMIUM",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "ce541d717edab5e96e4f7f30d74daf6a9dafd0cb7b37092e4e10251c8962bea2",
+    "pixels": [
+      1366,
+      967
+    ],
+    "crop_px": [
+      365,
+      25,
+      1000,
+      930
+    ],
+    "max_height_cm": 19.8
+  },
+  "login": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-001-login.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-001-login.png",
+    "route": "/jobs — вход",
+    "scenario": "SC-001",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "7d762dc9ddbe565730845a09d3753b95c9718bb70ed86881150832eacc61a662",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      455,
+      140,
+      910,
+      610
+    ],
+    "width_cm": 11.8
+  },
+  "users": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-002-users.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-002-users.png",
+    "route": "/users",
+    "scenario": "SC-002",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "8f7bce1b0df25ed9655ee6da743edd3de80dcc8d8d1ec88d575c65c2753e9f50",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      250,
+      100,
+      1335,
+      380
+    ]
+  },
+  "user_create": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-003-new-account.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-003-new-account.png",
+    "route": "/users — новая запись",
+    "scenario": "SC-003",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "b9a56a9cd6ff6199ba24c8d10dd4d41936e0f4e86965e52de8e512c5282f9759",
+    "pixels": [
+      1366,
+      1143
+    ],
+    "crop_px": [
+      255,
+      160,
+      995,
+      1100
+    ],
+    "max_height_cm": 19.8
+  },
+  "profile": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-007-profile.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-007-profile.png",
+    "route": "/profile",
+    "scenario": "SC-007",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "b639e8d97f7080769038d4315ac2c9647c29f320d0262a409c8e2ec6ed8629fc",
+    "pixels": [
+      1366,
+      933
+    ],
+    "crop_px": [
+      255,
+      160,
+      995,
+      710
+    ]
+  },
+  "jobs_list": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-008-jobs.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-008-jobs.png",
+    "route": "/jobs",
+    "scenario": "SC-008",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "0ad8faad22fba1439f58ea11b68913bb73699031ef360e492bf5e1dbb3ad260e",
+    "pixels": [
+      1366,
+      768
+    ]
+  },
+  "job_new": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-009-new-draft.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-009-new-draft.png",
+    "route": "/jobs/new",
+    "scenario": "SC-009",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "8337d7fb67b8b06b998ef665971dc2341afe2717947ea9089029d19f56aadc95",
+    "pixels": [
+      1366,
+      1243
+    ],
+    "crop_px": [
+      255,
+      105,
+      1025,
+      1200
+    ],
+    "max_height_cm": 19.8
+  },
+  "job_saved": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-011-reread.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-011-reread.png",
+    "route": "/jobs/:draftId",
+    "scenario": "SC-011",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "9a0e9f1a6207c8a21f28b2633e78583c327fcb3bfbe148d56b7b7d50af4640bc",
+    "pixels": [
+      1366,
+      838
+    ],
+    "crop_px": [
+      255,
+      355,
+      995,
+      800
+    ]
+  },
+  "job_edit": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-013-reread.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-013-reread.png",
+    "route": "/jobs/:draftId",
+    "scenario": "SC-013",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "ec421d7746ced774f4f079b499c5d38a07bc5fd85febad615524ca0a31e3719e",
+    "pixels": [
+      1366,
+      838
+    ],
+    "crop_px": [
+      250,
+      100,
+      1335,
+      800
+    ]
+  },
+  "job_delete": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-014-delete-review.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-014-delete-review.png",
+    "route": "/jobs/:draftId — удаление",
+    "scenario": "SC-014",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "a7ea21073c57562a5faecfb4043c6f6f5fe71540805e4a85f268aa81599a47af",
+    "pixels": [
+      1366,
+      1074
+    ],
+    "crop_px": [
+      285,
+      715,
+      965,
+      1005
+    ]
+  },
+  "job_deleted": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-015-absent-after-restart.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-015-absent-after-restart.png",
+    "route": "/jobs",
+    "scenario": "SC-015",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "24dbd0333b55e983c02f124730eee1e3f39f359bfca5e9cf67964d811b80c889",
+    "pixels": [
+      1366,
+      830
+    ],
+    "crop_px": [
+      255,
+      200,
+      1335,
+      785
+    ]
+  },
+  "job_publish": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-016-publication.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-016-publication.png",
+    "route": "/jobs/:draftId — публикация",
+    "scenario": "SC-016",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "2b83df02a1147172b303b5cbe3d56959f9f6a841e3e7a59dc48c3a8611f114bb",
+    "pixels": [
+      1366,
+      1336
+    ],
+    "crop_px": [
+      285,
+      715,
+      965,
+      1265
+    ]
+  },
+  "job_published": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/sc-017-published.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/sc-017-published.png",
+    "route": "/jobs/:draftId",
+    "scenario": "SC-017",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "e64d977240b6f348df5dbd0eac87c81ad9bf9dc95b31e1f8e3051cd693d79ae6",
+    "pixels": [
+      1366,
+      1463
+    ],
+    "crop_px": [
+      285,
+      1070,
+      965,
+      1415
+    ]
+  },
+  "job_delivery": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/job-stages-panel.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/job-stages-panel.png",
+    "route": "/jobs/:draftId — журнал",
+    "scenario": "Журнал передачи: текущая промежуточная стадия",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "101b7ef2c488dc06705cfc7318ac9e6b568bf6952bad180a3b1054e8540cc5ed",
+    "pixels": [
+      1062,
+      432
+    ]
+  },
+  "streams": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/course/reader/SC-020.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/course/reader/SC-020.png",
+    "route": "/events/lane/:laneId",
+    "scenario": "SC-020",
+    "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "38d8b5bb2f16a5a726ae2912786135f310968c4157cfff0783356c952f38171a",
+    "pixels": [
+      360,
+      800
+    ],
+    "crop_px": [
+      10,
+      62,
+      350,
+      800
+    ],
+    "width_cm": 8.0,
+    "max_height_cm": 17.3
+  },
+  "policy": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/policy/SC-021.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/policy/SC-021.png",
+    "route": "/streams/policy?version=2",
+    "scenario": "SC-021",
+    "source": "REAL_BFF_POSTGRES_CONTROLLED_POLICY_FIXTURE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "b450167c5afb791af76cff1759024ab2127389690f3740d7d86c3259e42bb0f1",
+    "pixels": [
+      360,
+      800
+    ],
+    "crop_px": [
+      10,
+      305,
+      350,
+      800
+    ],
+    "width_cm": 10.0
+  },
+  "runtime": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/policy/runtime-review.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/policy/runtime-review.png",
+    "route": "/streams/policy — управление",
+    "scenario": "Подтверждение возобновления отправки",
+    "source": "REAL_BFF_POSTGRES_CONTROLLED_POLICY_FIXTURE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "f7f8543e42d3bc5cfcb84a2a26b46c4f8ee5e52222d5860952ecaa3a7fe42135",
+    "pixels": [
+      360,
+      800
+    ],
+    "crop_px": [
+      19,
+      40,
+      341,
+      760
+    ],
+    "width_cm": 9.0,
+    "max_height_cm": 19.0
+  },
+  "events": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/reader/search-event.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/reader/search-event.png",
+    "route": "/events",
+    "scenario": "Результат поиска события",
+    "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "fd2312ac8c8587569cc86f3dee61ff92a31eaff49fcdbcc3bc6e3453d6de24fe",
+    "pixels": [
+      294,
+      750
+    ],
+    "width_cm": 8.0,
+    "max_height_cm": 19.0
+  },
+  "event_detail": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/course/reader/SC-024.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/course/reader/SC-024.png",
+    "route": "/events/publication/:publicationId",
+    "scenario": "SC-024",
+    "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "e553f15689346a9e1a34d17fe9c3cf7de186fc98b2ca1f354b1ebe5160b455c9",
+    "pixels": [
+      360,
+      800
+    ],
+    "width_cm": 8.5,
+    "max_height_cm": 18.8
+  },
+  "event_problem": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/course/reader/SC-025.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/course/reader/SC-025.png",
+    "route": "/events/lane/:laneId",
+    "scenario": "SC-025",
+    "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "af72f8fd85580c8b5485f7f5f0a0a6114e65c656b15b584166c8e15b2f694107",
+    "pixels": [
+      360,
+      800
+    ],
+    "crop_px": [
+      10,
+      340,
+      350,
+      735
+    ],
+    "width_cm": 10.0,
+    "max_height_cm": 18.8
+  },
+  "recovery": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/course/reader/SC-026.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/course/reader/SC-026.png",
+    "route": "/events/publication/:publicationId — retrieval",
+    "scenario": "SC-026",
+    "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "f1f246e6061ad8cc2819b8320bb6acd8fd802b8752497dbf64cc802c5e21c2a0",
+    "pixels": [
+      360,
+      800
+    ],
+    "crop_px": [
+      0,
+      0,
+      360,
+      789
+    ],
+    "width_cm": 8.5,
+    "max_height_cm": 18.8
+  },
+  "delivery_retry": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/reader/delivery-replay.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/reader/delivery-replay.png",
+    "route": "/deliveries/:subscriptionId",
+    "scenario": "Квитанция повтора из DLQ",
+    "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "a4f1c4c89fa00126dcd7dda31ee56ddca96ee8ac7c26a3c5b72acf6923735826",
+    "pixels": [
+      360,
+      1831
+    ],
+    "crop_px": [
+      10,
+      390,
+      350,
+      1260
+    ],
+    "width_cm": 8.0,
+    "max_height_cm": 19.0
+  },
+  "workspace": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/cloud/SC-027.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/cloud/SC-027.png",
+    "route": "/profile — профиль пространства",
+    "scenario": "SC-027",
+    "source": "REAL_TLS_POSTGRES_TWO_BROWSER_CONTEXTS",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "7cb9c0013bbd0f80a5287616c3705f43713a2900f580d6b79849e98e414f3e76",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      255,
+      80,
+      995,
+      725
+    ]
+  },
+  "workspace_edit": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/cloud/SC-028.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/cloud/SC-028.png",
+    "route": "/workspaces — представления",
+    "scenario": "SC-028",
+    "source": "REAL_TLS_POSTGRES_TWO_BROWSER_CONTEXTS",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "dbf04ce7d8bc3e0a55d37d5c5d16a1c6271fd7c66a0d62c8203a65547a646deb",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      255,
+      160,
+      995,
+      645
+    ]
+  },
+  "workspace_conflict": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/cloud/SC-030.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/cloud/SC-030.png",
+    "route": "/profile — конфликт revision",
+    "scenario": "SC-030",
+    "source": "REAL_TLS_POSTGRES_TWO_BROWSER_CONTEXTS",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "f16630de9d8651914eec14be1a2a3155454bb96ec835aead2a708a983ea20c07",
+    "pixels": [
+      390,
+      844
+    ],
+    "width_cm": 8.5,
+    "max_height_cm": 18.8
+  },
+  "workspace_outage": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/cloud/SC-031.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/cloud/SC-031.png",
+    "route": "/profile — общая БД недоступна",
+    "scenario": "SC-031",
+    "source": "REAL_TLS_POSTGRES_CONTROLLED_OUTAGE",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "4ea62a26c19c04330a84cdb12d7949b26c74b35c96f41d4961eb4b854901d3e6",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      285,
+      135,
+      965,
+      695
+    ]
+  },
+  "benchmark_lab": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/research-workspace-desktop-full.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/research-workspace-desktop-full.png",
+    "route": "/benchmarks",
+    "scenario": "Общий экран исследования",
+    "source": "REAL_BFF_POSTGRES_MODEL_UI",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "de399fbfbbb935e5cb58a248420f41e0c17847b4ac57cd7f124179202d5f47c1",
+    "pixels": [
+      1366,
+      2633
+    ],
+    "crop_px": [
+      0,
+      0,
+      1366,
+      500
+    ]
+  },
+  "research_design": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/research-catalog-desktop.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/research-catalog-desktop.png",
+    "route": "/benchmarks/research",
+    "scenario": "Выбор вопроса и фактора",
+    "source": "REAL_BFF_POSTGRES_MODEL_UI",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "c945a6879dadebb8c28c278c6ab0c9cbf7846397c7f98d532cd46014effb7803",
+    "pixels": [
+      1366,
+      1442
+    ],
+    "crop_px": [
+      255,
+      570,
+      995,
+      1195
+    ]
+  },
+  "benchmark_preflight": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/course/jobs/SC-033.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/course/jobs/SC-033.png",
+    "route": "/benchmarks — проверка",
+    "scenario": "SC-033",
+    "source": "REAL_BFF_POSTGRES_SIMULATED_EXOGENOUS",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "add19e48b087943033635c219432d55f01b3957521b3f6ed588b3422d2006aaa",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      255,
+      0,
+      995,
+      768
+    ]
+  },
+  "benchmark_progress": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/course/jobs/SC-034.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/course/jobs/SC-034.png",
+    "route": "/benchmarks/:runId",
+    "scenario": "SC-034",
+    "source": "REAL_BFF_POSTGRES_SIMULATED_EXOGENOUS",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "5710802bccef420fa55c19f3a74d9c75f193ba4ad65602b070ec2d79edd9cd9b",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      255,
+      350,
+      995,
+      725
+    ]
+  },
+  "benchmark_result": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/research/research-result-desktop.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/research/research-result-desktop.png",
+    "route": "/benchmarks/research/:runId",
+    "scenario": "Независимое воспроизведение",
+    "source": "REAL_BFF_POSTGRES_DETACHED_MODEL_REPLAY",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "08cdd01594b79d3389e616929f5d366d92323f85f2669b65db8fbd056c88e489",
+    "pixels": [
+      1366,
+      1782
+    ],
+    "crop_px": [
+      255,
+      212,
+      995,
+      780
+    ]
+  },
+  "benchmark_compare": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/course/jobs/SC-036.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/course/jobs/SC-036.png",
+    "route": "/benchmarks/:runId",
+    "scenario": "SC-036",
+    "source": "REAL_BFF_POSTGRES_SIMULATED_EXOGENOUS",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "26b640ce5e6414cfe4de9ae30b6549066fcfd2e92b379fc21e7313729fe0139b",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      255,
+      20,
+      1335,
+      690
+    ]
+  },
+  "benchmark_export": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/research-zip-mobile.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/research-zip-mobile.png",
+    "route": "/benchmarks/:runId — экспорт",
+    "scenario": "SC-037",
+    "source": "REAL_BFF_POSTGRES_SIMULATED_EXOGENOUS",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "ea9b57174fcb5fb0920d4d3bd1ba0e29d275dd2bb1a9ea377f38d004cfb80a7f",
+    "pixels": [
+      328,
+      816
+    ],
+    "width_cm": 8.0,
+    "max_height_cm": 19.0
+  },
+  "mobile": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/jobs/jobs-mobile.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/jobs/jobs-mobile.png",
+    "route": "/jobs",
+    "scenario": "SC-038",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "cf8fbde84565693b88430e51d9ffb186c0bd2aeda0276c2e15ddd9839d7f324d",
+    "pixels": [
+      390,
+      868
+    ],
+    "width_cm": 8.5,
+    "max_height_cm": 18.9
+  },
+  "validation": {
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib/infra/evidence/coursework-service-2026-11-30/course/jobs/SC-039.png",
+    "evidence_path": "infra/evidence/coursework-service-2026-11-30/course/jobs/SC-039.png",
+    "route": "/jobs/new",
+    "scenario": "SC-039",
+    "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+    "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+    "browser": "Chromium 143.0.7499.0 (fallback)",
+    "sha256": "bd1ac12fb01cc6427ba8eabcf7ce18ddbf87bcadc56c49334fab54b21c3d0fcd",
+    "pixels": [
+      1366,
+      768
+    ],
+    "crop_px": [
+      285,
+      255,
+      995,
+      500
+    ]
+  }
+}

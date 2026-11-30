@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-11-30T00:25:09.145Z",
+  "browser": "143.0.7499.0",
+  "source": "REAL_POSTGRES_BFF_CHROMIUM",
+  "setupDefaultPublishing": false,
+  "explicitPublishingEnabled": true,
+  "normalSessionCreated": true,
+  "ownerCount": 1,
+  "staleSetupRejected": true,
+  "staleLoginPreserved": true,
+  "setupResponseLost": false,
+  "setupRequests": 1,
+  "noBootstrapRetry": true,
+  "loginAfterCompletion": true,
+  "mobileReflow": true,
+  "pageErrors": []
+}

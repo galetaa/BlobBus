@@ -535,7 +535,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
   const revokedDownloadStatus = (await forbidden).status()
   assert.equal(revokedDownloadStatus, 403)
   await page
-    .getByText('Для этого действия нужны дополнительные права.')
+    .getByText('Для этого действия нужны дополнительные права.', { exact: true })
     .waitFor()
   assert.equal(await preview.count(), 0)
   await grant('payload:read')

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FORMAT = "blobbus-release-candidate-v1"
 SOURCE_ROOTS = [".node-version", ".github", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
              "tsconfig.base.json", "eslint.config.js", "apps", "contracts", "packages", "fixtures",
-             "scripts", "docs", "appendices", "AGENTS.md", "SPEC_BASELINE.md",
+             "scripts", "docs", "appendices", "SPEC_BASELINE.md",
              "README.md", "CHANGELOG.md"]
 BENCHMARK_INPUTS = "scripts/release/benchmark-inputs.txt"
 APPS = ["publisher", "reader", "dashboard", "demo-producer", "demo-consumer", "benchmark-runner"]

@@ -4,19 +4,18 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 
 | Файл | Bytes | SHA-256 |
 |---|---:|---|
-| [AGENTS.md](AGENTS.md) | 64990 | `06e130f076dea4fe3296d120ccad9faf5135c1e4e44845f211a3bc0ea4bcfb71` |
-| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1185644 | `be1bfd91691cc77dcddafef7a389aa617eba298ceeee1d228b4d4be03fc8eb26` |
+| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1120178 | `9c277e73a3b4f6e16c035f1b3613bcec8d2f80fbda20454b034c8fc91f2a14b6` |
 | [CHANGELOG.md](CHANGELOG.md) | 29945 | `947792dd238369fd1d97c38ba1bb087bb491d3afa885adef6af5ffd04abcb732` |
-| [README.md](README.md) | 23529 | `b841823ac32f4d08a82b7004e6bcfce548086d2b2d344d3e4402e31286224e10` |
+| [README.md](README.md) | 25366 | `ff4e20e2c18cb0e3ad5280045cf2ec39a4b25e7c3c3cb1df2f9db4b7181cdebf` |
 | [SPEC_BASELINE.md](SPEC_BASELINE.md) | 28317 | `c02ddbbe18b4c46cad91a7fbdc4695ac57b2e886e3c8a9be58c0f695e4f4da8c` |
 | [appendices/A_GLOSSARY.md](appendices/A_GLOSSARY.md) | 5591 | `ca9722a04b6187408b2171c8b6c769f0bc2413fda52aeadf3643135759fe87e9` |
 | [appendices/B_CONFIGURATION.md](appendices/B_CONFIGURATION.md) | 8988 | `b5066aa80572fa0c455b3090dab273bc3e2c38daffbecf10f4c02ee518e34f7c` |
 | [appendices/C_REFERENCE_VECTORS.md](appendices/C_REFERENCE_VECTORS.md) | 9358 | `52ebd4c541a71e0c9c422e9bc962f2e5606677a28da3784d18d1ddb669631127` |
-| [appendices/D_DOCUMENT_QA.md](appendices/D_DOCUMENT_QA.md) | 5497 | `6141b730ffc6d992c5897608bdc27a4335457e68eadc8d017a9bbb32cfd2ab9c` |
+| [appendices/D_DOCUMENT_QA.md](appendices/D_DOCUMENT_QA.md) | 5332 | `52a9170a90c852255a80520494fc6a2d2e6a8fe4844bcc8afcfd2384142c0f45` |
 | [appendices/E_UML_MODELS.md](appendices/E_UML_MODELS.md) | 14920 | `169d052abf0c6ff5775b297001a126a59064d213bfc9d469d90487501cfac1a8` |
 | [appendices/F_COURSEWORK_EVIDENCE.md](appendices/F_COURSEWORK_EVIDENCE.md) | 32093 | `df676cdaf189dfd45f1d1a1f4457975cf9f421bde2df05f774f882bdfc3ae44d` |
 | [docs/00_SCOPE.md](docs/00_SCOPE.md) | 17451 | `f4e4c9000d5df03f9ea11bd45899071ef9fa943054ce605cc8d85cedf39c161c` |
-| [docs/01_REQUIREMENTS.md](docs/01_REQUIREMENTS.md) | 7405 | `aac93222a404b3e310bfb38e177d06637e9dc9fa805f91074f62d76a715f108a` |
+| [docs/01_REQUIREMENTS.md](docs/01_REQUIREMENTS.md) | 7274 | `66245ebc6132c0474241a1d94ef36a96f8491eb62bae42bfff907f5eb2eb12e6` |
 | [docs/02_ARCHITECTURE.md](docs/02_ARCHITECTURE.md) | 17560 | `71acfd7603cb88be281def126f9121b5abaf2fa0c2ce5537401264cc83ca5de3` |
 | [docs/03_PROTOCOL.md](docs/03_PROTOCOL.md) | 23529 | `ec289a1a52f40fa577a7751b831f8353ffd0c7ecacda1d11750ef6402ace61ab` |
 | [docs/04_SMART_CONTRACTS.md](docs/04_SMART_CONTRACTS.md) | 17182 | `4ef746fc4b557ef7e63e83c06b9de5043462d70a998c0607d06a1dd0d72281f3` |

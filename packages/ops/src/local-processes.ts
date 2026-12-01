@@ -6,6 +6,7 @@ const listening = z.object({
   state: z.literal('LISTENING'),
   port: z.number().int().min(1).max(65535),
 })
+const dashboardFailure = /^DASHBOARD_START_FAILED_(?:CONFIGURATION|DATABASE|AUTHENTICATION|GATEWAY|CLOUD|HTTP_API|WEB_ASSETS|LISTEN|RUNNING)_(?:EADDRINUSE|EADDRNOTAVAIL|EACCES|ECONNREFUSED|ENOENT|ETIMEDOUT|28P01|42501|MIGRATION_INCOMPATIBLE|MIGRATION_DOWNGRADE_UNSUPPORTED|HTTPS_ORIGIN_REQUIRED|LOOPBACK_REQUIRED|TAILSCALE_HTTP_BIND_REQUIRED|INVALID_SETUP_KEY_FILE|INVALID_BFF_ORIGIN|FAILED)$/
 const working = z.object({ state: z.literal('RUNNING'), port: z.number().int().min(1).max(65535).optional() })
 type Entry = { name: string; child: ChildProcess; ended: Promise<void> }
 
@@ -53,16 +54,27 @@ export class LocalProcesses {
       env: { ...env, BB_SUPERVISED: '1' },
       cwd: root,
       execArgv: [],
-      stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
+      stdio: ['ignore', 'ignore', name === 'dashboard' ? 'pipe' : 'ignore', 'ipc'],
     })
+    let diagnostic: string | undefined
+    let pending = ''
+    child.stderr?.setEncoding('utf8')
+    child.stderr?.on('data', (chunk: string) => {
+      pending += chunk
+      const lines = pending.split(/\r?\n/)
+      pending = lines.pop() ?? ''
+      if (pending.length > 1024) pending = ''
+      for (const line of lines) if (dashboardFailure.test(line)) diagnostic = line
+    })
+    // close is after stderr has drained. No raw child output is forwarded.
     const ended = new Promise<void>((resolve) => {
       child.once('error', () => resolve())
-      child.once('exit', () => resolve())
+      child.once('close', () => resolve())
     })
     this.entries.push({ name, child, ended })
     void ended.then(() =>
       this.finish(
-        new Failure(4, name.toUpperCase().replaceAll('-', '_') + '_EXITED'),
+        new Failure(4, diagnostic ?? name.toUpperCase().replaceAll('-', '_') + '_EXITED'),
       ),
     )
     let timer: NodeJS.Timeout | undefined

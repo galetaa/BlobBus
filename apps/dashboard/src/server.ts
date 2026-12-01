@@ -92,8 +92,9 @@ export function dashboardServer(
   policy?: PublisherPolicyClient,
   consumer?: { origin: string; key: string },
   setupKey?: Buffer,
+  tailscaleOrigin?: string,
 ) {
-  const profile = browserOrigin(origin, local)
+  const profile = browserOrigin(origin, local, tailscaleOrigin)
   const api = Fastify({
     logger: false,
     bodyLimit: 16384,

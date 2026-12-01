@@ -15,7 +15,7 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ARCHIVE = "BlobBus_TZ_v1.1.0.zip"
-ARCHIVE_SHA = "e0a602af1eb11fe026699366ff0712f5ab5a282cddf66146f0f8d71714a11d21"
+ARCHIVE_SHA = "bd852dd2faf1a9f3a51eb14b7afa44f1ca665f27ffbe76672ebaaae678a9d9c2"
 REQ = r"REQ-[A-Z]+-\d{3}"
 TEST = r"T-[A-Z]+-\d{3}"
 LINK = re.compile(r"\]\(([^\s()]+)\)")
@@ -62,7 +62,7 @@ def ids(numbers):
 def check_archive(requirements, tests):
     path = ROOT / ARCHIVE
     ensure(
-        sha(path.read_bytes()) == ARCHIVE_SHA, "Imported specification archive changed"
+        sha(path.read_bytes()) == ARCHIVE_SHA, "Public specification archive changed"
     )
     with ZipFile(path) as archive:
         ensure(archive.testzip() is None, "ZIP CRC mismatch")
@@ -201,7 +201,7 @@ def summaries(sources):
         + (
             f"В профильных главах найдены {len(reqs)} уникальных требований ({counts['P0']} P0 и {counts['P1']} P1) и {len(tests)} тестовых сценариев. "
             f"В backlog проверены зависимости {sum(p != 'P2' for p in ranks.values())} основных задач и {sum(p == 'P2' for p in ranks.values())} отложенных задач. "
-            "Проверены связи REQ с задачами и тестами, локальные ссылки в модульных источниках, целостность исходного ZIP и его манифеста. "
+            "Проверены связи REQ с задачами и тестами, локальные ссылки в модульных источниках, целостность публичного ZIP и его манифеста. "
             "Результаты программных испытаний хранятся в [каталоге доказательств](../infra/evidence/).\n"
         )
     )
@@ -209,6 +209,9 @@ def summaries(sources):
 
 
 def rebase(source, name):
+    # The frozen baseline also cites a private contributor document.
+    if name == "SPEC_BASELINE.md":
+        source = source.replace("[AGENTS.md](AGENTS.md)", "`AGENTS.md`")
     directory = posixpath.dirname(name)
     fence = None
     table_width = None
@@ -258,7 +261,6 @@ def rebase(source, name):
 def build(check):
     chapters = [
         "SPEC_BASELINE.md",
-        "AGENTS.md",
         "CHANGELOG.md",
         *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "docs").glob("*.md")),
         *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "appendices").glob("*.md")),

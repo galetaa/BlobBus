@@ -253,7 +253,10 @@ async function stopLauncher(s, invoke, recover) {
   await privateDir(s.directory)
   await privateDir(join(s.directory, 'apps'))
   try {
-    await invoke(node(), ['packages/ops/src/dev.ts', 'stop', ...args], demoEnv(s.directory))
+    const env = demoEnv(s.directory)
+    if (process.platform === 'linux' && s.directory === join(stateBase(await realpath(homedir())), profile))
+      env.BB_MAIN_DEMO_RECOVER_STALE = '1'
+    await invoke(node(), ['packages/ops/src/dev.ts', 'stop', ...args], env)
   } catch (error) {
     if (error?.exitCode !== 4) throw error
     if (await recover(s, invoke) === false) throw error

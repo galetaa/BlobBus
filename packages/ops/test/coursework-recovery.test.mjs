@@ -82,6 +82,18 @@ test('a stale record pointing to an unrelated live PID is removed without signal
   process.kill(foreign.p.pid, 0)
 })
 
+test('a dead launcher leaves no orphan dashboard or stale record', { skip: !supported }, async (t) => {
+  const s = await fixture(t)
+  const launcher = await s.launcher()
+  const dashboard = await s.dashboard()
+  await s.save(launcher.p.pid)
+  launcher.p.kill('SIGKILL')
+  await launcher.ended
+  await s.recover()
+  assert.deepEqual(await dashboard.ended, { code: 0, signal: null })
+  await assert.rejects(readFile(s.file), { code: 'ENOENT' })
+})
+
 test('a verified unresponsive launcher stops gracefully and orphan dashboard is also stopped', { skip: !supported }, async (t) => {
   const s = await fixture(t)
   const launcher = await s.launcher()

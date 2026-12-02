@@ -96,6 +96,9 @@ export async function controlLocalLauncher(directory: string, action: 'status' |
   const saved = await readRecord(directory)
   if (!saved) return { state: 'STOPPED', running: false }
   if (!processExists(saved.pid)) {
+    // The managed launcher verifies orphaned children against this record.
+    if (action === 'stop' && process.env.BB_MAIN_DEMO_RECOVER_STALE === '1')
+      throw new Failure(4, 'LOCAL_LAUNCHER_UNREACHABLE')
     if (action === 'stop') await removeOwned(directory, saved.instance)
     return { state: 'STOPPED', running: false, staleState: action !== 'stop' }
   }

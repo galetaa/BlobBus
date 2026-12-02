@@ -188,6 +188,15 @@ export function discoverWeightedPlan(
   onDiscovery?: DiscoveryObserver,
 ) {
   return discoveryTransaction(db, onDiscovery, async (c) => {
+    // A cold context can have thousands of heads before ANALYZE observes it.
+    // Prefer the ordered EDF/rotation indexes over sorting an underestimated
+    // context. Only this read-only tick uses these settings. JIT would compile
+    // the small, unavoidable final page sorts at their inflated planner cost.
+    await c.query(`
+      SET LOCAL enable_sort = off;
+      SET LOCAL enable_incremental_sort = off;
+      SET LOCAL jit = off
+    `)
     const cursor = await loadFairCursor(c, ctx)
     const counter = (
       await c.query(

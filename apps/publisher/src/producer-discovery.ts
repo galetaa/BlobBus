@@ -3,6 +3,12 @@ import { address, bytes32, type Address, type Bytes32 } from '@blobbus/protocol'
 import { dbBytes, dbHex } from '@blobbus/db/transaction'
 import type { ProducerCredit } from '@blobbus/scheduler'
 
+// All persisted addresses/lane IDs have fixed widths of 20/32 bytes. These
+// open bytea bounds sort outside both domains, including their all-zero and
+// all-ones keys. They keep optional cursors as B-tree seek conditions.
+const beforeKeys = Buffer.alloc(0)
+const afterKeys = Buffer.alloc(33, 0xff)
+
 export interface DiscoveryRow {
   producer: Buffer
   lane_id: Buffer
@@ -27,22 +33,22 @@ export async function normalProducerPage(
 ) {
   async function read(after: Address | null, through: Address | null, limit: number) {
     const { rows } = await c.query<{ producer: Buffer }>({
-      name: 'bb_normal_producers_v2',
+      name: 'bb_normal_producers_v3',
       text: `WITH RECURSIVE page AS (
         (SELECT producer,1 AS ordinal FROM publisher.lane_queue_heads
-         WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3
-           AND ($4::bytea IS NULL OR producer>=$4) AND ($5::bytea IS NULL OR producer<$5)
-         ORDER BY producer,lane_id LIMIT 1)
+         WHERE (context_id,producer) >= ($1::uuid,$4::bytea)
+           AND (context_id,producer) < ($1,$5::bytea) AND not_before<=$2 AND effective_deadline>$3
+         ORDER BY context_id,producer,lane_id LIMIT 1)
         UNION ALL
         SELECT h.producer,p.ordinal+1 FROM page p CROSS JOIN LATERAL (
           SELECT producer FROM publisher.lane_queue_heads
-          WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3
-            AND producer>p.producer AND ($5::bytea IS NULL OR producer<$5)
-          ORDER BY producer,lane_id LIMIT 1
+          WHERE (context_id,producer) > ($1,p.producer)
+            AND (context_id,producer) < ($1,$5::bytea) AND not_before<=$2 AND effective_deadline>$3
+          ORDER BY context_id,producer,lane_id LIMIT 1
         ) h WHERE p.ordinal<$6
       ) SELECT producer FROM page ORDER BY ordinal`,
-      values: [ctx, now, guard, after ? dbBytes(after) : null,
-        through ? dbBytes(through) : null, limit],
+      values: [ctx, now, guard, after ? dbBytes(after) : beforeKeys,
+        through ? dbBytes(through) : afterKeys, limit],
     })
     return rows.map((r) => address(dbHex(r.producer)))
   }
@@ -94,20 +100,19 @@ export async function normalLaneDiscovery(
   async function read(ranges: readonly Range[], limit: number) {
     if (!ranges.length || !limit) return []
     const { rows } = await c.query<DiscoveryRow>({
-      name: 'bb_normal_lane_page_v1',
+      name: 'bb_normal_lane_page_v2',
       text: `SELECT h.* FROM unnest($4::bytea[],$5::bytea[],$6::bytea[])
         WITH ORDINALITY p(producer,after_lane,before_lane,ordinal)
         CROSS JOIN LATERAL (
           SELECT ${headColumns} FROM publisher.lane_queue_heads
-          WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3
-            AND producer=p.producer
-            AND (p.after_lane IS NULL OR lane_id>p.after_lane)
-            AND (p.before_lane IS NULL OR lane_id<p.before_lane)
-          ORDER BY lane_id LIMIT $7
+          WHERE (context_id,producer,lane_id) > ($1::uuid,p.producer,p.after_lane)
+            AND (context_id,producer,lane_id) < ($1,p.producer,p.before_lane)
+            AND not_before<=$2 AND effective_deadline>$3
+          ORDER BY context_id,producer,lane_id LIMIT $7
         ) h ORDER BY p.ordinal,h.lane_id`,
       values: [ctx, now, guard, ranges.map((r) => dbBytes(r.producer)),
-        ranges.map((r) => r.after ? dbBytes(r.after) : null),
-        ranges.map((r) => r.before ? dbBytes(r.before) : null), limit],
+        ranges.map((r) => r.after ? dbBytes(r.after) : beforeKeys),
+        ranges.map((r) => r.before ? dbBytes(r.before) : afterKeys), limit],
     })
     readHeads += rows.length
     if (readHeads > headBudget) throw new Error('QUEUE_CANDIDATE_LIMIT')

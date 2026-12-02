@@ -143,6 +143,10 @@ test('bounded discovery rotates past 128 producers without stream-dependent star
 })
 
 test('4096 singleton streams cannot turn producer discovery into an unbounded scan', async (t) => {
+  // The planner knows about an existing context before the new hot context
+  // is admitted. This exercises the interval before the next auto-analyze.
+  await fixture({ split: 128, depth: 128 })
+  await owner.query('ANALYZE publisher.lane_queue_heads')
   const ctx = await fixture({ split: 4096, depth: 4096 })
   const observer = await observeDiscovery(runtime)
   const plan = await discoverWeightedPlan(observer.db, ctx, now, {})
@@ -151,6 +155,21 @@ test('4096 singleton streams cannot turn producer discovery into an unbounded sc
   t.diagnostic(JSON.stringify(scans))
   assert(scans.rowsRead <= 4096)
   assert.equal(new Set(plan.result.service.map((s) => s.producer)).size, 3)
+
+  // Resume the page after the heavily split producer on a generic prepared
+  // plan. Both producer and lane cursor predicates must remain index bounds.
+  await runtime.query(`UPDATE publisher.scheduler_state SET discovery_producer_cursor=$2,
+    lane_cursor=$3 WHERE context_id=$1`, [ctx, bytes(hex(2, 20)),
+    Buffer.from(ctx.replaceAll('-', '') + (4000).toString(16).padStart(32, '0'), 'hex')])
+  const warm = new pg.Pool({ user: 'bb_test_publisher', max: 1, options: '-c plan_cache_mode=force_generic_plan' })
+  t.after(() => warm.end())
+  const resumedObserver = await observeDiscovery(warm)
+  const resumed = await discoverWeightedPlan(resumedObserver.db, ctx, now, {})
+  const resumedScans = resumedObserver.take()
+  t.diagnostic(JSON.stringify({ resumedRowsRead: resumedScans.rowsRead }))
+  assert(resumedScans.rowsRead <= 4096)
+  bounds(resumed)
+  assert.equal(new Set(resumed.result.service.map((s) => s.producer)).size, 3)
 })
 
 test('4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget', async (t) => {

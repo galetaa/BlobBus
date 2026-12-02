@@ -19,9 +19,10 @@ ifeq ($(PROFILE),local-demo)
 ifeq ($(strip $(CONFIG)$(BB_CONFIG_FILE)$(filter-out $(HOME)/.local/state/blobbus-main,$(BB_INFRA_STATE_DIR))),)
 MAIN_DEMO := 1
 override export BB_INFRA_STATE_DIR := $(HOME)/.local/state/blobbus-main
+override export BB_MAIN_DEMO_PORT := $(DEMO_PORT)
 endif
 endif
-DEMO_ENV = BB_MAIN_DEMO_PORT="$(DEMO_PORT)" BB_COURSEWORK_PNPM="$(PNPM)" BB_COURSEWORK_NODE="$(NODE)"
+DEMO_ENV = BB_COURSEWORK_PNPM="$(PNPM)" BB_COURSEWORK_NODE="$(NODE)"
 START_ENV = BB_ALLOW_LOCAL_HTTP="$(LOCAL_HTTP)" BB_TAILSCALE_HTTP="$(if $(filter 1,$(TAILSCALE)),true,false)" BB_TAILSCALE_HOST="$(TAILSCALE_HOST)"
 LEGACY_PROJECTS ?=
 

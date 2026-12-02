@@ -111,6 +111,9 @@ export function dashboardServer(
   }
   function acceptsOrigin(r: FastifyRequest) {
     if (profile.cookie !== 'bb_local_session') return r.headers.origin === profile.origin
+    // A single configured local origin also serves direct API clients.
+    // Extra browser aliases require a matching Host and bound interface.
+    if (!tailscaleOrigin && r.headers.origin === profile.origin) return true
     const host = r.headers.host
     if (!host || r.headers.origin !== 'http://' + host) return false
     const address = r.raw.socket.localAddress

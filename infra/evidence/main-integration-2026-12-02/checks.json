@@ -118,5 +118,23 @@
     "after": 376,
     "limit": 4096
   },
-  "formalR1Qualification": "OPEN"
+  "formalR1Qualification": "OPEN",
+  "releaseIntegrity": {
+    "state": "INTEGRITY_VERIFIED",
+    "commit": "881aada737190bc599e7458347814aee66f3eb12",
+    "sha256": "23c1770b7891551ee7206352f298fa9a6495cf6789b4c9cb0a97d72724e390d9",
+    "buildSha256": "255c0679874369ffb6aa8aec7b1d6aa4e4bfdcea02b425772677dca7475f233e",
+    "members": 2248
+  },
+  "releaseToolPythonTestsPassed": 10,
+  "liveDrills": {
+    "applications": {
+      "passed": true,
+      "evidence": "live-publication.json"
+    },
+    "senderRecoveryWithFinality": {
+      "passed": true,
+      "evidence": "recovery.json"
+    }
+  }
 }

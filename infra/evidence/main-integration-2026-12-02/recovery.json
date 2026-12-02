@@ -1,0 +1,86 @@
+{
+  "chainId": "4311928",
+  "genesisHash": "0xac29a42ca2ca917612e5aad0936bb58ffd2db512065efc9e693347638ceda6b4",
+  "eventId": "0xe2715319f1a9794eb79265eecc28ce2b246e6fc3fc4d58fc4fc88d2956da9eee",
+  "sender": {
+    "next_nonce": "0",
+    "paused_reason": "UNEXPECTED_NONCE_CONSUMED",
+    "evidence_rows": "1",
+    "attempts": "0",
+    "ledger_entries": "0"
+  },
+  "sourceBackupSha256": "da79b06b76fed577468580df79ee8ecc785f8779b6418cd33050a7635d5c5721",
+  "backupCutoff": "2026-12-02T00:15:54.238Z",
+  "restoreAndInvestigateMs": 11714,
+  "readerOccurrence": {
+    "eventId": "0xe2715319f1a9794eb79265eecc28ce2b246e6fc3fc4d58fc4fc88d2956da9eee",
+    "transactionHash": "0x847921fb1f6eeb1dd4671ef96aad0113d54ac77e9490cd1da378517d3bd64442",
+    "blockHash": "0x4cb50a53129085790a31bb19ee6cc0205bab76d52bf79cd367156cc0e6e344b7",
+    "blockNumber": "268",
+    "canonical": true,
+    "finalized": true,
+    "availability": "AVAILABLE",
+    "structure": "VALID",
+    "authorized": true,
+    "signature": "VALID",
+    "versionedHash": "0x0134ad739c132537c05c08f6611cf3c30886652148e2591587a71366b0aafb2a",
+    "payloadHash": "0x81b4f42d7fc7fe76c97de0d78d9d3e4cd18a6bff1038df0ac833790ec78e8951"
+  },
+  "consumerRedelivery": {
+    "backupManifestSha256": "32747cc93bb8e9f7ba76730537e7cd83fd1907295d2cb2794afe3b69165fefaa",
+    "cutoff": "2026-12-02T00:20:38.445Z",
+    "subscriptionId": "76085c97-5320-4434-acf7-afc507b3a789",
+    "eventId": "0xe2715319f1a9794eb79265eecc28ce2b246e6fc3fc4d58fc4fc88d2956da9eee",
+    "originalDeliveryId": "7bd7d440-7b23-4804-a8b8-db52d91f4216",
+    "recoveredDeliveryId": "f688ceaa-9908-42a4-a1e9-e0a4999a752a",
+    "localCommitId": "82361bc2-596d-412d-ad37-859540cc3d5a",
+    "jobState": "CREATED",
+    "localCursor": "1",
+    "cursorRevision": 1,
+    "remoteCursor": "1",
+    "first": {
+      "received": 1,
+      "applied": 0,
+      "duplicates": 1,
+      "rejected": 0,
+      "recovered": {
+        "acknowledged": 0,
+        "stale": 0,
+        "pending": 0
+      },
+      "sent": {
+        "acknowledged": 1,
+        "stale": 0,
+        "pending": 0
+      }
+    },
+    "second": {
+      "received": 0,
+      "applied": 0,
+      "duplicates": 0,
+      "rejected": 0,
+      "recovered": {
+        "acknowledged": 0,
+        "stale": 0,
+        "pending": 0
+      },
+      "sent": {
+        "acknowledged": 0,
+        "stale": 0,
+        "pending": 0
+      }
+    }
+  },
+  "completeBudgetAudit": {
+    "anchorHash": "0xa8d5eece9120bd0af6f674d91ee2b2dc1c5213567c9c0c8d0e778e577d8f5b5c",
+    "entries": "1",
+    "initialNonce": "0",
+    "finalizedNonce": "1",
+    "paidWei": "26118000313898",
+    "unattributedWei": "26118000313898",
+    "matchedContextWei": "0",
+    "needsReview": true
+  },
+  "staleBudgetClassification": "UNKNOWN_TRANSACTION",
+  "originalBudgetClassification": "MATCHED"
+}

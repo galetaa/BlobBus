@@ -8,6 +8,7 @@ infra/evidence/main-integration-2026-12-02/admission-receipt.png
 infra/evidence/main-integration-2026-12-02/checks.json
 infra/evidence/main-integration-2026-12-02/launcher.json
 infra/evidence/main-integration-2026-12-02/live-publication.json
+infra/evidence/main-integration-2026-12-02/recovery.json
 infra/evidence/main-integration-2026-12-02/transport.json
 infra/evidence/main-operations-2026-11-30/README.md
 infra/evidence/main-operations-2026-11-30/SHA256SUMS

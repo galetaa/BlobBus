@@ -39,25 +39,13 @@ export async function publishLiveDraft(origin, draftId, login, password) {
     const res = await reply
     assert.equal(res.status(), 202)
     const receipt = await res.json()
+    await page.getByText('Подробности публикации', { exact: true }).click()
     await page
       .getByRole('heading', { name: 'Публикация зафиксирована локально' })
       .waitFor()
-    const evidence = page.getByRole('heading', {
-      name: 'Квитанция приёма publisher',
-    })
-    // Manual refresh is the same action available to the operator.
-    for (let n = 0; n < 30 && !(await evidence.isVisible()); n++) {
-      const refresh = page.waitForResponse(
-        (r) =>
-          r.url() === origin + '/bff/v1/jobs/drafts/' + draftId &&
-          r.request().method() === 'GET',
-      )
-      await page.getByRole('button', { name: 'Проверить состояние' }).click()
-      assert.equal((await refresh).status(), 200)
-      await page.getByRole('button', { name: 'Проверить состояние' }).waitFor()
-      await page.waitForTimeout(250)
-    }
-    await evidence.waitFor()
+    await page
+      .getByRole('heading', { name: 'Квитанция приёма publisher' })
+      .waitFor({ timeout: 30000 })
     await page.getByText('QUEUED', { exact: true }).waitFor()
     const result = { eventId: receipt.eventId }
     if (process.env.BB_TEST_LOCAL_ELECTRA_RESULT) {

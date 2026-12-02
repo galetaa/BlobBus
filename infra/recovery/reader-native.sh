@@ -12,6 +12,10 @@ script_dir=$(cd "$(dirname "$0")" && pwd)
 bin=$(pg_config --bindir)
 target_env=(env -i PATH="$PATH" HOME="$stage" LC_ALL=C PGHOST="$stage/data" PGPORT=5432 PGUSER=bb_rebuild_admin PGDATABASE=postgres PGCONNECT_TIMEOUT=5)
 sql=("$bin/psql" -XqAtw -v ON_ERROR_STOP=1)
+# The destination can exceed sockaddr_un.sun_path. Keep only the temporary
+# listener at a short private path, outside the restored data directory.
+socket_dir=''
+socket_args=()
 stop_cluster(){
   if [[ -f "$stage/data/postmaster.pid" ]]; then
     "${target_env[@]}" "$bin/pg_ctl" -D "$stage/data" -m fast -w stop >/dev/null
@@ -19,6 +23,7 @@ stop_cluster(){
 }
 cleanup(){
   stop_cluster
+  if [[ -n $socket_dir ]]; then rmdir -- "$socket_dir"; socket_dir=''; fi
   if [[ -d "$stage/data" ]]; then
     cat > "$stage/data/pg_hba.conf" <<'HBA'
 local all all reject
@@ -51,6 +56,9 @@ host all all 0.0.0.0/0 reject
 host all all ::0/0 reject
 HBA
 else
+  socket_dir=$(mktemp -d /tmp/blobbus-pg.XXXXXXXX)
+  target_env+=(PGHOST="$socket_dir")
+  socket_args=(-o "-k $socket_dir")
   cat >> "$stage/data/postgresql.conf" <<'CONF'
 listen_addresses=''
 unix_socket_directories='.'
@@ -58,7 +66,7 @@ unix_socket_permissions=0700
 port=5432
 CONF
 fi
-"${target_env[@]}" "$bin/pg_ctl" -D "$stage/data" -l "$stage/postgres.log" -w start >/dev/null
+"${target_env[@]}" "$bin/pg_ctl" -D "$stage/data" -l "$stage/postgres.log" "${socket_args[@]}" -w start >/dev/null
 "${target_env[@]}" "${sql[@]}" <<'SQL'
 CREATE ROLE bb_migrator NOLOGIN;
 CREATE ROLE bb_reader NOLOGIN;

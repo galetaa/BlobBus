@@ -25,7 +25,9 @@ export async function verifyCloudRecovery({
   winningKey,
   first,
 }) {
-  const work = await mkdtemp(join(tmpdir(), 'bb-cloud-recovery-'))
+  // A valid backup path may be longer than a PostgreSQL Unix socket address.
+  const work = await mkdtemp(join(tmpdir(), 'bb-cloud-recovery-' + 'x'.repeat(90)))
+  const socketDir = await mkdtemp('/tmp/blobbus-cloud-pg-')
   try {
     const pass = randomBytes(32).toString('hex')
     await admin.query("ALTER ROLE test_ws_migration PASSWORD '" + pass + "'")
@@ -104,7 +106,7 @@ export async function verifyCloudRecovery({
     )
     // Provision only this disposable drill destination after checking deny-all.
     // TCP fixtures use fresh SCRAM credentials, never a temporary trust listener.
-    let options = { host: data, port: 5432, database: 'bb_drill', max: 1 }
+    let options = { host: socketDir, port: 5432, database: 'bb_drill', max: 1 }
     const restoredPassword = randomBytes(32).toString('hex')
     if (process.env.BB_TEST_PG_TRANSPORT === 'tcp') {
       const listener = createServer()
@@ -148,6 +150,7 @@ export async function verifyCloudRecovery({
       '-w',
       '-l',
       join(work, 'isolated.log'),
+      ...(process.env.BB_TEST_PG_TRANSPORT === 'tcp' ? [] : ['-o', '-k ' + socketDir]),
       'start',
     ])
     const owner = new pg.Pool({ ...options, user: 'bb_restore_admin' }),
@@ -246,6 +249,7 @@ export async function verifyCloudRecovery({
       await run(pgctl, ['-D', data, '-m', 'fast', '-w', 'stop'])
     }
   } finally {
+    await rm(socketDir, { recursive: true, force: true })
     await rm(work, { recursive: true, force: true })
   }
 }

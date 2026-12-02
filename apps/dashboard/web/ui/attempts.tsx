@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import Link from 'next/link'
 import { Fragment, useState, useRef, useEffect } from 'react'
 import { z } from 'zod'
@@ -349,7 +350,7 @@ function Reconcile({
           onClick={() =>
             void run(
               command ?? {
-                key: crypto.randomUUID(),
+                key: commandId(),
                 body: {
                   appId: attempt.appId,
                   expectedRevision: attempt.revision,

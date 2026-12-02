@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import {
   limitFields,
   amountUnit,
@@ -320,7 +321,7 @@ export function PolicyEditor({
               : {}),
       })
       const command = {
-        key: crypto.randomUUID(),
+        key: commandId(),
         action,
         body,
         path:

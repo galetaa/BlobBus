@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import {
@@ -299,7 +300,7 @@ export function RuntimeControl({
               dialog.current?.close()
               void submit({
                 action: selection.action,
-                key: crypto.randomUUID(),
+                key: commandId(),
                 body,
               })
             }}

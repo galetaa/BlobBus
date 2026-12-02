@@ -17,6 +17,7 @@ import { DashboardAuth } from '../dist/auth.js'
 import { OwnerUsers } from '../dist/users.js'
 import { Passwords } from '../dist/password.js'
 import { dashboardServer } from '../dist/server.js'
+import { listenDashboard } from '../dist/listen.js'
 import { mountWeb } from '../dist/web.js'
 
 const loseSetupResponse = process.env.BB_TEST_SETUP_LOST_RESPONSE === '1'
@@ -40,14 +41,17 @@ test(`browser creates the first administrator, ${loseSetupResponse ? 'recovers f
   await new Promise((resolve, reject) => { reserve.once('error', reject); reserve.listen(0, '127.0.0.1', resolve) })
   const port = reserve.address().port
   await new Promise((resolve) => reserve.close(resolve))
-  const origin = `http://127.0.0.1:${port}`
+  const tail = process.env.BB_TEST_TAILSCALE_IP
+  const origin = `http://${tail ?? '127.0.0.1'}:${port}`
+  const localOrigin = `http://localhost:${port}`
+  const browserOrigin = tail ? origin : localOrigin
   const api = dashboardServer(auth, new JobDraftClient(producerOrigin, service), origin, users, true,
-    undefined, undefined, undefined, undefined, undefined, key)
+    undefined, undefined, undefined, undefined, undefined, key, undefined, tail ? origin : undefined)
   await mountWeb(api, 'local-demo', 'BlobBus', true)
-  await api.listen({ host: '127.0.0.1', port })
+  await listenDashboard(api, tail ?? '127.0.0.1', port, Boolean(tail))
   t.after(() => api.close())
   const browser = await chromium.launch({ executablePath: process.env.BB_CHROMIUM_PATH, headless: true,
-    args: ['--no-sandbox', '--disable-dev-shm-usage'] })
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--proxy-server=direct://', '--proxy-bypass-list=*'] })
   t.after(() => browser.close())
   const context = await browser.newContext({ viewport: { width: 1366, height: 950 } })
   const staleContext = await browser.newContext({ viewport: { width: 1100, height: 900 } })
@@ -57,7 +61,7 @@ test(`browser creates the first administrator, ${loseSetupResponse ? 'recovers f
   const evidence = process.env.BB_SETUP_EVIDENCE_DIR
   const evidenceName = (name) => join(evidence, (loseSetupResponse ? 'lost-response-' : '') + name)
   if (evidence) await mkdir(evidence, { recursive: true })
-  await Promise.all([page.goto(origin + '/jobs'), stale.goto(origin + '/jobs')])
+  await Promise.all([page.goto(browserOrigin + '/jobs'), stale.goto((tail ? localOrigin : origin) + '/jobs')])
   await page.getByRole('heading', { name: 'Создайте администратора', exact: true }).waitFor()
   await stale.getByRole('heading', { name: 'Создайте администратора', exact: true }).waitFor()
   assert.equal(await page.getByLabel('Разрешить администратору отправлять задания').isChecked(), false)
@@ -76,12 +80,17 @@ test(`browser creates the first administrator, ${loseSetupResponse ? 'recovers f
     await target.getByLabel('Повторите пароль', { exact: true }).fill(password)
     await target.getByLabel('Код первоначальной настройки', { exact: true }).fill(key.toString('hex'))
   }
+  const rejected = await page.request.post(browserOrigin + '/bff/v1/auth/setup', {
+    headers: { origin: 'http://untrusted.example' }, data: {},
+  })
+  assert.equal(rejected.status(), 403)
+  assert.equal((await rejected.json()).error.code, 'ORIGIN_DENIED')
   await fill(page, 'course.admin')
   await fill(stale, 'stale.admin')
   await page.getByLabel('Разрешить администратору отправлять задания').check()
   let setupRequests = 0
   page.on('request', (request) => {
-    if (request.method() === 'POST' && request.url() === origin + '/bff/v1/auth/setup') setupRequests++
+    if (request.method() === 'POST' && request.url() === browserOrigin + '/bff/v1/auth/setup') setupRequests++
   })
   if (loseSetupResponse) await page.route('**/bff/v1/auth/setup', async (route) => {
     if (route.request().method() !== 'POST') return route.continue()
@@ -113,6 +122,22 @@ test(`browser creates the first administrator, ${loseSetupResponse ? 'recovers f
     assert.equal(manifest.authorizesLane(grant.producer, grant.producerEpoch, stream, serviceClass), true)
   assert.equal((await api.inject('/bff/v1/auth/setup')).json().state, 'COMPLETE')
   if (evidence) await page.screenshot({ path: evidenceName('after-admin-created.png'), fullPage: true })
+  if (tail) {
+    // HTTP on the tailnet is a non-secure browser context. Submit a real
+    // idempotent command here to catch accidental use of crypto.randomUUID.
+    assert.equal(await page.evaluate(() => globalThis.isSecureContext), false)
+    await page.getByRole('link', { name: 'Новое задание', exact: true }).click()
+    await page.getByLabel('Название', { exact: true }).fill('Проверка доступа через Tailscale')
+    await page.getByLabel('Исполнитель', { exact: true }).fill('gpu-01')
+    await page.getByLabel('Входной файл расчёта').setInputFiles({
+      name: 'input.txt', mimeType: 'text/plain', buffer: Buffer.from('abc'),
+    })
+    await page.getByText('Контрольная сумма готова', { exact: true }).waitFor()
+    await page.getByRole('button', { name: 'Сохранить черновик', exact: true }).click()
+    await page.getByRole('heading', { name: 'Проверка доступа через Tailscale', exact: true }).waitFor()
+    await page.reload()
+    await page.getByRole('heading', { name: 'Проверка доступа через Tailscale', exact: true }).waitFor()
+  }
   await stale.getByRole('button', { name: 'Создать администратора и войти', exact: true }).click()
   await stale.getByText('Администратор уже создан в другом окне. Перейдите ко входу.', { exact: true }).waitFor()
   await stale.getByRole('button', { name: 'Перейти ко входу', exact: true }).click()

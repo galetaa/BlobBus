@@ -147,6 +147,12 @@ export function loadProfile(
       throw new Failure(2, 'SENDER_REQUIRES_PRIVATE_CHAIN')
     if (config.consumer && mode !== 'local-electra')
       throw new Failure(2, 'CONSUMER_REQUIRES_PRIVATE_READER')
+    if (specified === undefined && profile === 'local-demo' && env.BB_MAIN_DEMO_PORT !== undefined) {
+      const port = env.BB_MAIN_DEMO_PORT
+      if (!/^[1-9][0-9]{0,4}$/.test(port) || Number(port) > 65535)
+        throw new Failure(2, 'INVALID_DEMO_PORT')
+      config.gatewayPort = Number(port)
+    }
     return { config, directory: dirname(file) }
   } catch (error) {
     if (error instanceof Failure) throw error

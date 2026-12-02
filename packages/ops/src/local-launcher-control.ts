@@ -41,7 +41,7 @@ async function removeOwned(directory: string, instance: string) {
 export async function localLauncherControl(
   directory: string,
   stop: () => void,
-  status: () => { ready: boolean; origin: string; services: string[] },
+  status: () => { ready: boolean; origin: string; localOrigin?: string; services: string[] },
 ) {
   const info = await lstat(directory)
   if (!info.isDirectory() || info.uid !== process.getuid?.() || (info.mode & 0o077) !== 0)
@@ -109,7 +109,7 @@ export async function controlLocalLauncher(directory: string, action: 'status' |
     const body = z.object({ instance: z.uuid(), state: z.string() }).passthrough().parse(await result.json())
     if (!result.ok || body.instance !== saved.instance) throw new Error('MISMATCH')
     if (action === 'status') {
-      const view = z.object({ state: z.enum(['READY', 'STARTING']), ready: z.boolean(), origin: z.string(), services: z.array(z.string()) }).parse(body)
+      const view = z.object({ state: z.enum(['READY', 'STARTING']), ready: z.boolean(), origin: z.string(), localOrigin: z.string().optional(), services: z.array(z.string()) }).parse(body)
       return { ...view, running: true }
     }
   } catch {

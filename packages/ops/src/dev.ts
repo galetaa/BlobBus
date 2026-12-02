@@ -4,7 +4,7 @@ import { link, lstat, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
-import { gatewayTransport } from '@blobbus/config/gateway'
+import { gatewayTransport, isTailscaleIPv4 } from '@blobbus/config/gateway'
 import { LocalProcesses } from './local-processes.ts'
 import { verifyDashboardAssets } from './web-readiness.ts'
 import { controlLocalLauncher, localLauncherControl } from './local-launcher-control.ts'
@@ -124,11 +124,48 @@ async function launch(loaded: Loaded) {
       throw new Failure(5, 'BOOTSTRAP_FAILED')
     }
   }
-  const origin =
-    process.env.BB_PUBLIC_ORIGIN ?? 'http://' + host + ':' + config.gatewayPort
+  const privateOrigin = (hostname: string) => new URL('http://' + hostname + ':' + config.gatewayPort).origin
+  let dashboardHost = host
+  let tailscaleOrigin: string | undefined
+  let dnsName: string | undefined
   const httpFlag = process.env.BB_ALLOW_LOCAL_HTTP ?? 'false'
+  if (process.env.BB_TAILSCALE_HTTP === 'true') {
+    if (config.profile !== 'local-demo' || httpFlag !== 'true')
+      throw new Failure(2, 'TAILSCALE_HTTP_REQUIRES_LOCAL_DEMO')
+    try {
+      const { stdout } = await exec('tailscale', ['ip', '-4'], { timeout: 5000 })
+      const ip = stdout.trim()
+      if (!isTailscaleIPv4(ip)) throw new Error('INVALID_TAILSCALE_IP')
+      dashboardHost = ip
+      // Only accept the node's own Tailscale address or verified MagicDNS names.
+      let magicDns = false
+      try {
+        const status = JSON.parse((await exec('tailscale', ['status', '--json'], {
+          timeout: 5000, maxBuffer: 8 * 1024 * 1024,
+        })).stdout)
+        const self = status.Self
+        if (typeof self?.DNSName === 'string' && Array.isArray(self.TailscaleIPs) && self.TailscaleIPs.includes(ip)) {
+          const name = self.DNSName.toLowerCase().replace(/\.$/, '')
+          if (/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.ts\.net$/.test(name)) dnsName = name
+        }
+        magicDns = status.CurrentTailnet?.MagicDNSEnabled === true
+      } catch { /* IP-only access remains available. */ }
+      const shortName = dnsName?.split('.')[0]
+      const requested = process.env.BB_TAILSCALE_HOST?.trim().toLowerCase().replace(/\.$/, '')
+      const address = requested || (magicDns ? shortName : undefined) || ip
+      if (![ip, dnsName, shortName].includes(address)) throw new Error('INVALID_TAILSCALE_HOST')
+      tailscaleOrigin = privateOrigin(address)
+      if (process.env.BB_PUBLIC_ORIGIN && process.env.BB_PUBLIC_ORIGIN !== tailscaleOrigin)
+        throw new Error('CONFLICTING_PUBLIC_ORIGIN')
+    } catch {
+      throw new Failure(2, 'TAILSCALE_HTTP_CONFIGURATION_FAILED')
+    }
+  }
+  const origin = tailscaleOrigin ?? process.env.BB_PUBLIC_ORIGIN ?? privateOrigin(host)
+  const localOrigin = privateOrigin('localhost')
+  const dashboardAddress = privateOrigin(dashboardHost)
   try {
-    gatewayTransport(config.profile, origin, host, httpFlag)
+    gatewayTransport(config.profile, origin, dashboardHost, httpFlag, tailscaleOrigin)
   } catch {
     throw new Failure(2, 'HTTPS_OR_EXPLICIT_LOOPBACK_HTTP_REQUIRED')
   }
@@ -183,7 +220,7 @@ async function launch(loaded: Loaded) {
   let ready = false
   let launcher: Awaited<ReturnType<typeof localLauncherControl>> | undefined
   try {
-    launcher = await localLauncherControl(runtime, services.stop, () => ({ ready, origin, services: services.names }))
+    launcher = await localLauncherControl(runtime, services.stop, () => ({ ready, origin, ...(tailscaleOrigin && { localOrigin }), services: services.names }))
     const chain = await startChainServices(
       loaded,
       state,
@@ -269,6 +306,9 @@ async function launch(loaded: Loaded) {
       ...gateway,
       ...optional,
       BB_PROFILE: config.profile,
+      BB_BIND_HOST: dashboardHost,
+      ...(tailscaleOrigin ? { BB_TAILSCALE_ORIGIN: tailscaleOrigin } : {}),
+      ...(dnsName ? { BB_TAILSCALE_DNS_NAME: dnsName } : {}),
       BB_PORT: String(config.gatewayPort),
       BB_PUBLIC_ORIGIN: origin,
       BB_ALLOW_LOCAL_HTTP: httpFlag,
@@ -292,7 +332,7 @@ async function launch(loaded: Loaded) {
       BB_CONTROL_DIGEST_KEY_FILE: receiptKey,
     })
     const health = await services.wait(
-      fetch('http://' + host + ':' + config.gatewayPort + '/health/ready', {
+      fetch(dashboardAddress + '/health/ready', {
         redirect: 'error',
         signal: AbortSignal.timeout(6500),
       }),
@@ -306,8 +346,9 @@ async function launch(loaded: Loaded) {
     )
       throw new Failure(4, 'DASHBOARD_UNREADY')
     await services.wait(
-      verifyDashboardAssets('http://' + host + ':' + config.gatewayPort),
+      verifyDashboardAssets(dashboardAddress),
     )
+    if (tailscaleOrigin) await services.wait(verifyDashboardAssets(localOrigin))
     ready = true
     process.stdout.write(
       JSON.stringify({
@@ -315,6 +356,7 @@ async function launch(loaded: Loaded) {
         operationId: 'dev',
         profile: config.profile,
         origin,
+        ...(tailscaleOrigin && { localOrigin }),
         chainMode: config.chain.mode,
         services: services.names,
         ...chain,

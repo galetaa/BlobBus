@@ -99,7 +99,11 @@ export function Copy({ value }: { value: string }) {
         type="button"
         className="quiet"
         onClick={() => {
-          navigator.clipboard?.writeText(value).then(
+          if (!navigator.clipboard) {
+            set('Выделите значение для копирования.')
+            return
+          }
+          navigator.clipboard.writeText(value).then(
             () => set('Скопировано'),
             () => set('Выделите значение для копирования.'),
           )

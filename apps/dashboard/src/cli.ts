@@ -15,11 +15,13 @@ import { JobDraftClient } from '@blobbus/sdk/job-drafts'
 import { DashboardAuth } from './auth.js'
 import { Passwords } from './password.js'
 import { readSetupKey } from './initial-setup.js'
+import { listenDashboard } from './listen.js'
 import { gatewayTransport, dashboardServer } from './server.js'
 
 const env = (name: string) => z.string().min(1).parse(process.env[name])
 const file = (name: string) =>
   readBounded(env(name), 16384).toString('utf8').trim()
+let startupStage = 'CONFIGURATION'
 async function main() {
   const pool = new pg.Pool({
     connectionString: file('BB_CONTROL_DB_URL_FILE'),
@@ -27,7 +29,9 @@ async function main() {
     connectionTimeoutMillis: 5000,
   })
   try {
+    startupStage = 'DATABASE'
     await verifyStore(pool, 'control')
+    startupStage = 'AUTHENTICATION'
     const key = z
       .string()
       .regex(/^[0-9a-f]{64}$/)
@@ -156,6 +160,7 @@ async function main() {
     }
     if (action !== 'serve' && action !== 'serve-ui')
       throw new Error('INVALID_COMMAND')
+    startupStage = 'GATEWAY'
     const origin = env('BB_PUBLIC_ORIGIN'),
       profile = z
         .enum(['local-demo', 'local-full', 'prod-like', 'course-demo'])
@@ -166,9 +171,10 @@ async function main() {
         origin,
         host,
         process.env.BB_ALLOW_LOCAL_HTTP,
+        process.env.BB_TAILSCALE_ORIGIN,
       )
     if (local)
-      console.warn('Local-demo HTTP session cookie enabled on loopback.')
+      console.warn('Local-demo HTTP session cookie enabled on the configured private address.')
     const receiptKey = z
       .string()
       .regex(/^[0-9a-f]{64}$/)
@@ -190,6 +196,7 @@ async function main() {
             : undefined,
         )
       : undefined
+    startupStage = 'CLOUD'
     const remote = installation
       ? new WorkspaceCloud(
           cloudPool('runtime'),
@@ -206,6 +213,7 @@ async function main() {
             Buffer.from(receiptKey, 'hex'),
           )
         : undefined
+    startupStage = 'HTTP_API'
     const api = dashboardServer(
       auth,
       new JobDraftClient(env('BB_JOB_ORIGIN'), file('BB_JOB_SERVICE_KEY_FILE')),
@@ -228,9 +236,12 @@ async function main() {
       } : undefined,
       await readSetupKey(process.env.BB_SETUP_KEY_FILE),
       telemetryFromEnvironment('dashboard'),
+      process.env.BB_TAILSCALE_ORIGIN,
+      process.env.BB_TAILSCALE_DNS_NAME,
     )
     if (members) api.addHook('onClose', async () => members.remote.end())
     if (remote) api.addHook('onClose', async () => remote.db.end())
+    startupStage = 'WEB_ASSETS'
     if (action === 'serve-ui')
       await (
         await import('./web.js')
@@ -240,11 +251,11 @@ async function main() {
         process.env.BB_DEPLOYMENT_NAME ?? 'BlobBus',
         local,
       )
-    await api.listen({
-      host,
-      port: z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT')),
-    })
     try {
+      startupStage = 'LISTEN'
+      const port = z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT'))
+      await listenDashboard(api, host, port, !!process.env.BB_TAILSCALE_ORIGIN)
+      startupStage = 'RUNNING'
       await waitForHttpShutdown(api.server, () => api.close())
     } finally {
       await api.close()
@@ -253,7 +264,13 @@ async function main() {
     await pool.end()
   }
 }
-main().catch(() => {
-  console.error('DASHBOARD_COMMAND_FAILED')
+main().catch((error: unknown) => {
+  // Only fixed stage names and explicitly allowed codes may leave the child.
+  // A raw exception can contain DSNs, file paths or other secrets.
+  const candidate = (error as NodeJS.ErrnoException | undefined)?.code
+  const message = error instanceof Error ? error.message : ''
+  const allowed = ['EADDRINUSE', 'EADDRNOTAVAIL', 'EACCES', 'ECONNREFUSED', 'ENOENT', 'ETIMEDOUT', '28P01', '42501', 'MIGRATION_INCOMPATIBLE', 'MIGRATION_DOWNGRADE_UNSUPPORTED', 'HTTPS_ORIGIN_REQUIRED', 'LOOPBACK_REQUIRED', 'TAILSCALE_HTTP_BIND_REQUIRED', 'INVALID_SETUP_KEY_FILE', 'INVALID_BFF_ORIGIN']
+  const code = allowed.find((value) => value === candidate || value === message) ?? 'FAILED'
+  console.error('DASHBOARD_START_FAILED_' + startupStage + '_' + code)
   process.exitCode = 1
 })

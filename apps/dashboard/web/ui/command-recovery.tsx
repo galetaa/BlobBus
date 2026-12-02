@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
@@ -78,7 +79,7 @@ export function usePersistentCommand<T extends object, R>(
     setError('')
     setRecoveryNotice('')
     try {
-      const next = ticket.current ?? { key: crypto.randomUUID(), body: schema.current.parse(body) }
+      const next = ticket.current ?? { key: commandId(), body: schema.current.parse(body) }
       try { persistStoredCommand(sessionStorage, storage, schema.current, next) }
       catch (cause) { blocked(cause); return }
       ticket.current = next

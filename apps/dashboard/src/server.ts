@@ -48,7 +48,7 @@ import { AuthError, password, newPassword } from './password.js'
 import { InitialSetup } from './initial-setup.js'
 import { readerRecoveryRoutes } from './reader-recovery-routes.js'
 
-import { browserOrigin } from '@blobbus/config/gateway'
+import { browserOrigin, isTailscaleIPv4 } from '@blobbus/config/gateway'
 export { browserOrigin, gatewayTransport } from '@blobbus/config/gateway'
 
 const empty = z.strictObject({})
@@ -96,8 +96,27 @@ export function dashboardServer(
   consumer?: { origin: string; key: string },
   setupKey?: Buffer,
   telemetry?: ServiceTelemetry,
+  tailscaleOrigin?: string,
+  tailscaleDnsName?: string,
 ) {
-  const profile = browserOrigin(origin, local)
+  const profile = browserOrigin(origin, local, tailscaleOrigin)
+  const publicUrl = new URL(origin)
+  const localPort = publicUrl.port
+  const portSuffix = localPort ? ':' + localPort : ''
+  const localHosts = new Set(['localhost', '127.0.0.1', '[::1]'].map(host => host + portSuffix))
+  const tailHosts = new Set([publicUrl.host])
+  if (tailscaleOrigin && tailscaleDnsName) {
+    tailHosts.add(tailscaleDnsName + portSuffix)
+    tailHosts.add(tailscaleDnsName.split('.')[0] + portSuffix)
+  }
+  function acceptsOrigin(r: FastifyRequest) {
+    if (profile.cookie !== 'bb_local_session') return r.headers.origin === profile.origin
+    const host = r.headers.host
+    if (!host || r.headers.origin !== 'http://' + host) return false
+    const address = r.raw.socket.localAddress
+    if (address === '127.0.0.1' || address === '::1') return localHosts.has(host)
+    return !!tailscaleOrigin && !!address && isTailscaleIPv4(address) && (tailHosts.has(host) || host === address + portSuffix)
+  }
   const api = Fastify({
     logger: false,
     bodyLimit: 16384,
@@ -143,7 +162,7 @@ export function dashboardServer(
       .header('Referrer-Policy', 'no-referrer')
     if (
       !['GET', 'HEAD'].includes(r.method) &&
-      r.headers.origin !== profile.origin
+      !acceptsOrigin(r)
     )
       throw new AuthError(403, 'ORIGIN_DENIED')
     if (r.headers['content-encoding'] !== undefined)

@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { benchmarkExportOperation } from '@blobbus/config/benchmark-view'
@@ -98,7 +99,7 @@ export function BenchmarkExport({
     }
   }, [pending?.operationId, storage, id])
   async function submit() {
-    const req = pending ?? { key: crypto.randomUUID(), reason, includePayload }
+    const req = pending ?? { key: commandId(), reason, includePayload }
     setBusy(true)
     setError('')
     setState('')

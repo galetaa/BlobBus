@@ -23,7 +23,6 @@ stop_cluster(){
 }
 cleanup(){
   stop_cluster
-  if [[ -n $socket_dir ]]; then rmdir -- "$socket_dir"; socket_dir=''; fi
   if [[ -d "$stage/data" ]]; then
     cat > "$stage/data/pg_hba.conf" <<'HBA'
 local all all reject
@@ -32,6 +31,7 @@ host all all ::0/0 reject
 HBA
   fi
   rm -f -- "$stage/admin.password" "$stage/admin.pgpass" "$stage/input.json" "$stage/postgres.log"
+  if [[ -n $socket_dir ]]; then rmdir -- "$socket_dir"; socket_dir=''; fi
 }
 trap cleanup EXIT
 init_flags=(--auth-local=trust --auth-host=scram-sha-256)

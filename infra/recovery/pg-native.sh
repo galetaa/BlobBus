@@ -92,8 +92,8 @@ stop_cluster(){
 }
 cleanup(){
   stop_cluster
-  if [[ -n $socket_dir ]]; then rmdir -- "$socket_dir"; socket_dir=''; fi
   rm -f -- "$stage/restore.password" "$stage/restore.pgpass"
+  if [[ -n $socket_dir ]]; then rmdir -- "$socket_dir"; socket_dir=''; fi
 }
 trap cleanup EXIT
 init_flags=(--auth-local=trust --auth-host=scram-sha-256)

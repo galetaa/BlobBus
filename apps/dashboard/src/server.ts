@@ -251,6 +251,11 @@ export function dashboardServer(
     empty.parse(r.query)
     const f = login.parse(r.body),
       result = await auth.login(f.login, f.password, r.ip, token(r))
+    if (members) {
+      // Local authentication succeeds even during a workspace outage. The
+      // idempotent first-owner provisioning is retried at the next login.
+      await members.provisionCourseworkOwner(result.view).catch(() => console.error('COURSEWORK_WORKSPACE_PROVISION_PENDING'))
+    }
     cookies(reply, result.token)
     return { ...result.view, requestId: r.id }
   })
@@ -699,7 +704,7 @@ export function dashboardServer(
       appId: m.appId,
       chainId: String(m.domain.chainId),
       registry: m.domain.verifyingContract,
-      lanes: m.lanes,
+      lanes: m.lanes.filter(lane => !process.env.BB_JOB_PRODUCER || lane.producer === process.env.BB_JOB_PRODUCER),
       requestId: r.id,
     }
   })

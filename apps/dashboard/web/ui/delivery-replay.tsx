@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import {
@@ -121,7 +122,7 @@ export function DeliveryReplay({
     let attempted = false
     try {
       const item = saved ?? {
-        key: crypto.randomUUID(),
+        key: commandId(),
         body: deliveryReplayRequest.parse({ reason }),
         target: {
           subscriptionId: row.subscriptionId,

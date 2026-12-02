@@ -39,7 +39,7 @@ function dockerFixture(s) {
     }
   }
   const launch = async (selected, file, argv, env) => { assert.equal(selected, s); calls.push({ file, argv, env }) }
-  return { query, invoke, launch, calls, state: () => ({ running, volumes, networks }) }
+  return { prepare: async (_state, _fresh, env) => ({ config: fixture, env }), query, invoke, launch, calls, state: () => ({ running, volumes, networks }) }
 }
 
 test('built-in fixture guard rejects live or modified configuration', () => {

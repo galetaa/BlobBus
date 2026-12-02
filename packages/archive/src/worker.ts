@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { Pool } from 'pg'
+import { workerLifecycle } from '@blobbus/config/worker-lifecycle'
 import { pinnedDeployment } from '@blobbus/chain'
 import type { ApplicationManifest } from '@blobbus/config'
 import { ArchiveError, openArchive, type BlobArchive } from './index.js'
@@ -90,21 +91,16 @@ export async function runArchive(
       registry: app.domain.verifyingContract,
     },
   )
-  let stopping = false
-  const stop = () => {
-    stopping = true
-  }
-  process.once('SIGINT', stop)
-  process.once('SIGTERM', stop)
+  const lifecycle = workerLifecycle()
   try {
     do {
       const result = await archiveTick(db, store, ctx, archive, load)
+      if (loop) lifecycle.ready()
       console.log(JSON.stringify(result))
-      if (loop && !stopping && result.state === 'IDLE') await sleep(1000)
-    } while (loop && !stopping)
+      if (loop && !lifecycle.stopping && result.state === 'IDLE') await sleep(1000)
+    } while (loop && !lifecycle.stopping)
   } finally {
     archive.close()
-    process.removeListener('SIGINT', stop)
-    process.removeListener('SIGTERM', stop)
+    lifecycle.close()
   }
 }

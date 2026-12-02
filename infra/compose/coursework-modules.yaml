@@ -1,0 +1,78 @@
+# Private Electra network. Only application-facing RPC and SQL ports bind loopback.
+x-geth: &geth
+  platform: linux/amd64
+  image: ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a
+  networks: [course]
+  volumes: [genesis:/genesis:ro, execution:/execution]
+x-lighthouse: &lighthouse
+  platform: linux/amd64
+  image: sigp/lighthouse@sha256:870934e38931d1a0f6cf47ff976e246a08a4b5509b84ff585aa2233e76744aa8
+  networks: [course]
+services:
+  minio:
+    networks: [course]
+    ports: ['127.0.0.1::9000']
+  genesis:
+    image: ethpandaops/ethereum-genesis-generator@sha256:ed2db86935eadd9727e56b2bf3849a01791e13271758955c69254709989bb98b
+    networks: [course]
+    volumes:
+      - genesis:/data
+      - ${BB_STORAGE_STATE:?}/modules/genesis.env:/config/values.env:ro
+    entrypoint: [/bin/bash, -ec]
+    command:
+      - |
+        if test ! -f /data/ready; then
+          /work/entrypoint.sh all >/tmp/genesis.log 2>&1
+          source /config/values.env
+          eth2-val-tools keystores --source-mnemonic "$$EL_AND_CL_MNEMONIC" --source-min 0 --source-max "$$NUMBER_OF_VALIDATORS" --insecure --out-loc /data/keys >/tmp/validators.log 2>&1
+          echo '[]' > /data/metadata/boot_enr.yaml
+          touch /data/ready
+        fi
+  execution-init:
+    <<: *geth
+    depends_on: {genesis: {condition: service_completed_successfully}}
+    command: [--datadir, /execution, init, /genesis/metadata/genesis.json]
+  execution:
+    <<: *geth
+    depends_on: {execution-init: {condition: service_completed_successfully}}
+    ports: ['127.0.0.1::8545']
+    command: [--datadir, /execution, --networkid, '4311928', --nodiscover, --http, --http.addr, 0.0.0.0, --http.api, 'eth,net,web3', --authrpc.addr, 0.0.0.0, --authrpc.vhosts, execution, --authrpc.jwtsecret, /genesis/jwt/jwtsecret, --syncmode, full]
+  beacon:
+    <<: *lighthouse
+    depends_on: [execution]
+    volumes: [genesis:/genesis:ro, beacon:/beacon]
+    ports: ['127.0.0.1::5052']
+    command: [lighthouse, bn, --testnet-dir, /genesis/metadata, --datadir, /beacon, --execution-endpoint, 'http://execution:8551', --execution-jwt, /genesis/jwt/jwtsecret, --disable-discovery, --disable-upnp, --disable-deposit-contract-sync, --enable-private-discovery, --http, --http-address, 0.0.0.0, --http-port, '5052', --target-peers, '0', --allow-insecure-genesis-sync, --suggested-fee-recipient, '0x0000000000000000000000000000000000000001']
+  validator:
+    <<: *lighthouse
+    depends_on: [beacon]
+    volumes: [genesis:/genesis]
+    command: [lighthouse, vc, --testnet-dir, /genesis/metadata, --validators-dir, /genesis/keys/keys, --secrets-dir, /genesis/keys/secrets, --beacon-nodes, 'http://beacon:5052', --init-slashing-protection, --suggested-fee-recipient, '0x0000000000000000000000000000000000000001']
+  workspace-db:
+    image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    networks: [course]
+    ports: ['127.0.0.1::5432']
+    volumes:
+      - workspace:/var/lib/postgresql/data
+      - ${BB_STORAGE_STATE:?}/modules/sql:/install:ro
+      - ../postgres/cloud-roles.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+      - ./coursework-cloud.sql:/docker-entrypoint-initdb.d/20-logins.sql:ro
+    tmpfs: [/run/bb]
+    environment:
+      POSTGRES_DB: workspace
+      POSTGRES_PASSWORD_FILE: /run/bb/admin
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    entrypoint: [/bin/bash, -ec]
+    command:
+      - |
+        cp /install/{admin,runtime,provision,migration,server.key,server.crt} /run/bb/
+        chown -R postgres:postgres /run/bb
+        chmod 0700 /run/bb
+        exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/run/bb/server.crt -c ssl_key_file=/run/bb/server.key
+networks:
+  course: {}
+volumes:
+  genesis: {}
+  execution: {}
+  beacon: {}
+  workspace: {}

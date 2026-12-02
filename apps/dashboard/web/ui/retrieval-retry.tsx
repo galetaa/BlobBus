@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import {
@@ -117,7 +118,7 @@ export function RetrievalRetry({
         saved && !saved.operationId
           ? saved
           : {
-              key: crypto.randomUUID(),
+              key: commandId(),
               body: retrievalRetryRequest.parse({
                 reason,
                 ...(source ? { source: retrievalSource.parse(source) } : {}),

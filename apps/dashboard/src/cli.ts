@@ -210,6 +210,7 @@ async function main() {
             cloudPool('provision'),
             installation,
             Buffer.from(receiptKey, 'hex'),
+            z.uuid().optional().parse(process.env.BB_COURSEWORK_WORKSPACE),
           )
         : undefined
     startupStage = 'HTTP_API'

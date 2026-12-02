@@ -4,7 +4,6 @@ SHELL := /bin/sh
 PNPM ?= pnpm
 NODE ?= node
 PROFILE ?= local-demo
-TAILSCALE ?= 0
 TAILSCALE_HOST ?=
 CONFIG ?=
 PROFILE_FLAGS = --profile "$(PROFILE)" $(if $(strip $(CONFIG)),--config "$(CONFIG)",) --json
@@ -15,9 +14,11 @@ COURSEWORK_DEMO := 0
 ifeq ($(PROFILE),local-demo)
 ifeq ($(strip $(CONFIG)$(BB_CONFIG_FILE)),)
 COURSEWORK_DEMO := 1
+TAILSCALE ?= 1
 override export BB_INFRA_STATE_DIR := $(HOME)/.local/state/blobbus-coursework
 endif
 endif
+TAILSCALE ?= 0
 COURSEWORK_ENV = BB_COURSEWORK_PNPM="$(PNPM)" BB_COURSEWORK_NODE="$(NODE)"
 START_ENV = BB_ALLOW_LOCAL_HTTP="$(LOCAL_HTTP)" BB_TAILSCALE_HTTP="$(if $(filter 1,$(TAILSCALE)),true,false)" BB_TAILSCALE_HOST="$(TAILSCALE_HOST)"
 LEGACY_PROJECTS ?=
@@ -29,9 +30,9 @@ help:
 	  'BlobBus — сборка и запуск' \
 	  '' \
 	  '  make setup       Установить зависимости, собрать, поднять хранилища и применить миграции' \
-	  '  make start       НОВЫЙ стенд: очистка, сборка, примеры, фоновый запуск после READY' \
+	  '  make start       Новый полный стенд с Electra, рабочими пространствами и Tailscale' \
 	  '  make resume      Фоновый запуск с сохранёнными данными (после make stop)' \
-	  '  make start TAILSCALE=1  Запуск по Tailscale на порту панели (без Serve)' \
+	  '  make start TAILSCALE=0  Полный стенд только на localhost' \
 	  '  make setup-code  Получить код создания первого администратора' \
 	  '  make status      Показать состояние запущенного сервиса' \
 	  '  make logs        Последние 100 строк журнала запуска local-demo' \

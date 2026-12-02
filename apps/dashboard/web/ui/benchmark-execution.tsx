@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import { PolicyComparison } from './benchmark-comparison'
 import { BenchmarkManifest } from './benchmark-manifest'
 import { BenchmarkExport } from './benchmark-export'
@@ -66,7 +67,7 @@ export function RunCommand({
         ? z
             .object({ key: z.uuid(), body: z.record(z.string(), z.unknown()) })
             .parse(JSON.parse(old))
-        : { key: crypto.randomUUID(), body }
+        : { key: commandId(), body }
       sessionStorage.setItem(storage, JSON.stringify(ticket))
       const op = await call(path, executionOperation, 'POST', ticket.body, {
         'x-csrf-token': s.csrfToken,

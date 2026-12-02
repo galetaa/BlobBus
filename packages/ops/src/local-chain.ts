@@ -140,6 +140,18 @@ export async function startChainServices(
     ...readerEnv,
     ...archives,
   })
+  if (archives.BB_ARCHIVE_CONFIG_FILE && process.env.BB_ARCHIVE_WRITER_KEY_FILE) {
+    const writer = {
+      ...common, ...pins, BB_ARCHIVE_CONFIG_FILE: archives.BB_ARCHIVE_CONFIG_FILE,
+      BB_ARCHIVE_WRITER_KEY_FILE: resolve(process.env.BB_ARCHIVE_WRITER_KEY_FILE),
+    }
+    await services.worker('reader-archive', reader, ['archive-worker'], {
+      ...writer, BB_READER_CONTEXT_ID: readerContextId, BB_READER_DB_URL_FILE: readerEnv.BB_READER_DB_URL_FILE,
+    })
+    await services.worker('publisher-archive', publisher, ['archive-worker'], {
+      ...writer, BB_CONTEXT_ID: publisherContextId, BB_PUBLISHER_DB_URL_FILE: await verifyRoleFile(state, 'publisher'),
+    })
+  }
   const sender = config.publisherSender
   if (sender) {
     const senderEnv = {

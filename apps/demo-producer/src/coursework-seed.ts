@@ -21,7 +21,9 @@ const examples = [
 export function seedCoursework(store: ProducerStore) {
   const manifest = store.manifest
   const lane = manifest.lanes[0]
-  if (manifest.digest !== manifestPin || manifest.domain.chainId !== 31337n || !lane)
+  const fixture = manifest.digest === manifestPin && manifest.domain.chainId === 31337n
+  const coursework = manifest.domain.chainId === 4311928n && manifest.digest === process.env.BB_COURSEWORK_APP_PIN
+  if ((!fixture && !coursework) || !lane)
     throw new Error('COURSEWORK_SEED_FIXTURE_REQUIRED')
   const actor: JobActor = {
     id: actorId, authRevision: 1, role: 'owner', appIds: [manifest.appId],

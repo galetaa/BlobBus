@@ -51,6 +51,7 @@ export class InitialSetup {
       streamIds: string[]; serviceClasses: number[]
     }>()
     for (const lane of this.auth.manifest.lanes) {
+      if (process.env.BB_JOB_PRODUCER && lane.producer !== process.env.BB_JOB_PRODUCER) continue
       const classes = [...lane.serviceClasses].sort()
       const base = JSON.stringify([lane.producer, lane.producerEpoch, classes])
       let suffix = 0

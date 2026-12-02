@@ -39,7 +39,7 @@ const receiptSchema = z.object({
 type Receipt = z.infer<typeof receiptSchema>
 export class DraftCatalog {
   readonly db: DatabaseSync
-  constructor(readonly producer: ProducerStore) {
+  constructor(readonly producer: ProducerStore, private readonly jobProducer?: string) {
     this.db = producer.db
   }
   private row(actor: JobActor, id: string) {
@@ -87,6 +87,7 @@ export class DraftCatalog {
     const manifest = this.producer.manifest
     if (
       f.appId !== manifest.appId ||
+      (this.jobProducer !== undefined && f.producer !== this.jobProducer) ||
       !manifest.authorizesLane(
         f.producer,
         f.producerEpoch,

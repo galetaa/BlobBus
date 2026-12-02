@@ -7,6 +7,7 @@ import {
   type CloudInstallation,
 } from '@blobbus/db/cloud'
 import { inTransaction } from '@blobbus/db/transaction'
+import { bootstrapWorkspace } from './cloud-bootstrap.js'
 import { AuthError } from './password.js'
 
 export const newMember = z.strictObject({
@@ -23,7 +24,17 @@ export class CloudMembers {
     readonly remote: Pool,
     readonly installation: CloudInstallation,
     private readonly digestKey: Buffer,
+    private readonly courseworkWorkspace?: string,
   ) {}
+  async provisionCourseworkOwner(actor: CloudIdentity & { displayName: string }) {
+    const workspaceId = this.courseworkWorkspace
+    if (!workspaceId || actor.role !== 'owner' || !this.installation.moderationWorkspaceIds.includes(workspaceId)) return
+    const first = await this.local.query("SELECT id FROM control.users WHERE role='owner' ORDER BY created_at,id LIMIT 1")
+    if (first.rows[0]?.id !== actor.userId) return
+    await bootstrapWorkspace(this.remote, this.installation, actor, {
+      workspaceId, name: 'Диспетчерская', idempotencyKey: workspaceId,
+    }, this.digestKey)
+  }
   async cleanupPage(
     actor: CloudIdentity,
     workspace: string,

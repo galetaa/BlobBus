@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import { useEffect, useRef, useState } from 'react'
 import { publicationStatus } from '@blobbus/config/publication'
 import { z } from 'zod'
@@ -355,7 +356,7 @@ export function useWrite(csrf: string) {
       setError('Повторите прежние значения для проверки результата сохранения.')
       return
     }
-    pending.current ??= { key: crypto.randomUUID(), signature }
+    pending.current ??= { key: commandId(), signature }
     setError('')
     setCode('')
     setBusy(true)

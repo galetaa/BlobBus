@@ -12,7 +12,7 @@ import { launchBackground } from '../src/coursework-demo.mjs'
 
 const exec = promisify(execFile)
 const moduleUrl = new URL('../src/coursework-demo.mjs', import.meta.url).href
-const ready = (origin) => ({ state: 'READY', operationId: 'dev', profile: 'local-demo', chainMode: 'fixture', services: ['demo-producer', 'dashboard'], origin })
+const ready = (origin) => ({ state: 'READY', operationId: 'dev', profile: 'local-demo', chainMode: 'local-electra', services: ['demo-producer', 'dashboard', 'publisher', 'reader', 'reader-worker', 'publisher-sender', 'demo-consumer', 'event-signer', 'outbox-dispatch', 'publisher-archive', 'reader-archive'], origin })
 const failed = (code) => ({ state: 'FAILED', operationId: 'dev', profile: 'local-demo', code })
 async function installation(t) {
   const base = await realpath(await mkdtemp(join(tmpdir(), 'bb-background-')))
@@ -85,8 +85,13 @@ test('failure before READY returns nonzero and preserves the actual diagnostic, 
 
 test('missing or unfinished READY times out and terminates the owned child gracefully', async (t) => {
   const s = await installation(t)
+  const full = ready('http://127.0.0.1:3000')
+  const fixture = { ...full, chainMode: 'fixture', services: ['dashboard', 'demo-producer'] }
+  const partial = { ...full, services: full.services.filter(name => name !== 'reader-worker') }
   const body = `process.on('SIGTERM', () => { process.stderr.write('\\nTERMINATED\\n'); process.exit(0); });
-    process.stdout.write(${JSON.stringify(JSON.stringify(ready('http://127.0.0.1:3000')))});
+    console.log(${JSON.stringify(JSON.stringify(fixture))});
+    console.log(${JSON.stringify(JSON.stringify(partial))});
+    process.stdout.write(${JSON.stringify(JSON.stringify(full))});
     setInterval(() => {}, 1000);`
   await assert.rejects(launchBackground(s, process.execPath, ['-e', body], process.env, { timeoutMs: 800, stopTimeoutMs: 3000 }), /BACKGROUND_START_TIMEOUT/)
   assert.match(await readFile(s.log, 'utf8'), /TERMINATED/)

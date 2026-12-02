@@ -19,7 +19,9 @@ const profile = 'local-demo'
 const args = ['--profile', profile, '--json']
 const branch = 'coursework/operations-desk'
 const legacyName = /^blobbus-local-demo-[a-f0-9]{16}$/
-const knownServices = new Set(['postgres', 'minio', 'postgres-bootstrap', 'archive-bootstrap'])
+const moduleServices = ['genesis', 'execution-init', 'execution', 'beacon', 'validator', 'workspace-db']
+const fullServices = ['dashboard', 'demo-producer', 'publisher', 'reader', 'reader-worker', 'publisher-sender', 'demo-consumer', 'event-signer', 'outbox-dispatch', 'publisher-archive', 'reader-archive']
+const knownServices = new Set([...moduleServices, 'postgres', 'minio', 'postgres-bootstrap', 'archive-bootstrap'])
 const stage = (message) => process.stderr.write('[coursework] ' + message + '\n')
 const pnpm = () => process.env.BB_COURSEWORK_PNPM || 'pnpm'
 const node = () => process.env.BB_COURSEWORK_NODE || process.execPath
@@ -87,7 +89,7 @@ async function launcherReport(log) {
       if (value?.operationId !== 'dev') continue
       if (value.state === 'FAILED' && (value.profile === profile || value.profile === undefined)) {
         report = { state: 'FAILED', code: typeof value.code === 'string' && /^[A-Z0-9_]{1,160}$/.test(value.code) ? value.code : 'LAUNCHER_FAILED' }
-      } else if (value.profile === profile && value.state === 'READY' && value.chainMode === 'fixture' && typeof value.origin === 'string' && Array.isArray(value.services) && value.services.includes('dashboard') && value.services.includes('demo-producer')) {
+      } else if (value.profile === profile && value.state === 'READY' && value.chainMode === 'local-electra' && typeof value.origin === 'string' && Array.isArray(value.services) && fullServices.every(name => value.services.includes(name))) {
         report = value
       }
     } catch { /* warnings and incomplete/unstructured lines are not READY */ }
@@ -168,13 +170,16 @@ export function demoEnv(directory, env = process.env) {
   delete selected.BB_CONFIG_FILE
   delete selected.BB_MIGRATION_DB_URL_FILE
   delete selected.BB_MIGRATION_TLS_CA_FILE
+  // The coursework profile owns its DBs, chain, archive and credentials.
+  for (const key of Object.keys(selected))
+    if (/^(CLOUD_|BB_(READER_|ARCHIVE_|BLOB_SOURCE_ORDER|COURSEWORK_BENCHMARK_FILE|BENCHMARK_NETWORK_CONFIG_FILE))/.test(key)) delete selected[key]
   return selected
 }
 function state(directory) {
   return { directory, project: projectFor(directory) }
 }
 function composeArgs(s, platform = process.platform) {
-  return ['compose', '--env-file', '/dev/null', '--file', resolve(root, platform === 'darwin' ? 'infra/compose/compose.macos.yaml' : 'infra/compose/compose.yaml'), '--project-name', s.project, '--profile', profile]
+  return ['compose', '--env-file', '/dev/null', '--file', resolve(root, platform === 'darwin' ? 'infra/compose/compose.macos.yaml' : 'infra/compose/compose.yaml'), '-f', resolve(root, 'infra/compose/coursework-modules.yaml'), '--project-name', s.project, '--profile', profile]
 }
 const filter = (project) => ['--filter', 'label=com.docker.compose.project=' + project]
 const lines = (text) => text.split(/\r?\n/).filter(Boolean)
@@ -268,14 +273,18 @@ export async function tearDown(s, destroy, { query = capture, invoke = command, 
   const hasState = await privateDir(s.directory, true)
   const existing = await resources(s, query)
   verifyContainers(s.project, await inspectContainers(existing.containers, query))
-  const expectedVolumes = [s.project + '_pgdata', s.project + '_objects']
+  const expectedVolumes = ['pgdata', 'objects', 'genesis', 'execution', 'beacon', 'workspace'].map(name => s.project + '_' + name)
   if (existing.volumes.some((name) => !expectedVolumes.includes(name))) throw Error('FOREIGN_COMPOSE_VOLUME: ' + s.project)
   // Compose down also knows the resource names from its manifest. Refuse an
   // unlabelled volume with a colliding name, rather than delete or reuse it.
   const allVolumeNames = lines(await query('docker', ['volume', 'ls', '-q']))
   if (expectedVolumes.some((name) => allVolumeNames.includes(name) && !existing.volumes.includes(name))) throw Error('UNOWNED_COMPOSE_VOLUME: ' + s.project)
   const networkNames = lines(await query('docker', ['network', 'ls', '--format', '{{.Name}}']))
-  if (networkNames.includes(s.project + '_storage') && !existing.networks.length) throw Error('UNOWNED_COMPOSE_NETWORK: ' + s.project)
+  for (const suffix of ['storage', 'course']) {
+    const name = s.project + '_' + suffix
+    if (networkNames.includes(name) && !lines(await query('docker', ['network', 'ls', ...filter(s.project), '--format', '{{.Name}}'])).includes(name))
+      throw Error('UNOWNED_COMPOSE_NETWORK: ' + name)
+  }
   await stopLauncher(s, invoke, recover)
   if (existing.containers.length || existing.volumes.length || existing.networks.length) {
     const env = { ...demoEnv(s.directory), BB_STORAGE_STATE: s.directory, BB_HOST_GID: String(process.getgid()) }
@@ -312,7 +321,7 @@ async function lock(base) {
   let released = false
   return async () => { if (!released) { released = true; await rm(path) } }
 }
-export async function startSequence(s, fresh, env, { query = capture, invoke = command, checkPort = freePort, launch = launchBackground, recover = recoverLauncher } = {}) {
+export async function startSequence(s, fresh, env, { query = capture, invoke = command, checkPort = freePort, launch = launchBackground, prepare = async (...values) => (await import('./coursework-full.mjs')).prepareFull(...values), recover = recoverLauncher } = {}) {
   // First stop the previous application, but do not erase data if the build
   // fails or an unrelated process occupies the port.
   await tearDown(s, false, { query, invoke, recover })
@@ -320,24 +329,24 @@ export async function startSequence(s, fresh, env, { query = capture, invoke = c
   if (env.BB_TAILSCALE_HTTP === 'true') await checkPort(3000, '::1')
   stage('Сборка приложения')
   if (!await info(join(root, 'node_modules'))) await invoke(pnpm(), ['install', '--frozen-lockfile'], env)
-  await invoke(pnpm(), ['--silent', '--filter', '@blobbus/dashboard...', '--filter', '@blobbus/demo-producer...', '--filter', '@blobbus/demo-consumer...', '--filter', '@blobbus/publisher...', '--filter', '@blobbus/reader...', 'run', 'build'], env)
+  await invoke(pnpm(), ['--silent', '--filter', '@blobbus/contracts', '--filter', '@blobbus/benchmark-runner...', '--filter', '@blobbus/dashboard...', '--filter', '@blobbus/demo-producer...', '--filter', '@blobbus/demo-consumer...', '--filter', '@blobbus/publisher...', '--filter', '@blobbus/reader...', 'run', 'build'], env)
   if (fresh) await tearDown(s, true, { query, invoke, recover })
   stage('Подготовка PostgreSQL и MinIO')
   await invoke(node(), ['packages/ops/src/compose.ts', 'up', ...args], env)
   await invoke(node(), ['packages/ops/src/migrate.ts', ...args], env)
+  stage('Запуск приватной Electra и PostgreSQL рабочих пространств')
+  const installation = await prepare(s, fresh, env)
   if (fresh) {
     stage('Создание синтетических черновиков')
-    const config = JSON.parse(await readFile(resolve(root, 'infra/profiles/local-demo.json'), 'utf8'))
-    assertFixture(config)
-    const app = config.application
+    const app = installation.config.application
     const db = join(s.directory, 'apps/producer.sqlite')
     await mkdir(dirname(db), { recursive: true, mode: 0o700 })
     await privateDir(dirname(db))
     await invoke(node(), ['apps/demo-producer/dist/cli.js', 'migrate', '--db', db], env)
-    await invoke(node(), ['apps/demo-producer/dist/cli.js', 'seed-coursework', '--db', db, '--manifest', resolve(root, 'infra/profiles', app.manifest), '--sha256', app.sha256, '--schemas', resolve(root, 'infra/profiles', app.schemas), '--pending-limit', '64'], { ...env, BB_COURSEWORK_SEED: '1' })
+    await invoke(node(), ['apps/demo-producer/dist/cli.js', 'seed-coursework', '--db', db, '--manifest', resolve(root, 'infra/profiles', app.manifest), '--sha256', app.sha256, '--schemas', resolve(root, 'infra/profiles', app.schemas), '--pending-limit', '64'], { ...env, BB_COURSEWORK_SEED: '1', BB_COURSEWORK_APP_PIN: app.sha256 })
   }
   stage('Фоновый запуск панели (готовность подтверждается после проверки JS/CSS)')
-  await launch(s, node(), ['packages/ops/src/dev.ts', 'serve', ...args], env)
+  await launch(s, node(), ['packages/ops/src/dev.ts', 'serve', ...args], installation.env)
 }
 async function main() {
   const [action, ...projects] = process.argv.slice(2)

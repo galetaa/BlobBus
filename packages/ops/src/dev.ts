@@ -82,6 +82,7 @@ async function launch(loaded: Loaded) {
     BB_APP_MANIFEST_SHA256: config.application.sha256,
     BB_SCHEMA_DIR: schemas,
     BB_BIND_HOST: host,
+    ...(process.env.BB_COURSEWORK_BENCHMARK_FILE && config.producerDelivery ? { BB_JOB_PRODUCER: config.producerDelivery.producer } : {}),
   }
   const gateway = {
     ...common,
@@ -176,6 +177,7 @@ async function launch(loaded: Loaded) {
     'CLOUD_ENABLED',
     'CLOUD_INSTALLATION_ID',
     'CLOUD_MODERATION_WORKSPACES_FILE',
+    'BB_COURSEWORK_WORKSPACE',
     'CLOUD_DATABASE_URL_FILE',
     'CLOUD_PROVISION_DATABASE_URL_FILE',
     'CLOUD_TLS_CA_FILE',
@@ -298,6 +300,14 @@ async function launch(loaded: Loaded) {
         optional.BB_CONSUMER_RECEIPT_ORIGIN = receiptOrigin
         optional.BB_CONSUMER_RECEIPT_KEY_FILE = key
       }
+    }
+    if (chain && policyKey && process.env.BB_COURSEWORK_BENCHMARK_FILE) {
+      const environment = JSON.parse(await readFile(process.env.BB_COURSEWORK_BENCHMARK_FILE, 'utf8'))
+      const path = join(runtime, 'benchmark-network.json')
+      await writeFile(path, JSON.stringify({ version: 1, environments: [{
+        ...environment, publisherOrigin: chain.publisherOrigin, readerOrigin: chain.readerOrigin, publisherControlCredentialFile: policyKey,
+      }] }), { mode: 0o600 })
+      optional.BB_BENCHMARK_NETWORK_CONFIG_FILE = path
     }
     await services.http('dashboard', dashboard, ['serve-ui'], {
       ...gateway,

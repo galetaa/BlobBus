@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import { RuntimeControl } from './runtime-control'
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
@@ -166,7 +167,7 @@ export function SchedulerFlush({ s }: { s: Session }) {
           if (command) void run(command)
           else if (runtime.data)
             void run({
-              key: crypto.randomUUID(),
+              key: commandId(),
               body: {
                 appId: runtime.data.appId,
                 expectedRevision: runtime.data.revision,

@@ -79,6 +79,9 @@ def classify(pid, fd, repo, directory):
             'packages/ops/src/dev.ts': 'launcher',
             'apps/dashboard/dist/cli.js': 'dashboard',
             'apps/demo-producer/dist/cli.js': 'producer',
+            'apps/demo-consumer/dist/cli.js': 'consumer',
+            'apps/reader/dist/cli.js': 'reader',
+            'apps/publisher/dist/cli.js': 'publisher',
         }
         role = next((role for path, role in roles.items() if script == path or script.endswith('/' + path)), None)
         if not role:
@@ -87,7 +90,13 @@ def classify(pid, fd, repo, directory):
             return None
         if role == 'dashboard' and argv[2:] != ['serve-ui']:
             return None
-        if role == 'producer' and argv[2] != 'serve':
+        module_actions = {
+            'producer': ('serve', 'dispatch-worker', 'sign-worker'),
+            'consumer': ('worker',),
+            'reader': ('serve', 'worker', 'archive-worker'),
+            'publisher': ('serve', 'dispatch-worker', 'archive-worker'),
+        }
+        if role in module_actions and argv[2] not in module_actions[role]:
             return None
         env = dict(item.split('=', 1) for item in (proc / 'environ').read_bytes().decode(errors='surrogateescape').split('\0') if '=' in item)
         if role == 'launcher':
@@ -96,17 +105,28 @@ def classify(pid, fd, repo, directory):
             args = argv[3:]
             if args[:1] == ['--']:
                 args = args[1:]
-            if args != ['--profile', 'local-demo', '--json'] or env.get('BB_CONFIG_FILE') or env.get('BB_ENV', 'local-demo') != 'local-demo':
+            if args != ['--profile', 'local-demo', '--json'] or (env.get('BB_CONFIG_FILE') and not same_path(env['BB_CONFIG_FILE'], directory / 'modules/profile.json')) or env.get('BB_ENV', 'local-demo') != 'local-demo':
                 raise RecoveryError('UNVERIFIED_COURSEWORK_LAUNCHER')
         elif role == 'dashboard':
             if not same_path(env.get('BB_CONTROL_DB_URL_FILE'), directory / 'credentials/control.url'):
                 return None
             if env.get('BB_SUPERVISED') != '1' or env.get('BB_PROFILE') != 'local-demo' or not same_path(env.get('BB_SESSION_KEY_FILE'), directory / 'apps/session.key'):
                 raise RecoveryError('UNVERIFIED_COURSEWORK_CHILD')
-        else:
+        elif role == 'producer' and argv[2] == 'serve':
             if not same_path(env.get('BB_JOB_AUTH_DB_URL_FILE'), directory / 'credentials/job_auth.url'):
                 return None
             if env.get('BB_SUPERVISED') != '1' or not same_path(env.get('BB_JOB_SERVICE_KEY_FILE'), directory / 'apps/job-service.key') or argv[3:5] != ['--db', str(directory / 'apps/producer.sqlite')]:
+                raise RecoveryError('UNVERIFIED_COURSEWORK_CHILD')
+        else:
+            if not same_path(env.get('BB_APP_MANIFEST_FILE'), directory / 'modules/application.json'):
+                return None
+            if env.get('BB_SUPERVISED') != '1':
+                raise RecoveryError('UNVERIFIED_COURSEWORK_CHILD')
+            if role in ('reader', 'publisher') and not same_path(env.get('BB_' + role.upper() + '_DB_URL_FILE'), directory / ('credentials/' + role + '.url')):
+                raise RecoveryError('UNVERIFIED_COURSEWORK_CHILD')
+            if role == 'consumer' and not same_path(env.get('BB_CONSUMER_SQLITE'), directory / 'apps/consumer.sqlite'):
+                raise RecoveryError('UNVERIFIED_COURSEWORK_CHILD')
+            if role == 'producer' and argv[3:5] != ['--db', str(directory / 'apps/producer.sqlite')]:
                 raise RecoveryError('UNVERIFIED_COURSEWORK_CHILD')
         if Path(os.readlink(proc / 'exe')).name.removesuffix(' (deleted)') not in ('node', 'nodejs'):
             raise RecoveryError('COURSEWORK_PROCESS_IDENTITY_UNAVAILABLE')

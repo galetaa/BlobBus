@@ -29,7 +29,7 @@ export async function serveDrafts(store: ProducerStore) {
     connectionTimeoutMillis: 5000,
   })
   const api = draftServer(
-    new DraftCatalog(store),
+    new DraftCatalog(store, process.env.BB_JOB_PRODUCER),
     new DraftPages(store.db, Buffer.from(secret, 'hex')),
     new JobServiceAuth(pool, service, store.manifest.appId, scopes),
   )

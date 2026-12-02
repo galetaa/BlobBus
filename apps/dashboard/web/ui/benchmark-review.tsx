@@ -1,3 +1,4 @@
+import { commandId } from './command-id'
 import { BenchmarkManifest } from './benchmark-manifest'
 import { RunCommand } from './benchmark-execution'
 import { useEffect, useState } from 'react'
@@ -197,7 +198,7 @@ function ReviewForm({ s, plan }: { s: Session; plan: Catalog }) {
       saved && !saved.operationId
         ? saved
         : {
-            key: crypto.randomUUID(),
+            key: commandId(),
             body: { ...values, dryRun: true as const, reason },
           }
     setSending(true)

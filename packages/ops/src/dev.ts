@@ -124,6 +124,7 @@ async function launch(loaded: Loaded) {
   }
   let dashboardHost = host
   let tailscaleOrigin: string | undefined
+  let dnsName: string | undefined
   const httpFlag = process.env.BB_ALLOW_LOCAL_HTTP ?? 'false'
   if (process.env.BB_TAILSCALE_HTTP === 'true') {
     if (config.profile !== 'local-demo' || httpFlag !== 'true')
@@ -134,7 +135,6 @@ async function launch(loaded: Loaded) {
       if (!isTailscaleIPv4(ip)) throw new Error('INVALID_TAILSCALE_IP')
       dashboardHost = ip
       // Only accept the node's own Tailscale address or verified MagicDNS names.
-      let dnsName: string | undefined
       let magicDns = false
       try {
         const status = JSON.parse((await exec('tailscale', ['status', '--json'], {
@@ -160,6 +160,7 @@ async function launch(loaded: Loaded) {
   }
   const origin = tailscaleOrigin ?? process.env.BB_PUBLIC_ORIGIN ??
     'http://' + host + ':' + config.gatewayPort
+  const localOrigin = 'http://localhost:' + config.gatewayPort
   const dashboardAddress = 'http://' + dashboardHost + ':' + config.gatewayPort
   try {
     gatewayTransport(config.profile, origin, dashboardHost, httpFlag, tailscaleOrigin)
@@ -217,7 +218,7 @@ async function launch(loaded: Loaded) {
   let ready = false
   let launcher: Awaited<ReturnType<typeof localLauncherControl>> | undefined
   try {
-    launcher = await localLauncherControl(runtime, services.stop, () => ({ ready, origin, services: services.names }))
+    launcher = await localLauncherControl(runtime, services.stop, () => ({ ready, origin, ...(tailscaleOrigin && { localOrigin }), services: services.names }))
     const chain = await startChainServices(
       loaded,
       state,
@@ -304,6 +305,7 @@ async function launch(loaded: Loaded) {
       BB_PROFILE: config.profile,
       BB_BIND_HOST: dashboardHost,
       ...(tailscaleOrigin ? { BB_TAILSCALE_ORIGIN: tailscaleOrigin } : {}),
+      ...(dnsName ? { BB_TAILSCALE_DNS_NAME: dnsName } : {}),
       BB_PORT: String(config.gatewayPort),
       BB_PUBLIC_ORIGIN: origin,
       BB_ALLOW_LOCAL_HTTP: httpFlag,
@@ -343,6 +345,7 @@ async function launch(loaded: Loaded) {
     await services.wait(
       verifyDashboardAssets(dashboardAddress),
     )
+    if (tailscaleOrigin) await services.wait(verifyDashboardAssets(localOrigin))
     ready = true
     process.stdout.write(
       JSON.stringify({
@@ -350,6 +353,7 @@ async function launch(loaded: Loaded) {
         operationId: 'dev',
         profile: config.profile,
         origin,
+        ...(tailscaleOrigin && { localOrigin }),
         chainMode: config.chain.mode,
         services: services.names,
         ...chain,

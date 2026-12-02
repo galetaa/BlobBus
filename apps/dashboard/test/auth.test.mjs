@@ -455,6 +455,9 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
       .items.length,
     1,
   )
+  assert.equal((await request('POST', member + '/password',
+    { expectedRevision: '2', newPassword: '', reason: 'short member password' },
+    { 'idempotency-key': randomUUID() })).status, 400)
   const reset = await request(
     'POST',
     member + '/password',

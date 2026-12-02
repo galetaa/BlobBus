@@ -10,13 +10,9 @@ export class AuthError extends Error {
     super(code)
   }
 }
-export const password = z
-  .string()
-  .min(1)
-  .refine(
-    (s) => Buffer.byteLength(s) <= 1024 && Buffer.from(s).toString() === s,
-  )
-export const newPassword = password.refine((s) => [...s].length >= 12)
+// Keep the exact UTF-8 bytes that Argon2 hashes, including an empty string.
+export const password = z.string().refine(s => Buffer.from(s).toString() === s)
+export const newPassword = password.refine(s => [...s].length >= 12 && Buffer.byteLength(s) <= 1024)
 export const loginName = z
   .string()
   .regex(/^[a-zA-Z0-9._-]{3,64}$/)
@@ -55,7 +51,7 @@ export class Passwords {
     }
   }
   hash(value: string) {
-    newPassword.parse(value)
+    password.parse(value)
     return this.limited(() => argon2.hash(value, options))
   }
   async verify(value: string, stored: unknown) {

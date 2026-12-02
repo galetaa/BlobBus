@@ -55,10 +55,9 @@ try {
     const key = readFileSync(join(state.directory, 'apps/session.key'), 'utf8').trim();
     if (!/^[a-f0-9]{64}$/.test(key)) throw new Error('INVALID_SESSION_KEY');
     stage = 'password-module';
-    const { Passwords, newPassword } = await import('./dist/password.js');
+    const { Passwords } = await import('./dist/password.js');
     stage = 'password-validation';
     const password = readFileSync(process.env.BB_BOOT_PASSWORD_FILE, 'utf8');
-    if (!newPassword.safeParse(password).success) throw new Error('INVALID_PASSWORD_LENGTH');
     stage = 'argon2';
     const passwords = await Passwords.create();
     stage = 'bootstrap';
@@ -100,7 +99,7 @@ else
 fi
 TMP_DIR="$(mktemp -d)"
 trap 'rm -f "$TMP_DIR/password"; rmdir "$TMP_DIR"' EXIT
-printf 'Придумай пароль (не менее 12 символов): ' >/dev/tty
+printf 'Пароль администратора (можно оставить пустым): ' >/dev/tty
 IFS= read -rs PASSWORD </dev/tty
 printf '\nПовтори пароль: ' >/dev/tty
 IFS= read -rs PASSWORD_AGAIN </dev/tty

@@ -4,9 +4,9 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 
 | Файл | Bytes | SHA-256 |
 |---|---:|---|
-| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1120178 | `9c277e73a3b4f6e16c035f1b3613bcec8d2f80fbda20454b034c8fc91f2a14b6` |
+| [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1120390 | `ac8798d6e4c91268de0aafd4b45b52cb58513dad9e41426649913266c3c27861` |
 | [CHANGELOG.md](CHANGELOG.md) | 29945 | `947792dd238369fd1d97c38ba1bb087bb491d3afa885adef6af5ffd04abcb732` |
-| [README.md](README.md) | 25366 | `ff4e20e2c18cb0e3ad5280045cf2ec39a4b25e7c3c3cb1df2f9db4b7181cdebf` |
+| [README.md](README.md) | 25521 | `67fd5fbd853b54c2b949460a7ae957965ff57efac6cebd3fc8b89ddcb0ccc78b` |
 | [SPEC_BASELINE.md](SPEC_BASELINE.md) | 28317 | `c02ddbbe18b4c46cad91a7fbdc4695ac57b2e886e3c8a9be58c0f695e4f4da8c` |
 | [appendices/A_GLOSSARY.md](appendices/A_GLOSSARY.md) | 5591 | `ca9722a04b6187408b2171c8b6c769f0bc2413fda52aeadf3643135759fe87e9` |
 | [appendices/B_CONFIGURATION.md](appendices/B_CONFIGURATION.md) | 8988 | `b5066aa80572fa0c455b3090dab273bc3e2c38daffbecf10f4c02ee518e34f7c` |
@@ -22,7 +22,7 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 | [docs/05_SCHEDULER.md](docs/05_SCHEDULER.md) | 34001 | `d921b995a79edb9a0fe9f3be7f40e8620a3fec1a4aaea53d46aaa8ec8e5e6728` |
 | [docs/06_DELIVERY_AND_RECOVERY.md](docs/06_DELIVERY_AND_RECOVERY.md) | 31979 | `dfa3f286b0961dd49e5d7edebc98551421bf53cbb902a03e9025cbea255743ee` |
 | [docs/07_DATA_MODEL.md](docs/07_DATA_MODEL.md) | 63637 | `5f9ca75eed11cb45484ab2a26b067a6b61f5eaa6525dba277b6e3928bf082ef1` |
-| [docs/08_API.md](docs/08_API.md) | 70541 | `76b0eb17851595d2c7a0728fc12b7d794bbe89077313557af83a6798452bf449` |
+| [docs/08_API.md](docs/08_API.md) | 70753 | `b94ebf141b3b2054a43d4f484f4d7af6a52a2fdbcefa492844f97c382d3b3ee6` |
 | [docs/09_SERVICES_AND_SDK.md](docs/09_SERVICES_AND_SDK.md) | 47211 | `9f1b6953b1a711369c911ed371d5215d1b36243d652acebd9ed3953b93d429e8` |
 | [docs/10_SECURITY.md](docs/10_SECURITY.md) | 35535 | `7c7ae1acb3c30089758d51f3123fd2405b71a57ff1c5cab13fbcd3daf03550d0` |
 | [docs/11_UI.md](docs/11_UI.md) | 55469 | `975b95b684a8afea16e210cdbd4b1d2e252dc5e56550e4699f524f3818a06016` |

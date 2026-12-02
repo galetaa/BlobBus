@@ -35,7 +35,7 @@ test('first administrator setup is code-protected, origin-bound, rate-limited an
   let api = dashboardServer(auth, client, origin, users)
   t.after(() => api.close())
   const input = { setupCode: key.toString('hex'), login: 'first.owner', displayName: 'Администратор',
-    password: randomBytes(20).toString('hex'), allowPublishing: false }
+    password: ' Я ', allowPublishing: false }
   const post = (body, requestOrigin = origin) => api.inject({ method: 'POST', url: '/bff/v1/auth/setup', headers: { origin: requestOrigin }, payload: body })
   assert.equal((await api.inject('/bff/v1/auth/setup')).json().state, 'DISABLED')
   const disabled = await post(input)
@@ -71,6 +71,12 @@ test('first administrator setup is code-protected, origin-bound, rate-limited an
   assert.deepEqual(signedIn.json().appIds, [manifest.appId])
   assert.deepEqual(signedIn.json().jobGrants, [])
   assert.match(signedIn.headers['set-cookie'], /Secure; HttpOnly; SameSite=Strict/)
+  const changeHeaders = { origin, cookie: signedIn.headers['set-cookie'].split(';')[0], 'x-csrf-token': signedIn.json().csrfToken }
+  const longPassword = 'ю'.repeat(700)
+  assert.equal((await api.inject({method: 'POST', url: '/bff/v1/auth/password', headers: changeHeaders,
+    payload: {currentPassword: input.password, newPassword: longPassword}})).statusCode, 204)
+  assert.equal((await api.inject({method: 'POST', url: '/bff/v1/auth/login', headers: {origin},
+    payload: {login: created.login, password: longPassword}})).statusCode, 200)
   await api.close()
   api = dashboardServer(auth, client, origin, users)
   assert.equal((await api.inject('/bff/v1/auth/setup')).json().state, 'COMPLETE')

@@ -7,6 +7,7 @@ import {
   AuthError,
   loginName,
   newPassword,
+  password,
   passwordParameters,
 } from './password.js'
 import { ownerPage } from './owner-page.js'
@@ -41,7 +42,7 @@ const mutable = z.strictObject({
 })
 const create = mutable.extend({
   login: loginName,
-  initialPassword: newPassword,
+  initialPassword: password,
   reason,
   jobGrants: grants.default([]),
 })
@@ -57,7 +58,7 @@ const update = mutable
   )
 const reset = z.strictObject({
   expectedRevision: revision,
-  newPassword,
+  newPassword: password,
   reason,
 })
 const columns = `u.id,u.login,u.display_name AS "displayName",u.role,u.status,
@@ -140,6 +141,8 @@ export class OwnerUsers {
           : reset.parse(input)
     const pre = await this.auth.session(token, csrf)
     if (pre.role !== 'owner') throw new AuthError(403, 'SCOPE_DENIED')
+    if ('initialPassword' in f && f.role !== 'owner')
+      z.object({initialPassword: newPassword}).parse(f)
     const digest = this.sign(JSON.stringify([action, targetId, f]))
     // Compute Argon2 outside the control transaction; re-read all authority before the write.
     const secret =
@@ -213,6 +216,7 @@ export class OwnerUsers {
         if (!before) throw new AuthError(404, 'USER_NOT_FOUND')
         id = before.id
         if ('newPassword' in f) {
+          if (before.role !== 'owner') z.object({newPassword}).parse(f)
           await c.query(
             'UPDATE control.users SET password_hash=$2,password_parameters=$3 WHERE id=$1',
             [id, hash, passwordParameters],

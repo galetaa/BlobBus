@@ -21,8 +21,7 @@ export function AdminSetup({ onSuccess, onLogin, canEnablePublishing }: {
     [visible, setVisible] = useState(false), [busy, setBusy] = useState(false),
     [error, setError] = useState(''), [blocked, setBlocked] = useState(false)
   const sending = useRef(false)
-  const longEnough = [...password].length >= 12
-  const matches = confirmation.length > 0 && password === confirmation
+  const matches = password === confirmation
   return <main className="login setup-screen">
     <section className="loginbox setup-box" aria-labelledby="setup-title">
       <div className="brand"><b aria-hidden="true">B</b>BlobBus</div>
@@ -32,8 +31,8 @@ export function AdminSetup({ onSuccess, onLogin, canEnablePublishing }: {
       <form onSubmit={async (event) => {
         event.preventDefault()
         if (sending.current || blocked) return
-        if (!name.trim() || !longEnough || !matches || new TextEncoder().encode(password).length > 1024) {
-          setError('Введите имя, пароль от 12 символов и одинаковое подтверждение пароля.')
+        if (!name.trim() || !matches) {
+          setError('Введите имя и убедитесь, что пароли совпадают.')
           return
         }
         sending.current = true
@@ -90,12 +89,12 @@ export function AdminSetup({ onSuccess, onLogin, canEnablePublishing }: {
           <Field title="Логин"><input value={login} onChange={(e) => setLogin(e.target.value)} required pattern="[a-zA-Z0-9._\-]{3,64}" autoComplete="username" /></Field>
           <small>От 3 до 64 латинских букв, цифр, точек, дефисов или подчёркиваний.</small>
           <div className="setup-passwords">
-            <Field title="Пароль"><input value={password} onChange={(e) => setPassword(e.target.value)} required minLength={12} maxLength={1024} type={visible ? 'text' : 'password'} autoComplete="new-password" /></Field>
-            <Field title="Повторите пароль"><input value={confirmation} onChange={(e) => setConfirmation(e.target.value)} required minLength={12} maxLength={1024} type={visible ? 'text' : 'password'} autoComplete="new-password" /></Field>
+            <Field title="Пароль"><input value={password} onChange={(e) => setPassword(e.target.value)} type={visible ? 'text' : 'password'} autoComplete="new-password" /></Field>
+            <Field title="Повторите пароль"><input value={confirmation} onChange={(e) => setConfirmation(e.target.value)} type={visible ? 'text' : 'password'} autoComplete="new-password" /></Field>
           </div>
           <div className="setup-checklist" aria-live="polite">
-            <span data-valid={longEnough}>{longEnough ? '✓' : '○'} Не менее 12 символов</span>
-            <span data-valid={matches}>{matches ? '✓' : '○'} Пароли совпадают</span>
+            <small>Пароль администратора можно оставить пустым.</small>
+            {(password || confirmation) && <span data-valid={matches}>{matches ? 'Пароли совпадают' : 'Пароли различаются'}</span>}
           </div>
           <label className="check"><input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} />Показать пароли</label>
           <Field title="Код первоначальной настройки"><input value={code} onChange={(e) => setCode(e.target.value.trim())} required pattern="[a-f0-9]{64}" maxLength={64} type="password" autoComplete="off" spellCheck={false} /></Field>

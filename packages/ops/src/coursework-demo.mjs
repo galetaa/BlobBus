@@ -292,12 +292,15 @@ export async function tearDown(s, destroy, { query = capture, invoke = command, 
   }
   stage((destroy ? 'Очищено: ' : 'Остановлено, данные сохранены: ') + s.project)
 }
-async function freePort(port) {
+async function freePort(port, host = '0.0.0.0') {
   const server = createServer()
   try {
-    await new Promise((accept, reject) => { server.once('error', reject); server.listen({ host: '0.0.0.0', port, exclusive: true }, accept) })
+    await new Promise((accept, reject) => { server.once('error', reject); server.listen({ host, port, exclusive: true }, accept) })
     await new Promise((accept, reject) => server.close((error) => error ? reject(error) : accept()))
-  } catch (error) { throw Error(error.code === 'EADDRINUSE' ? 'PORT_3000_IN_USE: проверьте ss -ltnp (чужой процесс не завершён)' : 'PORT_PREFLIGHT_FAILED') }
+  } catch (error) {
+    if (host === '::1' && ['EAFNOSUPPORT', 'EADDRNOTAVAIL'].includes(error.code)) return
+    throw Error(error.code === 'EADDRINUSE' ? 'PORT_3000_IN_USE: проверьте ss -ltnp (чужой процесс не завершён)' : 'PORT_PREFLIGHT_FAILED')
+  }
 }
 async function lock(base) {
   const path = join(base, '.lifecycle.lock')
@@ -314,6 +317,7 @@ export async function startSequence(s, fresh, env, { query = capture, invoke = c
   // fails or an unrelated process occupies the port.
   await tearDown(s, false, { query, invoke, recover })
   await checkPort(3000)
+  if (env.BB_TAILSCALE_HTTP === 'true') await checkPort(3000, '::1')
   stage('Сборка приложения')
   if (!await info(join(root, 'node_modules'))) await invoke(pnpm(), ['install', '--frozen-lockfile'], env)
   await invoke(pnpm(), ['--silent', '--filter', '@blobbus/dashboard...', '--filter', '@blobbus/demo-producer...', '--filter', '@blobbus/demo-consumer...', '--filter', '@blobbus/publisher...', '--filter', '@blobbus/reader...', 'run', 'build'], env)

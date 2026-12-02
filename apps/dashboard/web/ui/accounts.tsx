@@ -70,7 +70,6 @@ export function Login({
           </Field>
           <Field title="Пароль">
             <input
-              required
               type="password"
               autoComplete="current-password"
               value={pass}
@@ -125,7 +124,7 @@ export function Profile({ s, exit }: { s: Session; exit: () => void }) {
             <input
               name="current"
               type="password"
-              required
+              required={s.role !== 'owner'}
               autoComplete="current-password"
             />
           </Field>
@@ -133,8 +132,8 @@ export function Profile({ s, exit }: { s: Session; exit: () => void }) {
             <input
               name="next"
               type="password"
-              required
-              minLength={12}
+              required={s.role !== 'owner'}
+              minLength={s.role === 'owner' ? undefined : 12}
               autoComplete="new-password"
             />
           </Field>
@@ -327,8 +326,8 @@ function AccountForm({
                 <input
                   name="password"
                   autoComplete="new-password"
-                  required
-                  minLength={12}
+                  required={role !== 'owner'}
+                  minLength={role === 'owner' ? undefined : 12}
                   type="password"
                 />
               </Field>

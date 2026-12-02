@@ -13,6 +13,7 @@ import {
   AuthError,
   Passwords,
   loginName,
+  newPassword,
   passwordParameters,
 } from './password.js'
 
@@ -306,6 +307,7 @@ export class DashboardAuth {
     ).rows[0]
     if (!(await this.passwords.verify(old, row?.password_hash)))
       throw new AuthError(401, 'INVALID_CREDENTIALS')
+    if (identity.role !== 'owner') newPassword.parse(next)
     const hash = await this.passwords.hash(next)
     await inTransaction(this.pool, async (c) => {
       await c.query('SELECT id FROM control.users WHERE id=$1 FOR UPDATE', [

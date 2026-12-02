@@ -3,14 +3,14 @@ import { constants } from 'node:fs'
 import { open } from 'node:fs/promises'
 import { z } from 'zod'
 import type { DashboardAuth } from './auth.js'
-import { AuthError, loginName, newPassword } from './password.js'
+import { AuthError, loginName, password } from './password.js'
 import { bootstrapProfile } from './users.js'
 
 const request = z.strictObject({
   setupCode: z.string().regex(/^[a-f0-9]{64}$/),
   login: loginName,
   displayName: bootstrapProfile.shape.displayName,
-  password: newPassword,
+  password,
   allowPublishing: z.boolean(),
 })
 const ownerScopes = [

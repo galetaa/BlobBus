@@ -22,7 +22,7 @@ const savedSession = z.strictObject({ origin: z.string(), session: token })
 const credentials = z.strictObject({
   origin: z.string(),
   login: z.string().min(1).max(128),
-  password: z.string().min(1).max(1024),
+  password: z.string(),
 })
 const actor = z.object({
   userId: z.uuid(),

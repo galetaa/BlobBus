@@ -14,6 +14,7 @@ import { JobDraftClient } from '@blobbus/sdk/job-drafts'
 import { DashboardAuth } from './auth.js'
 import { Passwords } from './password.js'
 import { readSetupKey } from './initial-setup.js'
+import { listenDashboard } from './listen.js'
 import { gatewayTransport, dashboardServer } from './server.js'
 
 const env = (name: string) => z.string().min(1).parse(process.env[name])
@@ -54,7 +55,7 @@ async function main() {
         readBounded(env('BB_OWNER_PROFILE_FILE'), 32768),
         32768,
       )
-      const secret = readBounded(env('BB_OWNER_PASSWORD_FILE'), 1024).toString(
+      const secret = readBounded(env('BB_OWNER_PASSWORD_FILE'), 16384).toString(
         'utf8',
       )
       console.log(
@@ -234,6 +235,7 @@ async function main() {
       } : undefined,
       await readSetupKey(process.env.BB_SETUP_KEY_FILE),
       process.env.BB_TAILSCALE_ORIGIN,
+      process.env.BB_TAILSCALE_DNS_NAME,
     )
     if (members) api.addHook('onClose', async () => members.remote.end())
     if (remote) api.addHook('onClose', async () => remote.db.end())
@@ -248,12 +250,10 @@ async function main() {
         local,
       )
     startupStage = 'LISTEN'
-    await api.listen({
-      host,
-      port: z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT')),
-    })
-    startupStage = 'RUNNING'
     try {
+      const port = z.coerce.number().int().min(1).max(65535).parse(env('BB_PORT'))
+      await listenDashboard(api, host, port, !!process.env.BB_TAILSCALE_ORIGIN)
+      startupStage = 'RUNNING'
       await waitForHttpShutdown(api.server, () => api.close())
     } finally {
       await api.close()

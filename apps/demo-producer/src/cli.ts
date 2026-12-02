@@ -11,6 +11,7 @@ import { address, bytes32, signature65, uint64 } from '@blobbus/protocol'
 import { parseExactJson } from '@blobbus/config'
 import { migrateProducer, openProducer } from './database.js'
 import { ProducerStore } from './store.js'
+import { seedCoursework } from './coursework-seed.js'
 import { readApplication, readBounded } from '@blobbus/config/files'
 
 async function main() {
@@ -58,7 +59,10 @@ async function main() {
       ),
     })
     const checkpoints = new ProducerCheckpoints(store)
-    if (action === 'prepare-checkpoint' && values.command) {
+    if (action === 'seed-coursework') {
+      if (process.env.BB_COURSEWORK_SEED !== '1') throw new Error('COURSEWORK_SEED_DISABLED')
+      console.log(JSON.stringify(seedCoursework(store)))
+    } else if (action === 'prepare-checkpoint' && values.command) {
       console.log(
         JSON.stringify({
           checkpointId: checkpoints.prepare(

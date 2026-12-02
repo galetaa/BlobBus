@@ -1,3 +1,4 @@
+import { operatorCommandReport } from '../../../packages/ops/test/operator-command-report.mjs'
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -27,7 +28,7 @@ export async function qualifyOperatorRunbooks({ base, token, actorId, auth, mani
     assert.ok(accepted.includes(code), args.join(' ') + ': ' + stderr)
     assert.ok(!(stdout + stderr).includes(token))
     assert.ok(!(stdout + stderr).includes(await readFile(database, 'utf8')))
-    return JSON.parse(stdout || stderr)
+    return operatorCommandReport({ stdout, stderr })
   }
   const observed = await run(['status', '--json'], [4])
   assert.equal(observed.state, 'PARTIAL') // this fixture intentionally has no reader service

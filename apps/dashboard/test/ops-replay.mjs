@@ -1,3 +1,4 @@
+import { operatorCommandReport } from '../../../packages/ops/test/operator-command-report.mjs'
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -47,7 +48,7 @@ export async function qualifyReplayCli({
   async function fails(code, ...args) {
     await assert.rejects(
       run(...args),
-      (e) => JSON.parse(e.stderr).code === code,
+      (e) => operatorCommandReport(e).code === code,
     )
   }
   // Use a second subscription so the Chromium recovery scenario keeps its own immutable receipt.

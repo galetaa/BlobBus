@@ -1,5 +1,6 @@
 // Real PostgreSQL, current BFF sessions, SDK, durable worker and transaction
 // signing. Execution-layer observations below are fixtures, not a live EL/CL run.
+import { operatorCommandReport } from '../../../packages/ops/test/operator-command-report.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { randomBytes, randomUUID } from 'node:crypto'
@@ -230,7 +231,7 @@ test('RB-02: current authorization, idempotent intent, guarded same-nonce replac
     catch (error) { ({ stdout, stderr, code: status } = error) }
     assert.equal(status, expected, args.join(' ') + ': ' + stderr)
     assert.ok(!(stdout + stderr).includes(actor.token))
-    return JSON.parse(stdout || stderr)
+    return operatorCommandReport({ stdout, stderr })
   }
   const inspected = await run(['nonce', 'inspect', '--publisher', address, '--json'])
   assert.equal(inspected.state, 'OBSERVED')

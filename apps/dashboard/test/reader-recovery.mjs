@@ -1,3 +1,4 @@
+import { operatorCommandReport } from '../../../packages/ops/test/operator-command-report.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
@@ -61,7 +62,7 @@ test('real operator CLI, BFF and Reader enforce CSRF/current role, deterministic
     catch (error) { result = error }
     assert.equal(Number(result.code ?? 0), code, result.stderr)
     assert(!String(result.stdout).includes(session.token)); assert(!String(result.stderr).includes(session.token))
-    return JSON.parse((code === 0 || code === 7) && result.stdout ? result.stdout : result.stderr.trim().split('\n').at(-1))
+    return operatorCommandReport(result)
   }
   const plan = await run(['reader', 'rescan', '--from-block', '1', '--to-block', '2', '--dry-run', '--reason', 'Bounded recovery API exercise'])
   assert.equal(plan.blocker, null)

@@ -1,6 +1,7 @@
 // BB-059 and one concrete BB-055 chain. Native PG and actual old/new publisher
 // processes are real; Ethereum observations are explicit loopback fixtures.
 // Nothing here promotes a release on a live deployment or downgrades SQL.
+import { operatorCommandReport } from './operator-command-report.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import console from 'node:console'
@@ -169,7 +170,7 @@ test('native release promotion retains signed history; incompatible binary rollb
     catch (error) { ({ stdout, stderr, code } = error) }
     assert(codes.includes(code), args.join(' ') + ': ' + stderr)
     for (const secret of [actor.token, serviceSecret, metricsSecret, password, await readFile(childEnvironment.BB_PUBLISHER_DB_URL_FILE, 'utf8')]) assert(!(stdout + stderr).includes(secret))
-    return JSON.parse(stdout || stderr)
+    return operatorCommandReport({ stdout, stderr })
   }
   assert.equal((await cli(['attempts', 'inspect', '--id', before.attempt])).state, 'UNKNOWN')
   const pause = await cli(['runtime', 'pause', '--target', 'both', '--dry-run', '--reason', 'Native release transition'])

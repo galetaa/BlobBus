@@ -152,3 +152,42 @@ test('unlabelled same-name Docker volumes are never deleted or reused', async (t
   assert.equal(docker.calls.length, 0)
   assert.equal(await readFile(join(s.directory, 'apps/producer.sqlite'), 'utf8'), 'retained SQLite')
 })
+
+test('unreachable old launcher is recovered and fresh start proceeds to seed and READY', async (t) => {
+  const s = await installation(t), docker = dockerFixture(s)
+  const marker = join(s.directory, 'apps/launcher.json')
+  await writeFile(marker, '{}', { mode: 0o600 })
+  const order = []
+  await startSequence(s, true, demoEnv(s.directory, {}), {
+    ...docker,
+    invoke: async (file, argv, env) => {
+      if (argv.includes('stop')) { order.push('stop'); throw Object.assign(Error('LOCAL_LAUNCHER_UNREACHABLE'), { exitCode: 4 }) }
+      if (file === 'docker') order.push('docker')
+      await docker.invoke(file, argv, env)
+    },
+    recover: async (selected) => { assert.equal(selected, s); order.push('recover'); await rm(marker) },
+    checkPort: async () => { order.push('port') },
+    launch: async () => { order.push('ready') },
+  })
+  assert.deepEqual(order.slice(0, 4), ['stop', 'recover', 'docker', 'port'])
+  assert.equal(order.at(-1), 'ready')
+  assert.ok(docker.calls.some((c) => c.argv.includes('seed-coursework')))
+})
+
+test('unverified recovery or unsafe launcher state cannot trigger destructive cleanup', async (t) => {
+  const s = await installation(t), docker = dockerFixture(s)
+  const marker = join(s.directory, 'apps/launcher.json')
+  await writeFile(marker, '{}', { mode: 0o600 })
+  for (const exitCode of [4, 5]) {
+    let recovered = false
+    await assert.rejects(tearDown(s, true, {
+      ...docker,
+      invoke: async () => { throw Object.assign(Error('failed stop'), { exitCode }) },
+      recover: async () => { recovered = true; throw Error('unverified recovery') },
+    }), exitCode === 4 ? /unverified recovery/ : /failed stop/)
+    assert.equal(recovered, exitCode === 4)
+    assert.equal(docker.calls.length, 0)
+    assert.ok(docker.state().volumes)
+    assert.equal(await readFile(join(s.directory, 'apps/producer.sqlite'), 'utf8'), 'retained SQLite')
+  }
+})

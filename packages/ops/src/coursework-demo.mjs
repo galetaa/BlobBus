@@ -59,7 +59,11 @@ async function command(file, argv, env) {
       child.once('close', (code, signal) => accept({ code, signal }))
     })
     if (interrupted) throw Error('COURSEWORK_INTERRUPTED')
-    if (result.code !== 0) throw Error('COURSEWORK_COMMAND_FAILED: ' + basename(file) + ' ' + argv.slice(0, 2).join(' ') + ' (' + (result.signal ?? result.code) + ')')
+    if (result.code !== 0) {
+      const error = Error('COURSEWORK_COMMAND_FAILED: ' + basename(file) + ' ' + argv.slice(0, 2).join(' ') + ' (' + (result.signal ?? result.code) + ')')
+      error.exitCode = result.code
+      throw error
+    }
   } finally {
     process.off('SIGINT', interrupt)
     process.off('SIGTERM', terminate)
@@ -218,15 +222,48 @@ async function verifyLegacyState(directory) {
   if (!stat?.isFile() || stat.uid !== process.getuid?.() || (stat.mode & 0o337) !== 0 || stat.size !== 64 || !/^[a-f0-9]{64}$/.test(await readFile(key, 'utf8')))
     throw Error('LEGACY_CREDENTIALS_NOT_VERIFIED: ' + directory)
 }
-async function stopLauncher(s, invoke) {
+// A Python build may omit pidfd even when the kernel supports it. Probe the
+// current process with signal 0 before handing any installation to the helper.
+export async function selectRecoveryPython(candidates = ['python3', '/usr/bin/python3']) {
+  const probe = [
+    'import os, signal, sys',
+    'if sys.platform != "linux" or sys.version_info < (3, 9): sys.exit(1)',
+    'fd = os.pidfd_open(os.getpid())',
+    'try: signal.pidfd_send_signal(fd, 0)',
+    'finally: os.close(fd)',
+  ].join('\n')
+  for (const candidate of candidates) {
+    try {
+      await exec(candidate, ['-I', '-B', '-c', probe], { timeout: 5000 })
+      return candidate
+    } catch { /* Try the next interpreter before any recovery action. */ }
+  }
+  throw Error('COURSEWORK_RECOVERY_REQUIRES_LINUX_PIDFD: нужен Python 3.9+ с рабочими os.pidfd_open и signal.pidfd_send_signal; проверены ' + candidates.join(', '))
+}
+
+async function recoverLauncher(s, invoke) {
+  const home = await realpath(homedir())
+  // Only the fixed built-in demo. Never signal old/live/custom deployments.
+  if (process.platform !== 'linux' || s.directory !== join(stateBase(home), profile))
+    return false
+  stage('Управляющий канал недоступен; проверяем старый launcher перед восстановлением')
+  const python = await selectRecoveryPython()
+  await invoke(python, ['-I', '-B', 'packages/ops/src/coursework-recover.py', s.directory], demoEnv(s.directory))
+}
+async function stopLauncher(s, invoke, recover) {
   if (!await info(join(s.directory, 'apps/launcher.json'))) return
   await privateDir(s.directory)
   await privateDir(join(s.directory, 'apps'))
-  await invoke(node(), ['packages/ops/src/dev.ts', 'stop', ...args], demoEnv(s.directory))
+  try {
+    await invoke(node(), ['packages/ops/src/dev.ts', 'stop', ...args], demoEnv(s.directory))
+  } catch (error) {
+    if (error?.exitCode !== 4) throw error
+    if (await recover(s, invoke) === false) throw error
+  }
   if (await info(join(s.directory, 'apps/launcher.json'))) throw Error('COURSEWORK_LAUNCHER_NOT_STOPPED')
 }
 // All Docker operations select the exact Compose project. No global pruning.
-export async function tearDown(s, destroy, { query = capture, invoke = command, remove = rm } = {}) {
+export async function tearDown(s, destroy, { query = capture, invoke = command, remove = rm, recover = recoverLauncher } = {}) {
   if (basename(s.directory) !== profile || resolve(s.directory) !== s.directory || s.project !== projectFor(s.directory)) throw Error('COURSEWORK_PROJECT_IDENTITY_MISMATCH')
   const hasState = await privateDir(s.directory, true)
   const existing = await resources(s, query)
@@ -239,7 +276,7 @@ export async function tearDown(s, destroy, { query = capture, invoke = command, 
   if (expectedVolumes.some((name) => allVolumeNames.includes(name) && !existing.volumes.includes(name))) throw Error('UNOWNED_COMPOSE_VOLUME: ' + s.project)
   const networkNames = lines(await query('docker', ['network', 'ls', '--format', '{{.Name}}']))
   if (networkNames.includes(s.project + '_storage') && !existing.networks.length) throw Error('UNOWNED_COMPOSE_NETWORK: ' + s.project)
-  await stopLauncher(s, invoke)
+  await stopLauncher(s, invoke, recover)
   if (existing.containers.length || existing.volumes.length || existing.networks.length) {
     const env = { ...demoEnv(s.directory), BB_STORAGE_STATE: s.directory, BB_HOST_GID: String(process.getgid()) }
     await invoke('docker', [...composeArgs(s), 'down', '--timeout', '20', '--remove-orphans', ...(destroy ? ['--volumes'] : [])], env)
@@ -272,15 +309,15 @@ async function lock(base) {
   let released = false
   return async () => { if (!released) { released = true; await rm(path) } }
 }
-export async function startSequence(s, fresh, env, { query = capture, invoke = command, checkPort = freePort, launch = launchBackground } = {}) {
+export async function startSequence(s, fresh, env, { query = capture, invoke = command, checkPort = freePort, launch = launchBackground, recover = recoverLauncher } = {}) {
   // First stop the previous application, but do not erase data if the build
   // fails or an unrelated process occupies the port.
-  await tearDown(s, false, { query, invoke })
+  await tearDown(s, false, { query, invoke, recover })
   await checkPort(3000)
   stage('Сборка приложения')
   if (!await info(join(root, 'node_modules'))) await invoke(pnpm(), ['install', '--frozen-lockfile'], env)
   await invoke(pnpm(), ['--silent', '--filter', '@blobbus/dashboard...', '--filter', '@blobbus/demo-producer...', '--filter', '@blobbus/demo-consumer...', '--filter', '@blobbus/publisher...', '--filter', '@blobbus/reader...', 'run', 'build'], env)
-  if (fresh) await tearDown(s, true, { query, invoke })
+  if (fresh) await tearDown(s, true, { query, invoke, recover })
   stage('Подготовка PostgreSQL и MinIO')
   await invoke(node(), ['packages/ops/src/compose.ts', 'up', ...args], env)
   await invoke(node(), ['packages/ops/src/migrate.ts', ...args], env)

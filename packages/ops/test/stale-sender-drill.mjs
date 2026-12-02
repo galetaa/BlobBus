@@ -17,7 +17,7 @@ import {
   provisionSender,
 } from '../../../apps/publisher/dist/sender-account.js'
 import { DispatchStore } from '../../../apps/publisher/dist/dispatch-store.js'
-import { dispatchTick } from '../../../apps/publisher/dist/dispatch-worker.js'
+import { dispatchTick, reconcileSenderStartup } from '../../../apps/publisher/dist/dispatch-worker.js'
 import { root } from '../src/profile.ts'
 const exec = promisify(execFile)
 const recovery = join(root, 'packages/ops/src/recovery-cli.ts')
@@ -219,14 +219,16 @@ export async function inspectAfterInclusion(
         payer: profile.publisherSender.payer,
         fees: readDispatchFees(profile.publisherSender.feesFile),
       }
+      const restored = new DispatchStore(db, ctx, app, config)
+      assert.equal(await reconcileSenderStartup(restored, lease, network), false)
+      // The backup predates dispatch and contains the pending manual flush.
+      // Its receipt reports the halt before subsequent ticks report the account state.
+      assert.deepEqual(await dispatchTick(restored, lease, network), {
+        state: 'BLOCKED',
+        reason: 'UNEXPECTED_NONCE_CONSUMED',
+      })
       assert.equal(
-        (
-          await dispatchTick(
-            new DispatchStore(db, ctx, app, config),
-            lease,
-            network,
-          )
-        ).state,
+        (await dispatchTick(restored, lease, network)).state,
         'UNEXPECTED_NONCE_CONSUMED',
       )
       async function halted(action, extraEnv = {}) {

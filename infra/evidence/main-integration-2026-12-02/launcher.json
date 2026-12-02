@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-01T23:53:27.583Z",
+  "observedAt": "2026-12-01T23:53:27.924Z",
+  "state": "PASSED",
+  "runId": "77a90812-8254-4a05-a297-1ad99fda7d66",
+  "eventId": "0x6d536178da1353266ae3834f9587948eeb61271d9ad1248165505e5c4182c23e",
+  "draftId": "c8a30438-a721-44de-9761-572881910d41",
+  "operations": {
+    "create": "bdab846b-27e2-42b9-957d-7feeedfdddb3",
+    "update": "caaa5987-9cde-4b5d-b3c6-4a05804f4975",
+    "publish": "e0803f65-cb95-42f9-8452-92c7947489cb"
+  },
+  "idempotentReplayVerified": true,
+  "publicationStatus": {
+    "outboxState": "PENDING_SIGNATURE"
+  },
+  "evidenceScope": "LOCAL_DURABLE_PUBLICATION",
+  "afterStopResume": {
+    "eventId": "0x6d536178da1353266ae3834f9587948eeb61271d9ad1248165505e5c4182c23e",
+    "draftId": "c8a30438-a721-44de-9761-572881910d41",
+    "operations": {
+      "create": "bdab846b-27e2-42b9-957d-7feeedfdddb3",
+      "update": "caaa5987-9cde-4b5d-b3c6-4a05804f4975",
+      "publish": "e0803f65-cb95-42f9-8452-92c7947489cb"
+    },
+    "state": "PASSED"
+  },
+  "freshSeed": {
+    "created": 8,
+    "published": 0
+  },
+  "lostControlChannelOutcome": "RECOVERED"
+}

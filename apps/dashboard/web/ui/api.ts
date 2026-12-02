@@ -177,6 +177,7 @@ const messages: Record<string, string> = {
   RETRIEVAL_RETRY_PENDING: 'Для этой публикации уже выполняется команда. Обновите сведения.',
   READER_CONTROL_UNAVAILABLE: 'Сервис команд reader временно недоступен.',
   CONSUMER_UNAVAILABLE: 'Квитанция получателя временно недоступна.',
+  READER_NOT_CONFIGURED: 'На этом стенде не подключена проверка событий в сети Ethereum.',
   READER_UNAVAILABLE: 'Источник данных reader временно недоступен.',
   INVALID_CREDENTIALS: 'Проверьте логин и пароль.',
   SESSION_INVALID: 'Срок действия сессии истёк. Войдите снова.',

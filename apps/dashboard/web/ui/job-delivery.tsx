@@ -23,19 +23,24 @@ export function JobDelivery({ draftId, eventId, showConsumer, publication, onRef
 }) {
   const event = useRead(async () => {
     try { return await call('events/' + eventId, readerEvent) }
-    catch (error) { if (error instanceof ApiError && error.status === 404) return null; throw error }
+    catch (error) {
+      if (error instanceof ApiError && error.code === 'READER_NOT_CONFIGURED') return 'NOT_CONFIGURED' as const
+      if (error instanceof ApiError && error.status === 404) return null
+      throw error
+    }
   }, eventId)
   const receipt = useRead(() => showConsumer ? call('jobs/drafts/' + draftId + '/consumer', consumerReceipt) : Promise.resolve(null), draftId + ':' + showConsumer)
-  useActivePolling(event.refreshMetadata, eventId, !!event.error, active)
+  const readerMissing = event.data === 'NOT_CONFIGURED' && !event.error
+  useActivePolling(event.refreshMetadata, eventId, !!event.error, active && !readerMissing)
   useActivePolling(receipt.refreshMetadata, draftId + showConsumer, !!receipt.error, active && showConsumer)
   const [selected, setSelected] = useState<number | null>(null)
-  const e = event.data, local = receipt.data
+  const e = event.data === 'NOT_CONFIGURED' ? null : event.data, local = receipt.data
   const occurrences = e?.occurrences ?? []
   const occurrence = occurrences.find((o) => o.chainState === 'FINALIZED') ?? occurrences.find((o) => o.chainState === 'INCLUDED') ?? occurrences[0]
   const signed = ['READY_TO_SEND', 'ADMITTED', 'CONFIRMED'].includes(publication?.outboxState ?? '')
   const applied = local?.state === 'APPLIED'
   const confirmed = applied && local.acknowledged
-  const missing = event.error ? 'Источник недоступен' : event.data === undefined ? 'Проверяем состояние…' : 'Ожидает наблюдения'
+  const missing = readerMissing ? 'Проверка сети не подключена' : event.error ? 'Источник недоступен' : event.data === undefined ? 'Проверяем состояние…' : 'Ожидает наблюдения'
   let consumerStatus = 'Ожидает применения'
   if (!showConsumer) consumerStatus = 'Доступ ограничен'
   else if (receipt.error) consumerStatus = 'Источник недоступен'
@@ -46,15 +51,15 @@ export function JobDelivery({ draftId, eventId, showConsumer, publication, onRef
     { title: 'Подготовка',
       status: publication?.admission ? 'Принято к отправке' : signed ? 'Задание подписано' : publication?.outboxState === 'ATTENTION_REQUIRED' ? 'Требуется проверка отправки' : 'Ожидает подписи',
       tone: publication?.outboxState === 'ATTENTION_REQUIRED' ? 'attention' : publication?.admission ? 'complete' : 'active',
-      explanation: publication?.admission ? 'Подписанное событие принято. Планировщик объединит его с подходящими событиями, сохранив порядок потока и учитывая приоритет.' : 'Отправитель сохраняет данные и подпись перед передачей. Повтор запроса использует то же событие.' },
+      explanation: publication?.admission ? 'Подписанное событие принято. Планировщик объединит его с подходящими событиями, сохранив порядок потока и учитывая приоритет.' : publication?.outboxState === 'PENDING_SIGNATURE' ? 'Задание сохранено в локальной очереди и ожидает подписи отправителя.' : 'Отправитель сохраняет данные и подпись перед передачей. Повтор запроса использует то же событие.' },
     { title: 'Публикация', status: occurrence ? chainState[occurrence.chainState] : missing,
       tone: event.error || occurrence?.chainState === 'ORPHANED' ? 'attention' : occurrence?.chainState === 'FINALIZED' ? 'complete' : publication?.admission ? 'active' : 'waiting',
-      explanation: event.error ? 'Сервис проверки сейчас недоступен. Сохранённое задание остаётся в очереди; сведения о включении и финальности появятся после восстановления подключения.' : occurrence?.chainState === 'ORPHANED' ? 'Блок выбыл из цепочки. Система продолжает уточнять исход; прежнее включение не считается финальной доставкой.' : occurrence?.chainState === 'FINALIZED' ? 'Включение в цепочку подтверждено как финальное. Данные и подписи проверяются независимо от отправителя.' : 'Событие ожидает публикации или финальности блока. Отсутствие наблюдения пока не означает ошибку отправки.' },
+      explanation: readerMissing ? 'Команда публикации сохранена. Чтобы увидеть, вошло ли событие в блок Ethereum, нужен подключённый сервис проверки сети.' : event.error ? 'Не удалось прочитать состояние события. Панель повторит запрос автоматически.' : occurrence?.chainState === 'ORPHANED' ? 'Блок выбыл из цепочки. Система продолжает уточнять исход; прежнее включение не считается финальной доставкой.' : occurrence?.chainState === 'FINALIZED' ? 'Включение в цепочку подтверждено как финальное. Данные и подписи проверяются независимо от отправителя.' : 'Событие ожидает публикации или финальности блока. Отсутствие наблюдения пока не означает ошибку отправки.' },
     { title: 'Проверка', status: e ? verification[e.verification] : missing,
       tone: event.error || e?.verification === 'INVALID' || e?.verification === 'CONFLICT' || occurrence?.availability === 'CORRUPT' ? 'attention' : e?.verification === 'VALID' && occurrence?.availability === 'AVAILABLE' ? 'complete' : occurrence ? 'active' : 'waiting',
-      explanation: e?.verification === 'CONFLICT' ? 'Обнаружены противоречащие друг другу подлинные события. Спорный поток требует разбора.' : e?.verification === 'INVALID' ? 'Независимая проверка отклонила событие. Откройте его карточку, чтобы увидеть причину.' : 'Независимый сервис проверяет подпись, содержимое и порядок событий. Для применения нужны также доступные данные и финальность.' },
+      explanation: readerMissing ? 'Проверка подписи и данных появится после подключения сервиса проверки сети.' : e?.verification === 'CONFLICT' ? 'Обнаружены противоречащие друг другу подлинные события. Спорный поток требует разбора.' : e?.verification === 'INVALID' ? 'Независимая проверка отклонила событие. Откройте его карточку, чтобы увидеть причину.' : 'Независимый сервис проверяет подпись, содержимое и порядок событий. Для применения нужны также доступные данные и финальность.' },
     { title: 'Получение', status: consumerStatus,
-      tone: receipt.error || local?.state === 'NOT_CONFIGURED' ? 'attention' : applied ? 'complete' : 'waiting',
+      tone: receipt.error ? 'attention' : applied ? 'complete' : 'waiting',
       explanation: confirmed ? 'Получатель сохранил событие и подтвердил доставку. Повторная передача не создаст второе действие.' : applied ? 'Получатель уже сохранил событие. Подтверждение доставки ещё не наблюдается.' : !showConsumer ? 'У этой учётной записи нет доступа к состоянию получателя.' : local?.state === 'NOT_CONFIGURED' ? 'Подключите получателя, чтобы наблюдать применение задания.' : 'Получатель применяет только проверенное финальное событие с непрерывным порядком. Пока подтверждения нет, задание не помечается доставленным.' },
   ]
   const next = stages.findIndex((x) => x.tone === 'attention')

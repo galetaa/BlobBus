@@ -859,6 +859,8 @@ test(
     )
     await shot('sc-017-published')
     const flow = page.getByRole('region', { name: 'Журнал передачи', exact: true })
+    await flow.getByRole('button', { name: /Публикация.*Проверка сети не подключена/ }).click()
+    await flow.getByRole('heading', { name: 'Проверка сети не подключена', exact: true }).waitFor()
     await flow.getByRole('button', { name: /^Подготовка/ }).click()
     assert.equal(await flow.getByRole('button', { name: /^Подготовка/ }).getAttribute('aria-pressed'), 'true')
     await flow.getByRole('heading', { name: 'Ожидает подписи', exact: true }).waitFor()

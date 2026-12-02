@@ -227,7 +227,7 @@ export function dashboardServer(
         code,
         message: code,
         requestId: r.id,
-        retryable: status === 429 || status === 503,
+        retryable: status === 429 || (status === 503 && code !== 'READER_NOT_CONFIGURED'),
         details,
       },
     })
@@ -872,7 +872,7 @@ export function dashboardServer(
       !u.appIds.includes(auth.manifest.appId)
     )
       throw new AuthError(403, 'SCOPE_DENIED')
-    if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
+    if (!reader) throw new AuthError(503, 'READER_NOT_CONFIGURED')
     return { client: reader, actor: u }
   }
   dashboardNotifications(api, auth, r => eventReader(r, false, false))
@@ -884,7 +884,7 @@ export function dashboardServer(
       !['owner', 'operator', 'viewer'].includes(actor.role)
     )
       throw new AuthError(403, 'SCOPE_DENIED')
-    if (!reader) throw new AuthError(503, 'READER_UNAVAILABLE')
+    if (!reader) throw new AuthError(503, 'READER_NOT_CONFIGURED')
     return { client: reader, actor }
   }
   for (const resource of [

@@ -875,6 +875,29 @@ test(
         'SELECT draft_id,revision,lower(hex(published_event_id)) AS event_id FROM job_drafts WHERE state=?',
       )
       .get('PUBLISHED')
+    const recorded = JSON.parse(await readFile(new URL('../../../infra/evidence/job-ui-electra.json', import.meta.url), 'utf8')).view.event
+    const eventId = '0x' + published.event_id
+    const eventPath = '**/bff/v1/events/' + eventId
+    const finalized = { ...recorded, eventId, authorizationResult: 'AUTHORIZED' }
+    const included = { ...finalized.occurrences[0], chainState: 'INCLUDED' }
+    delete included.finalizedAt
+    delete included.finalityAnchor
+    const pending = { ...finalized, readyForDelivery: false, blockingReasons: ['NOT_FINALIZED', 'NO_VERIFIED_OCCURRENCE', 'PREFIX_PENDING'] }
+    let evidence = { ...pending, occurrences: [{ ...included, availability: 'CORRUPT' }] }
+    await page.route(eventPath, route => route.fulfill({ json: evidence }))
+    const refresh = flow.getByRole('button', { name: 'Обновить журнал' })
+    const waiting = flow.getByText('Подпись и данные проверены. Ожидание финальности сети.', { exact: true })
+    await refresh.click()
+    await flow.getByRole('button', { name: /Публикация.*Включено в блок/ }).waitFor()
+    assert.equal(await waiting.count(), 0)
+    evidence = { ...pending, occurrences: [included] }
+    await refresh.click()
+    await waiting.waitFor()
+    evidence = finalized
+    await refresh.click()
+    await flow.getByRole('button', { name: /Публикация.*Блок финализирован/ }).waitFor()
+    assert.equal(await waiting.count(), 0)
+    await page.unroute(eventPath)
     const snapshot = () =>
       db
         .prepare(

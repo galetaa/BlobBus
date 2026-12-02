@@ -35,6 +35,10 @@ export function JobDelivery({ draftId, eventId, showConsumer, publication, onRef
   const signed = ['READY_TO_SEND', 'ADMITTED', 'CONFIRMED'].includes(publication?.outboxState ?? '')
   const applied = local?.state === 'APPLIED'
   const confirmed = applied && local.acknowledged
+  const waitingForFinality = !applied && !event.error && e?.verification === 'VALID'
+    && e.authorizationResult === 'AUTHORIZED' && e.blockingReasons.includes('NOT_FINALIZED')
+    && !e.blockingReasons.includes('READER_HALTED') && !e.blockingReasons.includes('CONFLICT')
+    && occurrences.some((o) => o.chainState === 'INCLUDED' && o.availability === 'AVAILABLE')
   const missing = event.error ? 'Источник недоступен' : event.data === undefined ? 'Проверяем состояние…' : 'Ожидает наблюдения'
   let consumerStatus = 'Ожидает применения'
   if (!showConsumer) consumerStatus = 'Доступ ограничен'
@@ -62,7 +66,9 @@ export function JobDelivery({ draftId, eventId, showConsumer, publication, onRef
   const current = selected ?? (next >= 0 ? next : pending >= 0 ? pending : 3)
   const stage = stages[current]!
   return <section className="panel delivery-flow" aria-label="Журнал передачи">
-    <div className="paneltitle"><div><h2>Состояние доставки</h2><p className="muted">Выберите этап, чтобы увидеть подробности.</p></div><button onClick={() => { event.refreshMetadata(); receipt.refreshMetadata(); onRefresh?.() }}>Обновить журнал</button></div>
+    <div className="paneltitle"><div><h2>Состояние доставки</h2><p role="status" className={waitingForFinality ? undefined : 'muted'}>
+      {waitingForFinality ? 'Подпись и данные проверены. Ожидание финальности сети.' : 'Выберите этап, чтобы увидеть подробности.'}
+    </p></div><button onClick={() => { event.refreshMetadata(); receipt.refreshMetadata(); onRefresh?.() }}>Обновить журнал</button></div>
     <ol className="delivery-stages">
       {stages.map((item, index) => <li key={item.title} className={item.tone}>
         <button className="delivery-step" aria-pressed={current === index} aria-controls="delivery-stage-details" onClick={() => setSelected(index)}>

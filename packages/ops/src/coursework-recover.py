@@ -183,7 +183,7 @@ def stop_verified(fd, grace):
         if not exited(fd, grace):
             # This is the verified, disposable demo process, not a PID/port
             # guess. Give its shutdown handler a chance before escalation.
-            print('[coursework] Подтверждённый процесс не завершился по SIGTERM; SIGKILL', flush=True)
+            print('[coursework] Verified process is still running after SIGTERM. Sending SIGKILL.', flush=True)
             signal.pidfd_send_signal(fd, signal.SIGKILL)
             if not exited(fd, 5):
                 raise RecoveryError('COURSEWORK_VERIFIED_PROCESS_STOP_PENDING')
@@ -224,10 +224,10 @@ def recover(repo, directory, grace=40):
                 if not exited(fd):
                     raise
             if not exited(fd):
-                print('[coursework] Управляющий канал недоступен; останавливаем подтверждённый launcher', flush=True)
+                print('[coursework] Control channel unavailable. Stopping the verified launcher.', flush=True)
                 stop_verified(fd, grace)
         else:
-            print('[coursework] Старый launcher не работает; восстанавливаем служебное состояние', flush=True)
+            print('[coursework] Previous launcher is no longer running. Restoring service state.', flush=True)
     finally:
         for _, fd, _ in candidates:
             os.close(fd)

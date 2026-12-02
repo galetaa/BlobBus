@@ -305,7 +305,7 @@ export async function prepareFull(state, fresh, env) {
     !(await exists(at('installation.json'))) &&
     (await exists(join(state.directory, 'apps/producer.sqlite')))
   )
-    throw Error('Сохранённые задания относятся к прежнему fixture. Для новой установки выполните make start.')
+    throw Error('Saved jobs belong to a previous demo fixture. Run make start for a fresh installation.')
   await initialize(dir)
   const ids = await json(at('installation.json'))
   const compose = [

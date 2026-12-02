@@ -130,7 +130,7 @@ export async function launchBackground(s, file, argv, env, { timeoutMs = 180000,
       if (!alive()) throw Error('COURSEWORK_BACKGROUND_EXITED')
       if (report?.state === 'READY') {
         process.stdout.write(JSON.stringify(report) + '\n')
-        stage('Приложение работает в фоне. Остановка: make stop; журнал: make logs')
+        stage('Application running in the background. Use make stop to stop it or make logs to view the log.')
         return report
       }
       if (performance.now() >= deadline) throw Error('COURSEWORK_BACKGROUND_START_TIMEOUT')
@@ -145,12 +145,12 @@ export async function launchBackground(s, file, argv, env, { timeoutMs = 180000,
       const deadline = performance.now() + stopTimeoutMs
       while (alive() && performance.now() < deadline) await pause(100)
       if (alive()) {
-        const pending = Error('COURSEWORK_BACKGROUND_STOP_PENDING: проверьте make status; блокировка сохранена; журнал ' + logPath)
+        const pending = Error('COURSEWORK_BACKGROUND_STOP_PENDING: the lifecycle lock is still held. Run make status and check the log at ' + logPath)
         pending.retainLifecycleLock = true
         throw pending
       }
     }
-    throw Error((error instanceof Error ? error.message : 'COURSEWORK_BACKGROUND_FAILED') + '; журнал ' + logPath)
+    throw Error((error instanceof Error ? error.message : 'COURSEWORK_BACKGROUND_FAILED') + '. See log: ' + logPath)
   } finally {
     process.off('SIGINT', interrupt)
     process.off('SIGTERM', interrupt)
@@ -243,7 +243,7 @@ export async function selectRecoveryPython(candidates = ['python3', '/usr/bin/py
       return candidate
     } catch { /* Try the next interpreter before any recovery action. */ }
   }
-  throw Error('COURSEWORK_RECOVERY_REQUIRES_LINUX_PIDFD: нужен Python 3.9+ с рабочими os.pidfd_open и signal.pidfd_send_signal; проверены ' + candidates.join(', '))
+  throw Error('COURSEWORK_RECOVERY_REQUIRES_LINUX_PIDFD: Python 3.9+ with working os.pidfd_open and signal.pidfd_send_signal is required. Checked: ' + candidates.join(', '))
 }
 
 async function recoverLauncher(s, invoke) {
@@ -251,7 +251,7 @@ async function recoverLauncher(s, invoke) {
   // Only the fixed built-in demo. Never signal old/live/custom deployments.
   if (process.platform !== 'linux' || s.directory !== join(stateBase(home), profile))
     return false
-  stage('Управляющий канал недоступен; проверяем старый launcher перед восстановлением')
+  stage('Control channel unavailable. Checking the previous launcher before recovery.')
   const python = await selectRecoveryPython()
   await invoke(python, ['-I', '-B', 'packages/ops/src/coursework-recover.py', s.directory], demoEnv(s.directory))
 }
@@ -299,7 +299,7 @@ export async function tearDown(s, destroy, { query = capture, invoke = command, 
     await privateDir(s.directory)
     await remove(s.directory, { recursive: true, force: true })
   }
-  stage((destroy ? 'Очищено: ' : 'Остановлено, данные сохранены: ') + s.project)
+  stage((destroy ? 'Removed containers, volumes and local state: ' : 'Stopped and retained local data: ') + s.project)
 }
 async function freePort(port, host = '0.0.0.0') {
   const server = createServer()
@@ -308,14 +308,14 @@ async function freePort(port, host = '0.0.0.0') {
     await new Promise((accept, reject) => server.close((error) => error ? reject(error) : accept()))
   } catch (error) {
     if (host === '::1' && ['EAFNOSUPPORT', 'EADDRNOTAVAIL'].includes(error.code)) return
-    throw Error(error.code === 'EADDRINUSE' ? 'PORT_3000_IN_USE: проверьте ss -ltnp (чужой процесс не завершён)' : 'PORT_PREFLIGHT_FAILED')
+    throw Error(error.code === 'EADDRINUSE' ? 'PORT_3000_IN_USE: run ss -ltnp to identify the process using the port. It is still running.' : 'PORT_PREFLIGHT_FAILED')
   }
 }
 async function lock(base) {
   const path = join(base, '.lifecycle.lock')
   let file
   try { file = await open(path, 'wx', 0o600) }
-  catch (error) { if (error.code === 'EEXIST') throw Error('COURSEWORK_LIFECYCLE_BUSY: другой запуск/остановка либо оставшийся после аварии lock'); throw error }
+  catch (error) { if (error.code === 'EEXIST') throw Error('COURSEWORK_LIFECYCLE_BUSY: another start or stop is in progress, or a previous run left a lock'); throw error }
   await file.writeFile(String(process.pid) + '\n')
   await file.close()
   let released = false
@@ -327,17 +327,17 @@ export async function startSequence(s, fresh, env, { query = capture, invoke = c
   await tearDown(s, false, { query, invoke, recover })
   await checkPort(3000)
   if (env.BB_TAILSCALE_HTTP === 'true') await checkPort(3000, '::1')
-  stage('Сборка приложения')
+  stage('Building the application')
   if (!await info(join(root, 'node_modules'))) await invoke(pnpm(), ['install', '--frozen-lockfile'], env)
   await invoke(pnpm(), ['--silent', '--filter', '@blobbus/contracts', '--filter', '@blobbus/benchmark-runner...', '--filter', '@blobbus/dashboard...', '--filter', '@blobbus/demo-producer...', '--filter', '@blobbus/demo-consumer...', '--filter', '@blobbus/publisher...', '--filter', '@blobbus/reader...', 'run', 'build'], env)
   if (fresh) await tearDown(s, true, { query, invoke, recover })
-  stage('Подготовка PostgreSQL и MinIO')
+  stage('Preparing PostgreSQL and MinIO')
   await invoke(node(), ['packages/ops/src/compose.ts', 'up', ...args], env)
   await invoke(node(), ['packages/ops/src/migrate.ts', ...args], env)
-  stage('Запуск приватной Electra и PostgreSQL рабочих пространств')
+  stage('Starting the private Electra network and the workspace PostgreSQL database')
   const installation = await prepare(s, fresh, env)
   if (fresh) {
-    stage('Создание синтетических черновиков')
+    stage('Creating sample job drafts')
     const app = installation.config.application
     const db = join(s.directory, 'apps/producer.sqlite')
     await mkdir(dirname(db), { recursive: true, mode: 0o700 })
@@ -345,7 +345,7 @@ export async function startSequence(s, fresh, env, { query = capture, invoke = c
     await invoke(node(), ['apps/demo-producer/dist/cli.js', 'migrate', '--db', db], env)
     await invoke(node(), ['apps/demo-producer/dist/cli.js', 'seed-coursework', '--db', db, '--manifest', resolve(root, 'infra/profiles', app.manifest), '--sha256', app.sha256, '--schemas', resolve(root, 'infra/profiles', app.schemas), '--pending-limit', '64'], { ...env, BB_COURSEWORK_SEED: '1', BB_COURSEWORK_APP_PIN: app.sha256 })
   }
-  stage('Фоновый запуск панели (готовность подтверждается после проверки JS/CSS)')
+  stage('Starting the dashboard in the background and checking its JavaScript and CSS before reporting readiness')
   await launch(s, node(), ['packages/ops/src/dev.ts', 'serve', ...args], installation.env)
 }
 async function main() {
@@ -380,7 +380,7 @@ async function main() {
         if (!legacyName.test(name)) throw Error('INVALID_LEGACY_PROJECT: ' + name)
         const existing = await resources({ project: name })
         if (!existing.containers.length && !existing.volumes.length && !existing.networks.length && !fallback.some((dir) => projectFor(dir) === name)) {
-          stage('Старые Docker-ресурсы уже отсутствуют: ' + name)
+          stage('Legacy Docker resources are already absent: ' + name)
           continue
         }
         const directory = legacyDirectory(name, await inspectContainers(existing.containers), home, fallback)

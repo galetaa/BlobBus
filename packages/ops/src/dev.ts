@@ -92,7 +92,7 @@ async function launch(loaded: Loaded) {
   if (action === 'setup-code') {
     const { stdout } = await exec(process.execPath, [dashboard, 'setup-status'], { env: gateway, timeout: 30000 })
     const status = z.strictObject({ setupRequired: z.boolean() }).parse(JSON.parse(stdout))
-    if (!status.setupRequired) return { status: 0 as const, data: { setupRequired: false, message: 'Администратор уже создан. Используйте обычный вход.' } }
+    if (!status.setupRequired) return { status: 0 as const, data: { setupRequired: false, message: 'An administrator already exists. Sign in with the existing account.' } }
     // Deliberately revealed only by this explicit local operator command.
     // Normal startup reports, HTML and public status never contain the key.
     const setupCode = await readFile(await serviceKey(runtime, 'setup.key'), 'utf8')

@@ -27,30 +27,30 @@ LEGACY_PROJECTS ?=
 
 help:
 	@printf '%s\n' \
-	  'BlobBus — сборка и запуск' \
+	  'BlobBus build and run commands' \
 	  '' \
-	  '  make setup       Установить зависимости, собрать, поднять хранилища и применить миграции' \
-	  '  make start       Новый полный стенд с Electra, рабочими пространствами и Tailscale' \
-	  '  make resume      Фоновый запуск с сохранёнными данными (после make stop)' \
-	  '  make start TAILSCALE=0  Полный стенд только на localhost' \
-	  '  make setup-code  Получить код создания первого администратора' \
-	  '  make status      Показать состояние запущенного сервиса' \
-	  '  make logs        Последние 100 строк журнала запуска local-demo' \
-	  '  make stop        Остановить приложение и контейнеры, сохранить данные local-demo' \
-	  '  make down        Удалить контейнеры, volumes и состояние курсового local-demo' \
-	  '  make legacy-down LEGACY_PROJECTS=...  Разовая очистка выбранных старых demo-проектов' \
+	  '  make setup       Install dependencies, build the project, start storage services and apply migrations' \
+	  '  make start       Start a fresh full demo with Electra, workspaces and Tailscale' \
+	  '  make resume      Restart in the background with saved data after make stop' \
+	  '  make start TAILSCALE=0  Run the full demo on localhost only' \
+	  '  make setup-code  Get the setup code for the first administrator' \
+	  '  make status      Show the running service status' \
+	  '  make logs        Show the last 100 lines of the local-demo launcher log' \
+	  '  make stop        Stop the application and containers and keep local-demo data' \
+	  '  make down        Remove the coursework local-demo containers, volumes and local state' \
+	  '  make legacy-down LEGACY_PROJECTS=...  Remove the specified legacy demo projects' \
 	  '' \
-	  '  make install     Установить зависимости по lockfile' \
-	  '  make build       Собрать весь проект' \
-	  '  make up          Запустить PostgreSQL и архивное хранилище' \
-	  '  make migrate     Применить штатные миграции' \
-	  '  make check       Проверить типы, линтер и документацию' \
-	  '  make test        Запустить модульные и регрессионные тесты' \
-	  '  make test-contracts  Запустить контрактные тесты Foundry' \
+	  '  make install     Install dependencies from the lockfile' \
+	  '  make build       Build the entire project' \
+	  '  make up          Start PostgreSQL and archive storage' \
+	  '  make migrate     Apply database migrations' \
+	  '  make check       Check types, lint the code and validate the documentation' \
+	  '  make test        Run unit and regression tests' \
+	  '  make test-contracts  Run the Foundry contract tests' \
 	  '' \
-	  'ВНИМАНИЕ: start/down удаляют данные только встроенного курсового local-demo.' \
-	  'Другие или явно заданные профили сохраняют прежнюю семантику.' \
-	  'Другой профиль: make start PROFILE=local-full CONFIG=/path/to/profile.json'
+	  'WARNING: start and down delete data only for the built-in coursework local-demo.' \
+	  'Other profiles and explicit configurations retain their usual lifecycle.' \
+	  'For another profile, run make start PROFILE=local-full CONFIG=/path/to/profile.json'
 
 install:
 	$(PNPM) install --frozen-lockfile
@@ -64,7 +64,7 @@ setup:
 	$(MAKE) build
 	$(MAKE) up
 	$(MAKE) migrate
-	@printf '%s\n' 'Подготовка завершена. make start — чистый демонстрационный стенд; make resume — сохранение данных.' 'После READY выполните make setup-code в том же терминале.'
+	@printf '%s\n' 'Setup complete. Run make start for a fresh demo or make resume to keep existing data.' 'Once the service reports READY, run make setup-code in the same terminal.'
 
 up:
 	$(PNPM) infra:up -- $(PROFILE_FLAGS)
@@ -92,7 +92,7 @@ legacy-down:
 	$(COURSEWORK_ENV) $(NODE) packages/ops/src/coursework-demo.mjs legacy-down $(LEGACY_PROJECTS)
 else
 logs:
-	@printf '%s\n' 'make logs предназначен для стандартного курсового local-demo' >&2; exit 2
+	@printf '%s\n' 'make logs is available only for the default coursework local-demo' >&2; exit 2
 
 start:
 	$(START_ENV) $(PNPM) dev -- $(PROFILE_FLAGS)
@@ -107,7 +107,7 @@ down:
 	$(PNPM) infra:down -- $(PROFILE_FLAGS)
 
 legacy-down:
-	@printf '%s\n' 'legacy-down разрешён только для стандартного local-demo' >&2; exit 2
+	@printf '%s\n' 'legacy-down is available only for the default local-demo' >&2; exit 2
 endif
 
 dev: resume

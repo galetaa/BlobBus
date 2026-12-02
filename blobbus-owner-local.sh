@@ -99,13 +99,13 @@ else
 fi
 TMP_DIR="$(mktemp -d)"
 trap 'rm -f "$TMP_DIR/password"; rmdir "$TMP_DIR"' EXIT
-printf 'Пароль администратора (можно оставить пустым): ' >/dev/tty
+printf 'Administrator password (may be empty): ' >/dev/tty
 IFS= read -rs PASSWORD </dev/tty
-printf '\nПовтори пароль: ' >/dev/tty
+printf '\nConfirm password: ' >/dev/tty
 IFS= read -rs PASSWORD_AGAIN </dev/tty
 printf '\n' >/dev/tty
 if [ "$PASSWORD" != "$PASSWORD_AGAIN" ]; then
-  echo 'Пароли не совпадают. Аккаунт не создан.' >&2
+  echo 'Passwords do not match. Account creation cancelled.' >&2
   exit 2
 fi
 printf '%s' "$PASSWORD" > "$TMP_DIR/password"

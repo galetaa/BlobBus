@@ -318,17 +318,17 @@ if __name__ == "__main__":
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         current = result["currentDocuments"]
-        print("Текущий отчёт:", current["report"]["path"])
-        print("Текущая презентация:", current["presentation"]["path"])
+        print("Current report:", current["report"]["path"])
+        print("Current presentation:", current["presentation"]["path"])
         for gate, row in result["gates"].items():
             print(gate, row["status"], row.get("open", ""))
         shots = result["screenshots"]
         if not shots["withoutIndexedCapture"]:
             print(
-                f"Проверены индексы {len(shots['indexed'])} обязательных снимков. Условия каждого прогона приведены в реестре."
+                f"Verified index entries for {len(shots['indexed'])} required screenshots. The evidence register lists the conditions for each run."
             )
         else:
             print(
-                f"Проверены индексы {len(shots['indexed'])} снимков. Для остальных обязательных шагов нужны записи в реестре: {', '.join(shots['withoutIndexedCapture'])}."
+                f"Verified index entries for {len(shots['indexed'])} screenshots. The following required steps still need entries in the evidence register: {', '.join(shots['withoutIndexedCapture'])}."
             )
     sys.exit(0 if result["submissionCandidate"] or args.integrity_only else 2)

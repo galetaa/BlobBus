@@ -1,0 +1,157 @@
+{
+  "chainId": "4311928",
+  "genesisHash": "0xac29a42ca2ca917612e5aad0936bb58ffd2db512065efc9e693347638ceda6b4",
+  "registry": "0x2e7cc1c4f88e34e8c5c2e9b52610643fa2519acd",
+  "deploymentTx": "0x22d43b9167024a66202372da904cb05d6d9ce9826f85b241c9b6a5d7551ec156",
+  "services": [
+    "publisher",
+    "reader",
+    "reader-worker",
+    "publisher-sender",
+    "demo-producer",
+    "outbox-dispatch",
+    "event-signer",
+    "demo-consumer",
+    "dashboard"
+  ],
+  "contextIdsPreserved": true,
+  "ownerSessionPreserved": true,
+  "draftPreserved": true,
+  "publication": {
+    "eventId": "0x62494c1cb1e7028344d59c0b5cf7703edf60ca5331e9d757ecc53f180562e6d1",
+    "outboxState": "ADMITTED",
+    "admission": {
+      "state": "QUEUED",
+      "accepted_at": "2026-12-02T00:03:25.543Z",
+      "deadline_at": "2026-12-02T00:04:25.543Z",
+      "policy_version": 1,
+      "signature_bytes": 65,
+      "crypto_result": "VALID"
+    },
+    "browser": {
+      "receiptObserved": true,
+      "screenshot": {
+        "name": "admission-receipt.png",
+        "sha256": "7c6ae9b7471c221d1dd31db765ab4dd29ffc73f3f69069ad7fdfd8b3d0dca365"
+      }
+    },
+    "beforeFinality": {
+      "observedAt": "2026-12-02T00:03:51.544Z",
+      "eventId": "0x62494c1cb1e7028344d59c0b5cf7703edf60ca5331e9d757ecc53f180562e6d1",
+      "transactionHash": "0x3ef83d24e1cd8621f0669069edc4eef368752e7b25ce26bfcb4e29e5697baa3d",
+      "blockNumber": "21",
+      "headBefore": "22",
+      "headAfter": "22",
+      "chainState": "INCLUDED",
+      "eligible": false,
+      "local": {
+        "inbox": 0,
+        "jobs": 0,
+        "cursors": 0,
+        "ackIntents": 0
+      },
+      "remoteAckReceipts": 0
+    },
+    "readerEvidence": {
+      "publicationId": "963e175a-c94b-4d9f-a9bc-21779dd42cb5",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "chainId": "4311928",
+      "registry": "0x2e7cc1c4f88e34e8c5c2e9b52610643fa2519acd",
+      "transport": "BLOB",
+      "publisher": "0x92d9190f1e2cb3c5f5c553b63107e6a054b0475b",
+      "transactionHash": "0x3ef83d24e1cd8621f0669069edc4eef368752e7b25ce26bfcb4e29e5697baa3d",
+      "transactionIndex": "0",
+      "blockNumber": "21",
+      "blockHash": "0xe701fdce373e562c75292cb8ac448268fcb9d418fcdd1f867ffcaeab992b1bcd",
+      "logIndex": "0",
+      "observedAt": "2026-12-02T00:03:47.291Z",
+      "directCall": true,
+      "chainState": "FINALIZED",
+      "availability": "AVAILABLE",
+      "verificationPending": false,
+      "verifiedAt": "2026-12-02T00:03:49.866Z",
+      "batchStatus": "VALID",
+      "batchHash": "0x696894ee1678d6fd81de746c88607992b965cd801415ef9297f48ccdbd954cdc",
+      "announcedVersionedHash": "0x0169f51969db8c742fd7d3dd2b4b7e924e9ff7d1488b31bbb061f9305f5535c3",
+      "verifiedKzg": {
+        "versionedHash": "0x0169f51969db8c742fd7d3dd2b4b7e924e9ff7d1488b31bbb061f9305f5535c3",
+        "commitment": "0x92e1e778c715909eabed141d7559565d93f9dceadad1df4f043e4ad93cc2690f6c2316ca82e91bc5e8b9f56f5be128d9",
+        "slot": "23",
+        "blockBlobIndex": "0"
+      },
+      "archiveCopy": {
+        "state": "PENDING",
+        "attempts": "0"
+      },
+      "records": [
+        {
+          "recordIndex": 0,
+          "eventId": "0x62494c1cb1e7028344d59c0b5cf7703edf60ca5331e9d757ecc53f180562e6d1",
+          "laneId": "0x59e8ef7b35c40b4aab4527f671dae7c78d32182c8aa0aae025d1c64c4eddf369",
+          "sequence": "1",
+          "result": "VALID",
+          "authenticAuthorized": true
+        }
+      ],
+      "retrieval": {
+        "state": "DONE",
+        "generation": "1"
+      },
+      "observations": [
+        {
+          "generation": "1",
+          "sourceOrder": 0,
+          "source": "network",
+          "sourceId": "local-electra",
+          "outcome": "AVAILABLE",
+          "observedAt": "2026-12-02T00:03:49.865Z",
+          "sha256": "cfdf47773efbddb2394f60c2dc4181e66e33fdbb965afd2334d075f4cd39a291"
+        }
+      ],
+      "observationsTruncated": false,
+      "requestId": "4ed18c35-9e26-4841-9005-9e9092d14920"
+    },
+    "occurrence": {
+      "publicationId": "963e175a-c94b-4d9f-a9bc-21779dd42cb5",
+      "recordIndex": 0,
+      "transport": "BLOB",
+      "transactionHash": "0x3ef83d24e1cd8621f0669069edc4eef368752e7b25ce26bfcb4e29e5697baa3d",
+      "blockHash": "0xe701fdce373e562c75292cb8ac448268fcb9d418fcdd1f867ffcaeab992b1bcd",
+      "blockNumber": "21",
+      "logIndex": 0,
+      "chainState": "FINALIZED",
+      "availability": "AVAILABLE",
+      "publisher": "0x92d9190f1e2cb3c5f5c553b63107e6a054b0475b",
+      "observedAt": "2026-12-02T00:03:47.291Z",
+      "finalizedAt": "2026-12-02T00:09:02.780Z",
+      "finalityAnchor": {
+        "blockHash": "0x09cc6b12bcd47067a4923b3600a2da1282e2dce00885ffbe6de58bc93744cde4",
+        "blockNumber": "62",
+        "sourceId": "local-electra"
+      }
+    },
+    "settlement": {
+      "eventId": "0x62494c1cb1e7028344d59c0b5cf7703edf60ca5331e9d757ecc53f180562e6d1",
+      "transactionHash": "0x3ef83d24e1cd8621f0669069edc4eef368752e7b25ce26bfcb4e29e5697baa3d",
+      "familyId": "e8aad8d0-207c-4d17-b811-389f441de891",
+      "signedFeeCap": "4000000000",
+      "signedTip": "600000000",
+      "signedBlobFeeCap": "700000000",
+      "state": "SETTLED",
+      "resolution": "FINAL_SUCCESS",
+      "budgetWei": "9007199254740993",
+      "reservedWei": "0",
+      "executionWei": "17273160116046",
+      "blobWei": "131072",
+      "finalizedWei": "17273160247118"
+    },
+    "consumer": {
+      "eventId": "0x62494c1cb1e7028344d59c0b5cf7703edf60ca5331e9d757ecc53f180562e6d1",
+      "localCommitId": "c8328913-6fe3-4f52-9301-b3466f8acb83",
+      "localCursor": "1",
+      "jobState": "CREATED",
+      "ackState": "ACKNOWLEDGED",
+      "remoteCursor": "1"
+    }
+  }
+}

@@ -16,10 +16,12 @@ LOCAL_HTTP = $(if $(filter local-demo,$(PROFILE)),true,false)
 # Explicit/custom profiles keep the old, non-destructive lifecycle.
 MAIN_DEMO := 0
 ifeq ($(PROFILE),local-demo)
+ifeq ($(if $(wildcard .git),$(shell git symbolic-ref -q HEAD 2>/dev/null)),refs/heads/main)
 ifeq ($(strip $(CONFIG)$(BB_CONFIG_FILE)$(filter-out $(HOME)/.local/state/blobbus-main,$(BB_INFRA_STATE_DIR))),)
 MAIN_DEMO := 1
 override export BB_INFRA_STATE_DIR := $(HOME)/.local/state/blobbus-main
 override export BB_MAIN_DEMO_PORT := $(DEMO_PORT)
+endif
 endif
 endif
 DEMO_ENV = BB_COURSEWORK_PNPM="$(PNPM)" BB_COURSEWORK_NODE="$(NODE)"
@@ -54,7 +56,7 @@ help:
 	  '  make demo        Выполнить CRUD и однократную публикацию с BB_OPS_SESSION_FILE' \
 	  '' \
 	  'ВНИМАНИЕ: start/down удаляют данные только встроенного local-demo ветки main.' \
-	  'Другие или явно заданные профили сохраняют прежнюю семантику.' \
+	  'В распакованном релизе без .git используйте make setup, затем make start в текущем терминале.' \
 	  'Другой профиль: make start PROFILE=local-full CONFIG=/path/to/profile.json'
 
 install:

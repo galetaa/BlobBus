@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-12-02T00:03:20.498Z",
+  "chainId": "4311928",
+  "genesisHash": "0xac29a42ca2ca917612e5aad0936bb58ffd2db512065efc9e693347638ceda6b4",
+  "activeFork": "electra",
+  "executionClient": "Geth/v1.16.4-stable-41714b49/linux-amd64/go1.24.7",
+  "consensusClient": "Lighthouse/v7.1.0-cfb1f73/x86_64-linux",
+  "node": "v22.21.1",
+  "viem": "2.58.8",
+  "kzg": "4.1.0",
+  "setupSha256": "d39b9f2d047cc9dca2de58f264b6a09448ccd34db967881a6713eacacf0f26b7",
+  "retrievalPath": "/eth/v1/beacon/blob_sidecars/{slot}",
+  "bootstrap": {
+    "topology": "private Compose execution/beacon/validator",
+    "genesisHelperBranch": "coursework/operations-desk@9aea128",
+    "secondsPerSlot": 3
+  },
+  "transactions": [
+    {
+      "type": "eip1559",
+      "hash": "0x351c4705e4e9df1d5fd8b5a6c5c25ccd7f73826b4ab65ad16a06c0323af36d54",
+      "blockNumber": "11",
+      "blockHash": "0x4fe32af5038dad67ca9e6d755541d0404c7d94622e27b9d45240bfb9e0a03541",
+      "receiptStatus": "success",
+      "gasUsed": "22320"
+    },
+    {
+      "type": "eip4844",
+      "hash": "0xedb654c75be084266ef94754c982fa51917ed7adc418bc25747922443a4cf299",
+      "blockNumber": "12",
+      "blockHash": "0xb472d0ced30f4d60059784850f42ccde009e50fcd7583dd977ed6e4a8e9332e9",
+      "receiptStatus": "success",
+      "gasUsed": "21240",
+      "retrieval": {
+        "slot": "14",
+        "versionedHash": "0x01d246e58d9b203421db7c08fa022fe61648f749430168c8246d87f7827c546f",
+        "commitment": "0x81587d7e0e5cc7bc55b466ffc12b949a6d28e7cca7a23151d558e44516590a37643ce24425ed716d716f166871554152",
+        "proof": "0xac31e7fc36884d6074ef49d6af56d247bbc91742170afdcc31a68adc5198f6b6bed72b6626b357df0647b030dbdf5e76",
+        "blobSha256": "0ac917524a43d396c3351563d0a1e1df6c53b9a94af231b43fbcfbc28d362da8",
+        "bytes": 131072
+      }
+    }
+  ]
+}

@@ -3,6 +3,12 @@ infra/evidence/main-continuation-2026-11-30/branch-origin.json
 infra/evidence/main-continuation-2026-11-30/implementation-map.json
 infra/evidence/main-continuation-2026-11-30/requirement-trace.json
 infra/evidence/main-continuation-2026-11-30/work-items.json
+infra/evidence/main-integration-2026-12-02/README.md
+infra/evidence/main-integration-2026-12-02/admission-receipt.png
+infra/evidence/main-integration-2026-12-02/checks.json
+infra/evidence/main-integration-2026-12-02/launcher.json
+infra/evidence/main-integration-2026-12-02/live-publication.json
+infra/evidence/main-integration-2026-12-02/transport.json
 infra/evidence/main-operations-2026-11-30/README.md
 infra/evidence/main-operations-2026-11-30/SHA256SUMS
 infra/evidence/main-operations-2026-11-30/qualification-1/full-requested-prefix-recovery.log

@@ -1,0 +1,26 @@
+{
+  "suite": "api",
+  "seed": "bb-wire-v1",
+  "start": 0,
+  "completed": 128,
+  "requirement": "REQ-TEST-003",
+  "tests": [
+    "T-API-005",
+    "T-API-006"
+  ],
+  "node": "v22.21.1",
+  "commit": "8405c0ad0c6cf6a053d24757bf0e02199e11b734",
+  "trackedChanges": true,
+  "requested": 128,
+  "timing": {
+    "durationSeconds": null,
+    "startedAt": "2026-11-30T03:19:54.763Z",
+    "finishedAt": "2026-11-30T03:19:54.795Z",
+    "elapsedMs": 32.414848000000006,
+    "cpuMicros": {
+      "user": 50323,
+      "system": 12561
+    }
+  },
+  "traceSha256": "c477d50f456a065cbfb3a0ca43dec6d65db5a6844be5a49c05d1e5018f93ba4f"
+}

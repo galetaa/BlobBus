@@ -7,7 +7,7 @@ export async function loadFairCursor(c: PoolClient, ctx: string) {
   const {
     rows: [r],
   } = await c.query(
-    'SELECT revision,round_no,producer_cursor,lane_cursor FROM publisher.scheduler_state WHERE context_id=$1',
+    'SELECT revision,round_no,producer_cursor,lane_cursor,discovery_producer_cursor FROM publisher.scheduler_state WHERE context_id=$1',
     [ctx],
   )
   if (!r) throw new Error('SCHEDULER_STATE_MISSING')
@@ -16,6 +16,9 @@ export async function loadFairCursor(c: PoolClient, ctx: string) {
     round: BigInt(r.round_no),
     cursor: r.producer_cursor ? address(dbHex(r.producer_cursor)) : null,
     laneCursor: r.lane_cursor ? bytes32(dbHex(r.lane_cursor)) : null,
+    discoveryCursor: r.discovery_producer_cursor
+      ? address(dbHex(r.discovery_producer_cursor))
+      : null,
   }
 }
 export async function loadFairAccounts(
@@ -43,6 +46,7 @@ export async function loadFairAccounts(
 export interface FairSelection {
   revision: string
   nextLane: Bytes32 | null
+  nextProducer?: Address | null
   base: FairState
   result: WeightedPlan
 }
@@ -51,9 +55,9 @@ export async function applyFairProgress(
   ctx: string,
   selection: FairSelection,
 ) {
-  const { result, revision, nextLane } = selection
+  const { result, revision, nextLane, nextProducer } = selection
   const updated = await c.query(
-    `UPDATE publisher.scheduler_state SET revision=revision+1,round_no=$3,producer_cursor=$4,lane_cursor=$5
+    `UPDATE publisher.scheduler_state SET revision=revision+1,round_no=$3,producer_cursor=$4,lane_cursor=$5,discovery_producer_cursor=$6
     WHERE context_id=$1 AND revision=$2`,
     [
       ctx,
@@ -61,6 +65,11 @@ export async function applyFairProgress(
       String(result.state.round),
       result.state.cursor ? dbBytes(result.state.cursor) : null,
       nextLane ? dbBytes(nextLane) : null,
+      // A committed service/credit step must continue its DRR turn. Advancing
+      // to the end of a discovered page instead biases groups with different
+      // aggregate weights and can repeatedly restart the first heavy producer.
+      result.state.cursor ? dbBytes(result.state.cursor)
+        : nextProducer ? dbBytes(nextProducer) : null,
     ],
   )
   if (!updated.rowCount) throw new Error('STALE_SCHEDULER_STATE')

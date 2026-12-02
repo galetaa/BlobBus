@@ -1,0 +1,999 @@
+{
+  "format": "blobbus-r1-implementation-map-v1",
+  "date": "2026-11-30",
+  "scope": "All mandatory BB-001 through BB-088",
+  "note": "Code and verification-entry-point map. File existence is not acceptance; actual execution states and evidence belong to work-items.json and the final verification records. Academic files refer to the preserved coursework release.",
+  "items": [
+    {
+      "id": "BB-001",
+      "implementation": [
+        "infra/m0/qualify.mts",
+        "packages/chain/src/publication.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/chain/test/qualify.mjs"
+      ]
+    },
+    {
+      "id": "BB-002",
+      "implementation": [
+        "pnpm-lock.yaml",
+        "contracts/foundry.toml",
+        "infra/m0/devnet.yaml"
+      ],
+      "verificationEntryPoints": [
+        "scripts/release/check-capabilities.mjs"
+      ]
+    },
+    {
+      "id": "BB-003",
+      "implementation": [
+        "pnpm-workspace.yaml",
+        "tsconfig.base.json",
+        "package.json"
+      ],
+      "verificationEntryPoints": [
+        "eslint.config.js"
+      ]
+    },
+    {
+      "id": "BB-004",
+      "implementation": [
+        ".github/workflows/check.yml",
+        ".github/workflows/security.yml"
+      ],
+      "verificationEntryPoints": [
+        "scripts/security/test_scan.py"
+      ]
+    },
+    {
+      "id": "BB-005",
+      "implementation": [
+        "packages/protocol/src/values.ts",
+        "packages/protocol/src/identity.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/values.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-006",
+      "implementation": [
+        "packages/protocol/src/identity.ts",
+        "packages/config/src/checkpoint.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/vectors.test.mjs",
+        "contracts/test/ReferenceVector.t.sol"
+      ]
+    },
+    {
+      "id": "BB-007",
+      "implementation": [
+        "packages/protocol/src/batch.ts",
+        "packages/protocol/src/record.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/vectors.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-008",
+      "implementation": [
+        "packages/protocol/src/frame.ts",
+        "packages/chain/src/kzg.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/vectors.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-009",
+      "implementation": [
+        "packages/config/src/index.ts",
+        "packages/config/src/files.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/config/test/manifest.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-010",
+      "implementation": [
+        "fixtures/bb1/appendix-c.json",
+        "fixtures/gpu-acceptance/events.json"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/vectors.test.mjs",
+        "contracts/test/ReferenceVector.t.sol"
+      ]
+    },
+    {
+      "id": "BB-011",
+      "implementation": [
+        "contracts/src/BlobBusRegistry.sol",
+        "contracts/src/IBlobBusRegistry.sol"
+      ],
+      "verificationEntryPoints": [
+        "contracts/test/Registry.t.sol"
+      ]
+    },
+    {
+      "id": "BB-012",
+      "implementation": [
+        "contracts/src/BlobBusRegistry.sol",
+        "packages/config/src/checkpoint.ts"
+      ],
+      "verificationEntryPoints": [
+        "contracts/test/Registry.t.sol",
+        "apps/reader/test/checkpoints.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-013",
+      "implementation": [
+        "contracts/scripts/deploy.mts",
+        "contracts/scripts/verify.mts"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/qualify-deployment.mjs"
+      ]
+    },
+    {
+      "id": "BB-014",
+      "implementation": [
+        "packages/db/src/migrations.ts",
+        "packages/db/migrations/common/001_types.sql"
+      ],
+      "verificationEntryPoints": [
+        "packages/db/test/migrations.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-015",
+      "implementation": [
+        "packages/db/migrations/common/002_events.sql",
+        "apps/publisher/src/admission.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-016",
+      "implementation": [
+        "packages/db/migrations/publisher/003_admission.sql",
+        "apps/publisher/src/admission.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-017",
+      "implementation": [
+        "packages/db/migrations/publisher/006_dispatch.sql",
+        "apps/publisher/src/dispatch-store.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-018",
+      "implementation": [
+        "packages/db/migrations/reader/003_evidence.sql",
+        "apps/reader/src/scanner.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/scanner.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-019",
+      "implementation": [
+        "packages/db/migrations/reader/008_deliveries.sql",
+        "apps/reader/src/delivery-claims.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/projection.test.mjs",
+        "apps/dashboard/test/auth.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-020",
+      "implementation": [
+        "packages/ops/src/verify-restored-pg.mjs",
+        "infra/recovery/pg-native.sh"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/legacy-restore.integration.mjs"
+      ]
+    },
+    {
+      "id": "BB-021",
+      "implementation": [
+        "apps/demo-producer/src/store.ts",
+        "apps/demo-producer/src/database.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-producer/test/store.test.mjs",
+        "apps/demo-producer/test/process.mjs"
+      ]
+    },
+    {
+      "id": "BB-022",
+      "implementation": [
+        "packages/sdk/src/index.ts",
+        "apps/demo-producer/src/dispatch.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/demo-producer/test/store.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-023",
+      "implementation": [
+        "apps/publisher/src/server.ts",
+        "apps/publisher/src/admission.ts",
+        "apps/publisher/src/auth.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-024",
+      "implementation": [
+        "packages/chain/src/sign.ts",
+        "packages/chain/src/estimate.ts",
+        "packages/chain/src/cost.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/chain/test/transport.test.mjs",
+        "apps/publisher/test/qualify-dispatch.mjs"
+      ]
+    },
+    {
+      "id": "BB-025",
+      "implementation": [
+        "apps/publisher/src/dispatch-store.ts",
+        "apps/publisher/src/broadcast.ts",
+        "apps/publisher/src/sender-account.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/publisher/test/restart-sender.mjs"
+      ]
+    },
+    {
+      "id": "BB-026",
+      "implementation": [
+        "apps/publisher/src/reconciliation.ts",
+        "apps/publisher/src/nonce-investigation.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-027",
+      "implementation": [
+        "apps/publisher/src/replacement.ts",
+        "apps/publisher/src/replacement-control.ts",
+        "apps/publisher/src/replacement-worker.ts",
+        "packages/ops/src/operations-publisher.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/replacement-operations.mjs"
+      ]
+    },
+    {
+      "id": "BB-028",
+      "implementation": [
+        "apps/publisher/src/queue-plan.ts",
+        "packages/scheduler/src/head.ts",
+        "apps/publisher/src/dispatch-worker.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/publisher/test/research-comparator.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-029",
+      "implementation": [
+        "packages/sdk/src/direct.ts",
+        "packages/sdk/src/direct-journal.ts",
+        "apps/demo-producer/src/direct-cli.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/qualify-direct.mjs"
+      ]
+    },
+    {
+      "id": "BB-030",
+      "implementation": [
+        "apps/publisher/src/archive.ts",
+        "packages/archive/src/worker.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/archive/test/minio.test.mjs",
+        "packages/archive/test/queue.mjs"
+      ]
+    },
+    {
+      "id": "BB-031",
+      "implementation": [
+        "apps/reader/src/scanner.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/scanner.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-032",
+      "implementation": [
+        "apps/reader/src/retrieve.ts",
+        "packages/chain/src/sources.ts",
+        "apps/reader/src/archive.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/qualify.mjs",
+        "apps/reader/test/archive-recovery.mjs"
+      ]
+    },
+    {
+      "id": "BB-033",
+      "implementation": [
+        "apps/reader/src/verifier-store.ts",
+        "apps/reader/src/retrieve.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/source-digest.test.mjs",
+        "apps/reader/test/projection.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-034",
+      "implementation": [
+        "apps/reader/src/projections.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/projection.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-035",
+      "implementation": [
+        "apps/reader/src/scanner.ts",
+        "apps/reader/src/projections.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/scanner.test.mjs",
+        "apps/reader/test/projection.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-036",
+      "implementation": [
+        "apps/reader/src/event-read.ts",
+        "apps/reader/src/event-search.ts",
+        "apps/reader/src/event-pages.ts",
+        "apps/dashboard/src/notifications.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/event-content.mjs",
+        "apps/dashboard/test/reader-notifications.mjs"
+      ]
+    },
+    {
+      "id": "BB-037",
+      "implementation": [
+        "apps/reader/src/delivery-claims.ts",
+        "apps/reader/src/delivery-outcomes.ts",
+        "apps/reader/src/delivery-replays.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/delivery-replay.mjs",
+        "apps/dashboard/test/auth.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-038",
+      "implementation": [
+        "packages/sdk/src/consumer.ts",
+        "apps/demo-consumer/src/store.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-consumer/test/consumer.test.mjs",
+        "apps/demo-consumer/test/crash.mjs",
+        "apps/reader/test/consumer-restart.mjs"
+      ]
+    },
+    {
+      "id": "BB-039",
+      "implementation": [
+        "apps/demo-consumer/src/business.ts",
+        "fixtures/gpu-acceptance/expected.json"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-consumer/test/handler.test.mjs",
+        "apps/reader/test/compare-a2.mjs"
+      ]
+    },
+    {
+      "id": "BB-040",
+      "implementation": [
+        "apps/reader/src/checkpoints.ts",
+        "apps/reader/src/checkpoint-read.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/checkpoints.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-041",
+      "implementation": [
+        "packages/ops/src/reader-rebuild.ts",
+        "packages/ops/src/reader-rebuild-worker.ts",
+        "apps/reader/src/recovery-operations.ts",
+        "infra/recovery/reader-native.sh"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/reader-rebuild.integration.mjs",
+        "apps/reader/test/recovery-operations.mjs"
+      ]
+    },
+    {
+      "id": "BB-042",
+      "implementation": [
+        "packages/scheduler/src/weighted.ts",
+        "packages/scheduler/src/head.ts",
+        "apps/publisher/src/queue-plan.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/scheduler/test/weighted-discovery.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-043",
+      "implementation": [
+        "apps/publisher/src/producer-discovery.ts",
+        "apps/publisher/src/queue-plan.ts",
+        "packages/db/migrations/publisher/021_producer_discovery.sql"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/discovery-fairness.test.mjs",
+        "apps/publisher/test/full-tick-profile.mjs"
+      ]
+    },
+    {
+      "id": "BB-044",
+      "implementation": [
+        "packages/scheduler/src/weighted.ts",
+        "apps/publisher/src/producer-discovery.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/scheduler/test/weighted-discovery.test.mjs",
+        "apps/publisher/test/discovery-fairness.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-045",
+      "implementation": [
+        "apps/publisher/src/fair-state.ts",
+        "apps/publisher/src/dispatch-store.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/publisher/test/discovery-restart.mjs"
+      ]
+    },
+    {
+      "id": "BB-046",
+      "implementation": [
+        "apps/publisher/src/admission.ts",
+        "apps/publisher/src/policy.ts",
+        "packages/db/migrations/publisher/020_intake_evidence.sql"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/publisher/test/urgent-quota.test.mjs",
+        "apps/publisher/test/urgent-quota-restart.mjs"
+      ]
+    },
+    {
+      "id": "BB-047",
+      "implementation": [
+        "packages/scheduler/src/predictor.ts",
+        "apps/publisher/src/arrival-observer.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/scheduler/test/predictor.test.mjs",
+        "apps/benchmark-runner/test/core-replay.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-048",
+      "implementation": [
+        "apps/publisher/src/discovery-metrics.ts",
+        "apps/publisher/src/queue-plan.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/full-tick-profile.mjs",
+        "apps/publisher/test/discovery-fairness.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-049",
+      "implementation": [
+        "apps/dashboard/src/auth.ts",
+        "apps/dashboard/src/server.ts",
+        "apps/publisher/src/auth.ts",
+        "apps/dashboard/src/initial-setup.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/auth.test.mjs",
+        "apps/dashboard/test/initial-setup.mjs"
+      ]
+    },
+    {
+      "id": "BB-050",
+      "implementation": [
+        "apps/dashboard/web/ui/jobs.tsx",
+        "apps/dashboard/src/server.ts",
+        "apps/reader/src/event-read.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/browser.test.mjs",
+        "apps/dashboard/test/event-content.mjs"
+      ]
+    },
+    {
+      "id": "BB-051",
+      "implementation": [
+        "apps/dashboard/web/ui/policy-editor.tsx",
+        "apps/publisher/src/policy-control.ts",
+        "apps/publisher/src/scheduler-flush.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/policy-browser.mjs"
+      ]
+    },
+    {
+      "id": "BB-052",
+      "implementation": [
+        "apps/dashboard/web/ui/benchmarks.tsx",
+        "apps/dashboard/src/benchmark-routes.ts",
+        "apps/dashboard/src/benchmark-export-routes.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/benchmark-research.mjs",
+        "apps/dashboard/test/auth.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-053",
+      "implementation": [
+        "infra/compose/compose.yaml",
+        "packages/ops/src/dev.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/compose.integration.mjs",
+        "packages/ops/test/dev.integration.mjs"
+      ]
+    },
+    {
+      "id": "BB-054",
+      "implementation": [
+        "packages/observability/src/metrics.ts",
+        "packages/observability/src/tracing.ts",
+        "packages/observability/src/collectors.ts",
+        "packages/observability/src/logging.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/observability/test/telemetry.test.mjs",
+        "packages/observability/test/tracing.test.mjs",
+        "packages/observability/test/collectors.integration.mjs"
+      ]
+    },
+    {
+      "id": "BB-055",
+      "implementation": [
+        "packages/observability/src/alerts.ts",
+        "infra/monitoring/alerts.rules.yml",
+        "docs/15_RUNBOOKS.md",
+        "packages/ops/src/operations-cli.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/observability/test/telemetry.test.mjs",
+        "apps/dashboard/test/ops-runbooks.mjs"
+      ]
+    },
+    {
+      "id": "BB-056",
+      "implementation": [
+        "packages/ops/src/full-backup.ts",
+        "packages/ops/src/full-archive.ts",
+        "packages/ops/src/recovery-verification.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/full-backup.integration.mjs",
+        "packages/ops/test/recovery-prefix.integration.mjs"
+      ]
+    },
+    {
+      "id": "BB-057",
+      "implementation": [
+        "docs/10_SECURITY.md",
+        "scripts/security/scan.py",
+        ".github/workflows/security.yml",
+        "apps/dashboard/src/auth.ts"
+      ],
+      "verificationEntryPoints": [
+        "scripts/security/test_scan.py",
+        "apps/dashboard/test/auth.test.mjs",
+        "apps/dashboard/test/event-content.mjs"
+      ]
+    },
+    {
+      "id": "BB-058",
+      "implementation": [
+        "apps/publisher/test/nfr-host.mjs",
+        "apps/publisher/test/nfr-runtime.mjs",
+        "scripts/test/nfr.sh"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission-profile.mjs",
+        "apps/publisher/test/full-tick-profile.mjs",
+        "apps/reader/test/reader-restart.mjs",
+        "apps/reader/test/consumer-restart.mjs"
+      ]
+    },
+    {
+      "id": "BB-059",
+      "implementation": [
+        "scripts/release/prepare.py",
+        "scripts/release/verify.py",
+        "apps/publisher/src/runtime-control.ts",
+        "docs/operations/RELEASE_TRANSITION.md"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/release-transition.integration.mjs",
+        "scripts/release/test_verify.py"
+      ]
+    },
+    {
+      "id": "BB-060",
+      "implementation": [
+        "apps/benchmark-runner/protocol/r1-campaign-v1.json",
+        "apps/benchmark-runner/analysis/campaign_plan.py",
+        "apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/campaign_test.py"
+      ]
+    },
+    {
+      "id": "BB-061",
+      "implementation": [
+        "apps/benchmark-runner/src/baselines.ts",
+        "apps/publisher/src/research-comparator.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/baselines.test.mjs",
+        "apps/publisher/test/research-comparator.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-062",
+      "implementation": [
+        "apps/benchmark-runner/src/network-workload.ts",
+        "apps/dashboard/src/benchmark-network-faults.ts",
+        "apps/benchmark-runner/src/core-run.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/network-workload.test.mjs",
+        "apps/dashboard/test/benchmark-network-faults.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-063",
+      "implementation": [
+        "apps/benchmark-runner/analysis/campaign.py",
+        "apps/benchmark-runner/analysis/capture_runtime.py",
+        "apps/dashboard/src/benchmark-network-comparison-journal.ts",
+        "apps/dashboard/src/benchmark-network-comparison-worker.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/campaign_test.py",
+        "apps/dashboard/test/benchmark-network-comparison-worker.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-064",
+      "implementation": [
+        "apps/benchmark-runner/src/core-run.ts",
+        "infra/evidence/benchmark-gas-electra.json"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/analysis/verify_bundle.py"
+      ]
+    },
+    {
+      "id": "BB-065",
+      "implementation": [
+        "apps/benchmark-runner/analysis/campaign.py",
+        "apps/benchmark-runner/analysis/campaign_analysis.py",
+        "apps/benchmark-runner/src/core-selection.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/core-selection.test.mjs",
+        "apps/benchmark-runner/test/campaign_test.py"
+      ]
+    },
+    {
+      "id": "BB-066",
+      "implementation": [
+        "apps/benchmark-runner/analysis/campaign_analysis.py",
+        "apps/benchmark-runner/CAMPAIGNS.md"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/campaign_test.py"
+      ]
+    },
+    {
+      "id": "BB-067",
+      "implementation": [
+        "docs/16_ACCEPTANCE.md",
+        "scripts/release/acceptance.py",
+        "package.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/release/test_verify.py"
+      ]
+    },
+    {
+      "id": "BB-068",
+      "implementation": [
+        "R1_STATUS.md",
+        "scripts/spec/trace-plan.tsv",
+        "docs/16_ACCEPTANCE.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/test/nfr.sh",
+        "apps/benchmark-runner/test/campaign_test.py"
+      ]
+    },
+    {
+      "id": "BB-069",
+      "implementation": [
+        "README.md",
+        "Makefile",
+        "scripts/release/prepare.py",
+        "scripts/release/bundle.py"
+      ],
+      "verificationEntryPoints": [
+        "scripts/release/test_verify.py",
+        "scripts/release/benchmark-inputs.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-070",
+      "implementation": [
+        "scripts/release/acceptance.py",
+        "scripts/release/verify.py",
+        "scripts/release/README.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/release/test_signature.py"
+      ]
+    },
+    {
+      "id": "BB-071",
+      "implementation": [
+        "docs/22_COURSEWORK_ALIGNMENT.md",
+        "appendices/F_COURSEWORK_EVIDENCE.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ]
+    },
+    {
+      "id": "BB-072",
+      "implementation": [
+        "coursework/uml/README.md",
+        "appendices/E_UML_MODELS.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-073",
+      "implementation": [
+        "apps/demo-producer/migrations/002_drafts.sql",
+        "apps/demo-producer/src/drafts.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-producer/test/drafts.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-074",
+      "implementation": [
+        "apps/demo-producer/src/draft-api.ts",
+        "apps/demo-producer/src/draft-auth.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-producer/test/integration/draft-api.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-075",
+      "implementation": [
+        "apps/demo-producer/src/draft-service.ts",
+        "apps/demo-producer/src/store.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-producer/test/drafts.test.mjs",
+        "apps/demo-producer/test/integration/draft-api.test.mjs"
+      ]
+    },
+    {
+      "id": "BB-076",
+      "implementation": [
+        "apps/dashboard/web/ui/jobs.tsx",
+        "apps/dashboard/web/ui/admin-setup.tsx",
+        "apps/dashboard/src/users.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/browser.test.mjs",
+        "apps/dashboard/test/initial-setup-browser.mjs"
+      ]
+    },
+    {
+      "id": "BB-077",
+      "implementation": [
+        "packages/db/migrations/cloud/001_workspace.sql",
+        "apps/dashboard/src/cloud.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/db/test/cloud-rls.mjs",
+        "apps/dashboard/test/cloud-workspace.mjs"
+      ]
+    },
+    {
+      "id": "BB-078",
+      "implementation": [
+        "apps/dashboard/src/cloud-documents.ts",
+        "apps/dashboard/src/cloud-receipts.ts",
+        "apps/dashboard/src/cloud-members.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/cloud-workspace.mjs",
+        "packages/db/test/cloud-rls.mjs"
+      ]
+    },
+    {
+      "id": "BB-079",
+      "implementation": [
+        "apps/dashboard/src/cloud-bootstrap.ts",
+        "apps/dashboard/src/users.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/cloud-workspace.mjs"
+      ]
+    },
+    {
+      "id": "BB-080",
+      "implementation": [
+        "apps/dashboard/web/ui/workspaces.tsx",
+        "apps/dashboard/web/ui/cloud-profile.tsx",
+        "apps/dashboard/web/ui/workspace-list.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/cloud-workspace.mjs",
+        "apps/dashboard/test/cloud-browser.mjs"
+      ]
+    },
+    {
+      "id": "BB-081",
+      "implementation": [
+        "apps/dashboard/test/cloud-workspace.mjs",
+        "apps/dashboard/test/cloud-restore.mjs",
+        "scripts/fault.sh"
+      ],
+      "verificationEntryPoints": [
+        "packages/db/test/cloud-rls.mjs",
+        "apps/dashboard/test/cloud-workspace.mjs"
+      ]
+    },
+    {
+      "id": "BB-082",
+      "implementation": [
+        "packages/ops/src/postgres-recovery.ts",
+        "apps/dashboard/src/cloud-bootstrap.ts",
+        "docs/15_RUNBOOKS.md"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/cloud-restore.mjs",
+        "packages/ops/test/postgres-drill.integration.mjs"
+      ]
+    },
+    {
+      "id": "BB-083",
+      "implementation": [
+        "coursework/report/2026-11-30/artifact-manifest.json",
+        "coursework/report/README.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-084",
+      "implementation": [
+        "coursework/CODE_UPDATE_2026-11-30.md",
+        "coursework/report/2026-11-30/artifact-manifest.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-085",
+      "implementation": [
+        "coursework/report/2026-11-30/artifact-manifest.json",
+        "coursework/report/2026-11-30/source/page-review.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-086",
+      "implementation": [
+        "coursework/defense/README.md",
+        "coursework/defense/2026-11-30/qa/final-visual-review.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-087",
+      "implementation": [
+        "appendices/F_COURSEWORK_EVIDENCE.md",
+        "coursework/report/2026-11-30/artifact-manifest.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-088",
+      "implementation": [
+        "appendices/F_COURSEWORK_EVIDENCE.md",
+        "docs/23_REPORT_AND_DEFENSE.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ]
+    }
+  ]
+}

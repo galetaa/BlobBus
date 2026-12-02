@@ -6,7 +6,7 @@ const listening = z.object({
   state: z.literal('LISTENING'),
   port: z.number().int().min(1).max(65535),
 })
-const working = z.object({ state: z.literal('RUNNING') })
+const working = z.object({ state: z.literal('RUNNING'), port: z.number().int().min(1).max(65535).optional() })
 type Entry = { name: string; child: ChildProcess; ended: Promise<void> }
 
 export class LocalProcesses {
@@ -99,7 +99,8 @@ export class LocalProcesses {
     args: string[],
     env: NodeJS.ProcessEnv,
   ) {
-    await this.start(name, file, args, env, working)
+    const { port } = await this.start(name, file, args, env, working)
+    return port ? `http://127.0.0.1:${port}` : undefined
   }
   async close() {
     try {

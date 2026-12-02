@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: 38,400 immutable inputs have bounded per-offer writes, indexed due queues and bounded observation pages
+ok 1 - 38,400 immutable inputs have bounded per-offer writes, indexed due queues and bounded observation pages
+  ---
+  duration_ms: 1291.253313
+  type: 'test'
+  ...
+# {"inputs":38400,"twoOfferWalBytes":152472,"observationPage":256,"liveViewBytes":1726}
+# Subtest: incremental receipt ledger preserves more than 2048 receipts, exact bigint costs, reorg history and atomic cursors
+ok 2 - incremental receipt ledger preserves more than 2048 receipts, exact bigint costs, reorg history and atomic cursors
+  ---
+  duration_ms: 149.013639
+  type: 'test'
+  ...
+# Subtest: durable UNKNOWN and lease generations survive reopen and reject stale worker commits
+ok 3 - durable UNKNOWN and lease generations survive reopen and reject stale worker commits
+  ---
+  duration_ms: 3.719598
+  type: 'test'
+  ...
+# Subtest: long preflight and start cursors resume after timeout without re-preparing or re-checking completed inputs
+ok 4 - long preflight and start cursors resume after timeout without re-preparing or re-checking completed inputs
+  ---
+  duration_ms: 217.305081
+  type: 'test'
+  ...
+# Subtest: lost submit survives worker restart, later first offers proceed, and terminal resume never extends the 42-minute horizon
+ok 5 - lost submit survives worker restart, later first offers proceed, and terminal resume never extends the 42-minute horizon
+  ---
+  duration_ms: 304.42197
+  type: 'test'
+  ...
+# Subtest: an unresolved first request cannot consume later due first offers; failed attempts remain in the exported outcome
+ok 6 - an unresolved first request cannot consume later due first offers; failed attempts remain in the exported outcome
+  ---
+  duration_ms: 83.323679
+  type: 'test'
+  ...
+# Subtest: incomplete independent observation stays UNRESOLVED and cannot be repaired by silently adding another drain window
+ok 7 - incomplete independent observation stays UNRESOLVED and cannot be repaired by silently adding another drain window
+  ---
+  duration_ms: 67.187873
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1666.890528

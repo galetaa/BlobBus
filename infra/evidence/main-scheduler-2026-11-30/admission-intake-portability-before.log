@@ -1,0 +1,127 @@
+TAP version 13
+# Subtest: Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+ok 1 - Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+  ---
+  duration_ms: 233.510873
+  type: 'test'
+  ...
+# Subtest: Authentic invalid version commits conflict evidence and blocks only its lane
+ok 2 - Authentic invalid version commits conflict evidence and blocks only its lane
+  ---
+  duration_ms: 61.611696
+  type: 'test'
+  ...
+# Subtest: Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+ok 3 - Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+  ---
+  duration_ms: 62.03064
+  type: 'test'
+  ...
+# Subtest: Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+ok 4 - Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+  ---
+  duration_ms: 81.533227
+  type: 'test'
+  ...
+# Subtest: T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+ok 5 - T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+  ---
+  duration_ms: 157.728033
+  type: 'test'
+  ...
+# PUBLISHER_STARTUP_FAILED
+# Subtest: Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+    # Subtest: T-REL-002 kill publisher before commit and after commit before reply
+    not ok 1 - T-REL-002 kill publisher before commit and after commit before reply
+      ---
+      duration_ms: 60791.007532
+      type: 'test'
+      location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/admission.test.mjs:542:13'
+      failureType: 'testCodeFailure'
+      error: 'The operation was aborted'
+      code: 'ABORT_ERR'
+      name: 'AbortError'
+      stack: |-
+        AbortSignal.abortListener (node:events:1006:14)
+        [nodejs.internal.kHybridDispatch] (node:internal/event_target:845:20)
+        AbortSignal.dispatchEvent (node:internal/event_target:778:26)
+        runAbort (node:internal/abort_controller:486:10)
+        abortSignal (node:internal/abort_controller:457:3)
+        Timeout._onTimeout (node:internal/abort_controller:153:7)
+        listOnTimeout (node:internal/timers:588:17)
+        process.processTimers (node:internal/timers:523:7)
+      ...
+    1..1
+not ok 6 - Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+  ---
+  duration_ms: 62141.675443
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/admission.test.mjs:299:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+ok 7 - Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+  ---
+  duration_ms: 2019.594392
+  type: 'test'
+  ...
+# Subtest: A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+ok 8 - A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+  ---
+  duration_ms: 67.240513
+  type: 'test'
+  ...
+# Subtest: PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+ok 9 - PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+  ---
+  duration_ms: 122.349742
+  type: 'test'
+  ...
+# Subtest: An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+ok 10 - An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+  ---
+  duration_ms: 53.74003
+  type: 'test'
+  ...
+# Subtest: Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+ok 11 - Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+  ---
+  duration_ms: 102.926814
+  type: 'test'
+  ...
+# Subtest: Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+ok 12 - Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+  ---
+  duration_ms: 76.065558
+  type: 'test'
+  ...
+# Subtest: Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+ok 13 - Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+  ---
+  duration_ms: 168.152332
+  type: 'test'
+  ...
+# Subtest: Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+ok 14 - Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+  ---
+  duration_ms: 128.458164
+  type: 'test'
+  ...
+# Subtest: T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+ok 15 - T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+  ---
+  duration_ms: 20979.626573
+  type: 'test'
+  ...
+# {"readyMs":15937.651824,"continuedMs":15990.184036999999,"queueState":"SETTLED"}
+1..15
+# tests 16
+# suites 0
+# pass 14
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86766.999195

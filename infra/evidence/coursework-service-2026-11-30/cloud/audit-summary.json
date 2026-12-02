@@ -1,0 +1,179 @@
+{
+  "recordedAt": "2026-11-30T00:30:16.977413+00:00",
+  "codeCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "headAtSummary": "46e08732b6c029f00ec89165ddb650f77f2acb7f",
+  "laterTestOnlyChanges": [
+    "apps/dashboard/test/event-content.mjs"
+  ],
+  "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+  "runtimeChangesSinceCodeCommit": [],
+  "runtime": {
+    "node": "v22.21.1",
+    "pnpm": "10.18.3",
+    "postgres": "postgres (PostgreSQL) 17.12"
+  },
+  "browser": "143.0.7499.0",
+  "transport": "One disposable PostgreSQL 17.12 cluster per invocation over loopback TCP. Test-local socket/CA paths and dynamic ports are adapted; production grants and TLS verification are unchanged.",
+  "harnessSha256": {
+    "postgres-tcp.sh": "915dec5a9290ddf1ddcb8654787e101f57a75e8e9943a3cfe9759bf86faeb689",
+    "cloud-ca-loader.mjs": "660d13308d8d7a33242b7d5e07e1b0c1da53bcef681ae2680a845201c78c265b",
+    "policy-ui-subset-loader.mjs": "bf16cab8e3b02a606e793bbe900fdea7aeaa93884cf532381509323f64d5bab7"
+  },
+  "browserBuildManifestSha256": "f93a9e78c85614ba64c4d753a36c655f1d69a230a836e45edb09221691c2e118",
+  "state": "PASS",
+  "scope": "cloud-workspace API and browser with BB_TEST_CLOUD_TLS=1 and BB_TEST_CLOUD_BROWSER=1; backup/restore branch disabled",
+  "test": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "durationMs": 11248.311195,
+    "log": "cloud/browser-test.log",
+    "logSha256": "21259d9f211e50cccbeffb3adbaeb12331ddf22cca181de3dece1e35faaf8e2d"
+  },
+  "manifest": "cloud/manifest.json",
+  "captures": [
+    {
+      "id": "SC-027",
+      "file": "SC-027.png",
+      "capturedAt": "2026-11-30T00:25:09.696Z",
+      "session": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "sha256": "7cb9c0013bbd0f80a5287616c3705f43713a2900f580d6b79849e98e414f3e76",
+      "resource": "profile",
+      "revision": "2"
+    },
+    {
+      "id": "SC-030",
+      "file": "SC-030.png",
+      "capturedAt": "2026-11-30T00:25:10.040Z",
+      "session": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "f16630de9d8651914eec14be1a2a3155454bb96ec835aead2a708a983ea20c07",
+      "resource": "profile",
+      "attemptedRevision": "2",
+      "currentRevision": "3",
+      "httpStatus": 409
+    },
+    {
+      "id": "SC-031",
+      "file": "SC-031.png",
+      "capturedAt": "2026-11-30T00:25:14.714Z",
+      "session": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "sha256": "4ea62a26c19c04330a84cdb12d7949b26c74b35c96f41d4961eb4b854901d3e6",
+      "resource": "profile",
+      "confirmedRevision": "4",
+      "httpStatus": 503,
+      "localSessionStatus": 200
+    },
+    {
+      "id": "SC-028",
+      "file": "SC-028.png",
+      "capturedAt": "2026-11-30T00:25:15.144Z",
+      "session": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "sha256": "dbf04ce7d8bc3e0a55d37d5c5d16a1c6271fd7c66a0d62c8203a65547a646deb",
+      "resource": "sharedView",
+      "resourceId": "671d6465-b669-4303-95f5-7cf106684a36",
+      "revision": "1",
+      "operationId": "0e4b65fe-5a45-4952-a4db-fd755ceb99e9",
+      "httpStatus": 201
+    },
+    {
+      "id": "SC-029",
+      "file": "SC-029.png",
+      "capturedAt": "2026-11-30T00:25:15.274Z",
+      "session": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "d18ad3b8e9ee79f4f76270c12abaf1cd100551d16be4a875aee4c8bb9103c902",
+      "resource": "sharedView",
+      "resourceId": "671d6465-b669-4303-95f5-7cf106684a36",
+      "revision": "1"
+    },
+    {
+      "id": "SC-043",
+      "file": "SC-043.png",
+      "capturedAt": "2026-11-30T00:25:15.670Z",
+      "session": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "7fb9be452a1989fdc3bf373886075dff4e42778d53d96c641503f971e0ef51b4",
+      "resource": "eventNote",
+      "eventId": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "revision": "1"
+    }
+  ],
+  "savedEventView": {
+    "applied": true,
+    "applicationContextChecked": true,
+    "applicationIdExcludedFromReaderQuery": true,
+    "serviceClass": "2",
+    "sequenceFrom": "10"
+  },
+  "assertions": [
+    "separate real control and application PostgreSQL databases",
+    "verified TLS for runtime and provision SQL roles",
+    "current session and workspace membership checks",
+    "concurrent profile revision conflict HTTP 409",
+    "lost response replay with the same idempotency key",
+    "runtime SQL role outage HTTP 503 while local session remains available",
+    "successful retry after SQL role restoration",
+    "foreign application POST/GET denied HTTP 403",
+    "filter application mismatch denied INVALID_SAVED_FILTER HTTP 400",
+    "saved EVENTS view applies class 2 and sequenceFrom 10 through the real Next router without invalid-query UI",
+    "shared views and event notes synchronize across independent browser contexts"
+  ],
+  "limitations": [
+    "Two isolated Chromium contexts on one computer; not an additional two-machine qualification.",
+    "Event-note metadata is a synthetic fixed reader lookup; no live Ethereum observation is qualified.",
+    "Cloud backup/restore branch not executed."
+  ],
+  "visualReview": {
+    "reviewed": [
+      "SC-027.png",
+      "SC-030.png",
+      "SC-031.png",
+      "SC-028.png",
+      "SC-029.png",
+      "SC-043.png"
+    ],
+    "result": "Desktop/mobile captures reviewed. Fresh saved views display Apply links without incompatible-filter messages. Conflict and outage states preserve user input."
+  },
+  "sourceSha256": {
+    "apps/dashboard/web/ui/workspaces.tsx": "55233af4251e528fe2077a416d55ddeaebb202fabd574f802e1f18cf922ef487",
+    "apps/dashboard/test/cloud-browser.mjs": "f08bd61d3db7bc4dcb821e73a144c87c3fb5c54fa7c211443b6c80de487b1c37",
+    "apps/dashboard/test/cloud-workspace.mjs": "fc4a62ca6a2dd6ef1f05bf2f6830edafe17ad668efcb8daadba775cc99556c47",
+    "apps/dashboard/src/cloud-documents.ts": "1a8716a04ae2cc0d28218a9f5501893340c5245c35a9d88b9088942eac381238",
+    "packages/config/src/reader-view.ts": "cbba3f2c0dd9625208da66a7573c8be38a4ed26ac79ed6886fa5166cf858442d"
+  },
+  "artifactSha256": {
+    "cloud/SC-027.png": "7cb9c0013bbd0f80a5287616c3705f43713a2900f580d6b79849e98e414f3e76",
+    "cloud/SC-028.png": "dbf04ce7d8bc3e0a55d37d5c5d16a1c6271fd7c66a0d62c8203a65547a646deb",
+    "cloud/SC-029.png": "d18ad3b8e9ee79f4f76270c12abaf1cd100551d16be4a875aee4c8bb9103c902",
+    "cloud/SC-030.png": "f16630de9d8651914eec14be1a2a3155454bb96ec835aead2a708a983ea20c07",
+    "cloud/SC-031.png": "4ea62a26c19c04330a84cdb12d7949b26c74b35c96f41d4961eb4b854901d3e6",
+    "cloud/SC-043.png": "7fb9be452a1989fdc3bf373886075dff4e42778d53d96c641503f971e0ef51b4",
+    "cloud/browser-test.log": "21259d9f211e50cccbeffb3adbaeb12331ddf22cca181de3dece1e35faaf8e2d",
+    "cloud/manifest.json": "11218bccc9232e1b9928878cf5078f92db46e5dc2e91b3210b18b1bfbebdd75a"
+  }
+}

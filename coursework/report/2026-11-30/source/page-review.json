@@ -1,0 +1,1340 @@
+{
+  "schema": "blobbus-report-visual-qa-v1",
+  "status": "PASS",
+  "date": "2026-11-30",
+  "artifact": "../BlobBus_Coursework_Report.docx",
+  "docx_sha256": "2bd4d4b418cf6cc24e9685aa126e83ff9526d1b80e7e7f793c882a0a9f33c135",
+  "internal_pdf_sha256": "9ad507a12a73e2c96d8d30c411b89154335ecefc2487c2b7fae9ecdee89a0612",
+  "page_count": 82,
+  "reviewed_page_count": 82,
+  "method": "Every page was visually inspected at the native 1414×2000 render resolution. After corrections, identical images/content were matched by SHA-256 or body pixel hashes, changed pages were reopened, all shifted footer numbers were inspected, and the final evidence SHA page was reopened.",
+  "reviewers": [
+    "report_20261130",
+    "slides_20261130"
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "a3009d79ba2c1a50d4db4512b68977b2ba1a0d74fd0aec18fc5cb33495853fc6",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 1,
+      "baseline_sha256": "a3009d79ba2c1a50d4db4512b68977b2ba1a0d74fd0aec18fc5cb33495853fc6",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 2,
+      "sha256": "b0ace473ec6065b4a88acac9c0b00b11cf4ed0d9c12fb4c0bc31994b3b6d9978",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 2,
+      "baseline_sha256": "b0ace473ec6065b4a88acac9c0b00b11cf4ed0d9c12fb4c0bc31994b3b6d9978",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 3,
+      "sha256": "9fb1e3b8316da2f3c3f426c74bc0577276ab5dcf0d28b4058b23f6794c43bffb",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 3,
+      "baseline_sha256": "9fb1e3b8316da2f3c3f426c74bc0577276ab5dcf0d28b4058b23f6794c43bffb",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 4,
+      "sha256": "6b653532b76a362fb3ba1bfc66720a399cdddca8736eedefe1202b9cc626811a",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "visual_review_of_final_full_resolution_page",
+      "baseline_page": null,
+      "baseline_sha256": null,
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 5,
+      "sha256": "dc10e45af0e5062c49a4c741d80a6651ddf1241a8dd268b12f2908de5f1a34f8",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 5,
+      "baseline_sha256": "dc10e45af0e5062c49a4c741d80a6651ddf1241a8dd268b12f2908de5f1a34f8",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 6,
+      "sha256": "13cf81dc65787352b5f3f1c60115c8039a057a858a756e03bbcc1adef9b52bd1",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 6,
+      "baseline_sha256": "13cf81dc65787352b5f3f1c60115c8039a057a858a756e03bbcc1adef9b52bd1",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 7,
+      "sha256": "04916b961e6a42e24dd1cc935b32274dc44aa4d97128c25736896c3b56aca274",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 7,
+      "baseline_sha256": "04916b961e6a42e24dd1cc935b32274dc44aa4d97128c25736896c3b56aca274",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 8,
+      "sha256": "6ca5a4ad9c35578ec97140da3a81cfdf49dde3af4d67a82e884b053a92c7a56f",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 8,
+      "baseline_sha256": "6ca5a4ad9c35578ec97140da3a81cfdf49dde3af4d67a82e884b053a92c7a56f",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 9,
+      "sha256": "05507159142ba412c2cbfa70b92a854ea422d617a648e0f1878664e6d6088a2e",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 9,
+      "baseline_sha256": "05507159142ba412c2cbfa70b92a854ea422d617a648e0f1878664e6d6088a2e",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 10,
+      "sha256": "1114f8d1e5f1a84a98c03f438abde1c16d5992ac14c08e8ba77d88546e869f38",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 10,
+      "baseline_sha256": "1114f8d1e5f1a84a98c03f438abde1c16d5992ac14c08e8ba77d88546e869f38",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 11,
+      "sha256": "d9432790cfeb9d82c58df6b6220f5980601e2b0a28f0d7f7e4fb650f0a540b9c",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 11,
+      "baseline_sha256": "d9432790cfeb9d82c58df6b6220f5980601e2b0a28f0d7f7e4fb650f0a540b9c",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 12,
+      "sha256": "c3ada789207dab7851ed66f1141d63b4fd6f58f67abb7277438d0ee00658e3c9",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 12,
+      "baseline_sha256": "c3ada789207dab7851ed66f1141d63b4fd6f58f67abb7277438d0ee00658e3c9",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 13,
+      "sha256": "9a0b9212a10d949b4b5ad8231258c0e153245eb13fab245abdb65bd449b82d00",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 13,
+      "baseline_sha256": "9a0b9212a10d949b4b5ad8231258c0e153245eb13fab245abdb65bd449b82d00",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 14,
+      "sha256": "7774d94e942446791abc34e77d537caef98918f1106b5acbac8c532fdf40423a",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 14,
+      "baseline_sha256": "7774d94e942446791abc34e77d537caef98918f1106b5acbac8c532fdf40423a",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 15,
+      "sha256": "2a7f3ff22b05ec1538f8fd5fb5a8b3d9be04e89303be5015f4ad3cb212e36116",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 15,
+      "baseline_sha256": "2a7f3ff22b05ec1538f8fd5fb5a8b3d9be04e89303be5015f4ad3cb212e36116",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 16,
+      "sha256": "38ed446ace1f204a3c80ded79a3cadeaa6ec23065428293cc1718fc12100fc7e",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 16,
+      "baseline_sha256": "38ed446ace1f204a3c80ded79a3cadeaa6ec23065428293cc1718fc12100fc7e",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 17,
+      "sha256": "6009b3dad8ea3cfe70a31d4c230f1006bf18d8e631051b98236b63682f252bc3",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 17,
+      "baseline_sha256": "6009b3dad8ea3cfe70a31d4c230f1006bf18d8e631051b98236b63682f252bc3",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 18,
+      "sha256": "0b05735d82792b088bc6f84273b36d1511998e33e070fe3bce9b4ceeca1bc77f",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 18,
+      "baseline_sha256": "0b05735d82792b088bc6f84273b36d1511998e33e070fe3bce9b4ceeca1bc77f",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 19,
+      "sha256": "40d5e23d448f8f4206dc31846fa708c90b0a8b4c44dacbc8045d9d8d8e58423a",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 19,
+      "baseline_sha256": "40d5e23d448f8f4206dc31846fa708c90b0a8b4c44dacbc8045d9d8d8e58423a",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 20,
+      "sha256": "481eaf2b2d2f7d64a3f4fed339c8adbadeb72f358ac386e7c14ce8b28d0a75fe",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 20,
+      "baseline_sha256": "481eaf2b2d2f7d64a3f4fed339c8adbadeb72f358ac386e7c14ce8b28d0a75fe",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 21,
+      "sha256": "05fe63e170dabfa4eb910264c9d3bcad048f32f3635553a43b292895fd798447",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 21,
+      "baseline_sha256": "05fe63e170dabfa4eb910264c9d3bcad048f32f3635553a43b292895fd798447",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 22,
+      "sha256": "7e2e6bac81805379da53cf3138a9f1bbc6ea789194a02884442548fca1c72101",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 22,
+      "baseline_sha256": "7e2e6bac81805379da53cf3138a9f1bbc6ea789194a02884442548fca1c72101",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 23,
+      "sha256": "a8ee80485289927b59a4e9a0114a458f15899feed90a83f37a3342f007a01071",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "visual_review_of_final_full_resolution_page",
+      "baseline_page": null,
+      "baseline_sha256": null,
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 24,
+      "sha256": "57d7d307105339c85b63ecf828749a82e7621aac75d87970c353b090cccdbd8b",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 24,
+      "baseline_sha256": "57d7d307105339c85b63ecf828749a82e7621aac75d87970c353b090cccdbd8b",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 25,
+      "sha256": "09442b952c6cb2b207abe0f9d64865a2ff7fc66d2822faebc6c8906738adfc3c",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 25,
+      "baseline_sha256": "09442b952c6cb2b207abe0f9d64865a2ff7fc66d2822faebc6c8906738adfc3c",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 26,
+      "sha256": "820355b0cddfb373c7d9753e1f5372feba9810a768ed63c5d5b525ba277d0698",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 26,
+      "baseline_sha256": "820355b0cddfb373c7d9753e1f5372feba9810a768ed63c5d5b525ba277d0698",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 27,
+      "sha256": "9dfb1bb70db3241a116369394b90df39df3dfff7831d8032052bddb6a30584cd",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "visual_review_of_final_full_resolution_page",
+      "baseline_page": null,
+      "baseline_sha256": null,
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 28,
+      "sha256": "a59fe375572943dc49c60a30d7e87dbdb1e9fcf56eed7f0ef30179a2591c8594",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 28,
+      "baseline_sha256": "a59fe375572943dc49c60a30d7e87dbdb1e9fcf56eed7f0ef30179a2591c8594",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 29,
+      "sha256": "f923b2f68677e3799b25b653c8f6c0d035a029ea44199efdcef7216a2eef109a",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 29,
+      "baseline_sha256": "f923b2f68677e3799b25b653c8f6c0d035a029ea44199efdcef7216a2eef109a",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 30,
+      "sha256": "bd6433a558fba13575fd48c0a34489e45aef732805e7a7c94888bb6d2e60ed27",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "visual_review_of_final_full_resolution_page",
+      "baseline_page": null,
+      "baseline_sha256": null,
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 31,
+      "sha256": "615e5c5dd00e7ec5c632f225358df639e280692ea9b955c5ed776090f171cc77",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 31,
+      "baseline_sha256": "615e5c5dd00e7ec5c632f225358df639e280692ea9b955c5ed776090f171cc77",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 32,
+      "sha256": "6860faa8ffe5131da7347bc7b44157f02ff62d5403790b12466fed1e39f254dc",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 32,
+      "baseline_sha256": "6860faa8ffe5131da7347bc7b44157f02ff62d5403790b12466fed1e39f254dc",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 33,
+      "sha256": "ef6cd6a293f2257c56e226a420b3ea63e21e4552d0bf6784a65448de9bbfeff9",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 33,
+      "baseline_sha256": "ef6cd6a293f2257c56e226a420b3ea63e21e4552d0bf6784a65448de9bbfeff9",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 34,
+      "sha256": "b315f0094c19ef334cf54a371cdb4fcd6777c695bab0564275c30c8b479001bd",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 34,
+      "baseline_sha256": "b315f0094c19ef334cf54a371cdb4fcd6777c695bab0564275c30c8b479001bd",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 35,
+      "sha256": "6b0bbe7be1d1c193b3f2d9ba867a8f09ab9196b64a361f3f36abc777231a806a",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 35,
+      "baseline_sha256": "6b0bbe7be1d1c193b3f2d9ba867a8f09ab9196b64a361f3f36abc777231a806a",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 36,
+      "sha256": "9d856b6b05b3c6c58b3c6e4b3933b99da21251fc980de98f874e76a79f3011a0",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 36,
+      "baseline_sha256": "9d856b6b05b3c6c58b3c6e4b3933b99da21251fc980de98f874e76a79f3011a0",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 37,
+      "sha256": "b6468e7384caa276905295e6b99603d7cd19df18c851f9940949d64a61cf01f2",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 37,
+      "baseline_sha256": "b6468e7384caa276905295e6b99603d7cd19df18c851f9940949d64a61cf01f2",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 38,
+      "sha256": "f2959b4ba0284f4e92c163ce9f414a6337385890b7545a128558d29fe9c70425",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 38,
+      "baseline_sha256": "f2959b4ba0284f4e92c163ce9f414a6337385890b7545a128558d29fe9c70425",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 39,
+      "sha256": "2a97735c50d1d7093e33954a4cc69d993d879fc7c1b10e77b48f90b39855bcfa",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 39,
+      "baseline_sha256": "2a97735c50d1d7093e33954a4cc69d993d879fc7c1b10e77b48f90b39855bcfa",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 40,
+      "sha256": "0daf66197d46583074074613594d72852244f1a8e1166ead5b20dd157f58b8bc",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 40,
+      "baseline_sha256": "0daf66197d46583074074613594d72852244f1a8e1166ead5b20dd157f58b8bc",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 41,
+      "sha256": "5ac908f54c164de89a03faddde7329a051288a87ec497ddd228240fe994f30a4",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 41,
+      "baseline_sha256": "5ac908f54c164de89a03faddde7329a051288a87ec497ddd228240fe994f30a4",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 42,
+      "sha256": "4732c0a11e33f766c05e3abfa2455d3f151b447c170f3f3cad6809232a2f801c",
+      "status": "PASS",
+      "reviewer": "report_20261130",
+      "method": "exact_full_page_pixel_match_to_previously_visually_reviewed_page",
+      "baseline_page": 42,
+      "baseline_sha256": "4732c0a11e33f766c05e3abfa2455d3f151b447c170f3f3cad6809232a2f801c",
+      "checks": [
+        "legibility",
+        "margins",
+        "headings",
+        "captions_and_tables",
+        "no_clipping_or_overlap",
+        "page_number"
+      ]
+    },
+    {
+      "page": 43,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 43,
+      "review": "Рисунки 13–14 читаемы; подписи удержаны рядом; обычный текст и номер страницы не обрезаны. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "1c2a6d496adae45507f626a8c854ef6ca132a55836965950c0254b28f03efcd3",
+      "bodyPixelSha256": "18bae8b1c7c65e2a321bdc3d086f5bf72a0b584bdb5144232ddc0f241c001882",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 44,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 44,
+      "review": "Рисунок 15 читаем; подпись и начало раздела 3.7 оформлены последовательно; корректные поля и номер страницы. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "f1b6fc1a41e3d1afd06553651d02ccc1773c97816222baa5530b4656af58292a",
+      "bodyPixelSha256": "a9068458f662b9d5d365b723dd35c1c022511a7b0dcb712709661022fd8cebbe",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 45,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 45,
+      "review": "Рисунок 16 увеличен и читаем; название, причина и кнопки видны; подпись и основной текст без обрезки. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "20e34b6c8d81f4c7077b4d9feb4398204951ced35a9e7571053ca35e26fe88fa",
+      "bodyPixelSha256": "def01c2793c92e3aa9eadb0fd49ee01088adc3a390ff63cc616921b583a01eb8",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 46,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 46,
+      "review": "Рисунки 17–18 читаемы, все четыре этапа и недоступность reader видны; подписи и нижний абзац не перекрывают номер. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "9cd1db0a6aaca3104a02fdf84727d8cb2e99964110d27df245e2d1e86f8a69ce",
+      "bodyPixelSha256": "696c4a615fcbd2e87df7e526711f3247a3c655b9b37788bcddc93bffaef55ee7",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 47,
+      "status": "PASS",
+      "review": "Рисунок 19 перенесён под вводный абзац; слитая навигация исключена; панель и подпись целы, большого пустого остатка нет.",
+      "resolvedIssues": [
+        "R47-48-FIG19-SPACING"
+      ],
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "e2001206314cc38d0c97e5c314d6398ac69970c19d8df64f6b4bc2ae3a9df844",
+      "bodyPixelSha256": "722ea8245526bc15d1aea64e8a130539f7e81e1f0a018cb4a03e570af4e3c627",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 48,
+      "status": "PASS",
+      "review": "После перевёрстки вводный абзац, рисунок 20 и подпись помещаются; нижний абзац переносится корректно.",
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "f82738b67830af01e3a8a1174535767c78e6ed03b4f0b00b6ddac1bac9db3802",
+      "bodyPixelSha256": "23969aac4862e2963fbf171c5296150d9cc376faa556c4d056bc5a7bb8c72d78",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 49,
+      "status": "PASS",
+      "review": "Рисунок 21 точно ограничен модальной панелью, фрагменты фона исключены; подпись и текст целы.",
+      "resolvedIssues": [
+        "R50-FIG21-CROP"
+      ],
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "3a244e3eb2eb7dcdd7f3aafe1cae57edef357496c74e18611bf1bc98d1fd9032",
+      "bodyPixelSha256": "1c7229466f9697b05cbee921bd8c0b8cfb8afaa5880ebec7dc7ad81e8316f7f5",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 50,
+      "status": "PASS",
+      "review": "Заголовок 3.9 и рисунок 22 после перевёрстки читаемы; подпись вместе с изображением; нижний абзац переносится без обрезки.",
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "06ee7ee7dcafa0f23578953c3561949f24f21342790611659906ba5ea3cdbf36",
+      "bodyPixelSha256": "84b3f532e3db7802882dc304e341fd8691a121072748e564b5a1b81f43f9ebb9",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 51,
+      "status": "PASS",
+      "review": "После перевёрстки рисунок 23 и подпись читаемы, хеши и все состояния видны; верхнее/нижнее продолжения текста корректны.",
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "df8455a5a87087aef9bf5e982872ac9d9c8a997f7570df3f55cc7d822ce52c20",
+      "bodyPixelSha256": "1a30d39746bba18a1703193c0523cd52a668bd70c92b5a194e59ecee5edd7322",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 52,
+      "status": "PASS",
+      "review": "После перевёрстки рисунок 24 и подпись читаемы, поля и номер корректны; обрезки текста нет.",
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "0ad058b771d4c706e331faf8ae37afe5dfba35a3bde38cfe2652910ed3350351",
+      "bodyPixelSha256": "2e5cd4eed9ae0c9d6082820f7e9a9c60fe97243610de5f1f2817dcaffbf5b3d3",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 53,
+      "status": "PASS",
+      "review": "Рисунок 25 заканчивается после целого хеша; обрезанная кнопка исключена, важные данные сохранены. Подпись и текст целы.",
+      "resolvedIssues": [
+        "R54-FIG25-CLIPPED-COPY"
+      ],
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "f8b829f453ccfed73eec7781b8515a9e708d9117c911448a1c8a66a6edbf3bcf",
+      "bodyPixelSha256": "c3988c528b96d11488113e783ca281ce3c89f057fe9cfa885caca0a43774729b",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 54,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 55,
+      "review": "Рисунок 26 целый и читаемый, включая SUCCEEDED и новое поколение; пояснение отделяет успех управляющей операции от применения события. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "073ebc0331ed74dd488d25e2553f21c47ff221af83eae57421a71ab5ad070367",
+      "bodyPixelSha256": "6ee864d9ac1e677b38939e9846dfc6231626921c6aefbb472ad4fb3562963662",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 55,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 56,
+      "review": "Рисунок 27 читаем, поля и кнопки целы; раздел 3.10 и нижний абзац сохраняют корректные поля, подпись и номер. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "02344d99ecbbd7999a9f6eb7942671b0202cccd75493e6e06aa24400746d7643",
+      "bodyPixelSha256": "382e159a6b3eee050af132c4631e1d2a5f74ea47a4141221dd7878ca7b920e6f",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 56,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 57,
+      "review": "Рисунок 28 читаем; описание разделяет пользовательское подтверждение двух машин и учебные снимки; основной текст и номер не обрезаны. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "3ebf79c09073b49fe5e3eb531f26458fc21a20d21f6e78429d58d15dafc02a60",
+      "bodyPixelSha256": "47f85c1d69a32f89d8e7681949b7ad7808fd583fc5bda48761ffe247d2255131",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 57,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 58,
+      "review": "Рисунок 29 читаем, предупреждение конфликта и кнопки целы; подпись и абзац о потере соединения без дефектов. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "8eb881eeeb961588472395384d2cd8fd9cd367ef47547879236d93932d025fdc",
+      "bodyPixelSha256": "591acc05d65ade37b15f086f9b489a60756cdd2f1b70e24e212f74dff4b79905",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 58,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 59,
+      "review": "Рисунок 30 с диагностикой и кнопками читаем; контекстный рисунок 31 показывает раздел исследований без обрезки; обе подписи помещаются. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "f9da750ad42ec032e794a0ed2916bb63388f35c37d180d14f83b7285e2f0dfed",
+      "bodyPixelSha256": "97c6d49e924271df393a38ea8512ee01db1999e319f0c149e7b20681897f3d30",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 59,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 60,
+      "review": "Рисунок 32 с выбором сценария, фактора, политик и бюджета читаем; длинные описания корректно перенесены; нижний абзац продолжается на следующей странице. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "edabbb26f459dd9bbe4db59255f9d5ceac2beacdb833572137486fa03fdd1345",
+      "bodyPixelSha256": "fa6fc0d1798bf8561d74424cc4bf0f3585b46714c63ef8c15af7a2bb182ef046",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 60,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 61,
+      "review": "Рисунок 33 с preflight читаем: объёмы, хеши и оценки двух транспортов помещаются; подпись не приближена к номеру страницы чрезмерно. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "b378b6dbf49f51f5f8f687b2ff50c7c6d3e4cd716b025b2dcf494add520f240c",
+      "bodyPixelSha256": "1b6363e5aacc337f6a820786d300164a021e6e11f9fa42c25c9508b4033b67bc",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 61,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 62,
+      "review": "Рисунок 34 читаем, прогресс и команда остановки показаны полностью; абзацы и подпись не обрезаны. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "e866291e3052de04714a2bfb25d537490fd8a3a3e37a3fb7bd9ae079eb626aea",
+      "bodyPixelSha256": "674cd2715740a964858bcb186ef11ee601925a99c2382ddd85aa33bb261698de",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 62,
+      "status": "PASS",
+      "review": "Рисунок 35 начинается с целой карточки; обрезанная строка синхронизации исключена. Остальное содержимое и подпись читаемы.",
+      "resolvedIssues": [
+        "R63-FIG35-TOP-CROP"
+      ],
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "6d7a489b0769969c3e295d83d282d74f86e2644f924aa6e2fb4dbdeaa6b3385e",
+      "bodyPixelSha256": "4564a4746c45d3e288666f6c33d6fcfcd8d81df132d86541bad2e9072f10dcf7",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 63,
+      "status": "PASS",
+      "review": "Рисунок 36 исключает ранее срезанный заголовок, сохраняет целую строку о локальной симуляции и все восемь политик; таблица и подпись читаемы.",
+      "resolvedIssues": [
+        "R64-FIG36-TOP-CROP"
+      ],
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "1fb1baa54b52a940986c32f12886519216b39f5003adc1546b732196ea5b79d7",
+      "bodyPixelSha256": "df97436e7bc5e239f2dd9d6cdd5f5463c791a930bb21a7a86631f78b118b1ba4",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 64,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 65,
+      "review": "Рисунок 37 читаем; идентификаторы и хеши перенесены в пределах карточки, ссылки JSON/ZIP целы; подпись и раздел 3.12 помещаются. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "0b0cac84a75f4e9c4d55fd8b3e3b7ee8d09fee6ba7974e81d6bc92303ab9dec0",
+      "bodyPixelSha256": "dd3fd050009bb4d93e6cadd8d8d245b6c46cc25b99f71c924a40167c916880fe",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 65,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 66,
+      "review": "Рисунок 38 показывает целый мобильный рабочий экран, включая фильтры, карточку и статус; подпись и абзац о клавиатуре читаемы. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "c05eb86696603053deaada6f66935c1c3067c51fe6288627a522efd827f7d273",
+      "bodyPixelSha256": "66ae2ef284efc07b5d821e918becc6af4b0eddab290927274382f8ebd3fe080b",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 66,
+      "status": "PASS",
+      "review": "Рисунок 39 сфокусирован на параметрах и ошибке; частичная кнопка исключена. Раздел 3.13 после уменьшения изображения читаем, нижний текст переносится корректно.",
+      "resolvedIssues": [
+        "R67-FIG39-BUTTON-CROP"
+      ],
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "fc9c47941710ec4412ea6b96c29c4ceb1a7713a054992e880700044e6d5b4fce",
+      "bodyPixelSha256": "b1284d1b9ab11cb1f30443837fcefd7e60379fe02be5b52bd9e6b9bcf66fb00a",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 67,
+      "status": "PASS",
+      "review": "После перевёрстки таблица 12 начинается выше и сохраняет целые строки; историческая доставка явно выделена; нижний край таблицы и номер не пересекаются.",
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "c6913d6f1e1c2356a1ed0cda46e1f669c47da9b6c307f4950fa85014d57c4668",
+      "bodyPixelSha256": "5f751b69130cbdc142cbba4a3e5e71df2e6fff2d268a3ed6f6b12b974a394087",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 68,
+      "status": "PASS",
+      "review": "Продолжение таблицы 12 с повторной шапкой читаемо, PASS_SUBSET и USER_CONFIRMED сохранены; последующий текст помещается полностью.",
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "abc8815bacec910f845eba715cec58fe73ea2bb7efd14da54b2226d7501fc18b",
+      "bodyPixelSha256": "da4fe05c5e4d081a237c2daaee6c2ed4fa886715bfae998455c644945df0ef42",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 69,
+      "status": "PASS",
+      "review": "Раздел 3.14 и таблица 13 после перевёрстки читаемы, точные значения и ограничения сохранены; подпись и строки целы.",
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "2f14d7c876b67f437b926cf787b73dc98f1044735b14b5e7c30bcefa301874ec",
+      "bodyPixelSha256": "9e02c0eddd38ec32609879554e1bbc364d275d3750243e10092d95701e633883",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 70,
+      "status": "PASS",
+      "review": "Рисунок 40 исправлен: medium B7 подписан 27,58; остальные значения, легенда, подпись и текст читаемы.",
+      "resolvedIssues": [
+        "R71-FIG40-ROUNDING"
+      ],
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "456cc747110278e50c8f22b018f3c3d6b9f50a8b04198695b35e5bbc13e0aa15",
+      "bodyPixelSha256": "f1575829ee487d81d8cd04524b02142909ed1ee67423481467a2b9a471c3f536",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 71,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 72,
+      "review": "Текст раздела ограничений и продолжение абзаца читаемы, переносы и номер страницы корректны; пустой остаток завершает раздел перед заключением. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "905c9b69b43dcb412cf5567b7096f129cdcf00bde0b02d2c2374e54b571110c6",
+      "bodyPixelSha256": "932447e854843e4aa9f5e760fc52b47d1af19856e2756a337e50db4d22ebc2d4",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 72,
+      "status": "PASS",
+      "review": "Заключение целиком помещается на одной странице; повторяющийся хвост исключён, нижний абзац и номер не обрезаны.",
+      "resolvedIssues": [
+        "R73-74-CONCLUSION-TAIL"
+      ],
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "d2e8cdd624f90a95ebce0e21264a3d3e11c34e0cdc551e522a9a1a613cb9b0f9",
+      "bodyPixelSha256": "fd553cc76ae3125712887f2da86c59555fe3f469e3cb485568dde73a34707756",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 73,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 75,
+      "review": "Список источников 1–10 читаем; длинные URL и пути укладываются в поля; заголовок и номер страницы корректны. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "e4dd1d2666175862a6b0ae4f954f312e37ac9384d5e33b162d5e82a2afa071b1",
+      "bodyPixelSha256": "2739d76e9670691fa7ef6961a7497eb4a995dbf2f5d92291347e1a0900af9548",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 74,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 76,
+      "review": "Продолжение списка источников 11–13 читаемо; самый длинный URL не выходит за правое поле; остаток страницы допустим перед приложением. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "bb33f216b9fce0a8d4fd087a533de3afc3901b3a64ab2a600c86dca27d46cfb5",
+      "bodyPixelSha256": "91d1618635e90a2682740c9c466c7c6f90ef492131e922cc1b4dcfde1c0900bb",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 75,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 77,
+      "review": "Приложение А: Courier New 12 pt читаем; длинные строки мягко переносятся в пределах полей, закрывающие скобки сохранены (дополнительно сверено PDF text). Листинг А.2 продолжается на следующей странице. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "d977728b27df0e87f48930d4bb23b7b64299435891d31e0882a51d62e3825e13",
+      "bodyPixelSha256": "01f8bb9e907073851d648a0244ceb86ac2157176455aa93581ff74f54d4de097",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 76,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 78,
+      "review": "Продолжения и листинги А.3–А.4 читаемы; исходные строки и скобки сохранены, горизонтальной обрезки нет; последняя конструкция продолжается на следующей странице. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "9ed9f5ca9ac2682d5408618b6f9e96f6c6b5c529c3380b16758f72aa0d650198",
+      "bodyPixelSha256": "1fdcc73516840d49121f34052f37ad0cfca6973c465507558bda7428312057fc",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 77,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 79,
+      "review": "Листинги А.4–А.6 читаемы; SQL и set_config мягко перенесены без выхода за поля, нижняя скобка не соприкасается с номером. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "b41c0f6025e077e420ff7d71a5ba54eb7ee5508a999c4d128f9bd298141f639f",
+      "bodyPixelSha256": "353b00246c26cf8af9fe620743a0ebcc2057d4b6065b117a8715f7a56e5e4046",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 78,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 80,
+      "review": "Фрагмент А.7 и пояснение читаемы; длинные SQL-строки переносятся внутри полей; конец выбранного фрагмента соответствует пояснению о последующей записи. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "3631c327a9c5cbd61cac81e9c2093221ebcab8cf3fbca9fb68b65ec229ca302b",
+      "bodyPixelSha256": "7bd643451250df3bbd0b283dda7cbe3510fda61851359b90419fc497d55cdf41",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 79,
+      "status": "PASS",
+      "review": "Финальная v3: таблица 14 и хеши читаемы; SHA-256 текущего evidence совпадает с зафиксированным a8a81a87… и помещается целиком. Страница повторно открыта после hash-only правки.",
+      "reviewMethod": "full_page_reopened_at_original_resolution",
+      "sha256": "89e4339f2a1c522bb9edc5058d74711cb4b3821fd566cb0c87c92d6ac7079854",
+      "bodyPixelSha256": "ce53ba43b426be18cf150fcc3eb4bc5d7c3f4b121e60da823dfd070027da2d3e",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 80,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 82,
+      "review": "Все SHA-256 видимы целиком; таблица 15 начинается с читаемой шапкой и целыми строками 5–11; номер страницы отделён от таблицы. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "008f6b7664cd6098fe3254dcbdc870535e50c2edd31a80407a8da48ab508bc81",
+      "bodyPixelSha256": "6f48878fe9223a4796ae559138451b0fe2e41e70ae0b86786d3f6b0614f9384c",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 81,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 83,
+      "review": "Продолжение таблицы 15 с повторной шапкой; строки 12–30 читаемы, маршруты и границы помещаются, последняя строка не пересекает номер. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "1923b02dc95c0248a576d7bd9683b5a123ece5b72aa0a740244bb59791dba76d",
+      "bodyPixelSha256": "a91c2a011d620461324497cf1fc67c67fbdcd970718b94a6b2825254f7bed2bb",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    },
+    {
+      "page": 82,
+      "status": "PASS",
+      "reviewMethod": "pixel_identical_body_to_individually_viewed_original_and_native_footer_strip_review",
+      "sameBodyAsOriginalPage": 84,
+      "review": "Таблица 15 завершена строками 31–39; подписи и маршруты помещаются; раздел Б.3 и финальный номер читаемы, обрезки нет. Новый footer дополнительно просмотрен в исходном размере.",
+      "sha256": "374feba572fefcf37d1703fa41807285a25c44da138259dd75f3b5fa4ba9dcc7",
+      "bodyPixelSha256": "3ca425a49992fcfa2e38be02a3ac1e97d575bdf6b42bd8d68fd89df84f18cf88",
+      "dimensions": [
+        1414,
+        2000
+      ]
+    }
+  ],
+  "resolved_findings": [
+    "Long job_identity_reservations now wraps after an underscore, with unchanged font and row height.",
+    "QUEUE_HIGH_WATERMARK now wraps at a word boundary.",
+    "BYTEA(n) is explicitly defined as a byte-length constraint, not SQL typemod syntax.",
+    "Updated TOC page references match all PDF heading bookmarks.",
+    {
+      "severity": "low",
+      "id": "R47-48-FIG19-SPACING",
+      "detail": "На верхней строке рисунка 19 видна слитная навигация «Каталог laneИстория событий этой lane». Возможен более предметный crop панели.",
+      "owner": "report-agent",
+      "status": "RESOLVED",
+      "resolvedAtPage": 47
+    },
+    {
+      "severity": "low",
+      "id": "R50-FIG21-CROP",
+      "detail": "У верхней и нижней границы native crop рисунка 21 видны узкие обрезанные фрагменты фоновой страницы (логотип сверху и строка снизу); можно точнее обрезать по модальному блоку.",
+      "owner": "report-agent",
+      "status": "RESOLVED",
+      "resolvedAtPage": 49
+    },
+    {
+      "severity": "medium",
+      "id": "R54-FIG25-CLIPPED-COPY",
+      "detail": "Внизу рисунка 25 частично обрезано слово «Копировать». Нужно исключить строку целиком из crop либо включить целиком.",
+      "owner": "report-agent",
+      "status": "RESOLVED",
+      "resolvedAtPage": 53
+    },
+    {
+      "severity": "medium",
+      "id": "R63-FIG35-TOP-CROP",
+      "detail": "У верхнего края рисунка 35 видна нижняя часть строки «Синхронизировано…». Обрезать ниже этой строки, по началу карточки.",
+      "owner": "report-agent",
+      "status": "RESOLVED",
+      "resolvedAtPage": 62
+    },
+    {
+      "severity": "low",
+      "id": "R64-FIG36-TOP-CROP",
+      "detail": "Заголовок «Сравнение политик» расположен на самой границе изображения и слегка срезан сверху. Нужен небольшой исходный отступ сверху.",
+      "owner": "report-agent",
+      "status": "RESOLVED",
+      "resolvedAtPage": 63
+    },
+    {
+      "severity": "medium",
+      "id": "R67-FIG39-BUTTON-CROP",
+      "detail": "Нижняя граница рисунка 39 срезает кнопку «Сохранить черновик». Включить её целиком или исключить целиком.",
+      "owner": "report-agent",
+      "status": "RESOLVED",
+      "resolvedAtPage": 66
+    },
+    {
+      "severity": "low",
+      "id": "R71-FIG40-ROUNDING",
+      "detail": "Подпись B7 medium 27,57 следует заменить на 27,58 при исходном 27,5750 (до сотых). Геометрия графика верна.",
+      "owner": "report-agent",
+      "status": "RESOLVED",
+      "resolvedAtPage": 70
+    },
+    {
+      "severity": "medium",
+      "id": "R73-74-CONCLUSION-TAIL",
+      "detail": "Почти пустая страница из-за двух строк продолжения заключения. Удалить повторяющуюся последнюю фразу либо сократить предыдущий абзац без изменения формата.",
+      "owner": "report-agent",
+      "status": "RESOLVED",
+      "resolvedAtPage": 72
+    }
+  ],
+  "unresolved_findings": [],
+  "final_hash_only_recheck": {
+    "fromRender": "review_render_v2",
+    "toRender": "review_render_v3",
+    "comparedFullImages": 82,
+    "changedFullImagePages": [
+      79
+    ],
+    "page79ReopenedAtOriginalResolution": true,
+    "result": "PASS: строка SHA-256 обновлена и полностью помещается; таблица, поля и номер неизменны."
+  }
+}

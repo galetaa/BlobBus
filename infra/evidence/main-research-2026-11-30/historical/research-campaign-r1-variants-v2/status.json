@@ -1,0 +1,16 @@
+{
+  "coverage": {
+    "completeCoreCells": 0,
+    "coreCells": 0,
+    "expected": 49,
+    "fullCoreCells": 150,
+    "observed": {
+      "VERIFIED": 49
+    }
+  },
+  "g7": "NOT_CLOSED_BY_SIMULATION",
+  "report": "reports/095e89b6f0bf079d80a6a1d875d330e1dfeec39de40c7ac7b7206cd772591c0e.md",
+  "reportSha256": "095e89b6f0bf079d80a6a1d875d330e1dfeec39de40c7ac7b7206cd772591c0e",
+  "scope": "DIAGNOSTIC_VARIANT_SMOKE",
+  "status": "COMPLETE"
+}

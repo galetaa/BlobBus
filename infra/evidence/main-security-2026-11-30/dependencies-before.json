@@ -1,0 +1,90 @@
+{
+  "format": "blobbus-security-baseline-v1",
+  "scanner": "Trivy 0.76.2",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-01T01:09:37.996427975Z",
+    "UpdatedAt": "2026-11-30T01:09:37.996428235Z",
+    "DownloadedAt": "2026-11-30T02:13:23.39719662Z"
+  },
+  "findings": [
+    {
+      "VulnerabilityID": "CVE-2025-69873",
+      "PkgName": "ajv",
+      "InstalledVersion": "8.17.1",
+      "FixedVersion": "8.18.0, 6.14.0",
+      "Severity": "MEDIUM"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-25223",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.7.2",
+      "Severity": "HIGH"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-33806",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.8.5",
+      "Severity": "HIGH"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76169",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.12.2",
+      "Severity": "HIGH"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-84428",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.12.2",
+      "Severity": "HIGH"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-84469",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.12.2",
+      "Severity": "HIGH"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-84504",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.12.2",
+      "Severity": "HIGH"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-18504",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.12.1",
+      "Severity": "MEDIUM"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3635",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.8.3",
+      "Severity": "MEDIUM"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-92081",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.12.5",
+      "Severity": "MEDIUM"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-25224",
+      "PkgName": "fastify",
+      "InstalledVersion": "5.6.2",
+      "FixedVersion": "5.7.3",
+      "Severity": "LOW"
+    }
+  ],
+  "secretFindings": 0
+}

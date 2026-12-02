@@ -1,3 +1,4 @@
+import { annotateTrace } from '@blobbus/observability/tracing'
 import { bytes32 } from '@blobbus/protocol'
 import { PublisherClient, SubmissionFailure, retryDelay } from '@blobbus/sdk'
 import { transaction } from './database.js'
@@ -31,6 +32,7 @@ export async function dispatchNext(
     attempts = row.attempts
   const digest = bytes32('0x' + Buffer.from(id).toString('hex'))
   const envelope = store.signedEnvelope(digest)
+  annotateTrace({ event_id: digest, app_id: store.manifest.appId })
   let receipt: Awaited<ReturnType<PublisherClient['submit']>> | undefined
   let failure: SubmissionFailure | undefined
   try {

@@ -1,7 +1,7 @@
 import { hostProfile } from './nfr-host.mjs'
+import { changedRuntime, runtimeIdentity } from './nfr-runtime.mjs'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
-import { execFileSync } from 'node:child_process'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { loadavg } from 'node:os'
@@ -33,11 +33,21 @@ const producers = 20
 const periodMs = 312.5 // 32 independent arrivals per period, 102.4 offered/s.
 const root = new URL('../../../', import.meta.url)
 const textFile = (path) => readFileSync(path, 'utf8').trim()
-const cmd = (name, ...args) =>
-  execFileSync(name, args, { encoding: 'utf8' }).trim()
 const fixture = (name) =>
   JSON.parse(textFile(new URL('fixtures/gpu-v1/' + name, root)))
 const hex32 = (n) => '0x' + n.toString(16).padStart(64, '0')
+
+// A sandbox can expose its cgroup membership without mounting that controller.
+// Unknown observations stay null; the reference-host qualification is separate.
+function cgroupCounter(cgroup, file, pattern = /^(\d+)$/) {
+  try {
+    const match = pattern.exec(textFile(join(cgroup, file)))
+    const value = match ? Number(match[1]) : NaN
+    return Number.isSafeInteger(value) && value >= 0 ? value : null
+  } catch {
+    return null
+  }
+}
 
 async function setup(owner) {
   const keys = Array.from({ length: producers }, (_, i) =>
@@ -141,8 +151,7 @@ async function runPhase({
   const total = Math.round((seconds * 1000) / periodMs) * width
   const rows = []
   const waits = {}
-  const cpu = () =>
-    Number(/^usage_usec (\d+)$/m.exec(textFile(join(cgroup, 'cpu.stat')))[1])
+  const cpu = () => cgroupCounter(cgroup, 'cpu.stat', /^usage_usec (\d+)$/m)
   const io = async () =>
     (
       await db.query(`SELECT (SELECT wal_bytes FROM pg_stat_wal) AS wal_bytes,
@@ -151,6 +160,7 @@ async function runPhase({
   const samples = []
   const cpuBefore = cpu(),
     ioBefore = await io()
+  const processCpuBefore = process.cpuUsage()
   const startedAt = new Date().toISOString()
   const start = performance.now()
   let issued = 0
@@ -225,7 +235,7 @@ async function runPhase({
         activeRequests: active,
         clientBacklog: Math.max(0, scheduledByNow - issued),
         rss: process.memoryUsage.rss(),
-        cgroupMemory: Number(textFile(join(cgroup, 'memory.current'))),
+        cgroupMemory: cgroupCounter(cgroup, 'memory.current'),
       })
     }
   }
@@ -245,6 +255,8 @@ async function runPhase({
   const outcomes = {}
   for (const [, , , status, code] of rows)
     outcomes[status + '/' + code] = (outcomes[status + '/' + code] ?? 0) + 1
+  const cpuAfter = cpu()
+  const processCpu = process.cpuUsage(processCpuBefore)
   return {
     rows,
     samples,
@@ -266,7 +278,14 @@ async function runPhase({
       acceptedInWindow,
       acceptedPerSecond: acceptedInWindow / seconds,
       sampledWaits: waits,
-      cpuUsec: cpu() - cpuBefore,
+      cpuUsec: cpuBefore !== null && cpuAfter !== null && cpuAfter >= cpuBefore
+        ? cpuAfter - cpuBefore : null,
+      processCpuUsec: {
+        user: processCpu.user,
+        system: processCpu.system,
+        total: processCpu.user + processCpu.system,
+        scope: 'Node HTTP client and publisher process; excludes PostgreSQL',
+      },
       ioBefore,
       ioAfter: await io(),
       maxRss: Math.max(...samples.map((x) => x.rss)),
@@ -280,10 +299,7 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
   assert(!(diagnostic && smoke), 'choose one campaign size')
   const warm = smoke ? 2 : 60,
     measured = smoke ? 5 : 600
-  const commit = cmd('git', 'rev-parse', 'HEAD')
-  const trackedChanges = Boolean(
-    cmd('git', 'status', '--porcelain', '--untracked-files=no'),
-  )
+  const runtimeAtStart = runtimeIdentity()
   const output = process.env.BB_NFR_OUTPUT
   assert.ok(output, 'BB_NFR_OUTPUT must point to a fresh report file')
   const { profile, cgroup, referenceSize } = hostProfile()
@@ -408,8 +424,10 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
     startedAt,
     status: smoke || diagnostic ? 'DIAGNOSTIC' : pass ? 'PASS' : 'FAIL',
     achievedTargets: pass,
-    commit,
-    trackedChanges,
+    commit: runtimeAtStart.commit,
+    trackedChanges: runtimeAtStart.trackedChanges,
+    runtimeAtStart,
+    runtimeChangedDuringRun: changedRuntime(runtimeAtStart, runtimeIdentity()),
     host: profile,
     referenceSize,
     settings,
@@ -429,6 +447,8 @@ test('T-NFR-001 signed authenticated intake through HTTP with durable SQL receip
     rawSha256: sha256Hex(raw),
   }
   writeFileSync(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' })
+  assert.deepEqual(report.runtimeChangedDuringRun, [],
+    'runtime changed during measurement; raw report retained')
   assert.ok(
     smoke
       ? storedDigest === offeredDigest && result.accepted === result.offered

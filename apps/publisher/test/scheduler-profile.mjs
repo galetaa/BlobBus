@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto'
 import pg from 'pg'
 import { migrateStore } from '@blobbus/db/migrations'
 import { discoverWeightedPlan } from '../dist/queue-plan.js'
+import { replayWeighted } from '@blobbus/scheduler'
 
 test('100000 durable queue rows, an urgent lane outside the rotating page and 600 replayable metadata selections', async (t) => {
   const owner = new pg.Pool({ user: 'bb_test_migrator' }),
@@ -75,6 +76,7 @@ test('100000 durable queue rows, an urgent lane outside the rotating page and 60
   const scans = []
   const durations = [],
     probes = [],
+    candidateReads = [],
     selectedBytes = [],
     heap = [],
     rss = [],
@@ -97,15 +99,19 @@ test('100000 durable queue rows, an urgent lane outside the rotating page and 60
       ),
     )
     assert(plan.initial.length <= 256 && plan.result.headsExamined <= 1024)
-    for (const head of plan.initial) marker.add(head.laneId)
+    assert(plan.candidatesRead <= 1024)
+    assert.deepEqual(replayWeighted(plan), plan.result)
+    for (const head of [...plan.initial, ...plan.discovered.map((entry) => entry.head)]) marker.add(head.laneId)
     probes.push(plan.result.headsExamined)
+    candidateReads.push(plan.candidatesRead)
     selectedBytes.push(plan.result.encodedBytes)
     trace.update(JSON.stringify(plan.result.service))
     // Advance only the discovery page for this frozen-queue microbenchmark.
     // Event/credit/monetary mutations are covered by the separate integration campaign.
     await runtime.query(
-      'UPDATE publisher.scheduler_state SET lane_cursor=$2 WHERE context_id=$1',
-      [ctx, Buffer.from(plan.nextLane.slice(2), 'hex')],
+      'UPDATE publisher.scheduler_state SET lane_cursor=$2,discovery_producer_cursor=$3 WHERE context_id=$1',
+      [ctx, Buffer.from(plan.nextLane.slice(2), 'hex'),
+        plan.nextProducer ? Buffer.from(plan.nextProducer.slice(2), 'hex') : null],
     )
   }
   assert.equal(marker.size, 400)
@@ -135,11 +141,13 @@ test('100000 durable queue rows, an urgent lane outside the rotating page and 60
     p99Ms: d[593],
     maxMs: d[599],
     maxCandidates: Math.max(...probes),
+    maxCandidateReads: Math.max(...candidateReads),
     maxDiscoveryRows: Math.max(...scans.map((s) => s.rowsRead)),
     scans,
     traceSha256: trace.digest('hex'),
     durationsMs: durations,
     headsExamined: probes,
+    candidateReads,
     encodedBytes: selectedBytes,
     heapUsedBytes: heap,
     rssBytes: rss,

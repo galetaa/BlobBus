@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: bounded discovery keeps two backlogged producers visible despite a 512:1 lane split
+not ok 1 - bounded discovery keeps two backlogged producers visible despite a 512:1 lane split
+  ---
+  duration_ms: 227.149782
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the rotating lane page must not erase a backlogged producer
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:70:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 490.857562

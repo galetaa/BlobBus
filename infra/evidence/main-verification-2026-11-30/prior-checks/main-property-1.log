@@ -1,0 +1,31 @@
+
+> blobbus@ test:property /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> bash scripts/test/properties.sh /workspace/scratch/988189d51dc5/work/main-property-20261130
+
+Property reports: /workspace/scratch/988189d51dc5/work/main-property-20261130
+
+> blobbus@ protocol:properties /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --silent --filter @blobbus/protocol run build && node packages/protocol/test/identity-properties.mjs --cases 128 --output /workspace/scratch/988189d51dc5/work/main-property-20261130/identity.json
+
+{"completed":128,"traceSha256":"4ed934b067c313184dda0a84a594948aba2ddc1518835413ef7496314dc604fc"}
+
+> blobbus@ bench:fee-prefix-properties /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --silent --filter @blobbus/benchmark-runner run build && node apps/benchmark-runner/test/fee-prefix-properties.mjs --cases 64 --output /workspace/scratch/988189d51dc5/work/main-property-20261130/fee-prefix.json
+
+
+> blobbus@ scheduler:properties /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --silent --filter @blobbus/scheduler run build && node packages/scheduler/test/stream-properties.mjs --cases 128 --output /workspace/scratch/988189d51dc5/work/main-property-20261130/stream-share.json
+
+
+> blobbus@ wire:properties /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --silent --filter @blobbus/config... run build && node packages/config/test/wire-properties.mjs --suite codec --cases 128 --output /workspace/scratch/988189d51dc5/work/main-property-20261130/codec.json
+
+
+> blobbus@ wire:properties /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --silent --filter @blobbus/config... run build && node packages/config/test/wire-properties.mjs --suite api --cases 128 --output /workspace/scratch/988189d51dc5/work/main-property-20261130/api.json
+
+
+> blobbus@ consumer:properties /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --silent --filter @blobbus/demo-consumer... run build && node apps/demo-consumer/test/state-properties.mjs --episodes 4 --output /workspace/scratch/988189d51dc5/work/main-property-20261130/consumer.json
+
+{"episodes":4,"actions":1000,"traceSha256":"753fa19331c04a02b186428256345c400dd9f5fbaf8e0a96baa58a854909ab70"}

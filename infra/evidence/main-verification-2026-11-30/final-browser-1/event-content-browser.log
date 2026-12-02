@@ -1,0 +1,17 @@
+TAP version 13
+# ✓ Running next.config.mjs took 9ms
+# Subtest: explicit evidence read, binary download, signed identity and intersected grants at mobile width
+ok 1 - explicit evidence read, binary download, signed identity and intersected grants at mobile width
+  ---
+  duration_ms: 62433.493844
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63031.993631

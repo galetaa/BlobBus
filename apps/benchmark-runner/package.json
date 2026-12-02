@@ -6,7 +6,9 @@
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b",
-    "test:unit": "pnpm run build && node --test test/*.test.mjs",
+    "test:unit": "pnpm run build && node --test test/*.test.mjs && python3 -m unittest discover -s test -p '*_test.py'",
+    "test:campaign": "pnpm run build && python3 -m unittest discover -s test -p '*_test.py'",
+    "campaign": "python3 analysis/campaign.py",
     "bench": "tsc -b && sh ../../scripts/benchmark.sh"
   },
   "dependencies": {

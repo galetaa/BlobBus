@@ -1,0 +1,23 @@
+{
+  "status": "FINAL_RUNTIME_STABLE",
+  "runtimeSha256": "a1a310f14b760b06b6489db0b3f0d510ddcc9387e687af3216b78a642fc98ee8",
+  "admissionSmoke": {
+    "profile": "SMOKE",
+    "accepted": 512,
+    "offered": 512,
+    "warmupAccepted": 192,
+    "stored": 704,
+    "matchedIdentities": true,
+    "serverP95Ms": 6.064151999999922,
+    "seconds": 5
+  },
+  "schedulerSmoke": {
+    "mode": "smoke",
+    "rows": 400,
+    "ticks": 4,
+    "p95Ms": 130.18241999999964,
+    "scope": "functional smoke; four cold ticks do not apply the full600-tick latency threshold"
+  },
+  "fullMeasurementsRemainPinnedTo": "eebc018facab8316050302ff20de7c7c5ce99989273c5d2e57acc0d0556aa35d",
+  "referenceHostQualified": false
+}

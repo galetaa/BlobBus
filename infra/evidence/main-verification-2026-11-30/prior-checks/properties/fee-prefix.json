@@ -1,0 +1,68 @@
+{
+  "requirements": [
+    "REQ-BENCH-002",
+    "REQ-SCH-007",
+    "REQ-TEST-003"
+  ],
+  "seed": "bb-fee-prefix-v1",
+  "start": 0,
+  "requested": 64,
+  "completed": 64,
+  "totals": {
+    "calldata_immediate_v1": {
+      "cases": 8,
+      "decisions": 28,
+      "prepared": 28
+    },
+    "calldata_batched_v1": {
+      "cases": 8,
+      "decisions": 485,
+      "prepared": 4
+    },
+    "blob_full_timeout_v1": {
+      "cases": 8,
+      "decisions": 356,
+      "prepared": 1
+    },
+    "bam_like_v1": {
+      "cases": 8,
+      "decisions": 469,
+      "prepared": 8
+    },
+    "auto_current_v1": {
+      "cases": 8,
+      "decisions": 465,
+      "prepared": 3
+    },
+    "edf_drr_auto_v1": {
+      "cases": 8,
+      "decisions": 397,
+      "prepared": 2
+    },
+    "amfs_adapt_v1": {
+      "cases": 8,
+      "decisions": 309,
+      "prepared": 1
+    },
+    "blobbus_v1": {
+      "cases": 8,
+      "decisions": 58,
+      "prepared": 20
+    }
+  },
+  "modelSha256": "a948f1cb005083a025a6192d6bd2d6ce9a8d4ee49e054988c871e383d9111f84",
+  "traceSha256": "18fa47b64c1675561c610e1cad4c5077e2731f771013ec75fbe1bef3e26353da",
+  "timing": {
+    "durationSeconds": null,
+    "startedAt": "2026-11-30T03:19:52.223Z",
+    "finishedAt": "2026-11-30T03:19:52.300Z",
+    "elapsedMs": 76.68037700000002,
+    "cpuMicros": {
+      "user": 146236,
+      "system": 8057
+    }
+  },
+  "commit": "8405c0ad0c6cf6a053d24757bf0e02199e11b734",
+  "trackedChanges": true,
+  "node": "v22.21.1"
+}

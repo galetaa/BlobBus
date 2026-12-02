@@ -57,12 +57,12 @@ export async function verifyPreflight({ api, cookie, csrf, publicOrigin }) {
   ])
     assert.equal((await post({ ...body, ...patch })).statusCode, 422)
   const impossible = await reviewStorage(
-    join(process.env.PGHOST, 'large-storage-check'),
+    join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'large-storage-check'),
     1n << 100n,
   )
   assert.equal(impossible.state, 'INSUFFICIENT')
   const unusable = await reviewStorage(
-    join(process.env.PGHOST, 'postgres.log', 'runs'),
+    join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'postgres.log', 'runs'),
     1n,
   )
   assert.deepEqual(unusable, { state: 'UNAVAILABLE', availableBytes: null })

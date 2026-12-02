@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: RB-02: current authorization, idempotent intent, guarded same-nonce replacement and conservative failures
+ok 1 - RB-02: current authorization, idempotent intent, guarded same-nonce replacement and conservative failures
+  ---
+  duration_ms: 7320.964035
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7677.370264

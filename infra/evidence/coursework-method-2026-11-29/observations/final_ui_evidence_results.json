@@ -1,0 +1,61 @@
+{
+  "startedAt": "2026-11-29T16:21:06.911765+00:00",
+  "gitHead": "9b74ec9585e9c0b494ca402556701d0977522211",
+  "nextBuildId": "LdhGG4JEMQoUJJC_7sRei",
+  "environment": "Disposable real PostgreSQL over loopback TCP; audit-only loader adjusts test file paths for prohibited Unix sockets",
+  "checks": [
+    {
+      "name": "jobs_method_final",
+      "scope": "Full production Jobs/benchmark browser suite including method, network configuration states and research catalog",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/audit/tools/postgres-tcp.sh",
+        "../../apps/dashboard/test/browser.test.mjs"
+      ],
+      "testEnvironment": {
+        "BB_CHROMIUM_PATH": "/tmp/chromium",
+        "NODE_OPTIONS": "--loader /workspace/scratch/988189d51dc5/audit/tools/cloud-ca-loader.mjs",
+        "BB_UI_EVIDENCE_DIR": "/workspace/scratch/988189d51dc5/audit/artifacts/method-ui-20261129"
+      },
+      "exitCode": 0,
+      "durationSeconds": 58.837,
+      "log": "/workspace/scratch/988189d51dc5/audit/logs/jobs_method_final.log"
+    },
+    {
+      "name": "policy_ui_subset_final",
+      "scope": "POLICY_UI_SUBSET: stops exactly before reader migration; native PostgreSQL recovery drill and all later checks excluded",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/audit/tools/postgres-tcp.sh",
+        "../../apps/dashboard/test/policy-browser.mjs"
+      ],
+      "testEnvironment": {
+        "BB_CHROMIUM_PATH": "/tmp/chromium",
+        "NODE_OPTIONS": "--loader /workspace/scratch/988189d51dc5/audit/tools/policy-ui-subset-loader.mjs",
+        "BB_POLICY_EVIDENCE": "/workspace/scratch/988189d51dc5/audit/artifacts/policy-ui-20261129"
+      },
+      "exitCode": 0,
+      "durationSeconds": 22.133,
+      "log": "/workspace/scratch/988189d51dc5/audit/logs/policy_ui_subset_final.log"
+    },
+    {
+      "name": "research_ui_final",
+      "scope": "Real PostgreSQL API lifecycle plus Chromium research preflight/run/verification/pinned export/RBAC/corrupt command recovery",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/audit/tools/postgres-tcp.sh",
+        "../../apps/dashboard/test/benchmark-research.mjs"
+      ],
+      "testEnvironment": {
+        "BB_CHROMIUM_PATH": "/tmp/chromium",
+        "NODE_OPTIONS": "--loader /workspace/scratch/988189d51dc5/audit/tools/cloud-ca-loader.mjs",
+        "BB_TEST_RESEARCH_BROWSER": "1",
+        "BB_RESEARCH_BROWSER_EVIDENCE": "/workspace/scratch/988189d51dc5/audit/artifacts/research-ui-20261129"
+      },
+      "exitCode": 0,
+      "durationSeconds": 27.236,
+      "log": "/workspace/scratch/988189d51dc5/audit/logs/research_ui_final.log"
+    }
+  ],
+  "completedAt": "2026-11-29T16:22:55.122703+00:00"
+}

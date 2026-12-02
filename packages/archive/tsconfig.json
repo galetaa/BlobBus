@@ -4,7 +4,9 @@
     "rootDir": "src",
     "outDir": "dist",
     "composite": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "references": [
     {
@@ -12,7 +14,12 @@
     },
     {
       "path": "../config"
+    },
+    {
+      "path": "../observability"
     }
   ],
-  "include": ["src/**/*.ts"]
+  "include": [
+    "src/**/*.ts"
+  ]
 }

@@ -1,0 +1,11 @@
+flowchart TB
+    U["Браузер"] --> B["Dashboard / BFF"]
+    B --> P["Producer\nSQLite · outbox"]
+    B --> W["Workspace\nPostgreSQL"]
+    B --> X["Benchmark Lab"]
+    P --> Q["Publisher\nочередь и scheduler"]
+    Q --> C["Ethereum\ncalldata / blob"]
+    Q --> A["Архив байтов"]
+    C --> R["Независимый reader\nпроверка и доставка"]
+    A --> R
+    R --> D["Consumer\nSQLite · inbox"]

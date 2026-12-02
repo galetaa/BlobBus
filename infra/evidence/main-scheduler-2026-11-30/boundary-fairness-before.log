@@ -1,0 +1,5073 @@
+TAP version 13
+# Subtest: weighted service across a producer-page boundary matches the full snapshot with carried credits
+not ok 1 - weighted service across a producer-page boundary matches the full snapshot with carried credits
+  ---
+  duration_ms: 2591.758767
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:196:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    bounded SQL service differs from full snapshot at tick 1
+    + actual - expected
+    
+      {
+        accounts: [
+          {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000081',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000082',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000083',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000084',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000085',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000086',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000087',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000088',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000089',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000008a',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000008b',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000008c',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000008d',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000008e',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000008f',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000090',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000091',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000092',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000093',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000094',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000095',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000096',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000097',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000098',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x0000000000000000000000000000000000000099',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000009a',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000009b',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000009c',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000009d',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 448,
+    +       lastCreditedRound: 1n,
+    +       producer: '0x000000000000000000000000000000000000009e',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    -       deficit: 0,
+            lastCreditedRound: 0n,
+    +       producer: '0x000000000000000000000000000000000000009f',
+    +       weight: 1
+    -       producer: '0x0000000000000000000000000000000000000078',
+    -       weight: 100
+          },
+          {
+    +       deficit: 224,
+    -       deficit: 0,
+            lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a0',
+    +       weight: 1
+    -       producer: '0x0000000000000000000000000000000000000079',
+    -       weight: 100
+          },
+          {
+    +       deficit: 224,
+    -       deficit: 54400,
+            lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a1',
+    +       weight: 1
+    -       producer: '0x000000000000000000000000000000000000007a',
+    -       weight: 100
+          },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a2',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a3',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a4',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a5',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a6',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a7',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a8',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000a9',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000aa',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ab',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ac',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ad',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ae',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000af',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b0',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b1',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b2',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b3',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b4',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b5',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b6',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b7',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b8',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000b9',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ba',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000bb',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000bc',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000bd',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000be',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000bf',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c0',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c1',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c2',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c3',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c4',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c5',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c6',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c7',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c8',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000c9',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ca',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000cb',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000cc',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000cd',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ce',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000cf',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d0',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d1',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d2',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d3',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d4',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d5',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d6',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d7',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d8',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000d9',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000da',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000db',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000dc',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000dd',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000de',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000df',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e0',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e1',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e2',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e3',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e4',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e5',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e6',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e7',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e8',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000e9',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ea',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000eb',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ec',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ed',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ee',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ef',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f0',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f1',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f2',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f3',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f4',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f5',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f6',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f7',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f8',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000f9',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000fa',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000fb',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000fc',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000fd',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000fe',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x00000000000000000000000000000000000000ff',
+    +       weight: 1
+    +     },
+    +     {
+    +       deficit: 224,
+    +       lastCreditedRound: 0n,
+    +       producer: '0x0000000000000000000000000000000000000100',
+    +       weight: 1
+    +     }
+        ],
+    +   cursor: '0x000000000000000000000000000000000000009e',
+    -   cursor: '0x000000000000000000000000000000000000007a',
+        earned: [
+          {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000081'
+    -       bytes: 102400,
+    -       producer: '0x000000000000000000000000000000000000007a'
+          },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000082'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000083'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000084'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000085'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000086'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000087'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000088'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000089'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000008a'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000008b'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000008c'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000008d'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000008e'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000008f'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000090'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000091'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000092'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000093'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000094'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000095'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000096'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000097'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000098'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x0000000000000000000000000000000000000099'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000009a'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000009b'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000009c'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000009d'
+    +     },
+    +     {
+    +       bytes: 2048,
+    +       producer: '0x000000000000000000000000000000000000009e'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x000000000000000000000000000000000000009f'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a0'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a1'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a2'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a3'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a4'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a5'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a6'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a7'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a8'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000a9'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000aa'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ab'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ac'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ad'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ae'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000af'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b0'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b1'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b2'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b3'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b4'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b5'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b6'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b7'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b8'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000b9'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ba'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000bb'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000bc'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000bd'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000be'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000bf'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c0'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c1'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c2'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c3'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c4'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c5'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c6'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c7'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c8'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000c9'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ca'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000cb'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000cc'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000cd'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ce'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000cf'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d0'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d1'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d2'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d3'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d4'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d5'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d6'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d7'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d8'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000d9'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000da'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000db'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000dc'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000dd'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000de'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000df'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e0'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e1'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e2'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e3'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e4'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e5'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e6'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e7'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e8'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000e9'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ea'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000eb'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ec'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ed'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ee'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ef'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f0'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f1'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f2'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f3'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f4'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f5'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f6'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f7'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f8'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000f9'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000fa'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000fb'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000fc'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000fd'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000fe'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x00000000000000000000000000000000000000ff'
+    +     },
+    +     {
+    +       bytes: 1024,
+    +       producer: '0x0000000000000000000000000000000000000100'
+    +     }
+        ],
+    +   round: 1n,
+    -   round: 0n,
+        service: [
+          [
+    +       '0x0000000000000000000000000000000000000081',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000082',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000083',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000084',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000085',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000086',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000087',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000088',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000089',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008a',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008b',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008c',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008d',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008e',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008f',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000090',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000091',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000092',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000093',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000094',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000095',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000096',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000097',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000098',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000099',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009a',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009b',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009c',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009d',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009e',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009f',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a0',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_RESERVED'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a1',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a2',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a3',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a4',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a5',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a6',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a7',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a8',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000a9',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000aa',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ab',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ac',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ad',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ae',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000af',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b0',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b1',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b2',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b3',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b4',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b5',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b6',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b7',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b8',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000b9',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ba',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000bb',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000bc',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000bd',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000be',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000bf',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c0',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c1',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c2',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c3',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c4',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c5',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c6',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c7',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c8',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000c9',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ca',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000cb',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000cc',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000cd',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ce',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000cf',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d0',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d1',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d2',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d3',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d4',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d5',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d6',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d7',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d8',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000d9',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000da',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000db',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000dc',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000dd',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000de',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000df',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e0',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e1',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e2',
+    -       '0x0000000000000000000000000000000000000079',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e3',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e4',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e5',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e6',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e7',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e8',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000e9',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ea',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000eb',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ec',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ed',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ee',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ef',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f0',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f1',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f2',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f3',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f4',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f5',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f6',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f7',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f8',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000f9',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000fa',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000fb',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000fc',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000fd',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000fe',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x00000000000000000000000000000000000000ff',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000100',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000081',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000082',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000083',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000084',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000085',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000086',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000087',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000088',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000089',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008a',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008b',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008c',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008d',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008e',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000008f',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000090',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000091',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000092',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000093',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000094',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000095',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000096',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000097',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000098',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x0000000000000000000000000000000000000099',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009a',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009b',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009c',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009d',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ],
+          [
+    +       '0x000000000000000000000000000000000000009e',
+    -       '0x000000000000000000000000000000000000007a',
+            800,
+            'DRR',
+            'DRR_REMAINDER'
+          ]
+        ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    service:
+      0:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      1:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      2:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      3:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      4:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      5:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      6:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      7:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      8:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      9:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      10:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      11:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      12:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      13:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      14:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      15:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      16:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      17:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      18:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      19:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      20:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      21:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      22:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      23:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      24:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      25:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      26:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      27:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      28:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      29:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      30:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      31:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      32:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      33:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      34:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      35:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      36:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      37:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      38:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      39:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      40:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      41:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      42:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      43:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      44:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      45:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      46:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      47:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      48:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      49:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      50:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      51:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      52:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      53:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      54:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      55:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      56:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      57:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      58:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      59:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      60:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      61:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      62:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      63:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      64:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      65:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      66:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      67:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      68:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      69:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      70:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      71:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      72:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      73:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      74:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      75:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      76:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      77:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      78:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      79:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      80:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      81:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      82:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      83:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      84:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      85:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      86:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      87:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      88:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      89:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      90:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      91:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      92:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      93:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      94:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      95:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      96:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      97:
+        0: '0x0000000000000000000000000000000000000079'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      98:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      99:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      100:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      101:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      102:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      103:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      104:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      105:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      106:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      107:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      108:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      109:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      110:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      111:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      112:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      113:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      114:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      115:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      116:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      117:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      118:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      119:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      120:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      121:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      122:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      123:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      124:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      125:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      126:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      127:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      128:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      129:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      130:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      131:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      132:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      133:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      134:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      135:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      136:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      137:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      138:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      139:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      140:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      141:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      142:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      143:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      144:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      145:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      146:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      147:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      148:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      149:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      150:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      151:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      152:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      153:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      154:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      155:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      156:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      157:
+        0: '0x000000000000000000000000000000000000007a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+    earned:
+      0:
+        producer: '0x000000000000000000000000000000000000007a'
+        bytes: 102400
+    cursor: '0x000000000000000000000000000000000000007a'
+    round: 0n
+    accounts:
+      0:
+        producer: '0x0000000000000000000000000000000000000078'
+        weight: 100
+        deficit: 0
+        lastCreditedRound: 0n
+      1:
+        producer: '0x0000000000000000000000000000000000000079'
+        weight: 100
+        deficit: 0
+        lastCreditedRound: 0n
+      2:
+        producer: '0x000000000000000000000000000000000000007a'
+        weight: 100
+        deficit: 54400
+        lastCreditedRound: 0n
+  actual:
+    service:
+      0:
+        0: '0x0000000000000000000000000000000000000081'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      1:
+        0: '0x0000000000000000000000000000000000000082'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      2:
+        0: '0x0000000000000000000000000000000000000083'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      3:
+        0: '0x0000000000000000000000000000000000000084'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      4:
+        0: '0x0000000000000000000000000000000000000085'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      5:
+        0: '0x0000000000000000000000000000000000000086'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      6:
+        0: '0x0000000000000000000000000000000000000087'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      7:
+        0: '0x0000000000000000000000000000000000000088'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      8:
+        0: '0x0000000000000000000000000000000000000089'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      9:
+        0: '0x000000000000000000000000000000000000008a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      10:
+        0: '0x000000000000000000000000000000000000008b'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      11:
+        0: '0x000000000000000000000000000000000000008c'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      12:
+        0: '0x000000000000000000000000000000000000008d'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      13:
+        0: '0x000000000000000000000000000000000000008e'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      14:
+        0: '0x000000000000000000000000000000000000008f'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      15:
+        0: '0x0000000000000000000000000000000000000090'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      16:
+        0: '0x0000000000000000000000000000000000000091'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      17:
+        0: '0x0000000000000000000000000000000000000092'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      18:
+        0: '0x0000000000000000000000000000000000000093'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      19:
+        0: '0x0000000000000000000000000000000000000094'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      20:
+        0: '0x0000000000000000000000000000000000000095'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      21:
+        0: '0x0000000000000000000000000000000000000096'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      22:
+        0: '0x0000000000000000000000000000000000000097'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      23:
+        0: '0x0000000000000000000000000000000000000098'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      24:
+        0: '0x0000000000000000000000000000000000000099'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      25:
+        0: '0x000000000000000000000000000000000000009a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      26:
+        0: '0x000000000000000000000000000000000000009b'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      27:
+        0: '0x000000000000000000000000000000000000009c'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      28:
+        0: '0x000000000000000000000000000000000000009d'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      29:
+        0: '0x000000000000000000000000000000000000009e'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      30:
+        0: '0x000000000000000000000000000000000000009f'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      31:
+        0: '0x00000000000000000000000000000000000000a0'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_RESERVED'
+      32:
+        0: '0x00000000000000000000000000000000000000a1'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      33:
+        0: '0x00000000000000000000000000000000000000a2'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      34:
+        0: '0x00000000000000000000000000000000000000a3'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      35:
+        0: '0x00000000000000000000000000000000000000a4'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      36:
+        0: '0x00000000000000000000000000000000000000a5'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      37:
+        0: '0x00000000000000000000000000000000000000a6'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      38:
+        0: '0x00000000000000000000000000000000000000a7'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      39:
+        0: '0x00000000000000000000000000000000000000a8'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      40:
+        0: '0x00000000000000000000000000000000000000a9'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      41:
+        0: '0x00000000000000000000000000000000000000aa'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      42:
+        0: '0x00000000000000000000000000000000000000ab'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      43:
+        0: '0x00000000000000000000000000000000000000ac'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      44:
+        0: '0x00000000000000000000000000000000000000ad'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      45:
+        0: '0x00000000000000000000000000000000000000ae'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      46:
+        0: '0x00000000000000000000000000000000000000af'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      47:
+        0: '0x00000000000000000000000000000000000000b0'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      48:
+        0: '0x00000000000000000000000000000000000000b1'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      49:
+        0: '0x00000000000000000000000000000000000000b2'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      50:
+        0: '0x00000000000000000000000000000000000000b3'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      51:
+        0: '0x00000000000000000000000000000000000000b4'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      52:
+        0: '0x00000000000000000000000000000000000000b5'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      53:
+        0: '0x00000000000000000000000000000000000000b6'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      54:
+        0: '0x00000000000000000000000000000000000000b7'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      55:
+        0: '0x00000000000000000000000000000000000000b8'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      56:
+        0: '0x00000000000000000000000000000000000000b9'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      57:
+        0: '0x00000000000000000000000000000000000000ba'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      58:
+        0: '0x00000000000000000000000000000000000000bb'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      59:
+        0: '0x00000000000000000000000000000000000000bc'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      60:
+        0: '0x00000000000000000000000000000000000000bd'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      61:
+        0: '0x00000000000000000000000000000000000000be'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      62:
+        0: '0x00000000000000000000000000000000000000bf'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      63:
+        0: '0x00000000000000000000000000000000000000c0'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      64:
+        0: '0x00000000000000000000000000000000000000c1'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      65:
+        0: '0x00000000000000000000000000000000000000c2'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      66:
+        0: '0x00000000000000000000000000000000000000c3'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      67:
+        0: '0x00000000000000000000000000000000000000c4'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      68:
+        0: '0x00000000000000000000000000000000000000c5'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      69:
+        0: '0x00000000000000000000000000000000000000c6'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      70:
+        0: '0x00000000000000000000000000000000000000c7'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      71:
+        0: '0x00000000000000000000000000000000000000c8'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      72:
+        0: '0x00000000000000000000000000000000000000c9'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      73:
+        0: '0x00000000000000000000000000000000000000ca'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      74:
+        0: '0x00000000000000000000000000000000000000cb'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      75:
+        0: '0x00000000000000000000000000000000000000cc'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      76:
+        0: '0x00000000000000000000000000000000000000cd'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      77:
+        0: '0x00000000000000000000000000000000000000ce'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      78:
+        0: '0x00000000000000000000000000000000000000cf'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      79:
+        0: '0x00000000000000000000000000000000000000d0'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      80:
+        0: '0x00000000000000000000000000000000000000d1'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      81:
+        0: '0x00000000000000000000000000000000000000d2'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      82:
+        0: '0x00000000000000000000000000000000000000d3'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      83:
+        0: '0x00000000000000000000000000000000000000d4'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      84:
+        0: '0x00000000000000000000000000000000000000d5'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      85:
+        0: '0x00000000000000000000000000000000000000d6'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      86:
+        0: '0x00000000000000000000000000000000000000d7'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      87:
+        0: '0x00000000000000000000000000000000000000d8'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      88:
+        0: '0x00000000000000000000000000000000000000d9'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      89:
+        0: '0x00000000000000000000000000000000000000da'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      90:
+        0: '0x00000000000000000000000000000000000000db'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      91:
+        0: '0x00000000000000000000000000000000000000dc'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      92:
+        0: '0x00000000000000000000000000000000000000dd'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      93:
+        0: '0x00000000000000000000000000000000000000de'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      94:
+        0: '0x00000000000000000000000000000000000000df'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      95:
+        0: '0x00000000000000000000000000000000000000e0'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      96:
+        0: '0x00000000000000000000000000000000000000e1'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      97:
+        0: '0x00000000000000000000000000000000000000e2'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      98:
+        0: '0x00000000000000000000000000000000000000e3'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      99:
+        0: '0x00000000000000000000000000000000000000e4'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      100:
+        0: '0x00000000000000000000000000000000000000e5'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      101:
+        0: '0x00000000000000000000000000000000000000e6'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      102:
+        0: '0x00000000000000000000000000000000000000e7'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      103:
+        0: '0x00000000000000000000000000000000000000e8'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      104:
+        0: '0x00000000000000000000000000000000000000e9'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      105:
+        0: '0x00000000000000000000000000000000000000ea'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      106:
+        0: '0x00000000000000000000000000000000000000eb'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      107:
+        0: '0x00000000000000000000000000000000000000ec'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      108:
+        0: '0x00000000000000000000000000000000000000ed'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      109:
+        0: '0x00000000000000000000000000000000000000ee'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      110:
+        0: '0x00000000000000000000000000000000000000ef'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      111:
+        0: '0x00000000000000000000000000000000000000f0'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      112:
+        0: '0x00000000000000000000000000000000000000f1'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      113:
+        0: '0x00000000000000000000000000000000000000f2'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      114:
+        0: '0x00000000000000000000000000000000000000f3'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      115:
+        0: '0x00000000000000000000000000000000000000f4'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      116:
+        0: '0x00000000000000000000000000000000000000f5'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      117:
+        0: '0x00000000000000000000000000000000000000f6'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      118:
+        0: '0x00000000000000000000000000000000000000f7'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      119:
+        0: '0x00000000000000000000000000000000000000f8'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      120:
+        0: '0x00000000000000000000000000000000000000f9'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      121:
+        0: '0x00000000000000000000000000000000000000fa'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      122:
+        0: '0x00000000000000000000000000000000000000fb'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      123:
+        0: '0x00000000000000000000000000000000000000fc'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      124:
+        0: '0x00000000000000000000000000000000000000fd'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      125:
+        0: '0x00000000000000000000000000000000000000fe'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      126:
+        0: '0x00000000000000000000000000000000000000ff'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      127:
+        0: '0x0000000000000000000000000000000000000100'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      128:
+        0: '0x0000000000000000000000000000000000000081'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      129:
+        0: '0x0000000000000000000000000000000000000082'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      130:
+        0: '0x0000000000000000000000000000000000000083'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      131:
+        0: '0x0000000000000000000000000000000000000084'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      132:
+        0: '0x0000000000000000000000000000000000000085'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      133:
+        0: '0x0000000000000000000000000000000000000086'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      134:
+        0: '0x0000000000000000000000000000000000000087'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      135:
+        0: '0x0000000000000000000000000000000000000088'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      136:
+        0: '0x0000000000000000000000000000000000000089'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      137:
+        0: '0x000000000000000000000000000000000000008a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      138:
+        0: '0x000000000000000000000000000000000000008b'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      139:
+        0: '0x000000000000000000000000000000000000008c'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      140:
+        0: '0x000000000000000000000000000000000000008d'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      141:
+        0: '0x000000000000000000000000000000000000008e'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      142:
+        0: '0x000000000000000000000000000000000000008f'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      143:
+        0: '0x0000000000000000000000000000000000000090'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      144:
+        0: '0x0000000000000000000000000000000000000091'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      145:
+        0: '0x0000000000000000000000000000000000000092'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      146:
+        0: '0x0000000000000000000000000000000000000093'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      147:
+        0: '0x0000000000000000000000000000000000000094'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      148:
+        0: '0x0000000000000000000000000000000000000095'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      149:
+        0: '0x0000000000000000000000000000000000000096'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      150:
+        0: '0x0000000000000000000000000000000000000097'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      151:
+        0: '0x0000000000000000000000000000000000000098'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      152:
+        0: '0x0000000000000000000000000000000000000099'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      153:
+        0: '0x000000000000000000000000000000000000009a'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      154:
+        0: '0x000000000000000000000000000000000000009b'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      155:
+        0: '0x000000000000000000000000000000000000009c'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      156:
+        0: '0x000000000000000000000000000000000000009d'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+      157:
+        0: '0x000000000000000000000000000000000000009e'
+        1: 800
+        2: 'DRR'
+        3: 'DRR_REMAINDER'
+    earned:
+      0:
+        producer: '0x0000000000000000000000000000000000000081'
+        bytes: 2048
+      1:
+        producer: '0x0000000000000000000000000000000000000082'
+        bytes: 2048
+      2:
+        producer: '0x0000000000000000000000000000000000000083'
+        bytes: 2048
+      3:
+        producer: '0x0000000000000000000000000000000000000084'
+        bytes: 2048
+      4:
+        producer: '0x0000000000000000000000000000000000000085'
+        bytes: 2048
+      5:
+        producer: '0x0000000000000000000000000000000000000086'
+        bytes: 2048
+      6:
+        producer: '0x0000000000000000000000000000000000000087'
+        bytes: 2048
+      7:
+        producer: '0x0000000000000000000000000000000000000088'
+        bytes: 2048
+      8:
+        producer: '0x0000000000000000000000000000000000000089'
+        bytes: 2048
+      9:
+        producer: '0x000000000000000000000000000000000000008a'
+        bytes: 2048
+      10:
+        producer: '0x000000000000000000000000000000000000008b'
+        bytes: 2048
+      11:
+        producer: '0x000000000000000000000000000000000000008c'
+        bytes: 2048
+      12:
+        producer: '0x000000000000000000000000000000000000008d'
+        bytes: 2048
+      13:
+        producer: '0x000000000000000000000000000000000000008e'
+        bytes: 2048
+      14:
+        producer: '0x000000000000000000000000000000000000008f'
+        bytes: 2048
+      15:
+        producer: '0x0000000000000000000000000000000000000090'
+        bytes: 2048
+      16:
+        producer: '0x0000000000000000000000000000000000000091'
+        bytes: 2048
+      17:
+        producer: '0x0000000000000000000000000000000000000092'
+        bytes: 2048
+      18:
+        producer: '0x0000000000000000000000000000000000000093'
+        bytes: 2048
+      19:
+        producer: '0x0000000000000000000000000000000000000094'
+        bytes: 2048
+      20:
+        producer: '0x0000000000000000000000000000000000000095'
+        bytes: 2048
+      21:
+        producer: '0x0000000000000000000000000000000000000096'
+        bytes: 2048
+      22:
+        producer: '0x0000000000000000000000000000000000000097'
+        bytes: 2048
+      23:
+        producer: '0x0000000000000000000000000000000000000098'
+        bytes: 2048
+      24:
+        producer: '0x0000000000000000000000000000000000000099'
+        bytes: 2048
+      25:
+        producer: '0x000000000000000000000000000000000000009a'
+        bytes: 2048
+      26:
+        producer: '0x000000000000000000000000000000000000009b'
+        bytes: 2048
+      27:
+        producer: '0x000000000000000000000000000000000000009c'
+        bytes: 2048
+      28:
+        producer: '0x000000000000000000000000000000000000009d'
+        bytes: 2048
+      29:
+        producer: '0x000000000000000000000000000000000000009e'
+        bytes: 2048
+      30:
+        producer: '0x000000000000000000000000000000000000009f'
+        bytes: 1024
+      31:
+        producer: '0x00000000000000000000000000000000000000a0'
+        bytes: 1024
+      32:
+        producer: '0x00000000000000000000000000000000000000a1'
+        bytes: 1024
+      33:
+        producer: '0x00000000000000000000000000000000000000a2'
+        bytes: 1024
+      34:
+        producer: '0x00000000000000000000000000000000000000a3'
+        bytes: 1024
+      35:
+        producer: '0x00000000000000000000000000000000000000a4'
+        bytes: 1024
+      36:
+        producer: '0x00000000000000000000000000000000000000a5'
+        bytes: 1024
+      37:
+        producer: '0x00000000000000000000000000000000000000a6'
+        bytes: 1024
+      38:
+        producer: '0x00000000000000000000000000000000000000a7'
+        bytes: 1024
+      39:
+        producer: '0x00000000000000000000000000000000000000a8'
+        bytes: 1024
+      40:
+        producer: '0x00000000000000000000000000000000000000a9'
+        bytes: 1024
+      41:
+        producer: '0x00000000000000000000000000000000000000aa'
+        bytes: 1024
+      42:
+        producer: '0x00000000000000000000000000000000000000ab'
+        bytes: 1024
+      43:
+        producer: '0x00000000000000000000000000000000000000ac'
+        bytes: 1024
+      44:
+        producer: '0x00000000000000000000000000000000000000ad'
+        bytes: 1024
+      45:
+        producer: '0x00000000000000000000000000000000000000ae'
+        bytes: 1024
+      46:
+        producer: '0x00000000000000000000000000000000000000af'
+        bytes: 1024
+      47:
+        producer: '0x00000000000000000000000000000000000000b0'
+        bytes: 1024
+      48:
+        producer: '0x00000000000000000000000000000000000000b1'
+        bytes: 1024
+      49:
+        producer: '0x00000000000000000000000000000000000000b2'
+        bytes: 1024
+      50:
+        producer: '0x00000000000000000000000000000000000000b3'
+        bytes: 1024
+      51:
+        producer: '0x00000000000000000000000000000000000000b4'
+        bytes: 1024
+      52:
+        producer: '0x00000000000000000000000000000000000000b5'
+        bytes: 1024
+      53:
+        producer: '0x00000000000000000000000000000000000000b6'
+        bytes: 1024
+      54:
+        producer: '0x00000000000000000000000000000000000000b7'
+        bytes: 1024
+      55:
+        producer: '0x00000000000000000000000000000000000000b8'
+        bytes: 1024
+      56:
+        producer: '0x00000000000000000000000000000000000000b9'
+        bytes: 1024
+      57:
+        producer: '0x00000000000000000000000000000000000000ba'
+        bytes: 1024
+      58:
+        producer: '0x00000000000000000000000000000000000000bb'
+        bytes: 1024
+      59:
+        producer: '0x00000000000000000000000000000000000000bc'
+        bytes: 1024
+      60:
+        producer: '0x00000000000000000000000000000000000000bd'
+        bytes: 1024
+      61:
+        producer: '0x00000000000000000000000000000000000000be'
+        bytes: 1024
+      62:
+        producer: '0x00000000000000000000000000000000000000bf'
+        bytes: 1024
+      63:
+        producer: '0x00000000000000000000000000000000000000c0'
+        bytes: 1024
+      64:
+        producer: '0x00000000000000000000000000000000000000c1'
+        bytes: 1024
+      65:
+        producer: '0x00000000000000000000000000000000000000c2'
+        bytes: 1024
+      66:
+        producer: '0x00000000000000000000000000000000000000c3'
+        bytes: 1024
+      67:
+        producer: '0x00000000000000000000000000000000000000c4'
+        bytes: 1024
+      68:
+        producer: '0x00000000000000000000000000000000000000c5'
+        bytes: 1024
+      69:
+        producer: '0x00000000000000000000000000000000000000c6'
+        bytes: 1024
+      70:
+        producer: '0x00000000000000000000000000000000000000c7'
+        bytes: 1024
+      71:
+        producer: '0x00000000000000000000000000000000000000c8'
+        bytes: 1024
+      72:
+        producer: '0x00000000000000000000000000000000000000c9'
+        bytes: 1024
+      73:
+        producer: '0x00000000000000000000000000000000000000ca'
+        bytes: 1024
+      74:
+        producer: '0x00000000000000000000000000000000000000cb'
+        bytes: 1024
+      75:
+        producer: '0x00000000000000000000000000000000000000cc'
+        bytes: 1024
+      76:
+        producer: '0x00000000000000000000000000000000000000cd'
+        bytes: 1024
+      77:
+        producer: '0x00000000000000000000000000000000000000ce'
+        bytes: 1024
+      78:
+        producer: '0x00000000000000000000000000000000000000cf'
+        bytes: 1024
+      79:
+        producer: '0x00000000000000000000000000000000000000d0'
+        bytes: 1024
+      80:
+        producer: '0x00000000000000000000000000000000000000d1'
+        bytes: 1024
+      81:
+        producer: '0x00000000000000000000000000000000000000d2'
+        bytes: 1024
+      82:
+        producer: '0x00000000000000000000000000000000000000d3'
+        bytes: 1024
+      83:
+        producer: '0x00000000000000000000000000000000000000d4'
+        bytes: 1024
+      84:
+        producer: '0x00000000000000000000000000000000000000d5'
+        bytes: 1024
+      85:
+        producer: '0x00000000000000000000000000000000000000d6'
+        bytes: 1024
+      86:
+        producer: '0x00000000000000000000000000000000000000d7'
+        bytes: 1024
+      87:
+        producer: '0x00000000000000000000000000000000000000d8'
+        bytes: 1024
+      88:
+        producer: '0x00000000000000000000000000000000000000d9'
+        bytes: 1024
+      89:
+        producer: '0x00000000000000000000000000000000000000da'
+        bytes: 1024
+      90:
+        producer: '0x00000000000000000000000000000000000000db'
+        bytes: 1024
+      91:
+        producer: '0x00000000000000000000000000000000000000dc'
+        bytes: 1024
+      92:
+        producer: '0x00000000000000000000000000000000000000dd'
+        bytes: 1024
+      93:
+        producer: '0x00000000000000000000000000000000000000de'
+        bytes: 1024
+      94:
+        producer: '0x00000000000000000000000000000000000000df'
+        bytes: 1024
+      95:
+        producer: '0x00000000000000000000000000000000000000e0'
+        bytes: 1024
+      96:
+        producer: '0x00000000000000000000000000000000000000e1'
+        bytes: 1024
+      97:
+        producer: '0x00000000000000000000000000000000000000e2'
+        bytes: 1024
+      98:
+        producer: '0x00000000000000000000000000000000000000e3'
+        bytes: 1024
+      99:
+        producer: '0x00000000000000000000000000000000000000e4'
+        bytes: 1024
+      100:
+        producer: '0x00000000000000000000000000000000000000e5'
+        bytes: 1024
+      101:
+        producer: '0x00000000000000000000000000000000000000e6'
+        bytes: 1024
+      102:
+        producer: '0x00000000000000000000000000000000000000e7'
+        bytes: 1024
+      103:
+        producer: '0x00000000000000000000000000000000000000e8'
+        bytes: 1024
+      104:
+        producer: '0x00000000000000000000000000000000000000e9'
+        bytes: 1024
+      105:
+        producer: '0x00000000000000000000000000000000000000ea'
+        bytes: 1024
+      106:
+        producer: '0x00000000000000000000000000000000000000eb'
+        bytes: 1024
+      107:
+        producer: '0x00000000000000000000000000000000000000ec'
+        bytes: 1024
+      108:
+        producer: '0x00000000000000000000000000000000000000ed'
+        bytes: 1024
+      109:
+        producer: '0x00000000000000000000000000000000000000ee'
+        bytes: 1024
+      110:
+        producer: '0x00000000000000000000000000000000000000ef'
+        bytes: 1024
+      111:
+        producer: '0x00000000000000000000000000000000000000f0'
+        bytes: 1024
+      112:
+        producer: '0x00000000000000000000000000000000000000f1'
+        bytes: 1024
+      113:
+        producer: '0x00000000000000000000000000000000000000f2'
+        bytes: 1024
+      114:
+        producer: '0x00000000000000000000000000000000000000f3'
+        bytes: 1024
+      115:
+        producer: '0x00000000000000000000000000000000000000f4'
+        bytes: 1024
+      116:
+        producer: '0x00000000000000000000000000000000000000f5'
+        bytes: 1024
+      117:
+        producer: '0x00000000000000000000000000000000000000f6'
+        bytes: 1024
+      118:
+        producer: '0x00000000000000000000000000000000000000f7'
+        bytes: 1024
+      119:
+        producer: '0x00000000000000000000000000000000000000f8'
+        bytes: 1024
+      120:
+        producer: '0x00000000000000000000000000000000000000f9'
+        bytes: 1024
+      121:
+        producer: '0x00000000000000000000000000000000000000fa'
+        bytes: 1024
+      122:
+        producer: '0x00000000000000000000000000000000000000fb'
+        bytes: 1024
+      123:
+        producer: '0x00000000000000000000000000000000000000fc'
+        bytes: 1024
+      124:
+        producer: '0x00000000000000000000000000000000000000fd'
+        bytes: 1024
+      125:
+        producer: '0x00000000000000000000000000000000000000fe'
+        bytes: 1024
+      126:
+        producer: '0x00000000000000000000000000000000000000ff'
+        bytes: 1024
+      127:
+        producer: '0x0000000000000000000000000000000000000100'
+        bytes: 1024
+    cursor: '0x000000000000000000000000000000000000009e'
+    round: 1n
+    accounts:
+      0:
+        producer: '0x0000000000000000000000000000000000000081'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      1:
+        producer: '0x0000000000000000000000000000000000000082'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      2:
+        producer: '0x0000000000000000000000000000000000000083'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      3:
+        producer: '0x0000000000000000000000000000000000000084'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      4:
+        producer: '0x0000000000000000000000000000000000000085'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      5:
+        producer: '0x0000000000000000000000000000000000000086'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      6:
+        producer: '0x0000000000000000000000000000000000000087'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      7:
+        producer: '0x0000000000000000000000000000000000000088'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      8:
+        producer: '0x0000000000000000000000000000000000000089'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      9:
+        producer: '0x000000000000000000000000000000000000008a'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      10:
+        producer: '0x000000000000000000000000000000000000008b'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      11:
+        producer: '0x000000000000000000000000000000000000008c'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      12:
+        producer: '0x000000000000000000000000000000000000008d'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      13:
+        producer: '0x000000000000000000000000000000000000008e'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      14:
+        producer: '0x000000000000000000000000000000000000008f'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      15:
+        producer: '0x0000000000000000000000000000000000000090'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      16:
+        producer: '0x0000000000000000000000000000000000000091'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      17:
+        producer: '0x0000000000000000000000000000000000000092'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      18:
+        producer: '0x0000000000000000000000000000000000000093'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      19:
+        producer: '0x0000000000000000000000000000000000000094'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      20:
+        producer: '0x0000000000000000000000000000000000000095'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      21:
+        producer: '0x0000000000000000000000000000000000000096'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      22:
+        producer: '0x0000000000000000000000000000000000000097'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      23:
+        producer: '0x0000000000000000000000000000000000000098'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      24:
+        producer: '0x0000000000000000000000000000000000000099'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      25:
+        producer: '0x000000000000000000000000000000000000009a'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      26:
+        producer: '0x000000000000000000000000000000000000009b'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      27:
+        producer: '0x000000000000000000000000000000000000009c'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      28:
+        producer: '0x000000000000000000000000000000000000009d'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      29:
+        producer: '0x000000000000000000000000000000000000009e'
+        weight: 1
+        deficit: 448
+        lastCreditedRound: 1n
+      30:
+        producer: '0x000000000000000000000000000000000000009f'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      31:
+        producer: '0x00000000000000000000000000000000000000a0'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      32:
+        producer: '0x00000000000000000000000000000000000000a1'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      33:
+        producer: '0x00000000000000000000000000000000000000a2'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      34:
+        producer: '0x00000000000000000000000000000000000000a3'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      35:
+        producer: '0x00000000000000000000000000000000000000a4'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      36:
+        producer: '0x00000000000000000000000000000000000000a5'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      37:
+        producer: '0x00000000000000000000000000000000000000a6'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      38:
+        producer: '0x00000000000000000000000000000000000000a7'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      39:
+        producer: '0x00000000000000000000000000000000000000a8'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      40:
+        producer: '0x00000000000000000000000000000000000000a9'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      41:
+        producer: '0x00000000000000000000000000000000000000aa'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      42:
+        producer: '0x00000000000000000000000000000000000000ab'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      43:
+        producer: '0x00000000000000000000000000000000000000ac'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      44:
+        producer: '0x00000000000000000000000000000000000000ad'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      45:
+        producer: '0x00000000000000000000000000000000000000ae'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      46:
+        producer: '0x00000000000000000000000000000000000000af'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      47:
+        producer: '0x00000000000000000000000000000000000000b0'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      48:
+        producer: '0x00000000000000000000000000000000000000b1'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      49:
+        producer: '0x00000000000000000000000000000000000000b2'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      50:
+        producer: '0x00000000000000000000000000000000000000b3'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      51:
+        producer: '0x00000000000000000000000000000000000000b4'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      52:
+        producer: '0x00000000000000000000000000000000000000b5'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      53:
+        producer: '0x00000000000000000000000000000000000000b6'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      54:
+        producer: '0x00000000000000000000000000000000000000b7'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      55:
+        producer: '0x00000000000000000000000000000000000000b8'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      56:
+        producer: '0x00000000000000000000000000000000000000b9'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      57:
+        producer: '0x00000000000000000000000000000000000000ba'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      58:
+        producer: '0x00000000000000000000000000000000000000bb'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      59:
+        producer: '0x00000000000000000000000000000000000000bc'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      60:
+        producer: '0x00000000000000000000000000000000000000bd'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      61:
+        producer: '0x00000000000000000000000000000000000000be'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      62:
+        producer: '0x00000000000000000000000000000000000000bf'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      63:
+        producer: '0x00000000000000000000000000000000000000c0'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      64:
+        producer: '0x00000000000000000000000000000000000000c1'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      65:
+        producer: '0x00000000000000000000000000000000000000c2'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      66:
+        producer: '0x00000000000000000000000000000000000000c3'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      67:
+        producer: '0x00000000000000000000000000000000000000c4'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      68:
+        producer: '0x00000000000000000000000000000000000000c5'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      69:
+        producer: '0x00000000000000000000000000000000000000c6'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      70:
+        producer: '0x00000000000000000000000000000000000000c7'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      71:
+        producer: '0x00000000000000000000000000000000000000c8'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      72:
+        producer: '0x00000000000000000000000000000000000000c9'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      73:
+        producer: '0x00000000000000000000000000000000000000ca'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      74:
+        producer: '0x00000000000000000000000000000000000000cb'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      75:
+        producer: '0x00000000000000000000000000000000000000cc'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      76:
+        producer: '0x00000000000000000000000000000000000000cd'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      77:
+        producer: '0x00000000000000000000000000000000000000ce'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      78:
+        producer: '0x00000000000000000000000000000000000000cf'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      79:
+        producer: '0x00000000000000000000000000000000000000d0'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      80:
+        producer: '0x00000000000000000000000000000000000000d1'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      81:
+        producer: '0x00000000000000000000000000000000000000d2'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      82:
+        producer: '0x00000000000000000000000000000000000000d3'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      83:
+        producer: '0x00000000000000000000000000000000000000d4'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      84:
+        producer: '0x00000000000000000000000000000000000000d5'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      85:
+        producer: '0x00000000000000000000000000000000000000d6'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      86:
+        producer: '0x00000000000000000000000000000000000000d7'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      87:
+        producer: '0x00000000000000000000000000000000000000d8'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      88:
+        producer: '0x00000000000000000000000000000000000000d9'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      89:
+        producer: '0x00000000000000000000000000000000000000da'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      90:
+        producer: '0x00000000000000000000000000000000000000db'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      91:
+        producer: '0x00000000000000000000000000000000000000dc'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      92:
+        producer: '0x00000000000000000000000000000000000000dd'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      93:
+        producer: '0x00000000000000000000000000000000000000de'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      94:
+        producer: '0x00000000000000000000000000000000000000df'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      95:
+        producer: '0x00000000000000000000000000000000000000e0'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      96:
+        producer: '0x00000000000000000000000000000000000000e1'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      97:
+        producer: '0x00000000000000000000000000000000000000e2'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      98:
+        producer: '0x00000000000000000000000000000000000000e3'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      99:
+        producer: '0x00000000000000000000000000000000000000e4'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      100:
+        producer: '0x00000000000000000000000000000000000000e5'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      101:
+        producer: '0x00000000000000000000000000000000000000e6'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      102:
+        producer: '0x00000000000000000000000000000000000000e7'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      103:
+        producer: '0x00000000000000000000000000000000000000e8'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      104:
+        producer: '0x00000000000000000000000000000000000000e9'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      105:
+        producer: '0x00000000000000000000000000000000000000ea'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      106:
+        producer: '0x00000000000000000000000000000000000000eb'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      107:
+        producer: '0x00000000000000000000000000000000000000ec'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      108:
+        producer: '0x00000000000000000000000000000000000000ed'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      109:
+        producer: '0x00000000000000000000000000000000000000ee'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      110:
+        producer: '0x00000000000000000000000000000000000000ef'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      111:
+        producer: '0x00000000000000000000000000000000000000f0'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      112:
+        producer: '0x00000000000000000000000000000000000000f1'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      113:
+        producer: '0x00000000000000000000000000000000000000f2'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      114:
+        producer: '0x00000000000000000000000000000000000000f3'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      115:
+        producer: '0x00000000000000000000000000000000000000f4'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      116:
+        producer: '0x00000000000000000000000000000000000000f5'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      117:
+        producer: '0x00000000000000000000000000000000000000f6'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      118:
+        producer: '0x00000000000000000000000000000000000000f7'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      119:
+        producer: '0x00000000000000000000000000000000000000f8'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      120:
+        producer: '0x00000000000000000000000000000000000000f9'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      121:
+        producer: '0x00000000000000000000000000000000000000fa'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      122:
+        producer: '0x00000000000000000000000000000000000000fb'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      123:
+        producer: '0x00000000000000000000000000000000000000fc'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      124:
+        producer: '0x00000000000000000000000000000000000000fd'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      125:
+        producer: '0x00000000000000000000000000000000000000fe'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      126:
+        producer: '0x00000000000000000000000000000000000000ff'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+      127:
+        producer: '0x0000000000000000000000000000000000000100'
+        weight: 1
+        deficit: 224
+        lastCreditedRound: 0n
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:230:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2809.252283

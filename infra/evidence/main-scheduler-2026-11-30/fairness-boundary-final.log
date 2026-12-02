@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: 512 singleton streams cannot change producer service, credits or deprive a third producer
+ok 1 - 512 singleton streams cannot change producer service, credits or deprive a third producer
+  ---
+  duration_ms: 528.719113
+  type: 'test'
+  ...
+# {"weights":{},"baselineScans":485,"splitScans":555,"splitHeads":160,"splitCandidates":163}
+# {"weights":{"0x0000000000000000000000000000000000000001":7,"0x0000000000000000000000000000000000000002":2},"baselineScans":485,"splitScans":1001,"splitHeads":160,"splitCandidates":160}
+# Subtest: deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+ok 2 - deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+  ---
+  duration_ms: 1294.495764
+  type: 'test'
+  ...
+# {"baselineScans":485,"splitScans":714,"queuedPerProducer":5000}
+# Subtest: bounded discovery rotates past 128 producers without stream-dependent starvation
+ok 3 - bounded discovery rotates past 128 producers without stream-dependent starvation
+  ---
+  duration_ms: 2934.0304
+  type: 'test'
+  ...
+# Subtest: 4096 singleton streams cannot turn producer discovery into an unbounded scan
+ok 4 - 4096 singleton streams cannot turn producer discovery into an unbounded scan
+  ---
+  duration_ms: 610.30935
+  type: 'test'
+  ...
+# {"rowsRead":555,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":104},"queue_items":{"heapSequential":0,"indexEntries":208},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":242}},"probeMs":0.5288969999992332,"startedAt":5593.024662,"committedAt":5617.202344}
+# Subtest: 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+ok 5 - 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+  ---
+  duration_ms: 2344.344864
+  type: 'test'
+  ...
+# {"scenario":{"delayed":true},"rowsRead":481,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":9}},"probeMs":1.2125749999995605,"startedAt":6280.764959,"committedAt":6330.314119,"explainedScans":480}
+# {"scenario":{"delayed":true,"urgentDelayed":true},"rowsRead":481,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":9}},"probeMs":0.5483659999999873,"startedAt":7151.116339,"committedAt":7167.894517,"explainedScans":480}
+# {"scenario":{"delayed":"all"},"rowsRead":1,"byTable":{"scheduler_state":{"heapSequential":0,"indexEntries":1}},"probeMs":0.8207960000008825,"startedAt":7957.120837,"committedAt":7960.997261,"explainedScans":1}
+# Subtest: concurrent empty progress has one CAS winner and survives a new worker process
+ok 6 - concurrent empty progress has one CAS winner and survives a new worker process
+  ---
+  duration_ms: 295.766863
+  type: 'test'
+  ...
+# Subtest: weighted service across a producer-page boundary matches the full snapshot with carried credits
+not ok 7 - weighted service across a producer-page boundary matches the full snapshot with carried credits
+  ---
+  duration_ms: 2594.412894
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:196:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert(selected > 0 && boundedProgress > 0)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:248:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: optional discovery metrics match actual transaction reads and cannot change a decision
+ok 8 - optional discovery metrics match actual transaction reads and cannot change a decision
+  ---
+  duration_ms: 137.293642
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11026.404099

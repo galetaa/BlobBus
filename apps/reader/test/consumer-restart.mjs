@@ -162,7 +162,9 @@ test(
       return payload
     })
     const origin = await api.listen({ host: '127.0.0.1', port: 0 })
-    const dir = process.env.PGHOST
+    // A TCP PGHOST is an address, not the temporary filesystem directory.
+    t.after(async () => { release.resolve(); await api.close() })
+    const dir = process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST
     const file = join(dir, 'consumer-api.key')
     await writeFile(file, formatApiKey(key, secret), { mode: 0o600 })
     const path = join(dir, 'consumer.sqlite')

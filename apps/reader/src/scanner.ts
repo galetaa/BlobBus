@@ -275,6 +275,59 @@ export class HeaderScanner {
       return { through: String(end), publications: pubs.length }
     })
   }
+  /** Re-read an already indexed finalized window without moving any scan/ACK cursor. */
+  async rescanRange(from: bigint, through: bigint, guard: (client: PoolClient) => Promise<void> = async () => {}) {
+    if (from < 0n || through < from || through - from >= 256n) throw new Error('INVALID_RANGE')
+    const { rows: [state] } = await this.db.query(`SELECT s.*,c.deployment_start_block FROM reader.scan_cursors s
+      JOIN reader.contexts c ON c.id=s.context_id WHERE s.context_id=$1`, [this.ctx])
+    if (!state || state.manifest_digest.toString('hex') !== this.manifest.digest || state.chain_id !== this.chain)
+      throw new Error('CONTEXT_MISMATCH')
+    if (state.halted_reason !== null) throw new Error('READER_HALTED')
+    if (state.finalized_number === null || from < BigInt(state.deployment_start_block) || through > BigInt(state.finalized_number))
+      throw new Error('RECOVERY_RANGE_NOT_FINALIZED')
+    if (quantity.parse(await this.rpc('eth_chainId', [])) !== BigInt(this.chain)) throw new Error('DOMAIN_MISMATCH')
+    const anchored = await this.block(BigInt(state.finalized_number))
+    if (!anchored || anchored.hash !== dbHex(state.finalized_hash)) {
+      await this.halt(state.revision)
+      throw new Error('FINALIZED_HISTORY_CONFLICT')
+    }
+    let end = through, logs: RegistryLog[]
+    for (;;) {
+      try {
+        logs = [...await this.logs(from, end, [batchTopics, this.manifest.appId]),
+          ...await this.logs(from, end, [checkpointTopic, null, this.manifest.appId])]
+        if (logs.length > 8192) throw new Error('LOG_RANGE_LIMIT')
+        break
+      } catch (error) { if (from === end) throw error; end = from + (end - from) / 2n }
+    }
+    const headers: z.output<typeof header>[] = []
+    for (let number = from; number <= end; number++) {
+      const value = await this.block(number)
+      if (!value || (headers.length && value.parentHash !== headers.at(-1)!.hash)) throw new Error('HEAD_CHANGED')
+      const saved = await this.db.query(`SELECT 1 FROM reader.chain_blocks WHERE chain_id=$1 AND number=$2 AND block_hash=$3
+        AND parent_hash=$4 AND canonical AND finalized`, [this.chain, String(value.number), dbBytes(value.hash), dbBytes(value.parentHash)])
+      if (!saved.rowCount) { await this.halt(state.revision); throw new Error('FINALIZED_HISTORY_CONFLICT') }
+      headers.push(value)
+    }
+    const publications: Awaited<ReturnType<typeof publication>>[] = []
+    for (const log of logs) {
+      if (log.blockNumber < from || log.blockNumber > end || log.blockHash !== headers[Number(log.blockNumber-from)]?.hash)
+        throw new Error('LOG_RANGE_MISMATCH')
+      publications.push(await publication(log, this.manifest, this.rpc))
+    }
+    if ((await this.block(end))?.hash !== headers.at(-1)!.hash) throw new Error('HEAD_CHANGED')
+    return inTransaction(this.db, async client => {
+      await this.lock(client, state.revision)
+      await guard(client)
+      for (const value of headers) {
+        const stored = await client.query(`SELECT 1 FROM reader.chain_blocks WHERE chain_id=$1 AND number=$2 AND block_hash=$3
+          AND parent_hash=$4 AND canonical AND finalized`, [this.chain, String(value.number), dbBytes(value.hash), dbBytes(value.parentHash)])
+        if (!stored.rowCount) throw new Error('FINALIZED_HISTORY_CONFLICT')
+      }
+      for (const value of publications) await persistPublication(client, this.ctx, this.chain, value)
+      return { through: String(end), publications: publications.length }
+    })
+  }
   async block(number: bigint | 'latest' | 'finalized') {
     const r =
       number === 'finalized'

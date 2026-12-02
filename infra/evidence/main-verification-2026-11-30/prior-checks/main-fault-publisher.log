@@ -1,0 +1,115 @@
+TAP version 13
+# Subtest: Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+ok 1 - Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+  ---
+  duration_ms: 362.008435
+  type: 'test'
+  ...
+# Subtest: Authentic invalid version commits conflict evidence and blocks only its lane
+ok 2 - Authentic invalid version commits conflict evidence and blocks only its lane
+  ---
+  duration_ms: 101.498012
+  type: 'test'
+  ...
+# Subtest: Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+ok 3 - Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+  ---
+  duration_ms: 62.632845
+  type: 'test'
+  ...
+# Subtest: Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+ok 4 - Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+  ---
+  duration_ms: 101.939691
+  type: 'test'
+  ...
+# Subtest: T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+ok 5 - T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+  ---
+  duration_ms: 182.489153
+  type: 'test'
+  ...
+# {"time":"2026-11-30T03:21:09.371Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"78178e3e-ef49-48d0-85b1-7d1b62e2735d","trace_id":"4bc62b48f2a99921215306d1732e506a","span_id":"0f9faa13c92908ed","status_code":200,"duration_seconds":0.009829696999999953}
+# {"time":"2026-11-30T03:21:09.371Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"78178e3e-ef49-48d0-85b1-7d1b62e2735d","trace_id":"4bc62b48f2a99921215306d1732e506a","span_id":"0f9faa13c92908ed","operation":"http.server","status_code":200,"duration_seconds":0.01025,"state":"SUCCEEDED"}
+# {"time":"2026-11-30T03:21:09.376Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"357ff42a-fca1-4d2b-b9d1-34e3521d8c16","trace_id":"4f362b2a94b6c21c44124fc39f1168f0","span_id":"8be455ea8d4632b5","status_code":200,"duration_seconds":0.002714977000000033}
+# {"time":"2026-11-30T03:21:09.376Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"357ff42a-fca1-4d2b-b9d1-34e3521d8c16","trace_id":"4f362b2a94b6c21c44124fc39f1168f0","span_id":"8be455ea8d4632b5","operation":"http.server","status_code":200,"duration_seconds":0.0027554979999999886,"state":"SUCCEEDED"}
+# {"time":"2026-11-30T03:21:09.407Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","trace_id":"c804defcdbf3b919998045dac9f9123b","event_id":"0xce9f9fe5ed2f4d0aa5c9d0cd141ce322a7cea6e59b47a76e78959e3e57c27658","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"82fd275fa08497da","parent_span_id":"bfa9c2d1aed49309","operation":"admission","duration_seconds":0.026476717000000007,"state":"SUCCEEDED"}
+# {"time":"2026-11-30T03:21:09.407Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"5e9d164d-0ce4-4fab-84cb-4532206ade10","trace_id":"c804defcdbf3b919998045dac9f9123b","span_id":"bfa9c2d1aed49309","status_code":200,"duration_seconds":0.029299266999999986}
+# {"time":"2026-11-30T03:21:09.407Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"5e9d164d-0ce4-4fab-84cb-4532206ade10","trace_id":"c804defcdbf3b919998045dac9f9123b","event_id":"0xce9f9fe5ed2f4d0aa5c9d0cd141ce322a7cea6e59b47a76e78959e3e57c27658","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"bfa9c2d1aed49309","operation":"http.server","status_code":200,"duration_seconds":0.02953630300000003,"state":"SUCCEEDED"}
+# Subtest: Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+    # Subtest: T-REL-002 kill publisher before commit and after commit before reply
+    ok 1 - T-REL-002 kill publisher before commit and after commit before reply
+      ---
+      duration_ms: 1243.344546
+      type: 'test'
+      ...
+    1..1
+ok 6 - Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+  ---
+  duration_ms: 2664.988599
+  type: 'test'
+  ...
+# Subtest: Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+ok 7 - Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+  ---
+  duration_ms: 1774.587891
+  type: 'test'
+  ...
+# Subtest: A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+ok 8 - A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+  ---
+  duration_ms: 52.701996
+  type: 'test'
+  ...
+# Subtest: PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+ok 9 - PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+  ---
+  duration_ms: 85.160173
+  type: 'test'
+  ...
+# Subtest: An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+ok 10 - An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+  ---
+  duration_ms: 31.930777
+  type: 'test'
+  ...
+# Subtest: Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+ok 11 - Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+  ---
+  duration_ms: 61.083838
+  type: 'test'
+  ...
+# Subtest: Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+ok 12 - Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+  ---
+  duration_ms: 39.603497
+  type: 'test'
+  ...
+# Subtest: Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+ok 13 - Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+  ---
+  duration_ms: 118.948306
+  type: 'test'
+  ...
+# Subtest: Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+ok 14 - Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+  ---
+  duration_ms: 92.658666
+  type: 'test'
+  ...
+# Subtest: T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+ok 15 - T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+  ---
+  duration_ms: 20741.789135
+  type: 'test'
+  ...
+# {"readyMs":15863.204367,"continuedMs":15915.945584,"queueState":"SETTLED"}
+1..15
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26880.548682

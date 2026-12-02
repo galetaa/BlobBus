@@ -1,0 +1,748 @@
+{
+  "cell": {
+    "blobExecutionGas": "3982",
+    "calibrationSha256": "1933f5f3ee38c48a84a6f15bc61b1d2b60ef75db5046c1565960c7fc247a43cc",
+    "content": "pseudorandom",
+    "controlVersion": 1,
+    "designSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+    "fee": "medium",
+    "horizonMs": 2520000,
+    "lockfileSha256": "19b45ce236f008c64c26c9e81cbb31a4a44cfcf789aa5f09b8083f8317a3ffc6",
+    "modelSha256": "a948f1cb005083a025a6192d6bd2d6ce9a8d4ee49e054988c871e383d9111f84",
+    "node": "v22.21.1",
+    "presets": [
+      "calldata_immediate_v1",
+      "calldata_batched_v1",
+      "blob_full_timeout_v1",
+      "bam_like_v1",
+      "auto_current_v1",
+      "edf_drr_auto_v1",
+      "amfs_adapt_v1",
+      "blobbus_v1"
+    ],
+    "resources": {
+      "deadlineMs": [
+        15000,
+        60000,
+        300000
+      ],
+      "feeReplacementPolicy": "same fee caps for all presets; repricing only through common sender",
+      "globalUrgentBurstBytes": 126972,
+      "globalUrgentRateBytesPerS": 16384,
+      "guardMs": 2000,
+      "maxBatchBytes": 126972,
+      "maxBlobsPerTransaction": 1,
+      "maxFeePerBlobGasWei": "1000000000000",
+      "maxFeePerGasWei": "1000000000000",
+      "maxRecords": 256,
+      "normalReservePercent": 20,
+      "producerCap": 5000,
+      "producerUrgentBurstBytes": 32768,
+      "producerUrgentRateBytesPerS": 8192,
+      "queueCap": 100000,
+      "releaseNonceOn": "canonical mined",
+      "startingBalanceWei": "1000000000000000000000000",
+      "totalBudgetWei": "1000000000000000000000000",
+      "unresolvedNonceFamiliesPerPayer": 1
+    },
+    "runtimeSha256": "e483017511adf396b09bcf7a7f1cddc420789d121301b5dced01fdf1c4bd9e92",
+    "scenario": "W1-01",
+    "source": "SIMULATED_EXOGENOUS",
+    "traceSha256": "64277e3ffd144e3f504bb690bb3112927c8a077fe9c3f2a27da5bd38c2f092ed",
+    "version": "bb1-core-sender-v1"
+  },
+  "inputs": [
+    {
+      "manifestSha256": "fc4494c40c3a6008503ed7b58db18be82e82eae98b6a752b268383d89ef05af5",
+      "offeredRowsSha256": "343d2eaf565334e35c2d81e4b78969573972eeada20148ffe168987e01a800b4",
+      "resultSha256": "0715e4a78b0df26e86c3f02f6aa72613c14881f63412689dce8d8b4945245f1c",
+      "seed": 1001
+    },
+    {
+      "manifestSha256": "1e0920b9818e2982ba5cebf299c3e0d62d11901114ca218f45630424fbe18cfa",
+      "offeredRowsSha256": "a101c2208ab5c01486827b05a4f64dc3311eaebaba2f9b6115e9089d084bdb1c",
+      "resultSha256": "a631612b5044f7665ff43228717cf7366a4fd735222405d87d0b674f849ab767",
+      "seed": 1002
+    },
+    {
+      "manifestSha256": "13780b63eb475e7751a08a1955087f2494dac25f1a73b5101e3fbc3272aeb05e",
+      "offeredRowsSha256": "e753dc52ecaa2daed954b6d77ea6126655982e958b0102a337df799ea672285f",
+      "resultSha256": "95aa4ab776b224b882e0a04ba58de8bd632f805a11cc12a4e074d4d9ed2a1a65",
+      "seed": 1003
+    },
+    {
+      "manifestSha256": "fa37e3f76fdb3b528d5513c3711fffea549df23c429e1f8d74139f717081e0c1",
+      "offeredRowsSha256": "97ccdc71a9bde9a7847a9595427263981459b3c55e91f952389cf635aef07f61",
+      "resultSha256": "caf7847a93485dd513826c9eb752933f3e44a1e311ca1b8701816f93fdbbc859",
+      "seed": 1004
+    },
+    {
+      "manifestSha256": "6e4fe16e9ea82b120cff30a5720a44500d5e5c1afd761ac609a32c5129e6b15a",
+      "offeredRowsSha256": "8e46a307f5b667e7ed905c396a3033a8d932a1c9a98c753e00c81098a46bce89",
+      "resultSha256": "b449fd057435c1d7621c646f69745751c623acf2fc82641e7801736349b7ebf2",
+      "seed": 1005
+    }
+  ],
+  "kind": "TRAINING_SELECTION",
+  "policies": {
+    "amfs_adapt_v1": {
+      "candidates": [
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "152"
+            },
+            "missRatio": {
+              "denominator": "187",
+              "numerator": "7"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "15940"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 15000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "181",
+              "numerator": "155"
+            },
+            "missRatio": {
+              "denominator": "175",
+              "numerator": "29"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "60727"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "145"
+            },
+            "missRatio": {
+              "denominator": "177",
+              "numerator": "100"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "294614"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 300000
+        }
+      ],
+      "default": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      },
+      "front": [],
+      "reason": "NO_ELIGIBLE_CONFIGURATION",
+      "selected": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      }
+    },
+    "auto_current_v1": {
+      "candidates": [
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "152"
+            },
+            "missRatio": {
+              "denominator": "187",
+              "numerator": "7"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "15940"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 15000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "181",
+              "numerator": "155"
+            },
+            "missRatio": {
+              "denominator": "175",
+              "numerator": "29"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "60727"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "145"
+            },
+            "missRatio": {
+              "denominator": "177",
+              "numerator": "100"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "294614"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 300000
+        }
+      ],
+      "default": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      },
+      "front": [],
+      "reason": "NO_ELIGIBLE_CONFIGURATION",
+      "selected": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      }
+    },
+    "bam_like_v1": {
+      "candidates": [
+        {
+          "eligible": false,
+          "fillBasisPoints": 7500,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "152"
+            },
+            "missRatio": {
+              "denominator": "187",
+              "numerator": "15"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "32022"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 15000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": 9000,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "152"
+            },
+            "missRatio": {
+              "denominator": "187",
+              "numerator": "15"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "32022"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 15000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": 10000,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "152"
+            },
+            "missRatio": {
+              "denominator": "187",
+              "numerator": "15"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "32022"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 15000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": 7500,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "159"
+            },
+            "missRatio": {
+              "denominator": "181",
+              "numerator": "102"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "73876"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": 9000,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "159"
+            },
+            "missRatio": {
+              "denominator": "181",
+              "numerator": "102"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "73876"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": 10000,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "159"
+            },
+            "missRatio": {
+              "denominator": "181",
+              "numerator": "102"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "73876"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": 7500,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "141"
+            },
+            "missRatio": {
+              "denominator": "177",
+              "numerator": "133"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "308549"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 300000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": 9000,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "141"
+            },
+            "missRatio": {
+              "denominator": "177",
+              "numerator": "133"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "308549"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 300000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": 10000,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "141"
+            },
+            "missRatio": {
+              "denominator": "177",
+              "numerator": "133"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "308549"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 300000
+        }
+      ],
+      "default": {
+        "fillBasisPoints": 7500,
+        "timeoutMs": 60000
+      },
+      "front": [],
+      "reason": "NO_ELIGIBLE_CONFIGURATION",
+      "selected": {
+        "fillBasisPoints": 7500,
+        "timeoutMs": 60000
+      }
+    },
+    "blob_full_timeout_v1": {
+      "candidates": [
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "152"
+            },
+            "missRatio": {
+              "denominator": "187",
+              "numerator": "7"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "15940"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 15000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "181",
+              "numerator": "155"
+            },
+            "missRatio": {
+              "denominator": "175",
+              "numerator": "29"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "60727"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "145"
+            },
+            "missRatio": {
+              "denominator": "177",
+              "numerator": "100"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "294614"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 300000
+        }
+      ],
+      "default": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      },
+      "front": [],
+      "reason": "NO_ELIGIBLE_CONFIGURATION",
+      "selected": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      }
+    },
+    "blobbus_v1": {
+      "candidates": [
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "177",
+              "numerator": "154"
+            },
+            "missRatio": {
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "27003"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": null
+        }
+      ],
+      "default": {
+        "fillBasisPoints": null,
+        "timeoutMs": null
+      },
+      "front": [],
+      "reason": "NO_ELIGIBLE_CONFIGURATION",
+      "selected": {
+        "fillBasisPoints": null,
+        "timeoutMs": null
+      }
+    },
+    "calldata_batched_v1": {
+      "candidates": [
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "25",
+              "numerator": "22"
+            },
+            "missRatio": {
+              "denominator": "187",
+              "numerator": "7"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "15911"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 15000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "181",
+              "numerator": "155"
+            },
+            "missRatio": {
+              "denominator": "175",
+              "numerator": "29"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "60727"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "145"
+            },
+            "missRatio": {
+              "denominator": "177",
+              "numerator": "100"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "294614"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 300000
+        }
+      ],
+      "default": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      },
+      "front": [],
+      "reason": "NO_ELIGIBLE_CONFIGURATION",
+      "selected": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      }
+    },
+    "calldata_immediate_v1": {
+      "candidates": [
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "131"
+            },
+            "missRatio": {
+              "denominator": "41",
+              "numerator": "27"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "311485"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": null
+        }
+      ],
+      "default": {
+        "fillBasisPoints": null,
+        "timeoutMs": null
+      },
+      "front": [],
+      "reason": "NO_ELIGIBLE_CONFIGURATION",
+      "selected": {
+        "fillBasisPoints": null,
+        "timeoutMs": null
+      }
+    },
+    "edf_drr_auto_v1": {
+      "candidates": [
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "152"
+            },
+            "missRatio": {
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "15926"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 15000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "187",
+              "numerator": "162"
+            },
+            "missRatio": {
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "60076"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "eligible": false,
+          "fillBasisPoints": null,
+          "incompleteSeeds": 5,
+          "medians": {
+            "coverage": {
+              "denominator": "175",
+              "numerator": "152"
+            },
+            "missRatio": {
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "p95Ms": {
+              "denominator": "1",
+              "numerator": "60755"
+            },
+            "paidWei": null
+          },
+          "timeoutMs": 300000
+        }
+      ],
+      "default": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      },
+      "front": [],
+      "reason": "NO_ELIGIBLE_CONFIGURATION",
+      "selected": {
+        "fillBasisPoints": null,
+        "timeoutMs": 60000
+      }
+    }
+  },
+  "selectionCodeSha256": "765319fd7931deeac446cf3bc284afbbc5715ecc491392f9957adbca92266ed3"
+}

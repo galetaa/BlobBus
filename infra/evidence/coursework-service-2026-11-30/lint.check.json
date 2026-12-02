@@ -1,0 +1,14 @@
+{
+  "name": "lint",
+  "command": [
+    "pnpm",
+    "lint"
+  ],
+  "startedAt": "2026-11-30T00:25:40.009164+00:00",
+  "commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+  "exitCode": 0,
+  "status": "PASS",
+  "durationSeconds": 6.189,
+  "log": "lint.log"
+}

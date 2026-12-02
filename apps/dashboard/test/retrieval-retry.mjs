@@ -146,7 +146,7 @@ export async function checkRetrievalRetry({
     { times: 1 },
   )
   await operator.getByRole('button', { name: 'Подтвердить получение' }).click()
-  await operator.getByText('Ответ потерян.', { exact: false }).waitFor()
+  await operator.getByText('Ответ потерян. Повторите исходную команду, чтобы узнать результат.', { exact: true }).waitFor()
   await operator.reload()
   const repeated = operator.waitForResponse(
     (r) =>

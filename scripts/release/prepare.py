@@ -44,6 +44,11 @@ def build(dest, commit, config, offline):
         env = {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "PNPM_HOME", "XDG_CACHE_HOME",
                                           "XDG_DATA_HOME") if k in os.environ}
         env.update(CI="true", NEXT_TELEMETRY_DISABLED="1", TZ="UTC")
+        # Explicit native loopback/SCRAM testing is supported on hosts without
+        # Unix sockets. Never inherit a source database address or credential.
+        transport = os.environ.get("BB_TEST_PG_TRANSPORT", "unix")
+        require(transport in ("unix", "tcp"), "invalid test PostgreSQL transport")
+        env["BB_TEST_PG_TRANSPORT"] = transport
         package = read(checkout / "package.json")
         node = run(checkout, env, ["node", "--version"], capture=True).decode().strip().removeprefix("v")
         pnpm = run(checkout, env, ["pnpm", "--version"], capture=True).decode().strip()

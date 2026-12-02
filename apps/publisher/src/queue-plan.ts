@@ -1,5 +1,5 @@
 import { loadFairAccounts, loadFairCursor } from './fair-state.js'
-import { inTransaction } from '@blobbus/db/transaction'
+import { discoveryTransaction, type DiscoveryObserver } from './discovery-metrics.js'
 import { selectFifo, selectWeighted, type QueueHead } from '@blobbus/scheduler'
 import type { Pool, PoolClient } from 'pg'
 import {
@@ -15,6 +15,11 @@ import { verifyEnvelopes } from '@blobbus/config/node-envelopes'
 import { verifyEnvelope, type ApplicationManifest } from '@blobbus/config'
 import { registryBatch } from '@blobbus/chain'
 import { dbBytes, dbHex } from './sender-account.js'
+import {
+  normalProducerPage,
+  normalLaneDiscovery,
+  type DiscoveryRow,
+} from './producer-discovery.js'
 
 export interface Member {
   id: Bytes32
@@ -117,10 +122,10 @@ export async function discoverFifoPlan(
   ctx: string,
   now: Date,
   guardMs = 2000,
+  onDiscovery?: DiscoveryObserver,
 ) {
   const guard = new Date(now.getTime() + guardMs)
-  return inTransaction(db, async (c) => {
-    await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+  return discoveryTransaction(db, onDiscovery, async (c) => {
     const { rows } = await c.query<DiscoveryRow>(
       eligibleHeads +
         `
@@ -130,13 +135,13 @@ export async function discoverFifoPlan(
     const initial = rows.map(discoveryHead)
     const selection = selectFifo(initial, now.getTime(), guardMs)
     const { plan, successors } = await readSelection(c, rows, now, selection)
-    return {
+    return { candidates: initial.length + successors.length, value: {
       plan,
       initial,
       successors,
       nowMs: now.getTime(),
       guardMs,
-    }
+    } }
   })
 }
 const eligibleHeads = `SELECT lane_pk,lane_id,producer,event_id,previous_event_id,sequence,admission_size,accepted_at,effective_deadline
@@ -152,21 +157,27 @@ async function readSelection<P>(
   let step = selection.next()
   while (!step.done) {
     const h = step.value
-    const {
-      rows: [next],
-    } = await c.query<RecordRow>({
-      name: 'bb_queue_successor_v1',
-      text: `SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id,
-          (SELECT min(deadline_at) FROM publisher.queue_items d WHERE d.lane_pk=q.lane_pk AND d.sequence>=q.sequence AND d.state='QUEUED') AS effective_deadline
-        FROM publisher.queue_items q JOIN publisher.event_contents e USING(context_id,event_id)
-        WHERE q.lane_pk=$1 AND q.sequence=$2::numeric+1 AND q.state='QUEUED' AND q.not_before<=$3`,
-      values: [lanePks.get(h.laneId), h.sequence.toString(), now],
-    })
-    const successor = next ? { ...h, ...recordHead(next) } : undefined
+    const successor = await readSuccessor(c, h, lanePks.get(h.laneId), now)
     if (successor) successors.push(successor)
     step = selection.next(successor)
   }
   return { plan: step.value, successors }
+}
+async function readSuccessor(
+  c: PoolClient,
+  h: QueueHead,
+  lanePk: string | undefined,
+  now: Date,
+) {
+  const { rows: [next] } = await c.query<RecordRow>({
+    name: 'bb_queue_successor_v2',
+    text: `SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id,
+        (SELECT deadline_at FROM publisher.queue_items d WHERE d.lane_pk=q.lane_pk AND d.sequence>=q.sequence AND d.state='QUEUED' ORDER BY deadline_at LIMIT 1) AS effective_deadline
+      FROM publisher.queue_items q JOIN publisher.event_contents e USING(context_id,event_id)
+      WHERE q.lane_pk=$1 AND q.sequence=$2::numeric+1 AND q.state='QUEUED' AND q.not_before<=$3`,
+    values: [lanePk, h.sequence.toString(), now],
+  })
+  return next ? { ...h, ...recordHead(next) } : undefined
 }
 export function discoverWeightedPlan(
   db: Pool,
@@ -174,9 +185,9 @@ export function discoverWeightedPlan(
   now: Date,
   weights: Readonly<Record<string, number>>,
   visitLimit = 4096,
+  onDiscovery?: DiscoveryObserver,
 ) {
-  return inTransaction(db, async (c) => {
-    await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+  return discoveryTransaction(db, onDiscovery, async (c) => {
     const cursor = await loadFairCursor(c, ctx)
     const counter = (
       await c.query(
@@ -200,59 +211,67 @@ export function discoverWeightedPlan(
         [ctx, now],
       )
     ).rows[0]
-    const marker = cursor.laneCursor ? dbBytes(cursor.laneCursor) : null
-    const rotated = await c.query<DiscoveryRow>(
-      eligibleHeads +
-        ` AND ($3::bytea IS NULL OR lane_id>$3)
-      ORDER BY lane_id LIMIT 128`,
-      [ctx, now, marker],
-    )
-    const page = rotated.rows
-    if (marker && page.length < 128) {
-      const wrapped = await c.query<DiscoveryRow>(
-        eligibleHeads + ` AND lane_id<=$3 ORDER BY lane_id LIMIT $4`,
-        [ctx, now, marker, 128 - page.length],
-      )
-      page.push(...wrapped.rows)
-    }
-    const rows = [
-      ...new Map(
-        [...earliest.rows, ...page].map((r) => [r.lane_pk, r]),
-      ).values(),
-    ]
-    const initial = rows.map(discoveryHead)
+    const { producers, nextProducer, continuation } = await normalProducerPage(c, ctx, now, guard,
+      cursor.discoveryCursor ?? cursor.cursor)
     const accounts = await loadFairAccounts(
       c,
       ctx,
-      [...new Set(initial.map((h) => h.producer))].sort(),
+      [...new Set([...producers, ...earliest.rows.map((h) => address(dbHex(h.producer)))])].sort(),
       weights,
     )
+    const normal = await normalLaneDiscovery(c, ctx, now, guard, producers,
+      accounts, cursor.laneCursor, earliest.rows.length)
+    const rows = [...earliest.rows, ...normal.initial]
+    const initial = rows.map(discoveryHead)
     const base = { round: cursor.round, cursor: cursor.cursor, accounts }
-    const { plan: result, successors } = await readSelection(
-      c,
-      rows,
-      now,
-      selectWeighted(initial, base, {
-        nowMs: now.getTime(),
-        guardMs,
-        visitLimit,
-      }),
-    )
-    const last = page.at(-1)
-    return {
+    const selection = selectWeighted(initial, base, {
+      nowMs: now.getTime(), guardMs, visitLimit,
+      ...(continuation ? { producerContinuation: continuation } : {}),
+    })
+    const lanePks = new Map(rows.map((r) => [dbHex(r.lane_id), r.lane_pk]))
+    const successors: QueueHead[] = []
+    const discovered: { afterEventId: Bytes32; head: QueueHead }[] = []
+    let step = selection.next()
+    while (!step.done) {
+      const h = step.value
+      const successor = await readSuccessor(c, h, lanePks.get(h.laneId), now)
+      const row = await normal.take(h.producer)
+      const head = row ? discoveryHead(row) : undefined
+      if (successor) successors.push(successor)
+      if (head && row) {
+        lanePks.set(head.laneId, row.lane_pk)
+        discovered.push({ afterEventId: h.eventId, head })
+      }
+      step = selection.next({
+        ...(successor ? { successor } : {}),
+        ...(head ? { discovered: head } : {}),
+      })
+    }
+    const result = step.value
+    const lastByProducer = new Map(normal.initial.map((r) => [dbHex(r.producer), bytes32(dbHex(r.lane_id))]))
+    for (const { head } of discovered) lastByProducer.set(head.producer, head.laneId)
+    const ends = [...lastByProducer.values()].sort()
+    const nextLane = ends.find((lane) => !cursor.laneCursor || lane > cursor.laneCursor)
+      ?? ends[0] ?? cursor.laneCursor
+    return { candidates: normal.readHeads + successors.length, value: {
       revision: cursor.revision,
       queueCount: Number(counter?.global_count ?? 0),
       globalMinimumDeadlineMs:
         globalMinimum?.effective_deadline.getTime() ?? null,
       base,
       result,
-      nextLane: last ? bytes32(dbHex(last.lane_id)) : cursor.laneCursor,
+      nextLane,
+      nextProducer,
+      ...(continuation ? { producerContinuation: continuation } : {}),
       initial,
       successors,
+      discovered,
+      candidatesRead: normal.readHeads + successors.length,
+      discoveryLimitReached: normal.limitReached,
       nowMs: now.getTime(),
       guardMs,
       visitLimit,
-    }
+    } }
   })
 }
 interface RecordRow {
@@ -262,11 +281,6 @@ interface RecordRow {
   effective_deadline: Date
   accepted_at: Date
   admission_size: number
-}
-interface DiscoveryRow extends RecordRow {
-  producer: Buffer
-  lane_id: Buffer
-  lane_pk: string
 }
 function recordHead(row: RecordRow) {
   return {

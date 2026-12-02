@@ -11,12 +11,18 @@ import { requiredTransport } from './baselines.js'
 export function coreOptions(args: string[], allowReview: boolean) {
   let budgetLimitWei: string | undefined
   let review: string | undefined
+  let selectionFile: string | undefined
+  let selectionSha256: string | undefined
   for (let i = 0; i < args.length; i += 2) {
     const option = args[i],
       value = args[i + 1]
     if (!value) throw Error('MISSING_CORE_OPTION_VALUE')
     if (option === '--budget-wei' && budgetLimitWei === undefined)
       budgetLimitWei = value
+    else if (option === '--selection-file' && selectionFile === undefined)
+      selectionFile = value
+    else if (option === '--selection-sha256' && selectionSha256 === undefined && /^[a-f0-9]{64}$/.test(value))
+      selectionSha256 = value
     else if (
       allowReview &&
       option === '--review-sha256' &&
@@ -26,7 +32,10 @@ export function coreOptions(args: string[], allowReview: boolean) {
       review = value
     else throw Error('INVALID_CORE_OPTION')
   }
-  return { budgetLimitWei, review }
+  if (!!selectionFile !== !!selectionSha256) throw Error('MISSING_SELECTION_PIN_OR_FILE')
+  return { budgetLimitWei, review,
+    selectionSource: selectionFile && selectionSha256
+      ? { file: selectionFile, sha256: selectionSha256 } : undefined }
 }
 
 type Profile = Awaited<ReturnType<typeof coreProfile>>

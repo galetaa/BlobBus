@@ -1,0 +1,485 @@
+{
+  "format": "blobbus-native-recovery-qualification-v1",
+  "state": "PASSED",
+  "startedAt": "2026-11-30T01:53:50.198788+00:00",
+  "finishedAt": "2026-11-30T01:54:39.688476+00:00",
+  "baseCommit": "ea43d697d456e75a3bd739959b0df8f840158fff",
+  "workingTreeSources": [
+    {
+      "path": "infra/recovery/pg-native.sh",
+      "sha256": "190e6032ffa009fbbc8a353873f06bdf42cd9e8c7153e0061f7d383f467dec0b"
+    },
+    {
+      "path": "infra/recovery/README.md",
+      "sha256": "acce25368fcbdbf206da353a8078952f80c3dbf1c0bb824d4983d17c06065158"
+    },
+    {
+      "path": "packages/db/test/postgres.sh",
+      "sha256": "fd6589fd21cb212a30edb2b13b1ea4adb203ce1ba1fb4b16adf602933be12aa6"
+    },
+    {
+      "path": "packages/db/test/connection.mjs",
+      "sha256": "97996ec37a7f89a52fe686d1925e1bf85136d887ed82199d6b4507343efc09f8"
+    },
+    {
+      "path": "packages/db/test/cloud-rls.mjs",
+      "sha256": "63ba485d1db0e7778af0b28975b19062f9a9bf0392274d9b2004b4db4f38bb45"
+    },
+    {
+      "path": "packages/ops/src/postgres-recovery.ts",
+      "sha256": "2d72edad694c498de766c3e5db784ea1181c7649ca0904a57128a7771977b7f0"
+    },
+    {
+      "path": "packages/ops/src/verify-restored-cloud.mjs",
+      "sha256": "f77fd637f134c5f0585c68489722db0c19b82957eede15a78cd4d9ea4f657be7"
+    },
+    {
+      "path": "packages/ops/src/verify-restored-pg.mjs",
+      "sha256": "af42e76f0d2fc035d89563656a9b27b57dc5dae37ad46d74989354aaf83407bf"
+    },
+    {
+      "path": "packages/ops/test/migrate.integration.mjs",
+      "sha256": "13aad5ec2b16c7ddb5c74f3f7426373702bd83f586723d731494c71884eca887"
+    },
+    {
+      "path": "packages/ops/test/postgres-drill.integration.mjs",
+      "sha256": "db6c68180d49ddda438c4ca0d3e97c45018e21b35add9c1deb74d0e6518cf2b4"
+    },
+    {
+      "path": "packages/ops/test/release-migrations.mjs",
+      "sha256": "6c7fa17ee0635c9be6bf763079dd2b47c00d28d0484ee16db63cec092fd0ae48"
+    },
+    {
+      "path": "apps/dashboard/test/cloud-restore.mjs",
+      "sha256": "84772c0853c5bc3ad6007bd2b3f25efa80a97b0eb3b7eac3c1436bb488a4bcd2"
+    },
+    {
+      "path": "apps/dashboard/test/cloud-workspace.mjs",
+      "sha256": "aecdb960224876ea972e38b404bc6e505da6ae68e1772ee24d600baf954f05b2"
+    },
+    {
+      "path": "apps/dashboard/test/policy-browser.mjs",
+      "sha256": "9a54b85a88e496912e4977d2a37cb95cbe757db189ea780407cbd85c2dacc17b"
+    },
+    {
+      "path": "scripts/release/bundle.py",
+      "sha256": "b149672f691787662ad78fb06934ab1d6e88728298c31452f22099f818b993f5"
+    },
+    {
+      "path": "scripts/release/prepare.py",
+      "sha256": "a0881fbe59c8021b2167a32258ab3b4d32455a33204a60ce4ed20ce87fab4dbf"
+    },
+    {
+      "path": "scripts/release/test_verify.py",
+      "sha256": "02f04d9c3a9a1fc120607b1e2ae9a39dda5b73ec9cae490759462169666c1623"
+    },
+    {
+      "path": "scripts/course/check.py",
+      "sha256": "ad5ca4d01dfae0933986bf52b6b944dd1cc493d2c284705f11ff6ef0e6685117"
+    },
+    {
+      "path": "scripts/course/test_check.py",
+      "sha256": "055b443bf0fa78c7c8a8fca9282206a03b7bd9304695499926df3ddc7b4cca76"
+    },
+    {
+      "path": "scripts/test/native-recovery.py",
+      "sha256": "a4518a40a5f0ddf4cbf64329d78d9fe429fce162ab4493c02531f2b8c32ccf53"
+    },
+    {
+      "path": "packages/db/src/migrations.ts",
+      "sha256": "7d35e6e41418240a7c6da9b5614ecbb9cf4278fc85b5ccd62365ca289b243449"
+    },
+    {
+      "path": "packages/db/migrations/cloud/001_workspace.sql",
+      "sha256": "86a6624ce831d112e4a2648c33e75d6337cd41ce976c80682a07ab5fd00580c6"
+    },
+    {
+      "path": "packages/db/migrations/cloud/002_document_limits.sql",
+      "sha256": "27be305927acadebd80fe67172aeee7f98a8c37b3ab12f5b94c94228ff2b5020"
+    },
+    {
+      "path": "packages/db/migrations/cloud/003_workspace_page.sql",
+      "sha256": "2026ece7908621b1b4ed8f64874d947a9936f06d2c2ba1e760a5822ea227e978"
+    },
+    {
+      "path": "packages/db/migrations/cloud/004_membership_epoch.sql",
+      "sha256": "19f3d8a6d1f4f084bbfd4969103799d4ed2d5866c3310dc17cf9b97e28f9238d"
+    },
+    {
+      "path": "packages/db/migrations/common/001_types.sql",
+      "sha256": "174c3b00a5aa8cc860805ef9fb4c280558327c72c3910b253510887c2c4b2f2d"
+    },
+    {
+      "path": "packages/db/migrations/common/002_events.sql",
+      "sha256": "6ce906eeda1bd426f8677d11f99f6e01fd0a63c002fd0724c52378d00299e7fd"
+    },
+    {
+      "path": "packages/db/migrations/common/004_validation.sql",
+      "sha256": "d2a6aca966c9cf3a8937945500c3fdd7e8cc7dc360fc22122b9dfdde07e1fe25"
+    },
+    {
+      "path": "packages/db/migrations/common/005_record_position.sql",
+      "sha256": "8861670fe49328c41c845efe9c89fc0070524d53ec17a525db1935091f3ddd74"
+    },
+    {
+      "path": "packages/db/migrations/control/002_accounts.sql",
+      "sha256": "47a4b23ea72650342bc02a569f872df5c0e8882ef4c1122048cd4bc983eca1f6"
+    },
+    {
+      "path": "packages/db/migrations/control/003_api_keys.sql",
+      "sha256": "81220458a2b35d6819676ba3f5b765a4926644c3886f3fbebfd5991f2d6adc32"
+    },
+    {
+      "path": "packages/db/migrations/control/004_delivery_grants.sql",
+      "sha256": "b40726f4f670c5d9356122f0c0c5218000a26a5b5ae495cd3d876b8fcb78a328"
+    },
+    {
+      "path": "packages/db/migrations/control/005_job_sessions.sql",
+      "sha256": "614585c100d1eb91d956bdf8f118f9f935de7cebf61834cb4632ca6af92da715"
+    },
+    {
+      "path": "packages/db/migrations/control/006_dashboard_auth.sql",
+      "sha256": "e81a9bf7d65b6b532641acb1be6f18b74bec589844b799f3ec9abf35124bf8f1"
+    },
+    {
+      "path": "packages/db/migrations/control/007_owner_users.sql",
+      "sha256": "3906e59eac1fd06bd7063fd3074f1ae5df591b55d511c00b0076cc2d014ba961"
+    },
+    {
+      "path": "packages/db/migrations/control/008_checkpoint_grants.sql",
+      "sha256": "7e345c0a38f4692d3a0cc723db6bf6f742956c3f6bd3fbcf0404cbebe588c835"
+    },
+    {
+      "path": "packages/db/migrations/control/009_cloud_provisioning.sql",
+      "sha256": "f2294d7a756db42f636403cae790c379c8fc0c2003fa8c981c493bb9ac40190f"
+    },
+    {
+      "path": "packages/db/migrations/control/010_cloud_write_limits.sql",
+      "sha256": "75c632877e6c470e65eb5ddc7b10b427b8db5c03ad2e9e272addb2ab934463af"
+    },
+    {
+      "path": "packages/db/migrations/control/011_cloud_membership_epoch.sql",
+      "sha256": "e30b572993e8fafa39949ebd97a2446d9079903ba8ab7f051f55e577571032eb"
+    },
+    {
+      "path": "packages/db/migrations/control/012_managed_keys.sql",
+      "sha256": "a7725642ce0216267e37fdb50a058a79c07a0ec22ce18da62048e04b659b86ff"
+    },
+    {
+      "path": "packages/db/migrations/control/013_benchmark_runs.sql",
+      "sha256": "f0a295b12cc3ea30400b3f2fb86d36a08950938af3a9a7af798ce712e025e946"
+    },
+    {
+      "path": "packages/db/migrations/control/014_benchmark_exports.sql",
+      "sha256": "49941698df33115b860aa05b2f11b99776ce60d1c6422b0b0c2516df37260328"
+    },
+    {
+      "path": "packages/db/migrations/control/015_benchmark_reviews.sql",
+      "sha256": "f845ef03979a5b4404525dfef8c21d55c9054a3be73776b0b81bbca3b6b745c3"
+    },
+    {
+      "path": "packages/db/migrations/control/016_benchmark_executions.sql",
+      "sha256": "e3a9b0e3b855ea571f4b348ab30c56572a72c01233384def7bd21f22b594a9de"
+    },
+    {
+      "path": "packages/db/migrations/control/017_benchmark_export_targets.sql",
+      "sha256": "809a226fa14a65047d12c01f8ece2014efe17148e9256d2574ec0542a4bd8624"
+    },
+    {
+      "path": "packages/db/migrations/control/018_benchmark_analysis.sql",
+      "sha256": "48a374810c377376c1ba3ace60f2d54d2de91da3eb3cff2e8645f4625ac206bc"
+    },
+    {
+      "path": "packages/db/migrations/control/019_benchmark_recovered_analysis.sql",
+      "sha256": "5973944c407357a47bbd17d232a917a0f1f6e396c312635b6f51b5c98e24a044"
+    },
+    {
+      "path": "packages/db/migrations/control/020_policy_access.sql",
+      "sha256": "6535ad7fb12595c6f7bf637fef622bad5f557616c43e9baf3acf333ebfabc59f"
+    },
+    {
+      "path": "packages/db/migrations/control/021_attempt_access.sql",
+      "sha256": "aaa03b743b69af094d19b858de646232b78d54cdc6de16f9515bb5fc27723cdb"
+    },
+    {
+      "path": "packages/db/migrations/control/022_reader_recovery_access.sql",
+      "sha256": "be85a7270b4f9a21c64195f8dc97821dcd843043d2786741535a5a07b1846e46"
+    },
+    {
+      "path": "packages/db/migrations/publisher/003_admission.sql",
+      "sha256": "bc717331eae5019702f17e38fb2f3693c1849ae83a4af48020dfb31fbe86110e"
+    },
+    {
+      "path": "packages/db/migrations/publisher/005_validation_grants.sql",
+      "sha256": "c7c2ce4ee194fa2be019f1f8c72467d1cdbf54fc0fd0e4d0352a888dc41c253e"
+    },
+    {
+      "path": "packages/db/migrations/publisher/006_dispatch.sql",
+      "sha256": "85f4e7be851ff8274d45341947ad0995de16af706623d280d7d6d3acb5cbffe6"
+    },
+    {
+      "path": "packages/db/migrations/publisher/007_archive_jobs.sql",
+      "sha256": "5730dfbf27e4b7b379d1ee908812b508676d6c169035dd0aca04bc6b42ce7aa8"
+    },
+    {
+      "path": "packages/db/migrations/publisher/008_checkpoints.sql",
+      "sha256": "00d263bd60e25a3c8cede9c3a433e605287f2e6cb4e7e34ebbc5eb51e0801a14"
+    },
+    {
+      "path": "packages/db/migrations/publisher/009_scheduler_credit.sql",
+      "sha256": "3f9ba119ba50db6be096c29e339e29e4d13e58d1c055069819274c94fe3b3e9d"
+    },
+    {
+      "path": "packages/db/migrations/publisher/010_lane_queue_heads.sql",
+      "sha256": "b6b4ba6c85589876e8f95df6e8f6e6291afe0f60a95d98206d706fffba4bbdfc"
+    },
+    {
+      "path": "packages/db/migrations/publisher/011_scheduler_waits.sql",
+      "sha256": "d3e9dab51c0b5296f79dbf2bd7ceb46f9f3d7abe2f8e73b36ac7c997ac5d49d9"
+    },
+    {
+      "path": "packages/db/migrations/publisher/012_recovery_observations.sql",
+      "sha256": "4f71e9ce6a6bdfeb06ee1849d6e53307430c7c0aa98ab572ef160af7bfb23d4b"
+    },
+    {
+      "path": "packages/db/migrations/publisher/013_notifications.sql",
+      "sha256": "1ef9235384b9cff9eb19d93490120e5a41e1c9654715e13c8e80b9e5d0e48a11"
+    },
+    {
+      "path": "packages/db/migrations/publisher/014_policy_versions.sql",
+      "sha256": "024465bbb3bd980e12cf234fc277557f5fe904bed8e5c6bbdfbd1823bd24c6a2"
+    },
+    {
+      "path": "packages/db/migrations/publisher/015_scheduler_flush.sql",
+      "sha256": "c924a212a78348cd4301720c8d259292044d9c52b6b0cc7624e41e31372a48dc"
+    },
+    {
+      "path": "packages/db/migrations/publisher/016_sender_policy.sql",
+      "sha256": "517f48bffc34d39d1059ae406543321b9fd17a4ed86745a1d076d4da1a9d82d0"
+    },
+    {
+      "path": "packages/db/migrations/publisher/017_runtime_commands.sql",
+      "sha256": "8915efc5bd4c623dfe0a6e5e6ad1ce8580adaf19dd52f0c987c66d7227ef2f19"
+    },
+    {
+      "path": "packages/db/migrations/publisher/018_attempt_reconciles.sql",
+      "sha256": "3bb28972cabb171b63b9b941b1ed2aec2ccf719e6409e27e998d19f29dcc8881"
+    },
+    {
+      "path": "packages/db/migrations/publisher/020_intake_evidence.sql",
+      "sha256": "f51a26808944effb5f4b20c002b4293a2c17ba71b218aba871dd8c2c5c3427c4"
+    },
+    {
+      "path": "packages/db/migrations/publisher/021_producer_discovery.sql",
+      "sha256": "fc8e134988638e6fa071f42750c846e10e90b1a762d94c06e0766f5362f10db4"
+    },
+    {
+      "path": "packages/db/migrations/reader/003_evidence.sql",
+      "sha256": "3789a555268511c4397ce91bab9bb25d9ff29702cb5c185d64811cdec713d7a1"
+    },
+    {
+      "path": "packages/db/migrations/reader/005_validation_grants.sql",
+      "sha256": "4ebcd4991a310ad71f2d42cc5d89696008e1e1a1b376dad63c66d0ad71e77b95"
+    },
+    {
+      "path": "packages/db/migrations/reader/006_scan.sql",
+      "sha256": "816108f16c929b8ffa968ceace4a5892d5157e615b0a4bbd42eed65ac3aa3911"
+    },
+    {
+      "path": "packages/db/migrations/reader/007_prefixes.sql",
+      "sha256": "b1dad93e7093a1aadbb5dac143330be47c70e26c2a1ddae3435c3a95b0a230fb"
+    },
+    {
+      "path": "packages/db/migrations/reader/008_deliveries.sql",
+      "sha256": "fd1340ce029f0e18688e1f4f924fc68476791b022afef6d7ab9357bfd4d80101"
+    },
+    {
+      "path": "packages/db/migrations/reader/009_checkpoints.sql",
+      "sha256": "80056c68b7616618e0ae587e08f09a6cfe44970d1810a6c8fbf542c4ccaeed0a"
+    },
+    {
+      "path": "packages/db/migrations/reader/010_archive_sources.sql",
+      "sha256": "8b0908f9a7ee3f76faeeb3373f463c8f55d9d911a1d77c3c04c689b52acf4a34"
+    },
+    {
+      "path": "packages/db/migrations/reader/011_archive_jobs.sql",
+      "sha256": "eef9f4c29fa3a25ae2b61c6894b6ff624adb5f31ce718de2569ec0e7529a850d"
+    },
+    {
+      "path": "packages/db/migrations/reader/012_retrieval_digest.sql",
+      "sha256": "2909e18fb1a06cf4391329b4175dbe4f667b45db50112cf435daab624e46c60a"
+    },
+    {
+      "path": "packages/db/migrations/reader/013_api_snapshots.sql",
+      "sha256": "e49566fab40e5dd64a3a43fa60f24ad5a6a13ed21d3870ce0adb6768656eff02"
+    },
+    {
+      "path": "packages/db/migrations/reader/014_event_search.sql",
+      "sha256": "76cd9ecd72c568e0ce8afb68565f54e9fa00fedb4f80c8385ae2321fcd015b8d"
+    },
+    {
+      "path": "packages/db/migrations/reader/015_lane_catalogue.sql",
+      "sha256": "a8209043375cef91bb03856b7c143eea11ea4bfb128ecd431f27f9299c223a67"
+    },
+    {
+      "path": "packages/db/migrations/reader/016_notifications.sql",
+      "sha256": "07d39f5dca745be75547ecc01f82de57d35174748b496c85509db32adfecd526"
+    },
+    {
+      "path": "packages/db/migrations/reader/017_retrieval_retries.sql",
+      "sha256": "14b969dfa28b4f2d023b791fcd0f91814f27869eb916a5b4e2c88ca5b4a85610"
+    },
+    {
+      "path": "packages/db/migrations/reader/018_quarantine.sql",
+      "sha256": "ac08d026f8bcf3fd46f0d48ecb93869de135917b27d193307a1278c854738785"
+    },
+    {
+      "path": "packages/db/migrations/reader/019_dlq_snapshots.sql",
+      "sha256": "8ac81324bb99bff6a052f2a82f2884344adee98de90c8cff7d20055650111bbb"
+    },
+    {
+      "path": "packages/db/migrations/reader/020_delivery_replays.sql",
+      "sha256": "9bb05a42a1f26057709081d674954376816450fbe195225725b800bc04eee3ab"
+    },
+    {
+      "path": "packages/db/migrations/reader/021_replay_precondition.sql",
+      "sha256": "f925373e674f05fda233f28ba27aeedbd4a4bce66f634233eec8444b5bf3e9b4"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "transport": "tcp",
+  "tools": {
+    "node": "v22.21.1",
+    "pnpm": "10.18.3",
+    "postgres": "PostgreSQL 17.12",
+    "browser": "Chromium 143.0.7499.0"
+  },
+  "scope": "Native recovery, complete policy browser, TLS/RLS and integrity regression checks",
+  "limitations": [
+    "Does not qualify Docker deployment or a remote cloud provider",
+    "No G0-G8 release acceptance or independent signature is asserted"
+  ],
+  "checks": [
+    {
+      "name": "migration-grants",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "test/migrations.test.mjs"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 1025,
+      "log": "migration-grants.log",
+      "logSha256": "52cd46801e20bbcd5714f7ee094ee5ac2c37b506898b0035851bb8826607ea7f"
+    },
+    {
+      "name": "migration-cli-tls",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../ops/test/migrate.integration.mjs"
+      ],
+      "environment": {
+        "BB_TEST_CLOUD_TLS": "1"
+      },
+      "exitCode": 0,
+      "durationMs": 8618,
+      "log": "migration-cli-tls.log",
+      "logSha256": "6ee80d0ccb44b53f8c5f7c68bba02349ce2e97d78da8e67434a3ec96c2fd1de3"
+    },
+    {
+      "name": "cloud-rls-tls",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "test/cloud-rls.mjs"
+      ],
+      "environment": {
+        "BB_TEST_CLOUD_TLS": "1"
+      },
+      "exitCode": 0,
+      "durationMs": 1720,
+      "log": "cloud-rls-tls.log",
+      "logSha256": "377a9fd1872c739a61da180a6f32e28af1f20f634574cde9fea5584b22aa2617"
+    },
+    {
+      "name": "postgres-backup",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../ops/test/postgres-drill.integration.mjs"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 8655,
+      "log": "postgres-backup.log",
+      "logSha256": "d16ec9e065e397bfab4b7409d05e2e1cf801f4a5f664f41c2df485bc210ab6e1"
+    },
+    {
+      "name": "cloud-backup",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/cloud-workspace.mjs"
+      ],
+      "environment": {
+        "BB_TEST_CLOUD_TLS": "1",
+        "BB_TEST_CLOUD_RESTORE": "1"
+      },
+      "exitCode": 0,
+      "durationMs": 6796,
+      "log": "cloud-backup.log",
+      "logSha256": "274a339395006052c412332c33544fb4603685f57697071d23c47f8830430ee5"
+    },
+    {
+      "name": "policy-browser-complete",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/policy-browser.mjs"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 18028,
+      "log": "policy-browser-complete.log",
+      "logSha256": "7be1fcaeb4a0307c11f187fe5b6c8e125da39ac2b09f394cc2a87f661c7fa03f"
+    },
+    {
+      "name": "release-integrity",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/release",
+        "-v"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 4582,
+      "log": "release-integrity.log",
+      "logSha256": "2c871d17e4bf91826b27d6786e85de832824ce0b81ab41850cf3b8836e77e4a1"
+    },
+    {
+      "name": "document-integrity",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/course",
+        "-v"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 64,
+      "log": "document-integrity.log",
+      "logSha256": "b1f6cd50a9bcc085a1f847a44018a133719f43766c9266efb28f60c1cea91731"
+    }
+  ]
+}

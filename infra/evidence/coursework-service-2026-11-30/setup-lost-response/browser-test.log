@@ -1,0 +1,17 @@
+TAP version 13
+# ✓ Running next.config.mjs took 12ms
+# Subtest: browser creates the first administrator, recovers from a lost setup response through ordinary login, preserves opt-in grants and handles a stale setup form
+ok 1 - browser creates the first administrator, recovers from a lost setup response through ordinary login, preserves opt-in grants and handles a stale setup form
+  ---
+  duration_ms: 2961.624588
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4106.70861

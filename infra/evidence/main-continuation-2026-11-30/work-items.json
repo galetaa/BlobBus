@@ -1,0 +1,2178 @@
+{
+  "format": "blobbus-r1-work-items-v2",
+  "date": "2026-11-30",
+  "branch": "main",
+  "baselineCommit": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+  "scope": "All mandatory P0/P1 BB-001..BB-088. Implementation, local verification, external qualification and academic outcomes are distinct.",
+  "items": [
+    {
+      "id": "BB-001",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Квалифицировать один chain/fork/RPC/EL+CL: send/retrieve blob и calldata, сохранить sanitized evidence",
+      "dependencies": "Нет",
+      "acceptance": "G0, REQ-ARCH-006, REQ-CHAIN-006",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "infra/m0/qualify.mts",
+        "packages/chain/src/publication.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/chain/test/qualify.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "historicalEvidence": [
+        "infra/evidence/release-electra-78ee25a/qualification.json"
+      ],
+      "remainingCondition": "Новая квалификация EL/CL текущей поставки недоступна: Docker и приватная сеть отсутствуют; старые M0 observations сохраняют прежний runtime."
+    },
+    {
+      "id": "BB-002",
+      "priority": "P0",
+      "originalOwner": "TL",
+      "task": "Заморозить package/compiler/image/setup versions и capability manifest",
+      "dependencies": "BB-001",
+      "acceptance": "Clean repeat, REQ-NFR-006",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "scripts/security/README.md"
+      ],
+      "implementation": [
+        "pnpm-lock.yaml",
+        "contracts/foundry.toml",
+        "infra/m0/devnet.yaml"
+      ],
+      "verificationEntryPoints": [
+        "scripts/release/check-capabilities.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Версии закреплены, но свежие образы имеют блокирующие findings и не квалифицированы; нормативный reference host не подтверждён."
+    },
+    {
+      "id": "BB-003",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Создать pnpm monorepo, strict TS, dependency boundaries и scripts contract",
+      "dependencies": "BB-002",
+      "acceptance": "Types/build/import checks",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "pnpm-workspace.yaml",
+        "tsconfig.base.json",
+        "package.json"
+      ],
+      "verificationEntryPoints": [
+        "eslint.config.js"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-004",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "CI least privileges, secretless PR jobs, pinned actions, artifact checksums",
+      "dependencies": "BB-003",
+      "acceptance": "REQ-OPS-010, CI evidence",
+      "status": "IMPLEMENTED_CI_NOT_OBSERVED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "scripts/security/README.md"
+      ],
+      "implementation": [
+        ".github/workflows/check.yml",
+        ".github/workflows/security.yml"
+      ],
+      "verificationEntryPoints": [
+        "scripts/security/test_scan.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Workflow/least-privilege/pins и локальные эквивалентные проверки реализованы. Внешний GitHub Actions run из этой среды не запускался; remote отсутствует."
+    },
+    {
+      "id": "BB-005",
+      "priority": "P0",
+      "originalOwner": "TL",
+      "task": "Общие ID/uint64/hex/domain utilities без float и IO",
+      "dependencies": "BB-003",
+      "acceptance": "Boundary2^53/2^64, REQ-PROTO-014",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/protocol/src/values.ts",
+        "packages/protocol/src/identity.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/values.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-006",
+      "priority": "P0",
+      "originalOwner": "TL",
+      "task": "Event/Checkpoint typed data и independent digest vectors",
+      "dependencies": "BB-005",
+      "acceptance": "JS/Solidity equality, REQ-PROTO-001",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/protocol/src/identity.ts",
+        "packages/config/src/checkpoint.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/vectors.test.mjs",
+        "contracts/test/ReferenceVector.t.sol"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-007",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Strict ABI codec, exact size estimator, bounded decoder",
+      "dependencies": "BB-005",
+      "acceptance": "Fuzz offsets/padding/count, REQ-PROTO-003",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/protocol/src/batch.ts",
+        "packages/protocol/src/record.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/vectors.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-008",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Blob frame pack/unpack и KZG backend wrapper",
+      "dependencies": "BB-001,007",
+      "acceptance": "Roundtrip/corrupt fixtures, REQ-PROTO-004",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/protocol/src/frame.ts",
+        "packages/chain/src/kzg.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/vectors.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-009",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Manifest validator, producer grants, schema byte hashing и demo JSON schemas",
+      "dependencies": "BB-005",
+      "acceptance": "Digest/schema tamper tests",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/config/src/index.ts",
+        "packages/config/src/files.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/config/test/manifest.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-010",
+      "priority": "P0",
+      "originalOwner": "QA",
+      "task": "Fixture corpus: positive digest/ABI/frame и негативные мутации",
+      "dependencies": "BB-006..009",
+      "acceptance": "Independent implementations, no funded keys",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "fixtures/bb1/appendix-c.json",
+        "fixtures/gpu-acceptance/events.json"
+      ],
+      "verificationEntryPoints": [
+        "packages/protocol/test/vectors.test.mjs",
+        "contracts/test/ReferenceVector.t.sol"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-011",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Registry batch methods/events/errors строго по ABI",
+      "dependencies": "BB-006..008",
+      "acceptance": "Foundry tests, REQ-CHAIN-001..003",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "contracts/src/BlobBusRegistry.sol",
+        "contracts/src/IBlobBusRegistry.sol"
+      ],
+      "verificationEntryPoints": [
+        "contracts/test/Registry.t.sol"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-012",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Checkpoint publish/hash/domain helpers и strict signature validation",
+      "dependencies": "BB-006,011",
+      "acceptance": "REQ-CHAIN-004, replay/old checkpoint",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "contracts/src/BlobBusRegistry.sol",
+        "packages/config/src/checkpoint.ts"
+      ],
+      "verificationEntryPoints": [
+        "contracts/test/Registry.t.sol",
+        "apps/reader/test/checkpoints.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-013",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Deploy tooling, codehash/domain verification и deployment manifest",
+      "dependencies": "BB-011,012",
+      "acceptance": "Fresh deployment receipts",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "contracts/scripts/deploy.mts",
+        "contracts/scripts/verify.mts"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/qualify-deployment.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "historicalEvidence": [
+        "infra/evidence/release-electra-78ee25a/qualification.json"
+      ],
+      "remainingCondition": "Deployment tooling и независимая сверка реализованы; новый deployment receipt без доступной EL/CL сети не создавался."
+    },
+    {
+      "id": "BB-014",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Раздельные DB schemas/roles, numeric domains, migration runner",
+      "dependencies": "BB-003,009",
+      "acceptance": "Unauthorized cross-schema access fails",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/db/src/migrations.ts",
+        "packages/db/migrations/common/001_types.sql"
+      ],
+      "verificationEntryPoints": [
+        "packages/db/test/migrations.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-015",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Immutable event contents/signatures, lane positions/candidates/conflict evidence",
+      "dependencies": "BB-014",
+      "acceptance": "Two genuine variants preserved",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/db/migrations/common/002_events.sql",
+        "apps/publisher/src/admission.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-016",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Queue/counters/head summaries, indexes и atomic acceptance transaction",
+      "dependencies": "BB-015",
+      "acceptance": "Concurrent accept/duplicate/conflict",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/db/migrations/publisher/003_admission.sql",
+        "apps/publisher/src/admission.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-017",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Batch/attempt/nonce/budget/service ledgers и fencing",
+      "dependencies": "BB-014,016",
+      "acceptance": "Constraint/crash tests",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/db/migrations/publisher/006_dispatch.sql",
+        "apps/publisher/src/dispatch-store.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-018",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Reader blocks/publications/occurrences/verification coverage",
+      "dependencies": "BB-014,015",
+      "acceptance": "Repeated scan and orphaned history",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/db/migrations/reader/003_evidence.sql",
+        "apps/reader/src/scanner.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/scanner.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-019",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Subscription/delivery/DLQ/snapshot/control models",
+      "dependencies": "BB-018",
+      "acceptance": "One lease/lane, bounded snapshots",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/db/migrations/reader/008_deliveries.sql",
+        "apps/reader/src/delivery-claims.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/projection.test.mjs",
+        "apps/dashboard/test/auth.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-020",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Upgrade test и compatible restore data fixtures",
+      "dependencies": "BB-014..019",
+      "acceptance": "Migration report, no silent data loss",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json"
+      ],
+      "implementation": [
+        "packages/ops/src/verify-restored-pg.mjs",
+        "infra/recovery/pg-native.sh"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/legacy-restore.integration.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-021",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Producer atomic business+immutable outbox, pending signature recovery",
+      "dependencies": "BB-006,009",
+      "acceptance": "REQ-REL-001, crash before/after commit",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "apps/demo-producer/src/store.ts",
+        "apps/demo-producer/src/database.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-producer/test/store.test.mjs",
+        "apps/demo-producer/test/process.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-022",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Producer HTTP SDK, retry taxonomy, expectedEventId и status polling",
+      "dependencies": "BB-021",
+      "acceptance": "200/202/409/422/429/503 contract tests",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/sdk/src/index.ts",
+        "apps/demo-producer/src/dispatch.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/demo-producer/test/store.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-023",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Fastify strict intake/auth/quotas/idempotency",
+      "dependencies": "BB-016,022",
+      "acceptance": "REQ-REL-002, duplicate does not renew deadline",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/server.ts",
+        "apps/publisher/src/admission.ts",
+        "apps/publisher/src/auth.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-024",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Fork-aware tx builders для обоих transport, gas estimate/caps/balance",
+      "dependencies": "BB-001,008,013",
+      "acceptance": "Real tx roundtrip, infeasible gas case",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/chain/src/sign.ts",
+        "packages/chain/src/estimate.ts",
+        "packages/chain/src/cost.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/chain/test/transport.test.mjs",
+        "apps/publisher/test/qualify-dispatch.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "historicalEvidence": [
+        "infra/evidence/release-electra-78ee25a/qualification.json"
+      ],
+      "remainingCondition": "Оба transport builders проверены локально; свежая настоящая type-2/type-3 публикация требует EL/CL."
+    },
+    {
+      "id": "BB-025",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Durable prepared→signed→send coordinator, one unresolved nonce family/EOA",
+      "dependencies": "BB-017,024",
+      "acceptance": "Raw bytes saved before broadcast",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/dispatch-store.ts",
+        "apps/publisher/src/broadcast.ts",
+        "apps/publisher/src/sender-account.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/publisher/test/restart-sender.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-026",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "UNKNOWN reconciliation и safe identical rebroadcast",
+      "dependencies": "BB-025",
+      "acceptance": "Lost response, unknown consumed nonce",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/reconciliation.ts",
+        "apps/publisher/src/nonce-investigation.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-027",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Fee-only replacement lineage и reserve deltas",
+      "dependencies": "BB-026",
+      "acceptance": "Late original inclusion, immutable bytes",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/replacement.ts",
+        "apps/publisher/src/replacement-control.ts",
+        "apps/publisher/src/replacement-worker.ts",
+        "packages/ops/src/operations-publisher.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/replacement-operations.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-028",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "MVP FIFO/prefix/guard batcher, минимальная propagation deadline потомка и current-cost transport selection",
+      "dependencies": "BB-023..027",
+      "acceptance": "Both modes, no missing predecessor",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/queue-plan.ts",
+        "packages/scheduler/src/head.ts",
+        "apps/publisher/src/dispatch-worker.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/publisher/test/research-comparator.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-029",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Direct fallback SDK со стабильным envelope и отдельным durable sender",
+      "dependencies": "BB-021,024,026",
+      "acceptance": "Publisher late duplicate, expenses preserved",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/sdk/src/direct.ts",
+        "packages/sdk/src/direct-journal.ts",
+        "apps/demo-producer/src/direct-cli.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/qualify-direct.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "historicalEvidence": [
+        "infra/evidence/release-electra-78ee25a/qualification.json"
+      ],
+      "remainingCondition": "Durable direct sender и duplicate accounting реализованы; новая live fallback campaign требует EL/CL."
+    },
+    {
+      "id": "BB-030",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Publisher archive write/retry и tx evidence export",
+      "dependencies": "BB-008,025",
+      "acceptance": "Storage outage/retry, immutable object",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/archive.ts",
+        "packages/archive/src/worker.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/archive/test/minio.test.mjs",
+        "packages/archive/test/queue.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "historicalEvidence": [
+        "infra/evidence/release-electra-78ee25a/qualification.json"
+      ],
+      "remainingCondition": "Archive workers/retries реализованы; настоящий S3 gate блокируется отсутствием Docker и запретом netlink при native MinIO startup."
+    },
+    {
+      "id": "BB-031",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Bounded log scanner, ancestry, finalized tag и atomic scan checkpoint",
+      "dependencies": "BB-013,018",
+      "acceptance": "Range retry, no skipped block",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "apps/reader/src/scanner.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/scanner.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-032",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Independent retrieval adapter CL/EL/archive под qualified fork",
+      "dependencies": "BB-001,008,030,031",
+      "acceptance": "Full blob without publisher DB",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/reader/src/retrieve.ts",
+        "packages/chain/src/sources.ts",
+        "apps/reader/src/archive.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/qualify.mjs",
+        "apps/reader/test/archive-recovery.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "historicalEvidence": [
+        "infra/evidence/release-electra-78ee25a/qualification.json"
+      ],
+      "remainingCondition": "Независимая retrieval pipeline проверена с реальными bytes/KZG и явными HTTP fixtures; свежий EL/CL/S3 run недоступен."
+    },
+    {
+      "id": "BB-033",
+      "priority": "P0",
+      "originalOwner": "TL",
+      "task": "Unified verifier: binding→structure→records→authorization/schema",
+      "dependencies": "BB-006..009,032",
+      "acceptance": "Mixed invalid batch cases",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/reader/src/verifier-store.ts",
+        "apps/reader/src/retrieve.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/source-digest.test.mjs",
+        "apps/reader/test/projection.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-034",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Lane graph, late predecessors, conflicts, canonical prefix",
+      "dependencies": "BB-015,033",
+      "acceptance": "3→1→2, equivocation, independent lane continues",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "apps/reader/src/projections.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/projection.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-035",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Nonfinal reorg handling и finalized conflict HALT",
+      "dependencies": "BB-031,034",
+      "acceptance": "Controlled fork test",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "apps/reader/src/scanner.ts",
+        "apps/reader/src/projections.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/scanner.test.mjs",
+        "apps/reader/test/projection.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "historicalEvidence": [
+        "infra/evidence/release-electra-78ee25a/qualification.json"
+      ],
+      "remainingCondition": "Локальные reorg/finality cases проходят; новая управляемая ветка настоящей EL/CL сети не запускалась."
+    },
+    {
+      "id": "BB-036",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Read API, stable snapshots, safe payload visibility и SSE hints",
+      "dependencies": "BB-019,034",
+      "acceptance": "Pagination consistency/expiry/slow client",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/reader/src/event-read.ts",
+        "apps/reader/src/event-search.ts",
+        "apps/reader/src/event-pages.ts",
+        "apps/dashboard/src/notifications.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/event-content.mjs",
+        "apps/dashboard/test/reader-notifications.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-037",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Delivery poll/lease/ACK/NACK, remote cursor, retry/DLQ",
+      "dependencies": "BB-019,034",
+      "acceptance": "Concurrent poll, stale ACK, no skip",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/reader/src/delivery-claims.ts",
+        "apps/reader/src/delivery-outcomes.ts",
+        "apps/reader/src/delivery-replays.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/delivery-replay.mjs",
+        "apps/dashboard/test/auth.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-038",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Consumer SDK и SQLite inbox/business/cursor transaction",
+      "dependencies": "BB-009,037",
+      "acceptance": "Commit-before-ACK fault tests",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "packages/sdk/src/consumer.ts",
+        "apps/demo-consumer/src/store.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-consumer/test/consumer.test.mjs",
+        "apps/demo-consumer/test/crash.mjs",
+        "apps/reader/test/consumer-restart.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-039",
+      "priority": "P0",
+      "originalOwner": "QA",
+      "task": "Demo GPU lifecycle projection и deterministic acceptance fixture",
+      "dependencies": "BB-021,038",
+      "acceptance": "60events, expected per-lane projections",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "apps/demo-consumer/src/business.ts",
+        "fixtures/gpu-acceptance/expected.json"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-consumer/test/handler.test.mjs",
+        "apps/reader/test/compare-a2.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-040",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Checkpoint reader states и full signed bound verification",
+      "dependencies": "BB-012,034",
+      "acceptance": "Empty/older/conflicting/unresolved checkpoint",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "apps/reader/src/checkpoints.ts",
+        "apps/reader/src/checkpoint-read.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/reader/test/checkpoints.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-041",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Independent full restore/backfill, gap report и archive coverage",
+      "dependencies": "BB-032..038",
+      "acceptance": "Empty DB restore with publisher blocked",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json"
+      ],
+      "implementation": [
+        "packages/ops/src/reader-rebuild.ts",
+        "packages/ops/src/reader-rebuild-worker.ts",
+        "apps/reader/src/recovery-operations.ts",
+        "infra/recovery/reader-native.sh"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/reader-rebuild.integration.mjs",
+        "apps/reader/test/recovery-operations.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Native reader-only rebuild/GAP/crypto/compare проходят; живое независимое восстановление из действующего EL/CL/S3 требует стенда."
+    },
+    {
+      "id": "BB-042",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Pure policy input/output, deterministic tie-break и explain schema",
+      "dependencies": "BB-028",
+      "acceptance": "Replay same snapshot identical plan",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "scheduler",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json"
+      ],
+      "implementation": [
+        "packages/scheduler/src/weighted.ts",
+        "packages/scheduler/src/head.ts",
+        "apps/publisher/src/queue-plan.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/scheduler/test/weighted-discovery.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-043",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Indexed global deadline summary и оптимизация descendant propagation для bounded100000queue",
+      "dependencies": "BB-016,042",
+      "acceptance": "Due lane outside discovery page",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "scheduler",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/producer-discovery.ts",
+        "apps/publisher/src/queue-plan.ts",
+        "packages/db/migrations/publisher/021_producer_discovery.sql"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/discovery-fairness.test.mjs",
+        "apps/publisher/test/full-tick-profile.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-044",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Producer-level DRR, normal reserve20%, dynamic virtual heads",
+      "dependencies": "BB-042,043",
+      "acceptance": "Stream split, mixed sizes/classes",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "scheduler",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json"
+      ],
+      "implementation": [
+        "packages/scheduler/src/weighted.ts",
+        "apps/publisher/src/producer-discovery.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/scheduler/test/weighted-discovery.test.mjs",
+        "apps/publisher/test/discovery-fairness.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-045",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Durable credit/round/cursor, progress-only CAS, attempt ledger compensation",
+      "dependencies": "BB-017,044",
+      "acceptance": "Empty plan/WAIT/replan no double-credit",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "scheduler",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/fair-state.ts",
+        "apps/publisher/src/dispatch-store.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/publisher/test/discovery-restart.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-046",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Urgent global/per-producer byte token buckets и policy entitlements",
+      "dependencies": "BB-023,044",
+      "acceptance": "Duplicate/flood/restart refill",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "scheduler",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/admission.ts",
+        "apps/publisher/src/policy.ts",
+        "packages/db/migrations/publisher/020_intake_evidence.sql"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission.test.mjs",
+        "apps/publisher/test/urgent-quota.test.mjs",
+        "apps/publisher/test/urgent-quota-restart.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-047",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Causal EWMA wait policy, stale/orphaned quote guard",
+      "dependencies": "BB-024,042..046",
+      "acceptance": "Future leakage test, ablations",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "scheduler",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json"
+      ],
+      "implementation": [
+        "packages/scheduler/src/predictor.ts",
+        "apps/publisher/src/arrival-observer.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/scheduler/test/predictor.test.mjs",
+        "apps/benchmark-runner/test/core-replay.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-048",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "Scheduler saturation/100000queue profiling и fairness invariants",
+      "dependencies": "BB-043..047",
+      "acceptance": "REQ-NFR-002, bounded memory/scans",
+      "status": "IMPLEMENTED_DIAGNOSTIC_PASS",
+      "owner": "scheduler",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json"
+      ],
+      "implementation": [
+        "apps/publisher/src/discovery-metrics.ts",
+        "apps/publisher/src/queue-plan.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/full-tick-profile.mjs",
+        "apps/publisher/test/discovery-fairness.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Нормативная reference-host qualification остаётся в BB-058; measured/final runtime delta раскрыт."
+    },
+    {
+      "id": "BB-049",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Scoped API keys/RBAC, BFF sessions, CSRF, audit",
+      "dependencies": "BB-023,036",
+      "acceptance": "Role matrix negative cases",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json"
+      ],
+      "implementation": [
+        "apps/dashboard/src/auth.ts",
+        "apps/dashboard/src/server.ts",
+        "apps/publisher/src/auth.ts",
+        "apps/dashboard/src/initial-setup.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/auth.test.mjs",
+        "apps/dashboard/test/initial-setup.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-050",
+      "priority": "P0",
+      "originalOwner": "FE",
+      "task": "Исходные navigation shells и Explorer: independent states, events/occurrences/gaps/conflicts",
+      "dependencies": "BB-036,049",
+      "acceptance": "UI E2E and keyboard navigation",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json"
+      ],
+      "implementation": [
+        "apps/dashboard/web/ui/jobs.tsx",
+        "apps/dashboard/src/server.ts",
+        "apps/reader/src/event-read.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/browser.test.mjs",
+        "apps/dashboard/test/event-content.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-051",
+      "priority": "P0",
+      "originalOwner": "FE",
+      "task": "Базовый policy editor/control API MVP: revision/dry-run/activation/history/safe flush; full-scheduler fields расширяются после M5",
+      "dependencies": "BB-028,049",
+      "acceptance": "Conflict409, no manifest mutation",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json"
+      ],
+      "implementation": [
+        "apps/dashboard/web/ui/policy-editor.tsx",
+        "apps/publisher/src/policy-control.ts",
+        "apps/publisher/src/scheduler-flush.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/policy-browser.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-052",
+      "priority": "P1",
+      "originalOwner": "FE",
+      "task": "Benchmark Lab: preset selection/run status/comparison/export",
+      "dependencies": "BB-049,063",
+      "acceptance": "No fake data or implied measured savings",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "apps/dashboard/web/ui/benchmarks.tsx",
+        "apps/dashboard/src/benchmark-routes.ts",
+        "apps/dashboard/src/benchmark-export-routes.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/benchmark-research.mjs",
+        "apps/dashboard/test/auth.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-053",
+      "priority": "P0",
+      "originalOwner": "CH",
+      "task": "Compose profiles, health/readiness, limits и graceful shutdown",
+      "dependencies": "BB-003,020,025,038",
+      "acceptance": "Slow deps/SIGTERM/SIGKILL",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "infra/compose/compose.yaml",
+        "packages/ops/src/dev.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/compose.integration.mjs",
+        "packages/ops/test/dev.integration.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Native restart и process supervision проверены; Docker Compose lifecycle и slow-dependency campaign блокируются отсутствием engine."
+    },
+    {
+      "id": "BB-054",
+      "priority": "P0",
+      "originalOwner": "BE",
+      "task": "Structured logs/traces/metrics, cardinality limits и redaction",
+      "dependencies": "BB-025,031,037",
+      "acceptance": "Secret tests, bounded series",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "packages/observability/src/metrics.ts",
+        "packages/observability/src/tracing.ts",
+        "packages/observability/src/collectors.ts",
+        "packages/observability/src/logging.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/observability/test/telemetry.test.mjs",
+        "packages/observability/test/tracing.test.mjs",
+        "packages/observability/test/collectors.integration.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-055",
+      "priority": "P1",
+      "originalOwner": "CH",
+      "task": "Alerts и numbered operational runbooks",
+      "dependencies": "BB-054",
+      "acceptance": "Fault→alert→operator action evidence",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json"
+      ],
+      "implementation": [
+        "packages/observability/src/alerts.ts",
+        "infra/monitoring/alerts.rules.yml",
+        "docs/15_RUNBOOKS.md",
+        "packages/ops/src/operations-cli.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/observability/test/telemetry.test.mjs",
+        "apps/dashboard/test/ops-runbooks.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Actual UNKNOWN→protected metrics→CLI reconciliation→resolved проходит; полный production fault/alert-routing campaign не квалифицирован."
+    },
+    {
+      "id": "BB-056",
+      "priority": "P1",
+      "originalOwner": "CH",
+      "task": "Backup/export bundle и isolated restore drill",
+      "dependencies": "BB-020,030,041",
+      "acceptance": "Measured DR RPO/RTO",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json"
+      ],
+      "implementation": [
+        "packages/ops/src/full-backup.ts",
+        "packages/ops/src/full-archive.ts",
+        "packages/ops/src/recovery-verification.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/full-backup.integration.mjs",
+        "packages/ops/test/recovery-prefix.integration.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Полный encrypted backup и requested-prefix восстановление проходят; live activation, S3 backend и reference-host DR RPO/RTO не подтверждены."
+    },
+    {
+      "id": "BB-057",
+      "priority": "P0",
+      "originalOwner": "TL",
+      "task": "Threat model review, quotas/body bounds, archive SSRF/XSS defenses",
+      "dependencies": "BB-049,050,051,053,054",
+      "acceptance": "Security test report",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "scripts/security/README.md"
+      ],
+      "implementation": [
+        "docs/10_SECURITY.md",
+        "scripts/security/scan.py",
+        ".github/workflows/security.yml",
+        "apps/dashboard/src/auth.ts"
+      ],
+      "verificationEntryPoints": [
+        "scripts/security/test_scan.py",
+        "apps/dashboard/test/auth.test.mjs",
+        "apps/dashboard/test/event-content.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Source security scan выполняется отдельно; pinned images содержат HIGH/CRITICAL, один registry input недоступен. Общий security gate не PASS."
+    },
+    {
+      "id": "BB-058",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "Reference-host performance tests и reproducible profiles",
+      "dependencies": "BB-048,053",
+      "acceptance": "Admission/scheduler/RTO targets with raw data",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "scheduler",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json",
+        "infra/evidence/main-verification-2026-11-30/prior-checks/index.json"
+      ],
+      "implementation": [
+        "apps/publisher/test/nfr-host.mjs",
+        "apps/publisher/test/nfr-runtime.mjs",
+        "scripts/test/nfr.sh"
+      ],
+      "verificationEntryPoints": [
+        "apps/publisher/test/admission-profile.mjs",
+        "apps/publisher/test/full-tick-profile.mjs",
+        "apps/reader/test/reader-restart.mjs",
+        "apps/reader/test/consumer-restart.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Полные diagnostic runs выполнены; 9 наблюдаемых CPU/tmpfs и неизвестные cgroup/SSD не соответствуют подтверждённому reference host."
+    },
+    {
+      "id": "BB-059",
+      "priority": "P1",
+      "originalOwner": "CH",
+      "task": "Release promotion/rollback rehearsal без tx/history deletion",
+      "dependencies": "BB-055,056",
+      "acceptance": "Reconcile before resume",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json"
+      ],
+      "implementation": [
+        "scripts/release/prepare.py",
+        "scripts/release/verify.py",
+        "apps/publisher/src/runtime-control.ts",
+        "docs/operations/RELEASE_TRANSITION.md"
+      ],
+      "verificationEntryPoints": [
+        "packages/ops/test/release-transition.integration.mjs",
+        "scripts/release/test_verify.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Native old-runtime→upgrade→old startup refusal→current reconciliation/resume проходит; живой production cutover/rollback остаётся отдельной квалификацией."
+    },
+    {
+      "id": "BB-060",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "Freeze hypotheses, metrics, workload matrix, tuning budget и seeds",
+      "dependencies": "BB-042, reference sources",
+      "acceptance": "Preregistered experiment manifest",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "research",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "apps/benchmark-runner/protocol/r1-campaign-v1.json",
+        "apps/benchmark-runner/analysis/campaign_plan.py",
+        "apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/campaign_test.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-061",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "8 comparator presets на общем codec/admission/fee engine",
+      "dependencies": "BB-047,060",
+      "acceptance": "No privileged resources/future information",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "research",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "apps/benchmark-runner/src/baselines.ts",
+        "apps/publisher/src/research-comparator.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/baselines.test.mjs",
+        "apps/publisher/test/research-comparator.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-062",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "Workload/fee trace generators и deterministic replay harness",
+      "dependencies": "BB-060,061",
+      "acceptance": "Same offered cohort per paired run",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "research",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "apps/benchmark-runner/src/network-workload.ts",
+        "apps/dashboard/src/benchmark-network-faults.ts",
+        "apps/benchmark-runner/src/core-run.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/network-workload.test.mjs",
+        "apps/dashboard/test/benchmark-network-faults.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-063",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Benchmark run lifecycle, resumable export/checksums и analysis API",
+      "dependencies": "BB-062",
+      "acceptance": "Incomplete run retained, status contract",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "research",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "apps/benchmark-runner/analysis/campaign.py",
+        "apps/benchmark-runner/analysis/capture_runtime.py",
+        "apps/dashboard/src/benchmark-network-comparison-journal.ts",
+        "apps/dashboard/src/benchmark-network-comparison-worker.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/campaign_test.py",
+        "apps/dashboard/test/benchmark-network-comparison-worker.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-064",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "Calibrate simulated gas against real execution на каждом fork",
+      "dependencies": "BB-024,063",
+      "acceptance": "Error distribution и model correction",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "research",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "apps/benchmark-runner/src/core-run.ts",
+        "infra/evidence/benchmark-gas-electra.json"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/analysis/verify_bundle.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "historicalEvidence": [
+        "infra/evidence/release-electra-78ee25a/qualification.json"
+      ],
+      "remainingCondition": "Сохранены исторические 6 gas observations Electra/Prague; новой полной fork-wide calibration/error distribution без EL/CL нет."
+    },
+    {
+      "id": "BB-065",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "Training/held-out paired comparisons и ablations",
+      "dependencies": "BB-058,064",
+      "acceptance": "Raw runs, intervals, negative results",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "research",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "apps/benchmark-runner/analysis/campaign.py",
+        "apps/benchmark-runner/analysis/campaign_analysis.py",
+        "apps/benchmark-runner/src/core-selection.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/core-selection.test.mjs",
+        "apps/benchmark-runner/test/campaign_test.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Workflow исполнен на25-group core slice и49-group diagnostic matrix; полный5024-group план превышает доступное хранилище. Нет полного G7 и settled экономического вывода."
+    },
+    {
+      "id": "BB-066",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Research report и корректная формулировка собственного вклада",
+      "dependencies": "BB-065",
+      "acceptance": "Strong baseline comparison, limitations",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "research",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "apps/benchmark-runner/analysis/campaign_analysis.py",
+        "apps/benchmark-runner/CAMPAIGNS.md"
+      ],
+      "verificationEntryPoints": [
+        "apps/benchmark-runner/test/campaign_test.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Подготовлен полный отчёт фактически выполненного исследования; полные статистические утверждения ограничены scope/resource/UNRESOLVED результатами BB-065."
+    },
+    {
+      "id": "BB-067",
+      "priority": "P0",
+      "originalOwner": "QA",
+      "task": "Сквозная P0 acceptance campaign G0–G4",
+      "dependencies": "BB-039,041,049,053,057",
+      "acceptance": "All mandatory P0 assertions pass",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json"
+      ],
+      "implementation": [
+        "docs/16_ACCEPTANCE.md",
+        "scripts/release/acceptance.py",
+        "package.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/release/test_verify.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Локальная функциональная кампания проходит; свежий полный G0–G4 требует live chain и закрытого security gate."
+    },
+    {
+      "id": "BB-068",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "R1 campaign G5–G7 и новые APP/CLOUD, предварительная traceability evidence",
+      "dependencies": "BB-040,055..059,065..067,081,082",
+      "acceptance": "No unresolved S0/S1, G5–G7 ready; G8 после BB-069/070",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "docs/RESEARCH_R1_STATUS_2026-11-30.md"
+      ],
+      "implementation": [
+        "R1_STATUS.md",
+        "scripts/spec/trace-plan.tsv",
+        "docs/16_ACCEPTANCE.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/test/nfr.sh",
+        "apps/benchmark-runner/test/campaign_test.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Реализация и локальные APP/CLOUD/fault/recovery проверки есть; G5–G7 ограничены S3/ptrace, reference host, полной matrix и live network."
+    },
+    {
+      "id": "BB-069",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Clean-room setup/run/recovery, README/API/runbooks и полный release/course bundle",
+      "dependencies": "BB-068,087",
+      "acceptance": "Другой инженер повторяет demo",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json",
+        "infra/evidence/main-release-2026-11-30/qualification/qualification.json"
+      ],
+      "implementation": [
+        "README.md",
+        "Makefile",
+        "scripts/release/prepare.py",
+        "scripts/release/bundle.py"
+      ],
+      "verificationEntryPoints": [
+        "scripts/release/test_verify.py",
+        "scripts/release/benchmark-inputs.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Автоматическая чистая сборка c0f64e49, integrity verification, отдельная offline установка, actual browser и full restore на том же host прошли. Независимое внешнее воспроизведение demo другим инженером и полный release ACCEPT требуют отдельной квалификации."
+    },
+    {
+      "id": "BB-070",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Ownership handoff, known limitations, roadmap, version freeze и финальное закрытие G8",
+      "dependencies": "BB-069",
+      "acceptance": "Подписанный финальный G0–G8 acceptance record",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json"
+      ],
+      "implementation": [
+        "scripts/release/acceptance.py",
+        "scripts/release/verify.py",
+        "scripts/release/README.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/release/test_signature.py"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Подписанный acceptance verifier реализован; настоящие owner/reviewer handoff и trusted G0–G8 ACCEPT требуют внешнего действия."
+    },
+    {
+      "id": "BB-071",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Матрица12критериев, metadata темы/подразделения/личного календаря и полный scope v1.1",
+      "dependencies": "Нет",
+      "acceptance": "C0, REQ-COURSE-001,002; unknown значения явно отмечены",
+      "status": "EXTERNAL_ACTION_REQUIRED",
+      "owner": "integrator",
+      "evidence": [
+        "appendices/F_COURSEWORK_EVIDENCE.md"
+      ],
+      "implementation": [
+        "docs/22_COURSEWORK_ALIGNMENT.md",
+        "appendices/F_COURSEWORK_EVIDENCE.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "implementationAssessment": "EXTERNAL_RECORDS_PREPARED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Реквизиты, утверждение темы и личный календарь определяет владелец/кафедра."
+    },
+    {
+      "id": "BB-072",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Class/sequence UML, data dictionaries и UI prototype/rationale для полного состава",
+      "dependencies": "BB-071,014,021",
+      "acceptance": "REQ-COURSE-008..010, актуальные diagrams и объяснение",
+      "status": "ARTIFACTS_BASELINE_VERIFIED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/course-artifact-integrity.json"
+      ],
+      "implementation": [
+        "coursework/uml/README.md",
+        "appendices/E_UML_MODELS.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "implementationAssessment": "PRESERVED_ARTIFACTS",
+      "verificationScope": "Сохранённый курсовой выпуск; academic paths находятся в полном source ZIP/Git history, не обязательны для standalone runtime candidate.",
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-073",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "JobDraft/reservations/receipts/audit migrations, backfill и общий JobCreated transaction helper",
+      "dependencies": "BB-021,072",
+      "acceptance": "REQ-APP-001,003,005,014; T-APP-001,003,005",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json"
+      ],
+      "implementation": [
+        "apps/demo-producer/migrations/002_drafts.sql",
+        "apps/demo-producer/src/drafts.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-producer/test/drafts.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-074",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Private CRUD API, granular jobGrants, revision/idempotency/quota, trusted BFF actor",
+      "dependencies": "BB-073,049",
+      "acceptance": "REQ-APP-002,004,008,010,013; T-APP-002,004,008,009,012",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json"
+      ],
+      "implementation": [
+        "apps/demo-producer/src/draft-api.ts",
+        "apps/demo-producer/src/draft-auth.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-producer/test/integration/draft-api.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-075",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Publish атомарно связывает draft/business/outbox/lane/receipt; crash/delete/publish races",
+      "dependencies": "BB-074,022",
+      "acceptance": "REQ-APP-006,007,009,017,018; T-APP-006,007,008",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json"
+      ],
+      "implementation": [
+        "apps/demo-producer/src/draft-service.ts",
+        "apps/demo-producer/src/store.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/demo-producer/test/drafts.test.mjs",
+        "apps/demo-producer/test/integration/draft-api.test.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-076",
+      "priority": "P1",
+      "originalOwner": "FE",
+      "task": "Jobs/new/detail CRUD и публикация, самостоятельный Users onboarding, local status UI",
+      "dependencies": "BB-075,050,051",
+      "acceptance": "REQ-APP-002,011,015,016; T-APP-002,009,010",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json"
+      ],
+      "implementation": [
+        "apps/dashboard/web/ui/jobs.tsx",
+        "apps/dashboard/web/ui/admin-setup.tsx",
+        "apps/dashboard/src/users.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/browser.test.mjs",
+        "apps/dashboard/test/initial-setup-browser.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-077",
+      "priority": "P1",
+      "originalOwner": "CH",
+      "task": "Квалифицировать настоящую общую PostgreSQL на сервере A либо у hosted provider, отдельные schema/roles, TLS и migrations",
+      "dependencies": "BB-071,014",
+      "acceptance": "REQ-CLOUD-001..005; реальные persistence/RLS и доступ клиента B через BFF, Supabase необязателен; mock и один test host не подменяют двухмашинную топологию",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json",
+        "infra/evidence/main-recovery-2026-11-30/qualification-2/result.json"
+      ],
+      "implementation": [
+        "packages/db/migrations/cloud/001_workspace.sql",
+        "apps/dashboard/src/cloud.ts"
+      ],
+      "verificationEntryPoints": [
+        "packages/db/test/cloud-rls.mjs",
+        "apps/dashboard/test/cloud-workspace.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Топология A=сервер+PostgreSQL, B=клиент принята как USER_CONFIRMED. Native TLS/RLS/migrations проходят; нового внешнего deployment observation текущей main нет."
+    },
+    {
+      "id": "BB-078",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Cloud repositories/views/notes/profile, context/RLS, CAS, quota locks, sanitized receipts",
+      "dependencies": "BB-077,049",
+      "acceptance": "REQ-CLOUD-002,004..007,010..012; T-CLOUD-002,004..007,010",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json",
+        "infra/evidence/main-recovery-2026-11-30/qualification-2/result.json"
+      ],
+      "implementation": [
+        "apps/dashboard/src/cloud-documents.ts",
+        "apps/dashboard/src/cloud-receipts.ts",
+        "apps/dashboard/src/cloud-members.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/cloud-workspace.mjs",
+        "packages/db/test/cloud-rls.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-079",
+      "priority": "P1",
+      "originalOwner": "BE",
+      "task": "Owner provisioning и local/cloud partial-failure recovery без distributed ACID",
+      "dependencies": "BB-078,074",
+      "acceptance": "REQ-CLOUD-014, T-CLOUD-011; session revoke и grants",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json",
+        "infra/evidence/main-recovery-2026-11-30/qualification-2/result.json"
+      ],
+      "implementation": [
+        "apps/dashboard/src/cloud-bootstrap.ts",
+        "apps/dashboard/src/users.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/cloud-workspace.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-080",
+      "priority": "P1",
+      "originalOwner": "FE",
+      "task": "Workspace/profile/shared views/notes UI, second-device refresh и conflict/outage states",
+      "dependencies": "BB-078,079,050",
+      "acceptance": "REQ-CLOUD-008,009,016,018; T-CLOUD-007..009",
+      "status": "IMPLEMENTED_LOCAL_PASS",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-verification-2026-11-30/final-browser-1/result.json",
+        "infra/evidence/main-recovery-2026-11-30/qualification-2/result.json"
+      ],
+      "implementation": [
+        "apps/dashboard/web/ui/workspaces.tsx",
+        "apps/dashboard/web/ui/cloud-profile.tsx",
+        "apps/dashboard/web/ui/workspace-list.ts"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/cloud-workspace.mjs",
+        "apps/dashboard/test/cloud-browser.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates."
+    },
+    {
+      "id": "BB-081",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "Полная APP/CLOUD security/fault/functional campaign с фактическими artifacts",
+      "dependencies": "BB-075,076,080,057",
+      "acceptance": "T-APP-001..012, T-CLOUD-001..012; traceability PASS/FAIL/BLOCKED",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json",
+        "infra/evidence/main-recovery-2026-11-30/qualification-2/result.json"
+      ],
+      "implementation": [
+        "apps/dashboard/test/cloud-workspace.mjs",
+        "apps/dashboard/test/cloud-restore.mjs",
+        "scripts/fault.sh"
+      ],
+      "verificationEntryPoints": [
+        "packages/db/test/cloud-rls.mjs",
+        "apps/dashboard/test/cloud-workspace.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Текущие локальные APP/CLOUD/browser/restore suites проходят; полный нормативный fault/deployment campaign остаётся ограничен средой."
+    },
+    {
+      "id": "BB-082",
+      "priority": "P1",
+      "originalOwner": "CH",
+      "task": "Course-demo HTTPS, remote backup/restore, credentials rotation и RB-13/RB-14",
+      "dependencies": "BB-077,080,056",
+      "acceptance": "REQ-CLOUD-013,015..017; restore/health/2device evidence",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/final-core-1/result.json",
+        "infra/evidence/main-operations-2026-11-30/qualification-1/result.json",
+        "infra/evidence/main-recovery-2026-11-30/qualification-2/result.json"
+      ],
+      "implementation": [
+        "packages/ops/src/postgres-recovery.ts",
+        "apps/dashboard/src/cloud-bootstrap.ts",
+        "docs/15_RUNBOOKS.md"
+      ],
+      "verificationEntryPoints": [
+        "apps/dashboard/test/cloud-restore.mjs",
+        "packages/ops/test/postgres-drill.integration.mjs"
+      ],
+      "implementationAssessment": "IMPLEMENTED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Native TLS/backup/restore/revocation работают; прежняя A→B топология принята. Новая квалификация целевого HTTPS deployment не выполнялась."
+    },
+    {
+      "id": "BB-083",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Отчёт: введение/аналоги/проектирование/результаты/заключение, bibliography map",
+      "dependencies": "BB-072,066",
+      "acceptance": "REQ-COURSE-006..010,015,016; T-COURSE-002..004,006,007",
+      "status": "ARTIFACTS_BASELINE_VERIFIED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/course-artifact-integrity.json"
+      ],
+      "implementation": [
+        "coursework/report/2026-11-30/artifact-manifest.json",
+        "coursework/report/README.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "implementationAssessment": "PRESERVED_ARTIFACTS",
+      "verificationScope": "Сохранённый курсовой выпуск; academic paths находятся в полном source ZIP/Git history, не обязательны для standalone runtime candidate.",
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-084",
+      "priority": "P1",
+      "originalOwner": "FE",
+      "task": "Полная actual userguide,45SC plan, local/cloud CRUD, code excerpts фактического release",
+      "dependencies": "BB-076,080,081,082,052",
+      "acceptance": "REQ-COURSE-011..014,017; SC-045 только если AI внедрён",
+      "status": "ARTIFACTS_BASELINE_VERIFIED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/course-artifact-integrity.json"
+      ],
+      "implementation": [
+        "coursework/CODE_UPDATE_2026-11-30.md",
+        "coursework/report/2026-11-30/artifact-manifest.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "implementationAssessment": "PRESERVED_ARTIFACTS",
+      "verificationScope": "Сохранённый курсовой выпуск; academic paths находятся в полном source ZIP/Git history, не обязательны для standalone runtime candidate.",
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-085",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Собрать официальный отчёт DOCX/PDF,autoTOC,format/styles,figure/table refs и render QA",
+      "dependencies": "BB-083,084",
+      "acceptance": "REQ-COURSE-003..005,018; T-COURSE-001,005,007",
+      "status": "ARTIFACTS_BASELINE_VERIFIED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/course-artifact-integrity.json"
+      ],
+      "implementation": [
+        "coursework/report/2026-11-30/artifact-manifest.json",
+        "coursework/report/2026-11-30/source/page-review.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "implementationAssessment": "PRESERVED_ARTIFACTS",
+      "verificationScope": "Сохранённый курсовой выпуск; academic paths находятся в полном source ZIP/Git history, не обязательны для standalone runtime candidate.",
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-086",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Презентация,live script,ответы,optional video,репетиция на frozen release",
+      "dependencies": "BB-085,081,066",
+      "acceptance": "REQ-COURSE-019,020; T-COURSE-012, C4",
+      "status": "ARTIFACTS_BASELINE_VERIFIED",
+      "owner": "integrator",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/course-artifact-integrity.json"
+      ],
+      "implementation": [
+        "coursework/defense/README.md",
+        "coursework/defense/2026-11-30/qa/final-visual-review.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "implementationAssessment": "PRESERVED_ARTIFACTS",
+      "verificationScope": "Сохранённый курсовой выпуск; academic paths находятся в полном source ZIP/Git history, не обязательны для standalone runtime candidate.",
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework",
+      "remainingCondition": "Презентация и сценарий сохранены; живая репетиция с пользователем/проектором не подтверждена."
+    },
+    {
+      "id": "BB-087",
+      "priority": "P1",
+      "originalOwner": "QA",
+      "task": "Сверить C1–C4 и всю расширенную traceability; сформировать учебный submission candidate",
+      "dependencies": "BB-081,082,085,086,068",
+      "acceptance": "Все12базовых критериев имеют доказательства готовности; C5 ещё не выдуман",
+      "status": "IMPLEMENTED_QUALIFICATION_BLOCKED",
+      "owner": "release",
+      "evidence": [
+        "infra/evidence/main-verification-2026-11-30/course-artifact-integrity.json"
+      ],
+      "implementation": [
+        "appendices/F_COURSEWORK_EVIDENCE.md",
+        "coursework/report/2026-11-30/artifact-manifest.json"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "implementationAssessment": "PRESERVED_ARTIFACTS",
+      "verificationScope": "Сохранённый курсовой выпуск; academic paths находятся в полном source ZIP/Git history, не обязательны для standalone runtime candidate.",
+      "remainingCondition": "Целостность сохранённого учебного комплекта проверена; полный main R1 и внешние C0/C4 не переименованы в PASS.",
+      "sourceRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+      "sourceBundle": "preserved-coursework"
+    },
+    {
+      "id": "BB-088",
+      "priority": "P1",
+      "originalOwner": "TL",
+      "task": "Зафиксировать фактическую подачу/защиту/замечания и выполнить оставшиеся разрешённые исправления",
+      "dependencies": "BB-070,087",
+      "acceptance": "C5; подтверждения внешних действий, оценка только фактическая",
+      "status": "EXTERNAL_ACTION_REQUIRED",
+      "owner": "integrator",
+      "evidence": [
+        "appendices/F_COURSEWORK_EVIDENCE.md"
+      ],
+      "implementation": [
+        "appendices/F_COURSEWORK_EVIDENCE.md",
+        "docs/23_REPORT_AND_DEFENSE.md"
+      ],
+      "verificationEntryPoints": [
+        "scripts/course/check.py"
+      ],
+      "implementationAssessment": "EXTERNAL_RECORDS_PREPARED",
+      "verificationScope": "Фактические локальные проверки; не является автоматическим PASS зависимых G-gates.",
+      "remainingCondition": "Фактические подача, защита, оценка и замечания фиксируются только после внешних действий."
+    }
+  ],
+  "evidencePolicy": "Original run inventories, timestamps, failures and runtime hashes are preserved. No working-tree run is retroactively attributed to its parent commit. P2 BB-201..209 remains explicitly deferred.",
+  "statusCounts": {
+    "IMPLEMENTED_QUALIFICATION_BLOCKED": 26,
+    "IMPLEMENTED_LOCAL_PASS": 53,
+    "IMPLEMENTED_CI_NOT_OBSERVED": 1,
+    "IMPLEMENTED_DIAGNOSTIC_PASS": 1,
+    "EXTERNAL_ACTION_REQUIRED": 2,
+    "ARTIFACTS_BASELINE_VERIFIED": 5
+  }
+}

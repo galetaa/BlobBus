@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: measure complete production dispatch decisions on a durably admitted queue
+ok 1 - measure complete production dispatch decisions on a durably admitted queue
+  ---
+  duration_ms: 4015.460033
+  type: 'test'
+  ...
+# {"mode":"smoke","rows":400,"ticks":4,"p95Ms":130.18241999999964}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4396.972877

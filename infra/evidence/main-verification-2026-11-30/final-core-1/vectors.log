@@ -1,0 +1,70 @@
+
+> blobbus@ protocol:vectors /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors
+
+
+> @blobbus/protocol@1.0.0 vectors /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/protocol
+> pnpm run build && node --test test/vectors.test.mjs
+
+
+> @blobbus/protocol@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/protocol
+> tsc -b tsconfig.json tsconfig.node.json
+
+TAP version 13
+# Subtest: Appendix C EIP-712 digests, lane and producer recovery
+ok 1 - Appendix C EIP-712 digests, lane and producer recovery
+  ---
+  duration_ms: 28.961534
+  type: 'test'
+  ...
+# Subtest: Appendix C exact record, ABI bytes and 31-byte frame
+ok 2 - Appendix C exact record, ABI bytes and 31-byte frame
+  ---
+  duration_ms: 2.932878
+  type: 'test'
+  ...
+# Subtest: ABI structural failures reject the entire batch; bounded semantic errors survive decode
+ok 3 - ABI structural failures reject the entire batch; bounded semantic errors survive decode
+  ---
+  duration_ms: 2.344894
+  type: 'test'
+  ...
+# Subtest: Physical byte cap is independent of record count and payload size
+ok 4 - Physical byte cap is independent of record count and payload size
+  ---
+  duration_ms: 6.969674
+  type: 'test'
+  ...
+# Subtest: BB-1 outbound bytes require a verified record in the same context
+ok 5 - BB-1 outbound bytes require a verified record in the same context
+  ---
+  duration_ms: 8.993115
+  type: 'test'
+  ...
+# Subtest: Decoder bounds the array and each dynamic offset/length at every high-byte position
+ok 6 - Decoder bounds the array and each dynamic offset/length at every high-byte position
+  ---
+  duration_ms: 1.53699
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176.90563
+
+> @blobbus/contracts@ vectors /workspace/scratch/988189d51dc5/work/BlobBus-unlib/contracts
+> forge test --match-contract ReferenceVectorTest
+
+No files changed, compilation skipped
+
+Ran 2 tests for test/ReferenceVector.t.sol:ReferenceVectorTest
+[PASS] testAppendixCABI() (gas: 3106)
+[PASS] testAppendixCEventCheckpointAndLane() (gas: 20901)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 622.43µs (313.08µs CPU time)
+
+Ran 1 test suite in 1.56ms (622.43µs CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

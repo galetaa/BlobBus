@@ -1,6 +1,6 @@
 # 15. Runbooks: диагностика и восстановление
 
-**Версия:** 1.1.0. Эти процедуры являются обязательным заданием на CLI и эксплуатационные тесты будущей реализации. Команды `pnpm ops -- ...` отсутствуют в архиве ТЗ и должны быть реализованы разработчиком. Значения в `<...>` — placeholders, не готовые credentials или реальные идентификаторы.
+**Версия:** 1.1.0. Эти процедуры задают обязательные CLI и эксплуатационные проверки. В текущей основной ветке реализован `pnpm ops -- ...`; точные параметры, права, operation receipts и exit codes приведены в [руководстве CLI](operations/OPERATOR_CLI.md), [Reader recovery](operations/READER_RECOVERY.md), [nonce replacement](operations/NONCE_REPLACEMENT.md) и [полном backup](operations/FULL_BACKUP.md). Значения в `<...>` — placeholders, не готовые credentials или реальные идентификаторы. Наличие команды не подменяет сетевое, эксплуатационное либо независимое release evidence.
 
 P0 процедуры применяются к фиксированному finalized block range и не зависят от signed Checkpoint. Все проверки «до checkpoint» и команды `checkpoints verify` в этом документе относятся к P1 и обязательны для полного R1; в MVP они заменяются отчетом проверенного диапазона без заявления producer completeness. Самостоятельная перестройка reader index остается P0.
 
@@ -65,6 +65,8 @@ pnpm ops -- attempts reconcile --id '<attemptId>' --apply --expected-revision '<
 9. Resume account только после устранения блокирующей неопределенности. R1 допускает максимум один unresolved broadcast attempt на publisher EOA и останавливает новые assignments за неразрешенным nonce; после canonical mined receipt любого status разрешен следующий nonce без ожидания FINALIZED, если доступного бюджета хватает с учетом сохраненных upper reservations. Это не разрешает повторно планировать события nonfinal REVERTED. Зафиксировать фактические timings, RPC evidence и остаточные UNKNOWN; unresolved case не закрывать как success.
 
 ## RB-02. Блокирующий account nonce / недостаточная fee
+
+Реализованные команды, DTO, права и результаты: [операторская инструкция RB-02](operations/NONCE_REPLACEMENT.md).
 
 **Триггер:** текущий unresolved nonce долго pending, fee ниже рынка либо недостаточно средств на зарезервированное обязательство. Несколько одновременно unresolved nonces возможны как последствие reorg ранее INCLUDED транзакций или внешнего нарушения ownership; обычный R1 scheduler не создает конвейер нескольких pending broadcast attempts.
 
@@ -136,9 +138,11 @@ pnpm ops -- config transition --plan '<validatedPlanId>' --dry-run --reason '<in
 
 ```bash
 pnpm ops -- chain reorg-inspect --from-block '<blockNumber>' --json
-pnpm ops -- reader rescan --from-block '<commonAncestor>' --to-block '<head>' --dry-run --reason '<incidentId>'
+pnpm ops -- reader rescan --from-block '<finalized-range-start>' --to-block '<last-finalized>' --dry-run --reason '<incidentId>'
 pnpm ops -- chain finality-evidence --incident '<incidentId>' --export
 ```
+
+Нефинальный reorg обрабатывает штатный scanner с сохранением orphan evidence. Операторский rescan повторно проверяет уже сохранённый finalized диапазон (не более 10000 blocks); существующий HALT либо противоречие finalized history запрещают его применение.
 
 ### Проверка
 
@@ -192,6 +196,7 @@ pnpm ops -- archive verify-range --from-block '<start>' --to-block '<end>' --jso
 ```bash
 pnpm ops -- lanes inspect --lane '<laneId>' --json
 pnpm ops -- reader recover-gap --lane '<laneId>' --dry-run --reason '<incidentId>'
+pnpm ops -- reader recover-gap --lane '<laneId>' --from-block '<first из preview>' --to-block '<last из preview>' --apply --expected-revision '<scanRevision>' --reason '<incidentId>'
 pnpm ops -- checkpoints verify --lane '<laneId>' --checkpoint '<checkpointId>' --json
 ```
 
@@ -270,9 +275,10 @@ pnpm ops -- recovery preflight --profile '<profile>' --json
 7. Проверить producer outbox и consumer inbox/business/cursors. Внешние эффекты, выполненные после backup cutoff, нельзя безопасно «забыть»: сверить downstream idempotency ledger либо остановить их автоматическое повторение и зафиксировать предел восстановления.
 
 ```bash
-pnpm ops -- backup verify --bundle '<bundleId>' --json
-pnpm ops -- backup restore --bundle '<bundleId>' --target '<isolatedTarget>' --dry-run --reason '<incidentId>'
-pnpm ops -- recovery verify --target '<isolatedTarget>' --checkpoint-set '<setId>' --json
+pnpm ops -- backup verify --bundle '<full bundle path>' --sha256 '<manifest SHA256>' --key-file '<recovery key>' --json
+pnpm ops -- backup restore --bundle '<full bundle path>' --sha256 '<manifest SHA256>' --key-file '<recovery key>' --target '<new isolated directory>' --dry-run --reason '<incidentId>'
+pnpm ops -- backup restore --bundle '<full bundle path>' --sha256 '<manifest SHA256>' --key-file '<recovery key>' --target '<same directory>' --apply --expected-revision '<manifest SHA256>' --reason '<incidentId>'
+pnpm ops -- recovery verify --target '<same directory>' --checkpoint-set '<checkpoint set JSON file>' --json
 ```
 
 ### Проверка и завершение
@@ -327,10 +333,12 @@ pnpm ops -- identity verify-transition --plan '<planId>' --json
 7. Сравнить новый и старый verified index на общем finalized range, объяснить каждое отличие. Атомарно переключить reader service reference после согласованного barrier; обновить subscription binding без сброса локального inbox.
 
 ```bash
-pnpm ops -- reader rebuild-plan --target '<newReaderNamespace>' --to-finalized '<blockHash>' --dry-run
-pnpm ops -- reader rebuild --plan '<planId>' --apply --expected-revision '<revision>' --reason '<incidentId>'
-pnpm ops -- reader compare --left '<oldNamespace>' --right '<newNamespace>' --json
+pnpm ops -- reader rebuild-plan --target '<new exact directory>' --to-finalized '<blockHash>' --archive '<raw archive directory>' --checkpoint-set '<checkpoint set JSON file>' --dry-run
+pnpm ops -- reader rebuild --plan '<planId>' --apply --expected-revision '<same planId>' --reason '<incidentId>'
+pnpm ops -- reader compare --left current --right '<new exact directory>' --output '<complete diff.jsonl>' --json
 ```
+
+Rebuild выполняется в отдельном reader-only PostgreSQL cluster и сохраняет STOPPED/DENY_ALL target с immutable receipt. `--archive` и `--checkpoint-set` необязательны, но отсутствие signed bounds не даёт producer completeness. Compare экспортирует исходный Reader на том же точном finalized range и сохраняет полный streaming diff. [Подробные preconditions, provenance, повтор после неизвестного исхода и подготовка рабочей копии к переключению](operations/READER_RECOVERY.md).
 
 ### Проверка
 
@@ -381,20 +389,20 @@ Preview возвращает `commandDigest`, actor/app scope, `expectedRevision
 **Сигналы:** cloud error/latency alert,503 CLOUD_UNAVAILABLE/OUTCOME_UNKNOWN, provisioning pending, stale UI. **Владелец:** OPS/BE. Зафиксировать время/requestId/operationId; DSN/password не прикладывать.
 
 1. Отдельно проверить local auth/producer/publisher/reconciler/reader и cloud dependency. Не останавливать chain reconciliation только из-за отсутствия profile/view.
-2. Проверить DNS/connect/TLS CA/hostname, expiry credentials, provider incident и connection usage; не отключать verification TLS. Проверить migration revision и runtime grants без использования owner role как подтверждения исправности application permissions.
+2. Проверить DNS/connect/TLS CA/hostname, expiry credentials, состояние PostgreSQL на серверной машине A либо provider incident при managed размещении, connection usage; не отключать verification TLS. Проверить migration revision и runtime grants без использования owner role как подтверждения исправности application permissions.
 3. После timeout commit найти receipt по тому же actor/key, затем перечитать row/revision. Не создавать новую mutation с новым key до разрешения результата. Для profile provisioning local account может существовать; повторить только неуспевшую cloud-команду.
 4. При credential rotation обновить server secret, безопасно пересоздать pool, проверить один scoped read/write и actor isolation. Во время восстановления не переводить schema в public и не выдавать BYPASSRLS.
 5. UI refresh возвращает actual remote данные; сохранённый user draft в памяти предлагается применить с текущей revision. Concurrent409 разрешается пользователем, не automatic last-write-wins.
 
-**Успех:** два устройства видят один committed resource/revision; no duplicate command; нет потерь local protocol progress; health перестал stale после реального read. Evidence — sanitized timings, error/receipt IDs, T-CLOUD-006/008/009/012. При неисправном cloud курс готовности BLOCKED по этому пункту, записанное видео не превращает его в PASS.
+**Успех:** две физически разные машины A и B видят один committed resource/revision; сервер и PostgreSQL могут находиться на A, B обращается через BFF. No duplicate command; нет потерь local protocol progress; health перестал stale после реального read. Evidence — sanitized timings, error/receipt IDs, T-CLOUD-006/008/009/012. Прежний запуск, подтверждённый владельцем, обозначается `USER_CONFIRMED` отдельно от новых измерений восстановления. При неисправном cloud курс готовности BLOCKED по этому пункту, записанное видео не превращает его в PASS.
 
 ## RB-14. Подготовка и восстановление стенда защиты
 
 **Владелец:** автор работы/QA. Выполнять по подтверждённому личному расписанию и главе23; учебные dates не выводятся из estimates разработки.
 
-1. Закрепить code/config/schema/contract hashes, рабочую сеть и course-demo origin; проверить ноутбук и второе устройство, HTTPS, local DB volumes и реальный cloud endpoint.
+1. Закрепить code/config/schema/contract hashes, рабочую сеть и course-demo origin; зафиксировать роли двух физических машин: A — сервер и настоящая PostgreSQL, B — клиент HTTPS UI. Проверить HTTPS, local DB volumes и отдельную schema/roles/TLS общей `bb_cloud`. Hosted provider является допустимым вариантом, но третий узел и конкретный тип клиентского устройства не требуются. Источник `USER_CONFIRMED` для прежней топологии сохранять отдельно от текущих наблюдений.
 2. Использовать отдельные синтетические jobs/accounts без секретных payload. Bootstrap owner выполняется штатной локальной процедурой; cloud provisioning через разрешённую команду. Проверить фактический баланс и установленный funds cap до chain actions.
-3. Сделать local SQLite/PG и cloud backups штатными средствами, проверить isolated restore. Не копировать живую SQLite без WAL/backup API. Не сбрасывать nonce/lanes или immutable tables ради красивого начала презентации.
+3. Сделать local SQLite/PG и cloud backups штатными средствами, проверить isolated restore с отдельными границами данных и доступа; изолированная БД/инстанс на A допустимы, третья физическая машина для этого шага не обязательна. Не копировать живую SQLite без WAL/backup API. Не сбрасывать nonce/lanes или immutable tables ради красивого начала презентации.
 4. Выполнить учебные CRUD/registration/cloud2device journeys, основной finalized event workflow и один recovery сценарий. Для chain с переменной finality подготовить уже финализированный набор и отдельно показать новые живые состояния с правильной маркировкой.
 5. Сохранить реальные screenshots и опциональное короткое видео, презентацию и evidence manifest. Никакие кадры не дорисовывать как будто это реализация.
 6. При сбое во время защиты назвать фактический отказ, показать диагностику/backup recording как дополнительный материал, выполнить соответствующий runbook при разрешённом времени. Не объявлять live PASS по видео. После restore пересверить chain/account state перед возобновлением отправки.

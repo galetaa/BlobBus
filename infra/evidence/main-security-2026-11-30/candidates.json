@@ -1,0 +1,29 @@
+[
+  {
+    "repository": "library/postgres",
+    "tag": "17.12-alpine3.24",
+    "digest": "sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+    "image": "library/postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+    "state": "RESOLVED"
+  },
+  {
+    "repository": "ethereum/client-go",
+    "tag": "v1.17.10",
+    "digest": "sha256:5015dcab74ec5c9ef6584ada930ea353264a1c4e72383f256802e3178e10918c",
+    "image": "ethereum/client-go:v1.17.10@sha256:5015dcab74ec5c9ef6584ada930ea353264a1c4e72383f256802e3178e10918c",
+    "state": "RESOLVED"
+  },
+  {
+    "repository": "sigp/lighthouse",
+    "tag": "v8.3.3",
+    "digest": "sha256:53f9063d98c3d3a2d290207873f019ea2298cfc02f8cd58d87c33b04aab856d1",
+    "image": "sigp/lighthouse:v8.3.3@sha256:53f9063d98c3d3a2d290207873f019ea2298cfc02f8cd58d87c33b04aab856d1",
+    "state": "RESOLVED"
+  },
+  {
+    "repository": "minio/minio",
+    "tag": "RELEASE.2025-10-15T17-29-55Z",
+    "state": "UNAVAILABLE",
+    "code": "HTTPError"
+  }
+]

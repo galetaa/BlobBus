@@ -1,0 +1,269 @@
++ node --version
++ pnpm --version
++ pnpm store path
++ pnpm install --frozen-lockfile --store-dir
+Scope: all 17 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +255
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 255, reused 255, downloaded 0, added 255, done
+
+devDependencies:
++ @eslint/js 9.39.1
++ @types/node 22.20.7
++ eslint 9.39.1
++ js-yaml 4.3.2
++ typescript 5.9.3
++ typescript-eslint 8.48.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: argon2.                                             │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 2.7s using pnpm v10.18.3
++ pnpm install --frozen-lockfile --store-dir
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +21
++++++++++++++++++++++
+Progress: resolved 21, reused 21, downloaded 0, added 21, done
+
+dependencies:
++ c-kzg 4.1.0
++ viem 2.58.8
++ zod 4.1.13
+
+devDependencies:
++ @types/node 22.20.7
++ typescript 5.9.3
+
+Done in 564ms using pnpm v10.18.3
++ pnpm build
+
+> blobbus@ build /workspace/scratch/988189d51dc5/work/release-tmp/bb-release-xqdty_6d/source
+> pnpm -r --if-present run build
+
+Scope: 16 of 17 workspace projects
+contracts build$ forge build
+packages/protocol build$ tsc -b tsconfig.json tsconfig.node.json
+contracts build: Compiling 16 files with Solc 0.8.30
+contracts build: Solc 0.8.30 finished in 1.42s
+contracts build: Compiler run successful!
+contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+contracts build:    ╭▸ test/ReferenceVector.t.sol:78:41
+contracts build:    │
+contracts build: 78 │         bytes memory batch = abi.encode(bytes8("BLOBBUS1"), uint16(1), uint256(31337), TARGET, APP_ID, records);
+contracts build:    │                                         ━━━━━━━━━━━━━━━━━━
+contracts build:    │
+contracts build:    ├ note: consider disabling this lint if you're certain the cast is safe
+contracts build:    │       
+contracts build:    │       // casting to 'bytes8' is safe because [explain why]
+contracts build:    │       // forge-lint: disable-next-line(unsafe-typecast)
+contracts build:    │       
+contracts build:    │       
+contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+contracts build: Done
+packages/protocol build: Done
+packages/scheduler build$ tsc -b
+packages/config build$ tsc -b
+packages/scheduler build: Done
+packages/config build: Done
+packages/chain build$ tsc -b
+packages/db build$ tsc -b
+packages/db build: Done
+packages/chain build: Done
+apps/benchmark-runner build$ tsc -b
+packages/observability build$ tsc -b
+packages/observability build: Done
+apps/benchmark-runner build: Done
+packages/archive build$ tsc -b
+packages/sdk build$ tsc -b
+packages/archive build: Done
+packages/sdk build: Done
+apps/dashboard build$ tsc -b && NEXT_TELEMETRY_DISABLED=1 next build web --webpack
+apps/demo-consumer build$ tsc -b
+apps/publisher build$ tsc -b
+apps/demo-producer build$ tsc -b
+apps/demo-consumer build: Done
+apps/reader build$ tsc -b
+apps/demo-producer build: Done
+apps/publisher build: Done
+apps/dashboard build: ▲ Next.js 16.4.6 (webpack)
+apps/dashboard build: ✓ Running next.config.mjs took 13ms
+apps/dashboard build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+apps/dashboard build: - Experiments (use with caution):
+apps/dashboard build:   · cpus: 2
+apps/dashboard build:   Running TypeScript ...
+apps/reader build: Done
+apps/dashboard build:   Finished TypeScript in 4.5s ...
+apps/dashboard build:   Creating an optimized production build ...
+apps/dashboard build: ✓ Compiled successfully in 3.3s
+apps/dashboard build:   Collecting page data using 2 workers ...
+apps/dashboard build:   Generating static pages using 2 workers (0/2) ...
+apps/dashboard build: ✓ Generating static pages using 2 workers (2/2) in 155ms
+apps/dashboard build:   Finalizing page optimization ...
+apps/dashboard build:   Collecting build traces ...
+apps/dashboard build: Route (pages)
+apps/dashboard build: ┌   /_app
+apps/dashboard build: ├ ƒ /[[...segments]]
+apps/dashboard build: └ ○ /404
+apps/dashboard build: ○  (Static)   prerendered as static content
+apps/dashboard build: ƒ  (Dynamic)  server-rendered on demand
+apps/dashboard build: Done
++ node --test packages/protocol/test/recovery-backends.test.mjs
+TAP version 13
+# Subtest: publisher recovery and viem agree on BB-1 signatures and EOA addresses
+ok 1 - publisher recovery and viem agree on BB-1 signatures and EOA addresses
+  ---
+  duration_ms: 550.609245
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 695.475551
++ node --test scripts/release/benchmark-inputs.test.mjs
+TAP version 13
+# Subtest: packaged Benchmark Lab opens every pinned reference and rebuilds both ZIP variants
+ok 1 - packaged Benchmark Lab opens every pinned reference and rebuilds both ZIP variants
+  ---
+  duration_ms: 2104.934158
+  type: 'test'
+  ...
+# {"analyzedRuns":7,"verifiedExports":2}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2324.800542
++ pnpm protocol:vectors
+
+> blobbus@ protocol:vectors /workspace/scratch/988189d51dc5/work/release-tmp/bb-release-xqdty_6d/source
+> pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors
+
+
+> @blobbus/protocol@1.0.0 vectors /workspace/scratch/988189d51dc5/work/release-tmp/bb-release-xqdty_6d/source/packages/protocol
+> pnpm run build && node --test test/vectors.test.mjs
+
+
+> @blobbus/protocol@1.0.0 build /workspace/scratch/988189d51dc5/work/release-tmp/bb-release-xqdty_6d/source/packages/protocol
+> tsc -b tsconfig.json tsconfig.node.json
+
+TAP version 13
+# Subtest: Appendix C EIP-712 digests, lane and producer recovery
+ok 1 - Appendix C EIP-712 digests, lane and producer recovery
+  ---
+  duration_ms: 29.846651
+  type: 'test'
+  ...
+# Subtest: Appendix C exact record, ABI bytes and 31-byte frame
+ok 2 - Appendix C exact record, ABI bytes and 31-byte frame
+  ---
+  duration_ms: 4.492663
+  type: 'test'
+  ...
+# Subtest: ABI structural failures reject the entire batch; bounded semantic errors survive decode
+ok 3 - ABI structural failures reject the entire batch; bounded semantic errors survive decode
+  ---
+  duration_ms: 3.916535
+  type: 'test'
+  ...
+# Subtest: Physical byte cap is independent of record count and payload size
+ok 4 - Physical byte cap is independent of record count and payload size
+  ---
+  duration_ms: 6.382538
+  type: 'test'
+  ...
+# Subtest: BB-1 outbound bytes require a verified record in the same context
+ok 5 - BB-1 outbound bytes require a verified record in the same context
+  ---
+  duration_ms: 8.065161
+  type: 'test'
+  ...
+# Subtest: Decoder bounds the array and each dynamic offset/length at every high-byte position
+ok 6 - Decoder bounds the array and each dynamic offset/length at every high-byte position
+  ---
+  duration_ms: 1.436662
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 298.808124
+
+> @blobbus/contracts@ vectors /workspace/scratch/988189d51dc5/work/release-tmp/bb-release-xqdty_6d/source/contracts
+> forge test --match-contract ReferenceVectorTest
+
+No files changed, compilation skipped
+
+Ran 2 tests for test/ReferenceVector.t.sol:ReferenceVectorTest
+[PASS] testAppendixCABI() (gas: 3106)
+[PASS] testAppendixCEventCheckpointAndLane() (gas: 20901)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 543.39µs (344.35µs CPU time)
+
+Ran 1 test suite in 6.19ms (543.39µs CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
++ pnpm test:contracts
+
+> blobbus@ test:contracts /workspace/scratch/988189d51dc5/work/release-tmp/bb-release-xqdty_6d/source
+> pnpm --filter @blobbus/contracts run test:contracts
+
+
+> @blobbus/contracts@ test:contracts /workspace/scratch/988189d51dc5/work/release-tmp/bb-release-xqdty_6d/source/contracts
+> forge test && node scripts/check-reader-abi.mjs
+
+No files changed, compilation skipped
+
+Ran 2 tests for test/ReferenceVector.t.sol:ReferenceVectorTest
+[PASS] testAppendixCABI() (gas: 3106)
+[PASS] testAppendixCEventCheckpointAndLane() (gas: 20901)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 570.58µs (285.81µs CPU time)
+
+Ran 4 tests for test/Registry.t.sol:RegistryTest
+[PASS] testBlobLogAndCardinality() (gas: 22336)
+[PASS] testCheckpointReplayAndValidation() (gas: 69574)
+[PASS] testFuzzCalldataHash(bytes) (runs: 256, μ: 15333, ~: 15612)
+[PASS] testHeaderValidationOrder() (gas: 26867)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.66ms (3.21ms CPU time)
+
+Ran 2 test suites in 4.33ms (3.23ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
++ node scripts/release/inventory.mjs --with-m0 /workspace/scratch/988189d51dc5/work/releases/.candidate-k33k48a9/bundle/inventory
+{"format":"CycloneDX 1.6","workspaces":18,"installedPackages":255,"pinnedImages":5,"packagesWithoutSeparateNotices":["pkg:npm/%40aws-sdk/credential-provider-http@3.972.88","pkg:npm/%40aws-sdk/credential-provider-login@3.972.94","pkg:npm/%40aws-sdk/nested-clients@3.998.5","pkg:npm/%40epic-web/invariant@1.0.0","pkg:npm/%40foundry-rs/forge-linux-amd64@1.7.1","pkg:npm/%40humanfs/types@0.15.0","pkg:npm/%40img/sharp-libvips-linux-x64@1.3.4","pkg:npm/%40img/sharp-libvips-linuxmusl-x64@1.3.4","pkg:npm/%40next/env@16.4.6","pkg:npm/%40next/swc-linux-x64-gnu@16.4.6","pkg:npm/%40next/swc-linux-x64-musl@16.4.6","pkg:npm/%40openzeppelin/contracts@5.4.0","pkg:npm/abstract-logging@2.0.1","pkg:npm/c-kzg@4.1.0","pkg:npm/client-only@0.0.1","pkg:npm/esrecurse@4.3.0","pkg:npm/imurmurhash@0.1.4","pkg:npm/keyv@4.5.4","pkg:npm/natural-compare@1.4.0","pkg:npm/pg-types@2.2.0","pkg:npm/pgpass@1.0.5"],"packagesWithoutLicenseDeclaration":[],"uninstalledOptional":["@img/sharp-darwin-arm64@0.35.5","@img/sharp-darwin-x64@0.35.5","@img/sharp-freebsd-wasm32@0.35.5","@img/sharp-libvips-darwin-arm64@1.3.4","@img/sharp-libvips-darwin-x64@1.3.4","@img/sharp-libvips-linux-arm64@1.3.4","@img/sharp-libvips-linux-arm@1.3.4","@img/sharp-libvips-linux-ppc64@1.3.4","@img/sharp-libvips-linux-riscv64@1.3.4","@img/sharp-libvips-linux-s390x@1.3.4","@img/sharp-libvips-linuxmusl-arm64@1.3.4","@img/sharp-linux-arm64@0.35.5","@img/sharp-linux-arm@0.35.5","@img/sharp-linux-ppc64@0.35.5","@img/sharp-linux-riscv64@0.35.5","@img/sharp-linux-s390x@0.35.5","@img/sharp-linuxmusl-arm64@0.35.5","@img/sharp-webcontainers-wasm32@0.35.5","@img/sharp-win32-arm64@0.35.5","@img/sharp-win32-ia32@0.35.5","@img/sharp-win32-x64@0.35.5","@next/swc-darwin-arm64@16.4.6","@next/swc-darwin-x64@16.4.6","@next/swc-linux-arm64-gnu@16.4.6","@next/swc-linux-arm64-musl@16.4.6","@next/swc-win32-arm64-msvc@16.4.6","@next/swc-win32-x64-msvc@16.4.6"],"sha256":{"bom.cdx.json":"7eca9dc731d166dd788d43f62b8a4c06e23cb08d2735d9ab16e8b805ce70e123","third-party-notices.txt":"433cab9602e39ede23ed9d75f93ceb4a670d0c940f11ee512ef8679b6c311819"}}
++ node packages/ops/src/config-snapshot-cli.ts create --config
++ bash packages/db/test/postgres.sh ../ops/test/release-migrations.mjs
+TAP version 13
+# (node:1242) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: record applied SQL checksums on fresh stores, verify runtime access and repeat each migration
+ok 1 - record applied SQL checksums on fresh stores, verify runtime access and repeat each migration
+  ---
+  duration_ms: 250.980089
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 425.450351

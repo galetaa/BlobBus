@@ -2,6 +2,9 @@ import {
   BATCH_OVERHEAD_BYTES,
   MAX_BATCH_BYTES,
   MAX_RECORDS,
+  address,
+  bytes32,
+  uint64,
   type Address,
   type Bytes32,
 } from '@blobbus/protocol'
@@ -20,6 +23,64 @@ export interface ProducerCredit {
   lastCreditedRound: bigint
   lastLane: Bytes32 | null
 }
+
+type StoredHead = Omit<QueueHead, 'sequence'> & { sequence: string | bigint }
+export interface WeightedSnapshot {
+  initial: readonly StoredHead[]
+  successors: readonly StoredHead[]
+  discovered?: readonly { afterEventId: Bytes32; head: StoredHead }[]
+  base: Omit<FairState, 'round' | 'accounts'> & {
+    round: string | bigint
+    accounts: readonly (Omit<ProducerCredit, 'lastCreditedRound'> & {
+      lastCreditedRound: string | bigint
+    })[]
+  }
+  nowMs: number
+  guardMs: number
+  visitLimit: number
+  producerContinuation?: Address
+}
+
+// The journal contains the exact points at which bounded discovery exposed new
+// lanes. Replay needs no current queue, wall clock or database access.
+export function replayWeighted(snapshot: WeightedSnapshot): WeightedPlan {
+  const discovered = snapshot.discovered ?? []
+  if (
+    snapshot.initial.length > 256 || snapshot.successors.length > MAX_RECORDS ||
+    discovered.length > MAX_RECORDS ||
+    snapshot.initial.length + snapshot.successors.length + discovered.length > 1024
+  ) throw new Error('INVALID_QUEUE_SNAPSHOT')
+  const normalize = (h: StoredHead): QueueHead => ({
+    ...h,
+    producer: address(h.producer), laneId: bytes32(h.laneId),
+    eventId: bytes32(h.eventId), previousEventId: bytes32(h.previousEventId),
+    sequence: BigInt(uint64(String(h.sequence))),
+  })
+  const successors = new Map(snapshot.successors.map((h) =>
+    [h.previousEventId, normalize(h)]))
+  const heads = new Map(discovered.map((entry) =>
+    [bytes32(entry.afterEventId), normalize(entry.head)]))
+  if (successors.size !== snapshot.successors.length || heads.size !== discovered.length)
+    throw new Error('INVALID_QUEUE_SNAPSHOT')
+  const selection = selectWeighted(snapshot.initial.map(normalize), {
+    round: BigInt(snapshot.base.round), cursor: snapshot.base.cursor,
+    accounts: snapshot.base.accounts.map((a) => ({ ...a,
+      lastCreditedRound: BigInt(a.lastCreditedRound) })),
+  }, { nowMs: snapshot.nowMs, guardMs: snapshot.guardMs, visitLimit: snapshot.visitLimit,
+    ...(snapshot.producerContinuation ? { producerContinuation: snapshot.producerContinuation } : {}) })
+  let step = selection.next()
+  while (!step.done) {
+    const id = step.value.eventId, successor = successors.get(id), head = heads.get(id)
+    successors.delete(id)
+    heads.delete(id)
+    step = selection.next({
+      ...(successor ? { successor } : {}),
+      ...(head ? { discovered: head } : {}),
+    })
+  }
+  if (successors.size || heads.size) throw new Error('INVALID_QUEUE_SNAPSHOT')
+  return step.value
+}
 export interface FairState {
   round: bigint
   cursor: Address | null
@@ -30,6 +91,7 @@ export interface FairOptions {
   guardMs?: number
   visitLimit?: number
   normalReservePercent?: number
+  producerContinuation?: Address
 }
 export interface Service {
   eventId: Bytes32
@@ -45,22 +107,31 @@ export interface WeightedPlan {
   reserveUsed: number
   visits: number
   visitLimitReached: boolean
+  producerPageExhausted?: boolean
   capacityDeferred: number
   headsExamined: number
   earned: { producer: Address; bytes: number }[]
   state: FairState
+}
+// A bounded store may reveal another lane of the same producer while advancing
+// the selected prefix. Existing in-memory callers can still return just its
+// successor. Discovery never grants another producer quantum.
+export interface WeightedAdvance {
+  successor?: QueueHead
+  discovered?: QueueHead
 }
 const creditCap = 2 * MAX_BATCH_BYTES
 export function* selectWeighted(
   initial: readonly QueueHead[],
   base: FairState,
   options: FairOptions,
-): Generator<QueueHead, WeightedPlan, QueueHead | undefined> {
+): Generator<QueueHead, WeightedPlan, QueueHead | WeightedAdvance | undefined> {
   const {
     nowMs,
     guardMs = 2000,
     visitLimit = 4096,
     normalReservePercent = 20,
+    producerContinuation,
   } = options
   checkInitial(initial, nowMs, guardMs)
   if (
@@ -99,6 +170,7 @@ export function* selectWeighted(
         lastLane: null,
       })
   const pending = new Map(initial.map((h) => [h.laneId, h]))
+  const knownLanes = new Set(pending.keys())
   const urgent = (h: QueueHead) => h.effectiveDeadlineMs <= nowMs + guardMs
   const reserveTarget = initial.some((h) => !urgent(h))
     ? Math.floor(
@@ -114,7 +186,8 @@ export function* selectWeighted(
     headsExamined = initial.length
   let round = base.round,
     cursor = base.cursor,
-    visitLimitReached = false
+    visitLimitReached = false,
+    producerPageExhausted = false
   const earned = new Map<Address, number>(),
     service: Service[] = []
   // A visit spans multiple records until the producer's turn ends. In that
@@ -137,6 +210,7 @@ export function* selectWeighted(
         continue
       }
     } else {
+      if (producerPageExhausted) break
       const normal = fitting.filter((h) => !urgent(h))
       if (
         !normal.length ||
@@ -146,11 +220,21 @@ export function* selectWeighted(
         phase = 'urgent'
         continue
       }
-      const producers = [...new Set(normal.map((h) => h.producer))].sort()
+      const producers = [...new Set([
+        ...normal.map((h) => h.producer),
+        ...(producerContinuation ? [producerContinuation] : []),
+      ])].sort()
       let producer = cursor ? producers.find((p) => p >= cursor!) : producers[0]
       if (!producer) {
         round++
         producer = producers[0]!
+      }
+      if (producer === producerContinuation) {
+        cursor = producer
+        producerPageExhausted = true
+        visiting = null
+        if (phase === 'reserve') { phase = 'urgent'; continue }
+        break
       }
       const account = accounts.get(producer)!
       if (visiting !== producer) {
@@ -211,12 +295,30 @@ export function* selectWeighted(
       bytes + minimumMarginal > MAX_BATCH_BYTES
     )
       break
-    const successor = yield selected
+    const advance = yield selected
+    const successor = advance && 'laneId' in advance
+      ? advance
+      : advance?.successor
+    const discovered = advance && !('laneId' in advance)
+      ? advance.discovered
+      : undefined
     if (successor) {
       checkSuccessor(selected, successor)
       pending.set(successor.laneId, successor)
       headsExamined++
     }
+    if (discovered) {
+      checkInitial([discovered], nowMs, guardMs)
+      if (
+        discovered.producer !== selected.producer ||
+        knownLanes.has(discovered.laneId)
+      )
+        throw new Error('INVALID_QUEUE_DISCOVERY')
+      knownLanes.add(discovered.laneId)
+      pending.set(discovered.laneId, discovered)
+      headsExamined++
+    }
+    if (headsExamined > 1024) throw new Error('QUEUE_CANDIDATE_LIMIT')
   }
   return {
     service,
@@ -225,6 +327,7 @@ export function* selectWeighted(
     reserveUsed,
     visits,
     visitLimitReached,
+    ...(producerContinuation ? { producerPageExhausted } : {}),
     headsExamined,
     capacityDeferred: [...pending.values()].filter(
       (h) => bytes + h.marginalBytes > MAX_BATCH_BYTES,

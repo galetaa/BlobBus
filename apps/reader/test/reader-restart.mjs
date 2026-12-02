@@ -26,6 +26,7 @@ import { reencodeDecodedBatch } from '@blobbus/protocol'
 import { restartWorker } from '../../../scripts/test/restart-worker.mjs'
 import { provisionReader } from '../dist/scanner.js'
 import { events, manifest, root } from '../../demo-consumer/test/support.mjs'
+import { testDatabaseUrl } from '../../../packages/db/test/connection.mjs'
 
 const hash = (n) => '0x' + n.toString(16).padStart(64, '0')
 async function publication(event, height, blockHash) {
@@ -216,7 +217,7 @@ test(
       await closed
     })
     const file = async (name, value) => {
-      const f = join(process.env.PGHOST, name)
+      const f = join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, name)
       await writeFile(f, value, { mode: 0o600, flag: 'wx' })
       return f
     }
@@ -243,8 +244,7 @@ test(
       ),
       BB_READER_DB_URL_FILE: await file(
         'reader.url',
-        'postgresql://bb_test_reader@localhost/postgres?host=' +
-          encodeURIComponent(process.env.PGHOST),
+        testDatabaseUrl('bb_test_reader'),
       ),
       BB_READER_CONTEXT_ID: ctx,
       BB_EL_URL_FILE: endpoint,

@@ -1,0 +1,225 @@
+{
+  "format": "blobbus-native-recovery-qualification-v1",
+  "state": "FAILED",
+  "startedAt": "2026-11-30T01:52:30.206166+00:00",
+  "finishedAt": "2026-11-30T01:53:16.140381+00:00",
+  "baseCommit": "ea43d697d456e75a3bd739959b0df8f840158fff",
+  "workingTreeSources": [
+    {
+      "path": "infra/recovery/pg-native.sh",
+      "sha256": "190e6032ffa009fbbc8a353873f06bdf42cd9e8c7153e0061f7d383f467dec0b"
+    },
+    {
+      "path": "infra/recovery/README.md",
+      "sha256": "acce25368fcbdbf206da353a8078952f80c3dbf1c0bb824d4983d17c06065158"
+    },
+    {
+      "path": "packages/db/test/postgres.sh",
+      "sha256": "fd6589fd21cb212a30edb2b13b1ea4adb203ce1ba1fb4b16adf602933be12aa6"
+    },
+    {
+      "path": "packages/db/test/connection.mjs",
+      "sha256": "97996ec37a7f89a52fe686d1925e1bf85136d887ed82199d6b4507343efc09f8"
+    },
+    {
+      "path": "packages/db/test/cloud-rls.mjs",
+      "sha256": "63ba485d1db0e7778af0b28975b19062f9a9bf0392274d9b2004b4db4f38bb45"
+    },
+    {
+      "path": "packages/ops/src/postgres-recovery.ts",
+      "sha256": "2d72edad694c498de766c3e5db784ea1181c7649ca0904a57128a7771977b7f0"
+    },
+    {
+      "path": "packages/ops/src/verify-restored-cloud.mjs",
+      "sha256": "f77fd637f134c5f0585c68489722db0c19b82957eede15a78cd4d9ea4f657be7"
+    },
+    {
+      "path": "packages/ops/src/verify-restored-pg.mjs",
+      "sha256": "af42e76f0d2fc035d89563656a9b27b57dc5dae37ad46d74989354aaf83407bf"
+    },
+    {
+      "path": "packages/ops/test/migrate.integration.mjs",
+      "sha256": "13aad5ec2b16c7ddb5c74f3f7426373702bd83f586723d731494c71884eca887"
+    },
+    {
+      "path": "packages/ops/test/postgres-drill.integration.mjs",
+      "sha256": "a0c178cbcb3b1db7d798903d0a1d17428509a03eac530b2f0311ea67a3fd405d"
+    },
+    {
+      "path": "packages/ops/test/release-migrations.mjs",
+      "sha256": "6c7fa17ee0635c9be6bf763079dd2b47c00d28d0484ee16db63cec092fd0ae48"
+    },
+    {
+      "path": "apps/dashboard/test/cloud-restore.mjs",
+      "sha256": "84772c0853c5bc3ad6007bd2b3f25efa80a97b0eb3b7eac3c1436bb488a4bcd2"
+    },
+    {
+      "path": "apps/dashboard/test/cloud-workspace.mjs",
+      "sha256": "aecdb960224876ea972e38b404bc6e505da6ae68e1772ee24d600baf954f05b2"
+    },
+    {
+      "path": "apps/dashboard/test/policy-browser.mjs",
+      "sha256": "9a54b85a88e496912e4977d2a37cb95cbe757db189ea780407cbd85c2dacc17b"
+    },
+    {
+      "path": "scripts/release/bundle.py",
+      "sha256": "b149672f691787662ad78fb06934ab1d6e88728298c31452f22099f818b993f5"
+    },
+    {
+      "path": "scripts/release/prepare.py",
+      "sha256": "a0881fbe59c8021b2167a32258ab3b4d32455a33204a60ce4ed20ce87fab4dbf"
+    },
+    {
+      "path": "scripts/release/test_verify.py",
+      "sha256": "02f04d9c3a9a1fc120607b1e2ae9a39dda5b73ec9cae490759462169666c1623"
+    },
+    {
+      "path": "scripts/course/check.py",
+      "sha256": "ad5ca4d01dfae0933986bf52b6b944dd1cc493d2c284705f11ff6ef0e6685117"
+    },
+    {
+      "path": "scripts/course/test_check.py",
+      "sha256": "055b443bf0fa78c7c8a8fca9282206a03b7bd9304695499926df3ddc7b4cca76"
+    },
+    {
+      "path": "scripts/test/native-recovery.py",
+      "sha256": "ff40fca26acd194c9e8de6c3ca9e25339a6ffc09a3651d897df4ce409b5b2f03"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "transport": "tcp",
+  "tools": {
+    "node": "v22.21.1",
+    "pnpm": "10.18.3",
+    "postgres": "PostgreSQL 17.12",
+    "browser": "Chromium 143.0.7499.0"
+  },
+  "scope": "Native recovery, complete policy browser, TLS/RLS and integrity regression checks",
+  "limitations": [
+    "Does not qualify Docker deployment or a remote cloud provider",
+    "No G0-G8 release acceptance or independent signature is asserted"
+  ],
+  "checks": [
+    {
+      "name": "migration-grants",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "test/migrations.test.mjs"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 1066,
+      "log": "migration-grants.log",
+      "logSha256": "fd688694ab947aa9db3b6cc299c4f82f2aac3e0c818821bcc2216270c18a6f00"
+    },
+    {
+      "name": "migration-cli-tls",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../ops/test/migrate.integration.mjs"
+      ],
+      "environment": {
+        "BB_TEST_CLOUD_TLS": "1"
+      },
+      "exitCode": 0,
+      "durationMs": 8854,
+      "log": "migration-cli-tls.log",
+      "logSha256": "370badcca637fffc5b3c19c4ca9c4c91e9d61f13e16c9ec4d000b226ec55fffe"
+    },
+    {
+      "name": "cloud-rls-tls",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "test/cloud-rls.mjs"
+      ],
+      "environment": {
+        "BB_TEST_CLOUD_TLS": "1"
+      },
+      "exitCode": 0,
+      "durationMs": 1771,
+      "log": "cloud-rls-tls.log",
+      "logSha256": "abe18526cb5b29ea27aae255c9225c4a23188fc9f4a0a74ec2c4f610b5c2582d"
+    },
+    {
+      "name": "postgres-backup",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../ops/test/postgres-drill.integration.mjs"
+      ],
+      "environment": {},
+      "exitCode": 1,
+      "durationMs": 3731,
+      "log": "postgres-backup.log",
+      "logSha256": "3a2f205f0aa4c4ff0200aa1fc349a20e103dcafcee67aa591250e47e41fa0f73"
+    },
+    {
+      "name": "cloud-backup",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/cloud-workspace.mjs"
+      ],
+      "environment": {
+        "BB_TEST_CLOUD_TLS": "1",
+        "BB_TEST_CLOUD_RESTORE": "1"
+      },
+      "exitCode": 0,
+      "durationMs": 6840,
+      "log": "cloud-backup.log",
+      "logSha256": "702fe793ddfd6a297c5aeecfa3656ee7eaf75a05e7e9b7f9b7067b5a0c5e3aa9"
+    },
+    {
+      "name": "policy-browser-complete",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/policy-browser.mjs"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 18971,
+      "log": "policy-browser-complete.log",
+      "logSha256": "74176a6169f724528ce08d1be05d74808ab712c3d22ec0715777a15cd0850193"
+    },
+    {
+      "name": "release-integrity",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/release",
+        "-v"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 4635,
+      "log": "release-integrity.log",
+      "logSha256": "6c8167195f901715cd778594f991fc743b96efabda7795004859a6a614b4f997"
+    },
+    {
+      "name": "document-integrity",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/course",
+        "-v"
+      ],
+      "environment": {},
+      "exitCode": 0,
+      "durationMs": 64,
+      "log": "document-integrity.log",
+      "logSha256": "ca738e603eaf62ad4905e1ab3da3c2d75d37e76017ef0a25650efb9b34b36432"
+    }
+  ]
+}

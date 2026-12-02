@@ -1,0 +1,30 @@
+{
+  "test": "complete-v4-archive-verification-and-tamper-in-extracted-copy",
+  "scope": "SAME_HOST_ARCHIVE_INTEGRITY_NOT_INDEPENDENT_CLEAN_ROOM",
+  "archiveSha256": "50d3c93a2397230d5f289f603454a7ecfef8d3505d79008ba30a9f1136427fd2",
+  "planSha256": "bb5e218219ef1ab056185952cfb52fbaeb1fa2e44e6969972057ad8ee31de9a3",
+  "before": {
+    "status": "COMPLETE",
+    "scope": "DECLARED_SLICE",
+    "coverage": {
+      "expected": 25,
+      "observed": {
+        "VERIFIED": 25
+      },
+      "coreCells": 1,
+      "fullCoreCells": 150,
+      "completeCoreCells": 1
+    },
+    "report": "reports/1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5.md",
+    "reportSha256": "1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5",
+    "g7": "NOT_CLOSED_BY_SIMULATION"
+  },
+  "tamperedRelativeFile": "runs/core/W1-01/pseudorandom/medium/training/1001/result.json",
+  "originalResultSha256": "0715e4a78b0df26e86c3f02f6aa72613c14881f63412689dce8d8b4945245f1c",
+  "tamperedResultSha256": "c802273ea597c23c922b73170c8092f31f03ab94bbd3ebd5b49311360eb47515",
+  "after": {
+    "exitCode": 1,
+    "error": "receipt checksum mismatch: core/W1-01/pseudorandom/medium/training/1001"
+  },
+  "originalUnchanged": true
+}

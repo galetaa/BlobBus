@@ -1,0 +1,27 @@
+{
+  "suite": "codec",
+  "seed": "bb-wire-v1",
+  "start": 0,
+  "completed": 128,
+  "requirement": "REQ-TEST-003",
+  "tests": [
+    "T-PROTO-006",
+    "T-PROTO-009",
+    "T-PROTO-010"
+  ],
+  "node": "v22.21.1",
+  "commit": "8405c0ad0c6cf6a053d24757bf0e02199e11b734",
+  "trackedChanges": true,
+  "requested": 128,
+  "timing": {
+    "durationSeconds": null,
+    "startedAt": "2026-11-30T03:19:53.710Z",
+    "finishedAt": "2026-11-30T03:19:53.958Z",
+    "elapsedMs": 248.30680099999998,
+    "cpuMicros": {
+      "user": 285712,
+      "system": 13094
+    }
+  },
+  "traceSha256": "fec45329b12c806e6aa8469312a028874d3ab73a2d559e5b92cefa4211d660cc"
+}

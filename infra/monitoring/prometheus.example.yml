@@ -1,0 +1,36 @@
+# Run Prometheus on the same private host, or use a separately secured connection.
+# The credential file must be readable only by the Prometheus service owner.
+global:
+  scrape_interval: 15s
+  scrape_timeout: 5s
+rule_files:
+  - alerts.rules.yml
+scrape_configs:
+  - job_name: blobbus-publisher-worker
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /private/blobbus-monitoring/metrics.key
+    static_configs:
+      - targets: ['127.0.0.1:9301']
+  - job_name: blobbus-reader-worker
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /private/blobbus-monitoring/metrics.key
+    static_configs:
+      - targets: ['127.0.0.1:9302']
+  - job_name: blobbus-producer-worker
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /private/blobbus-monitoring/metrics.key
+    static_configs:
+      - targets: ['127.0.0.1:9303']
+  - job_name: blobbus-consumer-worker
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /private/blobbus-monitoring/metrics.key
+    static_configs:
+      - targets: ['127.0.0.1:9304']

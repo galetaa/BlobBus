@@ -52,8 +52,12 @@ def reproduce(bundle, checkout):
     )
     with tempfile.TemporaryDirectory() as temp:
         out = Path(temp) / "run"
-        mode = m.get("mode") or ("paired" if len(m["presets"]) > 1 else m["presets"][0])
+        mode = "selected" if m.get("mode") == "held-out-selected" else m.get("mode") or ("paired" if len(m["presets"]) > 1 else m["presets"][0])
         args = [m["scenario"], str(m["seed"]), m["content"], m["fee"], mode, str(out)]
+        if m.get("mode") == "held-out-selected":
+            if sha(bundle / "training-selection.json") != m["selectionSha256"]:
+                raise ValueError("training selection checksum mismatch")
+            args += ["--selection-file", str(bundle / "training-selection.json"), "--selection-sha256", m["selectionSha256"]]
         if m.get("resourceProfile") == "CUSTOM_BUDGET":
             args += ["--budget-wei", m["resources"]["totalBudgetWei"]]
         if result.get("reviewSha256"):
@@ -86,6 +90,8 @@ const req=JSON.parse(process.argv[1]); await runCore(req.args,req.stop);"""
         for key, file in (("stop", "stop.json"), ("reviewSha256", "dry-run.json")):
             if key in result and sha(out / file) != sha(bundle / file):
                 raise ValueError("replayed control evidence differs: " + file)
+        if m.get("mode") == "held-out-selected" and sha(out / "training-selection.json") != sha(bundle / "training-selection.json"):
+            raise ValueError("replayed training selection differs")
         projection = Path(temp) / "offers.jsonl"
         with gzip.open(out / "cohort.jsonl.gz", "rb") as src, projection.open(
             "wb"

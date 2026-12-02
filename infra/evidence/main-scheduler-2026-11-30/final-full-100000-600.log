@@ -1,0 +1,33 @@
+TAP version 13
+# admitted 10000/100000
+# admitted 20000/100000
+# admitted 30000/100000
+# admitted 40000/100000
+# admitted 50000/100000
+# admitted 60000/100000
+# admitted 70000/100000
+# admitted 80000/100000
+# admitted 90000/100000
+# admitted 100000/100000
+# measured 100/600 ticks
+# measured 200/600 ticks
+# measured 300/600 ticks
+# measured 400/600 ticks
+# measured 500/600 ticks
+# measured 600/600 ticks
+# Subtest: measure complete production dispatch decisions on a durably admitted queue
+ok 1 - measure complete production dispatch decisions on a durably admitted queue
+  ---
+  duration_ms: 508328.069637
+  type: 'test'
+  ...
+# {"mode":"full-diagnostic","rows":100000,"ticks":600,"p95Ms":75.65510199998971}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 508740.846865

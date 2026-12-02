@@ -166,11 +166,11 @@
 
 ### Предусловия
 
-Используется фактическая удалённая Supabase PostgreSQL, приложение доступно по разрешённому HTTPS адресу, BFF имеет server-side least-privilege credential. На устройстве A и физически отдельном устройстве B доступны разрешённые аккаунты одного workspace/scope. Два аккаунта не требуются сами по себе для межустройственной видимости; для access-control case применяется отдельный запрещённый scope.
+Используется фактическая общая PostgreSQL на сервере приложения либо у провайдера (включая Supabase), приложение доступно по разрешённому HTTPS адресу, BFF имеет server-side least-privilege credential. На устройстве A и физически отдельном устройстве B доступны разрешённые аккаунты одного workspace/scope. Сервер и БД на A плюс клиент B — допустимая топология; третья машина не требуется. Два аккаунта не требуются сами по себе для межустройственной видимости; для access-control case применяется отдельный запрещённый scope. Подтверждение владельца от 29.11.2026 хранится отдельно в `coursework/evidence/two-machine-owner-confirmation.json`; оно не меняет происхождение прежних однокомпьютерных fixtures.
 
 ### Последовательность
 
-1. Зафиксировать sanitized cloud project reference, schema/migration version и connection verification без пароля/URI secret.
+1. Зафиксировать sanitized server/provider reference, роли машин A/B, schema/migration version и connection verification без пароля/URI secret.
 2. На A прочитать исходную запись и revision; на B открыть её независимо и зафиксировать исходное значение.
 3. На A выполнить разрешённое изменение через UI и дождаться подтверждённого commit/new revision.
 4. На B обновить данные штатным refetch, получить новую revision и то же значение; не передавать ответ A напрямую в B.

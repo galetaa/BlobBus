@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+ok 1 - Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+  ---
+  duration_ms: 287.940322
+  type: 'test'
+  ...
+# Subtest: Authentic invalid version commits conflict evidence and blocks only its lane
+ok 2 - Authentic invalid version commits conflict evidence and blocks only its lane
+  ---
+  duration_ms: 57.772512
+  type: 'test'
+  ...
+# Subtest: Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+ok 3 - Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+  ---
+  duration_ms: 54.621702
+  type: 'test'
+  ...
+# Subtest: Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+ok 4 - Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+  ---
+  duration_ms: 83.153755
+  type: 'test'
+  ...
+# Subtest: T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+ok 5 - T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+  ---
+  duration_ms: 158.338412
+  type: 'test'
+  ...
+# {"time":"2026-11-30T02:03:49.541Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"1cc800d4-68bb-4bf8-b9bb-13b4614a4562","status_code":200,"duration_seconds":0.014146682999999997,"trace_id":"1cc800d4-68bb-4bf8-b9bb-13b4614a4562"}
+# {"time":"2026-11-30T02:03:49.548Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"981c50fb-08c4-4b55-84c9-f9dfa32cbefd","status_code":200,"duration_seconds":0.0037666719999999714,"trace_id":"981c50fb-08c4-4b55-84c9-f9dfa32cbefd"}
+# {"time":"2026-11-30T02:03:49.580Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"61d70d47-5711-4d4a-8340-5825cf49225f","status_code":200,"duration_seconds":0.030502083000000027,"trace_id":"61d70d47-5711-4d4a-8340-5825cf49225f"}
+# Subtest: Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+    # Subtest: T-REL-002 kill publisher before commit and after commit before reply
+    ok 1 - T-REL-002 kill publisher before commit and after commit before reply
+      ---
+      duration_ms: 1095.088774
+      type: 'test'
+      ...
+    1..1
+ok 6 - Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+  ---
+  duration_ms: 2408.387714
+  type: 'test'
+  ...
+# Subtest: Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+ok 7 - Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+  ---
+  duration_ms: 1839.2261
+  type: 'test'
+  ...
+# Subtest: A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+ok 8 - A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+  ---
+  duration_ms: 53.614878
+  type: 'test'
+  ...
+# Subtest: PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+ok 9 - PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+  ---
+  duration_ms: 89.552695
+  type: 'test'
+  ...
+# Subtest: An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+ok 10 - An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+  ---
+  duration_ms: 32.399429
+  type: 'test'
+  ...
+# Subtest: Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+ok 11 - Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+  ---
+  duration_ms: 67.425701
+  type: 'test'
+  ...
+# Subtest: Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+ok 12 - Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+  ---
+  duration_ms: 35.458526
+  type: 'test'
+  ...
+# Subtest: Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+ok 13 - Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+  ---
+  duration_ms: 112.086769
+  type: 'test'
+  ...
+# Subtest: Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+ok 14 - Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+  ---
+  duration_ms: 89.498514
+  type: 'test'
+  ...
+# Subtest: T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+not ok 15 - T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+  ---
+  duration_ms: 445.723164
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/admission.test.mjs:2060:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Worker exited before milestone: MISSING_CONFIGURATION
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/scripts/test/restart-worker.mjs:33:17
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Object.observe (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/scripts/test/restart-worker.mjs:30:14)
+    async qualifySenderRestart (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/restart-sender.mjs:215:3)
+    async TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/admission.test.mjs:2062:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..15
+# tests 16
+# suites 0
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6058.241348

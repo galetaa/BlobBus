@@ -1,0 +1,26 @@
+
+> blobbus@ test:backup:full /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --silent --filter '@blobbus/observability...' --filter '@blobbus/archive...' --filter '@blobbus/demo-producer...' --filter '@blobbus/demo-consumer...' run build && bash packages/db/test/postgres.sh ../ops/test/full-backup.integration.mjs
+
+TAP version 13
+# Subtest: complete retained local bundle verifies every store and restores offline without source credentials
+ok 1 - complete retained local bundle verifies every store and restores offline without source credentials
+  ---
+  duration_ms: 6684.434015
+  type: 'test'
+  ...
+# Subtest: full raw archive verifies KZG, coverage, ciphertext and deduplicates matching references
+ok 2 - full raw archive verifies KZG, coverage, ciphertext and deduplicates matching references
+  ---
+  duration_ms: 1579.513137
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8738.853535

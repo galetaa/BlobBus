@@ -496,3 +496,35 @@ Breaking changes envelope, hash/formula или semantic meaning требуют �
 - Response formats строго перечислены в24. Для cloud live lists явно `consistency=LIVE`; materialized snapshot convention исходных history/events routes не меняется. Ошибки используют общий envelope, без secret/sql/raw provider exception.
 
 Расширение OpenAPI включает schemas JobDraftView/JobCommandOutcome/Workspace/Profile/SavedView/EventNote/CloudOperation, security schemes без browser DSN, examples всех409/503 исходов и contract tests. Общие uint64/hex/body-limit правила сохраняются; более строгие limits новых routes имеют приоритет в своём scope.
+
+## Дополнение курсовой ветки: контекст и исследовательские исполнители
+
+Новые маршруты BFF дополняют существующие simulation routes; исторический `bb1-core-sender-v1` и его результаты сохраняются. Авторизация использует действующую server session, app scope и CSRF/Origin для mutations. Успешные research DTO строго соответствуют `@blobbus/config/benchmark-research`; requestId доступен в общем `X-Request-ID`, а error envelope содержит безопасный requestId. Произвольные CLI arguments, файловые пути, RPC URL и ключи в клиентские DTO не входят.
+
+| Маршрут | Назначение и существенный контракт |
+|---|---|
+| `GET /bff/v1/deployment-context` | Текущие appId, chainId, Registry, manifest SHA-256, безопасное имя источника reader и время наблюдения. Требует session с доступом к app. Признаки конфигурации не означают readiness/finality. |
+| `GET /bff/v1/benchmark-network/capabilities` | Server-owned source/config/workload IDs, поддержанный B7, лимит бюджета, CONFIGURED/DISABLED и причины. Наличие конфигурации не заменяет live preflight. |
+| `POST /bff/v1/benchmark-network/preflight` | Строгая selection, явное разрешение расходов, проверка pinned EL/CL/domain/policy/workload и enforceable sender ceiling. Без публикации; SHA-256 проверки действует 60 секунд. Общий server deadline 90 секунд. |
+| `POST /bff/v1/benchmark-network/runs`; `GET /runs`, `GET /runs/:runId` | Start связывает selection/reviewId/reviewSha256/reason и UUID Idempotency-Key. Повторная проверка ограничена 90 секундами. Durable run сохраняется перед admission; list/detail возвращают текущий статус и отдельные canonical/provisional/reserved расходы. |
+| `POST /bff/v1/benchmark-network/runs/:runId/stop`, `/resume`; `GET /export` | Stop сохраняется до прекращения новых admissions; UNKNOWN не исчезает. Resume требует текущую session и сохраняет run identity. Export включает безопасный результат и прежние terminal snapshots, с Content-Digest, без подписанных envelopes и credentials. |
+| `GET /bff/v1/research-benchmarks/catalog`; `POST /preflights`, `GET /preflights/:reviewId` | Версионированные 24 варианта и пределы diagnostic smoke. Preflight асинхронный; POST принимает плоскую selection + reason, UUID key. Preview фиксирует модель, подписанный вход, ресурсы и SHA-256. |
+| `POST /bff/v1/research-benchmarks/runs`; `GET /runs`, `GET /runs/:runId`; `POST /runs/:runId/stop` | Start принимает reviewId/previewSha256/reason и UUID key. Собственный worker под flock, WAL/FULL journal, один активный run, durable stop/restart. Нельзя менять selection посредством Start. |
+| `GET /bff/v1/research-benchmarks/runs/:runId/report`, `/report/download?sha256=...` | Модельный отчёт с `source=SIMULATED_EXOGENOUS`, `evidenceClass=LOCAL_SIMULATION`, охватом и закреплённым SHA-256. Статус автоматического replay читается отдельно из `GET /runs/:runId` (`verification`); поле отчёта `replayStatus=NOT_CHECKED_BY_REPORT_COMMAND` само по себе не подтверждает replay. Content-Digest хеширует точные байты скачиваемого JSON. |
+
+Для research mutations разрешены owner/operator/benchmark_runner с `benchmarks:read` и app scope; пользователь меняет только собственные исследовательские запуски. `operations:read` позволяет читать доступные чужие результаты, но не выдаёт право их остановки. Для сетевых mutations дополнительно нужны owner/operator, `config:read` и `scheduler:operate`: роль симуляционного исследователя не получает права production publisher. Секреты исходящих соединений задаются серверными файлами; пользовательская session не записывается в network journal.
+
+Research UI ограничен seed 1, pseudorandom/medium, разрешёнными сценариями, 10 000 предложений и 30 000 операций «предложение × политика», 512 MiB heap, 256 MiB output, 600 секундами плюс 30 секундами на завершение. Полная матрица training/held-out выполняется отдельными CLI-командами. Ошибки лимитов, несовместимые сочетания, stale preview, busy run и недоступность storage различаются кодами. Это ограничение интерактивного сервиса не отменяет полного исследовательского объёма.
+
+Сетевой исполнитель использует реальный production publisher B7 и независимый reader. `applied: null` прямо обозначает отсутствие наблюдения consumer. Полный расход относится к выделенному payer в окне; дополнительный трафик этого payer исключает утверждение о точной стоимости выбранного workload. Настройка, команды подготовки и границы измерения приведены в [NETWORK_BENCHMARKS.md](../apps/dashboard/NETWORK_BENCHMARKS.md), research CLI — в [README runner](../apps/benchmark-runner/README.md).
+
+## 8.13. Первоначальная настройка администратора
+
+| Endpoint | Контракт |
+|---|---|
+| `GET /bff/v1/auth/setup` | Публичный no-store статус `REQUIRED`, `COMPLETE` или `DISABLED` и `canEnablePublishing`. Не возвращает код, имена существующих пользователей или конфигурационные секреты. |
+| `POST /bff/v1/auth/setup` | Только до первого owner, точный Origin и 256-bit setup code. Строгий DTO `{setupCode, login, displayName, password, allowPublishing}`; 201 `{created:true, login, requestId}`. Роль, app/scopes и lanes задаёт сервер. |
+
+Неверный код даёт 403 `SETUP_CODE_INVALID`; существующий владелец — 409 `OWNER_EXISTS`; отключённый web bootstrap — 503 `SETUP_DISABLED`; превышение лимита — 429 `LOGIN_RATE_LIMITED`. Неверный DTO и лишние поля отклоняются. До password hashing применяются постоянные rate limits и constant-time code comparison. Отдельной HTTP-команды восстановления владельца нет. CLI и HTTP bootstrap используют одну DB lock и append-only `BOOTSTRAP_OWNER` audit. После 201 интерфейс вызывает обычный `/auth/login`; создание owner не выдаёт браузеру особую сессию и не обходит cookie/CSRF правила. При неизвестном исходе клиент предлагает обычный вход, сохраняя введённый логин, без автоматического повторного создания.
+
+`BB_SETUP_KEY_FILE` — закрытый серверный файл кода; локальный launcher создаёт его атомарно. `make setup-code` раскрывает код только явному локальному оператору и только пока owner отсутствует. Лог обычного запуска и публичный статус кода не содержат.

@@ -1,3 +1,4 @@
+import { tracedFetch as fetch } from '@blobbus/observability/tracing'
 // Server-side client used by the BFF over a fixed, private service origin.
 import { publicationStatus } from '@blobbus/config/publication'
 import { z } from 'zod'
@@ -171,6 +172,7 @@ export class JobDraftClient {
     filters: {
       appId?: string | undefined
       state?: 'DRAFT' | 'PUBLISHED' | undefined
+      mine?: '1' | undefined
       search?: string | undefined
       limit?: string | undefined
       cursor?: string | undefined

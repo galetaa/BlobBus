@@ -4,6 +4,14 @@
   "version": "1.0.0",
   "type": "module",
   "exports": {
+    "./reader-recovery": {
+      "types": "./dist/reader-recovery.d.ts",
+      "import": "./dist/reader-recovery.js"
+    },
+    "./benchmark-research": {
+      "types": "./dist/benchmark-research.d.ts",
+      "import": "./dist/benchmark-research.js"
+    },
     "./policy-view": {
       "types": "./dist/policy-view.d.ts",
       "import": "./dist/policy-view.js"
@@ -75,6 +83,10 @@
     "./node-envelopes": {
       "types": "./dist/node-envelopes.d.ts",
       "import": "./dist/node-envelopes.js"
+    },
+    "./publisher-replacement": {
+      "types": "./dist/publisher-replacement.d.ts",
+      "import": "./dist/publisher-replacement.js"
     }
   },
   "scripts": {
@@ -84,7 +96,7 @@
   },
   "dependencies": {
     "@blobbus/protocol": "workspace:*",
-    "ajv": "8.17.1",
+    "ajv": "8.18.0",
     "jsonc-parser": "3.3.1",
     "viem": "2.58.8",
     "zod": "4.1.13"

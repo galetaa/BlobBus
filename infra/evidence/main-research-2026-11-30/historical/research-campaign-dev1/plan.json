@@ -1,0 +1,394 @@
+{
+  "analysis": {
+    "campaign.py": "76964fb92bebe0d4edbfef9b1f3a177dde1967354ea3558f5e2f1954df2cc5d6",
+    "campaign_analysis.py": "c00e42b33953c4be761bf85173f71a3def73e3d546f2abc37db52ac3f8e4d41b",
+    "campaign_plan.py": "a7336106ea441ef05569a32e63f7ddd2335186427b38f3e8a56b23e8a9bfb422",
+    "paired.py": "e88c6b19cbb09828ead40b3301294411daf8c7d84347442b29c817d572c143b0",
+    "select_training.py": "765319fd7931deeac446cf3bc284afbbc5715ecc491392f9957adbca92266ed3"
+  },
+  "cells": [
+    {
+      "content": "pseudorandom",
+      "fee": "medium",
+      "key": "W1-01/pseudorandom/medium",
+      "scenario": "W1-01"
+    }
+  ],
+  "coverageTarget": {
+    "coreCells": 1,
+    "fullCoreCells": 150,
+    "fullG7Claim": false,
+    "heldOutSeeds": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020
+    ],
+    "tasks": 25,
+    "trainingSeeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ]
+  },
+  "experimentMatrices": [],
+  "externalQualification": {
+    "g7": "REQUIRES_SEPARATE_REVIEW",
+    "localElCl": "NOT_EXECUTED_BY_SIMULATION",
+    "nfr": "SEPARATE_GATE",
+    "testnet": "NOT_EXECUTED_BY_SIMULATION"
+  },
+  "generation": {
+    "contents": [
+      "pseudorandom"
+    ],
+    "core": true,
+    "diagnosticVariants": false,
+    "fees": [
+      "medium"
+    ],
+    "research": "none",
+    "scenarios": [
+      "W1-01"
+    ]
+  },
+  "protocolSha256": "dddd2cfa5ff9bbb452f1b531f209df520095ef643d1228e561bd21700df3ceeb",
+  "resourceEstimate": {
+    "largestTaskBytes": 12156928,
+    "method": "Analytic arrival mean, uncompressed payload/envelope and conservative policy metadata allowance; actual compressed sizes and time are measured during execution. This is not an exact size or probabilistic upper bound.",
+    "retainedOutputBytes": 225280000,
+    "withOneReplayAndSafetyBytes": 774307840
+  },
+  "runtime": {
+    "calibrationSha256": "1933f5f3ee38c48a84a6f15bc61b1d2b60ef75db5046c1565960c7fc247a43cc",
+    "designSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+    "lockfileSha256": "a73bfb4283f32300c76da018fbbfa7e385116cd29eb525747894eeee0ca40aaf",
+    "modelSha256": "a948f1cb005083a025a6192d6bd2d6ce9a8d4ee49e054988c871e383d9111f84",
+    "node": "v22.21.1",
+    "runtimeSha256": "0b436d5982bf5b0a0098b6f99c40bb37c7dd9a58eac0e17718564847ab96a809"
+  },
+  "scope": "DECLARED_SLICE",
+  "source": "SIMULATED_EXOGENOUS",
+  "studyIndexSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+  "tasks": [
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 12156928,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/training/1001",
+      "kind": "core",
+      "preset": "training-grid",
+      "scenario": "W1-01",
+      "seed": 1001,
+      "split": "training"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 12156928,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/training/1002",
+      "kind": "core",
+      "preset": "training-grid",
+      "scenario": "W1-01",
+      "seed": 1002,
+      "split": "training"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 12156928,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/training/1003",
+      "kind": "core",
+      "preset": "training-grid",
+      "scenario": "W1-01",
+      "seed": 1003,
+      "split": "training"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 12156928,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/training/1004",
+      "kind": "core",
+      "preset": "training-grid",
+      "scenario": "W1-01",
+      "seed": 1004,
+      "split": "training"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 12156928,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/training/1005",
+      "kind": "core",
+      "preset": "training-grid",
+      "scenario": "W1-01",
+      "seed": 1005,
+      "split": "training"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2001",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2001,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2002",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2002,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2003",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2003,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2004",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2004,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2005",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2005,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2006",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2006,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2007",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2007,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2008",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2008,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2009",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2009,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2010",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2010,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2011",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2011,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2012",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2012,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2013",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2013,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2014",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2014,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2015",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2015,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2016",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2016,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2017",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2017,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2018",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2018,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2019",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2019,
+      "split": "held-out"
+    },
+    {
+      "cell": "W1-01/pseudorandom/medium",
+      "content": "pseudorandom",
+      "estimatedOutputBytes": 8224768,
+      "fee": "medium",
+      "id": "core/W1-01/pseudorandom/medium/held-out/2020",
+      "kind": "core",
+      "preset": "selected",
+      "scenario": "W1-01",
+      "seed": 2020,
+      "split": "held-out"
+    }
+  ],
+  "version": "bb1-r1-campaign-v1"
+}

@@ -284,3 +284,54 @@ test('the count trigger makes all registered BAM fill thresholds equivalent unde
     )
   }
 })
+
+test('400-head FIFO and score stress preserves all contenders, global uniqueness and bounds beyond the weighted discovery window', async () => {
+  const { initialScore, scorePrefixes } = await import('../dist/amfs.js')
+  const prefixes = Array.from({ length: 400 }, (_, i) => lane(i + 1, 1, 0))
+  for (const preset of ['calldata_immediate_v1', 'calldata_batched_v1', 'blob_full_timeout_v1', 'bam_like_v1', 'auto_current_v1']) {
+    const got = packBaseline(preset, [...prefixes].reverse(), { nowMs: 60000 })
+    assert.deepEqual(got.records, prefixes.slice(0, preset === 'calldata_immediate_v1' ? 1 : 232).flat())
+    assert.equal(got.bytes, encodedBatchSize(got.records.map(() => 0)))
+    assert.throws(() => packBaseline(preset, [...prefixes, prefixes[0]], { nowMs: 60000 }), /INVALID_QUEUE_SNAPSHOT/)
+    const bad = prefixes.map(p => [...p]); bad[399] = [{ ...bad[399][0], marginalBytes: -1 }]
+    assert.throws(() => packBaseline(preset, bad, { nowMs: 60000 }), /INVALID_QUEUE_HEAD/)
+  }
+  assert.equal(scorePrefixes(prefixes, { nowMs: 60000 }, initialScore()).scores.length, 400)
+})
+
+test('frozen W4-20-100 signed workload exercises all eight presets with its actual119 admitted lane heads', async t => {
+  const { Buffer } = await import('node:buffer')
+  const { cohort } = await import('../dist/cohort.js')
+  const { study } = await import('../dist/plan.js')
+  const { CoreQueue } = await import('../dist/core-queue.js')
+  const { loadApplicationManifest, verifyEnvelope } = await import('@blobbus/config')
+  const { registryBatch } = await import('@blobbus/chain')
+  const { initialScore } = await import('../dist/amfs.js')
+  const { selectPreset } = await import('../dist/presets.js')
+  const plan = study(), row = plan.core.find(r => r.id === 'W4-20-100'), queue = new CoreQueue(plan)
+  let manifest, offered = 0
+  for await (const item of cohort(row, 2001, 'pseudorandom', plan.version, 120000)) {
+    if (item.kind === 'manifest') {
+      manifest = loadApplicationManifest(Buffer.from(JSON.stringify(item.application) + '\n'), item.manifestSha256,
+        new Map([[item.application.schemas[0].file, Buffer.from(item.schemaFileUtf8)]]))
+    } else if (item.kind === 'offered') {
+      const verified = await verifyEnvelope(item.envelope, manifest)
+      assert(verified.valid)
+      const event = queue.offer(verified.event, item.offeredAtMs)
+      queue.admit(event, item.offeredAtMs + 1)
+      offered++
+    }
+  }
+  const prefixes = queue.prefixes()
+  assert.equal(prefixes.length, 119)
+  assert.equal(new Set(prefixes.map(p => p[0].producer)).size, 20)
+  for (const preset of plan.presets) {
+    const selected = selectPreset(preset, { prefixes, nowMs: 120000, guardMs: 2000, normalReservePercent: 20,
+      fair: { round: 0n, cursor: null, accounts: [] }, score: initialScore() })
+    assert(selected.candidate.records.length > 0, preset)
+    const records = selected.candidate.records.map(h => queue.material.get(h.eventId))
+    assert.equal(registryBatch(records[0].context, records).byteLength, selected.candidate.bytes)
+    if (selected.fair) assert(selected.fair.headsExamined <= 1024)
+  }
+  t.diagnostic(`Frozen W4 signed warmup: ${offered} offered, ${queue.used} admitted, ${prefixes.length} lane heads; eight selectors exercised. This is a regression, not a full2520s campaign.`)
+})

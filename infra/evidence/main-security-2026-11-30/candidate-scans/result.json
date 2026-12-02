@@ -1,0 +1,87 @@
+{
+  "format": "blobbus-security-scan-v1",
+  "startedAt": "2026-11-30T02:43:26.193845+00:00",
+  "scope": "images",
+  "state": "BLOCKED",
+  "scanner": {
+    "format": "blobbus-security-scanner-v1",
+    "version": "0.76.2",
+    "platform": "Linux-64bit",
+    "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz",
+    "archiveSha256": "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf",
+    "binarySha256": "6a972c69606c7b3ea4c6bdcc6fc9332ea9ad38381624310c1e85cc77345909f3",
+    "checksumsSha256": "802e4ac1418ed967cd3c4b901f4f71ca00b7363ede67778665a22d9f13f58c83",
+    "databaseMaximumAgeHours": 48,
+    "blockingSeverities": [
+      "HIGH",
+      "CRITICAL"
+    ],
+    "source": "https://github.com/aquasecurity/trivy/releases/tag/v0.76.2"
+  },
+  "checks": [
+    {
+      "name": "image-1",
+      "target": "library/postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "state": "FAILED",
+      "exitCode": 0,
+      "blockingVulnerabilities": 33,
+      "secretFindings": 0,
+      "packages": 49,
+      "severities": {
+        "MEDIUM": 40,
+        "LOW": 10,
+        "HIGH": 32,
+        "UNKNOWN": 1,
+        "CRITICAL": 1
+      },
+      "report": "image-1.json",
+      "sha256": "be4fd27428996e55c16a0a2231cd600acb48f934e37e0b7f160603cce0ce445c"
+    },
+    {
+      "name": "image-2",
+      "target": "ethereum/client-go:v1.17.10@sha256:5015dcab74ec5c9ef6584ada930ea353264a1c4e72383f256802e3178e10918c",
+      "state": "FAILED",
+      "exitCode": 0,
+      "blockingVulnerabilities": 4,
+      "secretFindings": 0,
+      "packages": 148,
+      "severities": {
+        "MEDIUM": 18,
+        "LOW": 4,
+        "HIGH": 4,
+        "UNKNOWN": 1
+      },
+      "report": "image-2.json",
+      "sha256": "73b79d1bd8c84bce4031a6ad42e9c2840ecc6acc2953808b3736292b10bf4ff5"
+    },
+    {
+      "name": "image-3",
+      "target": "sigp/lighthouse:v8.3.3@sha256:53f9063d98c3d3a2d290207873f019ea2298cfc02f8cd58d87c33b04aab856d1",
+      "state": "FAILED",
+      "exitCode": 0,
+      "blockingVulnerabilities": 2,
+      "secretFindings": 0,
+      "packages": 95,
+      "severities": {
+        "HIGH": 2,
+        "MEDIUM": 38,
+        "LOW": 5
+      },
+      "report": "image-3.json",
+      "sha256": "dd373c1133dc431702a2b7e59dc8543748fa89d93f067ea6db82681a7f8d4572"
+    }
+  ],
+  "database": {
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-12-01T01:09:37.996427975Z",
+      "UpdatedAt": "2026-11-30T01:09:37.996428235Z",
+      "DownloadedAt": "2026-11-30T02:13:23.39719662Z"
+    },
+    "sha256": "851f563b61bc395e49b9a478ce02f919acdb193f8d9c4397f77b764ccb7c545d"
+  },
+  "sourcePinsSha256": "fbe14c770b869b91245f4b08eb13a1bd44bf6823e1b3ba16ac267510d5bf69ed",
+  "sourcesAndDatabaseUnchanged": false,
+  "reason": "SCAN_INPUT_CHANGED",
+  "finishedAt": "2026-11-30T02:44:11.693460+00:00"
+}

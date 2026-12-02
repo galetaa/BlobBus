@@ -1,0 +1,78 @@
+
+> @blobbus/observability@1.0.0 test:unit /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/observability
+> pnpm build && node --test test/*.test.mjs
+
+
+> @blobbus/observability@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/observability
+> tsc -b
+
+TAP version 13
+# Subtest: Prometheus histograms are cumulative and database snapshots do not double count
+ok 1 - Prometheus histograms are cumulative and database snapshots do not double count
+  ---
+  duration_ms: 1.396082
+  type: 'test'
+  ...
+# Subtest: closed metric labels and actual output series budget reject high cardinality
+ok 2 - closed metric labels and actual output series budget reject high cardinality
+  ---
+  duration_ms: 0.410858
+  type: 'test'
+  ...
+# Subtest: alerts need observed new heads, preserve critical facts through failed probes, and link real runbooks
+ok 3 - alerts need observed new heads, preserve critical facts through failed probes, and link real runbooks
+  ---
+  duration_ms: 2.525902
+  type: 'test'
+  ...
+# Subtest: structured logs keep bounded correlation fields and remove secrets, bodies, URLs and exceptions
+ok 4 - structured logs keep bounded correlation fields and remove secrets, bodies, URLs and exceptions
+  ---
+  duration_ms: 0.579172
+  type: 'test'
+  ...
+# Subtest: metrics endpoint is absent without a token and rejects cookie, query and wrong-token access
+ok 5 - metrics endpoint is absent without a token and rejects cookie, query and wrong-token access
+  ---
+  duration_ms: 22.739273
+  type: 'test'
+  ...
+# Subtest: parallel scrapes share one collection and a failed database probe returns 503
+ok 6 - parallel scrapes share one collection and a failed database probe returns 503
+  ---
+  duration_ms: 6.289959
+  type: 'test'
+  ...
+# Subtest: RPC observer preserves responses and errors, observes fee age, and issues no added calls
+ok 7 - RPC observer preserves responses and errors, observes fee age, and issues no added calls
+  ---
+  duration_ms: 0.788988
+  type: 'test'
+  ...
+# Subtest: unusable fee-history responses cannot clear the stale-quote alert
+ok 8 - unusable fee-history responses cannot clear the stale-quote alert
+  ---
+  duration_ms: 0.680815
+  type: 'test'
+  ...
+# Subtest: metrics credentials require a private owner file and refuse symlinks
+ok 9 - metrics credentials require a private owner file and refuse symlinks
+  ---
+  duration_ms: 3.239648
+  type: 'test'
+  ...
+# Subtest: partial recovery cannot satisfy full RPO; failed and older verifications cannot refresh the cutoff
+ok 10 - partial recovery cannot satisfy full RPO; failed and older verifications cannot refresh the cutoff
+  ---
+  duration_ms: 2.500985
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147.126577

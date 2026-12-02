@@ -1,0 +1,14 @@
+{
+  "format": "blobbus-course-integrity-observation-v1",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/course/check.py",
+    "--integrity-only"
+  ],
+  "exitCode": 0,
+  "state": "PASS",
+  "scope": "Checksums and declared artifacts of the preserved coursework release only; C0-C5 remain the separately recorded external/partial outcomes.",
+  "log": "course-artifact-integrity.log",
+  "logSha256": "7fc624b4f0736b9e213f6907947594c05644211dcf1de35c8ddc516993545f93"
+}

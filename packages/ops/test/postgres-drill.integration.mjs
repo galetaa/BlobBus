@@ -6,11 +6,12 @@ import { promisify } from 'node:util'
 import { fileURLToPath, URL } from 'node:url'
 import process from 'node:process'
 import { randomBytes } from 'node:crypto'
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { chmod, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import pg from 'pg'
-import { migrateStore } from '@blobbus/db/migrations'
+import { migrateStore, verifyStore } from '@blobbus/db/migrations'
 
 const exec = promisify(execFile)
 const script = fileURLToPath(new URL('../src/recovery-cli.ts', import.meta.url))
@@ -244,11 +245,11 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     const data = await readFile(join(retained.path, member))
     assert.equal(data.includes('SYNTHETIC-DIGEST'), false)
   }
-  assert.deepEqual(await migrateStore(pool, 'publisher'), {
-    previousVersion: 11,
-    version: 18,
-    applied: 7,
-  })
+  const upgraded = await migrateStore(pool, 'publisher')
+  assert.equal(upgraded.previousVersion, 11)
+  assert.ok(upgraded.version >= 20)
+  assert.equal(upgraded.applied, upgraded.version - upgraded.previousVersion)
+  await verifyStore(pool, 'publisher')
   await pool.query(
     "UPDATE publisher.signer_accounts SET paused_reason='RECONCILE_REQUIRED'",
   )
@@ -261,7 +262,13 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     ).stdout,
   )
   assert.notEqual(changed.logicalSha256, result.logicalSha256)
-  const detached = { PATH: process.env.PATH }
+  const detached = {
+    PATH: process.env.PATH,
+    // Only the destination transport is retained. No source credential is passed.
+    ...(process.env.BB_PG_RESTORE_TRANSPORT
+      ? { BB_PG_RESTORE_TRANSPORT: process.env.BB_PG_RESTORE_TRANSPORT }
+      : {}),
+  }
   const args = [
     '--key-file',
     key,
@@ -276,6 +283,10 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
   )
   assert.equal(restored.logicalSha256, result.logicalSha256)
   assert.equal(restored.publisherMigrationRequired, true)
+  assert.deepEqual((await readdir(restored.path)).sort(), ['data', 'reader-evidence.jsonl'])
+  const readerEvidence = (await readFile(join(restored.path, 'reader-evidence.jsonl'), 'utf8')).trimEnd().split('\n').map(line => JSON.parse(line))
+  assert.equal(readerEvidence[0].logicalSha256, restored.logicalSha256)
+  assert.equal(readerEvidence.at(-1).type, 'END')
   assert.equal(
     (await readFile(join(restored.path, 'data', 'PG_VERSION'), 'utf8')).trim(),
     (await exec('pg_config', ['--version'])).stdout.match(
@@ -309,6 +320,52 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
       timeout: 15000,
     }),
   )
+  if (process.env.BB_TEST_PG_TRANSPORT === 'tcp') {
+    const hba = join(process.env.BB_TEST_PG_DATA_DIR, 'pg_hba.conf')
+    const original = await readFile(hba)
+    const unsafePass = join(work, 'unsafe.pgpass')
+    await writeFile(unsafePass, await readFile(process.env.PGPASSFILE), { mode: 0o644 })
+    await chmod(unsafePass, 0o644)
+    await assert.rejects(
+      command(['drill'], { ...env, PGPASSFILE: unsafePass }),
+      /POSTGRES_CAPTURE_FAILED/,
+    )
+    await assert.rejects(
+      command(['drill'], { ...env, PGHOST: 'localhost' }),
+      /POSTGRES_CAPTURE_FAILED/,
+    )
+    // Deliberately misconfigure only this disposable source fixture. Native
+    // capture must reject host-trust even when a password file is available.
+    const reload = () => exec('pg_ctl', ['-D', process.env.BB_TEST_PG_DATA_DIR, 'reload'])
+    try {
+      await writeFile(hba, 'host all all 127.0.0.1/32 trust\n')
+      await reload()
+      let refused = false
+      for (let i = 0; i < 40 && !refused; i++) {
+        try {
+          await exec('psql', ['-XqAtw', '-c', 'SELECT 1'], { env })
+          await delay(25)
+        } catch (error) {
+          assert.match(error.stderr, /authentication method requirement.*failed|server did not request authentication/)
+          refused = true
+        }
+      }
+      assert.equal(refused, true, 'libpq must enforce SCRAM against a trust listener')
+      await assert.rejects(command(['drill'], env), /POSTGRES_CAPTURE_FAILED/)
+    } finally {
+      await writeFile(hba, original)
+      await reload()
+      let ready = false
+      for (let i = 0; i < 40 && !ready; i++) {
+        try {
+          await exec('psql', ['-XqAtw', '-c', 'SELECT 1'], { env })
+          ready = true
+        } catch { await delay(25) }
+      }
+      assert.equal(ready, true)
+      await rm(unsafePass)
+    }
+  }
   await pool.query("SELECT setval('publisher.scheduler_waits_id_seq',1,false)")
   await assert.rejects(
     command(['create', '--output', directory, '--key-file', key], env),

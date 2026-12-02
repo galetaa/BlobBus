@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { call, useRead } from './api'
+import { useActivePolling } from './use-active-polling'
 
 const result = z.object({
   items: z.array(
@@ -17,6 +18,8 @@ export function useWorkspaceList(actor: string) {
   const [extra, setExtra] = useState<{ first: Page; page: Page }>()
   const [failure, setFailure] = useState<{ first: Page; message: string }>()
   const [loading, setLoading] = useState(false)
+  const [extraSuccessAt, setExtraSuccessAt] = useState<string>()
+  useActivePolling(first.refreshMetadata, actor + '/workspace-list', Boolean(first.error), !loading)
   const request = useRef(0)
   useEffect(() => {
     setLoading(false)
@@ -49,6 +52,7 @@ export function useWorkspaceList(actor: string) {
         },
       })
       setFailure(undefined)
+      setExtraSuccessAt(new Date().toISOString())
     } catch (e) {
       if (ticket === request.current)
         setFailure({
@@ -64,6 +68,8 @@ export function useWorkspaceList(actor: string) {
     more,
     loading,
     refresh: first.refresh,
+    lastSuccessAt: extra?.first === first.data ? (extraSuccessAt ?? first.lastSuccessAt) : first.lastSuccessAt,
+    stale: first.stale || Boolean(failure && failure.first === first.data),
     error:
       first.error ??
       (failure && failure.first === first.data ? failure.message : undefined),

@@ -1,0 +1,147 @@
+
+> blobbus@ test:fault /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> bash scripts/fault.sh
+
+Scope: 4 of 17 workspace projects
+apps/publisher build$ tsc -b
+apps/reader build$ tsc -b
+apps/demo-producer build$ tsc -b
+apps/demo-consumer build$ tsc -b
+apps/publisher build: Done
+apps/demo-producer build: Done
+apps/reader build: Done
+apps/demo-consumer build: Done
+TAP version 13
+# Subtest: SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId
+ok 1 - SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId
+  ---
+  duration_ms: 598.993512
+  type: 'test'
+  ...
+# Subtest: T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery
+ok 2 - T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery
+  ---
+  duration_ms: 31.866537
+  type: 'test'
+  ...
+# Subtest: Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs
+ok 3 - Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs
+  ---
+  duration_ms: 257.561736
+  type: 'test'
+  ...
+# Subtest: Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor
+ok 4 - Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor
+  ---
+  duration_ms: 34.580907
+  type: 'test'
+  ...
+# Subtest: Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts
+ok 5 - Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts
+  ---
+  duration_ms: 32.769888
+  type: 'test'
+  ...
+# Subtest: A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor
+ok 6 - A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor
+  ---
+  duration_ms: 29.10787
+  type: 'test'
+  ...
+# Subtest: consumer receipts expose committed job metadata and independently acknowledge delivery
+ok 7 - consumer receipts expose committed job metadata and independently acknowledge delivery
+  ---
+  duration_ms: 98.740953
+  type: 'test'
+  ...
+# Subtest: T-REL-011 lost HTTP response after a downstream commit, with and without a durable idempotency key
+ok 8 - T-REL-011 lost HTTP response after a downstream commit, with and without a durable idempotency key
+  ---
+  duration_ms: 156.504582
+  type: 'test'
+  ...
+# Subtest: T-REL-008 application handler suspends after business DML, rolls back, retries and commits once across fresh leases
+ok 9 - T-REL-008 application handler suspends after business DML, rolls back, retries and commits once across fresh leases
+  ---
+  duration_ms: 56.805044
+  type: 'test'
+  ...
+# Subtest: schema v1 with installed job trigger upgrades an existing UNKNOWN command and retains its downstream identity
+ok 10 - schema v1 with installed job trigger upgrades an existing UNKNOWN command and retains its downstream identity
+  ---
+  duration_ms: 7.730538
+  type: 'test'
+  ...
+# Subtest: overlapping SQLite writers preserve a previously committed ACK settlement when another lane rolls back
+ok 11 - overlapping SQLite writers preserve a previously committed ACK settlement when another lane rolls back
+  ---
+  duration_ms: 18.18385
+  type: 'test'
+  ...
+# Subtest: T-REL-001 crash before commit, after commit, and between signature and CAS
+ok 12 - T-REL-001 crash before commit, after commit, and between signature and CAS
+  ---
+  duration_ms: 964.271375
+  type: 'test'
+  ...
+# Subtest: Independent concurrent writers allocate contiguous positions and preserve command outcomes
+ok 13 - Independent concurrent writers allocate contiguous positions and preserve command outcomes
+  ---
+  duration_ms: 570.402281
+  type: 'test'
+  ...
+# Subtest: Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+ok 14 - Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+  ---
+  duration_ms: 20.839131
+  type: 'test'
+  ...
+# Subtest: SQLite backup restores committed outbox, lane and command outcome
+ok 15 - SQLite backup restores committed outbox, lane and command outcome
+  ---
+  duration_ms: 10.655846
+  type: 'test'
+  ...
+# Subtest: Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+ok 16 - Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+  ---
+  duration_ms: 20.412778
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1955.006918
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted
+strace: ptrace(PTRACE_TRACEME, ...): Operation not permitted
+strace: PTRACE_SETOPTIONS: Operation not permitted
+strace: cleanup: waitpid(-1, __WALL): No child processes
+
+
+1 !== 0
+
+    at qualify (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/demo-consumer/test/wal-sync-fault.mjs:60:14)
+    at file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/demo-consumer/test/wal-sync-fault.mjs:129:45
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.21.1
+ ELIFECYCLE  Command failed with exit code 1.

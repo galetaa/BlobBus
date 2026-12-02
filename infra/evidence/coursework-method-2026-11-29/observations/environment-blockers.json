@@ -1,0 +1,32 @@
+{
+  "format": "blobbus-environment-observations-v1",
+  "source": "Observed commands in this development session; not a new deployment qualification",
+  "dockerExecutable": {
+    "command": "python3: shutil.which('docker')",
+    "observedValue": null
+  },
+  "doctor": {
+    "command": [
+      "pnpm",
+      "run",
+      "doctor",
+      "--",
+      "--profile",
+      "local-demo",
+      "--json"
+    ],
+    "exitCode": 4,
+    "observedState": "FAILED",
+    "observedChecks": {
+      "compose": "DEPENDENCY_UNAVAILABLE",
+      "dockerEngine": "DEPENDENCY_UNAVAILABLE"
+    },
+    "rawStdoutSaved": false,
+    "qualification": "These fields are transcribed from the observed tool response; no reconstructed raw stdout is supplied."
+  },
+  "postgresRecovery": {
+    "assessment": "BLOCKED_ENVIRONMENT",
+    "reason": "The native local backup helper requires a Unix-domain source and creates a Unix-domain restore cluster. This host prohibits Unix sockets; real SQL tests used TCP.",
+    "diagnosis": "observations/policy_restore_environment_diagnostic.md"
+  }
+}

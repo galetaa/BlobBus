@@ -1,0 +1,4 @@
+
+> @blobbus/ops@ typecheck /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/ops
+> tsc --noEmit
+

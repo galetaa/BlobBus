@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "copy": {
+    "TextBox 8": "161",
+    "TextBox 10": "6",
+    "TextBox 12": "22",
+    "TextBox 17": "Проверено 30.11.2026 · код 8144a81. Журналы и состав запусков — в заметках."
+  },
+  "notes": "Проверки кода 30.11.2026: 161 unit tests, 6 contract tests (включая один fuzz test с 256 runs), 22 Python tests — PASS. Исходники: commit 8144a815a976e7931c9d5f62ddc146417e01d7dd ветки coursework/operations-desk; Next Build ID dFh3BbK3OSr8y_vZtCWkF. Jobs и Research browser, setup и cloud — PASS. Policy UI — PASS_SUBSET: проверены шаги publisher/UI до миграции reader; исключены штатный сценарий восстановления PostgreSQL (recovery drill) и последующий хвост проверок отзыва роли/области доступа (role/scope-revocation). Основной источник: infra/evidence/coursework-service-2026-11-30/verification.json; в том же каталоге находятся unit.log, contracts.log, python.log, соответствующие .check.json, а также typecheck.log, lint.log, build.log и jobs-browser.log. Браузерный Jobs-прогон использует реальный BFF/PostgreSQL/SQLite и синтетические задания, фиксирует неизменяемый outbox; live EL/CL и consumer в нём не запускались. Принятие публикации не подменяет успешную доставку и применение. Историческое свидетельство полного BLOB-пути от 28.11.2026 хранится отдельно в infra/evidence/local-finalized-delivery.json. Копии основного verification.json, журналов и записей .check.json входят в исходники презентации: evidence/verification/.",
+  "codeCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+  "jobsBrowserSeconds": 48.3,
+  "researchBrowserSeconds": 21.4,
+  "policyUi": {
+    "status": "PASS_SUBSET",
+    "scope": "publisher/UI checks before reader migration",
+    "excluded": [
+      "native PostgreSQL recovery drill",
+      "subsequent policy role/scope-revocation tail"
+    ]
+  },
+  "evidenceRoot": "infra/evidence/coursework-service-2026-11-30"
+}

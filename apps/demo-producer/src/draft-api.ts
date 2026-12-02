@@ -1,3 +1,4 @@
+import { instrumentHttp, type ServiceTelemetry } from '@blobbus/observability/telemetry'
 import { healthRoutes } from '@blobbus/observability/health'
 import { verifyProducer } from './database.js'
 import Fastify, { type FastifyRequest } from 'fastify'
@@ -13,6 +14,7 @@ export function draftServer(
   catalog: DraftCatalog,
   pages: DraftPages,
   auth: JobServiceAuth,
+  telemetry?: ServiceTelemetry,
 ) {
   const api = Fastify({
     logger: false,
@@ -25,6 +27,7 @@ export function draftServer(
         : randomUUID()
     },
   })
+  if (telemetry) instrumentHttp(api, telemetry)
   healthRoutes(
     api,
     'demo-producer',

@@ -38,7 +38,7 @@ export async function runCore(
 ) {
   if (!args[5]) throw Error('MISSING_OUTPUT_DIRECTORY')
   const options = coreOptions(args.slice(6), true)
-  const profile = await coreProfile(args.slice(0, 5), options.budgetLimitWei)
+  const profile = await coreProfile(args.slice(0, 5), options.budgetLimitWei, options.selectionSource)
   const {
     plan,
     model,
@@ -50,6 +50,7 @@ export async function runCore(
     configurations,
     manifest,
     grid,
+    selection,
   } = profile
   const dir = resolve(args[5])
   let reviewed: Awaited<ReturnType<typeof previewCore>> | undefined
@@ -67,6 +68,10 @@ export async function runCore(
   try {
     publish(dir, 'worker.json', workerIdentity())
     publish(dir, 'manifest.json', manifest)
+    if (selection) {
+      writeFileSync(join(dir, 'training-selection.json'), selection.bytes, { flag: 'wx', mode: 0o600, flush: true })
+      syncDirectory(dir)
+    }
     if (reviewed) publish(dir, 'dry-run.json', reviewed)
     const journal = (name: string) => {
       const j = new Journal(name + '.jsonl.gz', dir)
@@ -205,7 +210,7 @@ export async function runCore(
     }
     const results = configurations.map((config) => ({
       preset: config.preset,
-      ...(grid && { configuration: config }),
+      ...((grid || selection) && { configuration: config }),
       ...engines.get(config.journal)!.finish(),
     }))
     progress('WRITING', plan.censorAtMs)

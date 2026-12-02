@@ -1,0 +1,35 @@
+{
+  "format": "blobbus-native-s3-prerequisite-v1",
+  "at": "2026-11-30T03:29:58.878322+00:00",
+  "scope": "Native pinned-source MinIO startup only",
+  "state": "BLOCKED",
+  "source": "github.com/minio/minio@v0.0.0-20251015172955-9e49d5e7a648",
+  "toolchain": {
+    "filename": "go1.27.4.linux-amd64.tar.gz",
+    "os": "linux",
+    "arch": "amd64",
+    "version": "go1.27.4",
+    "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+    "size": 70680823,
+    "kind": "archive"
+  },
+  "binarySha256": "a887bcf0a2dc40b4bd59960342f9afe1ccc5219fe0dc55fb81fa33f7029d4fdd",
+  "command": [
+    "minio",
+    "--version"
+  ],
+  "exitCode": 1,
+  "output": "FATAL msg: Unable to get IP addresses of this host\n       err:route ip+net: netlinkrib: operation not permitted",
+  "containerEngine": {
+    "docker": null,
+    "podman": null,
+    "dockerSocket": false
+  },
+  "reason": "NETLINK_OPERATION_NOT_PERMITTED",
+  "testsNotExecuted": [
+    "S3 conditional writes",
+    "S3 retention",
+    "independent S3 range restore"
+  ],
+  "claim": "No S3 qualification or image promotion"
+}

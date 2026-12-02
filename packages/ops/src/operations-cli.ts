@@ -16,6 +16,14 @@ import {
   replayGeneration,
 } from '@blobbus/config/reader-view'
 import { readJson } from '@blobbus/sdk/transport'
+import { actor as operatorActor } from './operations-common.ts'
+import { remoteOperationCommand } from './operations-remote.ts'
+import { localOperationCommand } from './operations-local.ts'
+import { identityOperationCommand } from './operations-identity.ts'
+import { publisherOperationCommand } from './operations-publisher.ts'
+import { backupOperationCommand } from './operations-backup.ts'
+import { readerOperationCommand } from './operations-reader.ts'
+import { rebuildOperationCommand } from './operations-rebuild.ts'
 
 const token = z.string().regex(/^[A-Za-z0-9_-]{43}$/)
 const savedSession = z.strictObject({ origin: z.string(), session: token })
@@ -48,9 +56,12 @@ const commandArgs = args.filter((arg, index) => {
   }
   return true
 })
-const [resource, action, ...flags] = commandArgs
+const resource = commandArgs.shift()
+const action = commandArgs[0]?.startsWith('--') ? undefined : commandArgs.shift()
+const flags = commandArgs
 let deployment: { origin: string; appId: string; profile: string }
 let operationId: string | undefined
+let commandDigest: string | undefined
 const sessionFile = process.env.BB_OPS_SESSION_FILE
 const safeCode = /^[A-Z][A-Z_]{1,63}$/
 
@@ -123,7 +134,7 @@ async function request(
     const code = z
       .object({ error: z.object({ code: z.string().regex(safeCode) }) })
       .safeParse(result)
-    throw new Error(code.success ? code.data.error.code : 'BFF_UNAVAILABLE')
+    throw Object.assign(new Error(code.success ? code.data.error.code : 'BFF_UNAVAILABLE'), { httpStatus: response.status })
   }
   return { body: result, response }
 }
@@ -229,6 +240,32 @@ async function run() {
     )
     await unlink(sessionFile)
     return { state: 'LOGGED_OUT' }
+  }
+  const operationContext = {
+    ...deployment,
+    request: async (path: string, body?: unknown, headers?: Record<string, string>) => (await request(access, path, body, headers)).body,
+    current: async () => operatorActor.parse((await request(access, 'auth/session')).body),
+    operation: (id: string) => { operationId = id },
+    command: (digest: string) => { commandDigest = digest },
+  }
+  const localContext = { ...operationContext, loaded: { config, directory }, manifest }
+  const publisher = await publisherOperationCommand(resource, action, flags, localContext)
+  if (publisher !== undefined) return publisher
+  const rebuild = await rebuildOperationCommand(resource, action, flags, localContext)
+  if (rebuild !== undefined) return rebuild
+  const backup = await backupOperationCommand(resource, action, flags, localContext)
+  if (backup !== undefined) return backup
+  if (resource === 'reader') {
+    const recovery = await readerOperationCommand(action, flags, operationContext)
+    if (recovery !== undefined) return recovery
+  }
+  const extra = await remoteOperationCommand(resource, action, flags, operationContext)
+  if (extra !== undefined) return extra
+  const local = await localOperationCommand(resource, action, flags, localContext)
+  if (local !== undefined) return local
+  if (resource === 'identity') {
+    const identity = await identityOperationCommand(action, flags, localContext)
+    if (identity !== undefined) return identity
   }
   if (resource === 'operation' && action === 'get') {
     const opts = options(['id'], ['json'])
@@ -371,19 +408,22 @@ try {
             'code' in err &&
             String(err.code).startsWith('ERR_PARSE_ARGS'))
         ? 'INVALID_ARGUMENTS'
-        : resource === 'deliveries' &&
-            action === 'replay' &&
-            flags.includes('--apply')
+        : flags.includes('--apply')
           ? 'OUTCOME_UNKNOWN'
           : 'OPERATION_FAILED'
   const status =
     err instanceof Failure
       ? err.status
+      : ['OUTCOME_UNKNOWN', 'UNKNOWN_REQUIRES_INSPECTION'].includes(code)
+        ? 7
       : [
             'INVALID_ARGUMENTS',
             'INVALID_BFF_ORIGIN',
             'SESSION_FILE_REQUIRED',
             'HTTPS_ORIGIN_REQUIRED',
+            'REDACTION_REQUIRED',
+            'READ_ONLY_REQUIRED',
+            'INVALID_BLOCK_RANGE',
           ].includes(code)
         ? 2
         : [
@@ -392,6 +432,8 @@ try {
               'SESSION_INVALID',
               'CSRF_INVALID',
               'INVALID_SECRET_FILE',
+              'UNSAFE_OPERATOR_STATE_DIRECTORY',
+              'RUNTIME_CREDENTIAL_REQUIRED',
               'ORIGIN_DENIED',
             ].includes(code)
           ? 3
@@ -401,14 +443,57 @@ try {
                 'REPLAY_PENDING',
                 'IDEMPOTENCY_KEY_REUSED',
                 'DELIVERY_NOT_FOUND',
+                'OPERATION_NOT_FOUND',
+                'API_KEY_NOT_FOUND',
+                'RETRIEVAL_NOT_ELIGIBLE',
+                'POLICY_NOT_VALIDATED',
+                'ATTEMPT_NOT_RECOVERABLE',
+                'REPLACEMENT_PENDING',
+                'REPLACEMENT_STALE',
+                'PLAN_EXPIRED',
+                'PLAN_REASON_MISMATCH',
+                'STALE_QUOTE',
+                'FEE_CAP',
+                'GAS_CAP',
+                'INSUFFICIENT_BALANCE',
+                'BUDGET_EXHAUSTED',
+                'NONCE_RECONCILIATION_REQUIRED',
+                'REPLACEMENT_CLIENT_POLICY_UNQUALIFIED',
+                'SENDER_NOT_FOUND',
+                'SOURCE_NOT_CONFIGURED',
+                'ACTIVE_POLICY_CHANGED',
+                'RECOVERY_PENDING',
+                'RECOVERY_RANGE_NOT_FINALIZED',
+                'READER_LANE_NOT_GAPPED',
+                'RECOVERY_CONFLICT_RETAINED',
+                'INDEX_COVERAGE_INCOMPLETE',
+                'INDEX_SCOPE_UNAVAILABLE',
+                'REBUILD_INDEX_UNAVAILABLE',
+                'READER_CONTEXT_AMBIGUOUS',
+                'INDEPENDENT_READER_REQUIRED',
+                'IDENTITY_REPLACEMENT_REQUIRED',
+                'MANIFEST_VERSION_NOT_ADVANCED',
+                'PRODUCER_EPOCH_NOT_ADVANCED',
+                'OFFLINE_TRANSITION_PLAN_ONLY',
               ].includes(code)
             ? 5
-            : 4
+            : [
+                'OPERATION_SCOPE_MISMATCH', 'FINALIZED_HISTORY_CONFLICT', 'RPC_CONTRADICTION',
+                'FINALITY_SOURCE_MISMATCH', 'OPERATOR_PLAN_INTEGRITY_FAILED',
+                'INDEX_COMPARISON_SCOPE_MISMATCH', 'INDEX_SCOPE_MISMATCH',
+                'INVALID_READER_INDEX', 'UNSAFE_READER_INDEX', 'READER_INDEX_CHANGED',
+                'READER_INDEX_INCOMPLETE', 'READER_INDEX_INTEGRITY_FAILED', 'READER_INDEX_ORDER_INVALID',
+                'REBUILD_SCOPE_MISMATCH', 'MANIFEST_DIGEST_MISMATCH', 'SOURCE_CONFIGURATION_CHANGED',
+                'DOMAIN_MISMATCH', 'EXISTING_LANE_PERMISSION_CHANGED',
+              ].includes(code)
+              ? 6
+              : 4
   console.error(
     JSON.stringify({
       state: 'FAILED',
       code,
       operationId,
+      commandDigest,
       retryable: status === 4,
     }),
   )

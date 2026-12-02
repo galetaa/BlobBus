@@ -11,6 +11,7 @@ import { Buffer } from 'node:buffer'
 import pg from 'pg'
 import { migrateStore, verifyStore } from '../dist/migrations.js'
 import { cloudPool, cloudTransaction } from '../dist/cloud.js'
+import { createTestLogin, fixturePassword } from './connection.mjs'
 
 test('Cloud roles isolate installations, memberships, apps, private views and append-only receipts across pooled transactions', async (t) => {
   function pool(user) {
@@ -30,9 +31,7 @@ test('Cloud roles isolate installations, memberships, apps, private views and ap
     ['provision', 'provision'],
     ['migration', 'migrator'],
   ])
-    await admin.query(
-      'CREATE ROLE bb_cloud_test_' + login + ' LOGIN IN ROLE bb_cloud_' + role,
-    )
+    await createTestLogin(admin, 'bb_cloud_test_' + login, 'bb_cloud_' + role)
   const migrator = pool('bb_cloud_test_migration'),
     app = pool('bb_cloud_test_runtime'),
     provision = pool('bb_cloud_test_provision')
@@ -40,7 +39,7 @@ test('Cloud roles isolate installations, memberships, apps, private views and ap
   await migrateStore(migrator, 'bb_cloud')
   await verifyStore(app, 'bb_cloud')
   if (process.env.BB_TEST_CLOUD_TLS === '1') {
-    const password = randomBytes(32).toString('hex')
+    const password = fixturePassword() ?? randomBytes(32).toString('hex')
     await admin.query(
       "ALTER ROLE bb_cloud_test_runtime PASSWORD '" + password + "'",
     )
@@ -51,7 +50,7 @@ test('Cloud roles isolate installations, memberships, apps, private views and ap
         '@localhost:' +
         process.env.PGPORT +
         '/postgres',
-      CLOUD_TLS_CA_FILE: join(process.env.PGHOST, 'ca.pem'),
+      CLOUD_TLS_CA_FILE: join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'ca.pem'),
     }
     const client = cloudPool('runtime', conf)
     try {
@@ -76,7 +75,7 @@ test('Cloud roles isolate installations, memberships, apps, private views and ap
       },
       {
         ...conf,
-        CLOUD_TLS_CA_FILE: join(process.env.PGHOST, 'data/server.crt'),
+        CLOUD_TLS_CA_FILE: join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'data/server.crt'),
       },
     ]) {
       const wrong = cloudPool('runtime', negative)

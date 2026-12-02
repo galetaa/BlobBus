@@ -1,4 +1,6 @@
 import { authorizeSubscription } from './subscription-access.js'
+import { recoveryRoutes } from './recovery-routes.js'
+import { readRecovery } from './recovery-operations.js'
 import { inspectReplayHead } from './delivery-outcomes.js'
 import {
   readDeliveryReplay,
@@ -100,6 +102,7 @@ export function retrievalControl(
       return work(actor.actor_id, actor.can_inspect)
     })
   }
+  recoveryRoutes(api, db, ctx, appId, withActor)
   const id = z.strictObject({ id: z.uuid().transform((v) => v.toLowerCase()) }),
     empty = z.strictObject({})
   api.post(
@@ -185,6 +188,8 @@ export function retrievalControl(
     const { id: operation } = id.parse(r.params)
     empty.parse(r.query)
     return withActor(r, false, async (actor, inspect) => {
+      const recovery = await readRecovery(db, ctx, appId, operation, actor, inspect)
+      if (recovery) return recovery
       const replay = await readDeliveryReplay(
         db,
         ctx,

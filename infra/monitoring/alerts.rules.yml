@@ -1,0 +1,108 @@
+groups:
+  - name: blobbus-operational-facts
+    rules:
+      - alert: BlobBusFinalityConflict
+        expr: blobbus_alert_state{reason_code="FINALITY_CONFLICT"} == 1
+        labels:
+          severity: critical
+          runbook: RB-04
+        annotations:
+          summary: 'FINALITY_CONFLICT: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-04; preserve the evidence.'
+      - alert: BlobBusLaneConflict
+        expr: blobbus_alert_state{reason_code="LANE_CONFLICT"} == 1
+        labels:
+          severity: critical
+          runbook: RB-07
+        annotations:
+          summary: 'LANE_CONFLICT: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-07; preserve the evidence.'
+      - alert: BlobBusUnknownNonce
+        expr: blobbus_alert_state{reason_code="UNKNOWN_NONCE"} == 1
+        labels:
+          severity: critical
+          runbook: RB-01
+        annotations:
+          summary: 'UNKNOWN_NONCE: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-01; preserve the evidence.'
+      - alert: BlobBusFeeStale
+        expr: blobbus_alert_state{reason_code="FEE_STALE"} == 1
+        labels:
+          severity: warning
+          runbook: RB-03
+        annotations:
+          summary: 'FEE_STALE: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-03; preserve the evidence.'
+      - alert: BlobBusScanStalled
+        expr: blobbus_alert_state{reason_code="SCAN_STALLED"} == 1
+        labels:
+          severity: warning
+          runbook: RB-03
+        annotations:
+          summary: 'SCAN_STALLED: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-03; preserve the evidence.'
+      - alert: BlobBusArchiveCorrupt
+        expr: blobbus_alert_state{reason_code="ARCHIVE_CORRUPT"} == 1
+        labels:
+          severity: warning
+          runbook: RB-05
+        annotations:
+          summary: 'ARCHIVE_CORRUPT: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-05; preserve the evidence.'
+      - alert: BlobBusArchiveUnavailable
+        expr: blobbus_alert_state{reason_code="ARCHIVE_UNAVAILABLE"} == 1
+        labels:
+          severity: warning
+          runbook: RB-05
+        annotations:
+          summary: 'ARCHIVE_UNAVAILABLE: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-05; preserve the evidence.'
+      - alert: BlobBusGap
+        expr: blobbus_alert_state{reason_code="GAP"} == 1
+        labels:
+          severity: warning
+          runbook: RB-06
+        annotations:
+          summary: 'GAP: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-06; preserve the evidence.'
+      - alert: BlobBusBackupOverdue
+        expr: blobbus_alert_state{reason_code="BACKUP_OVERDUE"} == 1
+        labels:
+          severity: critical
+          runbook: RB-09
+        annotations:
+          summary: 'BACKUP_OVERDUE: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-09; preserve the evidence.'
+      - alert: BlobBusBackupUnverified
+        expr: blobbus_alert_state{reason_code="BACKUP_UNVERIFIED"} == 1
+        labels:
+          severity: critical
+          runbook: RB-09
+        annotations:
+          summary: 'BACKUP_UNVERIFIED: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-09; preserve the evidence.'
+      - alert: BlobBusBackupFailed
+        expr: blobbus_alert_state{reason_code="BACKUP_FAILED"} == 1
+        labels:
+          severity: critical
+          runbook: RB-09
+        annotations:
+          summary: 'BACKUP_FAILED: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-09; preserve the evidence.'
+      - alert: BlobBusDependencyUnavailable
+        expr: blobbus_alert_state{reason_code="DEPENDENCY_UNAVAILABLE"} == 1
+        labels:
+          severity: warning
+          runbook: RB-03
+        annotations:
+          summary: 'DEPENDENCY_UNAVAILABLE: {{ $labels.service }}'
+          description: 'Observed application condition. Follow docs/15_RUNBOOKS.md, RB-03; preserve the evidence.'
+      - alert: BlobBusMonitoringUnavailable
+        expr: up{job=~"blobbus-.*"} == 0
+        for: 1m
+        labels:
+          severity: warning
+          runbook: RB-03
+        annotations:
+          summary: 'Authenticated metrics scrape failed'
+          description: 'Check listener, credential file and dependency collection; missing metrics are not healthy zero values.'

@@ -1,0 +1,99 @@
+{
+  "format": "blobbus-prior-local-checks-v1",
+  "date": "2026-11-30",
+  "baselineCommit": "8405c0ad0c6cf6a053d24757bf0e02199e11b734",
+  "workingTree": true,
+  "note": "Executed during main implementation before the final source freeze. These records retain their actual scope and are not retroactively labelled complete R1 acceptance. Later final checks have a separate source fingerprint.",
+  "checks": [
+    {
+      "file": "main-unit-1.log",
+      "state": "PASS",
+      "scope": "185 unit tests; before final G7 fixes and producer-recovery unit additions",
+      "sha256": "26a8c5c9dc1dedc877732c2b3c0d0f58382e5c3af1ac077c51341dae0b1b8ebf"
+    },
+    {
+      "file": "main-contracts-1.log",
+      "state": "PASS",
+      "scope": "6 Foundry cases including 256 fuzz iterations; Registry source unchanged",
+      "sha256": "c96203a25386db50fdb7b154cb668d4bff298400f4fad8bb538bc4ce5c695c00"
+    },
+    {
+      "file": "main-property-1.log",
+      "state": "PASS",
+      "scope": "Six seeded property series; detailed JSON reports alongside",
+      "sha256": "9bfa5d2feeaad1205494dee317b36656e2423f8b7288f4d9ebd77ee24a804de7"
+    },
+    {
+      "file": "main-integration-1.log",
+      "state": "FAIL_FIXED",
+      "scope": "Historical exact benchmark ZIP pin regression; corrected and targeted rerun passed",
+      "sha256": "c4e0c2e5b8541adc963c5b289b4f46951ea121781bdb8b133d56f4697679f4fe"
+    },
+    {
+      "file": "main-fault-1.log",
+      "state": "BLOCKED",
+      "scope": "WAL fsync fault injection denied at ptrace prerequisite; original nonzero exit retained",
+      "sha256": "cc764c2c9fcbcdfd527b603ab4b2bdbbdbd0d17e7a948450bc2cf407eb73806d"
+    },
+    {
+      "file": "main-fault-publisher.log",
+      "state": "PASS",
+      "scope": "16 native PG sender/admission/restart cases",
+      "sha256": "66f91d8c11387af0b020a785262a9de2b38839bba4c5c8bd854599c135362259"
+    },
+    {
+      "file": "main-fault-reader.log",
+      "state": "PASS",
+      "scope": "5 native PG scanner/projection/reorg/finality cases",
+      "sha256": "57882d8cc430f39ef58d455821f59494010929b6067d860899fc255df31f81e4"
+    },
+    {
+      "file": "main-restart-reader.log",
+      "state": "PASS",
+      "scope": "Reader process restart with real PostgreSQL",
+      "sha256": "cd4f09c6a321b79e4500e458c2fee721a529e112a986f473f5ff4d4c7fd952b0"
+    },
+    {
+      "file": "main-restart-consumer-2.log",
+      "state": "PASS",
+      "scope": "Consumer process restart after TCP directory portability fix",
+      "sha256": "e7387eabda78144bff38270ba73c1fc7748b53721286a66473c72676a46adc94"
+    },
+    {
+      "file": "main-full-backup-2.log",
+      "state": "PASS",
+      "scope": "2 full encrypted backup/verify/restore tests with protected raw blobs and concurrent writer barrier",
+      "sha256": "cdb8e34e4fb89c95eb075c20b703d2fd3eef9c8360727dfdd96453643bf697ee"
+    },
+    {
+      "file": "replacement-pg-5.log",
+      "state": "PASS",
+      "scope": "Actual CLI/BFF/SDK/PG replacement workflow with immutable nonce-family/KZG assertions",
+      "sha256": "1ca27a62162760c28e666f6edbba1eb1edb0412db21a3b7651c95bbb3f1d36a8"
+    },
+    {
+      "file": "main-build-2.log",
+      "state": "PASS",
+      "scope": "Full workspace build with Next telemetry explicitly disabled",
+      "sha256": "76cb30dbf2b115a9d19037004e4e937b53ea398e0b7c1df62d4826ff40dfe373"
+    },
+    {
+      "file": "main-cloud-1.log",
+      "state": "PASS",
+      "scope": "Real native PostgreSQL TLS/RLS and BFF shared-workspace tests; no new physical second-device claim",
+      "sha256": "2181fc6411c7a130819e118cc25bd12fd039510d16dbe209b417a1adf120d828"
+    },
+    {
+      "file": "main-infra-1.log",
+      "state": "BLOCKED",
+      "scope": "Docker prerequisite unavailable; original test failure retained",
+      "sha256": "380b7ab640ec737c9ac698b36bade47a1c675c6f3b09c5c698b46d1807b5839b"
+    },
+    {
+      "file": "main-dev-1.log",
+      "state": "BLOCKED",
+      "scope": "Docker prerequisite unavailable; original launcher test failure retained",
+      "sha256": "287246b63f5b727913afbe1aa210282da7dbfcd9efbb45d032c12b5de08b5d01"
+    }
+  ]
+}

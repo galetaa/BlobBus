@@ -206,7 +206,7 @@ export async function checkPrefixInBrowser(
   t,
   { net, readerBase, owner, baseline },
 ) {
-  const catalogPath = join(process.env.PGHOST, 'empty-catalog.sqlite')
+  const catalogPath = join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'empty-catalog.sqlite')
   migrateProducer(catalogPath)
   const { page, base } = await viewerPage(t, {
     net,

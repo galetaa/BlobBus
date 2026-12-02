@@ -1,0 +1,161 @@
+{
+  "environment": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+  "releaseCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "trackedChanges": false,
+  "configHash": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+  "browser": "143.0.7499.0",
+  "captures": [
+    {
+      "id": "SC-032",
+      "file": "SC-032.png",
+      "capturedAt": "2026-11-30T00:25:58.482Z",
+      "role": "owner",
+      "route": "/benchmarks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "caption": "Параметры воспроизводимой симуляции перед проверкой.",
+      "sha256": "535d269977c587e7afb0953d3e27d879419b81e677d87e3035891e13c60a2414"
+    },
+    {
+      "id": "SC-033",
+      "file": "SC-033.png",
+      "capturedAt": "2026-11-30T00:26:00.279Z",
+      "role": "owner",
+      "route": "/benchmarks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "caption": "Проверка параметров завершилась. Видны профиль и размер входной нагрузки.",
+      "sha256": "add19e48b087943033635c219432d55f01b3957521b3f6ed588b3422d2006aaa",
+      "operationId": "f86bc24e-7763-401c-9acf-ab389a2137d0"
+    },
+    {
+      "id": "SC-035",
+      "file": "SC-035.png",
+      "capturedAt": "2026-11-30T00:26:07.162Z",
+      "role": "owner",
+      "route": "/benchmarks/23d41992-4e91-4463-8b35-607f0f5e563a",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "caption": "Распределение времени до финальности с числом измерений и предупреждением для p99.",
+      "sha256": "9a577f1c1cc25da96150fbc576943d6193d683a78c31b908b927664949c37e56",
+      "benchmarkRunId": "23d41992-4e91-4463-8b35-607f0f5e563a"
+    },
+    {
+      "id": "SC-036",
+      "file": "SC-036.png",
+      "capturedAt": "2026-11-30T00:26:07.314Z",
+      "role": "owner",
+      "route": "/benchmarks/23d41992-4e91-4463-8b35-607f0f5e563a",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "caption": "Сравнение восьми политик на одной нагрузке и временном интервале.",
+      "sha256": "26b640ce5e6414cfe4de9ae30b6549066fcfd2e92b379fc21e7313729fe0139b",
+      "benchmarkRunId": "23d41992-4e91-4463-8b35-607f0f5e563a"
+    },
+    {
+      "id": "SC-037",
+      "file": "SC-037.png",
+      "capturedAt": "2026-11-30T00:26:07.918Z",
+      "role": "owner",
+      "route": "/benchmarks/23d41992-4e91-4463-8b35-607f0f5e563a",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "caption": "Готовый исследовательский архив и сведения о его происхождении.",
+      "sha256": "a0177a33600cc5c68e37894e85a6181f3b2f69428b8644a3c1eb115aef69976a",
+      "operationId": "47ef3789-c1df-4f45-893d-d8a9b868e83b"
+    },
+    {
+      "id": "SC-034",
+      "file": "SC-034.png",
+      "capturedAt": "2026-11-30T00:26:21.727Z",
+      "role": "owner",
+      "route": "/benchmarks/17a6b1c7-8d4f-4ac2-a051-f66be50086c5",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "caption": "Счётчики запущенной симуляции до команды остановки.",
+      "sha256": "5710802bccef420fa55c19f3a74d9c75f193ba4ad65602b070ec2d79edd9cd9b",
+      "benchmarkRunId": "17a6b1c7-8d4f-4ac2-a051-f66be50086c5"
+    },
+    {
+      "id": "SC-040",
+      "file": "SC-040.png",
+      "capturedAt": "2026-11-30T00:26:39.523Z",
+      "role": "operator",
+      "route": "/users",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "caption": "Оператор открыл управление пользователями по прямому адресу. API отклонил чтение списка.",
+      "sha256": "aeed4ad3e2b81823103deb97cef15d255e1c37a73277b238dd4d4ebf807ffc71",
+      "httpStatus": 403
+    },
+    {
+      "id": "SC-039",
+      "file": "SC-039.png",
+      "capturedAt": "2026-11-30T00:26:39.994Z",
+      "role": "operator",
+      "route": "/jobs/new",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "caption": "После отправки с клавиатуры фокус вернулся в ошибочное поле, связанное с пояснением.",
+      "sha256": "bd1ac12fb01cc6427ba8eabcf7ce18ddbf87bcadc56c49334fab54b21c3d0fcd"
+    },
+    {
+      "id": "SC-038",
+      "file": "SC-038.png",
+      "capturedAt": "2026-11-30T00:26:43.802Z",
+      "role": "operator",
+      "route": "/jobs",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "caption": "Каталог заданий после перехода через мобильное меню.",
+      "sha256": "850b1a924cf4837972f8eadeb9a8ff453e5f9b73a24799f33727d3bf1c8d3363"
+    },
+    {
+      "id": "SC-041",
+      "file": "SC-041.png",
+      "capturedAt": "2026-11-30T00:26:43.948Z",
+      "role": "operator",
+      "route": "/jobs",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "caption": "Истёк срок бездействия на сервере. Для защищённого чтения требуется новый вход.",
+      "sha256": "2f85785e4204a0cb7ed21c700db3ed9577d1addca0001be8df4938cc1eedb2f7",
+      "httpStatus": 401
+    },
+    {
+      "id": "SC-044",
+      "file": "SC-044.png",
+      "capturedAt": "2026-11-30T00:26:44.416Z",
+      "role": "гость",
+      "route": "/jobs",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "caption": "После выхода защищённая сессия недоступна. Отображается пустая форма входа.",
+      "sha256": "3088b9e6e0d5f5047145769ae9d7728bad4866626d7d249b37ddd642adf0b30e",
+      "logoutStatus": 204,
+      "sessionStatus": 401
+    }
+  ]
+}

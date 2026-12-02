@@ -18,9 +18,11 @@
   "dependencies": {
     "@blobbus/config": "workspace:*",
     "@blobbus/protocol": "workspace:*",
+    "fastify": "5.12.8",
     "viem": "2.58.8",
     "zod": "4.1.13",
     "@blobbus/sdk": "workspace:*",
-    "@blobbus/db": "workspace:*"
+    "@blobbus/db": "workspace:*",
+    "@blobbus/observability": "workspace:*"
   }
 }

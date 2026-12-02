@@ -6,10 +6,13 @@ import { promisify } from 'node:util'
 import { z } from 'zod'
 import { gatewayTransport } from '@blobbus/config/gateway'
 import { LocalProcesses } from './local-processes.ts'
+import { verifyDashboardAssets } from './web-readiness.ts'
+import { controlLocalLauncher, localLauncherControl } from './local-launcher-control.ts'
 import { startChainServices } from './local-chain.ts'
 import { validateProfile } from './configuration.ts'
 import { Failure, root, run, type Loaded } from './profile.ts'
 import { storage, verifyRoleFile } from './storage.ts'
+import { monitoringEnvironment, workerMonitoring } from './monitoring.ts'
 
 const exec = promisify(execFile)
 const producer = resolve(root, 'apps/demo-producer/dist/cli.js')
@@ -52,12 +55,16 @@ async function serviceKey(directory: string, name: string) {
 
 async function launch(loaded: Loaded) {
   const { config, directory } = loaded
+  if (!['serve', 'bootstrap-owner', 'setup-code', 'status', 'stop'].includes(action ?? ''))
+    throw new Failure(2, 'INVALID_LOCAL_ACTION')
   if (!['local-demo', 'local-full'].includes(config.profile))
     throw new Failure(2, 'LOCAL_PROFILE_REQUIRED')
-  const checked = await validateProfile(loaded)
   const state = storage(config.profile)
-  const control = await verifyRoleFile(state, 'control')
   const runtime = join(state.directory, 'apps')
+  if (action === 'status' || action === 'stop')
+    return { status: 0 as const, data: await controlLocalLauncher(runtime, action) }
+  const checked = await validateProfile(loaded)
+  const control = await verifyRoleFile(state, 'control')
   await mkdir(runtime, { mode: 0o700, recursive: true })
   const info = await lstat(runtime)
   if (
@@ -69,6 +76,7 @@ async function launch(loaded: Loaded) {
   const manifest = resolve(directory, config.application.manifest)
   const schemas = resolve(directory, config.application.schemas)
   const common = {
+    ...monitoringEnvironment(config.profile, config.gatewayPort),
     PATH: process.env.PATH,
     NODE_ENV: 'production',
     NEXT_TELEMETRY_DISABLED: '1',
@@ -81,6 +89,15 @@ async function launch(loaded: Loaded) {
     ...common,
     BB_CONTROL_DB_URL_FILE: control,
     BB_SESSION_KEY_FILE: await serviceKey(runtime, 'session.key'),
+  }
+  if (action === 'setup-code') {
+    const { stdout } = await exec(process.execPath, [dashboard, 'setup-status'], { env: gateway, timeout: 30000 })
+    const status = z.strictObject({ setupRequired: z.boolean() }).parse(JSON.parse(stdout))
+    if (!status.setupRequired) return { status: 0 as const, data: { setupRequired: false, message: 'Администратор уже создан. Используйте обычный вход.' } }
+    // Deliberately revealed only by this explicit local operator command.
+    // Normal startup reports, HTML and public status never contain the key.
+    const setupCode = await readFile(await serviceKey(runtime, 'setup.key'), 'utf8')
+    return { status: 0 as const, data: { setupRequired: true, setupCode } }
   }
   if (action === 'bootstrap-owner') {
     const profile = process.env.BB_OWNER_PROFILE_FILE,
@@ -119,6 +136,8 @@ async function launch(loaded: Loaded) {
   for (const key of [
     'BB_READER_ORIGIN',
     'BB_READER_API_KEY_FILE',
+    'BB_READER_RPC_SOURCE_ID',
+    'BB_BENCHMARK_NETWORK_CONFIG_FILE',
     'CLOUD_ENABLED',
     'CLOUD_INSTALLATION_ID',
     'CLOUD_MODERATION_WORKSPACES_FILE',
@@ -161,7 +180,10 @@ async function launch(loaded: Loaded) {
     timeout: 30000,
   })
   const services = new LocalProcesses()
+  let ready = false
+  let launcher: Awaited<ReturnType<typeof localLauncherControl>> | undefined
   try {
+    launcher = await localLauncherControl(runtime, services.stop, () => ({ ready, origin, services: services.names }))
     const chain = await startChainServices(
       loaded,
       state,
@@ -203,7 +225,7 @@ async function launch(loaded: Loaded) {
           '--credential-file',
           resolve(directory, config.producerDelivery.intakeCredentialFile),
         ],
-        common,
+        { ...common, ...workerMonitoring('producer') },
       )
       await services.worker(
         'event-signer',
@@ -223,18 +245,25 @@ async function launch(loaded: Loaded) {
         env: { PATH: process.env.PATH, BB_CONSUMER_SQLITE: consumerDb },
         timeout: 30000,
       })
-      await services.worker('demo-consumer', consumer, ['worker'], {
+      const key = await serviceKey(runtime, 'consumer-receipt.key')
+      const receiptOrigin = await services.worker('demo-consumer', consumer, ['worker'], {
         ...common,
+        ...workerMonitoring('consumer'),
         BB_CONSUMER_SQLITE: consumerDb,
         BB_READER_ORIGIN: chain.readerOrigin,
         BB_SUBSCRIPTION_ID: config.consumer.subscriptionId,
         BB_CONSUMER_ID: config.consumer.consumerId,
+        BB_CONSUMER_RECEIPT_KEY_FILE: key,
         BB_CONSUMER_CAPACITY: String(config.consumer.capacity),
         BB_CONSUMER_API_KEY_FILE: resolve(
           directory,
           config.consumer.credentialFile,
         ),
       })
+      if (receiptOrigin) {
+        optional.BB_CONSUMER_RECEIPT_ORIGIN = receiptOrigin
+        optional.BB_CONSUMER_RECEIPT_KEY_FILE = key
+      }
     }
     await services.http('dashboard', dashboard, ['serve-ui'], {
       ...gateway,
@@ -244,9 +273,8 @@ async function launch(loaded: Loaded) {
       BB_PUBLIC_ORIGIN: origin,
       BB_ALLOW_LOCAL_HTTP: httpFlag,
       BB_DEPLOYMENT_NAME:
-        config.chain.mode === 'fixture'
-          ? 'Локальный стенд · данные fixture'
-          : 'Локальный стенд · Electra',
+        process.env.BB_DEPLOYMENT_NAME ?? 'BlobBus',
+      BB_SETUP_KEY_FILE: await serviceKey(runtime, 'setup.key'),
       BB_BENCHMARK_RUN_DIR: join(runtime, 'benchmark-runs'),
       ...(chain && policyKey
         ? {
@@ -277,6 +305,10 @@ async function launch(loaded: Loaded) {
         .safeParse(report).success
     )
       throw new Failure(4, 'DASHBOARD_UNREADY')
+    await services.wait(
+      verifyDashboardAssets('http://' + host + ':' + config.gatewayPort),
+    )
+    ready = true
     process.stdout.write(
       JSON.stringify({
         state: 'READY',
@@ -294,8 +326,9 @@ async function launch(loaded: Loaded) {
     if (!(error instanceof Failure && error.message === 'STOP_REQUESTED'))
       throw error
   } finally {
-    await services.close()
+    try { await services.close() }
+    finally { await launcher?.close() }
   }
   return { status: 0 as const, data: { stopped: true } }
 }
-await run(action === 'bootstrap-owner' ? 'owner:bootstrap' : 'dev', launch)
+await run(action === 'bootstrap-owner' ? 'owner:bootstrap' : action === 'serve' ? 'dev' : 'dev:' + action, launch)

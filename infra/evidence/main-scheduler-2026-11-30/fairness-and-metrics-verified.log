@@ -1,0 +1,68 @@
+TAP version 13
+# Subtest: 512 singleton streams cannot change producer service, credits or deprive a third producer
+ok 1 - 512 singleton streams cannot change producer service, credits or deprive a third producer
+  ---
+  duration_ms: 393.156193
+  type: 'test'
+  ...
+# {"weights":{},"baselineScans":485,"splitScans":555,"splitHeads":160,"splitCandidates":163}
+# {"weights":{"0x0000000000000000000000000000000000000001":7,"0x0000000000000000000000000000000000000002":2},"baselineScans":485,"splitScans":1001,"splitHeads":160,"splitCandidates":160}
+# Subtest: deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+ok 2 - deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+  ---
+  duration_ms: 1402.313637
+  type: 'test'
+  ...
+# {"baselineScans":485,"splitScans":714,"queuedPerProducer":5000}
+# Subtest: bounded discovery rotates past 128 producers without stream-dependent starvation
+ok 3 - bounded discovery rotates past 128 producers without stream-dependent starvation
+  ---
+  duration_ms: 2658.895734
+  type: 'test'
+  ...
+# Subtest: 4096 singleton streams cannot turn producer discovery into an unbounded scan
+ok 4 - 4096 singleton streams cannot turn producer discovery into an unbounded scan
+  ---
+  duration_ms: 543.880995
+  type: 'test'
+  ...
+# {"rowsRead":555,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":104},"queue_items":{"heapSequential":0,"indexEntries":208},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":242}},"probeMs":0.5548749999998108,"startedAt":5149.332391,"committedAt":5172.830035}
+# Subtest: 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+ok 5 - 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+  ---
+  duration_ms: 2158.965027
+  type: 'test'
+  ...
+# {"scenario":{"delayed":true},"rowsRead":481,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":9}},"probeMs":0.8321330000007947,"startedAt":5784.179669,"committedAt":5803.06486,"explainedScans":480}
+# {"scenario":{"delayed":true,"urgentDelayed":true},"rowsRead":481,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":9}},"probeMs":0.7033089999995354,"startedAt":6592.592546,"committedAt":6610.02681,"explainedScans":480}
+# {"scenario":{"delayed":"all"},"rowsRead":1,"byTable":{"scheduler_state":{"heapSequential":0,"indexEntries":1}},"probeMs":0.5913009999994756,"startedAt":7327.584993,"committedAt":7330.956879,"explainedScans":1}
+# Subtest: concurrent empty progress has one CAS winner and survives a new worker process
+ok 6 - concurrent empty progress has one CAS winner and survives a new worker process
+  ---
+  duration_ms: 342.672491
+  type: 'test'
+  ...
+# Subtest: weighted service across a producer-page boundary matches the full snapshot with carried credits
+ok 7 - weighted service across a producer-page boundary matches the full snapshot with carried credits
+  ---
+  duration_ms: 3485.355344
+  type: 'test'
+  ...
+# {"profile":{"heavy":true,"payload":256,"depth":200,"ticks":12},"selected":1896,"boundedProgress":0}
+# {"profile":{"heavy":false,"payload":256,"depth":4,"ticks":12},"selected":1644,"boundedProgress":9}
+# {"profile":{"heavy":false,"payload":8192,"depth":4,"ticks":24},"selected":112,"boundedProgress":16}
+# Subtest: optional discovery metrics match actual transaction reads and cannot change a decision
+ok 8 - optional discovery metrics match actual transaction reads and cannot change a decision
+  ---
+  duration_ms: 131.680103
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11337.830732

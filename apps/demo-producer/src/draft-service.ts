@@ -1,3 +1,4 @@
+import { telemetryFromEnvironment } from '@blobbus/observability/telemetry'
 import { waitForHttpShutdown } from '@blobbus/config/http-lifecycle'
 import pg from 'pg'
 import { z } from 'zod'
@@ -32,6 +33,7 @@ export async function serveDrafts(store: ProducerStore) {
     new DraftCatalog(store),
     new DraftPages(store.db, Buffer.from(secret, 'hex')),
     new JobServiceAuth(pool, service, store.manifest.appId, scopes),
+    telemetryFromEnvironment('demo-producer'),
   )
   try {
     await api.listen({

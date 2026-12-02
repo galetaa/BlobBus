@@ -44,7 +44,7 @@ test('Private HTTP CRUD checks live session, scope and job grants; CAS, snapshot
     viewer = await user('viewer', ['jobs:read'])
   let session = await login(writer)
   const viewSession = await login(viewer)
-  const path = join(process.env.PGHOST, 'draft-http.sqlite')
+  const path = join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'draft-http.sqlite')
   migrateProducer(path)
   const store = catalog(path),
     pages = new DraftPages(store.db, randomBytes(32))

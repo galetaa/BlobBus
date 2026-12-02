@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "runtime_commit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "files": [
+    {
+      "path": "packages/protocol/src/identity.ts",
+      "sha256": "54fede8f7aa8c5298093d7058dc71c6f59599af4b521c106850f7fef66ff6caf",
+      "matches_runtime_commit": true
+    },
+    {
+      "path": "apps/demo-producer/src/drafts.ts",
+      "sha256": "7a2e8e4fa62f19c39275fbc953ce0c855200ab52a2a7e63f5aff8a6c76dac433",
+      "matches_runtime_commit": true
+    },
+    {
+      "path": "packages/scheduler/src/cost.ts",
+      "sha256": "2fe448246e68ff1aeeef459b02eb9e98369cbd9458f644ec9519489e8cf4e48c",
+      "matches_runtime_commit": true
+    },
+    {
+      "path": "packages/scheduler/src/predictor.ts",
+      "sha256": "b2ebaa31b78039678451bef50a5fbfe19a5344a61ba0a2968fc1416b06543ac6",
+      "matches_runtime_commit": true
+    },
+    {
+      "path": "apps/demo-producer/migrations/002_drafts.sql",
+      "sha256": "21bb1317f4a303b8ca2d834ebdec9bf30b24572e2dce5d13b7289a5a257b3e8d",
+      "matches_runtime_commit": true
+    },
+    {
+      "path": "packages/db/src/cloud.ts",
+      "sha256": "b4eec1db5816a74f4a42316c957859b0dbfd65560458aa4c7798b23a0db9b7bd",
+      "matches_runtime_commit": true
+    },
+    {
+      "path": "apps/dashboard/src/auth.ts",
+      "sha256": "8d187a9d60084589b75a724c191b6e9b24b5767e57b9383c0274c0fb999319b9",
+      "matches_runtime_commit": true
+    }
+  ]
+}

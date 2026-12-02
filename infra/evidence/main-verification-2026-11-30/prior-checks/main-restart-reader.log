@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: T-NFR-003 reader resumes past its retained final anchor, orphans a pre-final block and verifies the replacement range before readiness
+ok 1 - T-NFR-003 reader resumes past its retained final anchor, orphans a pre-final block and verifies the replacement range before readiness
+  ---
+  duration_ms: 4304.114532
+  type: 'test'
+  ...
+# {"readyMs":1453.320091,"continuedMs":1456.160527}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4553.810225

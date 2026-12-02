@@ -8,6 +8,7 @@ import { performance } from 'node:perf_hooks'
 import process from 'node:process'
 import { fileURLToPath, URL } from 'node:url'
 import { PublisherClient } from '@blobbus/sdk'
+import { testDatabaseUrl } from '../../../packages/db/test/connection.mjs'
 
 // Start the shipped entry point with the existing durable store and the runtime logins.
 export async function qualifyIntakeRestart({
@@ -41,11 +42,8 @@ export async function qualifyIntakeRestart({
     ['BB_PUBLISHER_DB_URL_FILE', 'bb_test_publisher'],
     ['BB_INTAKE_AUTH_DB_URL_FILE', 'bb_test_intake_auth'],
   ]) {
-    const url = new URL('postgresql://' + user + '@localhost/postgres')
-    url.searchParams.set('host', process.env.PGHOST)
-    url.searchParams.set('port', process.env.PGPORT)
     env[name] = join(directory, user + '.url')
-    await writeFile(env[name], url.href, { mode: 0o600, flag: 'wx' })
+    await writeFile(env[name], testDatabaseUrl(user), { mode: 0o600, flag: 'wx' })
   }
   const child = fork(new URL('../dist/cli.js', import.meta.url), ['serve'], {
     env,

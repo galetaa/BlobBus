@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { testDatabaseUrl } from '../../../../packages/db/test/connection.mjs'
 import { readFile, mkdtemp, rm, writeFile, readdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -107,8 +108,7 @@ test('A complete finalized range can be recovered from a second MinIO server wit
   await writeFile(deploymentPath, JSON.stringify(deployment))
   await writeFile(
     dsn,
-    'postgresql://bb_test_reader@localhost/postgres?host=' +
-      encodeURIComponent(process.env.PGHOST),
+    testDatabaseUrl('bb_test_reader'),
     { mode: 0o600 },
   )
   const env = {

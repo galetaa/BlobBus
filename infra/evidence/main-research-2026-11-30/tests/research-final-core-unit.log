@@ -1,0 +1,60 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:11) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: nonce release follows mined inclusion and money follows finality
+ok 1 - nonce release follows mined inclusion and money follows finality
+  ---
+  duration_ms: 59.600557
+  type: 'test'
+  ...
+# Subtest: signed run reproduces all bytes, preserves unresolved costs and detects journal tampering
+ok 2 - signed run reproduces all bytes, preserves unresolved costs and detects journal tampering
+  ---
+  duration_ms: 3406.010322
+  type: 'test'
+  ...
+# Subtest: online decisions have the same prefix after changing future offers and fees
+ok 3 - online decisions have the same prefix after changing future offers and fees
+  ---
+  duration_ms: 105.28981
+  type: 'test'
+  ...
+# Subtest: the training grid executes each allowed setting on the paired input and exactly reproduces defaults
+ok 4 - the training grid executes each allowed setting on the paired input and exactly reproduces defaults
+  ---
+  duration_ms: 5406.650203
+  type: 'test'
+  ...
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: held-out executes distinct selected settings, retains default aliases and replays portable pinned selection
+ok 5 - held-out executes distinct selected settings, retains default aliases and replays portable pinned selection
+  ---
+  duration_ms: 6153.93452
+  type: 'test'
+  ...
+# Subtest: selection rejects held-out leakage, wrong context, non-grid settings and missing pins
+ok 6 - selection rejects held-out leakage, wrong context, non-grid settings and missing pins
+  ---
+  duration_ms: 1530.898094
+  type: 'test'
+  ...
+# (node:14) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: frozen W6 workload rebinds public fixture signatures and preserves duplicates, invalid signatures, conflicts and withheld predecessor chronology
+ok 7 - frozen W6 workload rebinds public fixture signatures and preserves duplicates, invalid signatures, conflicts and withheld predecessor chronology
+  ---
+  duration_ms: 7958.307627
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9612.685204

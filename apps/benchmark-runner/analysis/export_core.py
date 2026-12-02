@@ -25,7 +25,7 @@ RELEASES = {
     "benchmark-stop": "d6cef1f9b378fe3fb1da3625c36a6910a556fea798c3dd288743d1fc662e7598",
 }
 HEX = re.compile("[a-f0-9]{64}")
-NAME = re.compile("[a-z0-9_]+(?:\\.(?:[0-9]+|fixed)){0,2}")
+NAME = re.compile("[a-z0-9_]+(?:\\.(?:[0-9]+|fixed|selected)){0,2}")
 TRACE_KEYS = set(
     """kind at eventId cohort producer lane sequence marginalBytes deadline retries action reason trigger
 batchHash eventIds bytes head minimumDeadline costs service budget nonce transport gasEstimate gasLimit
@@ -37,6 +37,7 @@ source selectionMode balance totalBudget finalizedDebits activeUpperReservations
 TRACE_KINDS = set(
     "OFFER ACCEPTED REFUSAL DECISION PREPARED RPC_ACCEPTED INCLUDED FINALIZED EVENT STOPPING".split()
 )
+LEGACY_EXPORT_ARCHIVE_SHA256 = "f8b5efc287aa1b2805fb11f7c1ce2ba30c3a35bb53a5e282b66280c5891707ce"
 
 
 def digest(data):
@@ -296,6 +297,8 @@ def assemble(run, output, cache, include_payload):
     members.update(
         {"manifest.json": manifest, "result.json": result_bytes, **reports(m, result)}
     )
+    if m.get("mode") == "held-out-selected":
+        members["training-selection.json"] = pinned(run / "training-selection.json", m["selectionSha256"], 2 * 1024 * 1024)
     if "stop" in result:
         stop = encoded(result["stop"])
         members["stop.json"] = pinned(run / "stop.json", digest(stop))
@@ -312,8 +315,19 @@ def assemble(run, output, cache, include_payload):
         )
         require(raw == encoded({**review, "reviewSha256": pin}), "noncanonical dry run")
         members["dry-run.json"] = raw
-    for script in ("bundle_report.py", "bundle_fixture.py", "reproduce_core.py"):
-        members["analysis/" + script] = (HERE / script).read_bytes()
+    scripts = ("bundle_report.py", "bundle_fixture.py", "reproduce_core.py")
+    if verification == "release-replay":
+        # Published reference ZIPs have external digest pins. Preserve their
+        # original replay tools even when the current exporter learns a new
+        # run mode. Never silently regenerate historical artifact bytes with
+        # today's scripts or replace the published checksums.
+        historical = pinned(ROOT / "infra/evidence/benchmark-export/stopped.zip", LEGACY_EXPORT_ARCHIVE_SHA256, 64 * 1024 * 1024)
+        with zipfile.ZipFile(io.BytesIO(historical)) as source:
+            for script in scripts:
+                members["analysis/" + script] = source.read("analysis/" + script)
+    else:
+        for script in scripts:
+            members["analysis/" + script] = (HERE / script).read_bytes()
     expected = {}
     for name in labels:
         file = name + ".jsonl.gz"

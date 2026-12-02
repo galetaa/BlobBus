@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: the immutable coursework publisher20/reader22 ledger restores and explicitly requires additive migrations
+ok 1 - the immutable coursework publisher20/reader22 ledger restores and explicitly requires additive migrations
+  ---
+  duration_ms: 3251.119516
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3517.566667

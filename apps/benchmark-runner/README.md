@@ -1,5 +1,7 @@
 # Предварительный протокол сравнения BB-1
 
+Полное управление training/held-out, возобновляемыми research runs и проверкой coverage описано в [CAMPAIGNS.md](CAMPAIGNS.md). Реальные приватные B0–B7, длительные network journals и W6/W7 fault controller — в [NETWORK_COMPARISON.md](NETWORK_COMPARISON.md). Эти execution mechanisms сохраняют первоначальный frozen protocol; приведённые ниже исторические результаты не заменяют полный G7.
+
 BB-060 фиксирует H1–H4, основные показатели, сценарии, бюджет настройки и seeds до испытаний политик. Команда `dry-run` перечисляет пары входов и политик. Исполнение симуляции, калибровка по EL, экономические выводы и G7 имеют отдельные критерии приёмки.
 
 ```sh
@@ -257,3 +259,114 @@ pnpm --silent bench -- report fairness "$run" \
 ## Отложенные сравнения
 
 Первая серия BB-065 использует семь опубликованных обучающих ячеек и все 20 отложенных seed в каждой. Сохранены различия B7 с каждым из семи baseline, число пар, пригодных для сравнения стоимости, и журналы для независимого повтора. [Результаты](../../infra/evidence/benchmark-heldout/REPORT.md) · [Версии и воспроизведение](../../infra/evidence/benchmark-heldout/README.md)
+
+## Исполняемые W6/W7 и версия исследовательского расширения
+
+`bb1-research-replay-v1` исполняет отказные сценарии и параметры из замороженного `protocol/design.json`. Старые файлы протокола, их SHA-256 и опубликованные core/training/held-out результаты сохраняются. Обычный вызов W1–W5 без `--experiment` использует прежнюю модель `bb1-core-sender-v1`. Вызов W6/W7 или явного `--experiment` создаёт новый manifest с `catalogVersion`, `catalogSha256`, `experimentSha256`, полной настройкой модели, failure trace, версиями runtime/lockfile и происхождением `SIMULATED_EXOGENOUS`.
+
+Трассировка исправления AUD-01/AUD-02: REQ-BENCH-001/002/003/004/005/006/007, задачи BB-061/062/063/065, детерминированные replay-проверки T-SCH-011. Исполняемые компоненты и локальные регрессии находятся в `src/research-*`, `src/experiment-*`, `src/verify-experiment.ts` и `test/research.test.mjs`. Выполнение всей требуемой статистической и сетевой кампании имеет отдельные evidence gates и не объявляется завершённым только по этим unit/integration тестам.
+
+Это локальное детерминированное моделирование. Оно не является EL+CL qualification, отправкой в testnet, измерением скорости настоящего archive или доказательством статистического превосходства на smoke-seed. Подписи входов проверяются настоящим `verifyEnvelope`, batch собирается настоящим ABI encoder, на пути reader выполняется canonical decoder. RPC, включение, finality, доступность источников и длительность reader verification являются явно описанной моделью. Сетевые интеграционные и fault-тесты production-компонентов сохраняют самостоятельное назначение.
+
+### Однозначный запуск и повтор
+
+Команды выполняются из корня репозитория. Выходной каталог должен отсутствовать: существующие результаты не перезаписываются.
+
+```sh
+pnpm --silent bench -- experiment list
+pnpm --silent bench -- experiment matrix smoke > /tmp/bb-research-matrix.json
+
+pnpm --silent bench -- dry-run core W6-duplicates-10 1 pseudorandom medium paired
+pnpm --silent bench -- run core W6-duplicates-10 1 pseudorandom medium paired /tmp/bb-w6
+pnpm --silent bench -- verify core /tmp/bb-w6
+
+pnpm --silent bench -- run core W7-outages 1 pseudorandom medium paired /tmp/bb-w7
+pnpm --silent bench -- verify core /tmp/bb-w7
+pnpm --silent bench -- report experiment /tmp/bb-w7
+```
+
+W6/W7 используют заданные протоколом W1-1, псевдослучайные payload, medium fees и объявленные seeds. В `paired` сохраняются все восемь B0–B7. Когорты одинаковы для политик, но очереди, бюджет, sender и reader каждой политики независимы. Ошибочная подпись, повторный HTTP-запрос и уникальное логическое событие учитываются раздельно: `offered` верхнего уровня — запросы, `uniqueOffered` — уникальные идентификаторы, `duplicateResponses` — идемпотентные ответы.
+
+| Событие | Реальное действие исследовательского движка | Наблюдаемый результат |
+|---|---|---|
+| Неверная подпись W6 | Проверка подписи отклоняет запрос до сохранения доказательства позиции lane | `INVALID_SIGNATURE`, без admission и публикации |
+| Повтор W6 | Возвращается прежний admission с исходным deadline | `DUPLICATE`, без повторной подготовки и application |
+| Пропущенный predecessor W6 | Сохраняется аутентичное доказательство, admission временно отказывает; выполняются ограниченные повторы | `PREDECESSOR_UNKNOWN`; отложенный predecessor может восстановить непрерывный префикс |
+| Конфликт W6 | Две действительные подписи на одной lane/sequence блокируют дальнейший admission и неподготовленные записи lane | `SEQUENCE_CONFLICT`, `blockedLanes`, цензурирование; чужая испорченная подпись lane не блокирует |
+| RPC outage W7 | Новые вызовы не исполняются; уже принятые транзакции могут включаться, наблюдение цепи при этом недоступно | Повторы и устаревшие fee observations, задержка отправки/наблюдения, сохранение резерва |
+| Потерянный ответ W7 | Вызов исполняется, durable intent остаётся `UNKNOWN`; reconciliation использует прежние nonce и intent hash | `RPC_UNKNOWN`/`RPC_RECONCILED`; отсутствующий timestamp ответа не выдумывается |
+| Pre-final reorg W7 | Последние non-final блоки заменяются альтернативными; предварительный расход откатывается, прежние intents включаются повторно | `ORPHANED`, `rollbackWei`, повторное включение; orphan fee не становится canonical paid fee |
+| Archive outage W7 | BLOB retrieval повторяется до доступности archive; CALLDATA использует RPC | Задержка verified availability и, если недоступность сохраняется достаточно долго, application/censoring |
+
+Retrieval начинается после наблюдаемого включения. Verified content может быть получен до finality, но consumer применяет запись только после обоих условий и непрерывного lane prefix. Поэтому 120-секундный сбой archive, восстановленный до finality, может менять задержку availability без задержки application. Такой нулевой эффект не заменяется искусственным отказом. В модельном reorg конкретная политика может не иметь транзакции в заменённом блоке: это отражается нулём orphaned occurrences при наличии самого reorg.
+
+`RPC_EXECUTED` — ground truth модели, `RPC_ACCEPTED` — наблюдаемый успешный ответ. Потеря ответа не даёт права подставить ground truth в latency выборку. У подтверждённого включения с неизвестным временем ответа остаются `rpcTimeUnknownConfirmed`, `dispatchCensored` и `deadlineUnknown`; `misses` в этом случае обозначен верхней границей. Условный p95 считается только по известным timestamps. Процент покрытия и число цензурированных наблюдений всегда доступны рядом.
+
+`verify core` сам определяет версию manifest. Для расширения сначала проверяются hashes всех файлов, независимый денежный ledger, арифметика execution/blob fees, ограничения блока и бюджета, rollback, finality, availability и последовательность application. Затем заново генерируются подписанный вход и все политики и побайтно сверяются manifest, result и сжатые журналы. Сам `report experiment` replay не запускает и явно возвращает `NOT_CHECKED_BY_REPORT_COMMAND`.
+
+### Ablations и sensitivity: один изменяемый фактор
+
+Полный каталог содержит 20 значений ablation, три adverse-сценария и reference. Контрольные значения 20%, alpha 0.2, guard 2000 и B6 prefix 32768 сохранены как явные reference controls. Каждый descriptor задаёт точные target presets; попытка применить B6-only изменение к выбранному B7 отклоняется. В `paired` изменяется только целевая политика, остальные получают reference-настройки.
+
+| Ось | Идентификаторы |
+|---|---|
+| Cost wait B7 | `costWait-false` |
+| Фиксированный транспорт B7 | `transport-blob`, `transport-calldata` |
+| Выбор B7 | `selection-edf-only`, `selection-drr-only`, `selection-per-lane-negative-control` |
+| Резерв normal B7 | `normalReservePercent-0`, `normalReservePercent-20`, `normalReservePercent-40` |
+| EWMA B7 | `ewmaAlphaTenths-1`, `ewmaAlphaTenths-2`, `ewmaAlphaTenths-5` |
+| Guard B7 | `guardMs-1000`, `guardMs-2000`, `guardMs-5000` |
+| Reader overhead diagnostic | `archiveVerification-off-diagnostic-only` |
+| Размер prefix B6 | `b6PrefixBytes-8192`, `b6PrefixBytes-32768`, `b6PrefixBytes-65536`, `b6PrefixBytes-126748` |
+| Неблагоприятные входы | `adverse-monotone-price-rise`, `adverse-long-sparse-tail`, `adverse-budget-starvation` |
+
+EDF-only выбирает по deadlines без DRR credit. DRR-only выбирает весь eligible prefix через DRR, сохраняя deadline-ограничение решения publish/wait. Отрицательный контроль начисляет credit по lane, при этом неизменные подписанные producer/lane поля продолжают использоваться для сериализации и учёта результатов. EWMA alpha передаётся явно; production-вызовы без параметра сохраняют alpha 0.2 и прежнюю целочисленную арифметику. Размер B6 prefix реально ограничивает кандидаты, а не меняет только название конфигурации.
+
+Диагностическое отключение reader verification не считается системой с сопоставимыми гарантиями: результат имеет `DIAGNOSTIC_UNVERIFIED_READER`, отдельно `diagnosticApplied`, нулевые verified/application знаменатели и запрет итогового сравнения стоимости с обычной гарантией. Оно не отключает проверки в приложении, производственном reader или production-тестах. Модельная экономия времени verification не выдаётся за измерение CPU/KZG.
+
+Для строгой пары reference/variant можно выполнить один вызов. Он запускает оба новых каталога, независимо проверяет оба и пишет `comparison.json`:
+
+```sh
+pnpm --silent bench -- experiment run-pair W1-01 1 pseudorandom medium blobbus_v1 costWait-false /tmp/bb-cost-wait-pair
+pnpm --silent bench -- experiment compare /tmp/bb-cost-wait-pair/reference /tmp/bb-cost-wait-pair/variant
+```
+
+Для отдельного варианта:
+
+```sh
+pnpm --silent bench -- run core W1-1 1 pseudorandom medium blobbus_v1 /tmp/bb-alpha-01 --experiment ewmaAlphaTenths-1
+pnpm --silent bench -- run core W3-burst 1 pseudorandom medium amfs_adapt_v1 /tmp/bb-prefix-8192 --experiment b6PrefixBytes-8192
+pnpm --silent bench -- run core W1-1 1 pseudorandom medium paired /tmp/bb-rising --experiment adverse-monotone-price-rise
+```
+
+Парный отчёт отказывает при несовпадении runtime, seed, content, fee profile, horizon, baseline set и исходного каталога. Для ablations также обязательны одинаковые input digest, fee trace и resources. Разность наблюдённых финализированных wei показывается отдельно от утверждения об экономии: ratio допускается только при завершённом денежном учёте, одинаковом verified cohort и одинаковой гарантии reader. Для одной пары нет доверительного интервала и статистического вывода. Отрицательные разности и ухудшение покрытия сохраняются.
+
+Adverse входы имеют собственные transformation параметры и hashes. Monotone-price-rise генерирует валидную рекуррентную fee trace с 60% execution gas и семью blobs на блок. Long-sparse-tail оставляет ту же интенсивность до 600000 ms, затем уменьшает её в 100 раз, заново интегрируя arrival hazard и сохраняя непрерывные подписанные sequences. Budget-starvation ограничивает общий бюджет до `200000000000000000` wei либо более низкого явно запрошенного лимита. Эти изменения не маскируются под однопараметрическую замену policy при неизменном входе.
+
+`experiment matrix smoke|training|held-out` выдаёт явную матрицу с SHA-256, reference/variant связями и frozen seeds. Команда только описывает план, не запускает большую кампанию. Каждый запуск остаётся отдельным reviewable каталогом; полная кампания требует выполнения её строк и публикации всех outcomes. Наличие исполняемого workflow и успешных регрессий не означает, что вся held-out матрица уже измерена.
+
+### Запуск через приложение
+
+Раздел исследовательских проверок использует отдельный API `/bff/v1/research-benchmarks`; прежние core routes и архивы имеют самостоятельный формат. Каталог и pure schemas экспортируются из `@blobbus/config/benchmark-research`.
+
+1. `GET /catalog` возвращает 24 variants, реальные limits, доступность роли и `DIAGNOSTIC_SMOKE`.
+2. `POST /preflights` принимает плоский `{profileId,seed,content,fee,preset,experiment,budgetLimitWei,reason}` с CSRF и UUID `Idempotency-Key`. `GET /preflights/:reviewId` возвращает durable статус и точный preview.
+3. `POST /runs` принимает `{reviewId,previewSha256,reason}` с новым idempotency key. Сервер связывает запуск с review и actor; CLI paths, RPC, signing keys и произвольные flags клиент не передаёт.
+4. `GET /runs` возвращает `{items}`; `GET /runs/:runId` — progress, lifecycle и отдельное состояние проверки. `POST /runs/:runId/stop` с `{reason}` сохраняет остановку, затем worker прекращает admission/dispatch и исполняет reconciliation до модельного horizon.
+5. `GET /runs/:runId/report` возвращает versioned aggregate report; `GET /runs/:runId/report/download?sha256=RESULT_SHA256` скачивает закреплённый JSON с Content-Digest. Сырые payload и произвольные серверные файлы этим маршрутом не выдаются.
+
+Права соответствуют существующим simulation runs: чтение требует `benchmarks:read` на приложении стенда; mutation — owner/operator/benchmark_runner и CSRF. Чтение чужого actor допускается только с `operations:read`; mutation чужого run не разрешён. Состояния, причины операций и idempotency receipts хранятся в отдельном SQLite journal со stand binding, WAL и FULL sync. Перезапуск BFF не уничтожает очередь или intent остановки. Worker исполняется отдельным процессом под flock, с 512 MiB heap, 600 s основной работы и 30 s завершения, лимитом выходных журналов 256 MiB. Частичный каталог сохраняется как failed evidence и не перезаписывается успешным заголовком.
+
+Интерфейс ограничен seed 1, medium, pseudorandom и умеренными W1/W4/W6/W7: не более 10000 offered requests и 30000 policy-offer обработок, один активный run на стенд. Полная frozen матрица доступна через CLI. Автоматический replay отражается в `verification.status`; завершённый worker и успешная проверка доказательств — отдельные поля. Отсутствие платы реальной сети обозначено `LOCAL_SIMULATION` во всех результатах.
+
+### Проверки реализации
+
+```sh
+pnpm --filter @blobbus/benchmark-runner build
+node --test apps/benchmark-runner/test/research.test.mjs
+pnpm --filter @blobbus/dashboard test:research
+```
+
+Новые регрессии проверяют W6 для всех B0–B7, реальные изменения исполнения при outage/lost reply/reorg/archive, отсутствие подделанных RPC timestamps, сохранение budget reservation, один canonical debit после reorg, каждый фактор из frozen design, adverse transformations, independent ledger/byte replay и обнаружение изменения journal. BFF integration использует настоящий PostgreSQL, session/CSRF/RBAC, durable SQLite, отдельный Node worker, перезапуск BFF, остановку и pinned download. Эти проверки дополняют действующие production admission/reader/sender и сетевые fault-тесты.
+
+`test:research` создаёт отдельный временный PostgreSQL cluster через существующий test harness; нужны установленные PostgreSQL server tools. CI исполняет этот gate рядом с общей PostgreSQL integration проверкой. Тесты CLI входят в существующий `test:unit` benchmark-runner.

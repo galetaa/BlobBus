@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: Cloud roles isolate installations, memberships, apps, private views and append-only receipts across pooled transactions
+ok 1 - Cloud roles isolate installations, memberships, apps, private views and append-only receipts across pooled transactions
+  ---
+  duration_ms: 793.732791
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 982.705544

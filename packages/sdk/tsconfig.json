@@ -20,6 +20,9 @@
     },
     {
       "path": "../db"
+    },
+    {
+      "path": "../observability"
     }
   ],
   "include": [

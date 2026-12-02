@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { z } from 'zod'
+import { Failure, type Exit } from './failure.ts'
 import { parseExactJson } from '../../config/src/json.ts'
 import { readBounded } from '../../config/src/read-bounded.ts'
 
@@ -105,14 +106,7 @@ export function jsonSchema() {
     ],
   }
 }
-export type Exit = 0 | 2 | 3 | 4 | 5 | 6
-export class Failure extends Error {
-  readonly status: Exit
-  constructor(status: Exit, code: string) {
-    super(code)
-    this.status = status
-  }
-}
+export { Failure, type Exit } from './failure.ts'
 
 export function loadProfile(
   argv: string[],

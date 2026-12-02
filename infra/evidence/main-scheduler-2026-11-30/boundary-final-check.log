@@ -1,0 +1,19 @@
+TAP version 13
+# Subtest: weighted service across a producer-page boundary matches the full snapshot with carried credits
+ok 1 - weighted service across a producer-page boundary matches the full snapshot with carried credits
+  ---
+  duration_ms: 3924.369179
+  type: 'test'
+  ...
+# {"profile":{"heavy":true,"payload":256,"depth":200,"ticks":12},"selected":1896,"boundedProgress":0}
+# {"profile":{"heavy":false,"payload":256,"depth":4,"ticks":12},"selected":1644,"boundedProgress":9}
+# {"profile":{"heavy":false,"payload":8192,"depth":4,"ticks":24},"selected":112,"boundedProgress":16}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4231.96483

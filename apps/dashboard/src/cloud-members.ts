@@ -228,6 +228,8 @@ export class CloudMembers {
       if (e instanceof AuthError || unknown) throw e
       if (e instanceof Error && e.message === 'WORKSPACE_NOT_FOUND')
         throw new AuthError(404, 'WORKSPACE_NOT_FOUND')
+      if (e instanceof Error && e.message === 'CLOUD_SCHEMA_INCOMPATIBLE')
+        throw new AuthError(503, e.message)
       throw new AuthError(503, 'CLOUD_PROVISION_FAILED')
     }
     await this.local.query(

@@ -1,0 +1,69 @@
+TAP version 13
+# Subtest: 512 singleton streams cannot change producer service, credits or deprive a third producer
+ok 1 - 512 singleton streams cannot change producer service, credits or deprive a third producer
+  ---
+  duration_ms: 415.483821
+  type: 'test'
+  ...
+# {"weights":{},"baselineScans":487,"splitScans":1068,"splitHeads":160,"splitCandidates":163}
+# {"weights":{"0x0000000000000000000000000000000000000001":7,"0x0000000000000000000000000000000000000002":2},"baselineScans":487,"splitScans":1514,"splitHeads":160,"splitCandidates":160}
+# Subtest: deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+ok 2 - deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+  ---
+  duration_ms: 1087.646543
+  type: 'test'
+  ...
+# {"baselineScans":487,"splitScans":1227,"queuedPerProducer":5000}
+# Subtest: bounded discovery rotates past 128 producers without stream-dependent starvation
+ok 3 - bounded discovery rotates past 128 producers without stream-dependent starvation
+  ---
+  duration_ms: 2794.797095
+  type: 'test'
+  ...
+# Subtest: 4096 singleton streams cannot turn producer discovery into an unbounded scan
+ok 4 - 4096 singleton streams cannot turn producer discovery into an unbounded scan
+  ---
+  duration_ms: 585.023419
+  type: 'test'
+  ...
+# {"rowsRead":555,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":104},"queue_items":{"heapSequential":0,"indexEntries":208},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":242}},"probeMs":0.7878250000003391,"startedAt":5020.23999,"committedAt":5055.224425}
+# Subtest: 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+not ok 5 - 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+  ---
+  duration_ms: 750.439693
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:152:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert(scans.rowsRead <= 4096)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:164:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# {"rowsRead":4577,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":4105}},"probeMs":1.0031500000004598,"startedAt":5623.850273,"committedAt":5660.860596}
+# [{"sql":"SELECT revision,round_no,producer_cursor,lane_cursor,discovery_producer_cursor FROM publisher.scheduler_state WHERE context_id=$1","calls":1,"rowsExamined":1},{"sql":"SELECT global_count FROM publisher.admission_counters WHERE context_id=$1","calls":1,"rowsExamined":0},{"sql":"SELECT lane_pk,lane_id,producer,event_id,previous_event_id,sequence,admission_size,accepted_at,effective_deadline FROM publisher.lane_queue_heads WHERE context_id=$1 AND not_before<=$2 AND effective_deadline<=$3 ORDER BY effective_deadline,accepted_at,producer,lane_id,sequence,event_id LIMIT 128","calls":1,"rowsExamined":0},{"sql":"SELECT effective_deadline FROM publisher.lane_queue_heads WHERE context_id=$1 AND not_before<=$2 ORDER BY effective_deadline LIMIT 1","calls":1,"rowsExamined":4097},{"sql":"WITH RECURSIVE page AS ( (SELECT producer,1 AS ordinal FROM publisher.lane_queue_heads WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3 AND ($4::bytea IS NULL OR producer>$4) AND ($5::bytea IS NULL OR producer<=$5) ORDER BY producer,lane_id LIMIT 1) UNION ALL SELECT h.producer,p.ordinal+1 FROM page p CROSS JOIN LATERAL ( SELECT producer FROM publisher.lane_queue_heads WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3 AND producer>p.producer AND ($5::bytea IS NULL OR producer<=$5) ORDER BY producer,lane_id LIMIT 1 ) h WHERE p.ordinal<$6 ) SELECT producer FROM page ORDER BY ordinal","calls":1,"rowsExamined":1},{"sql":"SELECT producer,deficit_bytes,last_round,last_lane FROM publisher.producer_scheduler_state WHERE context_id=$1 AND producer=ANY($2::bytea[])","calls":1,"rowsExamined":0},{"sql":"SELECT h.* FROM unnest($4::bytea[],$5::bytea[],$6::bytea[]) WITH ORDINALITY p(producer,after_lane,before_lane,ordinal) CROSS JOIN LATERAL ( SELECT lane_pk,lane_id,producer,event_id,previous_event_id,sequence,admission_size,accepted_at,effective_deadline FROM publisher.lane_queue_heads WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3 AND producer=p.producer AND (p.after_lane IS NULL OR lane_id>p.after_lane) AND (p.before_lane IS NULL OR lane_id<p.before_lane) ORDER BY lane_id LIMIT $7 ) h ORDER BY p.ordinal,h.lane_id","calls":5,"rowsExamined":6},{"sql":"SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id, (SELECT min(deadline_at) FROM publisher.queue_items d WHERE d.lane_pk=q.lane_pk AND d.sequence>=q.sequence AND d.state='QUEUED') AS effective_deadline FROM publisher.queue_items q JOIN publisher.event_contents e USING(context_id,event_id) WHERE q.lane_pk=$1 AND q.sequence=$2::numeric+1 AND q.state='QUEUED' AND q.not_before<=$3","calls":157,"rowsExamined":637145}]
+# Subtest: concurrent empty progress has one CAS winner and survives a new worker process
+ok 6 - concurrent empty progress has one CAS winner and survives a new worker process
+  ---
+  duration_ms: 304.613679
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6142.691321

@@ -1,0 +1,24 @@
+TAP version 13
+# (node:289) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: complete retained local bundle verifies every store and restores offline without source credentials
+ok 1 - complete retained local bundle verifies every store and restores offline without source credentials
+  ---
+  duration_ms: 7644.837038
+  type: 'test'
+  ...
+# Subtest: full raw archive verifies KZG, coverage, ciphertext and deduplicates matching references
+ok 2 - full raw archive verifies KZG, coverage, ciphertext and deduplicates matching references
+  ---
+  duration_ms: 1548.761805
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9683.81406

@@ -6,23 +6,23 @@
   },
   "C1": {
     "status": "BLOCKED",
-    "open": "Предстоят проверка прикладной БД на удалённом проекте с двух физических устройств и сверка полного R1.",
-    "sources": ["coursework/evidence/local-crud-acceptance.json", "infra/evidence/workspace-profile.md", "infra/evidence/workspace-restore.json", "coursework/uml/README.md"]
+    "open": "Двухмашинная топология A=сервер+PostgreSQL, B=клиент принята по подтверждению пользователя (USER_CONFIRMED); отдельный provider/третий узел не требуются. Это прежний запуск, не новое наблюдение двух физических машин. Программные сценарии runtime 8144a81 повторно проверены в своей области, но сводная приёмка полного R1 и нормативные G6/G7 остаются неподтверждёнными. C1 не является оценкой отчёта или защиты.",
+    "sources": ["coursework/evidence/two-machine-owner-confirmation.json", "infra/evidence/coursework-service-2026-11-30/verification.json", "infra/evidence/coursework-service-2026-11-30/final-code-review.md", "coursework/evidence/local-crud-acceptance.json", "infra/evidence/workspace-profile.md", "infra/evidence/workspace-restore.json", "coursework/uml/README.md"]
   },
   "C2": {
     "status": "BLOCKED",
-    "open": "Требуются официальный титульный лист, проверка руководства на едином выпуске с удалённой прикладной БД и итоговый экспорт с Times New Roman.",
-    "sources": ["coursework/report/evidence.json", "coursework/report/README.md"]
+    "open": "Подготовлен отчёт от 30.11.2026 по образцу пользователя с актуальными материалами runtime 8144a81; контроль итогового файла фиксируется в deliverables-2026-11-30.json. Для C2 остаются подтверждённые реквизиты, согласованная тема и официальный титульный бланк подразделения. Наличие документа и свежих проверок интерфейса не означает итоговую учебную приёмку.",
+    "sources": ["coursework/report/2026-11-30/BlobBus_Coursework_Report.docx", "coursework/evidence/deliverables-2026-11-30.json", "coursework/evidence/course-metadata.json", "infra/evidence/coursework-service-2026-11-30/verification.json", "coursework/report/evidence.json", "coursework/report/README.md"]
   },
   "C3": {
     "status": "NOT_RUN",
-    "open": "Из архива кандидата 18224cb проверены интерфейс, локальный CRUD, контрольные прогоны и экспорт. Для единого выпуска остаются сетевой прогон текущей сборки, полная исследовательская матрица, реальные cloud-сценарии и независимое воспроизведение.",
-    "sources": ["infra/evidence/release-electra-18224cb/installed-checks.json", "infra/evidence/release-electra-18224cb/decision.json", "infra/evidence/release-electra-78ee25a/qualification.json", "infra/evidence/benchmark-heldout/REPORT.md", "coursework/report/evidence.json"]
+    "open": "Отдельный clone runtime 8144a81: offline frozen install и полная сборка PASS. На Next build dFh3BbK3OSr8y_vZtCWkF Jobs/Reader/Research browser, setup и cloud TLS/browser PASS в описанных областях; 46e0873 меняет только locator reader-теста. Policy — PASS_SUBSET до миграции reader, без native recovery и последующего хвоста role/scope-revocation. Полная квалификация текущего выпуска, свежий live EL/CL, полный Compose lifecycle/recovery и нормативные G6/G7 не подтверждены; C3 целиком остаётся NOT_RUN. Двухмашинный запуск — USER_CONFIRMED, не свежий физический прогон.",
+    "sources": ["infra/evidence/coursework-service-2026-11-30/verification.json", "infra/evidence/coursework-service-2026-11-30/clean-install-dependencies.log", "infra/evidence/coursework-service-2026-11-30/clean-install-build.log", "infra/evidence/coursework-service-2026-11-30/policy/audit-summary.json", "coursework/evidence/two-machine-owner-confirmation.json", "coursework/evidence/deliverables-2026-11-30.json", "infra/evidence/release-electra-18224cb/installed-checks.json", "infra/evidence/release-electra-18224cb/decision.json", "infra/evidence/release-electra-78ee25a/qualification.json", "infra/evidence/benchmark-heldout/REPORT.md", "coursework/report/evidence.json"]
   },
   "C4": {
     "status": "NOT_RUN",
-    "open": "Требуется живая репетиция с замером времени на согласованном стенде.",
-    "sources": ["coursework/defense/README.md"]
+    "open": "Подготовлен файл презентации от 30.11.2026 по образцу пользователя. Живая репетиция с замером времени на согласованном стенде, проверка проектора и T-COURSE-012 ещё не проведены; C4 остаётся NOT_RUN.",
+    "sources": ["coursework/defense/2026-11-30/BlobBus_Coursework_Presentation.pptx", "coursework/evidence/deliverables-2026-11-30.json", "coursework/defense/README.md"]
   },
   "C5": {
     "status": "NOT_RUN",

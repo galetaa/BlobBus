@@ -7,7 +7,7 @@ import process from 'node:process'
 import { promisify } from 'node:util'
 import test from 'node:test'
 import { root } from '../src/profile.ts'
-import { storage } from '../src/storage.ts'
+import { storage, storageComposeFile } from '../src/storage.ts'
 
 const exec = promisify(execFile)
 test(
@@ -16,7 +16,9 @@ test(
   async (t) => {
     const base = await mkdtemp(join(tmpdir(), 'bb-compose-'))
     process.env.BB_INFRA_STATE_DIR = base
-    const state = storage('ci')
+    const profile = process.platform === 'darwin' ? 'local-demo' : 'ci'
+    const state = storage(profile)
+    const mac = state.transport === 'macos-loopback'
     const env = {
       ...process.env,
       BB_STORAGE_STATE: state.directory,
@@ -27,12 +29,14 @@ test(
     const options = { cwd: root, env, timeout: 190000 }
     const compose = [
       'compose',
+      '--env-file',
+      '/dev/null',
       '--file',
-      'infra/compose/compose.yaml',
+      storageComposeFile(state),
       '--project-name',
       state.project,
       '--profile',
-      'ci',
+      profile,
     ]
     t.after(async () => {
       await exec('docker', [...compose, 'down', '--volumes'], options)
@@ -41,7 +45,7 @@ test(
     async function cli(action) {
       const { stdout } = await exec(
         'pnpm',
-        ['--silent', 'run', action, '--', '--profile', 'ci', '--json'],
+        ['--silent', 'run', action, '--', '--profile', profile, '--json'],
         options,
       )
       const report = JSON.parse(stdout)
@@ -50,6 +54,8 @@ test(
     }
     const first = await cli('infra:up')
     assert.equal(first.project, state.project)
+    assert.equal(first.composeFile, storageComposeFile(state))
+    assert.equal(first.transport, state.transport)
     await cli('infra:up')
     const versions = await cli('db:migrate')
     assert.ok(versions.stores.every((s) => s.applied > 0))
@@ -68,10 +74,37 @@ test(
     for (const container of containers) {
       assert.equal(container.HostConfig.ReadonlyRootfs, true)
       assert.equal(container.State.Health.Status, 'healthy')
-      assert.deepEqual(
-        Object.values(container.NetworkSettings.Ports).filter(Boolean),
-        [],
-      )
+      const service = container.Config.Labels['com.docker.compose.service']
+      if (mac && service === 'postgres') {
+        assert.deepEqual(container.HostConfig.PortBindings['5432/tcp'], [
+          { HostIp: '127.0.0.1', HostPort: '15432' },
+        ])
+        assert.ok(container.HostConfig.Tmpfs['/tmp'])
+        assert.ok(container.HostConfig.Tmpfs['/var/run/postgresql'])
+        assert.ok(
+          container.Config.Cmd.includes('unix_socket_directories=/tmp,/var/run/postgresql'),
+        )
+        assert.ok(
+          !container.Mounts.some(
+            (mount) => mount.Type === 'bind' &&
+              ['/tmp', '/var/run/postgresql'].includes(mount.Destination),
+          ),
+        )
+        const { stdout } = await exec(
+          'docker',
+          [
+            ...compose, 'exec', '-T', 'postgres', 'sh', '-ec',
+            'export PGPASSWORD="$(cat /run/secrets/db_admin)"; exec psql -XqtA -h 127.0.0.1 -U bb_admin -d blobbus -c "SHOW unix_socket_directories"',
+          ],
+          options,
+        )
+        assert.equal(stdout.trim(), '/tmp,/var/run/postgresql')
+      } else {
+        assert.deepEqual(
+          Object.values(container.NetworkSettings.Ports).filter(Boolean),
+          [],
+        )
+      }
       assert.notEqual(container.Config.User.split(':')[0], '0')
     }
     // Only the command literal reaches argv. The bucket owner's secret stays in the container.

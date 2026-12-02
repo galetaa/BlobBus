@@ -1,0 +1,30 @@
++ set -euo pipefail
++ umask 077
++ action=capture
++ dump_dir=/workspace/scratch/988189d51dc5/audit/tools/policy-capture-diag-fwf38576
++ stage=/workspace/scratch/988189d51dc5/audit/tools/policy-capture-diag-fwf38576
++ store=postgres
++ case "$store" in
++ owner=bb_migrator
++ schemas=(control publisher reader)
++ bootstrap=bootstrap.sql
+++ IFS=,
+++ echo control,publisher,reader
++ schema_list=control,publisher,reader
++++ dirname /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/infra/recovery/pg-native.sh
+++ cd /workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/infra/recovery
+++ pwd
++ script_dir=/workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/infra/recovery
+++ pg_config --bindir
++ bin=/workspace/scratch/988189d51dc5/audit/tools/bin
++ base=(env -i PATH="$PATH" HOME="$stage" LC_ALL=C)
++ sql=("$bin/psql" -XqAtw -v ON_ERROR_STOP=1)
++ [[ capture == capture ]]
++ capture
++ : 127.0.0.1 postgres bb_test_migrator
++ [[ postgres =~ ^[a-zA-Z0-9_-]+$ ]]
++ [[ bb_test_migrator =~ ^[a-zA-Z0-9_.-]+$ ]]
++ [[ 54321 =~ ^[0-9]{1,5}$ ]]
++ source_env=("${base[@]}" PGHOST="$PGHOST" PGPORT="${PGPORT:-5432}" PGUSER="$PGUSER" PGDATABASE="$PGDATABASE" PGCONNECT_TIMEOUT=5)
++ [[ postgres == cloud ]]
++ [[ 127.0.0.1 = /* ]]

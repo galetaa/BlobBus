@@ -2,10 +2,14 @@ import { useWorkspaceList } from './workspace-list'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
 import { call, useRead, useWrite, type Session } from './api'
-import { ErrorBox, Field, Loading } from './shared'
+import { ErrorBox, Field, Loading, SnapshotStatus } from './shared'
+import { useActivePolling } from './use-active-polling'
+import { problemFor } from './api-diagnostics'
 
 const health = z.object({
   state: z.enum(['DISABLED', 'AVAILABLE', 'UNAVAILABLE']),
+  code: z.enum(['CLOUD_SCHEMA_INCOMPATIBLE', 'CLOUD_UNAVAILABLE']).optional(),
+  observedAt: z.iso.datetime().optional(),
 })
 const profile = z.object({
   workspaceId: z.uuid(),
@@ -22,19 +26,30 @@ const result = z.object({
 type Profile = z.infer<typeof profile>
 export function CloudProfile({ session }: { session: Session }) {
   const status = useRead(() => call('cloud-health', health), session.userId)
+  const [seenAvailable, setSeenAvailable] = useState(false)
+  useEffect(() => {
+    if (status.data?.state === 'AVAILABLE') setSeenAvailable(true)
+    if (status.data?.state === 'DISABLED') setSeenAvailable(false)
+  }, [status.data?.state])
+  useActivePolling(status.refreshMetadata, session.userId + '/cloud-health', Boolean(status.error || status.data?.state === 'UNAVAILABLE'))
   return (
     <section className="panel form">
       <h2>Профиль рабочего пространства</h2>
       <ErrorBox message={status.error} />
+      {status.data?.observedAt && <p className="snapshot-status">Проверка подключения: <time dateTime={status.data.observedAt}>
+        {new Date(status.data.observedAt).toLocaleString('ru-RU')}
+      </time>{status.stale ? ' · Новое состояние пока недоступно.' : ''}</p>}
       {!status.data && !status.error && <Loading />}
       {status.data?.state === 'DISABLED' ? (
         <p>Облачные функции отключены в этой установке.</p>
-      ) : status.data?.state === 'AVAILABLE' ? (
+      ) : seenAvailable || status.data?.state === 'AVAILABLE' ? (
         <WorkspaceSelect session={session} />
       ) : null}
       {(status.data?.state === 'UNAVAILABLE' || status.error) && (
         <>
-          <p>Облачная база временно недоступна.</p>
+          <p>{status.data?.code === 'CLOUD_SCHEMA_INCOMPATIBLE'
+            ? 'Схема общей базы несовместима с приложением. Владелец установки должен проверить миграции.'
+            : 'Облачная база временно недоступна.'}</p>
           <button onClick={status.refresh}>Проверить подключение</button>
         </>
       )}
@@ -48,6 +63,7 @@ function WorkspaceSelect({ session }: { session: Session }) {
   return (
     <>
       <ErrorBox message={list.error} />
+      <SnapshotStatus lastSuccessAt={list.lastSuccessAt} stale={list.stale} />
       {list.data?.hasMore && (
         <button
           type="button"
@@ -83,17 +99,13 @@ function ProfileEditor({ id, session }: { id: string; session: Session }) {
     w = useWrite(session.csrfToken)
   const [draft, edit] = useState<Profile | null>(null),
     [saved, setSaved] = useState('')
-  const { refresh, refreshMetadata } = r
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') refreshMetadata()
-    }, 5000)
-    return () => window.clearInterval(timer)
-  }, [id]) // refresh only increments the request counter of this mounted reader.
+  const { refresh } = r
+  useActivePolling(r.refreshMetadata, id, Boolean(r.error))
   const value = draft ?? r.data
   return (
     <>
-      <ErrorBox message={r.error === w.error ? undefined : r.error} />
+      <ErrorBox message={r.error === w.error || (problemFor(r.error)?.code && problemFor(r.error)?.code === problemFor(w.error)?.code) ? undefined : r.error} />
+      <SnapshotStatus lastSuccessAt={r.lastSuccessAt} stale={r.stale} />
       {!value && !r.error && <Loading />}
       <button type="button" onClick={refresh}>
         Перечитать профиль
@@ -240,6 +252,7 @@ function MemberCommand({
     >
       <h2>Доступ к рабочему пространству</h2>
       <ErrorBox message={list.error} />
+      <SnapshotStatus lastSuccessAt={list.lastSuccessAt} stale={list.stale} />
       {list.data?.hasMore && (
         <button
           type="button"

@@ -1,3 +1,5 @@
+import { annotateTrace, childSpan } from '@blobbus/observability/tracing'
+import { instrumentHttp, type ServiceTelemetry } from '@blobbus/observability/telemetry'
 import { policyRoutes } from './policy-control.js'
 import { NotificationHub } from '@blobbus/db/notifications'
 import { notificationRoute } from '@blobbus/observability/notifications'
@@ -16,6 +18,7 @@ export function publisherServer(
   auth: ApiKeyAuth,
   requestsPerSecond: number,
   policyServiceKey?: string,
+  telemetry?: ServiceTelemetry,
 ) {
   if (!Number.isSafeInteger(requestsPerSecond) || requestsPerSecond < 1)
     throw new RangeError('Invalid request rate')
@@ -30,6 +33,7 @@ export function publisherServer(
         : randomUUID()
     },
   })
+  if (telemetry) instrumentHttp(app, telemetry)
   // Per-process request throttling precedes ECDSA. Durable backlog and byte
   // quota accounting is separately serialized in PostgreSQL across replicas.
   const windows = new Map<string, { start: number; count: number }>()
@@ -146,7 +150,12 @@ export function publisherServer(
     const idem = req.headers['idempotency-key']
     if (Array.isArray(idem))
       throw new IntakeError(409, 'IDEMPOTENCY_KEY_MISMATCH')
-    const result = await store.admit(e, idem)
+    const result = await childSpan('admission', { app_id: e.appId }, async () => {
+      const accepted = await store.admit(e, idem)
+      annotateTrace({ event_id: accepted.eventId })
+      return accepted
+    })
+    annotateTrace({ event_id: result.eventId, app_id: e.appId })
     return reply
       .code(result.result === 'ACCEPTED' ? 202 : 200)
       .header('Location', result.statusUrl)

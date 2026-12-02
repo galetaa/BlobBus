@@ -1,0 +1,24 @@
+{
+  "requirement": "REQ-TEST-003",
+  "tests": [
+    "T-PROTO-001",
+    "T-PROTO-002",
+    "T-PROTO-004",
+    "T-PROTO-009"
+  ],
+  "seed": "bb1-identity-v1",
+  "start": 0,
+  "requested": 128,
+  "completed": 128,
+  "properties": {
+    "referenceDigest": 128,
+    "changedSignedField": 128,
+    "canonicalAbi": 128,
+    "blobRoundTrip": 128,
+    "transportIdentity": 128
+  },
+  "node": "v22.21.1",
+  "commit": "8405c0ad0c6cf6a053d24757bf0e02199e11b734",
+  "trackedChanges": true,
+  "traceSha256": "4ed934b067c313184dda0a84a594948aba2ddc1518835413ef7496314dc604fc"
+}

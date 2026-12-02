@@ -1,0 +1,75 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:11) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FIFO baselines respect durable admission order, prefix, timeout and ABI framing
+ok 1 - FIFO baselines respect durable admission order, prefix, timeout and ABI framing
+  ---
+  duration_ms: 1.934591
+  type: 'test'
+  ...
+# Subtest: B3 packs ready whole lane prefixes oldest first and skips a whole prefix that exceeds remaining space
+ok 2 - B3 packs ready whole lane prefixes oldest first and skips a whole prefix that exceeds remaining space
+  ---
+  duration_ms: 0.427293
+  type: 'test'
+  ...
+# Subtest: current-price baseline shares feasible integer-wei accounting and forced transports cannot borrow another path
+ok 3 - current-price baseline shares feasible integer-wei accounting and forced transports cannot borrow another path
+  ---
+  duration_ms: 0.24602
+  type: 'test'
+  ...
+# Subtest: B5 and B7 share exact EDF/DRR service; fair and predictor state stay tentative when a quote cannot publish
+ok 4 - B5 and B7 share exact EDF/DRR service; fair and predictor state stay tentative when a quote cannot publish
+  ---
+  duration_ms: 14.362565
+  type: 'test'
+  ...
+# Subtest: B6 ranks bounded whole lane prefixes and updates weights only on subsequent observed rounds
+ok 5 - B6 ranks bounded whole lane prefixes and updates weights only on subsequent observed rounds
+  ---
+  duration_ms: 1.266145
+  type: 'test'
+  ...
+# Subtest: eight selectors replay the signed manifest against the exact common ABI
+ok 6 - eight selectors replay the signed manifest against the exact common ABI
+  ---
+  duration_ms: 353.147334
+  type: 'test'
+  ...
+# Subtest: receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment
+ok 7 - receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment
+  ---
+  duration_ms: 389.237658
+  type: 'test'
+  ...
+# Subtest: the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits
+ok 8 - the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits
+  ---
+  duration_ms: 0.756508
+  type: 'test'
+  ...
+# Subtest: 400-head FIFO and score stress preserves all contenders, global uniqueness and bounds beyond the weighted discovery window
+ok 9 - 400-head FIFO and score stress preserves all contenders, global uniqueness and bounds beyond the weighted discovery window
+  ---
+  duration_ms: 12.685532
+  type: 'test'
+  ...
+# Subtest: frozen W4-20-100 signed workload exercises all eight presets with its actual119 admitted lane heads
+ok 10 - frozen W4-20-100 signed workload exercises all eight presets with its actual119 admitted lane heads
+  ---
+  duration_ms: 8178.231829
+  type: 'test'
+  ...
+# Frozen W4 signed warmup: 2319 offered, 2319 admitted, 119 lane heads; eight selectors exercised. This is a regression, not a full2520s campaign.
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9177.704357

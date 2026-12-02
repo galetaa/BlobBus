@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "source": "Original user-provided BlobBus-unlib.zip.part_000 through part_003; refs read directly from reconstructed ZIP.",
+  "originalMain": "0bfb5b5d0024049c2ff3e8106731c27223132dd1",
+  "originalCoursework": "89a2876138aee11720802d4c40c683772452ad94",
+  "preservedCourseworkRelease": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+  "mainIntegration": "Fast-forward original main to the verified coursework release; subsequent R1 work takes place only on main.",
+  "authorization": "User explicitly requested switching to the main branch and autonomously completing the remaining full plan on 2026-11-30.",
+  "remoteConfigured": false
+}

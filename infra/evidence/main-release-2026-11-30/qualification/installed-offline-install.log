@@ -1,0 +1,24 @@
+Scope: all 17 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +255
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 255, reused 255, downloaded 0, added 255, done
+
+devDependencies:
++ @eslint/js 9.39.1
++ @types/node 22.20.7
++ eslint 9.39.1
++ js-yaml 4.3.2
++ typescript 5.9.3
++ typescript-eslint 8.48.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: argon2.                                             │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 3.3s using pnpm v10.18.3

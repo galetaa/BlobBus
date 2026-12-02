@@ -33,12 +33,14 @@
 - [22. Адаптация к критериям курсовой работы ГУАП](#chapter-24)
 - [23. Пояснительная записка, материалы и проведение защиты](#chapter-25)
 - [24. Прикладной контур: задания, локальный CRUD и облачное рабочее пространство](#chapter-26)
-- [Приложение A. Термины и инварианты](#chapter-27)
-- [Приложение B. Словарь конфигурации и исходные значения](#chapter-28)
-- [Приложение C. Reference vectors для BB-1](#chapter-29)
-- [Приложение D. Проверка комплекта ТЗ](#chapter-30)
-- [Приложение E. UML-модели прикладного контура](#chapter-31)
-- [Приложение F. Доказательства выполнения курсовой и рабочие чек-листы](#chapter-32)
+- [Основная ветка BlobBus: реализация, проверка и оставшиеся условия R1](#chapter-27)
+- [R1: исследовательская реализация, результаты и границы доказательств](#chapter-28)
+- [Приложение A. Термины и инварианты](#chapter-29)
+- [Приложение B. Словарь конфигурации и исходные значения](#chapter-30)
+- [Приложение C. Reference vectors для BB-1](#chapter-31)
+- [Приложение D. Проверка комплекта ТЗ](#chapter-32)
+- [Приложение E. UML-модели прикладного контура](#chapter-33)
+- [Приложение F. Доказательства выполнения курсовой и рабочие чек-листы](#chapter-34)
 
 ---
 
@@ -217,6 +219,24 @@ NFR ориентиры R1 на явно описанном reference host 4 vCPU
 
 *Модульный источник: [CHANGELOG.md](CHANGELOG.md).*
 
+
+## 30.11.2026 — продолжение полного R1 в main
+
+Сохранён курсовой выпуск `4f5266f`; основная ветка включает его прикладной интерфейс и первоначальную настройку администратора. Новая работа закрывает обнаруженные пробелы полного плана: producer-level SQL discovery/DRR, urgent quotas после restart, общий production comparator path и возобновляемую training/held-out кампанию; operator replacement, Reader rescan/GAP/rebuild, полный encrypted backup и проверку подписанных локальных историй; защищённые metrics/traces/alerts и `demo:run`.
+
+Выполнена native репетиция обновления с настоящими историческими и текущими HTTP/dispatch процессами, сохранением UNKNOWN/nonce/bytes, compatible restore, отказом старой версии на новой схеме и guarded reconciliation/resume. Цепочка UNKNOWN → authenticated metrics → CLI action → resolved проверена целиком. Source dependencies обновлены по фактическому security scan; pinned images сохраняют блокирующие findings и не объявлены квалифицированными.
+
+Свежие локальные сборка/types/lint, 201 Node и 30 Python unit tests, 50 integration tests, шесть browser suites и отдельная 11-step operator/recovery серия прошли. Выполнены полный scheduler diagnostic 100000/600 и десятиминутный intake, сохранён точный runtime cutoff и отдельная последующая защита logging sink. Исследовательские v4 срезы25/25 и49/49 independently replayed; финансовый результат остаётся UNRESOLVED. Полные G6/G7 и R1 ACCEPT не выданы за завершённые.
+
+[Изменения, доказательства и оставшиеся условия](docs/MAIN_IMPLEMENTATION_2026-11-30.md) · [Реестр88задач](R1_STATUS.md)
+
+## 29.11.2026 — метод BlobBus в приложении и исправления аудита
+
+В курсовой ветке главный пользовательский путь начинается с метода: порядок lane, EDF/DRR по производителям, причинный cost-wait, выбор транспорта и независимая доставка. Сохранённые B0–B7 результаты сравниваются с явными охватом, сроками и расходами. Неполные результаты и отрицательный эффект не скрываются.
+
+Добавлены отдельная версия исполняемых W6/W7 и полный каталог ablation/sensitivity, асинхронный research BFF/worker, UI и независимый replay. Сетевые LOCAL_EL_CL/TESTNET используют production B7, live preflight, ограниченный payer, durable команды и canonical receipt accounting. Модель и сеть не смешиваются; consumer application сетевой runner не измеряет.
+
+Исправлены compatibility gate cloud schema и replay после DELETE; добавлены предупреждение о несохранённой policy, безопасная диагностика, постоянный контекст сети и stale/last-sync. Подтверждённый владельцем стенд A=server+PostgreSQL, B=client отражён в текущих требованиях. Исходный frozen protocol и опубликованные результаты сохранены. Нормативные G6/G7 не считаются завершёнными по локальным smoke/regression проверкам. [Подробности и проверка](coursework/CODE_UPDATE_2026-11-29.md)
 
 ## Данные Benchmark Lab в переносимой сборке
 
@@ -2456,6 +2476,38 @@ Breaking changes envelope, hash/formula или semantic meaning требуют �
 
 Расширение OpenAPI включает schemas JobDraftView/JobCommandOutcome/Workspace/Profile/SavedView/EventNote/CloudOperation, security schemes без browser DSN, examples всех409/503 исходов и contract tests. Общие uint64/hex/body-limit правила сохраняются; более строгие limits новых routes имеют приоритет в своём scope.
 
+## Дополнение курсовой ветки: контекст и исследовательские исполнители
+
+Новые маршруты BFF дополняют существующие simulation routes; исторический `bb1-core-sender-v1` и его результаты сохраняются. Авторизация использует действующую server session, app scope и CSRF/Origin для mutations. Успешные research DTO строго соответствуют `@blobbus/config/benchmark-research`; requestId доступен в общем `X-Request-ID`, а error envelope содержит безопасный requestId. Произвольные CLI arguments, файловые пути, RPC URL и ключи в клиентские DTO не входят.
+
+| Маршрут | Назначение и существенный контракт |
+|---|---|
+| `GET /bff/v1/deployment-context` | Текущие appId, chainId, Registry, manifest SHA-256, безопасное имя источника reader и время наблюдения. Требует session с доступом к app. Признаки конфигурации не означают readiness/finality. |
+| `GET /bff/v1/benchmark-network/capabilities` | Server-owned source/config/workload IDs, поддержанный B7, лимит бюджета, CONFIGURED/DISABLED и причины. Наличие конфигурации не заменяет live preflight. |
+| `POST /bff/v1/benchmark-network/preflight` | Строгая selection, явное разрешение расходов, проверка pinned EL/CL/domain/policy/workload и enforceable sender ceiling. Без публикации; SHA-256 проверки действует 60 секунд. Общий server deadline 90 секунд. |
+| `POST /bff/v1/benchmark-network/runs`; `GET /runs`, `GET /runs/:runId` | Start связывает selection/reviewId/reviewSha256/reason и UUID Idempotency-Key. Повторная проверка ограничена 90 секундами. Durable run сохраняется перед admission; list/detail возвращают текущий статус и отдельные canonical/provisional/reserved расходы. |
+| `POST /bff/v1/benchmark-network/runs/:runId/stop`, `/resume`; `GET /export` | Stop сохраняется до прекращения новых admissions; UNKNOWN не исчезает. Resume требует текущую session и сохраняет run identity. Export включает безопасный результат и прежние terminal snapshots, с Content-Digest, без подписанных envelopes и credentials. |
+| `GET /bff/v1/research-benchmarks/catalog`; `POST /preflights`, `GET /preflights/:reviewId` | Версионированные 24 варианта и пределы diagnostic smoke. Preflight асинхронный; POST принимает плоскую selection + reason, UUID key. Preview фиксирует модель, подписанный вход, ресурсы и SHA-256. |
+| `POST /bff/v1/research-benchmarks/runs`; `GET /runs`, `GET /runs/:runId`; `POST /runs/:runId/stop` | Start принимает reviewId/previewSha256/reason и UUID key. Собственный worker под flock, WAL/FULL journal, один активный run, durable stop/restart. Нельзя менять selection посредством Start. |
+| `GET /bff/v1/research-benchmarks/runs/:runId/report`, `/report/download?sha256=...` | Модельный отчёт с `source=SIMULATED_EXOGENOUS`, `evidenceClass=LOCAL_SIMULATION`, охватом и закреплённым SHA-256. Статус автоматического replay читается отдельно из `GET /runs/:runId` (`verification`); поле отчёта `replayStatus=NOT_CHECKED_BY_REPORT_COMMAND` само по себе не подтверждает replay. Content-Digest хеширует точные байты скачиваемого JSON. |
+
+Для research mutations разрешены owner/operator/benchmark_runner с `benchmarks:read` и app scope; пользователь меняет только собственные исследовательские запуски. `operations:read` позволяет читать доступные чужие результаты, но не выдаёт право их остановки. Для сетевых mutations дополнительно нужны owner/operator, `config:read` и `scheduler:operate`: роль симуляционного исследователя не получает права production publisher. Секреты исходящих соединений задаются серверными файлами; пользовательская session не записывается в network journal.
+
+Research UI ограничен seed 1, pseudorandom/medium, разрешёнными сценариями, 10 000 предложений и 30 000 операций «предложение × политика», 512 MiB heap, 256 MiB output, 600 секундами плюс 30 секундами на завершение. Полная матрица training/held-out выполняется отдельными CLI-командами. Ошибки лимитов, несовместимые сочетания, stale preview, busy run и недоступность storage различаются кодами. Это ограничение интерактивного сервиса не отменяет полного исследовательского объёма.
+
+Сетевой исполнитель использует реальный production publisher B7 и независимый reader. `applied: null` прямо обозначает отсутствие наблюдения consumer. Полный расход относится к выделенному payer в окне; дополнительный трафик этого payer исключает утверждение о точной стоимости выбранного workload. Настройка, команды подготовки и границы измерения приведены в [NETWORK_BENCHMARKS.md](apps/dashboard/NETWORK_BENCHMARKS.md), research CLI — в [README runner](apps/benchmark-runner/README.md).
+
+## 8.13. Первоначальная настройка администратора
+
+| Endpoint | Контракт |
+|---|---|
+| `GET /bff/v1/auth/setup` | Публичный no-store статус `REQUIRED`, `COMPLETE` или `DISABLED` и `canEnablePublishing`. Не возвращает код, имена существующих пользователей или конфигурационные секреты. |
+| `POST /bff/v1/auth/setup` | Только до первого owner, точный Origin и 256-bit setup code. Строгий DTO `{setupCode, login, displayName, password, allowPublishing}`; 201 `{created:true, login, requestId}`. Роль, app/scopes и lanes задаёт сервер. |
+
+Неверный код даёт 403 `SETUP_CODE_INVALID`; существующий владелец — 409 `OWNER_EXISTS`; отключённый web bootstrap — 503 `SETUP_DISABLED`; превышение лимита — 429 `LOGIN_RATE_LIMITED`. Неверный DTO и лишние поля отклоняются. До password hashing применяются постоянные rate limits и constant-time code comparison. Отдельной HTTP-команды восстановления владельца нет. CLI и HTTP bootstrap используют одну DB lock и append-only `BOOTSTRAP_OWNER` audit. После 201 интерфейс вызывает обычный `/auth/login`; создание owner не выдаёт браузеру особую сессию и не обходит cookie/CSRF правила. При неизвестном исходе клиент предлагает обычный вход, сохраняя введённый логин, без автоматического повторного создания.
+
+`BB_SETUP_KEY_FILE` — закрытый серверный файл кода; локальный launcher создаёт его атомарно. `make setup-code` раскрывает код только явному локальному оператору и только пока owner отсутствует. Лог обычного запуска и публичный статус кода не содержат.
+
 
 ---
 
@@ -2956,7 +3008,7 @@ API key состоит из публичного keyId и криптографи
 
 Ключ показывается только в момент выдачи; повторное чтение секрета невозможно. Запись включает owner, scopes, appIds, разрешенные пары producer/epoch, права serviceClass, createdAt, expiresAt, revokedAt, lastUsedAt. Отсутствие expiresAt разрешено только для явно отмеченного local-demo профиля; prod-like требует срок до 90 суток. Отзыв проверяется на каждом write; кеш read authorization живет не более 5 секунд. Ошибка authentication не раскрывает, существует ли keyId. Authorization header не переносится на redirect.
 
-Bootstrap owner создается локальной командой из stdin/secret file; фиксированного пароля в репозитории нет. Изменение пароля отзывает предыдущие sessions. Recovery owner credential проходит через локальную административную процедуру с audit; универсального HTTP bypass нет. Оператор не видит password hash и не может присвоить себе owner.
+Первый owner создаётся через форму первоначальной настройки либо локальной командой из stdin/secret file; фиксированного пароля в репозитории нет. Для формы требуется случайный 256-bit код из закрытого локального файла установки (`0600`, без symlink), выдаваемый только явной командой `make setup-code`. Публичный статус сообщает только доступность первоначальной настройки и не содержит кода. HTTP mutation проверяет точный Origin, persisted rate limits, код до Argon2 и строгую схему входа. Role, app, scopes и допустимые lanes определяет сервер; grants на отправку выдаются только при явно отмеченном checkbox, по умолчанию они пусты. Web и CLI используют одну PostgreSQL advisory transaction lock: после создания owner повторная первоначальная настройка закрыта, включая конкурентную попытку и перезапуск. Вход после создания проходит через штатный login/session механизм. Изменение пароля отзывает предыдущие sessions. Recovery owner credential проходит через локальную административную процедуру с audit; универсального HTTP bypass нет. Оператор не видит password hash и не может присвоить себе owner.
 
 ## 10.5. BFF session и безопасность браузера
 
@@ -3040,11 +3092,11 @@ UI использует capability manifest релиза: в MVP/P0 не тре�
 
 ## 11.1. Информационная архитектура
 
-Сохранить основные разделы **«Потоки и политики»** (`/streams`), **«События и восстановление»** (`/events`), **«Benchmark Lab»** (`/benchmarks`) и добавить **«Задания»** (`/jobs`, `/jobs/new`, `/jobs/{draftId}`), **«Рабочее пространство»** (`/workspace`) и owner **«Пользователи»** (`/users`). Event/run details имеют самостоятельные восстанавливаемые URL. UI предусматривает полноценные routes, не только drawer/modal; полный каталог и сценарии —24.8. Не менее трёх функциональных экранов — нижняя граница критериев, не предел продукта. On-chain manifest через UI R1 не редактируется; API keys остаются owner workflow.
+Главный маршрут курсовой ветки — **«Задания»** (`/jobs`). `/`, `/method`, `/overview` и `/home` перенаправляются на него. Отдельная вводная страница о методе удалена по уточнению владельца от 30.11.2026. Основная навигация содержит «Задания», «События», «Исследования» и «Общие данные» в пределах прав пользователя; управление — «Политика отправки» и «Пользователи». Потоки, проверка отправки, проблемы доставки, журнал отправок и ключи API доступны в сворачиваемом разделе «Инструменты». Карточки событий и прогонов имеют самостоятельные URL. Исследование отказов/абляций доступно по `/benchmarks/research`, фактическая сеть — через `?source=LOCAL_EL_CL|TESTNET` и `/benchmarks/network/{runId}`. Пользователь без `jobs:read` попадает в доступные исследования либо свой профиль. Полный каталог и сценарии —24.8. Не менее трёх функциональных экранов — нижняя граница критериев. On-chain manifest через UI не редактируется.
 
 Session workflow использует BFF routes `/bff/v1/auth/login`, `/logout`, `/session`, `/password` по [08_API.md](docs/08_API.md). Browser session не передается напрямую producer API как Bearer key. Административные read/write операции проходят BFF с сохранением actor/scopes; service credential BFF не повышает пользовательскую роль.
 
-Общая верхняя панель содержит название deployment, тип среды, chainId, сокращенный registry с копированием полного значения, текущую роль, состояние связи и время последнего полного обновления. Network/deployment задается конфигурацией; UI не должен незаметно переключаться на другую сеть при сбое RPC. На local-demo постоянно виден label «Локальный стенд»; на simulation — «Модельные данные». Demo banner нельзя скрыть настройкой темы.
+Верхняя панель показывает текущий раздел и меню «Подключение». В нём доступны chainId, настройка reader/publisher, Registry, appId, manifest digest, источник проверки цепочки и время последнего успешного чтения. Постоянные надписи «Локальный стенд · данные fixture», «local-demo · HTTP без шифрования» и рекламное введение удалены по прямому указанию владельца. Фактическое происхождение исследовательских данных сохраняется рядом с измерениями и в экспортах: симуляция не выдаётся за сетевой результат. Изменение профиля или сбой RPC не должны незаметно переключать сеть.
 
 Общая сводка разделяет: API reachable, publisher intake, dispatch, reader scan lag, источник canonicality, current finalized block, archive availability и consumer blocked lanes. Одно зеленое «Все проверено» не допускается. Точные адреса, hashes, block numbers и wei доступны в detail view; сокращение в таблице не меняет значение при копировании.
 
@@ -3053,7 +3105,7 @@ Session workflow использует BFF routes `/bff/v1/auth/login`, `/logout`
 | ID | Требование | Приоритет | Проверка |
 |---|---|---|---|
 | REQ-UI-001 | Сохранить navigation shell исходных трех разделов и восстанавливаемые filters/detail URLs; работающий Benchmark Lab и дополнительные jobs/workspace/users routes P1 | P0 | Browser navigation, refresh, back/forward |
-| REQ-UI-002 | Постоянно показывать deployment/network/source и различать demo, simulation и фактические данные | P0 | Скриншоты каждого режима |
+| REQ-UI-002 | Обеспечить доступ к deployment/network/source через меню подключения; у исследовательских измерений явно различать модель и фактическую сеть | P0 | Раскрытие подключения и скриншоты источников исследования |
 | REQ-UI-003 | Показывать независимые оси verification, occurrence, availability и consumer state | P0 | Смешанные статусы одного event |
 | REQ-UI-004 | Соблюдать RBAC и scope; сервер повторно авторизует каждое действие | P0 | Все роли и прямые API requests |
 | REQ-UI-005 | Policy editor поддерживает draft, validation, preview, expectedRevision и immutable history | P0 | Конкурентная активация и rollback policy |
@@ -3238,15 +3290,41 @@ Production build не подменяет недоступный API mock дан�
 
 ## 11.11. Прикладные экраны и визуальная система
 
-Jobs/workspace/users реализуют [контракты24.8](docs/24_LOCAL_CRUD_AND_CLOUD.md) с общими state/error/accessibility правилами этой главы. Account onboarding показывает создание пользователя owner, первый login, смену пароля, remote membership/profile; начальный password маскируется и не включается в учебные screenshots. Local persistence и remote persistence подписываются явно. Публикация не отображается как немедленная FINALIZED.
+Jobs/workspace/users реализуют [контракты24.8](docs/24_LOCAL_CRUD_AND_CLOUD.md) с общими state/error/accessibility правилами этой главы. Account onboarding показывает создание первого owner через защищённую одноразовую настройку, создание последующих пользователей владельцем, первый login, смену пароля, remote membership/profile; начальный password маскируется и не включается в учебные screenshots. Границы локальной и общей persistence описаны в помощи соответствующих операций и документации; рабочие формы не перегружены техническими баннерами. Публикация не отображается как немедленная FINALIZED.
 
-Проектная визуальная система: фон `#F5F7FB`, surface `#FFFFFF`, основной текст `#172033`, secondary `#46556D`, accent `#2454D6`, border `#CAD3E0`. Цвет — дополнение к text/icon state; critical/error/success оттенки выбираются после contrast check. UI font — system sans-serif с Cyrillic; body16px/line-height24px, H1 28/36, H2 22/30, metadata14/20; hash/code monospace с доступным full copy. Это дизайн интерфейса; шрифт отчёта отдельно Times New Roman по23.
+Визуальная система курсовой ветки: фон `#F5F7F5`, surface `#FFFFFF`, основной текст `#203536`, secondary `#627575`, accent `#146B5B`, border `#DFE7E3`, светлая навигация `#FBFCFA`. Цвет дополняет подпись состояния. Локальный Inter с Cyrillic, последовательная иерархия форм и metadata, monospace для точных значений с доступным копированием. Главное действие каждого шага выделено, вторичные детали раскрываются по запросу. Это дизайн интерфейса; оформление отчёта отдельно следует предоставленному DOCX-образцу: Times New Roman 12 pt и остальные точные параметры шаблона.
 
 Шкала spacing4/8/12/16/24/32px; единый gutter24px на ноутбуке и16px на телефоне; формы максимум720px, label сверху, error под полем; list toolbar отделён от данных. Primary action один на логический шаг, destructive action вынесен и подписан, перед удалением показываются jobId/revision и последствия. Disabled publish объясняет причину. Inline validation после blur/submit, фокус на error summary; помощь не ограничивается placeholder.
 
 На ширине360–767 navigation сворачивается в доступное меню, детали идут одной колонкой, таблица имеет cards/details либо управляемый horizontal scroll с подписью; основные действия не уходят за экран. От768 применяются две панели, от1200 постоянная side navigation и расширенная таблица. Проверки1366×768,390×844 и360px/zoom200% — проектный контрольный набор, не установленный кафедрой точный перечень устройств.
 
 Для отчёта подготовить обоснование иерархии/контраста/палитры/выравнивания/отступов, UML и актуальные screenshots. До реализации допустимы только явно обозначенные макеты; в пользовательской инструкции chapter3 использовать реальные состояния release, включая валидацию,409 revision conflict и cloud unavailable. Скриншоты с секретами маскировать без изменения демонстрируемого результата. В учебной приёмке пустой Benchmark shell не засчитывается как функциональный экран.
+
+## 11.12. Представление метода в курсовой ветке
+
+Преимущества метода показываются в рабочих действиях и наблюдаемых результатах. Форма задания разделена на описание, данные и параметры отправки. Job ID создаётся автоматически; его редактирование и выбор lane доступны в дополнительном разделе. До 32 МиБ SHA-256 вычисляется в браузере без загрузки файла, включая настроенный HTTP-клиент; для большого файла доступен ввод готового хеша. Приоритеты подписаны «Срочный», «Обычный», «Фоновый» и сохраняют исходные service classes 1/2/3. Сохранение черновика и подтверждённая публикация — разные действия.
+
+После публикации карточка показывает четыре выбираемых этапа: подготовка, публикация, проверка и получение. Каждый раскрывает описание и подтверждённые metadata. Финальность не выводится из `PUBLISHED`; статус получателя отличает применение от ACK. Нет искусственного процента завершения, недоступность источника не подменяется успешным состоянием. Видимая активная карточка автоматически перечитывает состояние; в скрытой вкладке polling приостанавливается.
+
+Сравнение B7 расположено внутри раздела «Исследования». Пользователь запускает проверяемый эксперимент либо выбирает сохранённый результат и контрольную политику. Декоративная модель очереди на отдельной стартовой странице отсутствует.
+
+Для сравнения B7 пользователь выбирает сохранённый прогон и baseline B0–B6. Итоговые wei обрабатываются BigInt; снижение и рост расходов показываются одинаково честно. Процент экономии недоступен при неполном/разном охвате, отсутствии применения, provisional/unresolved расходах или нулевом знаменателе. На графике видны все политики, рядом доступны условия и таблица. Сравнение одной симуляции не объявляется статистическим выводом либо экономией mainnet.
+
+`GET /bff/v1/deployment-context` предоставляет chainId/Registry/app/manifest digest для раскрываемого меню подключения независимо от Jobs. `readerConfigured` и `publisherConfigured` обозначают конфигурацию, не readiness. `canonicalitySource` описывает источник reader; RPC URI и credentials не выдаются. Полный Registry копируется явно. Последняя успешная синхронизация и потеря связи отражаются отдельно.
+
+Policy draft защищён при переходе по ссылке, Back/Forward, reload, ручном перечитывании и выходе. Отмена перехода сохраняет поля. Успешная сохранённая команда снимает guard; неизвестный исход уже отправленной команды восстанавливается по исходному idempotency key/operation ID. Клиент не пересоздаёт такую команду с новым ключом.
+
+Ошибки содержат безопасные requestId, operationId при наличии, Retry-After и allowlist диагностических полей. Support bundle не содержит тела запроса, профиля, заметки, password, session, DSN, RPC URL или SQL/stack. Потеря cloud соединения сохраняет последний подтверждённый снимок и незавершённый ввод, обозначает stale и время прежней синхронизации; 401/403 очищают недоступные серверные данные. Повтор POST/PATCH после последующего удаления отличает исторический успех команды от текущего `resourceDeleted`; RLS-недоступность PRIVATE view обозначается `resourceUnavailable`, без утверждения о физическом удалении.
+
+Сетевой режим принимает только server-owned configuration/workload IDs, выделенный payer, точный бюджет и явное разрешение расхода. Live preflight фиксирует chain/genesis/fork/manifest/policy и проверяемый верхний предел publisher; browser не задаёт произвольный RPC. Production capability этого пути — B7. Симуляционные B0–B7 не выдаются за восемь реализованных сетевых политик. Применение бизнес-эффекта network runner не наблюдает: `applied: null`. Поддержанные source и границы перечислены в `apps/dashboard/NETWORK_BENCHMARKS.md`.
+
+Исследовательский UI запускает versioned `bb1-research-replay-v1`: W6/W7, абляции, чувствительность и отрицательные контроли. Предварительная проверка связывает подписанный вход, manifest/preview hashes и автора. Сервер ограничивает сценарии, число предложений×политик, память, диск, длительность и параллелизм; запуск сохраняется до worker. Результат имеет отдельный журнал, охват, расходы, unknown/orphan/censoring и статус независимого replay. Диагностическое отключение проверки архива не даёт статуса проверенной доставки. Полная frozen training/held-out матрица доступна CLI и остаётся отдельной исследовательской кампанией.
+
+## 11.13. Первоначальное создание администратора
+
+При отсутствии owner интерфейс проверяет `GET /bff/v1/auth/setup`. Состояние REQUIRED открывает форму имени, логина, пароля и его подтверждения, кода первоначальной настройки и необязательного разрешения отправки. Код выдаёт `make setup-code` на сервере. Форма показывает совпадение паролей и требование минимум 12 символов. Учётная запись, роли и manifest grants задаются сервером; неизвестные поля и неверный Origin отклоняются. Запрос защищён ограничением попыток и общей с CLI транзакционной блокировкой bootstrap.
+
+После успешного создания выполняется обычный login с теми же серверными session/CSRF правилами. Если ответ создания потерян, интерфейс сохраняет введённый логин и предлагает обычный вход, очищая пароль; новая bootstrap-команда автоматически не отправляется. Если owner создан в другом окне, форма переключает пользователя ко входу. На существующей установке штатно показывается login. Код, пароли и токены не сохраняются в browser storage, URL, screenshots или журнале.
 
 
 ---
@@ -3462,12 +3540,14 @@ Severity: S0 — потеря durable data, unauthorized effect, двойное 
 
 Следующие 24 сценария конкретизируют существующие требования [главы 24](docs/24_LOCAL_CRUD_AND_CLOUD.md); они не меняют исходный набор протокольных тестов и не добавляют новый scope R1. Указанные в последней колонке REQ IDs сохраняют соответствие матрице §24.9. Каждый сценарий может иметь несколько параметризованных прогонов, но его ID остаётся неизменным.
 
-**Начальный статус всех сценариев — NOT_RUN.** Этот документ задаёт будущие проверки и не подтверждает работоспособность реализации. В evidence записывать фактические PASS/FAIL/BLOCKED/NOT_RUN, причину отсутствующего прогона, commit и configuration hashes, версии миграций, fixtures/seed, роли и scope без секретов, шаги, утверждения и ссылки на реальные результаты. При отсутствии реализации, облачного endpoint, второго устройства, fault injection или restore drill соответствующий сценарий нельзя объявлять PASS. Локальный эмулятор полезен для автоматизации, но не заменяет реальное облако в T-CLOUD-001/008/012. SQL assertions подтверждают результат действий через API/UI и не подменяют пользовательскую демонстрацию CRUD.
+**Начальный статус всех сценариев — NOT_RUN.** Этот документ задаёт проверки и сам по себе не подтверждает работоспособность реализации. В evidence записывать фактические PASS/FAIL/BLOCKED/NOT_RUN, причину отсутствующего прогона, commit и configuration hashes, версии миграций, fixtures/seed, роли и scope без секретов, шаги, утверждения и ссылки на реальные результаты. При отсутствии реализации, реальной общей PostgreSQL, подтверждения второй физической машины, fault injection или restore drill соответствующее утверждение нельзя объявлять проверенным. Mock и browser cache не заменяют серверную PostgreSQL в T-CLOUD-001/008/012. SQL assertions подтверждают результат действий через API/UI и не подменяют пользовательскую демонстрацию CRUD.
+
+Для этих сценариев действует топология §24.1–24.2: машина A размещает сервер и настоящую PostgreSQL, физически другая машина B обращается к серверу через HTTPS UI. Такой стенд достаточен; hosted provider, третий узел и конкретная пара типов устройств «ноутбук + телефон» не обязательны. Общая `bb_cloud` остаётся логически отделённой от protocol stores по schema/roles/pools и миграциям; TLS с CA/hostname verification, RLS, CAS и отдельный restore сохраняются при совместном размещении. Подтверждённый владельцем прежний двухмашинный запуск записывается с источником `USER_CONFIRMED`; это факт топологии, а не новое измерение visibility/RPO/RTO или автоматический PASS всех сценариев. Однокомпьютерные fixtures сохраняют фактическое число физических машин; эмуляция mobile viewport проверяет адаптивность UI, но не создаёт вторую машину.
 
 | ID | Given | When | Then/evidence |
 |---|---|---|---|
 | T-APP-001 | Чистая и предыдущая поддерживаемая версия producer SQLite; закреплённая SQLite, разрешённый manifest, существующие business jobs, отдельная fixture с конфликтующим jobId; актуальный локальный backup. | Применить миграцию drafts/reservations/receipts/audit/snapshots; проверить backfill и ограничения. Создать и изменить draft через API/UI, перезапустить процесс и прочитать его снова. В отдельном каталоге восстановить backup штатным способом и проверить восстановленные записи. | WAL/FULL/foreign_keys и STRICT согласно закреплённой версии подтверждены; draft, revision, reservation, audit и receipts переживают restart; восстановлены индексы и связи без межбазовых FK. Backfill включает прежние business jobs, конфликтная fixture останавливает миграцию без скрытого выбора победителя. Некорректные bytes/числа/state/revision не записываются; нет потери uint64. Evidence: migration checksums, safe schema/config dump, до/после restart и restore, фактический outcome. Покрывает REQ-APP-001/014. |
-| T-APP-002 | Авторизованный пользователь с jobs:read/jobs:write и разрешённым app; рабочий интерфейс с Jobs, Workspace, Users и тремя исходными разделами. | Через кнопки и ссылки открыть список, создать draft, прочитать persisted detail, изменить business fields/title, сохранить, обновить страницу и удалить DRAFT. Пройти back/forward и переходы между исходными разделами; повторить основной путь на ноутбуке и телефоне. | Create/Read/Update/Delete выполняются через UI и соответствуют состоянию SQLite; после reload отображаются сохранённые значения, после удаления строка отсутствует. Нет необходимости вручную вводить URL; modal не считается самостоятельным экраном. Исходные Streams/Events/Benchmark остаются доступны по роли; R1 Benchmark не является пустой заглушкой. Evidence: последовательные screenshots каждого действия с безопасными данными, API operation IDs, SQL assertions после действий. Покрывает REQ-APP-002/016. |
+| T-APP-002 | Авторизованный пользователь с jobs:read/jobs:write и разрешённым app; рабочий интерфейс с Jobs, Workspace, Users и тремя исходными разделами. | Через кнопки и ссылки открыть список, создать draft, прочитать persisted detail, изменить business fields/title, сохранить, обновить страницу и удалить DRAFT. Пройти back/forward и переходы между исходными разделами; повторить основной путь на desktop и узком mobile viewport, явно указав реальные устройства и применение эмуляции. | Create/Read/Update/Delete выполняются через UI и соответствуют состоянию SQLite; после reload отображаются сохранённые значения, после удаления строка отсутствует. Нет необходимости вручную вводить URL; modal не считается самостоятельным экраном. Исходные Streams/Events/Benchmark остаются доступны по роли; R1 Benchmark не является пустой заглушкой. Evidence: последовательные screenshots каждого действия с безопасными данными, API operation IDs, SQL assertions после действий. Покрывает REQ-APP-002/016. |
 | T-APP-003 | Один DRAFT и отдельный опубликованный PUBLISHED draft с outbox/business job; сохранены исходные counts/hashes signed events, occurrences, inbox и evidence. | Удалить DRAFT с текущей revision; выполнить прямой GET и повтор DELETE с исходным ключом. Попытаться изменить и удалить PUBLISHED через UI и прямой API; повторить запрос с новым ключом. | Физически удалены только DRAFT и его draft reservation; остаются sanitized receipt/audit, повтор не создаёт второе удаление или audit. GET удалённой строки не возвращает содержимое. PUBLISHED PATCH/DELETE возвращают 409 DRAFT_ALREADY_PUBLISHED; publishedEventId, business/outbox и вся immutable history неизменны. Нет cascade к protocol/research данным. Evidence: строки до/после, безопасные responses и отрицательные assertions. Покрывает REQ-APP-003/009. |
 | T-APP-004 | Два клиента видят один DRAFT revision r; подготовлены отдельные fixtures для гонок update/update, update/delete, update/publish и delete/publish. | Синхронно отправить конкурирующие команды с разными idempotency keys и одинаковой expectedRevision; затем перечитать draft/receipt. Отдельно проверить отсутствующую, неверную и исчерпанную revision. | Ровно один допустимый переход побеждает; второй не перезаписывает результат. Stale revision даёт 409 REVISION_CONFLICT, победивший publish запрещает последующие edit/delete, победивший delete оставляет publish без ресурса. Update перед publish требует нового осознанного publish с актуальной revision. Нет частичного выделения sequence/business/outbox при проигрыше; revision не переполняется, исчерпание даёт REVISION_EXHAUSTED. Evidence: барьер конкурентного запуска, responses, итоговые revision/row counts и UI сохранённого несохранённого ввода. Покрывает REQ-APP-004. |
 | T-APP-005 | Один управляемый JobCatalog SQLite со всеми его UI lanes; исходные demo, seed и benchmark пути используют общий helper; внешние producer fixtures имеют отдельные namespaces. | Конкурентно создать одинаковый app/jobId через UI и reference producer path; изменить jobId на занятый; опубликовать draft; попробовать повторно использовать его jobId; удалить другой DRAFT и использовать освобождённый ID. Выполнить «Создать новый черновик на основе» для PUBLISHED. | В границе локального каталога одна reservation охватывает drafts и business jobs, победитель один, конфликт даёт JOB_ID_EXISTS без второго business event. Publish атомарно переводит reservation в business-owned; опубликованный ID не освобождается. Удалённый DRAFT освобождает только собственный ID. Clone имеет новый draftId/jobId, DRAFT revision 1 и отсутствующий publishedEventId. Evidence показывает общую helper-транзакцию и явные внешние namespaces; глобальная уникальность между независимыми БД не заявляется. Покрывает REQ-APP-005/009. |
@@ -3478,18 +3558,18 @@ Severity: S0 — потеря durable data, unauthorized effect, двойное 
 | T-APP-010 | Действующий draft и управляемые задержки signer, admission, chain inclusion/finality и reader ingestion; полный consumer. | Опубликовать через UI; последовательно снять задержки, переходить в Explorer и отслеживать локальную команду, outbox, admission receipt, occurrences и consumer result. | Ответ 202 локального publish означает только committed command/outbox. UI отдельно показывает local commit, PENDING_SIGNATURE/READY_TO_SEND, durable admission, dispatch, inclusion и finality; отсутствие события у reader объясняется ожиданием обнаружения. Ни кнопка publish, ни cloud note не создают verified/finalized badge. Завершённый end-to-end прогон содержит фактический eventId и связь с consumer effect; при незавершённой сети отражается действительное состояние. Evidence: screenshots каждого этапа, status timeline и корреляция operation/event/delivery IDs. Покрывает REQ-APP-011/018. |
 | T-APP-011 | Исправны local PostgreSQL, producer SQLite, BFF/auth и исходные protocol services; cloud dependency реально недоступна на тестовом стенде. | Заблокировать соединение BFF с cloud и подтвердить отказ remote read/write; через существующую и новую local session выполнить local create/read/update/delete и publish при разрешённых локальных условиях. | Local CRUD и outbox commit продолжают работать; новая локальная аутентификация не зависит от cloud. UI показывает cloud outage отдельно; local command не ожидает remote transaction и не выдаёт cloud failure за локальный rollback. Publisher/reader/consumer сохраняют прежние safety gates. Evidence: измеренная недоступность cloud, реальные local operation IDs, персистентные изменения и временная шкала без распределённой ACID. Покрывает REQ-APP-012. |
 | T-APP-012 | Формы и прямой API; fixtures границ title/jobId/executorId/requestedUnits/serviceClass/body size, draft/outbox quotas, revision; snapshots для DRAFT и PUBLISHED. | Подать unknown/immutable fields, invalid decimal/bytes/manifest lane, переполнение границ и большой body; вызвать 409/429/503. Создать snapshot на границе и сверх 10000 rows/16 MiB, включая PUBLISHED, проверить expiry и principal/filter binding, попытаться открыть более четырёх активных snapshots. | Server validation действует независимо от формы; constraints и configured quotas не обходятся, ошибки безопасны и не содержат SQL/secret. Несохранённые поля остаются в памяти формы, не изображаются persisted. Превышение snapshot bound даёт 413 SNAPSHOT_TOO_LARGE без тихого усечения; TTL 300 s, лимиты и scope применяются к любому state. UI предлагает уточнить фильтр/повторить допустимую команду, а не бесконтрольно создавать новые keys. Evidence: boundary matrix, bounded resource observations, responses и screenshots. Покрывает REQ-APP-013. |
-| T-CLOUD-001 | Course deployment с CLOUD_ENABLED=true, реальным hosted PostgreSQL проектом, отдельными local PostgreSQL/SQLite и исходными RPC/S3; известна фактическая топология. | Через BFF сохранить cloud record и повторно прочитать его после restart BFF и очистки browser cache; сверить remote migration revision и место фактического хранения с deployment record. | Данные находятся в удалённой прикладной PostgreSQL вне локального узла, а не в mock/localStorage/локальном Docker/RPC/S3. Evidence содержит redacted provider project metadata, дату, topology, migration checksums, resource/revision IDs и фактический remote read. Если облако не развёрнуто или прогон отсутствует, результат NOT_RUN/BLOCKED, без вымышленных latency/success. Покрывает REQ-CLOUD-001/018. |
-| T-CLOUD-002 | Чистая и предыдущая поддерживаемая версия bb_cloud, отдельные migration/runtime/provisioning roles и local DB, фиксированные migration checksums. | Выполнить cloud migrations отдельно от local; проверить workspaces/workspace_apps/memberships/profiles/saved_views/event_notes/receipts/audit, constraints, indexes, RLS/grants и совместимость версии. Повторить миграцию, проверить checksum mismatch и восстановленную схему в изолированном проекте. | Схема и ledger соответствуют §24.5; корректны composite workspace/app и membership/profile связи, normalized context, revision и sanitized result metadata. Нет FK в local control/reader, нет credentials в cloud rows; повтор не дублирует данные. Несовместимость/изменённый checksum не обходятся молча. Migration owner не применяется для runtime RLS проверки. Evidence: schema/grants diff, checksum ledger, безопасные data assertions и отдельный restore review. Покрывает REQ-CLOUD-002/015. |
-| T-CLOUD-003 | Закреплённый driver, реальный cloud endpoint и проверенный CA/hostname; runtime/provisioning/migration credentials разделены; negative TLS fixtures и безопасные canary secrets. | Выполнить нормальное TLS-подключение, затем запросы с неверными CA/hostname и запрещённым plaintext/downgrade вариантом. Под runtime role проверить owner/superuser/BYPASSRLS/DDL/SET ROLE/TRUNCATE запреты; проверить разделение provisioning и migration доступа. Просканировать browser bundle/DOM/network responses, логи и учебные артефакты на server secrets. | Только проверенное TLS соединение допускается; нет rejectUnauthorized:false или silent plaintext fallback. Обычная роль не может повысить привилегии либо изменить membership/workspace/immutable ownership columns; migration DSN отсутствует в runtime pools. Cloud DSN/passwords и server canaries не оказываются в DOM/bundle/responses/logs/screenshots/ZIP. Evidence: TLS failure reasons без DSN, role capability checks, redaction scan; реальные секреты в отчёт не включаются. Покрывает REQ-CLOUD-003/013. |
+| T-CLOUD-001 | Course deployment с CLOUD_ENABLED=true и настоящей общей PostgreSQL на серверной машине A либо у hosted provider; `bb_cloud` логически отделена от local protocol PostgreSQL/SQLite и исходных RPC/S3; физически другая машина B обращается к BFF. | Через BFF сохранить cloud record и повторно прочитать его с B после restart BFF и очистки browser cache; сверить migration revision и место фактического хранения с deployment record. | Данные находятся в серверной прикладной PostgreSQL, а не в mock/localStorage/RPC/S3; совместное размещение сервера и БД на A, включая контейнер PostgreSQL, допустимо. Evidence содержит redacted server deployment metadata либо provider project metadata, дату, роли A/B, migration checksums, resource/revision IDs и фактическое чтение через BFF. Источник подтверждения топологии указан отдельно от текущего прогона. Если БД не развёрнута или прогон отсутствует, соответствующая проверка имеет NOT_RUN/BLOCKED, без вымышленных latency/success. Покрывает REQ-CLOUD-001/018. |
+| T-CLOUD-002 | Чистая и предыдущая поддерживаемая версия bb_cloud, отдельные migration/runtime/provisioning roles и local DB, фиксированные migration checksums. | Выполнить cloud migrations отдельно от local; проверить workspaces/workspace_apps/memberships/profiles/saved_views/event_notes/receipts/audit, constraints, indexes, RLS/grants и совместимость версии. Повторить миграцию, проверить checksum mismatch и восстановленную схему в изолированной БД/инстансе либо отдельном provider project. | Схема и ledger соответствуют §24.5; корректны composite workspace/app и membership/profile связи, normalized context, revision и sanitized result metadata. Нет FK в local control/reader, нет credentials в cloud rows; повтор не дублирует данные. Несовместимость/изменённый checksum не обходятся молча. Migration owner не применяется для runtime RLS проверки. Evidence: schema/grants diff, checksum ledger, безопасные data assertions и отдельный restore review. Покрывает REQ-CLOUD-002/015. |
+| T-CLOUD-003 | Закреплённый driver, настоящий PostgreSQL endpoint на A либо у provider и проверенный CA/hostname; runtime/provisioning/migration credentials разделены; negative TLS fixtures и безопасные canary secrets. | Выполнить нормальное TLS-подключение, затем запросы с неверными CA/hostname и запрещённым plaintext/downgrade вариантом. Под runtime role проверить owner/superuser/BYPASSRLS/DDL/SET ROLE/TRUNCATE запреты; проверить разделение provisioning и migration доступа. Просканировать browser bundle/DOM/network responses, логи и учебные артефакты на server secrets. | Только проверенное TLS соединение допускается; нет rejectUnauthorized:false или silent plaintext fallback. Обычная роль не может повысить привилегии либо изменить membership/workspace/immutable ownership columns; migration DSN отсутствует в runtime pools. Cloud DSN/passwords и server canaries не оказываются в DOM/bundle/responses/logs/screenshots/ZIP. Evidence: TLS failure reasons без DSN, role capability checks, redaction scan; реальные секреты в отчёт не включаются. Покрывает REQ-CLOUD-003/013. |
 | T-CLOUD-004 | Две installations, несколько workspaces/apps, active/disabled memberships, private/shared views, notes и scoped owner; реальные runtime SQL role и BFF sessions с разными grants. | Через BFF и parameterized SQL с установленным серверным context выполнить разрешённые и чужие SELECT/INSERT/UPDATE/DELETE, direct ID lookup, смену owner/workspace/app/visibility, scope подмену в filters и request body. Проверить owner moderation shared и чтение чужого PRIVATE; повторить без/с некорректным context. | RLS и BFF пересекают installation, active membership, allowedAppIds и workspace_apps; own profile/private view доступны только владельцу. Scoped owner модерирует разрешённое shared с audit/reason, но не читает чужое PRIVATE. WITH CHECK и column privileges блокируют перенос/подмену ownership/context; client headers/body не создают authority. Нет recursive policy failure, чужих counts или утечки по ID; missing context даёт deny. Typed saved filters не расширяют app/payload scope. Evidence: полная role/scope matrix и negative assertions под runtime, не migration owner. Покрывает REQ-CLOUD-004/011. |
 | T-CLOUD-005 | Pool принудительно ограничен одним соединением; actors A/B из разных scopes, разрешённый moderation context только у A; предусмотрены commit, rollback, query failure/timeout и отмена запроса. | Попеременно обслужить A и B на том же connection, после каждого завершения начать новый запрос; выполнить отдельный запрос без actor context, затем изменить local grants A и повторить его запрос. | SET LOCAL context действует только внутри текущей transaction: actor/installation/apps/role/moderation не переходят к следующему пользователю после commit/rollback/ошибки. B получает только свой scope, запрос без context — deny; новый запрос использует актуальные local grants. Pool освобождён безопасно, connection с незавершённым состоянием не используется как чистый. Evidence: sanitized transaction/connection trace и negative row assertions, без токенов. Покрывает REQ-CLOUD-005. |
 | T-CLOUD-006 | Cloud mutation для profile/view/note с UUID key, текущими permissions и remote receipts; harness параллельных запросов и разрыва соединения на COMMIT. | Отправить одновременно одинаковые key/body, затем тот же key с изменённым body/path/revision/reason. Разорвать response после commit и соединение при неопределённом commit; повторить тот же запрос в новой transaction. Удалить ресурс и повторить прежнюю команду; отозвать membership/app permission до replay. | Business DML и receipt фиксируются вместе, эффект один; unique-key loser rollback и receipt lookup не превращаются в необработанный 500. Mismatch даёт 409, unknown outcome — 503 OUTCOME_UNKNOWN с безопасным same-key recovery. operationId/status/result metadata стабильны; receipt не содержит note body/profile values/filters. После DELETE ресурс не воскресает, возвращается resourceDeleted; текущие permissions проверяются до outcome выдачи. Evidence: concurrent trace, transaction failpoints, row counts и sanitized receipts. Покрывает REQ-CLOUD-006. |
 | T-CLOUD-007 | Два устройства/клиента прочитали одинаковую revision profile/view/note; разрешены их выбранные действия; UI содержит несохранённый текст. | Одновременно выполнить PATCH/PATCH и PATCH/DELETE с одинаковой expectedRevision и разными keys; после конфликта перечитать данные и осознанно повторить с новой revision. Перелистывать live list при параллельных изменениях. | Один переход принят, второй получает 409 REVISION_CONFLICT без last-write-wins и скрытого resurrection. Текущая revision раскрывается только в разрешённом scope; UI сохраняет локальный несохранённый ввод и предлагает сравнить/обновить. Cloud list обозначен consistency=LIVE, refresh начинает новую выдачу, ID дедуплицируются; изменяющийся список не используется как immutable research snapshot. Evidence: responses/revisions, screenshots конфликта и итоговые rows. Покрывает REQ-CLOUD-007. |
-| T-CLOUD-008 | Два реальных устройства — ноутбук и телефон — открывают один HTTPS origin; реальная remote DB; тот же account для profile и разрешённые accounts для shared view/note; cache очищен. | На A изменить profile, создать/изменить shared view/note, получить commit metadata; на B выполнить refresh и отдельный прогон active polling. Повторить после restart BFF/очистки cache. Из внешней сети проверить web origin и закрытые локальные DB/producer/signer/admin ports. | B читает те же persisted IDs/values/revisions из remote DB; private profile не раскрывается другому account. При исправной сети измеренный visibility target ≤10 s; manual refresh делает no-store remote read, а polling соблюдает interval. Доступен HTTPS UI, private local services не опубликованы; browser не соединяется с SQL напрямую. Evidence: timestamped наблюдения обоих устройств, реальные revisions, network topology и latency, отдельно отмеченные невыполненные шаги. Покрывает REQ-CLOUD-008/016/018. |
+| T-CLOUD-008 | Две физически разные машины A и B открывают один HTTPS origin; сервер и настоящая общая PostgreSQL могут находиться на A, B является клиентом; тот же account для profile и разрешённые accounts для shared view/note; cache очищен. | Через UI на A изменить profile, создать/изменить shared view/note, получить commit metadata; на B выполнить refresh и отдельный прогон active polling. Повторить после restart BFF/очистки cache. С B в согласованной сети проверить web origin и недоступность приватных DB/producer/signer/admin ports. | B читает те же persisted IDs/values/revisions из серверной DB; private profile не раскрывается другому account. При исправной сети измеренный visibility target ≤10 s; manual refresh делает no-store чтение через BFF, а polling соблюдает interval. Доступен HTTPS UI, private local services не опубликованы; browser не соединяется с SQL напрямую. Evidence: timestamped наблюдения A/B, реальные revisions, network topology и измеренная latency, отдельно отмеченные невыполненные шаги и предоставленное владельцем подтверждение прежнего запуска. Две вкладки одного компьютера не выдаются за две физические машины; третий хост и телефон не требуются. Покрывает REQ-CLOUD-008/016/018. |
 | T-CLOUD-009 | Полный стенд с имеющимися cloud rows, активными local drafts, publisher attempts/reconciliation и consumer; наблюдаются health/latency/pool метрики. | Реально нарушить cloud connectivity на тестовом стенде, вызвать чтение/запись и timeout, продолжить local operations, затем восстановить connectivity и выполнить same-key recovery/refresh. Проверить bounded retries с jitter и общий HTTP deadline. | UI показывает UNAVAILABLE/DEGRADED и stale timestamp, не success; unsaved данные остаются в памяти. Local CRUD, publisher reconciliation, reader и consumer не остановлены из-за cloud; local SQL locks не удерживаются на remote ожидании. Connect/statement пределы 5 s, HTTP budget 10 s и не более трёх attempts соблюдаются с учётом оставшегося бюджета; нет бесконечного retry/pool роста. После восстановления исход команды выясняется безопасно, метрики/lastSuccessAt обновляются. Evidence: реальный outage timeline, latency/error/pool данные и неизменность protocol invariants. Покрывает REQ-CLOUD-009/017. |
 | T-CLOUD-010 | Notes/views для известных reader events, событие временно отсутствует в reader projection, invalid/unknown filter schema, XSS/HTML fixtures и непривилегированный пользователь без payload:read. | Создать и прочитать допустимую note, попытаться добавить HTML/исполняемый input и неизвестные filter fields/versions, применить saved view, удалить note/view; сделать reader временно недоступным. Попробовать передать VALID/FINALIZED/cursor/signed fields в cloud mutation. | Notes отображаются как plain text, HTML/unknown mutation fields отвергаются; нет исполнения script/fetch/tool calls. Unknown filter version read-only с ошибкой совместимости, scope повторно проверяется при применении. Новая note требует доступного event metadata; существующая при недоступном reader помечена без verified badge. Cloud metadata не меняет payload, canonicality/validity/finality/cursor и не выдаёт payload permission. DELETE удаляет только mutable row, immutable source/history сохраняются. Evidence: DOM/XSS assertions, API errors и protocol DB invariants до/после. Покрывает REQ-CLOUD-010/011/012. |
 | T-CLOUD-011 | Local owner и пользователь без cloud membership; отдельный CloudProvisioningService с scoped non-owner/NOBYPASSRLS credential; cloud outage и lost-response harness. | Создать local account через UI при недоступном cloud; выполнить owner provisioning, потерять response на remote commit и безопасно повторить с тем же key. Восстановить cloud; затем disable local account, задержав remote cleanup, и попытаться использовать прежнюю session. | Local account сохраняется и может пройти разрешённый local login независимо от failed/pending cloud provisioning. Успешный повтор создаёт одну membership/profile pair и receipt, не второй profile; UI показывает фактический provisioning status. Обычный CRUD pool и не-owner не выполняют provisioning/SET ROLE. Disable немедленно блокирует BFF/session несмотря на задержку remote DISABLED; авторство прежних records сохраняется. Evidence: отдельные local/remote commits, safe retries, отсутствие distributed rollback и privilege escalation. Покрывает REQ-CLOUD-014. |
-| T-CLOUD-012 | Реальная remote DB с views/notes/memberships/revisions/receipts, актуальный backup и отдельный restore project/workspace; fixtures quota границ, включая разные actors одного workspace; установленный план и provider limits зафиксированы. | Сделать backup/export без credentials, восстановить отдельно и проверить строки/индексы/RLS/identity isolation. Измерить фактические RPO/RTO; проверить reconnect при rotation server credentials. Конкурентно создавать/удалять на границах 100 views/user/workspace и 10000 notes/workspace; проверить configured rate/body/pool/polling limits, просканировать restored/export артефакты на secrets. | Restore сохраняет revision, membership, receipts и данные, не подменяет local identities; реальный DR target RPO≤24 h/RTO≤4 h подтверждён измерениями либо фиксируется FAIL/BLOCKED. Rotation не меняет event signer/domain. Общий lock protocol не даёт превысить quota, включая конкуренцию разных authors notes; лишний create даёт CLOUD_QUOTA_EXCEEDED, configured rate — 429, bounded limits соблюдены. Ни credentials, ни note body/profile/filter copies не появляются в receipts/audit; экспорт не раскрывает runtime secrets. Evidence: фактический restore report, quota concurrency assertions, измерения и secret scan, без обещаний непроверенного provider PITR. Покрывает REQ-CLOUD-013/015/017. |
+| T-CLOUD-012 | Настоящая общая PostgreSQL с views/notes/memberships/revisions/receipts, актуальный backup и изолированное restore-окружение: отдельная БД/инстанс на A либо отдельный provider project; fixtures quota границ, включая разные actors одного workspace; параметры ресурсов/соединений и применимые provider limits зафиксированы. | Сделать backup/export без credentials, восстановить отдельно и проверить строки/индексы/RLS/identity isolation. Измерить фактические RPO/RTO; проверить reconnect при rotation server credentials. Конкурентно создавать/удалять на границах 100 views/user/workspace и 10000 notes/workspace; проверить configured rate/body/pool/polling limits, просканировать restored/export артефакты на secrets. | Restore сохраняет revision, membership, receipts и данные, не подменяет local identities; реальный DR target RPO≤24 h/RTO≤4 h подтверждён измерениями либо фиксируется FAIL/BLOCKED. Rotation не меняет event signer/domain. Общий lock protocol не даёт превысить quota, включая конкуренцию разных authors notes; лишний create даёт CLOUD_QUOTA_EXCEEDED, configured rate — 429, bounded limits соблюдены. Ни credentials, ни note body/profile/filter copies не появляются в receipts/audit; экспорт не раскрывает runtime secrets. Evidence: фактический restore report, quota concurrency assertions, измерения и secret scan, без обещаний непроверенного provider PITR. Покрывает REQ-CLOUD-013/015/017. |
 
 
 ## 12.8. Учебные проверки
@@ -3785,7 +3865,7 @@ Fallback runtime хранит отдельный nonce ledger в producer SQLite
 | local-full | Закрепленная совместимая EL+CL связка | Полный blob roundtrip и reorg/crash tests | Один execution dev node сам по себе не доказывает blob retrieval |
 | testnet | Explicit selected network и tested retriever | Проверка integration и actual receipts | Funds cap, rate limits, network variability в отчете |
 | prod-like | Тот же release с auth/TLS/backup/secrets | Репетиция эксплуатации R1 | Не означает обещание промышленного SLA |
-| course-demo | Квалифицированный devnet/testnet с явной маркировкой | Local PG/SQLite + реальная remote Supabase PostgreSQL, HTTPS UI на двух устройствах | Все обязательные R1 функции; доказательства и exact release; recording не заменяет live demo |
+| course-demo | Квалифицированный devnet/testnet с явной маркировкой | PG/SQLite + общая PostgreSQL, HTTPS UI на двух устройствах; server+DB на A и клиент B допустимы, hosted provider опционален | Все обязательные R1 функции; доказательства и exact release; recording не заменяет live demo |
 
 ## 14.5. Docker, запуск и остановка
 
@@ -3891,7 +3971,7 @@ Cloud SQL qualification подтверждает runtime grants/RLS, TLS certifi
 *Модульный источник: [docs/15_RUNBOOKS.md](docs/15_RUNBOOKS.md).*
 
 
-**Версия:** 1.1.0. Эти процедуры являются обязательным заданием на CLI и эксплуатационные тесты будущей реализации. Команды `pnpm ops -- ...` отсутствуют в архиве ТЗ и должны быть реализованы разработчиком. Значения в `<...>` — placeholders, не готовые credentials или реальные идентификаторы.
+**Версия:** 1.1.0. Эти процедуры задают обязательные CLI и эксплуатационные проверки. В текущей основной ветке реализован `pnpm ops -- ...`; точные параметры, права, operation receipts и exit codes приведены в [руководстве CLI](docs/operations/OPERATOR_CLI.md), [Reader recovery](docs/operations/READER_RECOVERY.md), [nonce replacement](docs/operations/NONCE_REPLACEMENT.md) и [полном backup](docs/operations/FULL_BACKUP.md). Значения в `<...>` — placeholders, не готовые credentials или реальные идентификаторы. Наличие команды не подменяет сетевое, эксплуатационное либо независимое release evidence.
 
 P0 процедуры применяются к фиксированному finalized block range и не зависят от signed Checkpoint. Все проверки «до checkpoint» и команды `checkpoints verify` в этом документе относятся к P1 и обязательны для полного R1; в MVP они заменяются отчетом проверенного диапазона без заявления producer completeness. Самостоятельная перестройка reader index остается P0.
 
@@ -3956,6 +4036,8 @@ pnpm ops -- attempts reconcile --id '<attemptId>' --apply --expected-revision '<
 9. Resume account только после устранения блокирующей неопределенности. R1 допускает максимум один unresolved broadcast attempt на publisher EOA и останавливает новые assignments за неразрешенным nonce; после canonical mined receipt любого status разрешен следующий nonce без ожидания FINALIZED, если доступного бюджета хватает с учетом сохраненных upper reservations. Это не разрешает повторно планировать события nonfinal REVERTED. Зафиксировать фактические timings, RPC evidence и остаточные UNKNOWN; unresolved case не закрывать как success.
 
 ## RB-02. Блокирующий account nonce / недостаточная fee
+
+Реализованные команды, DTO, права и результаты: [операторская инструкция RB-02](docs/operations/NONCE_REPLACEMENT.md).
 
 **Триггер:** текущий unresolved nonce долго pending, fee ниже рынка либо недостаточно средств на зарезервированное обязательство. Несколько одновременно unresolved nonces возможны как последствие reorg ранее INCLUDED транзакций или внешнего нарушения ownership; обычный R1 scheduler не создает конвейер нескольких pending broadcast attempts.
 
@@ -4027,9 +4109,11 @@ pnpm ops -- config transition --plan '<validatedPlanId>' --dry-run --reason '<in
 
 ```bash
 pnpm ops -- chain reorg-inspect --from-block '<blockNumber>' --json
-pnpm ops -- reader rescan --from-block '<commonAncestor>' --to-block '<head>' --dry-run --reason '<incidentId>'
+pnpm ops -- reader rescan --from-block '<finalized-range-start>' --to-block '<last-finalized>' --dry-run --reason '<incidentId>'
 pnpm ops -- chain finality-evidence --incident '<incidentId>' --export
 ```
+
+Нефинальный reorg обрабатывает штатный scanner с сохранением orphan evidence. Операторский rescan повторно проверяет уже сохранённый finalized диапазон (не более 10000 blocks); существующий HALT либо противоречие finalized history запрещают его применение.
 
 ### Проверка
 
@@ -4083,6 +4167,7 @@ pnpm ops -- archive verify-range --from-block '<start>' --to-block '<end>' --jso
 ```bash
 pnpm ops -- lanes inspect --lane '<laneId>' --json
 pnpm ops -- reader recover-gap --lane '<laneId>' --dry-run --reason '<incidentId>'
+pnpm ops -- reader recover-gap --lane '<laneId>' --from-block '<first из preview>' --to-block '<last из preview>' --apply --expected-revision '<scanRevision>' --reason '<incidentId>'
 pnpm ops -- checkpoints verify --lane '<laneId>' --checkpoint '<checkpointId>' --json
 ```
 
@@ -4161,9 +4246,10 @@ pnpm ops -- recovery preflight --profile '<profile>' --json
 7. Проверить producer outbox и consumer inbox/business/cursors. Внешние эффекты, выполненные после backup cutoff, нельзя безопасно «забыть»: сверить downstream idempotency ledger либо остановить их автоматическое повторение и зафиксировать предел восстановления.
 
 ```bash
-pnpm ops -- backup verify --bundle '<bundleId>' --json
-pnpm ops -- backup restore --bundle '<bundleId>' --target '<isolatedTarget>' --dry-run --reason '<incidentId>'
-pnpm ops -- recovery verify --target '<isolatedTarget>' --checkpoint-set '<setId>' --json
+pnpm ops -- backup verify --bundle '<full bundle path>' --sha256 '<manifest SHA256>' --key-file '<recovery key>' --json
+pnpm ops -- backup restore --bundle '<full bundle path>' --sha256 '<manifest SHA256>' --key-file '<recovery key>' --target '<new isolated directory>' --dry-run --reason '<incidentId>'
+pnpm ops -- backup restore --bundle '<full bundle path>' --sha256 '<manifest SHA256>' --key-file '<recovery key>' --target '<same directory>' --apply --expected-revision '<manifest SHA256>' --reason '<incidentId>'
+pnpm ops -- recovery verify --target '<same directory>' --checkpoint-set '<checkpoint set JSON file>' --json
 ```
 
 ### Проверка и завершение
@@ -4218,10 +4304,12 @@ pnpm ops -- identity verify-transition --plan '<planId>' --json
 7. Сравнить новый и старый verified index на общем finalized range, объяснить каждое отличие. Атомарно переключить reader service reference после согласованного barrier; обновить subscription binding без сброса локального inbox.
 
 ```bash
-pnpm ops -- reader rebuild-plan --target '<newReaderNamespace>' --to-finalized '<blockHash>' --dry-run
-pnpm ops -- reader rebuild --plan '<planId>' --apply --expected-revision '<revision>' --reason '<incidentId>'
-pnpm ops -- reader compare --left '<oldNamespace>' --right '<newNamespace>' --json
+pnpm ops -- reader rebuild-plan --target '<new exact directory>' --to-finalized '<blockHash>' --archive '<raw archive directory>' --checkpoint-set '<checkpoint set JSON file>' --dry-run
+pnpm ops -- reader rebuild --plan '<planId>' --apply --expected-revision '<same planId>' --reason '<incidentId>'
+pnpm ops -- reader compare --left current --right '<new exact directory>' --output '<complete diff.jsonl>' --json
 ```
+
+Rebuild выполняется в отдельном reader-only PostgreSQL cluster и сохраняет STOPPED/DENY_ALL target с immutable receipt. `--archive` и `--checkpoint-set` необязательны, но отсутствие signed bounds не даёт producer completeness. Compare экспортирует исходный Reader на том же точном finalized range и сохраняет полный streaming diff. [Подробные preconditions, provenance, повтор после неизвестного исхода и подготовка рабочей копии к переключению](docs/operations/READER_RECOVERY.md).
 
 ### Проверка
 
@@ -4272,20 +4360,20 @@ Preview возвращает `commandDigest`, actor/app scope, `expectedRevision
 **Сигналы:** cloud error/latency alert,503 CLOUD_UNAVAILABLE/OUTCOME_UNKNOWN, provisioning pending, stale UI. **Владелец:** OPS/BE. Зафиксировать время/requestId/operationId; DSN/password не прикладывать.
 
 1. Отдельно проверить local auth/producer/publisher/reconciler/reader и cloud dependency. Не останавливать chain reconciliation только из-за отсутствия profile/view.
-2. Проверить DNS/connect/TLS CA/hostname, expiry credentials, provider incident и connection usage; не отключать verification TLS. Проверить migration revision и runtime grants без использования owner role как подтверждения исправности application permissions.
+2. Проверить DNS/connect/TLS CA/hostname, expiry credentials, состояние PostgreSQL на серверной машине A либо provider incident при managed размещении, connection usage; не отключать verification TLS. Проверить migration revision и runtime grants без использования owner role как подтверждения исправности application permissions.
 3. После timeout commit найти receipt по тому же actor/key, затем перечитать row/revision. Не создавать новую mutation с новым key до разрешения результата. Для profile provisioning local account может существовать; повторить только неуспевшую cloud-команду.
 4. При credential rotation обновить server secret, безопасно пересоздать pool, проверить один scoped read/write и actor isolation. Во время восстановления не переводить schema в public и не выдавать BYPASSRLS.
 5. UI refresh возвращает actual remote данные; сохранённый user draft в памяти предлагается применить с текущей revision. Concurrent409 разрешается пользователем, не automatic last-write-wins.
 
-**Успех:** два устройства видят один committed resource/revision; no duplicate command; нет потерь local protocol progress; health перестал stale после реального read. Evidence — sanitized timings, error/receipt IDs, T-CLOUD-006/008/009/012. При неисправном cloud курс готовности BLOCKED по этому пункту, записанное видео не превращает его в PASS.
+**Успех:** две физически разные машины A и B видят один committed resource/revision; сервер и PostgreSQL могут находиться на A, B обращается через BFF. No duplicate command; нет потерь local protocol progress; health перестал stale после реального read. Evidence — sanitized timings, error/receipt IDs, T-CLOUD-006/008/009/012. Прежний запуск, подтверждённый владельцем, обозначается `USER_CONFIRMED` отдельно от новых измерений восстановления. При неисправном cloud курс готовности BLOCKED по этому пункту, записанное видео не превращает его в PASS.
 
 ## RB-14. Подготовка и восстановление стенда защиты
 
 **Владелец:** автор работы/QA. Выполнять по подтверждённому личному расписанию и главе23; учебные dates не выводятся из estimates разработки.
 
-1. Закрепить code/config/schema/contract hashes, рабочую сеть и course-demo origin; проверить ноутбук и второе устройство, HTTPS, local DB volumes и реальный cloud endpoint.
+1. Закрепить code/config/schema/contract hashes, рабочую сеть и course-demo origin; зафиксировать роли двух физических машин: A — сервер и настоящая PostgreSQL, B — клиент HTTPS UI. Проверить HTTPS, local DB volumes и отдельную schema/roles/TLS общей `bb_cloud`. Hosted provider является допустимым вариантом, но третий узел и конкретный тип клиентского устройства не требуются. Источник `USER_CONFIRMED` для прежней топологии сохранять отдельно от текущих наблюдений.
 2. Использовать отдельные синтетические jobs/accounts без секретных payload. Bootstrap owner выполняется штатной локальной процедурой; cloud provisioning через разрешённую команду. Проверить фактический баланс и установленный funds cap до chain actions.
-3. Сделать local SQLite/PG и cloud backups штатными средствами, проверить isolated restore. Не копировать живую SQLite без WAL/backup API. Не сбрасывать nonce/lanes или immutable tables ради красивого начала презентации.
+3. Сделать local SQLite/PG и cloud backups штатными средствами, проверить isolated restore с отдельными границами данных и доступа; изолированная БД/инстанс на A допустимы, третья физическая машина для этого шага не обязательна. Не копировать живую SQLite без WAL/backup API. Не сбрасывать nonce/lanes или immutable tables ради красивого начала презентации.
 4. Выполнить учебные CRUD/registration/cloud2device journeys, основной finalized event workflow и один recovery сценарий. Для chain с переменной finality подготовить уже финализированный набор и отдельно показать новые живые состояния с правильной маркировкой.
 5. Сохранить реальные screenshots и опциональное короткое видео, презентацию и evidence manifest. Никакие кадры не дорисовывать как будто это реализация.
 6. При сбое во время защиты назвать фактический отказ, показать диагностику/backup recording как дополнительный материал, выполнить соответствующий runbook при разрешённом времени. Не объявлять live PASS по видео. После restore пересверить chain/account state перед возобновлением отправки.
@@ -4650,6 +4738,8 @@ M1–M2: ER/UML class/sequence, макеты и visual rationale, skeleton бу�
 
 Исходные BB-001–070 сохранены. ДополнительныеP1 задачи обязательны адаптированной поставке; BB-088 фиксирует внешний учебный факт после готовности release и не является зависимостью технической сборки. Требования и оценки из PDF не заменяют полный инженерный scope.
 
+Для BB-077–082 применяется подтверждённая владельцем топология §24.1–24.2: сервер и настоящая PostgreSQL на машине A, физически другой клиент B. Hosted provider и третий узел необязательны. Логическое разделение stores, TLS/RLS/CAS, visibility и изолированный restore сохраняются. Источник прежнего двухмашинного запуска — `USER_CONFIRMED`; это не подмена новых измерений или фактических outcomes отдельных тестов.
+
 | Ticket | Pri / owner | Работа и конкретный результат | Зависимости | Acceptance/evidence |
 |---|---|---|---|---|
 | BB-071 | P1 TL | Матрица12критериев, metadata темы/подразделения/личного календаря и полный scope v1.1 | Нет | C0, REQ-COURSE-001,002; unknown значения явно отмечены |
@@ -4658,7 +4748,7 @@ M1–M2: ER/UML class/sequence, макеты и visual rationale, skeleton бу�
 | BB-074 | P1 BE | Private CRUD API, granular jobGrants, revision/idempotency/quota, trusted BFF actor | BB-073,049 | REQ-APP-002,004,008,010,013; T-APP-002,004,008,009,012 |
 | BB-075 | P1 BE | Publish атомарно связывает draft/business/outbox/lane/receipt; crash/delete/publish races | BB-074,022 | REQ-APP-006,007,009,017,018; T-APP-006,007,008 |
 | BB-076 | P1 FE | Jobs/new/detail CRUD и публикация, самостоятельный Users onboarding, local status UI | BB-075,050,051 | REQ-APP-002,011,015,016; T-APP-002,009,010 |
-| BB-077 | P1 CH | Квалифицировать реальную remote Supabase PostgreSQL, schema/roles/TLS/migrations | BB-071,014 | REQ-CLOUD-001..005; не localhost simulation |
+| BB-077 | P1 CH | Квалифицировать настоящую общую PostgreSQL на сервере A либо у hosted provider, отдельные schema/roles, TLS и migrations | BB-071,014 | REQ-CLOUD-001..005; реальные persistence/RLS и доступ клиента B через BFF, Supabase необязателен; mock и один test host не подменяют двухмашинную топологию |
 | BB-078 | P1 BE | Cloud repositories/views/notes/profile, context/RLS, CAS, quota locks, sanitized receipts | BB-077,049 | REQ-CLOUD-002,004..007,010..012; T-CLOUD-002,004..007,010 |
 | BB-079 | P1 BE | Owner provisioning и local/cloud partial-failure recovery без distributed ACID | BB-078,074 | REQ-CLOUD-014, T-CLOUD-011; session revoke и grants |
 | BB-080 | P1 FE | Workspace/profile/shared views/notes UI, second-device refresh и conflict/outage states | BB-078,079,050 | REQ-CLOUD-008,009,016,018; T-CLOUD-007..009 |
@@ -5159,7 +5249,7 @@ Test IDs ведут к [основному каталогу](docs/12_TEST_STRATE
 | Требование / источник | Pri | Owner / задачи | План проверок | Gate / дополнительное evidence |
 |---|---|---|---|---|
 | [REQ-UI-001](docs/11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Browser navigation, refresh, back/forward |
-| [REQ-UI-002](docs/11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Скриншоты каждого режима |
+| [REQ-UI-002](docs/11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Раскрытие подключения и скриншоты источников исследования |
 | [REQ-UI-003](docs/11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Смешанные статусы одного event |
 | [REQ-UI-004](docs/11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Все роли и прямые API requests |
 | [REQ-UI-005](docs/11_UI.md) | P0 | FE; BB-050–052 | T-UI-001, T-UI-003, T-UI-004, T-UI-005, T-UI-006 | G4; Конкурентная активация и rollback policy |
@@ -5372,7 +5462,7 @@ Test IDs ведут к [основному каталогу](docs/12_TEST_STRATE
 | Область | Сохраняемый результат | Добавляемое требование | Граница, которую нельзя нарушать |
 | --- | --- | --- | --- |
 | Прикладной процесс | GPU job events, business projection, atomic outbox/inbox | Черновик задания JobDraft с полным CRUD через UI, сохранением в локальной SQLite и публикацией в основной pipeline | Изменение/удаление допускается до публикации; signed events и опубликованный snapshot не редактируются ради CRUD |
-| Облачные данные | Локальные PostgreSQL/SQLite и отдельный архив | Реальная удалённая Supabase PostgreSQL для профилей рабочего пространства, сохранённых представлений и заметок; доступ через BFF | Ethereum RPC, blockchain state, локальный Docker Postgres и S3/MinIO сами по себе не выполняют роль требуемой облачной прикладной БД |
+| Облачные данные | Локальные PostgreSQL/SQLite и отдельный архив | Реальная общая PostgreSQL для профилей рабочего пространства, сохранённых представлений и заметок; доступ через BFF с другого устройства, собственный сервер или Supabase | Ethereum RPC, blockchain state и S3/MinIO сами по себе не выполняют роль общей прикладной БД; сервер и БД могут находиться на одной машине |
 | UI | Потоки и политики, события и восстановление, полноценный Benchmark Lab | Рабочие экраны списка/карточки заданий и облачного рабочего пространства, понятная навигация, документированный account lifecycle | Минимум три самостоятельных экрана — нижняя граница; модальные окна и неработающие заглушки не засчитываются как функциональные экраны |
 | Архитектура | Разделение publisher, reader, producer, consumer и BFF | Как минимум две формальные UML-модели с объяснением, локальная и облачная структуры данных | Простая блок-схема не объявляется автоматически выполнением требования UML |
 | Исследование | Сильные baselines, frozen method, raw evidence, отрицательные результаты | Изложение предметной области, обоснование собственного вклада и объяснение результатов на защите | Не приписывать новизну базовой идее blob messaging, не переносить чужие выигрыши на BlobBus |
@@ -5422,7 +5512,7 @@ Test IDs ведут к [основному каталогу](docs/12_TEST_STRATE
 | 8 | Визуальный дизайн — 10 | с. 7–8, 20 | REQ-COURSE-010 | Design tokens, композиция, единый visual language, desktop/mobile/error states | T-COURSE-008; EV-COURSE-009, EV-COURSE-015 |
 | 9 | Экраны и навигация — 5 | с. 8, 20 | REQ-COURSE-010, REQ-COURSE-011 | Полноценные Jobs/карточка, Streams, Events, Benchmark Lab, Workspace и account flow | T-COURSE-009; EV-COURSE-016 |
 | 10 | Локальная БД — 5 | с. 8, 13, 20 | REQ-COURSE-012 | UI → BFF → demo-producer → SQLite JobDraft; create/read/update/delete и publish boundary | T-COURSE-010; EV-COURSE-017, EV-COURSE-018 |
-| 11 | Облачная БД — 5 | с. 9, 20 | REQ-COURSE-013 | BFF → remote Supabase PostgreSQL; общие профиль/представления/заметки | T-COURSE-011; EV-COURSE-019, EV-COURSE-020 |
+| 11 | Облачная БД — 5 | с. 9, 20 | REQ-COURSE-013 | BFF → общая PostgreSQL; server+DB на A и клиент B либо hosted provider | T-COURSE-011; EV-COURSE-019, EV-COURSE-020 |
 | 12 | Доклад, презентация, ответы — 20 | с. 18–21 | REQ-COURSE-002, REQ-COURSE-019, REQ-COURSE-020 | Презентация, живой стенд, репетиция, объяснение архитектуры, результатов и ограничений | T-COURSE-012; EV-COURSE-021, EV-COURSE-022, EV-COURSE-023, EV-COURSE-024 |
 
 Полный каталог EV-COURSE и правила его заполнения приведены в [F_COURSEWORK_EVIDENCE.md](appendices/F_COURSEWORK_EVIDENCE.md). Статус требования задаёт качественную готовность; таблица не вычисляет оценку преподавателя и не обещает максимальный балл.
@@ -5444,6 +5534,8 @@ SQL inspection используется как дополнительное по
 ### 22.5.3. Реальная облачная прикладная БД
 
 «Общедоступная» в контексте требования с. 9 означает доступность изменений с разных устройств. Из этого не следует требование открыть анонимный SQL endpoint или отключить аутентификацию. В проекте принимается защищённая remote PostgreSQL с BFF, TLS и ограниченными правами. Проверяющий видит результат на двух устройствах через разрешённый аккаунт/рабочее пространство. [COURSE-2026, с. 9; реализация защиты — проектное решение]
+
+Для текущей ветки курсовой принято уточнение владельца от 29.11.2026: машина A размещает сервер и БД, машина B обращается к серверу. Эта топология считается двумя машинами; отдельный третий хост БД или коммерческий provider не являются дополнительным критерием. Владелец подтвердил прежний запуск такой конфигурации. Это пользовательское подтверждение, а не новое автоматическое измерение; старые результаты одного физического test host не переименовываются. Точные технические условия — §24.1–24.2.
 
 Источник canonicality Ethereum, протокольные подписи, durable local outbox/inbox и работа consumer остаются отдельными контурами. Изменение заметки в облаке не делает event VALID, FINALIZED либо APPLIED. Outage облачной UI-функции не оправдывает подстановку mock rows и не должен останавливать уже работающий подписанный pipeline.
 
@@ -5473,7 +5565,7 @@ EWMA, EDF, DRR, арифметические эвристики и исполь�
 | T-COURSE-008 | Открыть реальные экраны на ноутбуке и телефоне, основные error/loading/empty states; пройти клавиатурой ключевые формы, проверить design tokens и читаемость. | Иерархия, палитра, типографика, spacing и responsive layout согласованы; данные и действия доступны; invalid/unavailable не скрыты красивыми макетами. | Только desktop screenshot, горизонтальный overflow всего интерфейса, перекрытые кнопки, нечитаемые состояния или декоративные фиктивные цифры. |
 | T-COURSE-009 | Войти и обойти все основные routes через меню/кнопки; открыть карточку, вернуться, обновить страницу, использовать back/forward. | Как минимум три функционально самостоятельных экрана реально работают; Jobs, Events, Streams, Benchmark Lab и Workspace доступны согласно роли; навигация не требует ручного URL. | Пустой shell считается экраном, основная связь только URL вручную, модальные окна объявлены самостоятельными pages. |
 | T-COURSE-010 | Через UI создать отдельный draft, прочитать после refresh, изменить, повторно открыть, удалить и проверить отсутствие после перезапуска; другой draft опубликовать и попытаться изменить/удалить. | Непубликованный draft проходит полноценный CRUD в локальной БД; physical deletion подтверждён; опубликованный snapshot, outbox и события защищены, отрицательные операции не изменяют историю. | Browser-only state, delete только скрывает строку без заданной semantics, CRUD выполнен SQL-командой, удаление затронуло signed history. |
-| T-COURSE-011 | Устройство A изменяет разрешённую cloud запись; B читает её в новой сессии/после refresh; затем проверить stale revision, чужой scope и недоступность remote DB. | B видит подтверждённую revision A из remote DB; stale write отклонён; чужие данные недоступны; outage честно показан без mock success; локальный основной pipeline не изменён. | Только localhost DB/две вкладки без доказательства remote deployment, cloud пишется лишь в cache, открыты credentials, outage выдаётся за save success. |
+| T-COURSE-011 | Устройство A изменяет разрешённую общую запись; B читает её в новой сессии/после refresh; затем проверить stale revision, чужой scope и недоступность общей DB. Сервер и БД могут находиться на A. | B видит подтверждённую revision A из серверной DB; stale write отклонён; чужие данные недоступны; outage честно показан без mock success; локальный основной pipeline не изменён. | Только две вкладки одного устройства без подтверждения второго; запись лишь в browser cache; открыты credentials; outage выдаётся за save success. |
 | T-COURSE-012 | Провести репетицию по презентации, запустить стенд по документации, выполнить live CRUD/cloud/event/benchmark/recovery сценарии по запросу проверяющего и ответить на вопросы. | Обучающийся объясняет область, architecture, trust, реализованные функции, результаты и ограничения; стенд runnable; слайды и evidence относятся к одному release; сроки/подача отмечены фактически. | Только видео или слайды, невозможность запустить функцию, незнание ключевых решений, ложные заявления о бонусах/оценке/сданной работе. |
 
 ## 22.7. Проходы учебной приёмки
@@ -5745,12 +5837,12 @@ SC-045 имеет статус `OPTIONAL_NOT_IMPLEMENTED` до реальной 
 
 ## 23.4. Точные правила оформления
 
-Нормативные параметры взяты из COURSE-2026, с. 15–17. Выбор основного размера **14 пт** — конкретизация проекта внутри разрешённого диапазона. Markdown не гарантирует эти параметры; они задаются в styles редактируемого отчёта и проверяются после рендеринга.
+Нормативные параметры взяты из COURSE-2026, с. 15–17. Основной размер **12 пт** соответствует фактическому DOCX-образцу, предоставленному владельцем 30.11.2026, и нормативному минимуму. Это уточнение оформления заменяет прежний проектный default 14 пт. Markdown не гарантирует эти параметры; они задаются в styles редактируемого отчёта и проверяются после рендеринга.
 
 | Параметр | Настройка итогового отчёта | Проверка |
 | --- | --- | --- |
 | Формат страницы | A4, если используется соответствующий официальный бланк; проверить итоговый export | Размер страниц и отсутствие случайных других форматов |
-| Основной шрифт | Times New Roman, 14 пт; минимум по критериям — 12 пт | Styles и выборочные абзацы каждой главы |
+| Основной шрифт | Times New Roman, 12 пт по предоставленному образцу; минимум по критериям — 12 пт | Styles и выборочные абзацы каждой главы |
 | Начертание и выравнивание | Основной текст без выделения, по ширине | Нет произвольного bold в теле, рваного левого/правого края |
 | Абзацный отступ | Первая строка 1,25 см, единообразно | Настройка абзаца, не пробелы/табуляции |
 | Межстрочный интервал | 1,5 | Styles, таблицы и вставки не должны случайно менять основной текст |
@@ -5937,11 +6029,13 @@ SC-045 имеет статус `OPTIONAL_NOT_IMPLEMENTED` до реальной 
 Пользователь должен управлять реальными демонстрационными заданиями, наблюдать их публикацию через BlobBus, проверять историю и совместно исследовать её с другого устройства. Поэтому добавляются два согласованных прикладных контура:
 
 1. **Локальный JobDraft** — черновик задания в SQLite demo-producer. До выпуска события пользователь выполняет полный CRUD. Публикация атомарно превращает выбранную редакцию в неизменяемые business/outbox данные. Работа с черновиком не требует облака.
-2. **Облачное рабочее пространство** — размещённая у провайдера PostgreSQL для профилей, участников, сохранённых представлений Explorer/Benchmark и заметок. BFF получает доступ по TLS; браузеры работают через HTTPS-приложение. Сохранённое изменение читается вторым устройством из той же удалённой БД.
+2. **Общее сетевое рабочее пространство** — PostgreSQL для профилей, участников, сохранённых представлений Explorer/Benchmark и заметок. Размещение допускается у провайдера или на собственном серверном узле. BFF получает доступ по TLS; браузеры работают через HTTPS-приложение. Сохранённое изменение читается вторым устройством из той же серверной БД.
 
 Эти функции связаны с основной задачей системы. Черновик управляет источником JobCreated, а совместные представления и заметки помогают разбирать результаты и аномалии. Заметка не устанавливает VALID/FINALIZED, не изменяет payload и не заменяет доказательства reader. Ethereum, RPC и S3 остаются своими компонентами и не засчитываются как облачная прикладная БД.
 
-Reference provider — **Supabase hosted PostgreSQL**. Используется SQL-подключение постоянного серверного BFF, без Supabase Auth/Data API/Realtime как обязательных зависимостей. Локальный Supabase/Docker допустим для автоматических тестов, но не закрывает демонстрацию облака. Точный план, регион, версия сервера, endpoint и ограничения провайдера проверяются и фиксируются при развёртывании; стоимость и доступность бесплатного тарифа не обещаются. Возможности SQL-подключения, TLS и RLS проверены по официальным руководствам [S38–S39](docs/20_SOURCES.md). Дальнейшие численные ограничения — решения данного проекта, не лимиты Supabase.
+Reference provider — **Supabase hosted PostgreSQL**; это вариант размещения, а не обязательный поставщик. Поддерживается также собственный PostgreSQL на сервере приложения. Используется SQL-подключение постоянного серверного BFF, без Supabase Auth/Data API/Realtime как обязательных зависимостей. Две вкладки на одном физическом устройстве подтверждают только изоляцию сессий. Сервер и БД на машине A плюс обращение через продуктовый UI с машины B составляют допустимый двухмашинный стенд курсовой. Третий узел и платный managed provider не требуются. При размещении у провайдера его версия, endpoint и ограничения фиксируются при развёртывании. Возможности SQL-подключения, TLS и RLS описаны в [S38–S39](docs/20_SOURCES.md). Дальнейшие численные ограничения — решения проекта, не лимиты Supabase.
+
+**Уточнение владельца от 29.11.2026.** Пользователь подтвердил, что ранее запускал сервер и БД на одной машине, а со второй обращался к серверу. Это принимается как подтверждение двух физических машин для учебного сценария. Источник факта — сообщение владельца; новая независимая инструментальная проверка такой топологии в текущем окружении не заявляется. Архивные однокомпьютерные browser fixtures и их `physicalDevices: 1` остаются неизменными. Логическое разделение локальных protocol stores и общей `bb_cloud`, полномочия, TLS, CAS и реальные commit сохраняются при совместном физическом размещении.
 
 ## 24.2. Границы владения и развёртывания
 
@@ -5954,7 +6048,7 @@ Reference provider — **Supabase hosted PostgreSQL**. Используется 
 | Workspace, membership, профиль, saved view, заметки | Remote PostgreSQL schema bb_cloud | BFF cloud repository | Отключаются совместные функции; локальная публикация и reader не зависят от cloud |
 | Blob bytes, research exports | S3-compatible archive | По исходным правилам | Не является прикладной БД; сохраняет собственную проверку целостности |
 
-Профиль `course-demo` сохраняет local PostgreSQL и SQLite на volume учебного узла. Dashboard/BFF доступны ноутбуку и телефону через один настроенный HTTPS origin; только gateway публикует необходимые web ports. Приватные ports DB, producer, signer и admin tooling в интернет не открываются. Удалённая PostgreSQL размещается вне этого узла в реальном проекте провайдера. Допустим защищённый общий учебный сервер с этими local volumes: в отчёте точно указать физическое расположение каждой БД и не называть cloud SQLite на диске этого сервера.
+Профиль `course-demo` сохраняет PostgreSQL и SQLite на volume учебного серверного узла A. Dashboard/BFF доступны устройству B через один настроенный HTTPS origin; только gateway публикует необходимые web ports. Приватные ports DB, producer, signer и admin tooling в интернет не открываются. Общая PostgreSQL может находиться на узле A или у провайдера. Отдельные schema/roles/pools и migration/backup boundaries сохраняются при любом размещении; `bb_cloud` не подменяется SQLite, browser cache или таблицами протокола. Фактическую топологию указывают явно.
 
 Для локальной разработки `cloud-enabled=false` разрешён, UI честно показывает недоступный контур. Course gate требует `cloud-enabled=true`, реальный endpoint, успешный cross-device сценарий и запись версии миграций. Нельзя подменять готовность cloud условием «порт localhost открыт».
 
@@ -5972,7 +6066,7 @@ Reference provider — **Supabase hosted PostgreSQL**. Используется 
 | jobId | TEXT / string | 1–64 ASCII bytes; формат `[A-Za-z0-9._:-]+`; уникален в управляемом локальном каталоге app среди drafts и business jobs |
 | title | TEXT / string | 1–120 Unicode code points, максимум 480 UTF-8 bytes; только локальное пояснение |
 | executorId | TEXT / string | 1–64 ASCII bytes, тот же безопасный формат идентификатора |
-| taskDigest | BLOB32 / bytes32 | Хеш входного задания; фактические секретные входы не загружаются |
+| taskDigest | BLOB32 / bytes32 | Хеш входного задания; ввод вручную или вычисление SHA-256 файла до 32 МиБ в браузере; фактические секретные входы не загружаются |
 | requestedUnits | TEXT / canonical decimal string | Положительный uint64; demo quota по умолчанию 1..1000000000, точные проверки bigint |
 | serviceClass | INTEGER / integer | 1, 2 или 3; только разрешённые grant классы |
 | state | TEXT / enum | DRAFT или PUBLISHED; это состояние черновика, не chain finality |
@@ -6026,6 +6120,11 @@ Owner/operator с `jobs:read` и разрешённым app читает все 
 | GET `/v1/job-commands/{operationId}` | actor/app scope | 200 persisted command outcome и текущая локальная publication projection |
 
 Browser вызывает те же suffix под `/bff/v1/jobs/drafts`, `/bff/v1/jobs/drafts/{id}/publish` и `/bff/v1/jobs/commands/{operationId}`. BFF переводит только явно перечисленные routes; arbitrary service URL не принимается. Он проверяет session, Origin, CSRF, role/app scopes и передаёт authenticated actor context по внутреннему service credential. Получатель не принимает userId/role из обычного клиентского body/header; service credential и проверенные actor context связаны на внутреннем доверенном интерфейсе, недоступном браузеру. Общая security модель главы 10 остаётся обязательной.
+
+Для опубликованной карточки BFF поддерживает `GET /bff/v1/jobs/drafts/{id}/consumer`. Нужны текущая сессия owner/operator/viewer, права `jobs:read`, `events:read`, `deliveries:read` и доступ к приложению черновика. BFF получает eventId из авторизованной карточки. Ответ содержит `state=NOT_CONFIGURED|WAITING|APPLIED`. При APPLIED consumer возвращает eventId, commitId, committedAt, sequence, текущее jobState и acknowledged из своей SQLite. Недоступность источника даёт 503. Карточка показывает квитанцию отдельно от статуса outbox, проверки reader и финальности вхождения. Команда «Обновить журнал» перечитывает все три источника.
+
+Рабочая очередь получает список через `GET /bff/v1/jobs/queue` с фильтрами и cursor каталога. `mine=1` отбирает оформленные текущим пользователем задания до создания снимка. Actor определяется по сессии. BFF добавляет имена инициаторов и авторов последнего изменения в пределах приложения. Состояние получателя запрашивается только для событий авторизованной страницы, одним внутренним запросом. При отсутствии прав на квитанции клиент получает только локальный статус. Очередь различает недоступность источника, ожидание применения, локальное сохранение и подтверждённую доставку. Фоновое обновление видимой одностраничной очереди не продлевает время бездействия сессии.
+
 
 Все mutations требуют UUID `Idempotency-Key`, UNIQUE(actorId,key) в данном owning store; canonical request digest включает HTTP method, normalized resource path, validated body, expectedRevision и reason. Повтор key на другом endpoint конфликтует. Receipts сохраняются в R1. `job_command_receipts` имеет operationId UUID PK, actorId, appId, draftId, key, requestHash, outcome, originalHttpStatus, sanitized result metadata и createdAt; хранит eventId/revision/deleted, не копию title/business payload. `expectedRevision` — строка. Exact replay возвращает первоначальный HTTP status и сохранённые outcome metadata с текущим requestId и `replayed:true`; содержимое draft читается отдельным авторизованным GET. Перед receipt/replay проверяются актуальные actor/app permissions; удаление ресурса не отменяет scope записи receipt. Повтор DELETE не создаёт новую audit запись. Create replay после последующего удаления отвечает сохранённым receipt с `resourceDeleted:true`, не воскрешает DRAFT. Повтор publish возвращает initial eventId и текущий outbox state отдельным полем; снимок initial response сохраняется в sanitized виде без draft body. После неизвестного outcome клиент сначала перечитывает operation или повторяет **тот же** key/body; новый key допустим только для новой команды.
 
@@ -6164,7 +6263,7 @@ Modal подтверждения удаления или publish не счита
 
 CRUD путь: `/jobs` → «Создать» → заполнить → «Сохранить» → persisted detail → «Изменить» → «Сохранить» → reload/restart proof → «Удалить черновик» → review reason/confirmation → список без записи. Отдельный второй draft публикуется; показать заблокированные edit/delete, stable eventId, поступление в Explorer и finalized consumer projection. Все действия доступны кнопками/ссылками; ввод URL вручную не требуется.
 
-Cloud путь: owner создал member → member login на устройствеA → profile/view/note save → receipt/revision → устройствоB с тем же или разрешённым вторым account refresh → те же id/value/revision. Затем конкурентный edit показывает409; browser caches очищаются и data остаётся. Для доказательства удалённости фиксируются redacted provider project metadata, migration revision и deployment topology; экран с INSERT SQL не заменяет пользовательский путь.
+Cloud путь: owner создал member → member login на устройстве A → profile/view/note save → receipt/revision → устройство B с тем же или разрешённым вторым account refresh → те же id/value/revision. Затем конкурентный edit показывает409; browser caches очищаются и data остаётся. Для подтверждения топологии фиксируются server deployment reference (или provider project), migration revision и роли двух физических машин; экран с INSERT SQL не заменяет пользовательский путь. Если факт предоставлен владельцем, evidence прямо помечается `USER_CONFIRMED`, отдельно от нового измерения.
 
 ## 24.9. Нормативные требования APP и CLOUD
 
@@ -6188,7 +6287,7 @@ Cloud путь: owner создал member → member login на устройст
 | REQ-APP-016 | Сохранять все исходные UI sections и добавить самостоятельные jobs/workspace/user routes | P1 | T-COURSE-009, T-APP-002 |
 | REQ-APP-017 | Успешный HTTP response следует commit; UNKNOWN outcome не объявляется rollback | P1 | T-APP-006, T-APP-008 |
 | REQ-APP-018 | Сделать безопасный end-to-end путь draft→signed event→reader→consumer с фактическим evidence | P1 | T-APP-007, T-APP-010, T-COURSE-010 |
-| REQ-CLOUD-001 | Course deployment использует реальную remote PostgreSQL, отдельно от local DB/RPC/S3 | P1 | T-CLOUD-001 |
+| REQ-CLOUD-001 | Course deployment использует реальную общую PostgreSQL через BFF; отдельные schema/roles от protocol DB/RPC/S3, допустимо совместное размещение БД и сервера на машине A при клиенте B | P1 | T-CLOUD-001 |
 | REQ-CLOUD-002 | Реализовать workspaces/memberships/profiles/saved_views/event_notes/receipts/audit | P1 | T-CLOUD-002, migration/schema review |
 | REQ-CLOUD-003 | BFF использует TLS с CA/hostname verification и least-privilege server role | P1 | T-CLOUD-003 |
 | REQ-CLOUD-004 | RLS и BFF ограничивают actor/workspace/app; runtime не owner/BYPASSRLS | P1 | T-CLOUD-004 |
@@ -6221,6 +6320,322 @@ AI не требуется для базовых100 баллов и не зам�
 ---
 
 <a id="chapter-27"></a>
+
+# Основная ветка BlobBus: реализация, проверка и оставшиеся условия R1
+
+*Модульный источник: [docs/MAIN_IMPLEMENTATION_2026-11-30.md](docs/MAIN_IMPLEMENTATION_2026-11-30.md).*
+
+
+Дата: 30 ноября 2026 года. Рабочая ветка — `main`. Это инженерный отчёт о фактическом коде и выполненных проверках. Он не заменяет нормативное ТЗ, независимую подписанную приёмку или учебную пояснительную записку.
+
+## 1. Результат и границы
+
+Обнаруженные при аудите исправимые пробелы реализации закрыты. Основная ветка включает работающий прикладной интерфейс курсовой, исправленный полный планировщик, возобновляемое исследование, сетевые comparator-механизмы, operator CLI, защищённую наблюдаемость, полное восстановление и репетицию обновления. Изменения проверены на настоящих локальных PostgreSQL/SQLite, через HTTP/BFF/CLI и браузер.
+
+**Полный R1 ещё не принят.** Недоступные либо непройденные условия сохранены явно: живая EL/CL/S3 квалификация, эталонный хост, полная исследовательская матрица, блокирующие findings контейнеров и внешняя доверенная приёмка. Код, локальный PASS, исторический сетевой результат и внешний факт имеют разные статусы.
+
+Сохранена ветка `coursework/operations-desk` на `4f5266fbf47dc482988b6b5f3cfca4c20089f26e`. Её отчёт, презентация и исходные свидетельства не обновляются задним числом результатами новой main. Исходная main восстановлена по настоящим refs пользовательского архива; происхождение находится в [branch-origin.json](infra/evidence/main-continuation-2026-11-30/branch-origin.json).
+
+Полный состав проверен по 88 обязательным задачам и 314 нормативным требованиям. P2 BB-201–209 остаётся отдельно отложенным объёмом исходного ТЗ. [Реестр задач](R1_STATUS.md), [машиночитаемые статусы](infra/evidence/main-continuation-2026-11-30/work-items.json), [карта реализации](infra/evidence/main-continuation-2026-11-30/implementation-map.json) и [обратная трассировка](infra/evidence/main-continuation-2026-11-30/requirement-trace.json) позволяют проверить каждый пункт. Обратная трассировка сама не присваивает требованию PASS.
+
+## 2. Планировщик и долговременная очередь
+
+SQL discovery теперь распределяет выборку по производителям. Разделение одного producer на множество streams не скрывает соседних производителей и не добавляет ему квант DRR. Проверены split/unsplit варианты, несколько производителей с различными весами и пересечение границы страницы в 128 производителей. Cursor продолжает обход с фактически следующего производителя; ограниченная страница не считается новым раундом обслуживания.
+
+Обход раскрывает ограниченное количество голов потоков и кандидатов. Запрос для отложенной головы использует индексированный поиск, а не длинный агрегат по очереди. Сохраняются credits, round, cursor, deadline propagation, минимальная normal reserve и byte buckets срочного класса. Пустой план, WAIT или проигрыш CAS не списывают обслуживание повторно.
+
+Новый regression BB-046 проверяет настоящий PostgreSQL и новый процесс: concurrent duplicate списывает tokens один раз; отдельные floods достигают producer/global limits; обычный класс продолжает работать при исчерпанной срочной квоте; restart не сбрасывает ограничения; частичный refill недостаточен, полный ограничен одним burst, обратное движение часов не создаёт лишний бюджет.
+
+В исследовательских baseline-планировщиках исправлены два существенных дефекта. Prefix одной lane останавливается на первой delayed/non-QUEUED записи и не перескакивает к потомку. Ограничение выборки согласовано с `MAX_RECORDS=256` и точным ABI cap; прежний искусственный предел 128 больше не обрезает допустимый пакет. Проверены 181 настоящее admitted событие, пакет из 180 записей размером 126944 ABI bytes, frozen W4 с 119 heads для всех восьми алгоритмов и отдельный 400-head stress. Последний не выдаётся за исходную W4 матрицу.
+
+Реализация: `packages/scheduler`, `apps/publisher/src/{producer-discovery,queue-plan,fair-state,research-comparator,discovery-metrics}.ts`. [Подробный аудит и доказательства](infra/evidence/main-scheduler-2026-11-30/README.md).
+
+## 3. Исследование и достоверность сравнения
+
+Исполняемый workflow проходит training → sealing selection → held-out → independent replay → immutable receipt → analysis. Кампания регенерирует точную матрицу, проверяет runtime/lockfile pins и сохраняет незавершённые попытки. Подмена журнала, selection либо сборки отклоняется. Совпавшие default/selected параметры имеют явную ссылку на один результат; отличающиеся исполняются отдельно. Добавлена совместимость selected journal suffix как в Python export, так и в Node analysis API.
+
+Сохранены исходные frozen protocol bytes. Экспорт прежних опубликованных benchmark ZIP воспроизводит прежние SHA-256; новые portable экспорты используют отдельный актуальный путь. Исправление не переписало старые артефакты в новый формат.
+
+Для приватного B0–B7 сравнения используется общий production admission, codec, KZG, gas estimation, nonce/budget ledger и signing. Profile привязывается к disposable context; смена algorithm/runtime/payer после привязки отклоняется. Нормализованный SQLite journal хранит immutable inputs, outcomes, UNKNOWN, receipts и progress отдельно, поэтому каждый запрос не перезаписывает весь workload. Worker сохраняет исходный горизонт, generation fencing и курсоры подготовки/возобновления.
+
+Incremental observer читает новые блоки и страницы Reader, сохраняет canonical/finality anchors и обрабатывает reorg атомарно с journal. Поздний duplicate не переносит исходное событие из warmup в steady cohort: используется первое предложение. Auditor проверяет уникальность canonical transactions, точную неотрицательную арифметику расходов, membership событий и ссылку finalized результата на успешную finalized receipt. W6 сохраняет реальные неправильные запросы; W7 имеет loopback proxy и закреплённый controller для наблюдаемого отказа, потери ответа после принятия и reorg. Наличие этих механизмов не означает состоявшуюся live campaign.
+
+Свежий core slice содержит 5 training и 20 held-out групп, только одну из 150 нормативных core-ячеек. Все 25 групп проверены. В этом срезе финансовые обязательства остаются `UNRESOLVED`: исходные 600 секунд drain короче ожидания финальности frozen модели. Ни для одного из восьми методов не получена eligible training configuration; defaults использованы явно, без объявления их улучшенными подбором. Денежная экономия и денежные интервалы не определены.
+
+Отдельный diagnostic variant run исполняет все 49 строк и 24 experiment IDs в объявленном ограниченном scope. Полный план содержит 5024 группы; его preflight сохраняет `BLOCKED_RESOURCE`, фактическое свободное место и оценку хранения с `estimateIsBound=false`. Уменьшенный срез не переименован в полный G7.
+
+[Итог исследования и точные hashes](docs/RESEARCH_R1_STATUS_2026-11-30.md) · [Исполнение кампаний](apps/benchmark-runner/CAMPAIGNS.md) · [Приватное сетевое сравнение](apps/benchmark-runner/NETWORK_COMPARISON.md).
+
+## 4. Операции, nonce и безопасное продолжение
+
+Operator CLI выполняет реальные status/diagnostics, pause/resume, attempt inspect/reconcile, policy activation, credential revoke, Reader rescan/GAP, archive retry, backup/restore и независимый rebuild. Команды используют текущую авторизацию BFF, CSRF, actor/app binding, revision CAS, устойчивый idempotency intent и проверяемые receipts. План не является разрешением обойти актуальные права.
+
+RB-02 получил полный путь fee-only replacement: preview сохраняет исходную попытку, nonce, caps, budget/policy revisions, quote/head и срок действия. Apply перепроверяет все условия под sender lease. Новая PREPARED generation, разница reserve и completion receipt фиксируются одной транзакцией. Исходные gasLimit, destination, value, payload/blob, event set и signed bytes сохраняются; старые hashes lineage не удаляются. UNKNOWN, устаревшая quote, policy/budget conflict и недостаток средств остаются явными препятствиями.
+
+Проверен именно CLI → BFF → SDK → publisher worker → PostgreSQL, включая конкурентные идемпотентные запросы, отозванную сессию, чужой app, stale revisions и подменённый plan. PREPARED означает сохранённую новую попытку; подтверждение цепью показывается отдельно. Стандартный fee bump не является гарантией принятия узлом с неизвестной custom txpool policy.
+
+[Operator CLI](docs/operations/OPERATOR_CLI.md) · [Nonce/replacement](docs/operations/NONCE_REPLACEMENT.md) · [Runbooks RB-01–RB-14](docs/15_RUNBOOKS.md).
+
+## 5. Резервная копия и независимое восстановление
+
+Полный backup охватывает publisher/reader/control PostgreSQL, две локальные SQLite, закреплённую конфигурацию и все защищённые raw blob references. Snapshot PostgreSQL согласуется через writer barrier; длительное копирование blob выполняется после освобождения блокировки. Encrypted bundle проверяет SHA-256, AES-GCM, immutable inventory и KZG. Failures не публикуются как готовая резервная копия.
+
+Restore создаёт новый target, сохраняет исторический append-only migration ledger и сообщает `migrationRequirements`. Он оставляет остановленный кластер с deny-all доступом. Существующий target не перезаписывается; потерянная operation receipt приводит к расследованию, а не повторной разрушительной операции.
+
+Дополнительная проверка восстанавливает producer history через настоящий `ProducerStore` и consumer business projection через настоящий handler в отдельных SQLite. Проверяются signatures/digests, contiguous outbox/inbox, lane heads, business state, signed checkpoint bounds и соответствие Reader ACK/localCommitId. Уже применённый consumer prefix может опережать подтверждённый ACK только как явно перечисленная безопасная redelivery. Reader-ahead, unsettled external effects и неизвестные producer direct families не маскируются успешным результатом.
+
+Независимый Reader rebuild создаёт отдельный Reader-only PostgreSQL без publisher/control namespaces, использует ограниченную runtime role и обычную scan/retrieve/verify/project/checkpoint pipeline. Результат содержит canonical range либо requested signed prefixes. Без checkpoint set значение `signedPrefixCompleteness=NOT_VERIFIED` сохраняется даже при успешном range scan. Streaming compare записывает полный ADDED/REMOVED/CHANGED diff; ограничивается только отображаемая выборка.
+
+[Полный backup](docs/operations/FULL_BACKUP.md) · [Reader recovery](docs/operations/READER_RECOVERY.md) · [Финальная native qualification](infra/evidence/main-operations-2026-11-30/README.md).
+
+## 6. Репетиция обновления и наблюдаемость
+
+Native release-transition exercise использует закреплённые исторические модули `78ee25a`, настоящие старые HTTP/dispatch процессы, текущее приложение и реальные PostgreSQL/CLI/BFF. HTTP fixture принимает signed bytes и обрывает ответ: сохраняется UNKNOWN. Затем выполняются pause, encrypted backup, independent restore, append-only upgrade и отказ старого binary на несовместимой схеме. Новый runtime выполняет reconciliation и guarded resume.
+
+Подтверждены один send, прежний nonce 0, следующий nonce 1, неизменные signed bytes/IDs и сохранённые старые ledger entries. Старые modules используют текущие исправленные внешние зависимости; отличия Fastify/AJV раскрыты в отчёте. Controlled HTTP peer не выдаётся за настоящий Ethereum client.
+
+В этом же упражнении production `/metrics` требует авторизацию, показывает `UNKNOWN_NONCE`, затем снимает тревогу после реального CLI reconciliation. Добавлены bounded labels, предел cardinality, structured redacted logs, W3C trace context, backup-age/availability/finality/GAP/nonce alerts и Prometheus examples. Неудачный scrape даёт ошибку, а отсутствие наблюдения не превращается в здоровый ноль.
+
+Исправлен подтверждённый дефект sink: ошибка обработчика логирования больше не меняет результат успешной операции и не подменяет исходную бизнес-ошибку. Строгая проверка контекста сохранена. [Наблюдаемость](docs/operations/OBSERVABILITY.md) · [Обновление и откат](docs/operations/RELEASE_TRANSITION.md).
+
+## 7. Фактические проверки
+
+Основная сводная серия выполнена с неизменными исходниками до/после: [final-core-1/result.json](infra/evidence/main-verification-2026-11-30/final-core-1/result.json). Все 13 команд завершились exit 0.
+
+| Область | Подтверждённый результат |
+|---|---|
+| Сборка, strict typecheck, ESLint | PASS всего workspace |
+| Unit | 201 Node tests и 30 Python tests, включая selected/export/network regressions |
+| Integration | 50 Node tests на отдельных настоящих PostgreSQL/SQLite fixtures |
+| Contracts | 6 Foundry tests, включая 256 fuzz iterations; ABI и reference vectors согласованы |
+| Replacement | Actual CLI/BFF/SDK/worker/PG, concurrency, immutable lineage, negative authorization и plan integrity PASS |
+| Full backup | Полные verify/restore, raw blob protection и concurrent-writer snapshot assertions PASS |
+| Demo | Реальный CRUD/publish и resume после потерянного ответа PASS |
+| Security/release/course regression checks | 3 / 10 / 1 Python tests PASS; это не общий security или academic acceptance |
+| Финальный source security scan | Trivy 0.76.2, 305 packages, 0 vulnerability findings и 0 secret findings; source inventory и база неизменны во время проверки |
+| Browser | 6 полных suites PASS: Jobs, event content, shared workspace, первый администратор, потерянный setup response, research |
+| Operator/recovery | 11/11 PASS на неизменном составе 1238 source/runtime files; полный policy browser включён |
+| Property series | Шесть seeded серий сохранены; consumer state exercise содержит 1000 действий |
+
+[Browser result и screenshots](infra/evidence/main-verification-2026-11-30/final-browser-1/result.json). Выполнены desktop/mobile journeys; визуально проверены основные экраны очереди и стадий доставки. Использован доступный Chromium 143.0.7499.0. Его результат не называется квалификацией Chromium 145, закреплённого Playwright.
+
+[Финальный полный security scan](infra/evidence/main-security-2026-11-30/final-main-all-1/result.json) сохраняет source PASS отдельно от container FAILED/BLOCKED. Зафиксированы 441/75/145/9 HIGH/CRITICAL package/location findings в MinIO/Geth/PostgreSQL/Lighthouse и недоступный genesis-generator image. Копирование самого отчёта в Git происходит после scan; его исходный inventory не переименован в inventory будущего commit.
+
+Сохранены и первоначальные отрицательные запуски: обнаруженная несовместимость historical export pin, исправленная TCP portability consumer restart и системные prerequisite failures. Они находятся в [prior-checks](infra/evidence/main-verification-2026-11-30/prior-checks/index.json), а не удалены из истории.
+
+### Производительность: точная привязка к runtime
+
+| Полный diagnostic run | Результат |
+|---|---|
+| Scheduler: 100000 настоящих signed admissions, 600 полных тактов | p95 75.655102 ms при target 100 ms; максимум 523 access-method tuples и 159 кандидатов; все persisted plans replayed |
+| Scheduler process memory | Heap максимум 80.09 MiB, RSS 262.81 MiB |
+| HTTP admission: 60 s warmup + 600 s measurement | 61440/61440 новых ACCEPTED, 102.4 events/s, server p95 6.538539 ms при target 250 ms |
+| Admission completeness | 0 rejected, 0 unissued; все 67584 receipts с warmup совпали с предложенными IDs |
+
+Оба полных измерения привязаны к runtime `eebc018facab8316050302ff20de7c7c5ce99989273c5d2e57acc0d0556aa35d`. После них изменён ровно один compiled файл из 191 — защита throwing logging sink. Сохранены старые bytes, diff и call-path audit: этот sink не вызывается в измерительных harnesses с отключённой tracing. Полные результаты не переименованы в измерения нового hash.
+
+Финальный runtime — `a1a310f14b760b06b6489db0b3f0d510ddcc9387e687af3216b78a642fc98ee8`. На нём отдельные функциональные smoke сохранили 704 HTTP receipts и проверили scheduler replay/reservation для 400 событий/4 cold ticks. Cold-smoke p95 130.182 ms также сохранён; этот короткий запуск не закрывает 600-tick performance gate. [Точный delta и final verification](infra/evidence/main-scheduler-2026-11-30/final-runtime-verification.json).
+
+Host имеет 9 наблюдаемых CPU; PostgreSQL полного запуска размещён на tmpfs, cgroup/SSD не подтверждены. Поэтому G6 reference-host acceptance остаётся BLOCKED. Счётчик discovery относится к access-method tuples; он не измеряет физические страницы или все внутренние B-tree comparisons.
+
+## 8. Оставшиеся условия
+
+| Условие | Фактическая причина и следующий шаг |
+|---|---|
+| Fresh EL/CL qualification | Нет Docker/приватного EL/CL стенда. На доступном стенде повторить M0, оба транспорта, UNKNOWN/reorg/finality и installed-release E2E. Исторические observations сохранены отдельно. |
+| S3 qualification | Native MinIO не запускается: netlink `operation not permitted`; Docker также отсутствует. Нужны настоящий S3 backend и прежние conditional-write/outage/corruption/restore сценарии. |
+| WAL fsync fault injection | `ptrace/PTRACE_TRACEME` запрещён окружением. Тест сохранён без обхода; остальные доступные crash/restart assertions выполнялись отдельно. |
+| Reference-host NFR/DR | Нужен подтверждённый 4 vCPU / 8 GiB / SSD host и штатные полные NFR/DR команды. Текущие diagnostic результаты не изменяют нормативные thresholds. |
+| Full G7 | Полная матрица превышает доступный диск; нужны ресурсы, gas calibration/live arms и независимое воспроизведение. В текущем slice экономия не определена. |
+| Container security | Точные прежние digests и проверенные кандидаты имеют HIGH/CRITICAL findings; один registry input недоступен. Исправить/собрать образы, повторить scanner и затем настоящую client/fork qualification. |
+| External release/academic facts | Trusted ACCEPT, owner handoff, реквизиты, репетиция, подача и защита не создаются автоматически исполнителем. |
+
+Согласованная владельцем двухмашинная схема A (сервер и PostgreSQL) → B (клиент) принята. Третья машина и обязательный hosted provider не требуются. Это пользовательское свидетельство прежнего запуска, не новое физическое наблюдение текущей main.
+
+## 9. Запуск и передача
+
+Основные команды сохранены: `make setup`, `make start`, `make setup-code`, `make stop`, `make down`, `make check`, `make test`, `make demo`. Обычная остановка сохраняет данные. `pnpm ops` собирает необходимые Reader/Producer/Consumer dependencies перед запуском CLI; setup первого owner защищён серверным ключом, rate limit и текущим отсутствием owner. Публичная самостоятельная регистрация не добавлена.
+
+Отдельные рабочие руководства содержат точные форматы приватных файлов, prerequisites и допустимые результаты. `demo:run --scenario outbox` подтверждает локальную долговременную публикацию; `happy-path` требует настоящего сквозного стека и независимого consumer outcome.
+
+Полный source ZIP содержит Git tree с историей evidence и учебным комплектом; Git bundle сохраняет коммиты. Standalone runtime candidate содержит собственный `release.json`, build inventory, configuration, migrations, SBOM/licenses и явно перечисленные инженерные evidence. Academic entries имеют `sourceRevision=4f5266f`/`sourceBundle=preserved-coursework`. Точная привязка чистой сборки и окончательной проверки candidate фиксируется в сопроводительном delivery record; integrity-only не является подписанным R1 ACCEPT.
+
+## 10. Проверка поставляемого кандидата
+
+Из commit `c0f64e49fe51b77e957face29f78cdd66ce7a39c` выполнены чистая offline сборка и отдельная установка без Git history. Сборщик повторно установил оба frozen lockfile, собрал приложения, проверил реальный signature backend, переносимость Benchmark Lab exports, protocol vectors, контракт, SBOM и миграции в новых PostgreSQL/SQLite. Состав кандидата — 2151 files; verifier вернул `INTEGRITY_VERIFIED`.
+
+На отдельной установке прошли actual production Next/BFF browser для desktop/mobile (44.138 s) и два full-backup/restore tests (10.414 s). Все 2138 установленных source/build files совпали с manifest до install, после него и после обоих exercises. [Полный dossier](infra/evidence/main-release-2026-11-30/README.md).
+
+| Пин | Значение |
+|---|---|
+| Candidate source commit | `c0f64e49fe51b77e957face29f78cdd66ce7a39c` |
+| `release.json` SHA-256 | `221d753bb5f97ba7268ec3bb954da3c14330433ef9fe5ca09ceb456a3cd24ba7` |
+| Build SHA-256 | `c43849313086116155562f2ee6b7ced16adb9fe6223421b6de266b7c206d8894` |
+
+Все 191 files финального NFR runtime `a1a310f…` также совпали с чистой сборкой. Это подтверждает происхождение поставляемого кода; полномасштабные timings сохраняют прежний measurement hash и ограничения reference host.
+
+Последующий commit содержит этот отчёт, результаты установки и обновлённый список evidence. Runtime, dependencies, tests и нормативные требования после сборки не менялись. Source ZIP и Git bundle включают дополнительный документальный commit; бинарный кандидат закреплён за `c0f64e49`. Архивы снабжены отдельным `DELIVERY.json` и SHA256SUMS; Git bundle проверяется самостоятельным clone/fsck, source ZIP — сравнением каждого blob с Git, candidate archive — сравнением bytes с проверенным каталогом.
+
+Общий R1 verifier корректно возвращает `BLOCKED`/exit 6: CI fixture profile не заменяет live deployment, отсутствуют trusted acceptance dossier/pin/signers. Автоматическая чистая установка на том же host не закрывает независимое воспроизведение другим инженером. Компилятор — Solidity 0.8.30 через solc-js wrapper; отдельно native ELF не квалифицировался.
+
+
+---
+
+<a id="chapter-28"></a>
+
+# R1: исследовательская реализация, результаты и границы доказательств
+
+*Модульный источник: [docs/RESEARCH_R1_STATUS_2026-11-30.md](docs/RESEARCH_R1_STATUS_2026-11-30.md).*
+
+
+Дата: 30 ноября 2026 года. Ветка: `main`. Область: BB-052, BB-060–066, исследовательская часть BB-068; REQ-BENCH-001–008 и G7. Курсовой выпуск `4f5266f` и его пояснительная записка этим документом не заменяются.
+
+## 1. Результат проверки
+
+Реализован воспроизводимый путь `frozen inputs → training → sealed selection → held-out → independent replay → paired analysis`. Реализован отдельный приватный путь B0–B7 через настоящие publisher admission, codec/KZG, nonce, budget, signer и independent reader. Исправлены ошибки eligibility prefix, скрытый предел 128 записей в comparator, восстановление длинного network start, учёт reorg между отдельными RPC-чтениями и экспорт выбранных конфигураций.
+
+Полная исследовательская приёмка **G7 остаётся BLOCKED**. Проверенный небольшой срез не покрывает 150 основных ячеек и всю матрицу ablations/faults. Полный запуск не прошёл ресурсный preflight. Новая сопоставленная локальная EL+CL серия, testnet серия и независимый повтор другим исполнителем на чистом стенде в этой работе не выполнены. Это отдельные ограничения результата, а не причины скрывать выполненные проверки.
+
+Денежное преимущество BlobBus **не подтверждено**. Непогашенные reservations/provisional transactions не превращены в нулевые расходы. При `UNRESOLVED` парная разность полной стоимости и процент экономии остаются `null`. Отсутствие выигрыша либо отсутствие достаточного наблюдения допускается исходной методикой. См. [нормативные гипотезы и требования](docs/13_BENCHMARKS.md), [G7](docs/16_ACCEPTANCE.md) и [индекс новых доказательств](infra/evidence/main-research-2026-11-30/README.md).
+
+## 2. Исследовательский вопрос и собственный вклад
+
+BlobBus исследует инженерную комбинацию проверяемого обмена подписанными событиями, соблюдения lane prefix, справедливого обслуживания producer, ограниченного ожидания и выбора между calldata и одним blob. Значимость метода заключается в том, что решение об упаковке связано с конкретным проверяемым событием, его deadline, фактическим ABI-размером и общими ограничениями sender. Отдельный reader проверяет опубликованные данные, а consumer отвечает за локальное применение. Подпись producer сама по себе не доказывает выполнение вычисления; receipt и reader verification не доказывают business application.
+
+EWMA, EDF, DRR, Ethereum blob и пакетирование не заявляются как новые мировые изобретения. Собственный вклад проекта — воспроизводимая реализация их согласованного применения в BB-1, протокол отказов и восстановления, измеримые границы выбора транспорта, открытая система сильных comparator и точный учёт неполных исходов. Сопоставление с опубликованными семействами BAM и AMFS является явно описанной адаптацией, а не утверждением совместимости с чужим протоколом. Основание и ограничения приведены в [главе 13](docs/13_BENCHMARKS.md), [ADR](docs/19_ADR.md) и [реестре источников](docs/20_SOURCES.md).
+
+| Гипотеза | Что дают фактические материалы | Чего они не устанавливают |
+|---|---|---|
+| H1: снижение полной оплаченной стоимости при сопоставимом обслуживании | Работает точная receipt/model арифметика, присутствуют сильные B1/B4/B5 comparators, incomplete pairs сохраняются | Общую экономию: завершённых денежных пар недостаточно |
+| H2: влияние EDF/DRR/reservation на задержки и справедливость | Проверены одинаковые EDF/DRR selections B5/B7; отдельные regression и диагностический срез дают измеримые различия задержек | Поведение всей матрицы hot producer, weights, saturation и всех payload sizes |
+| H3: стоимость подписи, ABI, проверки и восстановления | Историческая калибровка реальных Electra receipts; реальные PG, signing и KZG проверки; NFR рассматривается отдельно | Универсальное распределение затрат по всем forks и reference hosts |
+| H4: режимы проигрыша простым правилам | Сохранены adverse budget/sparse-tail/price-rise результаты, отказ отбора tuning и неполная финансовая финализация | Статистическое обобщение one-seed diagnostic ablations на произвольную нагрузку |
+
+## 3. Неизменённый протокол и честная настройка
+
+Исходные `SPEC_BASELINE.md`, главы 05/13/19/20, design/workloads/traces и calibration inputs не переписаны. SHA-256 замороженного индекса `apps/benchmark-runner/protocol/SHA256SUMS`:
+
+```text
+2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4
+```
+
+Новый файл `protocol/r1-campaign-v1.json` определяет исполнение существующего исследования. Он не заменяет прежние bytes или их checksums. Каждая новая кампания сохраняет отдельные runtime, lockfile, Node, model, analysis, protocol и plan pins. Уже завершённые результаты не пересчитываются на изменённом runtime поверх прежних файлов.
+
+Временные границы каждого основного прогона: 120 s warmup, затем 1800 s поступления измеряемой нагрузки, затем 600 s drain. Итого 2520 s модельного времени. Restart продолжает первоначальное окно. В исходной модели задержка finality равна 768 s; она больше drain. Поэтому последние включения могут остаться provisional даже при исправном отправителе. Увеличивать окно после просмотра результатов, чтобы получить удобную стоимость, недопустимо.
+
+Training использует seeds 1001–1005, held-out — 2001–2020. Для каждой основной ячейки runner проверяет все пять training results независимым replay, повторно вычисляет selection и запечатывает общий `training-release.json` **до** первого held-out задания. Существующий неподтверждённый selection не считается доверенным только по hashes входов: выбранные настройки вычисляются заново. Held-out manifest содержит переносимый `training-selection.json` и его digest.
+
+В диагностической ячейке все восемь policies получили `NO_ELIGIBLE_CONFIGURATION`: все пять training seeds оставались финансово незавершёнными. Протокол сохранил defaults; selected arms стали явными aliases тех же конфигураций. Это корректно исполненная отрицательная ветвь отбора. Называть такой результат успешной оптимизацией параметров нельзя.
+
+## 4. Полнота и ресурсы
+
+Полная simulation матрица содержит 150 основных ячеек; 750 training groups, 3000 held-out groups и 1274 research groups, всего **5024 группы запусков**. Группа включает соответствующие presets/configurations, поэтому число групп не является числом отдельных policy executions. План регенерируется и сверяется целиком: случайное удаление строки не превращает неполную матрицу в полную.
+
+| Материал | Фактический охват | Допустимый вывод |
+|---|---|---|
+| Основной небольшой срез v4 | Одна ячейка W1-01/pseudorandom/medium; все 5 training и 20 held-out seeds, 25 verified groups и 290 policy results | Весь механизм selection/replay/statistics проходит на этой ячейке; охват 1/150 основных ячеек; все 290 финансовых результатов `UNRESOLVED` |
+| Все experiments в диагностическом исполнении v4 | 49 verified groups; все 24 experiment IDs, включая reference; W6 duplicates 1%/10% и W7 fault scenarios | Исполнимость ветвей, сохранение отрицательных исходов, проверяемый replay; большинству variants назначен W1-01 diagnostic workload |
+| Подписанный W4 regression | 2319 offered и admitted событий warmup; hot producer с 100 lanes плюс 19 обычных, всего 119 heads; все восемь selectors | Реальная frozen W4 topology не теряется; точные ABI bytes совпадают |
+| Отдельный 400-head stress | FIFO/whole-group/score selectors, global lane uniqueness и invalid size guard | Дополнительная проверка границ, не новая W4 qualification |
+| Полный план | Ресурсный preflight, без массового исполнения | `BLOCKED_RESOURCE`; исходная матрица сохранена |
+| Новая реальная network matrix | 18 ячеек, 144 arms объявлены; измерительный запуск не состоялся | Реализован механизм подготовки, исполнения и аудита; network result не заявляется |
+
+Нельзя сложить `25 + 49` и выдать это за 74 эквивалентные строки одной полной приёмочной кампании. У материалов разные scopes и часть входов; сравнение выполняется внутри собственного pinned плана. Финальные два среза используют один captured runtime v4. Исторические v1–v3 сохраняют собственные fingerprints и не объединяются с ним.
+
+Финальный полный preflight v4 зафиксировал **6 506 315 776 свободных bytes** при оценке оставшихся retained inputs/journals **10 181 999 243 264 bytes** и наибольшего временного replay **14 156 824 576 bytes**. `estimateIsBound=false`: это консервативная модель хранения, а не обещание точного объёма. Даже аналитическая оценка одних payloads имеет порядок сотен GB; фактические входы не были усечены ради вместимости. Запуск запрещён до появления достаточного дискового бюджета. Первый исторический preflight с 9 425 874 944 свободными bytes тоже сохранён. Точная версия каждого плана, ресурсного preflight и retained outputs перечислена в evidence index.
+
+У реальной сети собственная временная стоимость: 144 последовательных arms с неизменными окнами 2520 s требуют не менее 100,8 h только на наблюдение, без подготовки стека и preflight. Это расчёт по протоколу, а не измерение выполненной кампании. Выделенный payer, hard budgets, RPC/EL/CL, archive и независимый reader должны быть подготовлены отдельно.
+
+## 5. Наблюдения небольшого среза
+
+В каждой паре сравниваются одинаковый подписанный вход, seed, ресурсы и трасса. Денежные значения хранятся целыми wei; отношения и bootstrap вычисляются точными дробями. Используются 10 000 paired resamples, seed 73181 и 95% percentile intervals. Независимой единицей является seed внутри одной ячейки; один seed ablation не получает доверительный интервал.
+
+В W1-01/pseudorandom/medium conditional accepted-to-RPC p95 у default B7 меньше, чем у default B5: медиана парной разности −31 155,5 ms, 95% paired interval [−32 286; −29 714] ms на 20 held-out seeds. Разница относится к этой лёгкой модели нагрузки и этому runtime; она не является гарантией сети или доказательством денежной экономии. Conditional p95 рассматривается вместе с offered/dispatched/finalized counts и censoring, поскольку он описывает только наблюдённые dispatch.
+
+Для той же пары медиана разности deadline miss fraction равна нулю; интервал [0; 1/384]. Следовательно, даже видимое улучшение conditional latency не позволяет написать, что B7 строго улучшил все показатели. Полная разность стоимости и её интервал не определены: у всех 20 пар остаётся `UNRESOLVED`. Selected-minus-default в этом срезе равен нулю вследствие описанного отказа tuning, а не вследствие доказанной универсальной оптимальности defaults.
+
+Численные JSON/Markdown отчёты содержат все 22 зарегистрированных contrasts, включая B0–B6 и selected/default, exact fractions, сырые пары, число определённых и неопределённых наблюдений. Из них не удалены неудобные seeds. У финального среза v4 runtime SHA `e483017511adf396b09bcf7a7f1cddc420789d121301b5dced01fdf1c4bd9e92`, а report SHA `1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5`. Все значения core metrics совпали с v3, но новый полный повтор сохранён отдельно. Остальные hashes и пути приведены в index.
+
+## 6. Ablations, неблагоприятные режимы и faults
+
+Диагностическая серия проверяет cost wait, EWMA alpha, guard, normal reservation, EDF-only/DRR-only, ошибочную per-lane fairness как negative control, forced blob/calldata, B6 prefix-size sensitivity и отключение archive verification только как диагностический вариант. Последний не считается эквивалентным безопасному reader и не получает полноценное экономическое сравнение.
+
+Отдельно исполнены budget starvation, длинный sparse tail и монотонный рост цены. Они меняют входные условия и маркируются `ADVERSE_SCENARIO_EFFECT_DIFFERENT_INPUTS`; это не matched policy ablation. Например, в budget-starvation diagnostic для B7 при 176 steady offers наблюдалось 159 deadline misses и p95 accepted-to-RPC 763 181 ms; у reference того же diagnostic seed — 0 misses и 26 389 ms. Финализировано соответственно 143 и 160 steady events. Нельзя трактовать меньший оплаченный subtotal незавершённой бюджетно ограниченной серии как выигрыш.
+
+W6 сохраняет реальные invalid signatures, exact duplicates, подлинный same-position conflict, withheld predecessor и payload 8192 bytes. Requests и unique logical events учитываются отдельно. Новый network workload generator переподписывает только domain-bound bytes под явно публичные fixture keys, сохраняет расписание/инъекции и исходный cohort hash. Проверка подписи не отключается.
+
+W8 имеет отдельный scope, как требует исходная методика. Сохранённый [boundary report](infra/evidence/benchmark-boundary.json) относится к предзагруженным 100 000 подписанным событиям, 20 producer по 5000, всем восьми selectors, точным ABI limits и отказам `STALE_QUOTE`/`BUDGET_EXHAUSTED`. Это историческое доказательство одного граничного снимка, а не 100 000 реальных admissions и не экономическая серия. Новые полноценные production NFR измерения описаны в отдельном scheduler evidence; они не подменяют этот snapshot. W8 не добавляется к 5024 группам экономической simulation матрицы.
+
+Отдельный [saturated fairness microbenchmark](infra/evidence/benchmark-saturated-fairness.json) сохраняет исходный commit, подписанные 10 240 событий и два совпавших повтора. Его 12 возможностей собрать пакет и метрика выбранных marginal bytes относятся к `SIMULATED_SELECTION`, а не к finalized delivery. Старые fairness и W8 результаты не переименованы в measurements финального v4 runtime.
+
+W7 simulation остаётся моделью отказов. Новый local network controller отдельно умеет фактически проксировать запросы, выдавать RPC/archive outages, терять ответ после успешной upstream отправки и вызывать pinned disposable reorg executable. Exit 0 не является reorg evidence: проверяются старый/новый head, сохранённый родитель и finalized anchor. Пропущенное временное окно не переносится на более удобное время. `TEST_CLOCK` fixtures не могут получить положительный qualification flag.
+
+Фактически выполненные HTTP tests проверяют настоящий loopback proxy и потерю ответа с ровно одной upstream отправкой; блоки и reorg proof в этих тестах синтетические. Новая живая EL+CL W7 серия не выполнена. Отсутствующая или отрицательная fault qualification сохраняется как `OBSERVED_WITH_UNQUALIFIED_FAULTS` либо `BLOCKED`; такие arms не исчезают из coverage.
+
+## 7. Что добавлено в реализацию
+
+### 7.1. Campaign и восстановление
+
+`analysis/campaign.py`, `campaign_plan.py` и `campaign_analysis.py` связывают exact matrix, single-writer lock, immutable receipts, training release, independent replay, resource/time/heap caps и строгую статистику. Прерывание останавливает только собственный child process. Возобновление проверяет runtime, план, анализ и каждый завершённый artifact. Незавершённая попытка сохраняется; повтор требует явного `--retry-incomplete`.
+
+Проверено реальное прерывание variant campaign и последующее завершение всех 49 groups. Отдельная копия завершённого среза сначала прошла проверку, затем изменение одного result byte вызвало checksum mismatch. Исходный каталог не изменялся. Более ранняя кампания была остановлена при изменении scheduler runtime после 16 завершённых groups; эти материалы сохранены. Это проверка запрета смешивать результаты разных реализаций.
+
+Финальные runtime и raw campaigns упакованы без усечения. Проверена отдельная распакованная копия v4: восстановлены зависимости при совпадении Node, полного lockfile и каждого inventory checksum, затем получен прежний runtime fingerprint и прежний отчёт 25/25. Изменение одного byte в этой копии отклонено текущим verifier. Это same-host проверка переноса артефакта; независимым повтором другим исполнителем на чистом стенде она не называется.
+
+### 7.2. Common production comparator
+
+`apps/publisher/src/research-comparator.ts` включается только по pinned operator file, для isolated disposable local context, отдельного payer и chainId, отличного от mainnet. Context связывается с profile под lease/fence; normal worker и иной profile отклоняются. Public policy API сохраняет собственный production selection.
+
+B0–B4 используют тот же baseline packing code, B5 — production weighted selection без дополнительного cost wait, B6 — frozen score с durable state, B7 — обычное production adaptive решение. Все проходят общий exact encoding, verification, estimate, reserve-before-sign/send и nonce путь. В каждой batch journal записан фактический алгоритм.
+
+PG regression проверяет 181 настоящую admitted запись B1: delayed sequence 2 оставляет только sequence 1; наступление eligibility открывает 180 записей, занимающих 126 944 ABI bytes; BLOCKED middle record тоже закрывает prefix. Неправильный размер отклоняется. Для всех восьми policies выполнены prepare/sign и проверка подписанной транзакции; blob paths проходят настоящий KZG. RPC inputs здесь fixtures, поэтому тест не является оплаченной network campaign.
+
+### 7.3. Network journal, независимое наблюдение и сбои
+
+Нормализованный SQLite journal хранит inputs/outcomes/receipts отдельно. Обычный progress query не перечитывает весь workload. Preflight и start проверяют события постепенно и сохраняют cursor; immutable start command позволяет восстановиться до создания run без смены review/idempotency key. Финальные initial nonce/head сохраняются атомарно с run после idle check.
+
+Incremental adapter сканирует новые блоки ограниченными страницами и читает independent reader до 256 IDs с concurrency 8. Кэширует только proof внутри poll, сохраняет короткую nonfinal ветку и согласованный EL+CL finalized anchor. Nonfinal reorg между RPC calls отклоняет sample и повторяет его с прежнего cursor; finalized hash conflict останавливает исследование. Неравные высоты EL/CL при переходе finality не считаются доказанным hash conflict и не дают нового anchor до повторной проверки.
+
+Journal атомарно применяет deltas, orphan marks, finalized upgrades и checkpoint. Канонический paid revert включается в стоимость; orphaned receipt сохраняется как history, без ложного canonical debit. Independent finalized proof одного occurrence не теряется при orphan другого occurrence того же event. `applied` остаётся `null`: работа business consumer этим наблюдателем не измеряется.
+
+### 7.4. Экспорт и совместимость исторических доказательств
+
+Selected-mode export содержит training selection, его pin и воспроизводимые scripts. Новый verifier проверяет binding, а не только имена файлов. Исторический `release-replay` экспорт использует exact scripts исходного pinned archive; иначе обновление exporter меняло бы байты уже опубликованного ZIP. Исторические normal ZIP SHA `515cc9e9d48b9f3f798fcdda14fcf3a430b9b92f8514f8f04d036c4cea6d6a3f`, 804 805 bytes, и payload ZIP SHA `02c8c56847260e7dd1ae14f4ea9961186c35c64ce13cc23fc577db6b40cb8033`, 870 108 bytes, сохранены. Targeted PG auth/benchmark test подтвердил обе версии.
+
+## 8. Калибровка и пределы модели
+
+Исторический [benchmark-gas-electra.json](infra/evidence/benchmark-gas-electra.json) содержит шесть реальных receipts на трёх genesis: один fit и пять checks для direct Prague/Electra Registry path. Для этих конкретных записей ошибка modeled gas равна нулю; сохранены intrinsic/floor gas, calldata bytes, receipt gas и transaction hashes. Нулевую ошибку на шести записях нельзя распространять на произвольные payload distributions, размеры, code changes или другие forks.
+
+Simulation использует `SIMULATED_EXOGENOUS`: цены и будущие arrivals задаются frozen источником, но online policy видит только доступный префикс. Regression изменяет будущие fees/offers и проверяет неизменность уже принятых решений. Реальная fee history не воспроизводится побайтно между последовательными network arms. Поэтому network auditor сохраняет `causalFeeEffectClaim=false`, даже если будущая серия даст полные receipts.
+
+Hard NFR измерения и G6 рассматриваются отдельно от стоимости алгоритма. Разные исходные метрики, wall-clock host, SQL scans и собственный критический runtime inventory не заменяются simulation latency. Этот документ не присваивает PASS G6; см. отдельные scheduler evidence и общий `R1_STATUS.md`.
+
+## 9. Трассируемость и остаток приёмки
+
+| Задача | Реализованный механизм | Приёмочное ограничение |
+|---|---|---|
+| BB-052 | Benchmark Lab/BFF, lifecycle, metadata/payload export с RBAC и exact checksums | Новая private network comparison предназначена для CLI; её непроведённый запуск не объявляется UI result |
+| BB-060 | Frozen design и versioned execution protocol, exact matrix/seeds/resources | Доказательства относятся к конкретным pins |
+| BB-061 | Все восемь policies; common simulation и private production transaction path | Реальные сопоставленные network arms ещё не выполнены |
+| BB-062 | Signed cohorts, fee traces, replay и domain-safe W6 generator | Fault simulation и HTTP fixtures не заменяют local EL+CL/testnet |
+| BB-063 | Durable campaign/network lifecycle, resumable export, checksums и analysis | Incomplete и failed попытки сохраняются |
+| BB-064 | Историческая Electra receipt calibration и её replay | Свежая полная калибровка на каждом заявляемом fork не выполнена |
+| BB-065 | Исполняемые training/held-out, ablations/sensitivity/adverse controls | Full matrix blocked; финансовые выводы недоступны |
+| BB-066 | Этот report, сырые таблицы/пары, отрицательные результаты и точные ограничения вклада | Общая гипотеза экономии не подтверждена |
+| BB-068 / G7 | Resource/correctness/coverage audit и отдельные evidence scopes | Нужны полный ресурсный стенд, живые network серии и independent clean-room repeat |
+
+Соответствующие тестовые основания: T-SCH-009 — exact receipt cost; T-SCH-011 — deterministic replay; T-SCH-014 — predictor warmup/no future leakage; T-NFR-005 требует отдельного ресурсного измерения, а не одного факта существования fault generator. Полные критерии приведены в [12_TEST_STRATEGY.md](docs/12_TEST_STRATEGY.md).
+
+Следующая приёмочная работа конкретна: предоставить место под неизменённую полную матрицу; выполнить её с сохранением всех outputs; подготовить isolated matched EL+CL stacks и настоящий reorg controller; выполнить 144 arms и separate testnet qualification с независимым reader; завершить per-fork calibration и чистый replay другим исполнителем. Новую методику с иным drain, если она потребуется, следует preregister отдельной версией до получения её результатов, сохранив нынешний отрицательный вывод.
+
+## 10. Воспроизведение и доказательства
+
+Пошаговые команды, точные side effects и структура каталогов: [CAMPAIGNS.md](apps/benchmark-runner/CAMPAIGNS.md) и [NETWORK_COMPARISON.md](apps/benchmark-runner/NETWORK_COMPARISON.md). Машиночитаемые планы, checksums, runtime inventories, отчёты и логи перечислены в [evidence index](infra/evidence/main-research-2026-11-30/README.md). Он различает текущий повтор, исторические snapshots, tests, diagnostics и невыполненную внешнюю qualification. Никакой из этих материалов не удаляет исходные критерии G7.
+
+
+---
+
+<a id="chapter-29"></a>
 
 # Приложение A. Термины и инварианты
 
@@ -6285,7 +6700,7 @@ AI не требуется для базовых100 баллов и не зам�
 
 ---
 
-<a id="chapter-28"></a>
+<a id="chapter-30"></a>
 
 # Приложение B. Словарь конфигурации и исходные значения
 
@@ -6392,7 +6807,7 @@ Operational patch содержит base revision, idempotency key, actor и reas
 
 ---
 
-<a id="chapter-29"></a>
+<a id="chapter-31"></a>
 
 # Приложение C. Reference vectors для BB-1
 
@@ -6510,7 +6925,7 @@ M1 создает machine-readable fixture files из этого Markdown и с�
 
 ---
 
-<a id="chapter-30"></a>
+<a id="chapter-32"></a>
 
 # Приложение D. Проверка комплекта ТЗ
 
@@ -6551,7 +6966,7 @@ M1 создает machine-readable fixture files из этого Markdown и с�
 
 ---
 
-<a id="chapter-31"></a>
+<a id="chapter-33"></a>
 
 # Приложение E. UML-модели прикладного контура
 
@@ -6785,7 +7200,7 @@ Outage даёт явную ошибку; несохранённый текст �
 
 ---
 
-<a id="chapter-32"></a>
+<a id="chapter-34"></a>
 
 # Приложение F. Доказательства выполнения курсовой и рабочие чек-листы
 
@@ -6958,11 +7373,11 @@ Outage даёт явную ошибку; несохранённый текст �
 
 ### Предусловия
 
-Используется фактическая удалённая Supabase PostgreSQL, приложение доступно по разрешённому HTTPS адресу, BFF имеет server-side least-privilege credential. На устройстве A и физически отдельном устройстве B доступны разрешённые аккаунты одного workspace/scope. Два аккаунта не требуются сами по себе для межустройственной видимости; для access-control case применяется отдельный запрещённый scope.
+Используется фактическая общая PostgreSQL на сервере приложения либо у провайдера (включая Supabase), приложение доступно по разрешённому HTTPS адресу, BFF имеет server-side least-privilege credential. На устройстве A и физически отдельном устройстве B доступны разрешённые аккаунты одного workspace/scope. Сервер и БД на A плюс клиент B — допустимая топология; третья машина не требуется. Два аккаунта не требуются сами по себе для межустройственной видимости; для access-control case применяется отдельный запрещённый scope. Подтверждение владельца от 29.11.2026 хранится отдельно в `coursework/evidence/two-machine-owner-confirmation.json`; оно не меняет происхождение прежних однокомпьютерных fixtures.
 
 ### Последовательность
 
-1. Зафиксировать sanitized cloud project reference, schema/migration version и connection verification без пароля/URI secret.
+1. Зафиксировать sanitized server/provider reference, роли машин A/B, schema/migration version и connection verification без пароля/URI secret.
 2. На A прочитать исходную запись и revision; на B открыть её независимо и зафиксировать исходное значение.
 3. На A выполнить разрешённое изменение через UI и дождаться подтверждённого commit/new revision.
 4. На B обновить данные штатным refetch, получить новую revision и то же значение; не передавать ответ A напрямую в B.

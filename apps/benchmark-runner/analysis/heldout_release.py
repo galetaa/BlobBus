@@ -48,8 +48,8 @@ def comparison_arms(selection, design):
     return arms
 
 
-def registry():
-    release = checked_json(TRAINING / "verification.json", TRAINING_PIN)
+def registry(training_dir=TRAINING, index_pin=TRAINING_PIN):
+    release = checked_json(training_dir / "verification.json", index_pin)
     require(
         sha256_file(PROTOCOL / "SHA256SUMS") == release["designSha256"],
         "different study",
@@ -59,8 +59,17 @@ def registry():
     heldout = design["seeds"]["held-out"]
     require(not set(training).intersection(heldout), "overlapping splits")
     cells = []
+    workloads = json.loads((PROTOCOL / "workloads.json").read_bytes())
+    scenarios = {row["id"] for row in workloads["core"]}
+    seen = set()
     for ref in release["cells"]:
-        selection = checked_json(TRAINING / ref["selection"], ref["selectionSha256"])
+        key = (ref["scenario"], ref["content"], ref["fee"])
+        require(key not in seen and key[0] in scenarios and key[1] in workloads["defaults"]["content"]
+                and key[2] in design["feeProfiles"], "unexpected or duplicate training cell")
+        seen.add(key)
+        path = (training_dir / ref["selection"]).resolve()
+        require(path.is_relative_to(training_dir.resolve()), "selection outside training directory")
+        selection = checked_json(path, ref["selectionSha256"])
         cell = selection["cell"]
         require(
             selection["kind"] == "TRAINING_SELECTION"
@@ -91,7 +100,7 @@ def registry():
     return {
         "kind": "HELD_OUT_RELEASE",
         "source": "SIMULATED_EXOGENOUS",
-        "trainingIndexSha256": TRAINING_PIN,
+        "trainingIndexSha256": index_pin,
         "runtimeCommit": release["runtimeCommit"],
         "selectionCommit": release["selectionCommit"],
         "runtimeSha256": release["runtimeSha256"],
@@ -152,16 +161,17 @@ def publish(path, value):
         os.close(fd)
 
 
-def run_cell(freeze, freeze_sha, key, checkout, output):
+def run_cell(freeze, freeze_sha, key, checkout, output, training_dir=None):
     require(
-        freeze == registry(), "registry differs from published inputs or analysis code"
+        freeze == registry(training_dir or TRAINING, freeze["trainingIndexSha256"] if training_dir else TRAINING_PIN),
+        "registry differs from published inputs or analysis code"
     )
     (ref,) = [
         r
         for r in freeze["cells"]
         if [r[k] for k in ("scenario", "content", "fee")] == key
     ]
-    selection = checked_json(TRAINING / ref["selection"], ref["selectionSha256"])
+    selection = checked_json((training_dir or TRAINING) / ref["selection"], ref["selectionSha256"])
     cell = selection["cell"]
     runner = check_runtime(checkout, cell)
     group = output.joinpath(*key)
@@ -247,17 +257,22 @@ def run_cell(freeze, freeze_sha, key, checkout, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("registry")
+    plan = commands.add_parser("registry")
+    plan.add_argument("--training", type=Path)
+    plan.add_argument("--training-sha256")
     run = commands.add_parser("run")
     run.add_argument("registry", type=Path)
     run.add_argument("registry_sha256")
     run.add_argument("checkout", type=Path)
     run.add_argument("output", type=Path)
     run.add_argument("cell", nargs=3, metavar="CELL")
+    run.add_argument("--training", type=Path)
     args = parser.parse_args()
     try:
         if args.action == "registry":
-            sys.stdout.buffer.write(encoded(registry()))
+            if bool(args.training) != bool(args.training_sha256):
+                parser.error("provide both the training directory and its index SHA-256")
+            sys.stdout.buffer.write(encoded(registry(args.training or TRAINING, args.training_sha256 or TRAINING_PIN)))
         else:
             freeze = checked_json(args.registry, args.registry_sha256)
             run_cell(
@@ -266,6 +281,7 @@ def main():
                 args.cell,
                 args.checkout.resolve(),
                 args.output.resolve(),
+                args.training,
             )
     except (
         ValueError,

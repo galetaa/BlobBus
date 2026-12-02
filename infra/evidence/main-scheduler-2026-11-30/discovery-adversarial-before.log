@@ -1,0 +1,68 @@
+TAP version 13
+# Subtest: 512 singleton streams cannot change producer service, credits or deprive a third producer
+ok 1 - 512 singleton streams cannot change producer service, credits or deprive a third producer
+  ---
+  duration_ms: 479.425174
+  type: 'test'
+  ...
+# {"weights":{},"baselineScans":487,"splitScans":1068,"splitHeads":160,"splitCandidates":163}
+# {"weights":{"0x0000000000000000000000000000000000000001":7,"0x0000000000000000000000000000000000000002":2},"baselineScans":487,"splitScans":1514,"splitHeads":160,"splitCandidates":160}
+# Subtest: deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+ok 2 - deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+  ---
+  duration_ms: 1236.542255
+  type: 'test'
+  ...
+# {"baselineScans":487,"splitScans":1227,"queuedPerProducer":5000}
+# Subtest: bounded discovery rotates past 128 producers without stream-dependent starvation
+ok 3 - bounded discovery rotates past 128 producers without stream-dependent starvation
+  ---
+  duration_ms: 2904.191173
+  type: 'test'
+  ...
+# Subtest: 4096 singleton streams cannot turn producer discovery into an unbounded scan
+ok 4 - 4096 singleton streams cannot turn producer discovery into an unbounded scan
+  ---
+  duration_ms: 553.183915
+  type: 'test'
+  ...
+# {"rowsRead":555,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":104},"queue_items":{"heapSequential":0,"indexEntries":208},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":242}},"probeMs":0.5570980000002237,"startedAt":5387.827975,"committedAt":5411.035327}
+# Subtest: 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+not ok 5 - 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+  ---
+  duration_ms: 648.233741
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:151:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert(scans.rowsRead <= 4096)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher/test/discovery-fairness.test.mjs:160:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# {"rowsRead":4577,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":4105}},"probeMs":0.5595919999996113,"startedAt":6030.129816,"committedAt":6056.053347}
+# Subtest: concurrent empty progress has one CAS winner and survives a new worker process
+ok 6 - concurrent empty progress has one CAS winner and survives a new worker process
+  ---
+  duration_ms: 382.887871
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6473.954754

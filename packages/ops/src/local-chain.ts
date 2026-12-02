@@ -6,6 +6,7 @@ import { chainEnvironment } from './configuration.ts'
 import type { LocalProcesses } from './local-processes.ts'
 import { Failure, root, type Loaded } from './profile.ts'
 import { storage, verifyRoleFile } from './storage.ts'
+import { workerMonitoring } from './monitoring.ts'
 
 const exec = promisify(execFile)
 const reader = resolve(root, 'apps/reader/dist/cli.js')
@@ -139,6 +140,7 @@ export async function startChainServices(
   await services.worker('reader-worker', reader, ['worker'], {
     ...readerEnv,
     ...archives,
+    ...workerMonitoring('reader'),
   })
   const sender = config.publisherSender
   if (sender) {
@@ -164,6 +166,7 @@ export async function startChainServices(
     await services.worker('publisher-sender', publisher, ['dispatch-worker'], {
       ...senderEnv,
       ...pins,
+      ...workerMonitoring('publisher'),
       BB_PUBLISHER_DB_URL_FILE: await verifyRoleFile(state, 'publisher'),
       BB_SIGNER_ACCOUNT_ID: accountId,
       BB_PAYER_KEY_FILE: resolve(directory, sender.payerKeyFile),

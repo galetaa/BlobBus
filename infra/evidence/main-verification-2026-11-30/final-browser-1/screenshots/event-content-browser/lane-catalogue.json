@@ -1,0 +1,22 @@
+{
+  "source": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM",
+  "checkedAt": "2026-11-30T04:05:32.586Z",
+  "oldCount": "23",
+  "newCount": "24",
+  "migration": {
+    "from": 14,
+    "to": 24,
+    "sameSnapshot": true,
+    "firstEventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+    "nextEventId": "0x495bc2898128111f7557a618bb580a5af9faff6736b574c4919b46a58849617c"
+  },
+  "savedProjection": "PENDING",
+  "currentProjection": "CURRENT",
+  "conflictAt": "3",
+  "scopeChangedStatus": 409,
+  "foreignSessionStatus": 409,
+  "expiredCursorStatus": 410,
+  "sharedQuotaStatus": 429,
+  "filteredAfterReload": true,
+  "viewportWidth": 360
+}

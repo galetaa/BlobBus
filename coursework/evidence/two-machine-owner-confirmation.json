@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "recordedDate": "2026-11-29",
+  "timezone": "Europe/Moscow",
+  "source": "USER_MESSAGE_IN_CURRENT_WORK_SESSION",
+  "provenance": "USER_CONFIRMED",
+  "status": "ACCEPTED_TWO_MACHINE_TOPOLOGY",
+  "statement": "там же мы на другой одной машине все запускали и бд держали а на другой обращались к серверу - это и считаем двумя машинами",
+  "topology": {
+    "machineA": ["APPLICATION_SERVER", "POSTGRESQL_DATABASE"],
+    "machineB": ["REMOTE_APPLICATION_CLIENT"],
+    "physicalMachines": 2,
+    "managedProviderRequired": false,
+    "thirdMachineRequired": false
+  },
+  "appliesTo": ["REQ-COURSE-013", "REQ-CLOUD-001", "T-COURSE-011: physical deployment topology"],
+  "independentlyReexecutedInCurrentEnvironment": false,
+  "historicalFixtureMetadataChanged": false,
+  "qualification": "Подтверждение владельца относится к прежнему двухмашинному запуску. Оно не присваивает PASS всем fault/security/TLS сценариям и не заменяет независимые измерения текущего release. Отчёт, презентация и академическая оценка не оцениваются этой записью."
+}

@@ -3,6 +3,7 @@ import { checkServerIdentity } from 'node:tls'
 import pg, { type Pool, type PoolClient } from 'pg'
 import { readBounded } from '@blobbus/config/files'
 import { inTransaction } from './transaction.js'
+import { verifyStoreClient } from './migrations.js'
 
 type CloudRole = 'runtime' | 'provision' | 'migration'
 const secretNames = {
@@ -104,6 +105,21 @@ export async function cloudTransaction<T>(
       [wanted, other],
     )
     if (!granted.rowCount) throw new Error('CLOUD_ROLE_MISMATCH')
+    // Check every scoped operation, including provisioning and cleanup. A
+    // successful probe must not remain cached across a later schema change.
+    // The cloud dependency can fail closed while local application work stays up.
+    try {
+      await verifyStoreClient(c, 'bb_cloud')
+    } catch (error) {
+      if (
+        (error instanceof Error &&
+          ['MIGRATION_REQUIRED', 'MIGRATION_INCOMPATIBLE'].includes(error.message)) ||
+        (error !== null && typeof error === 'object' && 'code' in error &&
+          ['42P01', '3F000'].includes(String(error.code)))
+      )
+        throw new Error('CLOUD_SCHEMA_INCOMPATIBLE')
+      throw error
+    }
     await c.query(
       `SELECT set_config('bb.actor',$1,true),set_config('bb.installation',$2,true),set_config('bb.allowed_apps',$3,true),
       set_config('bb.local_role',$4,true),set_config('bb.moderation_workspace',$5,true),set_config('bb.chain_id',$6,true),set_config('bb.registry',$7,true),set_config('bb.membership_epoch',$8,true)`,

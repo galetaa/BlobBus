@@ -1,0 +1,17 @@
+TAP version 13
+# ✓ Running next.config.mjs took 9ms
+# Subtest: Migrated policy, live admissions, scoped current-policy API and mobile browser
+ok 1 - Migrated policy, live admissions, scoped current-policy API and mobile browser
+  ---
+  duration_ms: 25038.011403
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25644.752575

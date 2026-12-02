@@ -11,6 +11,7 @@ import { migrateStore, verifyStore } from '@blobbus/db/migrations'
 import { migrateProducer } from '../../../apps/demo-producer/dist/database.js'
 import { migrateConsumer } from '../../../apps/demo-consumer/dist/database.js'
 import { provisionDirect } from '../../sdk/dist/direct-journal.js'
+import { createTestLogin } from '../../db/test/connection.mjs'
 
 test('record applied SQL checksums on fresh stores, verify runtime access and repeat each migration', async (t) => {
   const pool = (user) => {
@@ -20,8 +21,8 @@ test('record applied SQL checksums on fresh stores, verify runtime access and re
   }
   const admin = pool('bb_test_admin')
   await admin.query(await readFile(new URL('../../../infra/postgres/cloud-roles.sql', import.meta.url), 'utf8'))
-  await admin.query('CREATE ROLE bb_release_cloud_reader LOGIN IN ROLE bb_cloud_app')
-  await admin.query('CREATE ROLE bb_release_cloud_migrator LOGIN IN ROLE bb_cloud_migrator')
+  await createTestLogin(admin, 'bb_release_cloud_reader', 'bb_cloud_app')
+  await createTestLogin(admin, 'bb_release_cloud_migrator', 'bb_cloud_migrator')
   const local = pool('bb_test_migrator')
   const stores = {}
   for (const store of ['publisher', 'reader', 'control', 'bb_cloud']) {
@@ -44,7 +45,7 @@ test('record applied SQL checksums on fresh stores, verify runtime access and re
     ['consumer', migrateConsumer, 'apps/demo-consumer/migrations'],
     ['direct', file=>provisionDirect(file,context), 'packages/sdk/migrations'],
   ]) {
-    const file = join(process.env.PGHOST,name+'.sqlite')
+    const file = join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST,name+'.sqlite')
     apply(file)
     apply(file)
     const db=new DatabaseSync(file,{readOnly:true})

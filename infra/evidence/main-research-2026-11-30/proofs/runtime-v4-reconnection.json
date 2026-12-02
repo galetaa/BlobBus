@@ -1,0 +1,22 @@
+{
+  "test": "captured-v4-reconnect-in-separate-extracted-copy",
+  "originalArchiveSha256": "b94c460413313b07f33db5782865989e8c92529a5504e0a0943bddf6c9c4633d",
+  "wrongIndex": {
+    "exitCode": 1,
+    "error": "runtime-index checksum mismatch"
+  },
+  "restored": {
+    "verified": true,
+    "runtime": {
+      "runtimeSha256": "e483017511adf396b09bcf7a7f1cddc420789d121301b5dced01fdf1c4bd9e92",
+      "lockfileSha256": "19b45ce236f008c64c26c9e81cbb31a4a44cfcf789aa5f09b8083f8317a3ffc6",
+      "node": "v22.21.1",
+      "modelSha256": "a948f1cb005083a025a6192d6bd2d6ce9a8d4ee49e054988c871e383d9111f84",
+      "designSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+      "calibrationSha256": "1933f5f3ee38c48a84a6f15bc61b1d2b60ef75db5046c1565960c7fc247a43cc"
+    },
+    "links": 20,
+    "indexSha256": "413ae84b29f8b5c835c54c3cba84a3e21f34c243d1bdb41e5cc0d93d2a9c9161"
+  },
+  "scope": "SAME_HOST_RECONNECTION_CHECK_NOT_INDEPENDENT_CLEAN_ROOM"
+}

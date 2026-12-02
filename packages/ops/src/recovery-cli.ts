@@ -1,6 +1,7 @@
 import process from 'node:process'
 import console from 'node:console'
 import { parseArgs } from 'node:util'
+import { recordVerifiedRecovery } from '@blobbus/observability/recovery'
 import { createSqliteBackup, recoverSqliteBackup } from './sqlite-recovery.ts'
 import {
   createPostgresBackup,
@@ -57,6 +58,7 @@ try {
         ? await recoverSqliteBackup(...args)
         : await recoverPostgresBackup(...args, store)
   }
+  await recordVerifiedRecovery({ store, action, result })
   console.log(
     JSON.stringify({
       state: 'PASSED',

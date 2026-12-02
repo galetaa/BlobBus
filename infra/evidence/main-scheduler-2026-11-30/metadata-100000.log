@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: 100000 durable queue rows, an urgent lane outside the rotating page and 600 replayable metadata selections
+ok 1 - 100000 durable queue rows, an urgent lane outside the rotating page and 600 replayable metadata selections
+  ---
+  duration_ms: 17143.764852
+  type: 'test'
+  ...
+# {"p95Ms":24.782575999999608,"maxMs":57.111268000000564,"maxCandidates":345,"lanes":400,"trace":"22a2b01e13767d3f61e8c16cf4db703dac006d9a81ccf7300b807777d781e01c"}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17433.362931

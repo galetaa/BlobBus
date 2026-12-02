@@ -1,0 +1,105 @@
+{
+  "test": "completed-v4-core-report-audit",
+  "planSha256": "bb5e218219ef1ab056185952cfb52fbaeb1fa2e44e6969972057ad8ee31de9a3",
+  "reportSha256": "1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5",
+  "groups": 25,
+  "policyResults": 290,
+  "financialStatusCounts": {
+    "UNRESOLVED": 290
+  },
+  "trainingSelectionReasons": {
+    "amfs_adapt_v1": "NO_ELIGIBLE_CONFIGURATION",
+    "auto_current_v1": "NO_ELIGIBLE_CONFIGURATION",
+    "bam_like_v1": "NO_ELIGIBLE_CONFIGURATION",
+    "blob_full_timeout_v1": "NO_ELIGIBLE_CONFIGURATION",
+    "blobbus_v1": "NO_ELIGIBLE_CONFIGURATION",
+    "calldata_batched_v1": "NO_ELIGIBLE_CONFIGURATION",
+    "calldata_immediate_v1": "NO_ELIGIBLE_CONFIGURATION",
+    "edf_drr_auto_v1": "NO_ELIGIBLE_CONFIGURATION"
+  },
+  "contrastCount": 22,
+  "moneyMetricDefinedPairsAcrossAllContrasts": 0,
+  "coreMetricsEqualHistoricalV3": true,
+  "historicalV3ReportSha256": "09f04735f8fe746ce6f25350633cbfd29724563af0c117e03c4052da66118e4b",
+  "headline": {
+    "steadyAppliedCoverageFraction": {
+      "definedPairs": 20,
+      "medianPairedDifference": {
+        "denominator": "29760",
+        "numerator": "251"
+      },
+      "pairs": 20,
+      "percentile95": [
+        {
+          "denominator": "58812",
+          "numerator": "343"
+        },
+        {
+          "denominator": "69094",
+          "numerator": "1309"
+        }
+      ]
+    },
+    "steadyConditionalP95Ms": {
+      "definedPairs": 20,
+      "medianPairedDifference": {
+        "denominator": "2",
+        "numerator": "-62311"
+      },
+      "pairs": 20,
+      "percentile95": [
+        {
+          "denominator": "1",
+          "numerator": "-32286"
+        },
+        {
+          "denominator": "1",
+          "numerator": "-29714"
+        }
+      ]
+    },
+    "steadyCoverageFraction": {
+      "definedPairs": 20,
+      "medianPairedDifference": {
+        "denominator": "29760",
+        "numerator": "251"
+      },
+      "pairs": 20,
+      "percentile95": [
+        {
+          "denominator": "58812",
+          "numerator": "343"
+        },
+        {
+          "denominator": "69094",
+          "numerator": "1309"
+        }
+      ]
+    },
+    "steadyMissFraction": {
+      "definedPairs": 20,
+      "medianPairedDifference": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "pairs": 20,
+      "percentile95": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "384",
+          "numerator": "1"
+        }
+      ]
+    },
+    "wholeRunFinalCostWeiAtEqualCoverage": {
+      "definedPairs": 0,
+      "medianPairedDifference": null,
+      "pairs": 20,
+      "percentile95": null
+    }
+  },
+  "scope": "DECLARED_SLICE_NOT_FULL_G7"
+}

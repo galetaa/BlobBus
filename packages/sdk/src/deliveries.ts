@@ -1,3 +1,4 @@
+import { tracedFetch as fetch } from '@blobbus/observability/tracing'
 import { clientApiKey } from '@blobbus/config/api-key'
 import { z } from 'zod'
 import { address, bytes32, uint64, hashPayload } from '@blobbus/protocol'

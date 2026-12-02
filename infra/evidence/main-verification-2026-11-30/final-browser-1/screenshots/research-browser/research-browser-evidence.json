@@ -1,0 +1,39 @@
+{
+  "source": "REAL_CHROMIUM_BFF_POSTGRES_DETACHED_REPLAY",
+  "dataSource": "SIMULATED_EXOGENOUS",
+  "capturedAt": "2026-11-30T04:06:42.398Z",
+  "browser": "143.0.7499.0",
+  "selection": {
+    "profileId": "W1-01",
+    "seed": "1",
+    "content": "pseudorandom",
+    "fee": "medium",
+    "preset": "blobbus_v1",
+    "experiment": "reference",
+    "budgetLimitWei": "1000000000000000000000000"
+  },
+  "reviewId": "637a6555-5f3c-4758-87aa-c32df0686226",
+  "previewSha256": "70910787b27d183711c976ddce8955f273d79bb3f4371478af902575245b0923",
+  "runId": "a6318ca0-3c36-49ca-a447-57282e919ce4",
+  "lifecycle": "COMPLETED",
+  "verification": {
+    "status": "VERIFIED",
+    "resultSha256": "8a031e0c9a683fad93ca1eeff3d6101ad9bd2198e5413e5f796e45f7125a438f",
+    "checkedAt": "2026-11-30T04:06:39.046Z",
+    "error": null
+  },
+  "resultSha256": "8a031e0c9a683fad93ca1eeff3d6101ad9bd2198e5413e5f796e45f7125a438f",
+  "exportSha256": "65c94828e80c5a4ac0c3728e882def6b1d3525f7d791f4d97c955a135251609a",
+  "wrongPinStatus": 409,
+  "otherReadStatus": 404,
+  "otherExportStatus": 404,
+  "viewerMutationStatus": 403,
+  "commandRecovery": {
+    "corruptBlocks": true,
+    "cancelPreserves": true,
+    "confirmRemovesOnlyCorrupt": true,
+    "newSubmissionEnabled": true,
+    "mutationRequests": 0
+  },
+  "pageErrors": []
+}

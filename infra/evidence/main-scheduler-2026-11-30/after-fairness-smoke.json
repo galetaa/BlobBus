@@ -1,0 +1,3346 @@
+{
+  "test": "T-NFR-002",
+  "mode": "smoke",
+  "requiredTransport": null,
+  "referenceSize": false,
+  "settings": {
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on"
+  },
+  "seedMs": 1790.1501660000001,
+  "hostLoadAverage": {
+    "beforeTicks": [
+      0.53,
+      0.54,
+      0.45
+    ],
+    "afterTicks": [
+      0.56,
+      0.55,
+      0.46
+    ]
+  },
+  "profile": {
+    "cpuQuota": "unobserved",
+    "cpuModel": "AMD EPYC 9V45 96-Core Processor",
+    "swapMaxBytes": "unobserved",
+    "memoryMaxBytes": "unobserved",
+    "cpuAffinity": "0-8",
+    "logicalCpus": "9",
+    "postgresDataDirectory": "/tmp/tmp.g1SAj9qObR/data",
+    "storageSource": "SHOW data_directory from the connected test PostgreSQL",
+    "fsType": "tmpfs",
+    "disk": "tmpfs",
+    "rotational": null,
+    "node": "v22.21.1"
+  },
+  "rows": 400,
+  "lanes": 400,
+  "producers": 20,
+  "payloadSizes": [
+    256,
+    257,
+    1024,
+    8191,
+    8192
+  ],
+  "ticks": 40,
+  "p95Ms": 95.37719299999935,
+  "thresholdMs": 100,
+  "setupMs": 1313.5773840000002,
+  "verificationStartupMs": 193.20949900000005,
+  "verificationThreads": 3,
+  "cpuSampling": false,
+  "maxDiscoveryRows": 1228,
+  "queryPlans": {
+    "initial": 20,
+    "candidates": 114,
+    "scanRows": 583,
+    "statements": [
+      {
+        "sql": "SELECT revision,round_no,producer_cursor,lane_cursor,discovery_producer_cursor FROM publisher.scheduler_state WHERE context_id=$1",
+        "calls": 1,
+        "rowsExamined": 1,
+        "maxRowsExamined": 1,
+        "planWithMostRows": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "scheduler_state_pkey",
+          "Relation Name": "scheduler_state",
+          "Alias": "scheduler_state",
+          "Startup Cost": 0.15,
+          "Total Cost": 8.17,
+          "Plan Rows": 1,
+          "Plan Width": 112,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Index Cond": "(context_id = '34cdbd62-fe82-4c4e-ad24-7fc36f85c7c4'::uuid)",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      },
+      {
+        "sql": "SELECT global_count FROM publisher.admission_counters WHERE context_id=$1",
+        "calls": 1,
+        "rowsExamined": 1,
+        "maxRowsExamined": 1,
+        "planWithMostRows": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "admission_counters_pkey",
+          "Relation Name": "admission_counters",
+          "Alias": "admission_counters",
+          "Startup Cost": 0.15,
+          "Total Cost": 8.17,
+          "Plan Rows": 1,
+          "Plan Width": 4,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Index Cond": "(context_id = '34cdbd62-fe82-4c4e-ad24-7fc36f85c7c4'::uuid)",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      },
+      {
+        "sql": "SELECT lane_pk,lane_id,producer,event_id,previous_event_id,sequence,admission_size,accepted_at,effective_deadline\n  FROM publisher.lane_queue_heads WHERE context_id=$1 AND not_before<=$2 AND effective_deadline<=$3\n      ORDER BY effective_deadline,accepted_at,producer,lane_id,sequence,event_id LIMIT 128",
+        "calls": 1,
+        "rowsExamined": 0,
+        "maxRowsExamined": 0,
+        "planWithMostRows": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.28,
+          "Total Cost": 8.3,
+          "Plan Rows": 1,
+          "Plan Width": 161,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "lane_heads_edf",
+              "Relation Name": "lane_queue_heads",
+              "Alias": "lane_queue_heads",
+              "Startup Cost": 0.28,
+              "Total Cost": 8.3,
+              "Plan Rows": 1,
+              "Plan Width": 161,
+              "Actual Rows": 0,
+              "Actual Loops": 1,
+              "Index Cond": "((context_id = '34cdbd62-fe82-4c4e-ad24-7fc36f85c7c4'::uuid) AND (effective_deadline <= '2026-11-30 05:07:02.611+03'::timestamp with time zone))",
+              "Rows Removed by Index Recheck": 0,
+              "Filter": "(not_before <= '2026-11-30 05:07:00.611+03'::timestamp with time zone)",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 2,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        }
+      },
+      {
+        "sql": "SELECT effective_deadline FROM publisher.lane_queue_heads\n      WHERE context_id=$1 AND not_before<=$2 ORDER BY effective_deadline LIMIT 1",
+        "calls": 1,
+        "rowsExamined": 1,
+        "maxRowsExamined": 1,
+        "planWithMostRows": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.28,
+          "Total Cost": 0.47,
+          "Plan Rows": 1,
+          "Plan Width": 8,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 4,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "lane_heads_edf",
+              "Relation Name": "lane_queue_heads",
+              "Alias": "lane_queue_heads",
+              "Startup Cost": 0.28,
+              "Total Cost": 772.5,
+              "Plan Rows": 4145,
+              "Plan Width": 8,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Index Cond": "(context_id = '34cdbd62-fe82-4c4e-ad24-7fc36f85c7c4'::uuid)",
+              "Rows Removed by Index Recheck": 0,
+              "Filter": "(not_before <= '2026-11-30 05:07:00.611+03'::timestamp with time zone)",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 4,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        }
+      },
+      {
+        "sql": "WITH RECURSIVE page AS (\n        (SELECT producer,1 AS ordinal FROM publisher.lane_queue_heads\n         WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3\n           AND ($4::bytea IS NULL OR producer>$4) AND ($5::bytea IS NULL OR producer<=$5)\n         ORDER BY producer,lane_id LIMIT 1)\n        UNION ALL\n        SELECT h.producer,p.ordinal+1 FROM page p CROSS JOIN LATERAL (\n          SELECT producer FROM publisher.lane_queue_heads\n          WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3\n            AND producer>p.producer AND ($5::bytea IS NULL OR producer<=$5)\n          ORDER BY producer,lane_id LIMIT 1\n        ) h WHERE p.ordinal<$6\n      ) SELECT producer FROM page ORDER BY ordinal",
+        "calls": 2,
+        "rowsExamined": 21,
+        "maxRowsExamined": 21,
+        "planWithMostRows": {
+          "Node Type": "Sort",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 73.23,
+          "Total Cost": 73.31,
+          "Plan Rows": 31,
+          "Plan Width": 36,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Sort Key": [
+            "page.ordinal"
+          ],
+          "Sort Method": "quicksort",
+          "Sort Space Used": 25,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 78,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Recursive Union",
+              "Parent Relationship": "InitPlan",
+              "Subplan Name": "CTE page",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.28,
+              "Total Cost": 71.85,
+              "Plan Rows": 31,
+              "Plan Width": 25,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 78,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Subquery Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Alias": "*SELECT* 1",
+                  "Startup Cost": 0.28,
+                  "Total Cost": 0.38,
+                  "Plan Rows": 1,
+                  "Plan Width": 25,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Shared Hit Blocks": 3,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Limit",
+                      "Parent Relationship": "Subquery",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 0.28,
+                      "Total Cost": 0.38,
+                      "Plan Rows": 1,
+                      "Plan Width": 58,
+                      "Actual Rows": 1,
+                      "Actual Loops": 1,
+                      "Shared Hit Blocks": 3,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Index Only Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "lane_heads_producer_rotation",
+                          "Relation Name": "lane_queue_heads",
+                          "Alias": "lane_queue_heads",
+                          "Startup Cost": 0.28,
+                          "Total Cost": 413.21,
+                          "Plan Rows": 4144,
+                          "Plan Width": 58,
+                          "Actual Rows": 1,
+                          "Actual Loops": 1,
+                          "Index Cond": "((context_id = '34cdbd62-fe82-4c4e-ad24-7fc36f85c7c4'::uuid) AND (producer <= '\\xfae394561e33e242c551d15d4625309ea4c0b97f'::bytea) AND (not_before <= '2026-11-30 05:07:00.611+03'::timestamp with time zone) AND (effective_deadline > '2026-11-30 05:07:02.611+03'::timestamp with time zone))",
+                          "Rows Removed by Index Recheck": 0,
+                          "Heap Fetches": 1,
+                          "Shared Hit Blocks": 3,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Node Type": "Nested Loop",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Inner",
+                  "Startup Cost": 0.28,
+                  "Total Cost": 7.12,
+                  "Plan Rows": 3,
+                  "Plan Width": 25,
+                  "Actual Rows": 1,
+                  "Actual Loops": 20,
+                  "Inner Unique": false,
+                  "Shared Hit Blocks": 75,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "WorkTable Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "CTE Name": "page",
+                      "Alias": "p",
+                      "Startup Cost": 0,
+                      "Total Cost": 0.22,
+                      "Plan Rows": 3,
+                      "Plan Width": 36,
+                      "Actual Rows": 1,
+                      "Actual Loops": 20,
+                      "Filter": "(ordinal < 128)",
+                      "Rows Removed by Filter": 0,
+                      "Shared Hit Blocks": 0,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    },
+                    {
+                      "Node Type": "Limit",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 0.28,
+                      "Total Cost": 2.27,
+                      "Plan Rows": 1,
+                      "Plan Width": 54,
+                      "Actual Rows": 1,
+                      "Actual Loops": 20,
+                      "Shared Hit Blocks": 75,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Index Only Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "lane_heads_producer_rotation",
+                          "Relation Name": "lane_queue_heads",
+                          "Alias": "lane_queue_heads_1",
+                          "Startup Cost": 0.28,
+                          "Total Cost": 42.11,
+                          "Plan Rows": 21,
+                          "Plan Width": 54,
+                          "Actual Rows": 1,
+                          "Actual Loops": 20,
+                          "Index Cond": "((context_id = '34cdbd62-fe82-4c4e-ad24-7fc36f85c7c4'::uuid) AND (producer > (p.producer)::bytea) AND (producer <= '\\xfae394561e33e242c551d15d4625309ea4c0b97f'::bytea) AND (not_before <= '2026-11-30 05:07:00.611+03'::timestamp with time zone) AND (effective_deadline > '2026-11-30 05:07:02.611+03'::timestamp with time zone))",
+                          "Rows Removed by Index Recheck": 0,
+                          "Heap Fetches": 29,
+                          "Shared Hit Blocks": 75,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "CTE Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "CTE Name": "page",
+              "Alias": "page",
+              "Startup Cost": 0,
+              "Total Cost": 0.62,
+              "Plan Rows": 31,
+              "Plan Width": 36,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 78,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        }
+      },
+      {
+        "sql": "SELECT producer,deficit_bytes,last_round,last_lane FROM publisher.producer_scheduler_state WHERE context_id=$1 AND producer=ANY($2::bytea[])",
+        "calls": 1,
+        "rowsExamined": 20,
+        "maxRowsExamined": 20,
+        "planWithMostRows": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "producer_scheduler_state_pkey",
+          "Relation Name": "producer_scheduler_state",
+          "Alias": "producer_scheduler_state",
+          "Startup Cost": 0.15,
+          "Total Cost": 8.17,
+          "Plan Rows": 1,
+          "Plan Width": 76,
+          "Actual Rows": 20,
+          "Actual Loops": 1,
+          "Index Cond": "((context_id = '34cdbd62-fe82-4c4e-ad24-7fc36f85c7c4'::uuid) AND ((producer)::bytea = ANY ('{\"\\\\x1eff47bc3a10a45d4b230b5d10e37751fe6aa718\",\"\\\\x252dae0a4b9d9b80f504f6418acd2d364c0c59cd\",\"\\\\x2b5ad5c4795c026514f8317c7a215e218dccd6cf\",\"\\\\x3da8d322cb2435da26e9c9fee670f9fb7fe74e49\",\"\\\\x4bd1280852cadb002734647305afc1db7ddd6acb\",\"\\\\x4cceba2d7d2b4fdce4304d3e09a1fea9fbeb1528\",\"\\\\x5a83529ff76ac5723a87008c4d9b436ad4ca7d28\",\"\\\\x6813eb9362372eef6200f3b1dbc3f819671cba69\",\"\\\\x68e527780872cda0216ba0d8fbd58b67a5d5e351\",\"\\\\x79196b90d1e952c5a43d4847caa08d50b967c34a\",\"\\\\x7e5f4552091a69125d5dfcb7b8c2659029395bdf\",\"\\\\x811da72aca31e56f770fc33df0e45fd08720e157\",\"\\\\x8735015837bd10e05d9cf5ea43a2486bf4be156f\",\"\\\\xd41c057fd1c78805aac12b0a94a405c0461a6fbb\",\"\\\\xdbc23ae43a150ff8884b02cea117b22d1c3b9796\",\"\\\\xe1ab8145f7e55dc933d51a18c793f901a3a0b276\",\"\\\\xe57bfe9f44b819898f47bf37e5af72a0783e1141\",\"\\\\xf1f6619b38a98d6de0800f1defc0a6399eb6d30c\",\"\\\\xf7edc8fa1ecc32967f827c9043fcae6ba73afa5c\",\"\\\\xfae394561e33e242c551d15d4625309ea4c0b97f\"}'::bytea[])))",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 4,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      },
+      {
+        "sql": "SELECT h.* FROM unnest($4::bytea[],$5::bytea[],$6::bytea[])\n        WITH ORDINALITY p(producer,after_lane,before_lane,ordinal)\n        CROSS JOIN LATERAL (\n          SELECT lane_pk,lane_id,producer,event_id,previous_event_id,sequence,admission_size,accepted_at,effective_deadline FROM publisher.lane_queue_heads\n          WHERE context_id=$1 AND not_before<=$2 AND effective_deadline>$3\n            AND producer=p.producer\n            AND (p.after_lane IS NULL OR lane_id>p.after_lane)\n            AND (p.before_lane IS NULL OR lane_id<p.before_lane)\n          ORDER BY lane_id LIMIT $7\n        ) h ORDER BY p.ordinal,h.lane_id",
+        "calls": 21,
+        "rowsExamined": 539,
+        "maxRowsExamined": 220,
+        "planWithMostRows": {
+          "Node Type": "Incremental Sort",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 9.55,
+          "Total Cost": 186.11,
+          "Plan Rows": 20,
+          "Plan Width": 169,
+          "Actual Rows": 19,
+          "Actual Loops": 1,
+          "Sort Key": [
+            "p.ordinal",
+            "lane_queue_heads.lane_id"
+          ],
+          "Presorted Key": [
+            "p.ordinal"
+          ],
+          "Full-sort Groups": {
+            "Group Count": 1,
+            "Sort Methods Used": [
+              "quicksort"
+            ],
+            "Sort Space Memory": {
+              "Average Sort Space Used": 28,
+              "Peak Sort Space Used": 28
+            }
+          },
+          "Shared Hit Blocks": 342,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Nested Loop",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Inner",
+              "Startup Cost": 0.29,
+              "Total Cost": 185.21,
+              "Plan Rows": 20,
+              "Plan Width": 169,
+              "Actual Rows": 19,
+              "Actual Loops": 1,
+              "Inner Unique": false,
+              "Shared Hit Blocks": 342,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Function Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Alias": "p",
+                  "Startup Cost": 0.01,
+                  "Total Cost": 0.21,
+                  "Plan Rows": 20,
+                  "Plan Width": 104,
+                  "Actual Rows": 20,
+                  "Actual Loops": 1,
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                {
+                  "Node Type": "Limit",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.28,
+                  "Total Cost": 9.24,
+                  "Plan Rows": 1,
+                  "Plan Width": 161,
+                  "Actual Rows": 1,
+                  "Actual Loops": 20,
+                  "Shared Hit Blocks": 342,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "lane_heads_producer_rotation",
+                      "Relation Name": "lane_queue_heads",
+                      "Alias": "lane_queue_heads",
+                      "Startup Cost": 0.28,
+                      "Total Cost": 206.3,
+                      "Plan Rows": 23,
+                      "Plan Width": 161,
+                      "Actual Rows": 1,
+                      "Actual Loops": 20,
+                      "Index Cond": "((context_id = '34cdbd62-fe82-4c4e-ad24-7fc36f85c7c4'::uuid) AND ((producer)::bytea = p.producer) AND (not_before <= '2026-11-30 05:07:00.611+03'::timestamp with time zone) AND (effective_deadline > '2026-11-30 05:07:02.611+03'::timestamp with time zone))",
+                      "Rows Removed by Index Recheck": 0,
+                      "Filter": "(((p.after_lane IS NULL) OR ((lane_id)::bytea > p.after_lane)) AND ((p.before_lane IS NULL) OR ((lane_id)::bytea < p.before_lane)))",
+                      "Rows Removed by Filter": 10,
+                      "Shared Hit Blocks": 330,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "sql": "SELECT q.event_id,q.accepted_at,q.sequence,q.admission_size,e.previous_event_id,\n        (SELECT min(deadline_at) FROM publisher.queue_items d WHERE d.lane_pk=q.lane_pk AND d.sequence>=q.sequence AND d.state='QUEUED') AS effective_deadline\n      FROM publisher.queue_items q JOIN publisher.event_contents e USING(context_id,event_id)\n      WHERE q.lane_pk=$1 AND q.sequence=$2::numeric+1 AND q.state='QUEUED' AND q.not_before<=$3",
+        "calls": 97,
+        "rowsExamined": 0,
+        "maxRowsExamined": 0,
+        "planWithMostRows": {
+          "Node Type": "Nested Loop",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Inner",
+          "Startup Cost": 0.55,
+          "Total Cost": 24.89,
+          "Plan Rows": 1,
+          "Plan Width": 91,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Inner Unique": true,
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "queued_lane_deadline",
+              "Relation Name": "queue_items",
+              "Alias": "q",
+              "Startup Cost": 0.27,
+              "Total Cost": 8.25,
+              "Plan Rows": 1,
+              "Plan Width": 82,
+              "Actual Rows": 0,
+              "Actual Loops": 1,
+              "Index Cond": "((lane_pk = 'dcd6eff8-97ea-4130-a8ac-65c1611686d5'::uuid) AND ((sequence)::numeric = '2'::numeric))",
+              "Rows Removed by Index Recheck": 0,
+              "Filter": "(not_before <= '2026-11-30 05:07:00.611+03'::timestamp with time zone)",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 2,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "event_contents_context_id_event_id_lane_pk_sequence_key",
+              "Relation Name": "event_contents",
+              "Alias": "e",
+              "Startup Cost": 0.27,
+              "Total Cost": 8.29,
+              "Plan Rows": 1,
+              "Plan Width": 82,
+              "Actual Rows": 0,
+              "Actual Loops": 0,
+              "Index Cond": "((context_id = q.context_id) AND ((event_id)::bytea = (q.event_id)::bytea))",
+              "Rows Removed by Index Recheck": 0,
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            {
+              "Node Type": "Result",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 2",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 8.29,
+              "Total Cost": 8.3,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Actual Rows": 0,
+              "Actual Loops": 0,
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Limit",
+                  "Parent Relationship": "InitPlan",
+                  "Subplan Name": "InitPlan 1",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.27,
+                  "Total Cost": 8.29,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Rows": 0,
+                  "Actual Loops": 0,
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Only Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "queued_lane_deadline",
+                      "Relation Name": "queue_items",
+                      "Alias": "d",
+                      "Startup Cost": 0.27,
+                      "Total Cost": 8.29,
+                      "Plan Rows": 1,
+                      "Plan Width": 8,
+                      "Actual Rows": 0,
+                      "Actual Loops": 0,
+                      "Index Cond": "((lane_pk = q.lane_pk) AND (sequence >= (q.sequence)::numeric))",
+                      "Rows Removed by Index Recheck": 0,
+                      "Heap Fetches": 0,
+                      "Shared Hit Blocks": 0,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "rpc": "fixed local observations; no broadcast",
+  "inputState": "durably admitted; unsigned reservations released between measurements",
+  "commit": "8405c0ad0c6cf6a053d24757bf0e02199e11b734",
+  "trackedChanges": true,
+  "postgres": "17.12",
+  "samples": [
+    {
+      "phasesMs": {
+        "beforeDiscovery": 4.172106999999869,
+        "discovery": 25.88938300000018,
+        "selectionToVerifiedBatch": 48.10176599999977,
+        "pricingAndPrediction": 28.77161500000011,
+        "prepareToCommit": 21.35421499999984
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x6690e1244d6a148a73fc57c2c8a906310f130888e2ab3dd09f8a28259eff8373",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 503,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 501
+          }
+        },
+        "probeMs": 0.8384710000000268
+      },
+      "elapsedMs": 128.28908599999977,
+      "heads": 20,
+      "candidates": 127,
+      "candidateReads": 204,
+      "records": 107,
+      "candidateMarginalBytes": 208736,
+      "selectedPayloadBytes": 66600,
+      "batchBytes": 126272,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 107,
+        "batches": 215,
+        "contexts": 1,
+        "event_contents": 507,
+        "event_signatures": 214,
+        "lane_admission_state": 907,
+        "lane_queue_heads": 901,
+        "lanes": 802,
+        "nonce_families": 3,
+        "queue_items": 1713,
+        "scheduler_state": 22,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 265064448,
+      "heapBytes": 48390584
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.2327540000001136,
+        "discovery": 9.177967999999964,
+        "selectionToVerifiedBatch": 35.5528360000003,
+        "pricingAndPrediction": 29.45791799999961,
+        "prepareToCommit": 11.343033999999989
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x48593ae28bcad297cf036bbca82eed77a9ef335fb987a438599302ef3c28a15f",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 742,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 720
+          }
+        },
+        "probeMs": 0.41831900000033784
+      },
+      "elapsedMs": 86.76450999999997,
+      "heads": 20,
+      "candidates": 95,
+      "candidateReads": 168,
+      "records": 76,
+      "candidateMarginalBytes": 200608,
+      "selectedPayloadBytes": 84255,
+      "batchBytes": 126880,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 76,
+        "batches": 153,
+        "contexts": 1,
+        "event_contents": 476,
+        "event_signatures": 152,
+        "lane_admission_state": 876,
+        "lane_queue_heads": 1120,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 1282,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 268210176,
+      "heapBytes": 53851072
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.5740780000000996,
+        "discovery": 10.828560999999809,
+        "selectionToVerifiedBatch": 36.57080799999994,
+        "pricingAndPrediction": 25.77345400000013,
+        "prepareToCommit": 12.592153999999937
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x2b817e40bb66a8fe35299a24226cdcd97846cec45cbd4cc5e3dc77569365e446",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 721,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 22
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 697
+          }
+        },
+        "probeMs": 0.38177500000028886
+      },
+      "elapsedMs": 87.33905499999992,
+      "heads": 20,
+      "candidates": 112,
+      "candidateReads": 180,
+      "records": 92,
+      "candidateMarginalBytes": 208640,
+      "selectedPayloadBytes": 74785,
+      "batchBytes": 126176,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 92,
+        "batches": 185,
+        "contexts": 1,
+        "event_contents": 492,
+        "event_signatures": 184,
+        "lane_admission_state": 892,
+        "lane_queue_heads": 1097,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 42,
+        "queue_items": 1298,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 270749696,
+      "heapBytes": 56386616
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.2187340000000404,
+        "discovery": 9.903427999999622,
+        "selectionToVerifiedBatch": 36.85567700000047,
+        "pricingAndPrediction": 26.932528000000275,
+        "prepareToCommit": 11.58387700000003
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x89884a7a5548267f1d8cbfcdaac23fd937315858ee85b64c3b25610cfeb3f3d9",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 681,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 659
+          }
+        },
+        "probeMs": 0.3888649999998961
+      },
+      "elapsedMs": 86.49424400000044,
+      "heads": 20,
+      "candidates": 110,
+      "candidateReads": 167,
+      "records": 91,
+      "candidateMarginalBytes": 208256,
+      "selectedPayloadBytes": 76055,
+      "batchBytes": 126592,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 91,
+        "batches": 183,
+        "contexts": 1,
+        "event_contents": 491,
+        "event_signatures": 182,
+        "lane_admission_state": 891,
+        "lane_queue_heads": 1059,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 1297,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 271998976,
+      "heapBytes": 58151168
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.1033100000004197,
+        "discovery": 9.974194999999781,
+        "selectionToVerifiedBatch": 37.934729999999945,
+        "pricingAndPrediction": 25.974355999999716,
+        "prepareToCommit": 11.667583000000377
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xdb8c9245260909a65d09a18af9fe0db213a9a4123a23e21c7fc45588618e98d0",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 819,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 21
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 796
+          }
+        },
+        "probeMs": 0.3561970000000656
+      },
+      "elapsedMs": 86.65417400000024,
+      "heads": 20,
+      "candidates": 112,
+      "candidateReads": 174,
+      "records": 93,
+      "candidateMarginalBytes": 208128,
+      "selectedPayloadBytes": 74284,
+      "batchBytes": 126496,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 93,
+        "batches": 187,
+        "contexts": 1,
+        "event_contents": 493,
+        "event_signatures": 186,
+        "lane_admission_state": 893,
+        "lane_queue_heads": 889,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 41,
+        "queue_items": 1299,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 272957440,
+      "heapBytes": 59910416
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.099964999999429,
+        "discovery": 13.233258000000205,
+        "selectionToVerifiedBatch": 41.383638999999675,
+        "pricingAndPrediction": 25.230808000000252,
+        "prepareToCommit": 13.358565999999882
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xacad5da610a419591c0334d1b93b4a4474b2797cba2532a526b24936fcf4092e",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 708,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 686
+          }
+        },
+        "probeMs": 0.5712490000005346
+      },
+      "elapsedMs": 94.30623599999944,
+      "heads": 20,
+      "candidates": 128,
+      "candidateReads": 172,
+      "records": 109,
+      "candidateMarginalBytes": 208064,
+      "selectedPayloadBytes": 65578,
+      "batchBytes": 126432,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 109,
+        "batches": 219,
+        "contexts": 1,
+        "event_contents": 509,
+        "event_signatures": 218,
+        "lane_admission_state": 909,
+        "lane_queue_heads": 795,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 1315,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 274706432,
+      "heapBytes": 63414640
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0923039999997854,
+        "discovery": 11.965329000000565,
+        "selectionToVerifiedBatch": 35.68759299999965,
+        "pricingAndPrediction": 25.079055000000153,
+        "prepareToCommit": 10.8072659999998
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xe11fd5f5c5e0860a0d1c6cda00f4331d847f5d293ece67d6c94ca571e7cf1aeb",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 830,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 30
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 798
+          }
+        },
+        "probeMs": 0.44813500000054773
+      },
+      "elapsedMs": 84.63154699999996,
+      "heads": 20,
+      "candidates": 116,
+      "candidateReads": 171,
+      "records": 96,
+      "candidateMarginalBytes": 208640,
+      "selectedPayloadBytes": 72733,
+      "batchBytes": 126176,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 96,
+        "batches": 193,
+        "contexts": 1,
+        "event_contents": 496,
+        "event_signatures": 192,
+        "lane_admission_state": 896,
+        "lane_queue_heads": 894,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 50,
+        "queue_items": 1302,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 275632128,
+      "heapBytes": 55250768
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.4961920000005193,
+        "discovery": 9.045524000000114,
+        "selectionToVerifiedBatch": 37.76600999999937,
+        "pricingAndPrediction": 26.764232000000447,
+        "prepareToCommit": 11.073346000000129
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x646f4c869af4a1a25ee0f795c05100d2c7f732fa166f5e15dcd4c06204fe862c",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 735,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 713
+          }
+        },
+        "probeMs": 0.3585499999999229
+      },
+      "elapsedMs": 86.14530400000058,
+      "heads": 20,
+      "candidates": 113,
+      "candidateReads": 150,
+      "records": 93,
+      "candidateMarginalBytes": 208832,
+      "selectedPayloadBytes": 74032,
+      "batchBytes": 126368,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 93,
+        "batches": 187,
+        "contexts": 1,
+        "event_contents": 493,
+        "event_signatures": 186,
+        "lane_admission_state": 893,
+        "lane_queue_heads": 806,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 1299,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 277577728,
+      "heapBytes": 58117616
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0506709999999657,
+        "discovery": 8.822599000000082,
+        "selectionToVerifiedBatch": 37.57513299999937,
+        "pricingAndPrediction": 30.793225999999777,
+        "prepareToCommit": 11.34787900000083
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x198547e33b6a087cc73d3da875b49d1122197976e8a17d88e9b4856531a5a7ba",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 760,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 27
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 731
+          }
+        },
+        "probeMs": 0.3503179999988788
+      },
+      "elapsedMs": 89.58950800000002,
+      "heads": 20,
+      "candidates": 113,
+      "candidateReads": 160,
+      "records": 93,
+      "candidateMarginalBytes": 208832,
+      "selectedPayloadBytes": 75022,
+      "batchBytes": 126368,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 93,
+        "batches": 187,
+        "contexts": 1,
+        "event_contents": 493,
+        "event_signatures": 186,
+        "lane_admission_state": 893,
+        "lane_queue_heads": 824,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 47,
+        "queue_items": 1299,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 280461312,
+      "heapBytes": 63543528
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.016139000000294,
+        "discovery": 8.800705999999991,
+        "selectionToVerifiedBatch": 38.32549199999994,
+        "pricingAndPrediction": 27.449172999999973,
+        "prepareToCommit": 11.028077999999368
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xe85bb9ec23e37c99df6669a52b1a538c3e7f75c96522c64226d870639d758425",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 756,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 734
+          }
+        },
+        "probeMs": 0.3684739999998783
+      },
+      "elapsedMs": 86.61958799999957,
+      "heads": 20,
+      "candidates": 118,
+      "candidateReads": 165,
+      "records": 99,
+      "candidateMarginalBytes": 208320,
+      "selectedPayloadBytes": 70963,
+      "batchBytes": 126656,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 99,
+        "batches": 199,
+        "contexts": 1,
+        "event_contents": 499,
+        "event_signatures": 198,
+        "lane_admission_state": 899,
+        "lane_queue_heads": 833,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 1305,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 282030080,
+      "heapBytes": 65734344
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0658140000005005,
+        "discovery": 16.97869399999945,
+        "selectionToVerifiedBatch": 38.398552000000564,
+        "pricingAndPrediction": 25.71828800000003,
+        "prepareToCommit": 10.997542000000067
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x2d8eb104b4755728709ec19ee2e017038dff05f8a1c4b5844879c8df21de698e",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 786,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 764
+          }
+        },
+        "probeMs": 0.4309589999993477
+      },
+      "elapsedMs": 93.15889000000061,
+      "heads": 20,
+      "candidates": 121,
+      "candidateReads": 161,
+      "records": 101,
+      "candidateMarginalBytes": 208864,
+      "selectedPayloadBytes": 70671,
+      "batchBytes": 126400,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 101,
+        "batches": 203,
+        "contexts": 1,
+        "event_contents": 501,
+        "event_signatures": 202,
+        "lane_admission_state": 901,
+        "lane_queue_heads": 865,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 1307,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 278093824,
+      "heapBytes": 32952216
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.2109730000001946,
+        "discovery": 8.41975199999979,
+        "selectionToVerifiedBatch": 36.74692600000071,
+        "pricingAndPrediction": 24.87777299999925,
+        "prepareToCommit": 10.890340000000833
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x6373613d606fa7d83c164e0ce2344c416cd39dc18cf63e72c1d1043b19da0d63",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 770,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 748
+          }
+        },
+        "probeMs": 0.32446900000104506
+      },
+      "elapsedMs": 82.14576400000078,
+      "heads": 20,
+      "candidates": 117,
+      "candidateReads": 158,
+      "records": 98,
+      "candidateMarginalBytes": 208384,
+      "selectedPayloadBytes": 71478,
+      "batchBytes": 126720,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 98,
+        "batches": 197,
+        "contexts": 1,
+        "event_contents": 498,
+        "event_signatures": 196,
+        "lane_admission_state": 898,
+        "lane_queue_heads": 846,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 794,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279142400,
+      "heapBytes": 38408648
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0612670000000435,
+        "discovery": 13.588631999999961,
+        "selectionToVerifiedBatch": 37.228651000000355,
+        "pricingAndPrediction": 24.689118999999664,
+        "prepareToCommit": 11.323252000000139
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xae07946dfa86d8c2e702d0efa6bd1f3640f8d0729796e19e0bbb685349259e93",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 775,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 753
+          }
+        },
+        "probeMs": 0.42712200000005396
+      },
+      "elapsedMs": 87.89092100000016,
+      "heads": 20,
+      "candidates": 117,
+      "candidateReads": 151,
+      "records": 101,
+      "candidateMarginalBytes": 205696,
+      "selectedPayloadBytes": 70672,
+      "batchBytes": 126432,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 101,
+        "batches": 203,
+        "contexts": 1,
+        "event_contents": 501,
+        "event_signatures": 202,
+        "lane_admission_state": 901,
+        "lane_queue_heads": 854,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 857,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279048192,
+      "heapBytes": 40993968
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.4148199999999633,
+        "discovery": 16.64646300000004,
+        "selectionToVerifiedBatch": 40.211395999999695,
+        "pricingAndPrediction": 24.947296999999708,
+        "prepareToCommit": 12.157216999999946
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x52977a4131b90c2218a1d7c77aa73986e06c47f964a8ad01985e9dda8658064c",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 981,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 959
+          }
+        },
+        "probeMs": 0.5096270000003642
+      },
+      "elapsedMs": 95.37719299999935,
+      "heads": 20,
+      "candidates": 123,
+      "candidateReads": 158,
+      "records": 106,
+      "candidateMarginalBytes": 206848,
+      "selectedPayloadBytes": 67129,
+      "batchBytes": 126816,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 106,
+        "batches": 213,
+        "contexts": 1,
+        "event_contents": 506,
+        "event_signatures": 212,
+        "lane_admission_state": 906,
+        "lane_queue_heads": 1065,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 892,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279134208,
+      "heapBytes": 43962600
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.2396660000003976,
+        "discovery": 8.274282999999741,
+        "selectionToVerifiedBatch": 35.737998000000516,
+        "pricingAndPrediction": 25.71194800000012,
+        "prepareToCommit": 10.344679999999244
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xb402d5a56c83dc58cc25843d93c0743d48eaeae761e2e36afa6a70dddff2ee36",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 848,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 826
+          }
+        },
+        "probeMs": 0.3096350000005259
+      },
+      "elapsedMs": 81.30857500000002,
+      "heads": 20,
+      "candidates": 116,
+      "candidateReads": 150,
+      "records": 101,
+      "candidateMarginalBytes": 204128,
+      "selectedPayloadBytes": 70673,
+      "batchBytes": 126464,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 101,
+        "batches": 203,
+        "contexts": 1,
+        "event_contents": 501,
+        "event_signatures": 202,
+        "lane_admission_state": 901,
+        "lane_queue_heads": 927,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 895,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279527424,
+      "heapBytes": 46363264
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.1020790000002307,
+        "discovery": 9.37507000000005,
+        "selectionToVerifiedBatch": 32.01579599999968,
+        "pricingAndPrediction": 25.72805199999948,
+        "prepareToCommit": 50.2095790000003
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x6de7a3d3d4aaacaeb1dad51feb51b80cf984caba56c372cfb637049e059019bc",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 790,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 768
+          }
+        },
+        "probeMs": 0.2990200000003824
+      },
+      "elapsedMs": 118.43057599999975,
+      "heads": 20,
+      "candidates": 107,
+      "candidateReads": 132,
+      "records": 91,
+      "candidateMarginalBytes": 205216,
+      "selectedPayloadBytes": 75815,
+      "batchBytes": 126784,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 91,
+        "batches": 183,
+        "contexts": 1,
+        "event_contents": 491,
+        "event_signatures": 182,
+        "lane_admission_state": 891,
+        "lane_queue_heads": 859,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 797,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279453696,
+      "heapBytes": 47614784
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.077621999999792,
+        "discovery": 8.9197350000004,
+        "selectionToVerifiedBatch": 30.946976999999606,
+        "pricingAndPrediction": 25.607890999999654,
+        "prepareToCommit": 10.033191000000443
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x5888bbeb962acd2ad95b1ba8044ec965f8983b815ea864b91a0b38deb3bb6367",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 947,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 925
+          }
+        },
+        "probeMs": 0.34475900000052206
+      },
+      "elapsedMs": 76.5854159999999,
+      "heads": 20,
+      "candidates": 103,
+      "candidateReads": 143,
+      "records": 86,
+      "candidateMarginalBytes": 206368,
+      "selectedPayloadBytes": 78117,
+      "batchBytes": 126368,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 86,
+        "batches": 173,
+        "contexts": 1,
+        "event_contents": 486,
+        "event_signatures": 172,
+        "lane_admission_state": 886,
+        "lane_queue_heads": 1011,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 760,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279457792,
+      "heapBytes": 51015936
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0205660000001444,
+        "discovery": 10.20557000000008,
+        "selectionToVerifiedBatch": 35.40121099999942,
+        "pricingAndPrediction": 25.497545000000173,
+        "prepareToCommit": 12.428546000000097
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xe9c606120733a8c43a4348f35ee0b0c3c4d4fea0f6c2b08afefe1cf888b8b77a",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 932,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 910
+          }
+        },
+        "probeMs": 0.32211499999993976
+      },
+      "elapsedMs": 84.55343799999991,
+      "heads": 20,
+      "candidates": 122,
+      "candidateReads": 149,
+      "records": 107,
+      "candidateMarginalBytes": 204896,
+      "selectedPayloadBytes": 67349,
+      "batchBytes": 126496,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 107,
+        "batches": 215,
+        "contexts": 1,
+        "event_contents": 507,
+        "event_signatures": 214,
+        "lane_admission_state": 907,
+        "lane_queue_heads": 1017,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 832,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279056384,
+      "heapBytes": 41543936
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0232999999998356,
+        "discovery": 7.934933000000456,
+        "selectionToVerifiedBatch": 34.54784599999948,
+        "pricingAndPrediction": 24.963082000000213,
+        "prepareToCommit": 10.392200999999659
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xb06f1d8f20fbaa69fb8db355f3ecbd712707fa0b2740bf9b7f2d3943a46444ac",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 889,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 867
+          }
+        },
+        "probeMs": 0.31971100000009756
+      },
+      "elapsedMs": 78.86136199999964,
+      "heads": 20,
+      "candidates": 111,
+      "candidateReads": 131,
+      "records": 94,
+      "candidateMarginalBytes": 206336,
+      "selectedPayloadBytes": 73519,
+      "batchBytes": 126336,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 94,
+        "batches": 189,
+        "contexts": 1,
+        "event_contents": 494,
+        "event_signatures": 188,
+        "lane_admission_state": 894,
+        "lane_queue_heads": 961,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 786,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279973888,
+      "heapBytes": 46778432
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0521230000003925,
+        "discovery": 9.296191000000363,
+        "selectionToVerifiedBatch": 40.493555999999444,
+        "pricingAndPrediction": 22.81101200000012,
+        "prepareToCommit": 12.575767000000269
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x28fac423cd9956019781097df2e164677ec7beb55b4e2f455c5201925e8e2fae",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 917,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 895
+          }
+        },
+        "probeMs": 0.32373700000061945
+      },
+      "elapsedMs": 86.22864900000059,
+      "heads": 20,
+      "candidates": 140,
+      "candidateReads": 153,
+      "records": 125,
+      "candidateMarginalBytes": 204800,
+      "selectedPayloadBytes": 56873,
+      "batchBytes": 126400,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 125,
+        "batches": 251,
+        "contexts": 1,
+        "event_contents": 525,
+        "event_signatures": 250,
+        "lane_admission_state": 925,
+        "lane_queue_heads": 1020,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 921,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 280002560,
+      "heapBytes": 50983944
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0652730000001611,
+        "discovery": 8.053992000000108,
+        "selectionToVerifiedBatch": 34.198309999999765,
+        "pricingAndPrediction": 25.155800999999883,
+        "prepareToCommit": 10.339743000000453
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x29ce3add18e9bb3baaeaa7ad7253ae5399b3033ab7f089e8b9be772da0eb653e",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 708,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 686
+          }
+        },
+        "probeMs": 0.3321399999995265
+      },
+      "elapsedMs": 78.81311900000037,
+      "heads": 20,
+      "candidates": 109,
+      "candidateReads": 132,
+      "records": 93,
+      "candidateMarginalBytes": 206144,
+      "selectedPayloadBytes": 74795,
+      "batchBytes": 126944,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 93,
+        "batches": 187,
+        "contexts": 1,
+        "event_contents": 493,
+        "event_signatures": 186,
+        "lane_admission_state": 893,
+        "lane_queue_heads": 779,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 847,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 280133632,
+      "heapBytes": 52632696
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0542960000002495,
+        "discovery": 8.51363500000025,
+        "selectionToVerifiedBatch": 36.137509000000136,
+        "pricingAndPrediction": 33.227929999999105,
+        "prepareToCommit": 13.423202000000856
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x36cd3be6dafa5bfcc0c4b62cf267691f2c8a2aac7ed2e0647207ef99ae4c8946",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 993,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 971
+          }
+        },
+        "probeMs": 0.3101459999998042
+      },
+      "elapsedMs": 92.3565720000006,
+      "heads": 20,
+      "candidates": 130,
+      "candidateReads": 141,
+      "records": 115,
+      "candidateMarginalBytes": 205120,
+      "selectedPayloadBytes": 63004,
+      "batchBytes": 126720,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 115,
+        "batches": 231,
+        "contexts": 1,
+        "event_contents": 515,
+        "event_signatures": 230,
+        "lane_admission_state": 915,
+        "lane_queue_heads": 1086,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 861,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 280002560,
+      "heapBytes": 55986408
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 0.9806859999998778,
+        "discovery": 9.850064999999631,
+        "selectionToVerifiedBatch": 31.954603000000134,
+        "pricingAndPrediction": 27.52237299999979,
+        "prepareToCommit": 12.195975999999973
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x701b26ff9d406a69373d9545c28673ee79f509834bd99d181c13645db1da364c",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 742,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 720
+          }
+        },
+        "probeMs": 0.34551100000044244
+      },
+      "elapsedMs": 82.5037029999994,
+      "heads": 20,
+      "candidates": 108,
+      "candidateReads": 123,
+      "records": 92,
+      "candidateMarginalBytes": 206048,
+      "selectedPayloadBytes": 75306,
+      "batchBytes": 126880,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 92,
+        "batches": 185,
+        "contexts": 1,
+        "event_contents": 492,
+        "event_signatures": 184,
+        "lane_admission_state": 892,
+        "lane_queue_heads": 812,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 800,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 279920640,
+      "heapBytes": 46983984
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0331150000001799,
+        "discovery": 9.804936999999882,
+        "selectionToVerifiedBatch": 37.14639799999986,
+        "pricingAndPrediction": 22.62992899999972,
+        "prepareToCommit": 12.788446999999906
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x41480fc4ef5845ecd52a3dea533dbdac2205851ea4bdc56c5bedafe51a8f949b",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 1206,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 1184
+          }
+        },
+        "probeMs": 0.3146630000001096
+      },
+      "elapsedMs": 83.40282599999955,
+      "heads": 20,
+      "candidates": 146,
+      "candidateReads": 158,
+      "records": 132,
+      "candidateMarginalBytes": 204096,
+      "selectedPayloadBytes": 53039,
+      "batchBytes": 126528,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 132,
+        "batches": 265,
+        "contexts": 1,
+        "event_contents": 532,
+        "event_signatures": 264,
+        "lane_admission_state": 932,
+        "lane_queue_heads": 1316,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 966,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 280838144,
+      "heapBytes": 53055672
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.009649999999965,
+        "discovery": 8.032889999999497,
+        "selectionToVerifiedBatch": 31.560449999999946,
+        "pricingAndPrediction": 26.28667300000052,
+        "prepareToCommit": 10.6261829999994
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xc0a849b4abd549feddba41c9e27d6d89d6cf8b01968ed36487b283507e299cbe",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 768,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 746
+          }
+        },
+        "probeMs": 0.36854500000026746
+      },
+      "elapsedMs": 77.51584599999933,
+      "heads": 20,
+      "candidates": 108,
+      "candidateReads": 117,
+      "records": 91,
+      "candidateMarginalBytes": 206784,
+      "selectedPayloadBytes": 75816,
+      "batchBytes": 126784,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 91,
+        "batches": 183,
+        "contexts": 1,
+        "event_contents": 491,
+        "event_signatures": 182,
+        "lane_admission_state": 891,
+        "lane_queue_heads": 837,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 861,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 280956928,
+      "heapBytes": 54526456
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0191640000002735,
+        "discovery": 8.011437000000114,
+        "selectionToVerifiedBatch": 33.01862600000004,
+        "pricingAndPrediction": 25.878168000000187,
+        "prepareToCommit": 11.077281999999286
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x20dce3ec3ebfa6e8b6a55c563b86250afdcc672a67f088d80419a103ea9d4316",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 850,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 828
+          }
+        },
+        "probeMs": 0.3475739999994403
+      },
+      "elapsedMs": 79.0046769999999,
+      "heads": 20,
+      "candidates": 112,
+      "candidateReads": 145,
+      "records": 97,
+      "candidateMarginalBytes": 205024,
+      "selectedPayloadBytes": 72977,
+      "batchBytes": 126592,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 97,
+        "batches": 195,
+        "contexts": 1,
+        "event_contents": 497,
+        "event_signatures": 194,
+        "lane_admission_state": 897,
+        "lane_queue_heads": 925,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 903,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 280965120,
+      "heapBytes": 56225496
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.1346080000002985,
+        "discovery": 6.950339999999414,
+        "selectionToVerifiedBatch": 31.592429000000266,
+        "pricingAndPrediction": 26.994367999999668,
+        "prepareToCommit": 10.768267000000378
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x7f3aa7365b6a63524ab1a4119f15e186f4c0d245a13c9cdccdd785fe55aa8242",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 1128,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 1106
+          }
+        },
+        "probeMs": 0.3140720000001238
+      },
+      "elapsedMs": 77.44001200000002,
+      "heads": 20,
+      "candidates": 99,
+      "candidateReads": 123,
+      "records": 82,
+      "candidateMarginalBytes": 206272,
+      "selectedPayloadBytes": 80167,
+      "batchBytes": 126272,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 82,
+        "batches": 165,
+        "contexts": 1,
+        "event_contents": 482,
+        "event_signatures": 164,
+        "lane_admission_state": 882,
+        "lane_queue_heads": 1188,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 770,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 281399296,
+      "heapBytes": 56779288
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.015067999999701,
+        "discovery": 5.713549000000057,
+        "selectionToVerifiedBatch": 24.757822000000488,
+        "pricingAndPrediction": 28.75954499999989,
+        "prepareToCommit": 9.783053999999538
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x8020b9788430f3a03b3fee05c352ea3f5c1cc03776cfea458e2249dbe6686709",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 636,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 614
+          }
+        },
+        "probeMs": 0.30106400000022404
+      },
+      "elapsedMs": 70.02903799999967,
+      "heads": 20,
+      "candidates": 75,
+      "candidateReads": 107,
+      "records": 58,
+      "candidateMarginalBytes": 206880,
+      "selectedPayloadBytes": 94230,
+      "batchBytes": 126880,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 58,
+        "batches": 117,
+        "contexts": 1,
+        "event_contents": 458,
+        "event_signatures": 116,
+        "lane_admission_state": 858,
+        "lane_queue_heads": 672,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 646,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 281575424,
+      "heapBytes": 57635008
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0002050000002782,
+        "discovery": 11.052174999999806,
+        "selectionToVerifiedBatch": 38.95186400000057,
+        "pricingAndPrediction": 22.208544999999503,
+        "prepareToCommit": 12.954838000000564
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xf413b1846c4204629fbaff7ee23a65017f5655e99f5b02d612e2026e1bc4c682",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 1123,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 1101
+          }
+        },
+        "probeMs": 0.33506499999930384
+      },
+      "elapsedMs": 86.16762700000072,
+      "heads": 20,
+      "candidates": 145,
+      "candidateReads": 156,
+      "records": 130,
+      "candidateMarginalBytes": 204736,
+      "selectedPayloadBytes": 54059,
+      "batchBytes": 126336,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 130,
+        "batches": 261,
+        "contexts": 1,
+        "event_contents": 530,
+        "event_signatures": 260,
+        "lane_admission_state": 930,
+        "lane_queue_heads": 1231,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 922,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 281575424,
+      "heapBytes": 61702104
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 0.9993649999996705,
+        "discovery": 7.871826999999939,
+        "selectionToVerifiedBatch": 30.204478999999992,
+        "pricingAndPrediction": 25.526528999999755,
+        "prepareToCommit": 10.092771000000539
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x316c9a9a432d06a8a0d105fa8818a963e55788c186262729e435ce7087eaa813",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 633,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 611
+          }
+        },
+        "probeMs": 0.3384990000004109
+      },
+      "elapsedMs": 74.6949709999999,
+      "heads": 20,
+      "candidates": 106,
+      "candidateReads": 126,
+      "records": 89,
+      "candidateMarginalBytes": 206720,
+      "selectedPayloadBytes": 76840,
+      "batchBytes": 126720,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 89,
+        "batches": 179,
+        "contexts": 1,
+        "event_contents": 489,
+        "event_signatures": 178,
+        "lane_admission_state": 889,
+        "lane_queue_heads": 700,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 787,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 281518080,
+      "heapBytes": 62822072
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 0.991041000000223,
+        "discovery": 7.036089999999604,
+        "selectionToVerifiedBatch": 30.864473000000544,
+        "pricingAndPrediction": 27.159386999999697,
+        "prepareToCommit": 10.49325299999964
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xce538ab41ae764173ea6199d780f6c8cde8c6cee474ba61333ba8b4d2229d50d",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 607,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 585
+          }
+        },
+        "probeMs": 0.3051390000000538
+      },
+      "elapsedMs": 76.54424399999971,
+      "heads": 20,
+      "candidates": 94,
+      "candidateReads": 119,
+      "records": 78,
+      "candidateMarginalBytes": 205984,
+      "selectedPayloadBytes": 83470,
+      "batchBytes": 126752,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 78,
+        "batches": 157,
+        "contexts": 1,
+        "event_contents": 478,
+        "event_signatures": 156,
+        "lane_admission_state": 878,
+        "lane_queue_heads": 663,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 754,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 281665536,
+      "heapBytes": 62779344
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.1738169999998718,
+        "discovery": 8.844401000000289,
+        "selectionToVerifiedBatch": 37.483374999999796,
+        "pricingAndPrediction": 25.1574329999994,
+        "prepareToCommit": 10.585833000000093
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xd5d895593fc6f54947af65295a7eda732f8e7a1d2f5b53467498778164be3635",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 1036,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 1014
+          }
+        },
+        "probeMs": 0.34034299999984796
+      },
+      "elapsedMs": 83.24485899999945,
+      "heads": 20,
+      "candidates": 116,
+      "candidateReads": 134,
+      "records": 100,
+      "candidateMarginalBytes": 205664,
+      "selectedPayloadBytes": 70939,
+      "batchBytes": 126464,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 100,
+        "batches": 201,
+        "contexts": 1,
+        "event_contents": 500,
+        "event_signatures": 200,
+        "lane_admission_state": 900,
+        "lane_queue_heads": 1114,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 814,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 282034176,
+      "heapBytes": 64535584
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0511619999997492,
+        "discovery": 7.501210000000356,
+        "selectionToVerifiedBatch": 30.463568999999552,
+        "pricingAndPrediction": 25.874652999999853,
+        "prepareToCommit": 9.680590000000848
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x891939eba12190caf9fbbd04f45b671ff1be8e571f91c117ae7a73eddc868fe7",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 676,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 654
+          }
+        },
+        "probeMs": 0.3066319999998086
+      },
+      "elapsedMs": 74.57118400000036,
+      "heads": 20,
+      "candidates": 104,
+      "candidateReads": 123,
+      "records": 87,
+      "candidateMarginalBytes": 206656,
+      "selectedPayloadBytes": 77864,
+      "batchBytes": 126656,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 87,
+        "batches": 175,
+        "contexts": 1,
+        "event_contents": 487,
+        "event_signatures": 174,
+        "lane_admission_state": 887,
+        "lane_queue_heads": 741,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 799,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 282185728,
+      "heapBytes": 65232560
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0567399999999907,
+        "discovery": 7.500338999999258,
+        "selectionToVerifiedBatch": 29.440910000000258,
+        "pricingAndPrediction": 28.819736000000375,
+        "prepareToCommit": 9.979730000000018
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x1a5e6a38aa6ac411c5619578ab74519379e606185b0fd33a6f7b23435ca66e60",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 657,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 635
+          }
+        },
+        "probeMs": 0.3411339999993288
+      },
+      "elapsedMs": 76.7974549999999,
+      "heads": 20,
+      "candidates": 94,
+      "candidateReads": 109,
+      "records": 78,
+      "candidateMarginalBytes": 205984,
+      "selectedPayloadBytes": 83470,
+      "batchBytes": 126752,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 78,
+        "batches": 157,
+        "contexts": 1,
+        "event_contents": 478,
+        "event_signatures": 156,
+        "lane_admission_state": 878,
+        "lane_queue_heads": 713,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 714,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 282886144,
+      "heapBytes": 64952400
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0847030000004452,
+        "discovery": 10.154622999999447,
+        "selectionToVerifiedBatch": 35.77500400000008,
+        "pricingAndPrediction": 25.352507000000514,
+        "prepareToCommit": 11.643483999999262
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xbc4033191ae7f1b9fbae4f0b721977a546a131aa9a6a55b3be231afaa23865cf",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 1206,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 1184
+          }
+        },
+        "probeMs": 0.36741299999994226
+      },
+      "elapsedMs": 84.01032099999975,
+      "heads": 20,
+      "candidates": 116,
+      "candidateReads": 135,
+      "records": 99,
+      "candidateMarginalBytes": 206400,
+      "selectedPayloadBytes": 71449,
+      "batchBytes": 126368,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 99,
+        "batches": 199,
+        "contexts": 1,
+        "event_contents": 499,
+        "event_signatures": 198,
+        "lane_admission_state": 899,
+        "lane_queue_heads": 1283,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 773,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 283979776,
+      "heapBytes": 66618840
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.077081000000362,
+        "discovery": 7.287819000000127,
+        "selectionToVerifiedBatch": 29.729073999999855,
+        "pricingAndPrediction": 27.380889999999454,
+        "prepareToCommit": 9.31294600000001
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xa8ea99551fe2f201063459571130b97bcc14ec982fd8cba251aa113cdc34d5d4",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 607,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 585
+          }
+        },
+        "probeMs": 0.333491999999751
+      },
+      "elapsedMs": 74.78780999999981,
+      "heads": 20,
+      "candidates": 94,
+      "candidateReads": 108,
+      "records": 77,
+      "candidateMarginalBytes": 206592,
+      "selectedPayloadBytes": 83240,
+      "batchBytes": 126592,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 77,
+        "batches": 155,
+        "contexts": 1,
+        "event_contents": 477,
+        "event_signatures": 154,
+        "lane_admission_state": 877,
+        "lane_queue_heads": 662,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 699,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 285061120,
+      "heapBytes": 66409272
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0045719999998255,
+        "discovery": 7.774842000000717,
+        "selectionToVerifiedBatch": 33.40601699999934,
+        "pricingAndPrediction": 28.75337600000057,
+        "prepareToCommit": 10.10908500000005
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x7816ce675cc2782858ebcde8b8fc88969e094e17cad5f555e79732d58f907536",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 682,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 660
+          }
+        },
+        "probeMs": 0.2965170000006765
+      },
+      "elapsedMs": 81.0478920000005,
+      "heads": 20,
+      "candidates": 94,
+      "candidateReads": 111,
+      "records": 78,
+      "candidateMarginalBytes": 205984,
+      "selectedPayloadBytes": 83470,
+      "batchBytes": 126752,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 78,
+        "batches": 157,
+        "contexts": 1,
+        "event_contents": 478,
+        "event_signatures": 156,
+        "lane_admission_state": 556,
+        "lane_queue_heads": 738,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 678,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 286031872,
+      "heapBytes": 66917320
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.2022890000007465,
+        "discovery": 10.19498399999975,
+        "selectionToVerifiedBatch": 32.57601900000009,
+        "pricingAndPrediction": 26.18039399999998,
+        "prepareToCommit": 11.606987999999546
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0xdf60afea0d676867710f5d2c08c4ba1bf9cd1f9929c88d96e6a82aa87aa13ab3",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 1228,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 1206
+          }
+        },
+        "probeMs": 0.4158159999997224
+      },
+      "elapsedMs": 81.76067400000011,
+      "heads": 20,
+      "candidates": 114,
+      "candidateReads": 134,
+      "records": 97,
+      "candidateMarginalBytes": 206208,
+      "selectedPayloadBytes": 72469,
+      "batchBytes": 126176,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 97,
+        "batches": 195,
+        "contexts": 1,
+        "event_contents": 497,
+        "event_signatures": 194,
+        "lane_admission_state": 897,
+        "lane_queue_heads": 1303,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 779,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 286998528,
+      "heapBytes": 68238200
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.0331249999999272,
+        "discovery": 8.292130000000725,
+        "selectionToVerifiedBatch": 30.036395999999513,
+        "pricingAndPrediction": 26.017698000000564,
+        "prepareToCommit": 10.463237999999365
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x05443260cf7a70b6d890b808e5d0d391af18945733bde9a071a8f073e1aa8a96",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 652,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 630
+          }
+        },
+        "probeMs": 0.44985600000018167
+      },
+      "elapsedMs": 75.8425870000001,
+      "heads": 20,
+      "candidates": 102,
+      "candidateReads": 120,
+      "records": 85,
+      "candidateMarginalBytes": 206592,
+      "selectedPayloadBytes": 78888,
+      "batchBytes": 126592,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 85,
+        "batches": 171,
+        "contexts": 1,
+        "event_contents": 485,
+        "event_signatures": 170,
+        "lane_admission_state": 570,
+        "lane_queue_heads": 715,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 723,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 287940608,
+      "heapBytes": 68806064
+    },
+    {
+      "phasesMs": {
+        "beforeDiscovery": 1.092623999999887,
+        "discovery": 7.2373829999996815,
+        "selectionToVerifiedBatch": 27.689143999999942,
+        "pricingAndPrediction": 26.771152000000257,
+        "prepareToCommit": 9.25402800000029
+      },
+      "transport": "CALLDATA",
+      "batchHash": "0x984e39f5b00003190e453044797d4db06167c784873d2e6ff1a4a3f97ad6fc4c",
+      "blobVersionedHash": null,
+      "discovery": {
+        "rowsRead": 655,
+        "byTable": {
+          "admission_counters": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 1
+          },
+          "producer_scheduler_state": {
+            "heapSequential": 0,
+            "indexEntries": 20
+          },
+          "lane_queue_heads": {
+            "heapSequential": 0,
+            "indexEntries": 633
+          }
+        },
+        "probeMs": 0.3653199999998833
+      },
+      "elapsedMs": 72.04433100000006,
+      "heads": 20,
+      "candidates": 94,
+      "candidateReads": 111,
+      "records": 78,
+      "candidateMarginalBytes": 205984,
+      "selectedPayloadBytes": 83470,
+      "batchBytes": 126752,
+      "rowsRead": {
+        "admission_counters": 4,
+        "batch_members": 78,
+        "batches": 157,
+        "contexts": 1,
+        "event_contents": 478,
+        "event_signatures": 156,
+        "lane_admission_state": 556,
+        "lane_queue_heads": 711,
+        "lanes": 802,
+        "nonce_families": 5,
+        "producer_scheduler_state": 40,
+        "queue_items": 692,
+        "scheduler_state": 2,
+        "sender_budgets": 5,
+        "signer_accounts": 5,
+        "tx_attempts": 1
+      },
+      "rssBytes": 288837632,
+      "heapBytes": 69772088
+    }
+  ]
+}

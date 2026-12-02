@@ -1,0 +1,12 @@
+{
+  "format": "blobbus-security-scanner-v1",
+  "version": "0.76.2",
+  "platform": "Linux-64bit",
+  "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz",
+  "archiveSha256": "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf",
+  "binarySha256": "6a972c69606c7b3ea4c6bdcc6fc9332ea9ad38381624310c1e85cc77345909f3",
+  "checksumsSha256": "802e4ac1418ed967cd3c4b901f4f71ca00b7363ede67778665a22d9f13f58c83",
+  "databaseMaximumAgeHours": 48,
+  "blockingSeverities": ["HIGH", "CRITICAL"],
+  "source": "https://github.com/aquasecurity/trivy/releases/tag/v0.76.2"
+}

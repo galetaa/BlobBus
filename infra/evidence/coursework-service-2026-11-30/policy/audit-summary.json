@@ -1,0 +1,132 @@
+{
+  "recordedAt": "2026-11-30T00:30:16.977413+00:00",
+  "codeCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "headAtSummary": "46e08732b6c029f00ec89165ddb650f77f2acb7f",
+  "laterTestOnlyChanges": [
+    "apps/dashboard/test/event-content.mjs"
+  ],
+  "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+  "runtimeChangesSinceCodeCommit": [],
+  "runtime": {
+    "node": "v22.21.1",
+    "pnpm": "10.18.3",
+    "postgres": "postgres (PostgreSQL) 17.12"
+  },
+  "browser": "143.0.7499.0",
+  "transport": "One disposable PostgreSQL 17.12 cluster per invocation over loopback TCP. Test-local socket/CA paths and dynamic ports are adapted; production grants and TLS verification are unchanged.",
+  "harnessSha256": {
+    "postgres-tcp.sh": "915dec5a9290ddf1ddcb8654787e101f57a75e8e9943a3cfe9759bf86faeb689",
+    "cloud-ca-loader.mjs": "660d13308d8d7a33242b7d5e07e1b0c1da53bcef681ae2680a845201c78c265b",
+    "policy-ui-subset-loader.mjs": "bf16cab8e3b02a606e793bbe900fdea7aeaa93884cf532381509323f64d5bab7"
+  },
+  "browserBuildManifestSha256": "f93a9e78c85614ba64c4d753a36c655f1d69a230a836e45edb09221691c2e118",
+  "state": "PASS_SUBSET",
+  "scope": "Original policy-browser assertions run only before the exact reader-migration boundary via the audit loader. This is not a passing full policy-browser suite.",
+  "test": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "durationMs": 18534.447856,
+    "log": "policy/browser-test.log",
+    "logSha256": "ddd2359ef202d9bde37c139c1ee6888b9804e6b27f63b22c04b3785d9256dcfe"
+  },
+  "stopBoundary": "  await migrateStore(owner, 'reader')\n",
+  "included": [
+    "publisher policy migrations and preserved admission deadlines",
+    "scoped current-policy checks before the boundary",
+    "mobile unsaved-navigation guards including back/forward/reload",
+    "policy validation, activation and durable lost-response recovery",
+    "budget caps and exact decimal accounting",
+    "runtime pause/resume and reconciliation",
+    "retained-batch verification and denied inspection scopes before the boundary"
+  ],
+  "excluded": [
+    "reader migration at the boundary",
+    "native PostgreSQL recovery drill",
+    "all statements after the boundary, including later session-revocation and viewer-role checks",
+    "final full current-policy.json and course manifest export"
+  ],
+  "chainSource": "Fixed local RPC responses with real PostgreSQL and publisher/BFF processes. No live Ethereum publication is qualified.",
+  "screenshots": [
+    {
+      "file": "SC-021.png",
+      "sha256": "b450167c5afb791af76cff1759024ab2127389690f3740d7d86c3259e42bb0f1"
+    },
+    {
+      "file": "SC-022.png",
+      "sha256": "c123ba409eda0ea597494cc9c40f269e412983c6949821cceaa4a3d2ca6a281d"
+    },
+    {
+      "file": "SC-023.png",
+      "sha256": "abfc1485d8b8bcdfd8d2e6ffe80ff6996936cdea18216f8a953d109f3c3f8335"
+    },
+    {
+      "file": "attempt-result.png",
+      "sha256": "227d2ea334136193c0558c75b82c6580650424528d9b8eff492c68c1607f5905"
+    },
+    {
+      "file": "budget-preview.png",
+      "sha256": "2adafa56547a143f3b5dfbb7eb9aa23731dcc76cf4028c43a65b62408cf7ce17"
+    },
+    {
+      "file": "current-policy.png",
+      "sha256": "0084d5d7d9cae91be943717d9723275604ecdd60706fcc02eb470e097422f6d8"
+    },
+    {
+      "file": "profile-mobile.png",
+      "sha256": "1a66712c14db948a99fe7052b249cbf702e6ece94660fcde0affd330e64c42b0"
+    },
+    {
+      "file": "runtime-review.png",
+      "sha256": "f7f8543e42d3bc5cfcb84a2a26b46c4f8ee5e52222d5860952ecaa3a7fe42135"
+    },
+    {
+      "file": "scheduler-flush.png",
+      "sha256": "a204de5022d8e8aaab1ba478ff3f70b48adcbc161b1fca3c5d3f2e234b25643c"
+    },
+    {
+      "file": "validation.png",
+      "sha256": "137fdbad1a91dc5c778549c01b6171792c8447f74d2972e3d83a03f828c9f7e5"
+    }
+  ],
+  "visualReview": {
+    "reviewed": [
+      "SC-021.png",
+      "SC-022.png",
+      "SC-023.png",
+      "profile-mobile.png",
+      "budget-preview.png",
+      "runtime-review.png",
+      "attempt-result.png"
+    ],
+    "result": "Version details, budget preview, runtime confirmation and reconciliation reviewed at mobile width. No observed horizontal overflow or overlapping fields."
+  },
+  "sourceSha256": {
+    "apps/dashboard/test/policy-browser.mjs": "9a54b85a88e496912e4977d2a37cb95cbe757db189ea780407cbd85c2dacc17b",
+    "apps/dashboard/test/policy-navigation.mjs": "91c4cd75e45151fba8a38252f77a2e57184a2e1800a49bdeff717d6aabe629d9",
+    "apps/dashboard/test/policy-money.mjs": "58d77b46cc9b3912220d658ebc177cb3581749a4b8301a8aa74e3f6dd0245b16",
+    "apps/dashboard/test/course-captures.mjs": "7b8e914de2fead8f44da0bb261469b24419804e1a129dca8aa6cf1c02266ac3a",
+    "apps/dashboard/web/pages/[[...segments]].tsx": "65d9e110d51d4b488901ee6cd51935a3c0ffb9f7088177d5d4b3dbbf989629da",
+    "apps/dashboard/web/ui/workbench.css": "2c4b919198ef843871dfe10f40e9277991f7e159f51f3b6d3bd6f7c279ea1b34"
+  },
+  "artifactSha256": {
+    "policy/SC-021.png": "b450167c5afb791af76cff1759024ab2127389690f3740d7d86c3259e42bb0f1",
+    "policy/SC-022.png": "c123ba409eda0ea597494cc9c40f269e412983c6949821cceaa4a3d2ca6a281d",
+    "policy/SC-023.png": "abfc1485d8b8bcdfd8d2e6ffe80ff6996936cdea18216f8a953d109f3c3f8335",
+    "policy/attempt-reconciliation.json": "6e566f53fe99c6442dd9a3ad3dc883e64c8b03c6f835215abc4f16e2ac279068",
+    "policy/attempt-result.png": "227d2ea334136193c0558c75b82c6580650424528d9b8eff492c68c1607f5905",
+    "policy/attempt-settlement.json": "cb6635dceb58acbdf616329cacd7ccaa491b7b0e2a3693612789071f7b287421",
+    "policy/browser-test.log": "ddd2359ef202d9bde37c139c1ee6888b9804e6b27f63b22c04b3785d9256dcfe",
+    "policy/budget-preview.png": "2adafa56547a143f3b5dfbb7eb9aa23731dcc76cf4028c43a65b62408cf7ce17",
+    "policy/current-policy.png": "0084d5d7d9cae91be943717d9723275604ecdd60706fcc02eb470e097422f6d8",
+    "policy/profile-mobile.png": "1a66712c14db948a99fe7052b249cbf702e6ece94660fcde0affd330e64c42b0",
+    "policy/runtime-commands.json": "b0ebc01f79daf51693549424124f5ce4e0a2f1829676b0e7da82faf870e63405",
+    "policy/runtime-review.png": "f7f8543e42d3bc5cfcb84a2a26b46c4f8ee5e52222d5860952ecaa3a7fe42135",
+    "policy/scheduler-flush.png": "a204de5022d8e8aaab1ba478ff3f70b48adcbc161b1fca3c5d3f2e234b25643c",
+    "policy/sender-budget.json": "096d6f3ae21619a12abf8c4f314fa4d0349dde40371fdaec3c46a22977b97b79",
+    "policy/validation.png": "137fdbad1a91dc5c778549c01b6171792c8447f74d2972e3d83a03f828c9f7e5"
+  }
+}

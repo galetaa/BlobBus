@@ -4,18 +4,21 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test:unit": "pnpm --silent --filter @blobbus/chain run build && node --test test/*.test.mjs",
+    "test:unit": "pnpm --silent --filter '@blobbus/demo-producer...' --filter '@blobbus/demo-consumer...' run build && node --test test/*.test.mjs",
     "test:integration": "pnpm --silent --filter @blobbus/db run build && BB_TEST_CLOUD_TLS=1 bash ../db/test/postgres.sh ../ops/test/migrate.integration.mjs"
   },
   "dependencies": {
     "@blobbus/chain": "workspace:*",
     "@blobbus/config": "workspace:*",
     "@blobbus/db": "workspace:*",
+    "@blobbus/observability": "workspace:*",
     "@blobbus/protocol": "workspace:*",
     "@blobbus/sdk": "workspace:*",
-    "zod": "4.1.13"
+    "zod": "4.1.13",
+    "@blobbus/archive": "workspace:*",
+    "pg": "8.16.3"
   },
   "devDependencies": {
-    "pg": "8.16.3"
+    "@types/pg": "8.15.6"
   }
 }

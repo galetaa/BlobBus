@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: 38,400 immutable inputs have bounded per-offer writes, indexed due queues and bounded observation pages
+ok 1 - 38,400 immutable inputs have bounded per-offer writes, indexed due queues and bounded observation pages
+  ---
+  duration_ms: 1152.488822
+  type: 'test'
+  ...
+# {"inputs":38400,"twoOfferWalBytes":152472,"observationPage":256,"liveViewBytes":1726}
+# Subtest: incremental receipt ledger preserves more than 2048 receipts, exact bigint costs, reorg history and atomic cursors
+ok 2 - incremental receipt ledger preserves more than 2048 receipts, exact bigint costs, reorg history and atomic cursors
+  ---
+  duration_ms: 160.118778
+  type: 'test'
+  ...
+# Subtest: durable UNKNOWN and lease generations survive reopen and reject stale worker commits
+ok 3 - durable UNKNOWN and lease generations survive reopen and reject stale worker commits
+  ---
+  duration_ms: 3.252487
+  type: 'test'
+  ...
+# Subtest: orphaning a paid provisional duplicate preserves a different finalized occurrence of the same logical event
+ok 4 - orphaning a paid provisional duplicate preserves a different finalized occurrence of the same logical event
+  ---
+  duration_ms: 2.630941
+  type: 'test'
+  ...
+# Subtest: long preflight and start cursors resume after timeout without re-preparing or re-checking completed inputs
+ok 5 - long preflight and start cursors resume after timeout without re-preparing or re-checking completed inputs
+  ---
+  duration_ms: 228.390362
+  type: 'test'
+  ...
+# Subtest: lost submit survives worker restart, later first offers proceed, and terminal resume never extends the 42-minute horizon
+ok 6 - lost submit survives worker restart, later first offers proceed, and terminal resume never extends the 42-minute horizon
+  ---
+  duration_ms: 144.908171
+  type: 'test'
+  ...
+# Subtest: an unresolved first request cannot consume later due first offers; failed attempts remain in the exported outcome
+ok 7 - an unresolved first request cannot consume later due first offers; failed attempts remain in the exported outcome
+  ---
+  duration_ms: 96.64133
+  type: 'test'
+  ...
+# Subtest: incomplete independent observation stays UNRESOLVED and cannot be repaired by silently adding another drain window
+ok 8 - incomplete independent observation stays UNRESOLVED and cannot be repaired by silently adding another drain window
+  ---
+  duration_ms: 76.303555
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1552.333237

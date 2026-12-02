@@ -56,7 +56,7 @@ export async function qualifyDeliveryReplay({
     { times: 1 },
   )
   await owner.getByRole('button', { name: 'Подтвердить повтор' }).click()
-  await owner.getByText('Ответ потерян.', { exact: false }).waitFor()
+  await owner.getByText('Ответ потерян. Повторите исходную команду, чтобы узнать результат.', { exact: true }).waitFor()
   await owner.reload()
   const resumed = owner.waitForResponse(
     (r) => r.url().endsWith(endpoint) && r.request().method() === 'POST',

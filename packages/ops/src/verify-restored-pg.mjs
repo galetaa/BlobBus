@@ -1,4 +1,4 @@
-// Invoked by the isolated drill, using only its freshly created socket.
+// Invoked by the isolated drill, using its private socket or loopback/SCRAM listener.
 import process from 'node:process'
 import pg from 'pg'
 import { verifyStore } from '@blobbus/db/migrations'
@@ -13,15 +13,23 @@ try {
     "SELECT max(version) AS version,to_regclass('publisher.recovery_nonce_observations') IS NOT NULL AS evidence_table FROM publisher.schema_migrations",
   )
   const previous = schema.version === 11 && !schema.evidence_table
-  for (const store of ['control', 'publisher', 'reader'])
-    await verifyStore(
-      pool,
-      store,
-      store === 'publisher' && previous ? 11 : undefined,
-    )
+  const required = { publisher: false, reader: false, control: false }
+  const minimum = { publisher: 11, reader: 22, control: 22 }
+  for (const store of ['control', 'publisher', 'reader']) {
+    const version = Number((await pool.query('SELECT max(version) AS version FROM ' + store + '.schema_migrations')).rows[0].version)
+    if (!Number.isInteger(version) || version < minimum[store]) throw new Error('MIGRATION_INCOMPATIBLE')
+    // Verify the historical prefix as recorded. Restoring must not renumber or
+    // silently apply migrations before comparing the immutable logical digest.
+    await verifyStore(pool, store, version)
+    try { await verifyStore(pool, store) }
+    catch (error) {
+      if (!(error instanceof Error) || error.message !== 'MIGRATION_REQUIRED') throw error
+      required[store] = true
+    }
+  }
   if (!previous && !schema.evidence_table)
     throw new Error('MIGRATION_INCOMPATIBLE')
-  process.stdout.write(JSON.stringify(previous))
+  process.stdout.write(JSON.stringify(required))
 } finally {
   await pool.end()
 }

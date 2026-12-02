@@ -30,6 +30,9 @@ const versions = {
     'publisher/018_attempt_reconciles.sql',
     'common/005_record_position.sql',
     'publisher/020_intake_evidence.sql',
+    'publisher/021_producer_discovery.sql',
+    'publisher/022_research_comparison.sql',
+    'publisher/023_attempt_replacements.sql',
   ],
   reader: [
     'common/001_types.sql',
@@ -54,6 +57,8 @@ const versions = {
     'reader/020_delivery_replays.sql',
     'reader/021_replay_precondition.sql',
     'common/005_record_position.sql',
+    'reader/023_retrieval_precondition.sql',
+    'reader/024_recovery_operations.sql',
   ],
   control: [
     'common/001_types.sql',
@@ -181,15 +186,25 @@ export async function verifyStore(
   store: StoreName,
   through?: number,
 ) {
-  const files = migrations(store)
   const client = await pool.connect()
   try {
-    const expected = through ?? files.length
-    if (!Number.isInteger(expected) || expected < 1 || expected > files.length)
-      throw new RangeError('Unknown migration version')
-    if ((await checkedVersion(client, store, files)) !== expected)
-      throw new Error('MIGRATION_REQUIRED')
+    await verifyStoreClient(client, store, through)
   } finally {
     client.release()
   }
+}
+
+// Runtime callers can check the ledger on their existing transaction connection.
+// This performs no DDL and never borrows a second connection from a bounded pool.
+export async function verifyStoreClient(
+  client: PoolClient,
+  store: StoreName,
+  through?: number,
+) {
+  const files = migrations(store)
+  const expected = through ?? files.length
+  if (!Number.isInteger(expected) || expected < 1 || expected > files.length)
+    throw new RangeError('Unknown migration version')
+  if ((await checkedVersion(client, store, files)) !== expected)
+    throw new Error('MIGRATION_REQUIRED')
 }

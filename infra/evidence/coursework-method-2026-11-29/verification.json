@@ -1,0 +1,412 @@
+{
+  "format": "blobbus-coursework-code-verification-v1",
+  "date": "2026-11-29",
+  "userTimezone": "Europe/Moscow",
+  "assembledAt": "2026-11-29T16:29:56.224528+00:00",
+  "status": "BLOCKED",
+  "statusMeaning": "Full R1 acceptance remains blocked by open G6/G7 and environment-dependent qualification. This is not an aggregate failure of the implemented update; individual observed results follow.",
+  "verificationAssemblyComplete": true,
+  "branch": "coursework/operations-desk",
+  "inputCommit": "89a2876138aee11720802d4c40c683772452ad94",
+  "testedCodeCommit": "9b74ec9585e9c0b494ca402556701d0977522211",
+  "nextBuildId": "LdhGG4JEMQoUJJC_7sRei",
+  "sourceFingerprint": {
+    "path": "source-files-sha256.json",
+    "fileCount": 650,
+    "sha256": "871d39c539f3ff522d645692e52b6020947b328613c85a4f019759e69607d4c9",
+    "verifiedAfterChecks": true
+  },
+  "environment": {
+    "node": "22.21.1",
+    "pnpm": "10.18.3",
+    "postgresql": "17.12",
+    "foundry": "1.7.1",
+    "solc": "0.8.30",
+    "playwright": "1.58.2",
+    "chromium": "143.0.7499.0",
+    "pinnedChromium145Qualified": false,
+    "postgresTransport": "Disposable real loopback TCP clusters; audit-only loader changes test path/port assumptions, not production auth/RLS/TLS assertions.",
+    "harness": "harness/",
+    "blockers": "observations/environment-blockers.json"
+  },
+  "testCounts": {
+    "unit": {
+      "passed": 147,
+      "failed": 0,
+      "byPackage": {
+        "packages/protocol": 9,
+        "packages/scheduler": 9,
+        "packages/config": 12,
+        "packages/chain": 3,
+        "packages/sdk": 7,
+        "apps/benchmark-runner": 47,
+        "apps/demo-consumer": 11,
+        "packages/ops": 7,
+        "apps/demo-producer": 12,
+        "apps/dashboard": 30
+      }
+    },
+    "contracts": {
+      "passed": 6,
+      "failed": 0,
+      "fuzzRuns": 256
+    },
+    "pythonAnalysis": {
+      "passed": 22,
+      "failed": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "lint",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "startedAt": "2026-11-29T16:19:29.170338+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 7.341,
+      "log": "logs/final_lint.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "startedAt": "2026-11-29T16:19:36.511900+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 9.482,
+      "log": "logs/final_typecheck.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS"
+    },
+    {
+      "name": "build",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "startedAt": "2026-11-29T16:19:45.994426+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 21.866,
+      "log": "logs/final_build.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "pnpm",
+        "test:unit"
+      ],
+      "startedAt": "2026-11-29T16:20:07.861214+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 47.891,
+      "log": "logs/final_unit.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS"
+    },
+    {
+      "name": "contracts",
+      "command": [
+        "pnpm",
+        "test:contracts"
+      ],
+      "startedAt": "2026-11-29T16:20:55.752697+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 1.286,
+      "log": "logs/final_contracts.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS"
+    },
+    {
+      "name": "analysis",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "apps/benchmark-runner/analysis"
+      ],
+      "startedAt": "2026-11-29T16:20:57.039000+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 1.019,
+      "log": "logs/final_analysis.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS"
+    },
+    {
+      "name": "dev",
+      "command": [
+        "pnpm",
+        "test:dev"
+      ],
+      "startedAt": "2026-11-29T16:20:58.058306+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 1,
+      "durationSeconds": 1.229,
+      "log": "logs/final_dev.log",
+      "observedProcessStatus": "FAIL",
+      "assessment": "BLOCKED_ENVIRONMENT",
+      "reason": "Docker executable and Docker Compose/Engine unavailable; infra:up exits 4 before the launcher journey. Raw test process remains FAIL, exit 1."
+    },
+    {
+      "name": "docs",
+      "command": [
+        "pnpm",
+        "docs:check"
+      ],
+      "startedAt": "2026-11-29T16:21:50.238919+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 0.571,
+      "log": "logs/final_docs.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS"
+    },
+    {
+      "name": "course_integrity",
+      "command": [
+        "pnpm",
+        "course:check",
+        "--integrity-only"
+      ],
+      "startedAt": "2026-11-29T16:21:50.810937+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 0.52,
+      "log": "logs/final_course_integrity.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS",
+      "qualification": "Integrity of historical coursework artifacts only; not academic approval, report review or defense readiness."
+    },
+    {
+      "name": "frozen_inputs",
+      "command": [
+        "sha256sum",
+        "-c",
+        "apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "startedAt": "2026-11-29T16:21:51.330918+00:00",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "exitCode": 0,
+      "durationSeconds": 0.006,
+      "log": "logs/final_frozen_inputs.log",
+      "observedProcessStatus": "PASS",
+      "assessment": "PASS",
+      "checkedFiles": 11
+    },
+    {
+      "name": "jobs_method_final",
+      "scope": "Full production Jobs/benchmark browser suite including method, network configuration states and research catalog",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/audit/tools/postgres-tcp.sh",
+        "../../apps/dashboard/test/browser.test.mjs"
+      ],
+      "testEnvironment": {
+        "BB_CHROMIUM_PATH": "/tmp/chromium",
+        "NODE_OPTIONS": "--loader /workspace/scratch/988189d51dc5/audit/tools/cloud-ca-loader.mjs",
+        "BB_UI_EVIDENCE_DIR": "/workspace/scratch/988189d51dc5/audit/artifacts/method-ui-20261129"
+      },
+      "exitCode": 0,
+      "durationSeconds": 58.837,
+      "log": "logs/jobs_method_final.log",
+      "assessment": "PASS",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "nextBuildId": "LdhGG4JEMQoUJJC_7sRei"
+    },
+    {
+      "name": "policy_ui_subset_final",
+      "scope": "POLICY_UI_SUBSET: stops exactly before reader migration; native PostgreSQL recovery drill and all later checks excluded",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/audit/tools/postgres-tcp.sh",
+        "../../apps/dashboard/test/policy-browser.mjs"
+      ],
+      "testEnvironment": {
+        "BB_CHROMIUM_PATH": "/tmp/chromium",
+        "NODE_OPTIONS": "--loader /workspace/scratch/988189d51dc5/audit/tools/policy-ui-subset-loader.mjs",
+        "BB_POLICY_EVIDENCE": "/workspace/scratch/988189d51dc5/audit/artifacts/policy-ui-20261129"
+      },
+      "exitCode": 0,
+      "durationSeconds": 22.133,
+      "log": "logs/policy_ui_subset_final.log",
+      "assessment": "PASS",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "nextBuildId": "LdhGG4JEMQoUJJC_7sRei"
+    },
+    {
+      "name": "research_ui_final",
+      "scope": "Real PostgreSQL API lifecycle plus Chromium research preflight/run/verification/pinned export/RBAC/corrupt command recovery",
+      "command": [
+        "bash",
+        "/workspace/scratch/988189d51dc5/audit/tools/postgres-tcp.sh",
+        "../../apps/dashboard/test/benchmark-research.mjs"
+      ],
+      "testEnvironment": {
+        "BB_CHROMIUM_PATH": "/tmp/chromium",
+        "NODE_OPTIONS": "--loader /workspace/scratch/988189d51dc5/audit/tools/cloud-ca-loader.mjs",
+        "BB_TEST_RESEARCH_BROWSER": "1",
+        "BB_RESEARCH_BROWSER_EVIDENCE": "/workspace/scratch/988189d51dc5/audit/artifacts/research-ui-20261129"
+      },
+      "exitCode": 0,
+      "durationSeconds": 27.236,
+      "log": "logs/research_ui_final.log",
+      "assessment": "PASS",
+      "gitCommitAtStart": "9b74ec9585e9c0b494ca402556701d0977522211",
+      "nextBuildId": "LdhGG4JEMQoUJJC_7sRei"
+    }
+  ],
+  "supplementalChecks": [
+    {
+      "name": "cloud SQL/BFF schema/replay regression",
+      "assessment": "PASS",
+      "log": "logs/cloud_fix_workspace_final.log"
+    },
+    {
+      "name": "cloud RLS/pool role isolation",
+      "assessment": "PASS",
+      "log": "logs/cloud_fix_rls.log"
+    },
+    {
+      "name": "BFF auth/CSRF/roles/password lifecycle",
+      "assessment": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 37.78,
+      "log": "logs/dashboard_auth_method_final.log"
+    },
+    {
+      "name": "cloud browser stale/outage/diagnostics",
+      "assessment": "PASS",
+      "exitCode": 0,
+      "durationSeconds": 14.28,
+      "log": "logs/cloud_browser_method_final_retry.log"
+    },
+    {
+      "name": "network durable commands and production HTTP adapter fixtures",
+      "assessment": "PASS",
+      "passed": 16,
+      "failed": 0,
+      "log": "logs/network_tests_commands.log"
+    }
+  ],
+  "supplementalQualification": "Component runs made during implementation before the final code commit; their exact commit/source snapshot was not captured per run. Final whole-workspace unit/build and the three final browser suites above are tied to testedCodeCommit.",
+  "resolvedTestFailure": {
+    "log": "logs/cloud_browser_method_final.log",
+    "observedExitCode": 1,
+    "cause": "The cloud read outage and write error rendered the same message twice; the read message was corrected to distinguish unavailable current data from unconfirmed writes.",
+    "recheckLog": "logs/cloud_browser_method_final_retry.log",
+    "recheckExitCode": 0
+  },
+  "researchBrowserEvidence": "observations/research-browser-evidence.json",
+  "researchReport": "observations/research-report.json",
+  "qualificationLimits": [
+    {
+      "id": "G6",
+      "status": "BLOCKED",
+      "reason": "No normative 100000-event/600-tick run on the 4-vCPU/8-GiB/SSD reference host. Diagnostic timings do not meet or replace acceptance.",
+      "evidence": "../coursework-scheduler-2026-11-29/summary.json"
+    },
+    {
+      "id": "G7",
+      "status": "NOT_RUN",
+      "reason": "Full frozen training/held-out statistical campaign was not executed in this update. Executable catalog, fault replay, small runs and report verification are implemented and tested."
+    },
+    {
+      "id": "LIVE_NETWORK",
+      "status": "NOT_RUN",
+      "reason": "New network sources have not been newly qualified against an external execution/consensus-node deployment or paid testnet. Loopback HTTP fixtures are not a live-chain acceptance run."
+    },
+    {
+      "id": "TWO_PHYSICAL_MACHINES",
+      "status": "USER_CONFIRMED",
+      "reason": "Owner confirms machine A hosts server and real PostgreSQL, machine B accesses it. No new two-device tool observation is claimed; historical physicalDevices:1 remains unchanged.",
+      "evidence": "../../../coursework/evidence/two-machine-owner-confirmation.json"
+    },
+    {
+      "id": "NATIVE_POSTGRES_RECOVERY",
+      "status": "BLOCKED",
+      "reason": "POLICY_UI_SUBSET stops before reader migration/native recovery; subsequent original assertions are not included in its PASS."
+    },
+    {
+      "id": "DOCKER_LAUNCHER",
+      "status": "BLOCKED",
+      "reason": "test:dev process exits 1 because Docker/Compose/Engine are unavailable; raw FAIL retained."
+    },
+    {
+      "id": "PINNED_BROWSER",
+      "status": "NOT_RUN",
+      "reason": "Available Chromium 143 used instead of the pinned Chromium 145."
+    }
+  ],
+  "academicReportAndPresentation": "OUT_OF_SCOPE",
+  "rawRecords": [
+    "observations/final_coursework_checks.json",
+    "observations/final_ui_evidence_results.json"
+  ],
+  "documentationChecks": [
+    {
+      "name": "docs_build_delivery",
+      "command": [
+        "pnpm",
+        "docs:build"
+      ],
+      "startedAt": "2026-11-29T16:30:13.389813+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.684,
+      "log": "logs/docs_build_delivery.log",
+      "assessment": "PASS",
+      "qualification": "Documentation assembly/link/traceability and diff-format verification; application code unchanged."
+    },
+    {
+      "name": "docs_check_delivery",
+      "command": [
+        "pnpm",
+        "docs:check"
+      ],
+      "startedAt": "2026-11-29T16:30:14.074339+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.531,
+      "log": "logs/docs_check_delivery.log",
+      "assessment": "PASS",
+      "qualification": "Documentation assembly/link/traceability and diff-format verification; application code unchanged."
+    },
+    {
+      "name": "diff_check_delivery",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "startedAt": "2026-11-29T16:30:14.605897+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.022,
+      "log": "logs/diff_check_delivery.log",
+      "assessment": "PASS",
+      "qualification": "Documentation assembly/link/traceability and diff-format verification; application code unchanged."
+    }
+  ],
+  "artifactWhitespaceCheck": {
+    "unfilteredExitCode": 2,
+    "reason": "Verbatim subprocess logs, archived harness and diagnostic patches retain original trailing/EOF whitespace. They are preserved byte-for-byte rather than edited to satisfy a source formatting check.",
+    "excludedRawArtifactPaths": [
+      "infra/evidence/coursework-method-2026-11-29/logs/**",
+      "infra/evidence/coursework-method-2026-11-29/harness/**",
+      "infra/evidence/coursework-scheduler-2026-11-29/candidate-reproduction.patch",
+      "infra/evidence/coursework-scheduler-2026-11-29/predictor-worktree-context.patch"
+    ],
+    "sourceAndDocumentationCheck": "git diff --cached --check with only these raw artifacts excluded"
+  }
+}

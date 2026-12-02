@@ -8,7 +8,7 @@ import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 
-from heldout_release import TRAINING, checked_json, registry
+from heldout_release import TRAINING, TRAINING_PIN, checked_json, registry
 from pack_heldout import archived_files
 from paired import describe, require, sha256_file
 
@@ -43,17 +43,18 @@ def restore_chunk(path, ref, target, seeds, presets):
         require(proc.wait() == 0 and not expected, "incomplete seed chunk")
 
 
-def verify(evidence, index_digest):
+def verify(evidence, index_digest, training_dir=None):
     index = checked_json(evidence / "verification.json", index_digest)
     reg = checked_json(evidence / "registry.json", index["registrySha256"])
-    require(reg == registry(), "different training release")
+    require(reg == registry(training_dir or TRAINING, reg["trainingIndexSha256"] if training_dir else TRAINING_PIN),
+            "different training release")
     cells = reg["cells"]
     require(len(cells) == len(index["cells"]), "incomplete cell set")
     for ref, summary in zip(cells, index["cells"]):
         key = [ref[k] for k in ("scenario", "content", "fee")]
         require(key == summary["cell"], "cell mismatch")
         source = evidence.joinpath(*key)
-        selection = checked_json(TRAINING / ref["selection"], ref["selectionSha256"])
+        selection = checked_json((training_dir or TRAINING) / ref["selection"], ref["selectionSha256"])
         cell = selection["cell"]
         report = checked_json(source / "comparison.json", summary["comparisonSha256"])
         require(
@@ -104,5 +105,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
     parser.add_argument("index_sha256")
+    parser.add_argument("--training", type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify(args.evidence, args.index_sha256)))
+    print(json.dumps(verify(args.evidence, args.index_sha256, args.training)))

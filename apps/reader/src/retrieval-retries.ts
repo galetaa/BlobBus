@@ -18,6 +18,7 @@ function receipt(row: QueryResultRow, appId: string) {
     publicationId: row.publication_id,
     reason: row.reason,
     source: row.source_selector ?? undefined,
+    expectedGeneration: row.requested_generation ?? undefined,
     status: row.error_code
       ? 'FAILED'
       : row.result
@@ -48,7 +49,7 @@ export async function submitRetrievalRetry(
   requestId: string,
   allowed: readonly Source[],
 ) {
-  const { reason, source } = retrievalRetryRequest.parse(body)
+  const { reason, source, expectedGeneration } = retrievalRetryRequest.parse(body)
   return inTransaction(db, async (c) => {
     await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [
       'reader.retry/' + actor + '/' + key,
@@ -64,7 +65,8 @@ export async function submitRetrievalRetry(
         prior.context_id !== ctx ||
         prior.publication_id !== publicationId ||
         prior.reason !== reason ||
-        prior.source_selector !== (source ?? null)
+        prior.source_selector !== (source ?? null) ||
+        prior.requested_generation !== (expectedGeneration ?? null)
       )
         throw new Error('IDEMPOTENCY_KEY_REUSED')
       return receipt(prior, appId)
@@ -72,13 +74,15 @@ export async function submitRetrievalRetry(
     const {
       rows: [target],
     } = await c.query(
-      `SELECT j.state,p.transport,p.direct_call,b.canonical,pc.availability,sc.halted_reason FROM reader.publications p
+      `SELECT j.state,j.generation,p.transport,p.direct_call,b.canonical,pc.availability,sc.halted_reason FROM reader.publications p
       JOIN reader.contexts x ON x.id=p.context_id JOIN reader.chain_blocks b ON b.chain_id=p.chain_id AND b.block_hash=p.block_hash
       JOIN reader.scan_cursors sc ON sc.context_id=x.id JOIN reader.publication_contents pc ON pc.publication_id=p.id
       JOIN reader.retrieval_jobs j ON j.publication_id=p.id WHERE x.id=$1 AND x.app_id=$2 AND p.id=$3 FOR UPDATE OF j`,
       [ctx, dbBytes(appId), publicationId],
     )
     if (!target) throw new Error('NOT_FOUND')
+    if (expectedGeneration !== undefined && target.generation !== expectedGeneration)
+      throw new Error('REVISION_CONFLICT')
     if (target.halted_reason) throw new Error('READER_HALTED')
     if (
       !target.direct_call ||
@@ -95,9 +99,9 @@ export async function submitRetrievalRetry(
     const {
       rows: [operation],
     } = await c.query(
-      `INSERT INTO reader.retrieval_retries(context_id,publication_id,actor_id,command_key,reason,source_selector,request_id)
-      VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT DO NOTHING RETURNING *`,
-      [ctx, publicationId, actor, key, reason, source ?? null, requestId],
+      `INSERT INTO reader.retrieval_retries(context_id,publication_id,actor_id,command_key,reason,source_selector,request_id,requested_generation)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING RETURNING *`,
+      [ctx, publicationId, actor, key, reason, source ?? null, requestId, expectedGeneration ?? null],
     )
     if (!operation) throw new Error('RETRIEVAL_RETRY_PENDING')
     return receipt(operation, appId)

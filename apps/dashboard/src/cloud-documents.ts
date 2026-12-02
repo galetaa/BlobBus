@@ -6,6 +6,7 @@ import type { CloudIdentity } from '@blobbus/db/cloud'
 import type { ReaderEventClient } from '@blobbus/sdk/reader-event'
 import { AuthError } from './password.js'
 import { WorkspaceCloud, CloudRevisionConflict, revision } from './cloud.js'
+import { cloudReceipt } from './cloud-receipts.js'
 
 const hash = z.string().regex(/^0x[0-9a-f]{64}$/),
   addr = z.string().regex(/^0x[0-9a-f]{40}$/)
@@ -248,19 +249,14 @@ export class CloudDocuments {
     const oldReceipt = async (c: PoolClient) => {
       const old = (
         await c.query(
-          'SELECT operation_id,resource_id,request_hash,result_revision,resource_deleted,workspace_id FROM bb_cloud.operation_receipts WHERE actor_id=$1 AND idempotency_key=$2',
+          'SELECT operation_id,resource_id,request_hash,result_revision,resource_deleted,workspace_id,actor_id,kind FROM bb_cloud.operation_receipts WHERE actor_id=$1 AND idempotency_key=$2',
           [actor.userId, key],
         )
       ).rows[0]
       if (!old) return null
       if (old.workspace_id !== w || !timingSafeEqual(old.request_hash, hash))
         throw new AuthError(409, 'IDEMPOTENCY_KEY_MISMATCH')
-      return {
-        operationId: String(old.operation_id),
-        resourceId: String(old.resource_id),
-        revision: String(old.result_revision),
-        deleted: Boolean(old.resource_deleted),
-      }
+      return cloudReceipt(c, old)
     }
     if (create && 'eventId' in create) {
       const old = await this.cloud.scoped(actor, w, async (c) => {
@@ -445,6 +441,7 @@ export class CloudDocuments {
         resourceId,
         revision: String(revision),
         deleted: Boolean(deleted),
+        resourceDeleted: Boolean(deleted),
       }
     })
   }

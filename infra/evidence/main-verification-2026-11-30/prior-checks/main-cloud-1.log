@@ -1,0 +1,52 @@
+
+> blobbus@ test:cloud /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --filter @blobbus/db test:cloud && pnpm --filter @blobbus/dashboard test:cloud
+
+
+> @blobbus/db@1.0.0 test:cloud /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/db
+> pnpm run build && BB_TEST_CLOUD_TLS=1 bash test/postgres.sh test/cloud-rls.mjs
+
+
+> @blobbus/db@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/db
+> tsc -b
+
+TAP version 13
+# Subtest: Cloud roles isolate installations, memberships, apps, private views and append-only receipts across pooled transactions
+ok 1 - Cloud roles isolate installations, memberships, apps, private views and append-only receipts across pooled transactions
+  ---
+  duration_ms: 813.72743
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1033.0093
+
+> @blobbus/dashboard@1.0.0 test:cloud /workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/dashboard
+> tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/cloud-workspace.mjs
+
+
+> @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/demo-producer
+> tsc -b
+
+TAP version 13
+# Subtest: Workspace BFF with separate control/application databases checks current sessions, membership, two concurrent profile revisions and safe command replay
+ok 1 - Workspace BFF with separate control/application databases checks current sessions, membership, two concurrent profile revisions and safe command replay
+  ---
+  duration_ms: 2016.607906
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2386.187465

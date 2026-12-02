@@ -1,0 +1,164 @@
+{
+  "format": "blobbus-main-final-packaging-audit-v1",
+  "checkedAt": "2026-11-30T04:28:04.900515+00:00",
+  "state": "PASS",
+  "scope": "Read-only committed source selection audit. Does not assert clean-build/install success, independent acceptance, live chain qualification, or security clearance.",
+  "commit": "c0f64e49fe51b77e957face29f78cdd66ce7a39c",
+  "treeOid": "31ef6a0ae3bff34006f5e1e60ec1d73c4388082d",
+  "repository": "/workspace/scratch/988189d51dc5/work/BlobBus-unlib",
+  "commands": [
+    [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "git",
+      "ls-tree",
+      "-rz",
+      "--full-tree",
+      "c0f64e49fe51b77e957face29f78cdd66ce7a39c",
+      "--",
+      "infra/evidence"
+    ],
+    [
+      "git",
+      "show",
+      "c0f64e49fe51b77e957face29f78cdd66ce7a39c:scripts/release/main-evidence-inputs.txt"
+    ],
+    [
+      "git",
+      "show",
+      "c0f64e49fe51b77e957face29f78cdd66ce7a39c:scripts/release/bundle.py"
+    ],
+    [
+      "python",
+      "-B",
+      "exec(compile(committed_bundle_bytes)); source_paths(commit); source_files(commit)"
+    ],
+    [
+      "git",
+      "show",
+      "c0f64e49fe51b77e957face29f78cdd66ce7a39c:scripts/release/recovery-inputs.txt"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "refs/heads/coursework/operations-desk"
+    ],
+    [
+      "git",
+      "show",
+      "<baseline-or-commit>:<frozen-file-or-AGENTS.md>"
+    ]
+  ],
+  "checks": {
+    "headMatchesRequestedCommit": true,
+    "workingTreeCleanBeforeAndAfter": true,
+    "mainEvidenceExactly345CommittedRegularBlobs": true,
+    "actualSourcePathsAndExpandedSourcesCoverMainEvidence": true,
+    "recoveryInputsPresentRegularAndIncluded": true,
+    "frozenRequirementsAndProtocolChecksumUnchanged": true,
+    "courseBranchUnchanged": true,
+    "previousAgentsExactPrefix": true,
+    "mainAgentsAuthorizationAppendPresent": true,
+    "r1StatusIncluded": true
+  },
+  "mainEvidence": {
+    "manifestPath": "scripts/release/main-evidence-inputs.txt",
+    "manifestSha256": "16fc015540c44f5e2059de849ae652771aabe42a26218d63ef7f67fe45104216",
+    "count": 345,
+    "committedRegularBlobCount": 345,
+    "committedIndexSha256": "63b90e8b0f4ae9484d8f8c77bb9186764ca54d9cea48e025d34b0727fbd02e27",
+    "countsByDirectory": {
+      "main-continuation-2026-11-30": 4,
+      "main-operations-2026-11-30": 15,
+      "main-recovery-2026-11-30": 19,
+      "main-research-2026-11-30": 79,
+      "main-scheduler-2026-11-30": 65,
+      "main-security-2026-11-30": 25,
+      "main-verification-2026-11-30": 138
+    },
+    "missing": [],
+    "extra": [],
+    "duplicates": [],
+    "invalidPaths": [],
+    "nonregular": []
+  },
+  "sourceSelection": {
+    "implementationSha256": "ed0e04f83854098c783224b63e92d04f5b029ba3de655fef67e0b44bddf52cc7",
+    "sourcePathsCount": 382,
+    "sourcePathsSha256": "394cbac2749fcbe6d3eaf9a4a546a094169b9c6bab722c3ce0aa0cc31cab324e",
+    "expandedSourceFilesCount": 1312,
+    "expandedSourceIndexSha256": "6b8a57c7b08e3a160944c9240b73503a45729c83ae2d7ed5b48999280e78f289",
+    "mainEvidenceMissingFromPaths": [],
+    "mainEvidenceMissingFromExpandedSources": [],
+    "extraMainEvidenceInExpandedSources": [],
+    "mainEvidenceWrongOid": []
+  },
+  "recovery": {
+    "manifestPath": "scripts/release/recovery-inputs.txt",
+    "manifestSha256": "5ba0c4dec19d47996f4387bf5b5b5afc6e0e8bd756363e190a16e74de2988ed6",
+    "inputs": [
+      {
+        "path": "infra/evidence/release-electra-78ee25a/candidate.tar.gz",
+        "metadata": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "09f190296b394a24a1c8c77259ffd1683c11930f"
+        },
+        "inSourcePaths": true,
+        "inExpandedSources": true,
+        "expandedOidMatches": true,
+        "sha256": "2280dbd5525cf7c5a587f8f6545fd25d6e8dddce534f1b30753fbd2803e765e2"
+      }
+    ]
+  },
+  "preservation": {
+    "baselineRevision": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+    "courseBranchActual": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+    "frozen": [
+      {
+        "path": "SPEC_BASELINE.md",
+        "unchanged": true,
+        "sha256": "c02ddbbe18b4c46cad91a7fbdc4695ac57b2e886e3c8a9be58c0f695e4f4da8c"
+      },
+      {
+        "path": "apps/benchmark-runner/protocol/SHA256SUMS",
+        "unchanged": true,
+        "sha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4"
+      },
+      {
+        "path": "docs/05_SCHEDULER.md",
+        "unchanged": true,
+        "sha256": "d921b995a79edb9a0fe9f3be7f40e8620a3fec1a4aaea53d46aaa8ec8e5e6728"
+      },
+      {
+        "path": "docs/13_BENCHMARKS.md",
+        "unchanged": true,
+        "sha256": "804b46923c542dac0107235c0b0a878362018e7a87d7d422c3ad83c48505d370"
+      },
+      {
+        "path": "docs/19_ADR.md",
+        "unchanged": true,
+        "sha256": "e8cf3431da1480eec146a26d576c662afe0fcf0336e3ce463e028bdfafe4ee7d"
+      },
+      {
+        "path": "docs/20_SOURCES.md",
+        "unchanged": true,
+        "sha256": "87ac1cbb45c9f0d0ed1ba916b0e837a06d0369282a17bbb693b7fbbe492ae640"
+      }
+    ],
+    "agentsBaselineSha256": "06e130f076dea4fe3296d120ccad9faf5135c1e4e44845f211a3bc0ea4bcfb71",
+    "agentsCurrentSha256": "05bc7529444b723b75438139977092ea2afd943108c4e3a49780d06f60920062",
+    "agentsPriorBytesPreserved": true,
+    "agentsAppendedBytes": 2767
+  },
+  "mutationPolicy": "No repository edits, suites, builds, installs, or runtime mutations; this report is the only output, outside the repository."
+}

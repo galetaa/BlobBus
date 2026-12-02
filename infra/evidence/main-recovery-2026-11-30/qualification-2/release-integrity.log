@@ -1,0 +1,13 @@
+test_only_external_trust_and_complete_signed_evidence_can_confirm_decision (test_signature.SignedDecisionTests.test_only_external_trust_and_complete_signed_evidence_can_confirm_decision) ... ok
+test_common_migration_cannot_move_between_stores (test_verify.ReleaseReviewTests.test_common_migration_cannot_move_between_stores) ... ok
+test_links_are_rejected_before_hashing (test_verify.ReleaseReviewTests.test_links_are_rejected_before_hashing) ... ok
+test_no_replace_publication_preserves_an_existing_empty_directory (test_verify.ReleaseReviewTests.test_no_replace_publication_preserves_an_existing_empty_directory) ... ok
+test_offline_m0_proof_and_payload (test_verify.ReleaseReviewTests.test_offline_m0_proof_and_payload) ... ok
+test_r1_scope_and_trace (test_verify.ReleaseReviewTests.test_r1_scope_and_trace) ... ok
+test_release_preserves_the_documented_make_entrypoint (test_verify.ReleaseReviewTests.test_release_preserves_the_documented_make_entrypoint) ... ok
+test_roundtrip_must_belong_to_deployment_and_include_retrieval (test_verify.ReleaseReviewTests.test_roundtrip_must_belong_to_deployment_and_include_retrieval) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.483s
+
+OK

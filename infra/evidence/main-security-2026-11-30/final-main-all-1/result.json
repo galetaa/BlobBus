@@ -1,0 +1,125 @@
+{
+  "format": "blobbus-security-scan-v1",
+  "startedAt": "2026-11-30T04:24:05.175966+00:00",
+  "scope": "all",
+  "state": "BLOCKED",
+  "scanner": {
+    "format": "blobbus-security-scanner-v1",
+    "version": "0.76.2",
+    "platform": "Linux-64bit",
+    "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz",
+    "archiveSha256": "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf",
+    "binarySha256": "6a972c69606c7b3ea4c6bdcc6fc9332ea9ad38381624310c1e85cc77345909f3",
+    "checksumsSha256": "802e4ac1418ed967cd3c4b901f4f71ca00b7363ede67778665a22d9f13f58c83",
+    "databaseMaximumAgeHours": 48,
+    "blockingSeverities": [
+      "HIGH",
+      "CRITICAL"
+    ],
+    "source": "https://github.com/aquasecurity/trivy/releases/tag/v0.76.2"
+  },
+  "checks": [
+    {
+      "name": "source",
+      "target": ".",
+      "state": "PASSED",
+      "exitCode": 0,
+      "blockingVulnerabilities": 0,
+      "secretFindings": 0,
+      "packages": 305,
+      "severities": {},
+      "report": "source.json",
+      "sha256": "e47a3903e3096655b44024f48194179265a4c7f0e1e4bacc99c354bc61786bc0"
+    },
+    {
+      "name": "image-1",
+      "target": "bitnamilegacy/minio:2025.7.23-debian-12-r5@sha256:6dabb4a2088c9a79908de3bc05f4586c23ad2182c8908e7e3acbf61c1467fb20",
+      "state": "FAILED",
+      "exitCode": 0,
+      "blockingVulnerabilities": 441,
+      "secretFindings": 0,
+      "packages": 802,
+      "severities": {
+        "HIGH": 407,
+        "LOW": 244,
+        "MEDIUM": 512,
+        "UNKNOWN": 33,
+        "CRITICAL": 34
+      },
+      "report": "image-1.json",
+      "sha256": "c27e210c56953273c24e307dbe429e5152b911cc2b8a14c93a08805aabac8aa4"
+    },
+    {
+      "name": "image-2",
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a",
+      "state": "FAILED",
+      "exitCode": 0,
+      "blockingVulnerabilities": 75,
+      "secretFindings": 0,
+      "packages": 122,
+      "severities": {
+        "MEDIUM": 93,
+        "LOW": 62,
+        "CRITICAL": 3,
+        "HIGH": 72,
+        "UNKNOWN": 2
+      },
+      "report": "image-2.json",
+      "sha256": "6dcfbed18f330e721894166dee908b1a8d9638bd5d5b659758ff38defd9ed21f"
+    },
+    {
+      "name": "image-3",
+      "target": "ethpandaops/ethereum-genesis-generator@sha256:ed2db86935eadd9727e56b2bf3849a01791e13271758955c69254709989bb98b",
+      "state": "BLOCKED",
+      "exitCode": 1,
+      "reason": "SCAN_TARGET_UNAVAILABLE"
+    },
+    {
+      "name": "image-4",
+      "target": "postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+      "state": "FAILED",
+      "exitCode": 0,
+      "blockingVulnerabilities": 145,
+      "secretFindings": 1,
+      "packages": 159,
+      "severities": {
+        "LOW": 204,
+        "HIGH": 141,
+        "MEDIUM": 245,
+        "UNKNOWN": 31,
+        "CRITICAL": 4
+      },
+      "report": "image-4.json",
+      "sha256": "5782f12967036ee91c92cc9ae6d640122705e04e33b560b31110182ebdf79921"
+    },
+    {
+      "name": "image-5",
+      "target": "sigp/lighthouse@sha256:870934e38931d1a0f6cf47ff976e246a08a4b5509b84ff585aa2233e76744aa8",
+      "state": "FAILED",
+      "exitCode": 0,
+      "blockingVulnerabilities": 9,
+      "secretFindings": 0,
+      "packages": 104,
+      "severities": {
+        "HIGH": 9,
+        "MEDIUM": 248,
+        "LOW": 120
+      },
+      "report": "image-5.json",
+      "sha256": "066cb72e9cec0ebc79d2532991a5b89861e0d7161a986c477d4a9ec2911aae4d"
+    }
+  ],
+  "database": {
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-12-01T01:09:37.996427975Z",
+      "UpdatedAt": "2026-11-30T01:09:37.996428235Z",
+      "DownloadedAt": "2026-11-30T02:13:23.39719662Z"
+    },
+    "sha256": "851f563b61bc395e49b9a478ce02f919acdb193f8d9c4397f77b764ccb7c545d"
+  },
+  "sourcePinsSha256": "959efc2ace1f90576d85289b0a2c7021dcd40c5debcbc00d675c337a1dc10826",
+  "sourcesAndDatabaseUnchanged": true,
+  "reason": "INCOMPLETE_SCAN_COVERAGE",
+  "finishedAt": "2026-11-30T04:25:07.378614+00:00"
+}

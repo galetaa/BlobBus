@@ -158,11 +158,16 @@ export function packBaseline(
   const lanes = prefixes
     .filter((l) => l.length)
     .map((records) => ({ records, index: 0 }))
-  checkInitial(
-    lanes.map((l) => head(l, nowMs)!),
-    nowMs,
-    0,
-  )
+  const initial = lanes.map((l) => head(l, nowMs)!)
+  // The production weighted selector's initial discovery window is bounded to
+  // 256 heads. FIFO/whole-group baselines evaluate the whole declared in-memory
+  // cohort, which can contain 400 W4 lanes. Keep every head/clock guard without
+  // silently dropping contenders or weakening global lane uniqueness.
+  if (new Set(initial.map(h => h.laneId)).size !== initial.length)
+    throw Error('INVALID_QUEUE_SNAPSHOT')
+  checkInitial([], nowMs, 0)
+  for (let offset = 0; offset < initial.length; offset += 256)
+    checkInitial(initial.slice(offset, offset + 256), nowMs, 0)
   if (
     !Number.isSafeInteger(timeoutMs) ||
     timeoutMs < 0 ||

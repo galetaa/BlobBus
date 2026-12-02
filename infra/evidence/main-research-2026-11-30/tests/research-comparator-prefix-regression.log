@@ -1,0 +1,77 @@
+(node:23) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:53) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary worker needs no optional research environment variables
+ok 1 - ordinary worker needs no optional research environment variables
+  ---
+  duration_ms: 1.069099
+  type: 'test'
+  ...
+# Subtest: all eight isolated policies use durable admission, common budget/nonce, real signing and valid KZG
+    # Subtest: calldata_immediate_v1
+    ok 1 - calldata_immediate_v1
+      ---
+      duration_ms: 180.657562
+      type: 'test'
+      ...
+    # Subtest: calldata_batched_v1
+    ok 2 - calldata_batched_v1
+      ---
+      duration_ms: 1510.15083
+      type: 'test'
+      ...
+    # Subtest: blob_full_timeout_v1
+    ok 3 - blob_full_timeout_v1
+      ---
+      duration_ms: 149.041572
+      type: 'test'
+      ...
+    # Subtest: bam_like_v1
+    ok 4 - bam_like_v1
+      ---
+      duration_ms: 139.425881
+      type: 'test'
+      ...
+    # Subtest: auto_current_v1
+    ok 5 - auto_current_v1
+      ---
+      duration_ms: 90.439407
+      type: 'test'
+      ...
+    # Subtest: edf_drr_auto_v1
+    ok 6 - edf_drr_auto_v1
+      ---
+      duration_ms: 95.43736
+      type: 'test'
+      ...
+    # Subtest: amfs_adapt_v1
+    ok 7 - amfs_adapt_v1
+      ---
+      duration_ms: 142.790595
+      type: 'test'
+      ...
+    # Subtest: blobbus_v1
+    ok 8 - blobbus_v1
+      ---
+      duration_ms: 91.390139
+      type: 'test'
+      ...
+    1..8
+ok 2 - all eight isolated policies use durable admission, common budget/nonce, real signing and valid KZG
+  ---
+  duration_ms: 3819.610161
+  type: 'test'
+  ...
+1..2
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4175.377432

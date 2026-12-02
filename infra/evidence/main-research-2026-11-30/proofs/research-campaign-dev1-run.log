@@ -1,0 +1,22 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1001", "status": "VERIFIED", "newlyVerified": 1}
+(node:45) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1002", "status": "VERIFIED", "newlyVerified": 2}
+(node:70) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1003", "status": "VERIFIED", "newlyVerified": 3}
+(node:95) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1004", "status": "VERIFIED", "newlyVerified": 4}
+(node:120) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1005", "status": "VERIFIED", "newlyVerified": 5}
+(node:145) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"status": "PAUSED", "reason": "RUN_COUNT_LIMIT", "planSha256": "fc31ca1b924cffab6eda24f23a84a349c393c46a81d5deb96bcb06aa00e027f5", "newlyVerified": 5, "retainedBytes": 11671712}

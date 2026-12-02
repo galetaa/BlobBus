@@ -1,5 +1,7 @@
 import { courseCaptures } from './course-captures.mjs'
 import { checkPolicyMoney } from './policy-money.mjs'
+import { checkPolicyNavigation } from './policy-navigation.mjs'
+import { qualifyOperatorRunbooks } from './ops-runbooks.mjs'
 import { flushNetwork } from '../../publisher/test/flush-network.mjs'
 import {
   provisionSender,
@@ -242,6 +244,7 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
   await page
     .getByRole('heading', { name: 'Редактирование черновика' })
     .waitFor()
+  const checkSavedNavigation = await checkPolicyNavigation(page, { evidenceDir: process.env.BB_POLICY_EVIDENCE })
   const budgetPath = '/v1/control/sender-budget?appId='
   const readBudget = (appId, headers) =>
     publisher.inject({ url: budgetPath + appId, headers })
@@ -297,6 +300,7 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
       payload,
     })
   await page.getByText('2', { exact: true }).first().waitFor()
+  await checkSavedNavigation()
   assert.equal(
     (
       await patch(
@@ -641,6 +645,7 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
     'SELECT attempt_id,id FROM publisher.attempt_reconciles WHERE context_id=$1 ORDER BY submitted_at DESC LIMIT 1',
     [ctx],
   )
+  await qualifyOperatorRunbooks({ base, token: actor.token, actorId, auth, manifest, attemptId: checked.attempt_id })
   await owner.query(
     `INSERT INTO control.users(login,normalized_login,display_name,password_hash,password_parameters,role,status,app_ids,scopes)
     SELECT 'attempt.viewer','attempt.viewer','Просмотр отправок',password_hash,password_parameters,'viewer','ACTIVE',app_ids,ARRAY['operations:read']

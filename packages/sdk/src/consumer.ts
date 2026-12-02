@@ -1,3 +1,4 @@
+import { childSpan } from '@blobbus/observability/tracing'
 import {
   leaseRef,
   type ReaderClient,
@@ -47,8 +48,10 @@ export async function flushAcks(
     pending = 0
   for (const intent of store.pending(limit)) {
     try {
-      await reader.acknowledge(intent, signal)
-      await store.settle(intent.id, 'ACKNOWLEDGED')
+      await childSpan('delivery.ack', { delivery_id: intent.deliveryId, event_id: intent.eventId }, async () => {
+        await reader.acknowledge(intent, signal)
+        await store.settle(intent.id, 'ACKNOWLEDGED')
+      })
       acknowledged++
     } catch (error) {
       if (error instanceof ReaderFailure && error.code === 'LEASE_STALE') {
@@ -83,7 +86,8 @@ export async function consumeOnce(
   const results = await Promise.allSettled(
     items.map(async (input) => {
       try {
-        const outcome = await store.apply(input)
+        const identity = z.object({ deliveryId: z.uuid(), eventId: z.string().regex(/^0x[0-9a-f]{64}$/) }).safeParse(input)
+        const outcome = await childSpan('delivery.commit', identity.success ? { delivery_id: identity.data.deliveryId, event_id: identity.data.eventId } : {}, () => store.apply(input))
         if (outcome === 'APPLIED') applied++
         else duplicates++
       } catch (error) {

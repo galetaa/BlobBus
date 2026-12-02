@@ -5,7 +5,7 @@ permissions:
 jobs:
   protocol:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -45,8 +45,16 @@ jobs:
           if-no-files-found: warn
       - name: Exercise PostgreSQL migrations, intake and SQLite redelivery
         run: pnpm test:integration
+      - name: Exercise scoped research runs, durable recovery and replay evidence
+        run: pnpm --filter @blobbus/dashboard test:research
+      - run: pnpm test:replacement
       - run: pnpm test:backup:sqlite
       - run: pnpm test:backup:postgres
+      - run: pnpm test:backup:full
+      - run: pnpm test:ops:recovery
+      - run: pnpm test:demo
+      - run: pnpm test:security
+      - run: pnpm test:campaign
       - run: pnpm test:backup:cloud
       - run: pnpm test:cloud
       - name: Qualify S3 conditional writes, recovery and retention on local MinIO
@@ -59,6 +67,18 @@ jobs:
           pnpm test:backup:archive
       - name: Install Chromium for dashboard tests
         run: pnpm --filter @blobbus/dashboard exec playwright-core install --with-deps chromium
+      - name: Exercise research preflight, execution, verification and pinned export in Chromium
+        id: research_browser
+        env:
+          BB_RESEARCH_BROWSER_EVIDENCE: ${{ runner.temp }}/blobbus-research-ui
+        run: pnpm --filter @blobbus/dashboard test:research-browser
+      - name: Preserve research browser evidence
+        if: success() || steps.research_browser.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: research-browser-evidence
+          path: ${{ runner.temp }}/blobbus-research-ui/
+          if-no-files-found: warn
       - run: pnpm test:e2e
       - run: pnpm --filter @blobbus/reader test:internal-call
       - run: pnpm test:contracts

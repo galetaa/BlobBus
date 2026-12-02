@@ -14,17 +14,24 @@ import {
   type Session,
 } from './api'
 import { ErrorBox, Field, Heading, Loading } from './shared'
+import { AdminSetup, setupState } from './admin-setup'
 export function Login({
   onSuccess,
-  environment,
 }: {
   onSuccess: (s: Session) => void
-  environment: { name: string; profile: string; localHttp: boolean }
+  environment?: { name: string; profile: string; localHttp: boolean }
 }) {
   const [login, setLogin] = useState(''),
     [pass, setPass] = useState(''),
     [error, setError] = useState(''),
-    [busy, setBusy] = useState(false)
+    [busy, setBusy] = useState(false),
+    [manualLogin, setManualLogin] = useState(false)
+  const setup = useRead(() => call('auth/setup', setupState), 'initial-setup')
+  if (!manualLogin && !setup.data && !setup.error)
+    return <main className="login"><div className="loginbox"><Loading /></div></main>
+  if (!manualLogin && setup.data?.state === 'REQUIRED')
+    return <AdminSetup onSuccess={onSuccess} canEnablePublishing={setup.data.canEnablePublishing}
+      onLogin={(name) => { setLogin(name); setPass(''); setManualLogin(true); setup.refresh() }} />
   return (
     <main className="login">
       <div className="loginbox">
@@ -32,11 +39,7 @@ export function Login({
           <b aria-hidden="true">B</b>BlobBus
         </div>
         <h1>Вход в систему</h1>
-        <small>
-          {environment.name} · {environment.profile}
-          {environment.localHttp && ' · HTTP без шифрования'}
-        </small>
-        <p>Введите учётные данные, выданные владельцем установки.</p>
+        <p>Войдите с рабочей учётной записью.</p>
         <form
           onSubmit={async (e) => {
             e.preventDefault()
@@ -79,6 +82,8 @@ export function Login({
             {busy ? 'Вход…' : 'Войти'}
           </button>
         </form>
+        {setup.error && <div className="setup-status-error"><p>Не удалось проверить первоначальную настройку.</p><button type="button" onClick={setup.refresh}>Проверить снова</button></div>}
+        {manualLogin && setup.data?.state === 'REQUIRED' && <button type="button" className="textbtn" onClick={() => { setManualLogin(false); setup.refresh() }}>Создать первого администратора</button>}
       </div>
     </main>
   )

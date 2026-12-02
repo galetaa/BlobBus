@@ -1,0 +1,39 @@
+{
+  "format": "blobbus-clean-build-toolchain-v1",
+  "observedAt": "2026-11-30T04:27:38.901060+00:00",
+  "sourceCommit": "c0f64e49fe51b77e957face29f78cdd66ce7a39c",
+  "compilerBackend": "solc-js/Emscripten via explicit local wrapper, not a native solc ELF",
+  "compilerVersion": "solc, the solidity compiler commandline interface\nVersion: 0.8.30+commit.73712a01.Emscripten.clang",
+  "compilerFiles": [
+    {
+      "path": "/home/agent/.svm/0.8.30/solc-0.8.30",
+      "sha256": "401f2e8ed44edbe0fa673b4560749b7481bef1ccb1f1c23d02e9bbb2322121e9"
+    },
+    {
+      "path": "/workspace/scratch/988189d51dc5/work/tools/solc-driver.cjs",
+      "sha256": "e772f268d3f3bf3d445ce2c49cb5ee46b861532375442d5eac430ec8b6dee847"
+    },
+    {
+      "path": "/workspace/scratch/988189d51dc5/work/tools/solc/package/soljson.js",
+      "sha256": "3bb491a777f76dff9b2fe73ce29ca20e21a971b59a2f2cf8f73415424f00be06"
+    }
+  ],
+  "scope": "Same-host automated clean build/install; no independent human acceptance",
+  "temporaryDirectory": "/workspace/scratch/988189d51dc5/work/release-tmp",
+  "offline": true,
+  "runtimeVersions": {
+    "node": "v22.21.1",
+    "pnpm": "(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n10.18.3",
+    "forge": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist",
+    "postgres": "PostgreSQL 17.12",
+    "chromium": "Chromium 143.0.7499.0",
+    "python": "Python 3.12.14"
+  },
+  "compilerFilesUnchanged": true,
+  "offlineStore": "/workspace/.pnpm-store/v10",
+  "offlineScope": "pnpm --offline; package cache reused. PostgreSQL and browser use isolated loopback; no Docker, live EL/CL or external cloud exercise.",
+  "browserPath": "/tmp/chromium",
+  "browserSha256": "52bfc7e573cc3d0f1647ef4c10e646c47ae7bf5f9a7e8c0f7832abd961fb5c0c",
+  "browserMatchesPinnedPlaywright": false,
+  "checkedAt": "2026-11-30T04:31:38.726877+00:00"
+}

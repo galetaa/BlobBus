@@ -1,3 +1,5 @@
+import { telemetryFromEnvironment, workerMetrics } from '@blobbus/observability/telemetry'
+import { publisherCollector, readerCollector } from '@blobbus/observability/collectors'
 import { randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { Pool } from 'pg'
@@ -96,14 +98,18 @@ export async function runArchive(
   }
   process.once('SIGINT', stop)
   process.once('SIGTERM', stop)
+  const telemetry = telemetryFromEnvironment('archive', store === 'publisher' ? publisherCollector(db, ctx) : readerCollector(db, ctx))
+  let closeMetrics: (() => Promise<void>) | undefined
   try {
+    closeMetrics = await workerMetrics(telemetry)
     do {
-      const result = await archiveTick(db, store, ctx, archive, load)
+      const result = await telemetry.span('archive.write', { app_id: app.appId }, () => archiveTick(db, store, ctx, archive, load))
       console.log(JSON.stringify(result))
       if (loop && !stopping && result.state === 'IDLE') await sleep(1000)
     } while (loop && !stopping)
   } finally {
     archive.close()
+    await closeMetrics?.()
     process.removeListener('SIGINT', stop)
     process.removeListener('SIGTERM', stop)
   }

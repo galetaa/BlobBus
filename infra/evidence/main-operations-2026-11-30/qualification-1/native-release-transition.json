@@ -1,0 +1,1235 @@
+{
+  "format": "blobbus-native-release-transition-v1",
+  "state": "PASSED",
+  "observedAt": "2026-11-30T04:03:20.866Z",
+  "elapsedMs": 16032,
+  "scope": "Native historical-module promotion, incompatible binary rollback refusal, forward repair and UNKNOWN_NONCE alert/operator chain",
+  "baseline": {
+    "format": "blobbus-historical-module-runtime-v1",
+    "commit": "78ee25a045712d1d5334f5e93a2c5436db013a1f",
+    "archiveSha256": "2280dbd5525cf7c5a587f8f6545fd25d6e8dddce534f1b30753fbd2803e765e2",
+    "manifestSha256": "9d2de3f1ec05543f18e879b9bd087aaa5e54c790fe8357ef0da7d1f00afa55b5",
+    "files": {
+      "build/apps/publisher/dist/admission.d.ts": "4f1101ff33675f7f17f4a49d578e07a81452a7a2bb1488dbe9a98c64593c2830",
+      "build/apps/publisher/dist/admission.js": "b4bc2c05a339e316eaccfece164d4963565ce40e7efba8fa0b06081136335c0b",
+      "build/apps/publisher/dist/admission.js.map": "8af7bf3ef6cb06ee5e6869546e2ac4dc1888307adea0488c92f116a494a99970",
+      "build/apps/publisher/dist/archive.d.ts": "3a1c88dc6641887fd39aca0fa63176c049997ee728b568d60cd04543c3c722f7",
+      "build/apps/publisher/dist/archive.js": "2065a6a790b4ab6f3b0326e8b64791ffdb9082e5fc59b3b552fe424a39c2632d",
+      "build/apps/publisher/dist/archive.js.map": "f4d5890478840ef72f9bcb480e9a40319b183fc7db8a85199e27aa62e6cd179e",
+      "build/apps/publisher/dist/arrival-observer.d.ts": "20efae6e39924dbf76f3d354be9f147b296da15385baa269b5d5a327b525c36e",
+      "build/apps/publisher/dist/arrival-observer.js": "8b48e95df4578aa9a74f7fa22ef88bc6318f32294f3309de644e3022a0edd2c1",
+      "build/apps/publisher/dist/arrival-observer.js.map": "4f61121faaf4c3fe6e759370645e65896b9962e406519995b402f1ce7dc7621a",
+      "build/apps/publisher/dist/attempt-control.d.ts": "b601b426fc749550136cc30797169a5f8268029826e063925678dbadcc7d8f74",
+      "build/apps/publisher/dist/attempt-control.js": "389367e18bac57b98ac12c8cf96eb56b838caae28a06b59a95cf719e5a37b00f",
+      "build/apps/publisher/dist/attempt-control.js.map": "21be475161a31e12b201a7c0cf9bac6f6d3a8b52bc52c42998ae7d6daaac3087",
+      "build/apps/publisher/dist/auth.d.ts": "1781029da2d4f94ddcc5205b7afe022eb2e3dee1364bce0919c85c140e20b003",
+      "build/apps/publisher/dist/auth.js": "9e162de842f6d627a02059bcfdcd75cd40fce4f45b78cababdfdc21fcabcb61d",
+      "build/apps/publisher/dist/auth.js.map": "bccf927535fff372b97315d9c8ebfde09234c62a662c61db52244c3d5947468c",
+      "build/apps/publisher/dist/batch-view.d.ts": "bdc778022466c41ce439abc669bd83fe99f1615e941f7b1497b34d3e8f0c78d6",
+      "build/apps/publisher/dist/batch-view.js": "213c7b5708fe7cad6b2a5c7ab80f183edd919574c71061cc7078ca601077e3fb",
+      "build/apps/publisher/dist/batch-view.js.map": "02c86a14cdbc4cc0ea9a82a95c4608f8992ccb0d7c75605ff7a4484e23e288af",
+      "build/apps/publisher/dist/broadcast.d.ts": "bf780f2b3a2931bd11ad9215678ebf5cf8ade8d68d552af09c0e8933d9e69fa6",
+      "build/apps/publisher/dist/broadcast.js": "1a68af017ba761319f6c1652fe8a573fca8deb8085bc99bae8a983453f9fff38",
+      "build/apps/publisher/dist/broadcast.js.map": "aff640982e29e2c1d27780aa19a6ccaf8af232478c9b934216b77af1b0957e95",
+      "build/apps/publisher/dist/chain-observation.d.ts": "35732df6914d5c763136aef587346be3f909ab4ea0e7735736e91ae57c2fb2cd",
+      "build/apps/publisher/dist/chain-observation.js": "47cdada192c7c0d98fed1e3d19d20a4a9dd7487f030512d65770fc8804e39cb2",
+      "build/apps/publisher/dist/chain-observation.js.map": "d1142ea64db50188df118234c8104305a841e9a11a71f04605d5fe2e2454894d",
+      "build/apps/publisher/dist/checkpoints.d.ts": "cf072efab642398b97912b2332a3b93b2daa13ceb590253233fd3fde36b2fa5c",
+      "build/apps/publisher/dist/checkpoints.js": "c01d64dfeadb909489fd76b1a161b4e799dd620bcbadfcd0712fce3e48d2ea37",
+      "build/apps/publisher/dist/checkpoints.js.map": "2ab5301b6a820df87e84e0df039246fbc5f560d5e23a16722c5e9d43fcd701ca",
+      "build/apps/publisher/dist/cli.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "build/apps/publisher/dist/cli.js": "5d408fa8c8c6a99eaaed924ccc9096c70ca402779c7d6c27d9c5e08e9a5598f3",
+      "build/apps/publisher/dist/cli.js.map": "54f75e7ae87c008bfa571f12f17156aec000d946b561b62c4ca640001e058708",
+      "build/apps/publisher/dist/dispatch-store.d.ts": "4ac5fedd93f8cc3b9d0d94bf8ccf45c0583d451cfdfd175349719e0314826cf8",
+      "build/apps/publisher/dist/dispatch-store.js": "16e0f16e58b5fb26e8c3174338ba2c11ecfd65ca794372f6ea875ff68ccb490d",
+      "build/apps/publisher/dist/dispatch-store.js.map": "9179fed358385d0740a2a7ce3728cfc73577b29782d5a929c0bfbd1d94a58d07",
+      "build/apps/publisher/dist/dispatch-worker.d.ts": "435e971867098e697eff0bc5c00e063b896b8368a40609698f86ae02f372696d",
+      "build/apps/publisher/dist/dispatch-worker.js": "465bb2caa388a1b4c668ba60ef9d7538f57b8cd9c414ccc91b844ee59d6244fd",
+      "build/apps/publisher/dist/dispatch-worker.js.map": "f36daf8fcce29fd4d4db1bdbf83f14e956f8f5a2e1350f027c58193e69b6584e",
+      "build/apps/publisher/dist/event-view.d.ts": "b3e1ca196515fda559ba84c619e7390e75175ed163b9de73305eb32c4ea0584b",
+      "build/apps/publisher/dist/event-view.js": "972bea9cd9075af43aa540554886dc0ce07d4e522e729be5659c62e749c414e8",
+      "build/apps/publisher/dist/event-view.js.map": "e2c2864a4e5ec6d1b59f75f4d139c514a2ccbafd51ae1a9a854ea52b2ef660f7",
+      "build/apps/publisher/dist/fair-state.d.ts": "b07a82af55be3902b5d9eed9f5d5c0703ae1822472ac87f206f8fcb94db0b68f",
+      "build/apps/publisher/dist/fair-state.js": "7708cbd5c9a810ddc170ef00044cb274f0795b018fcd49a21107fd489c04be2c",
+      "build/apps/publisher/dist/fair-state.js.map": "751058ed120ddc961d2fc1c86ec6eaaa0c685e3f7359ef97175e49051d832213",
+      "build/apps/publisher/dist/nonce-investigation.d.ts": "f45bd5e342079822e05e10b8c3a089653b531c40b346adf29930607bd5e1da72",
+      "build/apps/publisher/dist/nonce-investigation.js": "b8be0ba3a50d5d7d990b4a98af2c77d1455c2b60511dcae174876ab3cb5a4e75",
+      "build/apps/publisher/dist/nonce-investigation.js.map": "e158f02ca14758be5faf215fee5d7ec088645d4f6041f18707589ce6cd57fa5c",
+      "build/apps/publisher/dist/policy-commands.d.ts": "d7a6731305f2284309fb104889d1a2b48a7b4a47be594c97d9858d348a5a291a",
+      "build/apps/publisher/dist/policy-commands.js": "155cce2c8df3af1ba50e3930d9b439aa42b74d64b6588b7109e878ea59ecccd7",
+      "build/apps/publisher/dist/policy-commands.js.map": "79d6d470b844b4ba2a21df0dae680de532924724c1cc088aadaf6cf5faa1df2c",
+      "build/apps/publisher/dist/policy-control.d.ts": "7d5faa5bb6a9fb6ce091d3dee860ff91d8db6537284eaebbb19a4934b6b40d23",
+      "build/apps/publisher/dist/policy-control.js": "1362a7003a0c11637301f7aab5363e9fc1103b8e4c2e62f4e5e06b1e0e34e418",
+      "build/apps/publisher/dist/policy-control.js.map": "e68dae047b57259a820baedc04733dbeadf5456d106a225ebb1db0c9c2a624d9",
+      "build/apps/publisher/dist/policy-history.d.ts": "e0a26cbaf5352287a6b8858bcb9a13eaafcff099bd8b19f6203b3f20a38ee10e",
+      "build/apps/publisher/dist/policy-history.js": "43284f71d35e8a0c32254e3b3d70188d98b954fdb3fd36cf8b98a1931c48b771",
+      "build/apps/publisher/dist/policy-history.js.map": "10d52b4aa1775ac96c10c2703ce1db70bdebb8205cc515babf68c8bd44b1098d",
+      "build/apps/publisher/dist/policy.d.ts": "12eb096075e859a532dc2e8e4c9e5df35dd64e26e263c01b1afe830b3b9d0bb9",
+      "build/apps/publisher/dist/policy.js": "b9aecb0da692dc5b84049da08f7abf3b3aa35b1c68514f75cbd2ca7666490521",
+      "build/apps/publisher/dist/policy.js.map": "fb352111befb9495eb8de9dd7b7fbb3007c0fa4d75ac51e8a4dea2d01614add5",
+      "build/apps/publisher/dist/queue-plan.d.ts": "d998e14c81de1ed0d3834d87549f688017b8b1498e7395082c6de60f59ef57a1",
+      "build/apps/publisher/dist/queue-plan.js": "c4efa7018dd9e5b5bef35e103c958fe1ea17aac06afc6c66e698dc9b547a9eef",
+      "build/apps/publisher/dist/queue-plan.js.map": "46a6ed469aace0cbdad3ca5ad693b8c49202a2114eb2c09432ba3f51802dfcaf",
+      "build/apps/publisher/dist/reconciliation.d.ts": "5b9d8a67c352e1f58e4c8f7cd9356a5529b07b705271b7060b96f98dd3836594",
+      "build/apps/publisher/dist/reconciliation.js": "bd2ecb31bf6b881b18ab01ddb41e4b477187146c5477e867506019d4e4897a12",
+      "build/apps/publisher/dist/reconciliation.js.map": "fb4a9fcbbe70ecb063116b72d4a58f5b1b712886ba69728dfd75c7bf54d656d0",
+      "build/apps/publisher/dist/recovery-budget.d.ts": "417b53115e90c52ee806d15fab8bdc72c01e90747d5e29e10e8ab36a207d81f8",
+      "build/apps/publisher/dist/recovery-budget.js": "706fa2b4965b5d54c334836dfece9fca30e5a60bba8c657c0e2f3bb419cd7a3c",
+      "build/apps/publisher/dist/recovery-budget.js.map": "530e4df5119cbcbb40e4474b670c6a85b4eecd08575976d7ddb3af26c347b745",
+      "build/apps/publisher/dist/replacement.d.ts": "66604441b8afe73a7b05e1cc417a92fabe603fc28fe3b5cc7d4ea914424f4a93",
+      "build/apps/publisher/dist/replacement.js": "26068c9573b9799ea15bc7f65544c922b4cbeae5154c6ada77de2f0544b6b51e",
+      "build/apps/publisher/dist/replacement.js.map": "aa549faed8ab3f33cb5067525db36581d01f90388b7d4d01a0ac15121ab9002a",
+      "build/apps/publisher/dist/runtime-control.d.ts": "3af96b780dc5e63c0ef8781b9691d216e4b40bb63b0382c78575dcfc6bae0654",
+      "build/apps/publisher/dist/runtime-control.js": "cf75554ae9cbcbe5233f707c9a7f74b272a2d7316c0b5aa3d92c25ad7eac5fb7",
+      "build/apps/publisher/dist/runtime-control.js.map": "6fa822808d7844d8a8e23520944e155a5c5b4a20d4a87e212c2b72c08cd1de56",
+      "build/apps/publisher/dist/scheduler-flush.d.ts": "a8cb5fc8aa718ce6321f243dfe214150d51b455e9d2bbe6705ceecce282e6b6b",
+      "build/apps/publisher/dist/scheduler-flush.js": "3e13df1f257fc7e7aeb17b9543fe144f3c65c8191d2bb13e5afbcbe866d5c208",
+      "build/apps/publisher/dist/scheduler-flush.js.map": "b7f95ea285a06e69125a8407350763a7fc249d097ba3be084c933a6e99a338ca",
+      "build/apps/publisher/dist/sender-account.d.ts": "f12d7150199435d0a06d8d15e5fef5208e3ac0f9ad7c311d9d9070656807bdb1",
+      "build/apps/publisher/dist/sender-account.js": "ef9a2ccfceb6c8a6573aa115beb0c34473ea43441c30060202fc28b9566cc5f8",
+      "build/apps/publisher/dist/sender-account.js.map": "a3177ee2c1ce37d37d251c510e0e5a1542eaf26caf18c6b6615bc0de878877b5",
+      "build/apps/publisher/dist/sender-limits.d.ts": "738da08ebff1cd8ad0e298c521fda9a5962c552319c8f1d7f118d67049735014",
+      "build/apps/publisher/dist/sender-limits.js": "f46252e73711110a88c6a12c865259498164e196d1fb5f9a73da80e4fcb84ebd",
+      "build/apps/publisher/dist/sender-limits.js.map": "3af2fd8302784d56b17f188d8e9dc91af47260f3c389bc0795a9b07e7910ca99",
+      "build/apps/publisher/dist/server.d.ts": "34d5818572993fb796af8b2864f11afdc42a08ac77a5d71c464920fc0123c49a",
+      "build/apps/publisher/dist/server.js": "78c053ed0da5e1ecc2b024338e74cae7fa1dbf00013efe4982fcb580c9bee7d4",
+      "build/apps/publisher/dist/server.js.map": "8a605f5d141ca1ead8c2253af32a86887114319d7aa15c8a0957ec1cb03dcd25",
+      "build/apps/publisher/dist/worker-cli.d.ts": "886103d016cca7ba5190da8cc8640bc0df3b180102736eebaefcb78d12efb9c8",
+      "build/apps/publisher/dist/worker-cli.js": "e3ea214e19b31e25abc374c9be63d5421fab5f37afa822ba4fff7ede905cfe0f",
+      "build/apps/publisher/dist/worker-cli.js.map": "e36e0a244f4e06026431289a8798e723f44ebaec7d9fd9c257ccac8f1318a4b0",
+      "build/packages/archive/dist/index.d.ts": "3e8f43279c2f0f3f9d96cfecddd3096fdb00c440daa905adf0d7155d32389605",
+      "build/packages/archive/dist/index.js": "90c36642d098779aaa9728492f3117b4cd8e448eb02130293d85e932332df396",
+      "build/packages/archive/dist/index.js.map": "e1fbdf4e6bc933dba0e68d6b53c4fdeefbfe5a009b3309daf9a30a6ef51faf3f",
+      "build/packages/archive/dist/worker.d.ts": "ad4142d51d77ed6c7744ddd3db2ed2ee0262d3bb7eca83f19e293395bb39d089",
+      "build/packages/archive/dist/worker.js": "0c5c16f292a22036faedd0072b422955c34f4b5a49b653b5cb813f0e9dfeb425",
+      "build/packages/archive/dist/worker.js.map": "617512fb0d8b19f149019997beaacc4dc3c94f4fc4114122155398a749ea3f0f",
+      "build/packages/chain/dist/cost.d.ts": "34061bdc51e4abac858d3cb953d953377c87063daf10c0d044b9392845a8e4a6",
+      "build/packages/chain/dist/cost.js": "67c8e48bced599f3067ef0c86be5dc1f4dccb2a2da80edccbe43d017c54b71b3",
+      "build/packages/chain/dist/cost.js.map": "16ee6b03676ad95a277769351034de325a978c3801edf778667115ff8280c739",
+      "build/packages/chain/dist/estimate.d.ts": "907ba7f6175fbccacae68d3c9fe177e9a0ca1425781aa4a9c61db3a3e8bcc89b",
+      "build/packages/chain/dist/estimate.js": "153e849529b250b7237660ebaf82bda19bb710f307ab87aaafbadae2987a5ec5",
+      "build/packages/chain/dist/estimate.js.map": "007fa5952e8a63f4ae907fa5b90cb90be3d91936998b2b1868eacbc4e0b8aadf",
+      "build/packages/chain/dist/index.d.ts": "98b781556a1242f2b3abb5d299d43198d01822d335bb32ec57f6d0064db6f73e",
+      "build/packages/chain/dist/index.js": "ddb66c499640127e08f044ca3f2e875a28261dfd67af1ffaa2b7804886e67c71",
+      "build/packages/chain/dist/index.js.map": "900ac90a2e533b18d6bba64390018c4896d0d428ec2ca62d2130471d2fc941d6",
+      "build/packages/chain/dist/kzg.d.ts": "c6d8671be7a2e9692404fba6100a3396cf6e019e7ef1af90e197bf9fb7a869ae",
+      "build/packages/chain/dist/kzg.js": "89c9178af813d99fb3b29e437a4d8542109983113ae3d48a975d0a67b7649fad",
+      "build/packages/chain/dist/kzg.js.map": "2d2cf63b606ced78edcb6f728f321a6bbe703fd9a28fe1af0d7f36dc073f741d",
+      "build/packages/chain/dist/observation.d.ts": "e3574b220443f4396c2f8311ce36c453c16162907cdc0d58b2dc8cc27f66b57c",
+      "build/packages/chain/dist/observation.js": "650c92d1a775b1d71e03aebbf5d8cc8aa9d981d5965ca4efcf78d2f32b7dbad1",
+      "build/packages/chain/dist/observation.js.map": "d56bda7d9e0ec44e17d5345cee45785b34576a39576c9d2cb5a93e65a4b9a2eb",
+      "build/packages/chain/dist/publication.d.ts": "07cb549f9a4c4c6f33c65e2f3fd6fe22283c6e9d75262423b21d0d166e2db2e9",
+      "build/packages/chain/dist/publication.js": "be1254fab12dcc3050e93aea280570f874ac04e11c16b582b29bbf2476f9d80d",
+      "build/packages/chain/dist/publication.js.map": "1f66fd8ef76d0379279c03342a304fc0bda251fbbf8a5e976201260fdba77952",
+      "build/packages/chain/dist/registry.d.ts": "14ada8c0a0e14a242eaae249c6bb2e246819d039200fdcd8a8b1655373243e5c",
+      "build/packages/chain/dist/registry.js": "c5815cce34c1577b2d6ba08ff626926a5e9f879874a2c8283533f877d6fc26a0",
+      "build/packages/chain/dist/registry.js.map": "dabc07b991066d47306a1f5b454d73613794d3224c64f8d6c63963089237c3ce",
+      "build/packages/chain/dist/sign.d.ts": "de5733bb83d8d9e90508817e39b98d8fa9d459d3cc95529eba9fbd6ed4279c51",
+      "build/packages/chain/dist/sign.js": "3ed33d1465f6434bf4838338481b37c3a6df5355f602d5c7a554d81083535fc4",
+      "build/packages/chain/dist/sign.js.map": "f7d56728b9137164599332022eebbd62169258956f72d026bef263a3eb301740",
+      "build/packages/chain/dist/sources.d.ts": "5fb4e1dc832c0bacd9d532552f2d4d69de3cac2935e5b7042ca869765e7f92f2",
+      "build/packages/chain/dist/sources.js": "e6da822cea6e115a49afc7fa74272dcf07ce42c6eec79df91a66eb76d3e13f71",
+      "build/packages/chain/dist/sources.js.map": "10b6204cb15201e8fe4a69d6e5e40478a7ff61729f82923266ad961611ff6f20",
+      "build/packages/config/dist/admission-policy.d.ts": "a6fecaa2f73c1115241da58153e7bf6c1b412b9d59535391092aab97159aaf6d",
+      "build/packages/config/dist/admission-policy.js": "aae2b3ef05fd4fd18dcf09eb22e40fed2c3991c1317926f833c78f1f94fc7f91",
+      "build/packages/config/dist/admission-policy.js.map": "6a9ca0acb28f00a02b9a4a01a245525a21edaced3b85d4411fe64afa5c47435e",
+      "build/packages/config/dist/api-key.d.ts": "dece0ded6d46d83ae7852b81102dfd7a0f4f519ba3c8830d8c897c9eca7c2b7f",
+      "build/packages/config/dist/api-key.js": "a94a070a573e4ffe1913dc22270b247c5babaccbbf5413bc6715896e35e11443",
+      "build/packages/config/dist/api-key.js.map": "c17d12be0453a5b52ee9341a2d9f389b175ee64095f9b971596c7028174f15b0",
+      "build/packages/config/dist/benchmark-analysis.d.ts": "03b702b8f278d7071b93374b2f28c9fdb9f05706f52dd6d1490b9088340c2533",
+      "build/packages/config/dist/benchmark-analysis.js": "e83b887e748821c07b588e41c3c231f4b36c9e54acdb3b16ca7d5c8c3c114fea",
+      "build/packages/config/dist/benchmark-analysis.js.map": "8abcb8ed89ef393c03500c0fecdf5644405a5047f9298de9b74067c09561a223",
+      "build/packages/config/dist/benchmark-review.d.ts": "8463deb06a55c98babd844ac6a06434634e884a9c980df9e6b49331cc7d5cd0c",
+      "build/packages/config/dist/benchmark-review.js": "f4955440ad182445c7c2efec16e624fd1d6529703cf8b4efd641e594f19b780b",
+      "build/packages/config/dist/benchmark-review.js.map": "b64b8577f4df2c78dd26953139cf67f7ae9395f6b2f4a64b91153aace889f0e0",
+      "build/packages/config/dist/benchmark-view.d.ts": "c01afe2177a86396195b91f69fd21814d87a2976d854a6d9e4272b83175405ce",
+      "build/packages/config/dist/benchmark-view.js": "3e2ac0fc92feb93ae69c387a6e44be4a548b60e447f692d2afa2b46557524683",
+      "build/packages/config/dist/benchmark-view.js.map": "6e0a8f8d3fc1f71e31f99de5fea511c19b9bc856c95801969bc72b32b03a472a",
+      "build/packages/config/dist/checkpoint.d.ts": "9a6354c68996d2d92274766e3bbee97d0af4f2200d112f45fa631d5ad264dd82",
+      "build/packages/config/dist/checkpoint.js": "d1ea5af5780861b017769699e6ad1725f3d8b1a4a6c630c03c1da32f28a93726",
+      "build/packages/config/dist/checkpoint.js.map": "a628296760d599e51f4acd600e988d6b8d5623fea5dcd03a0a0c26fd2acc71a2",
+      "build/packages/config/dist/dispatch-fees.d.ts": "aa366712e1912e93ef4d0cba019aa923b1b5176e08497f5249c1199867619ce2",
+      "build/packages/config/dist/dispatch-fees.js": "29880edd03ef3c40478251ea9574cb83f4b76f6f5bbfef6dc9c5338425077821",
+      "build/packages/config/dist/dispatch-fees.js.map": "3453c1576a6583133c80dbbbce79007d75a2556dbc7d57c0278c6a76c20bdfef",
+      "build/packages/config/dist/envelope.d.ts": "5f288420f5b419f2336208aaafa3728ac157eab291fd7eb3c655ce7feacda32f",
+      "build/packages/config/dist/envelope.js": "4f8f7d8bf20608b947df60bfe66a070d07d9e239b297edb0dcf195af401395d8",
+      "build/packages/config/dist/envelope.js.map": "15f93c3e7e5194faba9b584daebac346aa0c829a075f237cac26a9162e202236",
+      "build/packages/config/dist/files.d.ts": "047d937f8e0b320d1fa69a86dc991b02a58133614258a4b452d396e40d46ed19",
+      "build/packages/config/dist/files.js": "72506f2c9cf4726ca5757a327a05b36ccd3fa62422613e59b33c3b22ab5b6317",
+      "build/packages/config/dist/files.js.map": "96231ae622455e0fd8ca21559203935a7b5e3c3514d15e0f2d215711c76accfb",
+      "build/packages/config/dist/gateway.d.ts": "d7f2e544a37e9ba887928930c6121d64dd4c9217f460c167868f48288b769acd",
+      "build/packages/config/dist/gateway.js": "2f19d6c8b62b66f632b38655ef8503c5b97c7b6de1d2a625e1040ddaec5abb9f",
+      "build/packages/config/dist/gateway.js.map": "6e24e767fbd17c5e636cacc0dfe8ac5dc5160ed4acfe64b39301dd4d8881c53c",
+      "build/packages/config/dist/http-lifecycle.d.ts": "9744ddb86a83870bca195d8b2cdd5610ac63fd050bdf329bc43bbcd83a7645e9",
+      "build/packages/config/dist/http-lifecycle.js": "d652884a92e3070adbfd50c9dcc564fa5bc80ff9625432b28c95f4ab88bf34b5",
+      "build/packages/config/dist/http-lifecycle.js.map": "6698668f3f5ec8f090bf50b402e342dbe4faa88d9d020bfe6abfb824a92c6fa1",
+      "build/packages/config/dist/index.d.ts": "81bd356b0738dcfbf0c2d189d07ac7ccdec7fff47bd3b088f22209aa822395d1",
+      "build/packages/config/dist/index.js": "c98ac7535a261e8e785f5d8a5005dd0e760cf3cab5c53a3bdbaea1e3cbdac175",
+      "build/packages/config/dist/index.js.map": "30f06ab1715545b4a7f78e593d40077406c553bb7b2ae4ec7cbc2a8d99b73325",
+      "build/packages/config/dist/job-drafts.d.ts": "d390ff9fca5b240eed1f6a3d4e532b6f67fba6a2aa104139417a527a8e0753ec",
+      "build/packages/config/dist/job-drafts.js": "7bb1b614c9efe24112c69208cb752b0e30058b56eaae01f84b061fd14bb2807c",
+      "build/packages/config/dist/job-drafts.js.map": "2b13c10e8af82f10bf477a6adfc9636cd08a15ed40d04476f85282a5b416aeea",
+      "build/packages/config/dist/json.d.ts": "4aa8b3f0d77852410946d72b53e635f606865ded50d141034024d7dbc66af26f",
+      "build/packages/config/dist/json.js": "8692341b5968612fb073a7c7cbde017cb0dd18466a6d004b972153f01c06e022",
+      "build/packages/config/dist/json.js.map": "575aab056d0b0ff7368e2200099a0278d43608f5cb84367590313e7f8040a6eb",
+      "build/packages/config/dist/notification.d.ts": "23afa87fd410209e90027209e9844c7a28d870f817cc4af96719340907d7da72",
+      "build/packages/config/dist/notification.js": "8b1f8e481f6e4e49c15a1c96d00a297e66d28d40596a0b9e5b592b50b6d2bcd2",
+      "build/packages/config/dist/notification.js.map": "e68e9bfd5cb15715270d3f2936731fceb4063b9e20cfc7ccd94afa38a8e7f7d9",
+      "build/packages/config/dist/policy-view.d.ts": "df9aea5bb3f36b0556aa700fe1b4c4380744df262162d60e25b56fd71a2e2856",
+      "build/packages/config/dist/policy-view.js": "82643e90e1e737c8f6d3b3119753bbeb60432e7d33f0e42fb922da2022fae933",
+      "build/packages/config/dist/policy-view.js.map": "be4b82b3521b5f24a2f8b86cd158d8c5d6b27df055771d58f8b7de34d1849a48",
+      "build/packages/config/dist/publication.d.ts": "f75ebeaf35aa0b17884f09d2443a019bc48683d173b441265fc938d493c56080",
+      "build/packages/config/dist/publication.js": "de412bdddc687d62e013af48d9b0799bf757ca8799de89ee5531acd577a2b9d7",
+      "build/packages/config/dist/publication.js.map": "4a0206a4abeab8a52c266020f4cea7d016f0c318bd35889cc52f24ae0137df59",
+      "build/packages/config/dist/read-bounded.d.ts": "93d3fe127013bdc84e54eff5b8472ea373adfdbe51df64277284e4685233553c",
+      "build/packages/config/dist/read-bounded.js": "29f09798fb835174bc587800bca7eaea3d393811c6bb7bb918f19d5b86370291",
+      "build/packages/config/dist/read-bounded.js.map": "8fb533335a4a51fb82af45782613fa1374d69f7babd3fbedbbf3448b71dc5088",
+      "build/packages/config/dist/reader-view.d.ts": "f63f2a0747072ac1a91863038fc5c2d852f85081526687a1b5ed7b3d42329d75",
+      "build/packages/config/dist/reader-view.js": "70b4b0e9c89282e5bfc2076db7a8849ee15b389498f1ebe880d54e676cca09cc",
+      "build/packages/config/dist/reader-view.js.map": "52dae3ced7ff12b7cfab72a9c671b35e4e7954d3d8fdd3951cfdee9b28712229",
+      "build/packages/config/dist/worker-lifecycle.d.ts": "e74d609dddf4455eb3b50d95d0a7a177155377ffedcf7d9da4b9ef1cd924c639",
+      "build/packages/config/dist/worker-lifecycle.js": "6c37b1fc41b51a596e2a5277cd482687232420ae7b6314d5867393a8c90278a7",
+      "build/packages/config/dist/worker-lifecycle.js.map": "189d215dc3898cbd259109cb1f1b5d390afae47707f1d71331171ca4bdcaa018",
+      "build/packages/db/dist/api-grant.d.ts": "3b517ce90ccd7299ae0926ea10a5b865412007d937e297f14b7f9de283e84535",
+      "build/packages/db/dist/api-grant.js": "4c8674a3407ddf28c03a217895a7f3347b75423829b01f1ab36b4b32ab0d8c1c",
+      "build/packages/db/dist/api-grant.js.map": "8343890ae51b691fa436367514ae250456d13d4a244378c5eaaa12eb8c837ff5",
+      "build/packages/db/dist/cli.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "build/packages/db/dist/cli.js": "b4684fa3292dec26cc2db5ed6052ce748384d9e0b716a126b5d42228465bf848",
+      "build/packages/db/dist/cli.js.map": "9951af9cd4229421088ce5f3e25d64f5841788f686af37d8679c050ca65dc09b",
+      "build/packages/db/dist/cloud-migrate.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "build/packages/db/dist/cloud-migrate.js": "f5b36c4fd6c97deae31db52b1bb6e0d23f138cbe74e3fc97d617ebcb9dd7793c",
+      "build/packages/db/dist/cloud-migrate.js.map": "7e9394dc80447c647ee9b628bc970472517f7eef56027e0e120cd374dfc2eabb",
+      "build/packages/db/dist/cloud.d.ts": "703077bad1ffc496646448581ce1dc2fee404b9e2aa0173c89a0810c33cba541",
+      "build/packages/db/dist/cloud.js": "a8396ce26f88760153381b05f4ea57ed75620fa3c93f8f3f898420d83b8b2920",
+      "build/packages/db/dist/cloud.js.map": "3270c694deb0279c49d4c46c67bf191d3d791cd7d1d648c4b6e5cc3a2ae7b045",
+      "build/packages/db/dist/local-migration.d.ts": "37f9be5e6f5fc6ed5f7a4282090f8e2a78e5b00b48b63cf09976a080d880ae4e",
+      "build/packages/db/dist/local-migration.js": "f31e4fe816dc2aaea8c30d20db0399eb5ce252d310336487f4d417422f8149bc",
+      "build/packages/db/dist/local-migration.js.map": "aeadc26b8b3ac90b0c04c658814ce74bb9c91376bdc1ee55dc986628e1ee5d31",
+      "build/packages/db/dist/migrations.d.ts": "769a21ab69a90f547ad8093ac01370453656f3f1829151afff497edb9f2c78e9",
+      "build/packages/db/dist/migrations.js": "ef96ae3d997d8c41cffe35b60d1caf71a4f6cf38ad425163cf2957994661d003",
+      "build/packages/db/dist/migrations.js.map": "2fad4a279a3811eb4b50970aa2aace3728cb83dadd5b96a2afde7837ad864260",
+      "build/packages/db/dist/notifications.d.ts": "f8826e890e2fff2681942562d7148a7a8b6ad980c1576959125a1a8e8cf2a484",
+      "build/packages/db/dist/notifications.js": "f6e90359a9424ba9bab50093457fbdabdc5d77590aa11f5d53c677db5c5f992c",
+      "build/packages/db/dist/notifications.js.map": "c73ca7bbd0cf601a412d6bd8f4c4c557e38ae631dfb53ca5ac1c6f110c00f7f6",
+      "build/packages/db/dist/positions.d.ts": "11feaded8f68456c908d1f782ad324e485cc3a72c24141e70409ce0e570aabc4",
+      "build/packages/db/dist/positions.js": "fe1dedf3ccad9f360db45d75ef35873c8ef736d6d377fbf9f040398de7b1c5c1",
+      "build/packages/db/dist/positions.js.map": "f5ccaa1e2d84e02ddeb8bb56bf901b7cc2cbd17567b14bdabbf3bd1aaa5493f9",
+      "build/packages/db/dist/sqlite.d.ts": "406126e11c610011f920f5b0ad84a5abaf34ea14506bae8d02dc0b6a96653427",
+      "build/packages/db/dist/sqlite.js": "2e760854507aa93bad2a638b2178f0f7ef5b2571284c3875473e4612aa9bd36f",
+      "build/packages/db/dist/sqlite.js.map": "6fa9519d69683be3d1091c007f32b32a8bded648f7673ed6907250176cdd28bc",
+      "build/packages/db/dist/transaction.d.ts": "d39163f09aef014aeb9de0bc8a51b6da9559a7aebdd098a5dd455871ca2d2226",
+      "build/packages/db/dist/transaction.js": "43b8ff6e39d1e7ad27692d7e3d105c6a02c8f0726693112fa8d52a530e836c7c",
+      "build/packages/db/dist/transaction.js.map": "42f69a4a25732ee5c24a4773320b9411aa4110104d958ae3b3d4cef3dc953e7a",
+      "build/packages/observability/dist/health.d.ts": "395632b31c64a97f6b7abf4b30079c304f5c2fba94be9864656fb78a1698f9bd",
+      "build/packages/observability/dist/health.js": "68307344f984cb1dac7f9f87ea5250cac6eafb3a656222f941366593b49350c5",
+      "build/packages/observability/dist/health.js.map": "e06812deb18817f230fd5927bfbc49a7603e623bff23933a7adb47752e96974f",
+      "build/packages/observability/dist/notifications.d.ts": "5424f1d4f98296e336897ca3f5d823ae5c2bebfe739db9bb8c4b1a8f1da0824a",
+      "build/packages/observability/dist/notifications.js": "efcf4c17939d4acd07c52aeae0306844a6d159ea85ae19ac41ecb861be2ebb2b",
+      "build/packages/observability/dist/notifications.js.map": "587578dc686b3e13ffb6108256839ff42b511b6ba2edea5ada0fe433c4fbb7da",
+      "build/packages/protocol/dist/batch.d.ts": "6aaeea88de75ff2dfccf3e111af310012ccde298ed2d2c85f02ae09ff3ef2516",
+      "build/packages/protocol/dist/batch.js": "967ff5c4f97afbf2641c86a53dc1fd68e42ac024938265b8d70fd2cf42fd2f51",
+      "build/packages/protocol/dist/batch.js.map": "bcfd3c606f3d36be70e738ccd23d7c8aec086313c2f0ea9162c9497a00b8aa17",
+      "build/packages/protocol/dist/frame.d.ts": "df24464d87771364931380b2a55a8a649020fae7a0150b85e5a2f5000d448f23",
+      "build/packages/protocol/dist/frame.js": "c0984d432fa11adc42c1b26b7e8a2cd2e6acd9f4e32615d238556f347018b018",
+      "build/packages/protocol/dist/frame.js.map": "8138d5c006a773a287f6db298459fcbdeab708d0cb2a11712b0c5ba6b4de889e",
+      "build/packages/protocol/dist/identity.d.ts": "a691702b6836e936c506488ba8a335b96c244b4fac364eb3b3d5925d3f009226",
+      "build/packages/protocol/dist/identity.js": "716cec44f88c838469152af8f6486ea14f5e4687b2bd94fbf79f695105aa3c85",
+      "build/packages/protocol/dist/identity.js.map": "89504e0955c66fa3eb8a4b4e9efd9b809eb9dc53ed9f3f0faaffb29e7d7a1bc4",
+      "build/packages/protocol/dist/index.d.ts": "95a9cb8c59e11cab17f95f5ac3a4783d131e865a533c9a4ff62ae5d3ecf52792",
+      "build/packages/protocol/dist/index.js": "3cb4baf2ea5e9882c593d3359c023e673aa19116e23d8007e11b2ab83162424a",
+      "build/packages/protocol/dist/index.js.map": "c0fdd3def880806143cf7720f208b95cc0e651055939574e9567de0291671986",
+      "build/packages/protocol/dist/record.d.ts": "86bbfa96f784e1159f088b875e27a47176c23b095d8c09d1b39d6c061b0a32d4",
+      "build/packages/protocol/dist/record.js": "f440ba066ba9f0ffc7ab213a79cad1696e3ac1f2d6ef404017ae0ebe750b19ba",
+      "build/packages/protocol/dist/record.js.map": "2229b923e614b30dffd683d6bb4d619eb6d101816972ca8db002ab7013059e90",
+      "build/packages/protocol/dist/values.d.ts": "18cf5f8f1b551c0c41f88484bb3dd1f8ebdcd489b63e0db76c382d763ed8c263",
+      "build/packages/protocol/dist/values.js": "e6ac63ac6994a947f3cc132677e204c0bec96e4003e1b4dff1c15b5ff6c32aba",
+      "build/packages/protocol/dist/values.js.map": "b53fdd063ca48e24d920cd4329bee32e289f21841c456c0e6dfa95812df4b1a9",
+      "build/packages/scheduler/dist/cost.d.ts": "d81cec2ebb97d8b684f994de212799b5fbd7aaadb3e06f3369d14143c48ae99e",
+      "build/packages/scheduler/dist/cost.js": "5d51d293abebcad74dad359f6a9cabb50a6c6eeeb2e50a4a66ec00daef51ccb2",
+      "build/packages/scheduler/dist/cost.js.map": "ac0bd9a1976811ec3a0cc7130ade5b5bda9cb9660ba74ac52e248fff15b86d00",
+      "build/packages/scheduler/dist/head.d.ts": "38de7a9fe2219089e2bf5aa8530a5cafd0ffa3bb515edc9fe6fcfbe4534fd23a",
+      "build/packages/scheduler/dist/head.js": "feddaa1fa42f3a973d3d08584b796008336b4000fdc5b082c46bb8aba20f66c2",
+      "build/packages/scheduler/dist/head.js.map": "915be32a941218259e96e4a2840c1f3e24347a50a3015bbb32762dadf23e5160",
+      "build/packages/scheduler/dist/index.d.ts": "7fbedd9856e616124368a79850cf722bf012d84e51d4b9cb1a200ac0e48c1a10",
+      "build/packages/scheduler/dist/index.js": "55994f7d1fe33c6a6231a8c1a295a5688ed19651acf8d3950d79084dffa727ab",
+      "build/packages/scheduler/dist/index.js.map": "f49221fac970894ffe2ee7466959b5208d5330619df487a27e5f29eb65bb88a0",
+      "build/packages/scheduler/dist/predictor.d.ts": "2388a8008196fb36df4e8a3ee96f4e6d88faada21809351724064ae528ce8f60",
+      "build/packages/scheduler/dist/predictor.js": "1397954e47692d48cb59fe285a5cc744037ef6c8be994ae486031b0e5566cddb",
+      "build/packages/scheduler/dist/predictor.js.map": "a7a0422d2fbd49826313cfcbf1f126ed39f2d06e50c82f4a396300f7c68e2f1c",
+      "build/packages/scheduler/dist/weighted.d.ts": "2f74aeef31869d7d313aae7ff9594a14edf13242aaecb4257747a7895468ceb5",
+      "build/packages/scheduler/dist/weighted.js": "e7e4605da21acfe2897885cd3d8cd1465b8591ed8a748920e5a05ebc49661fcf",
+      "build/packages/scheduler/dist/weighted.js.map": "5b3a12059816c8cef8d9288e5cc3a8dc8c3d9caad29ee6e51724be4ec6c62a54",
+      "build/packages/sdk/dist/consumer-transaction.d.ts": "c432a3dc4c20e04a77502233e9adcd399aa519e15a8213faffbb2b1bbf0317b5",
+      "build/packages/sdk/dist/consumer-transaction.js": "763a340cb623595d3401691d035526f83f2111ddfdb173be21a0b537279af98f",
+      "build/packages/sdk/dist/consumer-transaction.js.map": "d26fde7216eaf87e812330d23ca00e366bc98a71a985c96ab7f9d8769343a661",
+      "build/packages/sdk/dist/consumer.d.ts": "32e411e471d6143a7dc586512d10d26d1b4836101e235a67e116f550e55404ad",
+      "build/packages/sdk/dist/consumer.js": "0dbdeb47a03e3a5d1a02ae6d014ecd99b7266f995e8dd29cbf7f0761bb86a353",
+      "build/packages/sdk/dist/consumer.js.map": "365600711ca061b463b7443599d13e304c6c0887008a79b878578e951aba7f01",
+      "build/packages/sdk/dist/deliveries.d.ts": "dd0ad52282eaa0742a793c5d2407583e15ef5938127a333797f30b6b810d858c",
+      "build/packages/sdk/dist/deliveries.js": "3c9f92b6af19a20feee324917522564e3ff2c5684353ae09d830e996b3f15aa6",
+      "build/packages/sdk/dist/deliveries.js.map": "83dbd0b77bf41fa04bfb10ae6e7212252ec3ac4f907f4b777a48e16d87e3f38b",
+      "build/packages/sdk/dist/direct-journal.d.ts": "6d412d5897c557b1ca7956786fb7ef764086352045a5af23a1e08c028a396fd7",
+      "build/packages/sdk/dist/direct-journal.js": "b0497fa8f04a7df7b9f6b43b249e9cb1c93ee1783bdddd6ce71c505f1c84e861",
+      "build/packages/sdk/dist/direct-journal.js.map": "f61f6baedf4e4abe0795bb913f17256f0d4d63ba21831e7247a426fed77add8f",
+      "build/packages/sdk/dist/direct.d.ts": "e998c57b182e54d82caa44d276bfacd1b0554cf1c13f07b80ce03b2e89f2c640",
+      "build/packages/sdk/dist/direct.js": "a3675f7957b788f6f663a84f4a6219b7b5ab8451e22c9df4166ee0bc003d2d7f",
+      "build/packages/sdk/dist/direct.js.map": "22e58277fe7d70c7b9ece49c066583d61e037797a183e7997cbaa6ef20d8cfc4",
+      "build/packages/sdk/dist/index.d.ts": "4b16c56d364c7202e00e804846524a47153a3ddd58161bf8c4b74e91295e021d",
+      "build/packages/sdk/dist/index.js": "ccdeef7d4878e6b52bc3f7ceb04e02b62fd7e705a7497530e659ba8a0fbfc3f3",
+      "build/packages/sdk/dist/index.js.map": "5b5c496d405ff6b48cadef4e42db8d05108ac3f5711dbc0eff05bc4c180cb356",
+      "build/packages/sdk/dist/job-drafts.d.ts": "7d41df7259b9d8b7a6607c74f0c533d79679affb19cd2bc19d63df3e81185b4c",
+      "build/packages/sdk/dist/job-drafts.js": "6e708fd8435009b52015e1d5544e69d023d2a7018ce7dcf63068ea1ac7a3002e",
+      "build/packages/sdk/dist/job-drafts.js.map": "924a91f3331d7cced2604981a9108a946e5fdd7c0e39aaf1247243e1714628f6",
+      "build/packages/sdk/dist/publisher-policy.d.ts": "e57374105977cf4831b6e3a7c570bfb764abd99048c5bb376f1e9e1c9638a1f4",
+      "build/packages/sdk/dist/publisher-policy.js": "a83dd837781b3c04d76fd56a5433d068f878f1258c12061a49dcd3132f4ee5db",
+      "build/packages/sdk/dist/publisher-policy.js.map": "e344b9de6e65f849aefed447a5580f79e7d40ad9f925ec8262d144180fc1c852",
+      "build/packages/sdk/dist/reader-event.d.ts": "f9b3d53bd9e5f14fa88a8d10a3f4b6e55238d98f586fd9cbfa569e5376ea8b3e",
+      "build/packages/sdk/dist/reader-event.js": "af339b595f6c4178e1d921fa4ed6fa9299a4164f571c6a24b70a540688b7e2e4",
+      "build/packages/sdk/dist/reader-event.js.map": "22e19161244ab0dc91e6d313e638537f9c576d3e746fc971a4c5a23c515f6389",
+      "build/packages/sdk/dist/transport.d.ts": "73b6855cba0ee870cd5ed23d28d743b73f5247786d6dd8310e8fc5859cfc535d",
+      "build/packages/sdk/dist/transport.js": "a25127fd1942a27e7f596f392fdb838994ce5e22e34fa3d5e94b447fdc40536b",
+      "build/packages/sdk/dist/transport.js.map": "b341875552207a1ff24e2ee0b4ad8e7075edea9bfdba0e8a2db56c37e72281df",
+      "source/apps/publisher/package.json": "f3279d286ffa2b5454b14713faf83d7d8397f1aa44196fe90a12be45c2971de3",
+      "source/packages/archive/package.json": "027c79a1da38ed20cca6d551cb33aded746e06ac8f2fce0fee071e77a9a92404",
+      "source/packages/chain/package.json": "36d69ff608fa32170b77946d939789c6141570c05bc2d8cfba2a8ec61b11b8a0",
+      "source/packages/config/package.json": "4697fad00b94b4a87f2ead9495efe0c738a127af37b88de18859f58adda2552b",
+      "source/packages/config/schemas/BenchmarkOctets.v1.json": "477ca9599c511337d72cb6288c82c5348bb712c516035a907eeb4edfc2168d5d",
+      "source/packages/config/schemas/JobCompleted.v1.json": "e8018eb0db6091dec1d0af696a10aa6b40eddfb302d9d7e23fb6d6fff5276810",
+      "source/packages/config/schemas/JobCreated.v1.json": "85e790ecdfae60f0d2eafaceadf6893deb9f627a3d20b8955319a93d01c90019",
+      "source/packages/config/schemas/JobFailed.v1.json": "5e704631914c1f8994a7827a319ca09f225ac1587247d1e4e645f753d2aa984e",
+      "source/packages/config/schemas/JobStarted.v1.json": "4f547a023f3c8524ec5570ddcc68ed78ede3e66d16fc915ade57d093b3b97aca",
+      "source/packages/db/migrations/cloud/001_workspace.sql": "86a6624ce831d112e4a2648c33e75d6337cd41ce976c80682a07ab5fd00580c6",
+      "source/packages/db/migrations/cloud/002_document_limits.sql": "27be305927acadebd80fe67172aeee7f98a8c37b3ab12f5b94c94228ff2b5020",
+      "source/packages/db/migrations/cloud/003_workspace_page.sql": "2026ece7908621b1b4ed8f64874d947a9936f06d2c2ba1e760a5822ea227e978",
+      "source/packages/db/migrations/cloud/004_membership_epoch.sql": "19f3d8a6d1f4f084bbfd4969103799d4ed2d5866c3310dc17cf9b97e28f9238d",
+      "source/packages/db/migrations/common/001_types.sql": "174c3b00a5aa8cc860805ef9fb4c280558327c72c3910b253510887c2c4b2f2d",
+      "source/packages/db/migrations/common/002_events.sql": "6ce906eeda1bd426f8677d11f99f6e01fd0a63c002fd0724c52378d00299e7fd",
+      "source/packages/db/migrations/common/004_validation.sql": "d2a6aca966c9cf3a8937945500c3fdd7e8cc7dc360fc22122b9dfdde07e1fe25",
+      "source/packages/db/migrations/common/005_record_position.sql": "8861670fe49328c41c845efe9c89fc0070524d53ec17a525db1935091f3ddd74",
+      "source/packages/db/migrations/control/002_accounts.sql": "47a4b23ea72650342bc02a569f872df5c0e8882ef4c1122048cd4bc983eca1f6",
+      "source/packages/db/migrations/control/003_api_keys.sql": "81220458a2b35d6819676ba3f5b765a4926644c3886f3fbebfd5991f2d6adc32",
+      "source/packages/db/migrations/control/004_delivery_grants.sql": "b40726f4f670c5d9356122f0c0c5218000a26a5b5ae495cd3d876b8fcb78a328",
+      "source/packages/db/migrations/control/005_job_sessions.sql": "614585c100d1eb91d956bdf8f118f9f935de7cebf61834cb4632ca6af92da715",
+      "source/packages/db/migrations/control/006_dashboard_auth.sql": "e81a9bf7d65b6b532641acb1be6f18b74bec589844b799f3ec9abf35124bf8f1",
+      "source/packages/db/migrations/control/007_owner_users.sql": "3906e59eac1fd06bd7063fd3074f1ae5df591b55d511c00b0076cc2d014ba961",
+      "source/packages/db/migrations/control/008_checkpoint_grants.sql": "7e345c0a38f4692d3a0cc723db6bf6f742956c3f6bd3fbcf0404cbebe588c835",
+      "source/packages/db/migrations/control/009_cloud_provisioning.sql": "f2294d7a756db42f636403cae790c379c8fc0c2003fa8c981c493bb9ac40190f",
+      "source/packages/db/migrations/control/010_cloud_write_limits.sql": "75c632877e6c470e65eb5ddc7b10b427b8db5c03ad2e9e272addb2ab934463af",
+      "source/packages/db/migrations/control/011_cloud_membership_epoch.sql": "e30b572993e8fafa39949ebd97a2446d9079903ba8ab7f051f55e577571032eb",
+      "source/packages/db/migrations/control/012_managed_keys.sql": "a7725642ce0216267e37fdb50a058a79c07a0ec22ce18da62048e04b659b86ff",
+      "source/packages/db/migrations/control/013_benchmark_runs.sql": "f0a295b12cc3ea30400b3f2fb86d36a08950938af3a9a7af798ce712e025e946",
+      "source/packages/db/migrations/control/014_benchmark_exports.sql": "49941698df33115b860aa05b2f11b99776ce60d1c6422b0b0c2516df37260328",
+      "source/packages/db/migrations/control/015_benchmark_reviews.sql": "f845ef03979a5b4404525dfef8c21d55c9054a3be73776b0b81bbca3b6b745c3",
+      "source/packages/db/migrations/control/016_benchmark_executions.sql": "e3a9b0e3b855ea571f4b348ab30c56572a72c01233384def7bd21f22b594a9de",
+      "source/packages/db/migrations/control/017_benchmark_export_targets.sql": "809a226fa14a65047d12c01f8ece2014efe17148e9256d2574ec0542a4bd8624",
+      "source/packages/db/migrations/control/018_benchmark_analysis.sql": "48a374810c377376c1ba3ace60f2d54d2de91da3eb3cff2e8645f4625ac206bc",
+      "source/packages/db/migrations/control/019_benchmark_recovered_analysis.sql": "5973944c407357a47bbd17d232a917a0f1f6e396c312635b6f51b5c98e24a044",
+      "source/packages/db/migrations/control/020_policy_access.sql": "6535ad7fb12595c6f7bf637fef622bad5f557616c43e9baf3acf333ebfabc59f",
+      "source/packages/db/migrations/control/021_attempt_access.sql": "aaa03b743b69af094d19b858de646232b78d54cdc6de16f9515bb5fc27723cdb",
+      "source/packages/db/migrations/control/022_reader_recovery_access.sql": "be85a7270b4f9a21c64195f8dc97821dcd843043d2786741535a5a07b1846e46",
+      "source/packages/db/migrations/publisher/003_admission.sql": "bc717331eae5019702f17e38fb2f3693c1849ae83a4af48020dfb31fbe86110e",
+      "source/packages/db/migrations/publisher/005_validation_grants.sql": "c7c2ce4ee194fa2be019f1f8c72467d1cdbf54fc0fd0e4d0352a888dc41c253e",
+      "source/packages/db/migrations/publisher/006_dispatch.sql": "85f4e7be851ff8274d45341947ad0995de16af706623d280d7d6d3acb5cbffe6",
+      "source/packages/db/migrations/publisher/007_archive_jobs.sql": "5730dfbf27e4b7b379d1ee908812b508676d6c169035dd0aca04bc6b42ce7aa8",
+      "source/packages/db/migrations/publisher/008_checkpoints.sql": "00d263bd60e25a3c8cede9c3a433e605287f2e6cb4e7e34ebbc5eb51e0801a14",
+      "source/packages/db/migrations/publisher/009_scheduler_credit.sql": "3f9ba119ba50db6be096c29e339e29e4d13e58d1c055069819274c94fe3b3e9d",
+      "source/packages/db/migrations/publisher/010_lane_queue_heads.sql": "b6b4ba6c85589876e8f95df6e8f6e6291afe0f60a95d98206d706fffba4bbdfc",
+      "source/packages/db/migrations/publisher/011_scheduler_waits.sql": "d3e9dab51c0b5296f79dbf2bd7ceb46f9f3d7abe2f8e73b36ac7c997ac5d49d9",
+      "source/packages/db/migrations/publisher/012_recovery_observations.sql": "4f71e9ce6a6bdfeb06ee1849d6e53307430c7c0aa98ab572ef160af7bfb23d4b",
+      "source/packages/db/migrations/publisher/013_notifications.sql": "1ef9235384b9cff9eb19d93490120e5a41e1c9654715e13c8e80b9e5d0e48a11",
+      "source/packages/db/migrations/publisher/014_policy_versions.sql": "024465bbb3bd980e12cf234fc277557f5fe904bed8e5c6bbdfbd1823bd24c6a2",
+      "source/packages/db/migrations/publisher/015_scheduler_flush.sql": "c924a212a78348cd4301720c8d259292044d9c52b6b0cc7624e41e31372a48dc",
+      "source/packages/db/migrations/publisher/016_sender_policy.sql": "517f48bffc34d39d1059ae406543321b9fd17a4ed86745a1d076d4da1a9d82d0",
+      "source/packages/db/migrations/publisher/017_runtime_commands.sql": "8915efc5bd4c623dfe0a6e5e6ad1ce8580adaf19dd52f0c987c66d7227ef2f19",
+      "source/packages/db/migrations/publisher/018_attempt_reconciles.sql": "3bb28972cabb171b63b9b941b1ed2aec2ccf719e6409e27e998d19f29dcc8881",
+      "source/packages/db/migrations/publisher/020_intake_evidence.sql": "f51a26808944effb5f4b20c002b4293a2c17ba71b218aba871dd8c2c5c3427c4",
+      "source/packages/db/migrations/reader/003_evidence.sql": "3789a555268511c4397ce91bab9bb25d9ff29702cb5c185d64811cdec713d7a1",
+      "source/packages/db/migrations/reader/005_validation_grants.sql": "4ebcd4991a310ad71f2d42cc5d89696008e1e1a1b376dad63c66d0ad71e77b95",
+      "source/packages/db/migrations/reader/006_scan.sql": "816108f16c929b8ffa968ceace4a5892d5157e615b0a4bbd42eed65ac3aa3911",
+      "source/packages/db/migrations/reader/007_prefixes.sql": "b1dad93e7093a1aadbb5dac143330be47c70e26c2a1ddae3435c3a95b0a230fb",
+      "source/packages/db/migrations/reader/008_deliveries.sql": "fd1340ce029f0e18688e1f4f924fc68476791b022afef6d7ab9357bfd4d80101",
+      "source/packages/db/migrations/reader/009_checkpoints.sql": "80056c68b7616618e0ae587e08f09a6cfe44970d1810a6c8fbf542c4ccaeed0a",
+      "source/packages/db/migrations/reader/010_archive_sources.sql": "8b0908f9a7ee3f76faeeb3373f463c8f55d9d911a1d77c3c04c689b52acf4a34",
+      "source/packages/db/migrations/reader/011_archive_jobs.sql": "eef9f4c29fa3a25ae2b61c6894b6ff624adb5f31ce718de2569ec0e7529a850d",
+      "source/packages/db/migrations/reader/012_retrieval_digest.sql": "2909e18fb1a06cf4391329b4175dbe4f667b45db50112cf435daab624e46c60a",
+      "source/packages/db/migrations/reader/013_api_snapshots.sql": "e49566fab40e5dd64a3a43fa60f24ad5a6a13ed21d3870ce0adb6768656eff02",
+      "source/packages/db/migrations/reader/014_event_search.sql": "76cd9ecd72c568e0ce8afb68565f54e9fa00fedb4f80c8385ae2321fcd015b8d",
+      "source/packages/db/migrations/reader/015_lane_catalogue.sql": "a8209043375cef91bb03856b7c143eea11ea4bfb128ecd431f27f9299c223a67",
+      "source/packages/db/migrations/reader/016_notifications.sql": "07d39f5dca745be75547ecc01f82de57d35174748b496c85509db32adfecd526",
+      "source/packages/db/migrations/reader/017_retrieval_retries.sql": "14b969dfa28b4f2d023b791fcd0f91814f27869eb916a5b4e2c88ca5b4a85610",
+      "source/packages/db/migrations/reader/018_quarantine.sql": "ac08d026f8bcf3fd46f0d48ecb93869de135917b27d193307a1278c854738785",
+      "source/packages/db/migrations/reader/019_dlq_snapshots.sql": "8ac81324bb99bff6a052f2a82f2884344adee98de90c8cff7d20055650111bbb",
+      "source/packages/db/migrations/reader/020_delivery_replays.sql": "9bb05a42a1f26057709081d674954376816450fbe195225725b800bc04eee3ab",
+      "source/packages/db/migrations/reader/021_replay_precondition.sql": "f925373e674f05fda233f28ba27aeedbd4a4bce66f634233eec8444b5bf3e9b4",
+      "source/packages/db/package.json": "5ce69311cc9f882ad6d62314fc40281c2ab05edf1631ecf959df538ec0504d64",
+      "source/packages/observability/package.json": "b403e7bf9047f79ec00bb1c5a135d4f7ac873a4e9864af69fb2dfe2c12f0f237",
+      "source/packages/ops/package.json": "686565f241f4d96b8e361a20f4df0dae57b55ec0341ab247bf6147ef1a956363",
+      "source/packages/protocol/package.json": "c68a6254437b1c939d33046dc613ab1ef11c8ed28f631be7042da92a2ee7e522",
+      "source/packages/scheduler/package.json": "5c550737a5fb4b74d71a7d6362a86ab88496286c9426a191b3c1f30bb1b49170",
+      "source/packages/sdk/migrations/001_direct.sql": "495fcb7f03142a5990fbc31833444b71888bb8f44257fe73e2e74e6388bfaa8f",
+      "source/packages/sdk/package.json": "a870d229802fbcfd2c810ba1b162eec739bf20c9cd7c9d1a889f4f108f0fc935"
+    },
+    "scope": "Exact retained publisher/database/workspace modules with current patched external dependencies",
+    "externalDependencies": [
+      {
+        "package": "@blobbus/publisher",
+        "dependency": "fastify",
+        "historicalDeclaration": "5.6.2",
+        "actualVersion": "5.12.8"
+      },
+      {
+        "package": "@blobbus/publisher",
+        "dependency": "pg",
+        "historicalDeclaration": "8.16.3",
+        "actualVersion": "8.16.3"
+      },
+      {
+        "package": "@blobbus/publisher",
+        "dependency": "viem",
+        "historicalDeclaration": "2.58.8",
+        "actualVersion": "2.58.8"
+      },
+      {
+        "package": "@blobbus/publisher",
+        "dependency": "zod",
+        "historicalDeclaration": "4.1.13",
+        "actualVersion": "4.1.13"
+      },
+      {
+        "package": "@blobbus/archive",
+        "dependency": "@aws-sdk/client-s3",
+        "historicalDeclaration": "3.1179.0",
+        "actualVersion": "3.1179.0"
+      },
+      {
+        "package": "@blobbus/archive",
+        "dependency": "pg",
+        "historicalDeclaration": "8.16.3",
+        "actualVersion": "8.16.3"
+      },
+      {
+        "package": "@blobbus/archive",
+        "dependency": "zod",
+        "historicalDeclaration": "4.1.13",
+        "actualVersion": "4.1.13"
+      },
+      {
+        "package": "@blobbus/chain",
+        "dependency": "c-kzg",
+        "historicalDeclaration": "4.1.0",
+        "actualVersion": "4.1.0"
+      },
+      {
+        "package": "@blobbus/chain",
+        "dependency": "viem",
+        "historicalDeclaration": "2.58.8",
+        "actualVersion": "2.58.8"
+      },
+      {
+        "package": "@blobbus/chain",
+        "dependency": "zod",
+        "historicalDeclaration": "4.1.13",
+        "actualVersion": "4.1.13"
+      },
+      {
+        "package": "@blobbus/config",
+        "dependency": "ajv",
+        "historicalDeclaration": "8.17.1",
+        "actualVersion": "8.18.0"
+      },
+      {
+        "package": "@blobbus/config",
+        "dependency": "jsonc-parser",
+        "historicalDeclaration": "3.3.1",
+        "actualVersion": "3.3.1"
+      },
+      {
+        "package": "@blobbus/config",
+        "dependency": "viem",
+        "historicalDeclaration": "2.58.8",
+        "actualVersion": "2.58.8"
+      },
+      {
+        "package": "@blobbus/config",
+        "dependency": "zod",
+        "historicalDeclaration": "4.1.13",
+        "actualVersion": "4.1.13"
+      },
+      {
+        "package": "@blobbus/db",
+        "dependency": "pg",
+        "historicalDeclaration": "8.16.3",
+        "actualVersion": "8.16.3"
+      },
+      {
+        "package": "@blobbus/ops",
+        "dependency": "zod",
+        "historicalDeclaration": "4.1.13",
+        "actualVersion": "4.1.13"
+      },
+      {
+        "package": "@blobbus/protocol",
+        "dependency": "viem",
+        "historicalDeclaration": "2.58.8",
+        "actualVersion": "2.58.8"
+      },
+      {
+        "package": "@blobbus/sdk",
+        "dependency": "zod",
+        "historicalDeclaration": "4.1.13",
+        "actualVersion": "4.1.13"
+      }
+    ]
+  },
+  "migration": {
+    "before": {
+      "publisher": [
+        {
+          "version": 1,
+          "name": "common/001_types.sql",
+          "digest": "174c3b00a5aa8cc860805ef9fb4c280558327c72c3910b253510887c2c4b2f2d"
+        },
+        {
+          "version": 2,
+          "name": "common/002_events.sql",
+          "digest": "6ce906eeda1bd426f8677d11f99f6e01fd0a63c002fd0724c52378d00299e7fd"
+        },
+        {
+          "version": 3,
+          "name": "publisher/003_admission.sql",
+          "digest": "bc717331eae5019702f17e38fb2f3693c1849ae83a4af48020dfb31fbe86110e"
+        },
+        {
+          "version": 4,
+          "name": "common/004_validation.sql",
+          "digest": "d2a6aca966c9cf3a8937945500c3fdd7e8cc7dc360fc22122b9dfdde07e1fe25"
+        },
+        {
+          "version": 5,
+          "name": "publisher/005_validation_grants.sql",
+          "digest": "c7c2ce4ee194fa2be019f1f8c72467d1cdbf54fc0fd0e4d0352a888dc41c253e"
+        },
+        {
+          "version": 6,
+          "name": "publisher/006_dispatch.sql",
+          "digest": "85f4e7be851ff8274d45341947ad0995de16af706623d280d7d6d3acb5cbffe6"
+        },
+        {
+          "version": 7,
+          "name": "publisher/007_archive_jobs.sql",
+          "digest": "5730dfbf27e4b7b379d1ee908812b508676d6c169035dd0aca04bc6b42ce7aa8"
+        },
+        {
+          "version": 8,
+          "name": "publisher/008_checkpoints.sql",
+          "digest": "00d263bd60e25a3c8cede9c3a433e605287f2e6cb4e7e34ebbc5eb51e0801a14"
+        },
+        {
+          "version": 9,
+          "name": "publisher/009_scheduler_credit.sql",
+          "digest": "3f9ba119ba50db6be096c29e339e29e4d13e58d1c055069819274c94fe3b3e9d"
+        },
+        {
+          "version": 10,
+          "name": "publisher/010_lane_queue_heads.sql",
+          "digest": "b6b4ba6c85589876e8f95df6e8f6e6291afe0f60a95d98206d706fffba4bbdfc"
+        },
+        {
+          "version": 11,
+          "name": "publisher/011_scheduler_waits.sql",
+          "digest": "d3e9dab51c0b5296f79dbf2bd7ceb46f9f3d7abe2f8e73b36ac7c997ac5d49d9"
+        },
+        {
+          "version": 12,
+          "name": "publisher/012_recovery_observations.sql",
+          "digest": "4f71e9ce6a6bdfeb06ee1849d6e53307430c7c0aa98ab572ef160af7bfb23d4b"
+        },
+        {
+          "version": 13,
+          "name": "publisher/013_notifications.sql",
+          "digest": "1ef9235384b9cff9eb19d93490120e5a41e1c9654715e13c8e80b9e5d0e48a11"
+        },
+        {
+          "version": 14,
+          "name": "publisher/014_policy_versions.sql",
+          "digest": "024465bbb3bd980e12cf234fc277557f5fe904bed8e5c6bbdfbd1823bd24c6a2"
+        },
+        {
+          "version": 15,
+          "name": "publisher/015_scheduler_flush.sql",
+          "digest": "c924a212a78348cd4301720c8d259292044d9c52b6b0cc7624e41e31372a48dc"
+        },
+        {
+          "version": 16,
+          "name": "publisher/016_sender_policy.sql",
+          "digest": "517f48bffc34d39d1059ae406543321b9fd17a4ed86745a1d076d4da1a9d82d0"
+        },
+        {
+          "version": 17,
+          "name": "publisher/017_runtime_commands.sql",
+          "digest": "8915efc5bd4c623dfe0a6e5e6ad1ce8580adaf19dd52f0c987c66d7227ef2f19"
+        },
+        {
+          "version": 18,
+          "name": "publisher/018_attempt_reconciles.sql",
+          "digest": "3bb28972cabb171b63b9b941b1ed2aec2ccf719e6409e27e998d19f29dcc8881"
+        },
+        {
+          "version": 19,
+          "name": "common/005_record_position.sql",
+          "digest": "8861670fe49328c41c845efe9c89fc0070524d53ec17a525db1935091f3ddd74"
+        },
+        {
+          "version": 20,
+          "name": "publisher/020_intake_evidence.sql",
+          "digest": "f51a26808944effb5f4b20c002b4293a2c17ba71b218aba871dd8c2c5c3427c4"
+        }
+      ],
+      "reader": [
+        {
+          "version": 1,
+          "name": "common/001_types.sql",
+          "digest": "174c3b00a5aa8cc860805ef9fb4c280558327c72c3910b253510887c2c4b2f2d"
+        },
+        {
+          "version": 2,
+          "name": "common/002_events.sql",
+          "digest": "6ce906eeda1bd426f8677d11f99f6e01fd0a63c002fd0724c52378d00299e7fd"
+        },
+        {
+          "version": 3,
+          "name": "reader/003_evidence.sql",
+          "digest": "3789a555268511c4397ce91bab9bb25d9ff29702cb5c185d64811cdec713d7a1"
+        },
+        {
+          "version": 4,
+          "name": "common/004_validation.sql",
+          "digest": "d2a6aca966c9cf3a8937945500c3fdd7e8cc7dc360fc22122b9dfdde07e1fe25"
+        },
+        {
+          "version": 5,
+          "name": "reader/005_validation_grants.sql",
+          "digest": "4ebcd4991a310ad71f2d42cc5d89696008e1e1a1b376dad63c66d0ad71e77b95"
+        },
+        {
+          "version": 6,
+          "name": "reader/006_scan.sql",
+          "digest": "816108f16c929b8ffa968ceace4a5892d5157e615b0a4bbd42eed65ac3aa3911"
+        },
+        {
+          "version": 7,
+          "name": "reader/007_prefixes.sql",
+          "digest": "b1dad93e7093a1aadbb5dac143330be47c70e26c2a1ddae3435c3a95b0a230fb"
+        },
+        {
+          "version": 8,
+          "name": "reader/008_deliveries.sql",
+          "digest": "fd1340ce029f0e18688e1f4f924fc68476791b022afef6d7ab9357bfd4d80101"
+        },
+        {
+          "version": 9,
+          "name": "reader/009_checkpoints.sql",
+          "digest": "80056c68b7616618e0ae587e08f09a6cfe44970d1810a6c8fbf542c4ccaeed0a"
+        },
+        {
+          "version": 10,
+          "name": "reader/010_archive_sources.sql",
+          "digest": "8b0908f9a7ee3f76faeeb3373f463c8f55d9d911a1d77c3c04c689b52acf4a34"
+        },
+        {
+          "version": 11,
+          "name": "reader/011_archive_jobs.sql",
+          "digest": "eef9f4c29fa3a25ae2b61c6894b6ff624adb5f31ce718de2569ec0e7529a850d"
+        },
+        {
+          "version": 12,
+          "name": "reader/012_retrieval_digest.sql",
+          "digest": "2909e18fb1a06cf4391329b4175dbe4f667b45db50112cf435daab624e46c60a"
+        },
+        {
+          "version": 13,
+          "name": "reader/013_api_snapshots.sql",
+          "digest": "e49566fab40e5dd64a3a43fa60f24ad5a6a13ed21d3870ce0adb6768656eff02"
+        },
+        {
+          "version": 14,
+          "name": "reader/014_event_search.sql",
+          "digest": "76cd9ecd72c568e0ce8afb68565f54e9fa00fedb4f80c8385ae2321fcd015b8d"
+        },
+        {
+          "version": 15,
+          "name": "reader/015_lane_catalogue.sql",
+          "digest": "a8209043375cef91bb03856b7c143eea11ea4bfb128ecd431f27f9299c223a67"
+        },
+        {
+          "version": 16,
+          "name": "reader/016_notifications.sql",
+          "digest": "07d39f5dca745be75547ecc01f82de57d35174748b496c85509db32adfecd526"
+        },
+        {
+          "version": 17,
+          "name": "reader/017_retrieval_retries.sql",
+          "digest": "14b969dfa28b4f2d023b791fcd0f91814f27869eb916a5b4e2c88ca5b4a85610"
+        },
+        {
+          "version": 18,
+          "name": "reader/018_quarantine.sql",
+          "digest": "ac08d026f8bcf3fd46f0d48ecb93869de135917b27d193307a1278c854738785"
+        },
+        {
+          "version": 19,
+          "name": "reader/019_dlq_snapshots.sql",
+          "digest": "8ac81324bb99bff6a052f2a82f2884344adee98de90c8cff7d20055650111bbb"
+        },
+        {
+          "version": 20,
+          "name": "reader/020_delivery_replays.sql",
+          "digest": "9bb05a42a1f26057709081d674954376816450fbe195225725b800bc04eee3ab"
+        },
+        {
+          "version": 21,
+          "name": "reader/021_replay_precondition.sql",
+          "digest": "f925373e674f05fda233f28ba27aeedbd4a4bce66f634233eec8444b5bf3e9b4"
+        },
+        {
+          "version": 22,
+          "name": "common/005_record_position.sql",
+          "digest": "8861670fe49328c41c845efe9c89fc0070524d53ec17a525db1935091f3ddd74"
+        }
+      ],
+      "control": [
+        {
+          "version": 1,
+          "name": "common/001_types.sql",
+          "digest": "174c3b00a5aa8cc860805ef9fb4c280558327c72c3910b253510887c2c4b2f2d"
+        },
+        {
+          "version": 2,
+          "name": "control/002_accounts.sql",
+          "digest": "47a4b23ea72650342bc02a569f872df5c0e8882ef4c1122048cd4bc983eca1f6"
+        },
+        {
+          "version": 3,
+          "name": "control/003_api_keys.sql",
+          "digest": "81220458a2b35d6819676ba3f5b765a4926644c3886f3fbebfd5991f2d6adc32"
+        },
+        {
+          "version": 4,
+          "name": "control/004_delivery_grants.sql",
+          "digest": "b40726f4f670c5d9356122f0c0c5218000a26a5b5ae495cd3d876b8fcb78a328"
+        },
+        {
+          "version": 5,
+          "name": "control/005_job_sessions.sql",
+          "digest": "614585c100d1eb91d956bdf8f118f9f935de7cebf61834cb4632ca6af92da715"
+        },
+        {
+          "version": 6,
+          "name": "control/006_dashboard_auth.sql",
+          "digest": "e81a9bf7d65b6b532641acb1be6f18b74bec589844b799f3ec9abf35124bf8f1"
+        },
+        {
+          "version": 7,
+          "name": "control/007_owner_users.sql",
+          "digest": "3906e59eac1fd06bd7063fd3074f1ae5df591b55d511c00b0076cc2d014ba961"
+        },
+        {
+          "version": 8,
+          "name": "control/008_checkpoint_grants.sql",
+          "digest": "7e345c0a38f4692d3a0cc723db6bf6f742956c3f6bd3fbcf0404cbebe588c835"
+        },
+        {
+          "version": 9,
+          "name": "control/009_cloud_provisioning.sql",
+          "digest": "f2294d7a756db42f636403cae790c379c8fc0c2003fa8c981c493bb9ac40190f"
+        },
+        {
+          "version": 10,
+          "name": "control/010_cloud_write_limits.sql",
+          "digest": "75c632877e6c470e65eb5ddc7b10b427b8db5c03ad2e9e272addb2ab934463af"
+        },
+        {
+          "version": 11,
+          "name": "control/011_cloud_membership_epoch.sql",
+          "digest": "e30b572993e8fafa39949ebd97a2446d9079903ba8ab7f051f55e577571032eb"
+        },
+        {
+          "version": 12,
+          "name": "control/012_managed_keys.sql",
+          "digest": "a7725642ce0216267e37fdb50a058a79c07a0ec22ce18da62048e04b659b86ff"
+        },
+        {
+          "version": 13,
+          "name": "control/013_benchmark_runs.sql",
+          "digest": "f0a295b12cc3ea30400b3f2fb86d36a08950938af3a9a7af798ce712e025e946"
+        },
+        {
+          "version": 14,
+          "name": "control/014_benchmark_exports.sql",
+          "digest": "49941698df33115b860aa05b2f11b99776ce60d1c6422b0b0c2516df37260328"
+        },
+        {
+          "version": 15,
+          "name": "control/015_benchmark_reviews.sql",
+          "digest": "f845ef03979a5b4404525dfef8c21d55c9054a3be73776b0b81bbca3b6b745c3"
+        },
+        {
+          "version": 16,
+          "name": "control/016_benchmark_executions.sql",
+          "digest": "e3a9b0e3b855ea571f4b348ab30c56572a72c01233384def7bd21f22b594a9de"
+        },
+        {
+          "version": 17,
+          "name": "control/017_benchmark_export_targets.sql",
+          "digest": "809a226fa14a65047d12c01f8ece2014efe17148e9256d2574ec0542a4bd8624"
+        },
+        {
+          "version": 18,
+          "name": "control/018_benchmark_analysis.sql",
+          "digest": "48a374810c377376c1ba3ace60f2d54d2de91da3eb3cff2e8645f4625ac206bc"
+        },
+        {
+          "version": 19,
+          "name": "control/019_benchmark_recovered_analysis.sql",
+          "digest": "5973944c407357a47bbd17d232a917a0f1f6e396c312635b6f51b5c98e24a044"
+        },
+        {
+          "version": 20,
+          "name": "control/020_policy_access.sql",
+          "digest": "6535ad7fb12595c6f7bf637fef622bad5f557616c43e9baf3acf333ebfabc59f"
+        },
+        {
+          "version": 21,
+          "name": "control/021_attempt_access.sql",
+          "digest": "aaa03b743b69af094d19b858de646232b78d54cdc6de16f9515bb5fc27723cdb"
+        },
+        {
+          "version": 22,
+          "name": "control/022_reader_recovery_access.sql",
+          "digest": "be85a7270b4f9a21c64195f8dc97821dcd843043d2786741535a5a07b1846e46"
+        }
+      ]
+    },
+    "after": {
+      "publisher": [
+        {
+          "version": 1,
+          "name": "common/001_types.sql",
+          "digest": "174c3b00a5aa8cc860805ef9fb4c280558327c72c3910b253510887c2c4b2f2d"
+        },
+        {
+          "version": 2,
+          "name": "common/002_events.sql",
+          "digest": "6ce906eeda1bd426f8677d11f99f6e01fd0a63c002fd0724c52378d00299e7fd"
+        },
+        {
+          "version": 3,
+          "name": "publisher/003_admission.sql",
+          "digest": "bc717331eae5019702f17e38fb2f3693c1849ae83a4af48020dfb31fbe86110e"
+        },
+        {
+          "version": 4,
+          "name": "common/004_validation.sql",
+          "digest": "d2a6aca966c9cf3a8937945500c3fdd7e8cc7dc360fc22122b9dfdde07e1fe25"
+        },
+        {
+          "version": 5,
+          "name": "publisher/005_validation_grants.sql",
+          "digest": "c7c2ce4ee194fa2be019f1f8c72467d1cdbf54fc0fd0e4d0352a888dc41c253e"
+        },
+        {
+          "version": 6,
+          "name": "publisher/006_dispatch.sql",
+          "digest": "85f4e7be851ff8274d45341947ad0995de16af706623d280d7d6d3acb5cbffe6"
+        },
+        {
+          "version": 7,
+          "name": "publisher/007_archive_jobs.sql",
+          "digest": "5730dfbf27e4b7b379d1ee908812b508676d6c169035dd0aca04bc6b42ce7aa8"
+        },
+        {
+          "version": 8,
+          "name": "publisher/008_checkpoints.sql",
+          "digest": "00d263bd60e25a3c8cede9c3a433e605287f2e6cb4e7e34ebbc5eb51e0801a14"
+        },
+        {
+          "version": 9,
+          "name": "publisher/009_scheduler_credit.sql",
+          "digest": "3f9ba119ba50db6be096c29e339e29e4d13e58d1c055069819274c94fe3b3e9d"
+        },
+        {
+          "version": 10,
+          "name": "publisher/010_lane_queue_heads.sql",
+          "digest": "b6b4ba6c85589876e8f95df6e8f6e6291afe0f60a95d98206d706fffba4bbdfc"
+        },
+        {
+          "version": 11,
+          "name": "publisher/011_scheduler_waits.sql",
+          "digest": "d3e9dab51c0b5296f79dbf2bd7ceb46f9f3d7abe2f8e73b36ac7c997ac5d49d9"
+        },
+        {
+          "version": 12,
+          "name": "publisher/012_recovery_observations.sql",
+          "digest": "4f71e9ce6a6bdfeb06ee1849d6e53307430c7c0aa98ab572ef160af7bfb23d4b"
+        },
+        {
+          "version": 13,
+          "name": "publisher/013_notifications.sql",
+          "digest": "1ef9235384b9cff9eb19d93490120e5a41e1c9654715e13c8e80b9e5d0e48a11"
+        },
+        {
+          "version": 14,
+          "name": "publisher/014_policy_versions.sql",
+          "digest": "024465bbb3bd980e12cf234fc277557f5fe904bed8e5c6bbdfbd1823bd24c6a2"
+        },
+        {
+          "version": 15,
+          "name": "publisher/015_scheduler_flush.sql",
+          "digest": "c924a212a78348cd4301720c8d259292044d9c52b6b0cc7624e41e31372a48dc"
+        },
+        {
+          "version": 16,
+          "name": "publisher/016_sender_policy.sql",
+          "digest": "517f48bffc34d39d1059ae406543321b9fd17a4ed86745a1d076d4da1a9d82d0"
+        },
+        {
+          "version": 17,
+          "name": "publisher/017_runtime_commands.sql",
+          "digest": "8915efc5bd4c623dfe0a6e5e6ad1ce8580adaf19dd52f0c987c66d7227ef2f19"
+        },
+        {
+          "version": 18,
+          "name": "publisher/018_attempt_reconciles.sql",
+          "digest": "3bb28972cabb171b63b9b941b1ed2aec2ccf719e6409e27e998d19f29dcc8881"
+        },
+        {
+          "version": 19,
+          "name": "common/005_record_position.sql",
+          "digest": "8861670fe49328c41c845efe9c89fc0070524d53ec17a525db1935091f3ddd74"
+        },
+        {
+          "version": 20,
+          "name": "publisher/020_intake_evidence.sql",
+          "digest": "f51a26808944effb5f4b20c002b4293a2c17ba71b218aba871dd8c2c5c3427c4"
+        },
+        {
+          "version": 21,
+          "name": "publisher/021_producer_discovery.sql",
+          "digest": "f61ca37ed9546a3e89e1e40d7ffb4a97f6eebcf578e1df052036ed2f5f4c97ca"
+        },
+        {
+          "version": 22,
+          "name": "publisher/022_research_comparison.sql",
+          "digest": "bcce43c52ab485cbf0ed8611e035d578345a66fd76c15fe52db600453f07fa87"
+        },
+        {
+          "version": 23,
+          "name": "publisher/023_attempt_replacements.sql",
+          "digest": "9639b402b0bb450d7999a43b84706879048f8a981b558b6124a8faa0e1f0b989"
+        }
+      ],
+      "reader": [
+        {
+          "version": 1,
+          "name": "common/001_types.sql",
+          "digest": "174c3b00a5aa8cc860805ef9fb4c280558327c72c3910b253510887c2c4b2f2d"
+        },
+        {
+          "version": 2,
+          "name": "common/002_events.sql",
+          "digest": "6ce906eeda1bd426f8677d11f99f6e01fd0a63c002fd0724c52378d00299e7fd"
+        },
+        {
+          "version": 3,
+          "name": "reader/003_evidence.sql",
+          "digest": "3789a555268511c4397ce91bab9bb25d9ff29702cb5c185d64811cdec713d7a1"
+        },
+        {
+          "version": 4,
+          "name": "common/004_validation.sql",
+          "digest": "d2a6aca966c9cf3a8937945500c3fdd7e8cc7dc360fc22122b9dfdde07e1fe25"
+        },
+        {
+          "version": 5,
+          "name": "reader/005_validation_grants.sql",
+          "digest": "4ebcd4991a310ad71f2d42cc5d89696008e1e1a1b376dad63c66d0ad71e77b95"
+        },
+        {
+          "version": 6,
+          "name": "reader/006_scan.sql",
+          "digest": "816108f16c929b8ffa968ceace4a5892d5157e615b0a4bbd42eed65ac3aa3911"
+        },
+        {
+          "version": 7,
+          "name": "reader/007_prefixes.sql",
+          "digest": "b1dad93e7093a1aadbb5dac143330be47c70e26c2a1ddae3435c3a95b0a230fb"
+        },
+        {
+          "version": 8,
+          "name": "reader/008_deliveries.sql",
+          "digest": "fd1340ce029f0e18688e1f4f924fc68476791b022afef6d7ab9357bfd4d80101"
+        },
+        {
+          "version": 9,
+          "name": "reader/009_checkpoints.sql",
+          "digest": "80056c68b7616618e0ae587e08f09a6cfe44970d1810a6c8fbf542c4ccaeed0a"
+        },
+        {
+          "version": 10,
+          "name": "reader/010_archive_sources.sql",
+          "digest": "8b0908f9a7ee3f76faeeb3373f463c8f55d9d911a1d77c3c04c689b52acf4a34"
+        },
+        {
+          "version": 11,
+          "name": "reader/011_archive_jobs.sql",
+          "digest": "eef9f4c29fa3a25ae2b61c6894b6ff624adb5f31ce718de2569ec0e7529a850d"
+        },
+        {
+          "version": 12,
+          "name": "reader/012_retrieval_digest.sql",
+          "digest": "2909e18fb1a06cf4391329b4175dbe4f667b45db50112cf435daab624e46c60a"
+        },
+        {
+          "version": 13,
+          "name": "reader/013_api_snapshots.sql",
+          "digest": "e49566fab40e5dd64a3a43fa60f24ad5a6a13ed21d3870ce0adb6768656eff02"
+        },
+        {
+          "version": 14,
+          "name": "reader/014_event_search.sql",
+          "digest": "76cd9ecd72c568e0ce8afb68565f54e9fa00fedb4f80c8385ae2321fcd015b8d"
+        },
+        {
+          "version": 15,
+          "name": "reader/015_lane_catalogue.sql",
+          "digest": "a8209043375cef91bb03856b7c143eea11ea4bfb128ecd431f27f9299c223a67"
+        },
+        {
+          "version": 16,
+          "name": "reader/016_notifications.sql",
+          "digest": "07d39f5dca745be75547ecc01f82de57d35174748b496c85509db32adfecd526"
+        },
+        {
+          "version": 17,
+          "name": "reader/017_retrieval_retries.sql",
+          "digest": "14b969dfa28b4f2d023b791fcd0f91814f27869eb916a5b4e2c88ca5b4a85610"
+        },
+        {
+          "version": 18,
+          "name": "reader/018_quarantine.sql",
+          "digest": "ac08d026f8bcf3fd46f0d48ecb93869de135917b27d193307a1278c854738785"
+        },
+        {
+          "version": 19,
+          "name": "reader/019_dlq_snapshots.sql",
+          "digest": "8ac81324bb99bff6a052f2a82f2884344adee98de90c8cff7d20055650111bbb"
+        },
+        {
+          "version": 20,
+          "name": "reader/020_delivery_replays.sql",
+          "digest": "9bb05a42a1f26057709081d674954376816450fbe195225725b800bc04eee3ab"
+        },
+        {
+          "version": 21,
+          "name": "reader/021_replay_precondition.sql",
+          "digest": "f925373e674f05fda233f28ba27aeedbd4a4bce66f634233eec8444b5bf3e9b4"
+        },
+        {
+          "version": 22,
+          "name": "common/005_record_position.sql",
+          "digest": "8861670fe49328c41c845efe9c89fc0070524d53ec17a525db1935091f3ddd74"
+        },
+        {
+          "version": 23,
+          "name": "reader/023_retrieval_precondition.sql",
+          "digest": "41b5c5c0d2e26841bf2876dda57f9d4382efeb4dc1c60e27805ccdd9f16bb7e5"
+        },
+        {
+          "version": 24,
+          "name": "reader/024_recovery_operations.sql",
+          "digest": "943274def95ed9182662cc6260243c10ac471e5cc356c811d822d5a634f75dc4"
+        }
+      ],
+      "control": [
+        {
+          "version": 1,
+          "name": "common/001_types.sql",
+          "digest": "174c3b00a5aa8cc860805ef9fb4c280558327c72c3910b253510887c2c4b2f2d"
+        },
+        {
+          "version": 2,
+          "name": "control/002_accounts.sql",
+          "digest": "47a4b23ea72650342bc02a569f872df5c0e8882ef4c1122048cd4bc983eca1f6"
+        },
+        {
+          "version": 3,
+          "name": "control/003_api_keys.sql",
+          "digest": "81220458a2b35d6819676ba3f5b765a4926644c3886f3fbebfd5991f2d6adc32"
+        },
+        {
+          "version": 4,
+          "name": "control/004_delivery_grants.sql",
+          "digest": "b40726f4f670c5d9356122f0c0c5218000a26a5b5ae495cd3d876b8fcb78a328"
+        },
+        {
+          "version": 5,
+          "name": "control/005_job_sessions.sql",
+          "digest": "614585c100d1eb91d956bdf8f118f9f935de7cebf61834cb4632ca6af92da715"
+        },
+        {
+          "version": 6,
+          "name": "control/006_dashboard_auth.sql",
+          "digest": "e81a9bf7d65b6b532641acb1be6f18b74bec589844b799f3ec9abf35124bf8f1"
+        },
+        {
+          "version": 7,
+          "name": "control/007_owner_users.sql",
+          "digest": "3906e59eac1fd06bd7063fd3074f1ae5df591b55d511c00b0076cc2d014ba961"
+        },
+        {
+          "version": 8,
+          "name": "control/008_checkpoint_grants.sql",
+          "digest": "7e345c0a38f4692d3a0cc723db6bf6f742956c3f6bd3fbcf0404cbebe588c835"
+        },
+        {
+          "version": 9,
+          "name": "control/009_cloud_provisioning.sql",
+          "digest": "f2294d7a756db42f636403cae790c379c8fc0c2003fa8c981c493bb9ac40190f"
+        },
+        {
+          "version": 10,
+          "name": "control/010_cloud_write_limits.sql",
+          "digest": "75c632877e6c470e65eb5ddc7b10b427b8db5c03ad2e9e272addb2ab934463af"
+        },
+        {
+          "version": 11,
+          "name": "control/011_cloud_membership_epoch.sql",
+          "digest": "e30b572993e8fafa39949ebd97a2446d9079903ba8ab7f051f55e577571032eb"
+        },
+        {
+          "version": 12,
+          "name": "control/012_managed_keys.sql",
+          "digest": "a7725642ce0216267e37fdb50a058a79c07a0ec22ce18da62048e04b659b86ff"
+        },
+        {
+          "version": 13,
+          "name": "control/013_benchmark_runs.sql",
+          "digest": "f0a295b12cc3ea30400b3f2fb86d36a08950938af3a9a7af798ce712e025e946"
+        },
+        {
+          "version": 14,
+          "name": "control/014_benchmark_exports.sql",
+          "digest": "49941698df33115b860aa05b2f11b99776ce60d1c6422b0b0c2516df37260328"
+        },
+        {
+          "version": 15,
+          "name": "control/015_benchmark_reviews.sql",
+          "digest": "f845ef03979a5b4404525dfef8c21d55c9054a3be73776b0b81bbca3b6b745c3"
+        },
+        {
+          "version": 16,
+          "name": "control/016_benchmark_executions.sql",
+          "digest": "e3a9b0e3b855ea571f4b348ab30c56572a72c01233384def7bd21f22b594a9de"
+        },
+        {
+          "version": 17,
+          "name": "control/017_benchmark_export_targets.sql",
+          "digest": "809a226fa14a65047d12c01f8ece2014efe17148e9256d2574ec0542a4bd8624"
+        },
+        {
+          "version": 18,
+          "name": "control/018_benchmark_analysis.sql",
+          "digest": "48a374810c377376c1ba3ace60f2d54d2de91da3eb3cff2e8645f4625ac206bc"
+        },
+        {
+          "version": 19,
+          "name": "control/019_benchmark_recovered_analysis.sql",
+          "digest": "5973944c407357a47bbd17d232a917a0f1f6e396c312635b6f51b5c98e24a044"
+        },
+        {
+          "version": 20,
+          "name": "control/020_policy_access.sql",
+          "digest": "6535ad7fb12595c6f7bf637fef622bad5f557616c43e9baf3acf333ebfabc59f"
+        },
+        {
+          "version": 21,
+          "name": "control/021_attempt_access.sql",
+          "digest": "aaa03b743b69af094d19b858de646232b78d54cdc6de16f9515bb5fc27723cdb"
+        },
+        {
+          "version": 22,
+          "name": "control/022_reader_recovery_access.sql",
+          "digest": "be85a7270b4f9a21c64195f8dc97821dcd843043d2786741535a5a07b1846e46"
+        }
+      ]
+    },
+    "upgrade": {
+      "publisher": {
+        "previousVersion": 20,
+        "version": 23,
+        "applied": 3
+      },
+      "reader": {
+        "previousVersion": 22,
+        "version": 24,
+        "applied": 2
+      },
+      "control": {
+        "previousVersion": 22,
+        "version": 22,
+        "applied": 0
+      }
+    },
+    "downgrade": "MIGRATION_DOWNGRADE_UNSUPPORTED",
+    "oldBinaryStartup": "MIGRATION_INCOMPATIBLE"
+  },
+  "backup": {
+    "sha256": "c5b9dcdf0094276ebd9ab83fc7cfb52f5542aace188c21183e088b9898e32f17",
+    "logicalSha256": "d92254ba21d66623a49e2786c8acb449a4ee9170fde976153391bfef6ede9f90",
+    "restoredLogicalSha256": "d92254ba21d66623a49e2786c8acb449a4ee9170fde976153391bfef6ede9f90",
+    "migrationRequirements": {
+      "publisher": true,
+      "reader": true,
+      "control": false
+    },
+    "retention": "Retained encrypted bundle and independently verified stopped restore in disposable fixture; fixture removed after test"
+  },
+  "history": {
+    "eventId": "0xec1bc5172987b5be246a0e7b295b2381d68ad689937e08fa7ccc4eec15af0350",
+    "transactionHash": "0x733ee2d937a49940ed82bca8f9883bd93c79ca337e6bab1675a1f44e7ea94b8a",
+    "familyId": "eeb3c7b7-d749-4c0b-bbff-41de930c9114",
+    "nonce": "0",
+    "nextNonce": "1",
+    "networkBytesSha256": "d35529353eee83b43d8cbe475100c223dc47bb6cff4fc85da296f02586381df5",
+    "immutableBytesAndIdsPreserved": true,
+    "sendCalls": 1,
+    "priorLedgerRowsPreserved": 1,
+    "finalLedgerKinds": [
+      "ACTUAL",
+      "RELEASE",
+      "RESERVE"
+    ],
+    "actualWei": "63000"
+  },
+  "operations": {
+    "actorId": "4d0e02a5-46f3-48aa-8870-f30c11ed7516",
+    "pause": "4b0d6f1e-cfdf-479c-b991-b19782aa619c",
+    "reconcile": "0fee3494-c109-41d8-9e8c-a8560c81a512",
+    "resume": "83c707a3-7698-401a-9e9c-ea450ee0df90",
+    "idempotenceVerified": true
+  },
+  "alert": {
+    "code": "UNKNOWN_NONCE",
+    "route": "Authenticated production publisher /metrics",
+    "injection": "Ambiguous HTTP send plus isolated recorded age 130s",
+    "fired": true,
+    "resolved": true,
+    "beforeSha256": "7baa423d0569b4455f387f58db61af5de27ee7ea95735f4bc7ea681df3bc67a2",
+    "afterSha256": "83b507d4783066e8d4f987ac47970fde0a70c543f234ed59d4cb696af4ff7de4"
+  },
+  "limitations": [
+    "Loopback EL/CL observations are deterministic fixtures, not live Ethereum.",
+    "Historical module bytes are pinned, external packages use current patched versions.",
+    "No live cutover, reference-host RPO/RTO, full fault-alert campaign or independent G8 acceptance is asserted."
+  ]
+}

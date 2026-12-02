@@ -1,3 +1,4 @@
+import { instrumentHttp, type ServiceTelemetry } from '@blobbus/observability/telemetry'
 import {
   retrievalControl,
   type ReaderRecoveryAccess,
@@ -29,6 +30,11 @@ import {
 const statusCodes: Record<string, number> = {
   NOT_FOUND: 404,
   READER_CONTROL_UNAVAILABLE: 503,
+  RECOVERY_PENDING: 409,
+  RECOVERY_RANGE_NOT_FINALIZED: 409,
+  READER_LANE_NOT_FOUND: 404,
+  READER_LANE_NOT_GAPPED: 409,
+  RECOVERY_CONFLICT_RETAINED: 409,
   INVALID_SERVICE_CREDENTIAL: 401,
   SESSION_INVALID: 401,
   IDEMPOTENCY_KEY_REUSED: 409,
@@ -66,6 +72,7 @@ export function deliveryServer(
   readiness: () => Promise<Unready | undefined> = async () =>
     'CHAIN_SOURCE_UNAVAILABLE',
   recovery?: ReaderRecoveryAccess,
+  telemetry?: ServiceTelemetry,
 ) {
   const app = Fastify({
     logger: false,
@@ -78,6 +85,7 @@ export function deliveryServer(
         : randomUUID()
     },
   })
+  if (telemetry) instrumentHttp(app, telemetry)
   healthRoutes(app, 'reader', readiness)
   app.addHook('onRequest', async (req, reply) => {
     reply.header('X-Request-Id', req.id).header('Cache-Control', 'no-store')

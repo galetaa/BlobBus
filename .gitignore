@@ -4,3 +4,5 @@ dist/
 contracts/out/
 contracts/cache/
 apps/dashboard/web/.next/
+__pycache__/
+*.py[cod]

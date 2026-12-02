@@ -72,13 +72,15 @@ async function restore(
     .strictObject({
       logicalSha256: sha256,
       publisherMigrationRequired: z.boolean(),
+      migrationRequirements: z.strictObject({ publisher: z.boolean(), reader: z.boolean(), control: z.boolean() }),
     })
     .parse(JSON.parse(stdout))
   if (verified.logicalSha256 !== expected)
     throw new Error('RESTORED_CONTENT_OR_PRIVILEGES_MISMATCH')
   await durable(join(target, 'data', 'pg_hba.conf'))
+  if (store === 'postgres') await durable(join(target, 'reader-evidence.jsonl'))
   await durable(join(target, 'data'))
-  return verified.publisherMigrationRequired
+  return { publisherMigrationRequired: verified.publisherMigrationRequired, migrationRequirements: verified.migrationRequirements }
 }
 export async function createPostgresBackup(
   output: string,
@@ -160,14 +162,14 @@ export async function recoverPostgresBackup(
     }
     const stage = await staging(output ?? scratch)
     try {
-      const publisherMigrationRequired = await restore(
+      const migrations = await restore(
         scratch,
         stage,
         info.logicalSha256,
         store,
       )
       const result = {
-        ...(store === 'postgres' ? { publisherMigrationRequired } : {}),
+        ...(store === 'postgres' ? migrations : {}),
         id: info.id,
         cutoff: info.cutoff,
         logicalSha256: info.logicalSha256,

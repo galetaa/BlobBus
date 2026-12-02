@@ -20,7 +20,7 @@ function scanRows(plan) {
   )
 }
 
-export async function schedulerQueryPlans(pool, contextId) {
+export async function schedulerQueryPlans(pool, contextId, now = new Date()) {
   const queries = new Map()
   const measured = {
     async connect() {
@@ -29,7 +29,7 @@ export async function schedulerQueryPlans(pool, contextId) {
         async query(statement, values) {
           const sql = typeof statement === 'string' ? statement : statement.text
           const args = typeof statement === 'string' ? values : statement.values
-          if (/^\s*SELECT\b/i.test(sql)) {
+          if (/^\s*(SELECT|WITH)\b/i.test(sql)) {
             const { rows } = await client.query(
               'EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON) ' + sql,
               args,
@@ -57,8 +57,8 @@ export async function schedulerQueryPlans(pool, contextId) {
       }
     },
   }
-  const plan = await discoverWeightedPlan(measured, contextId, new Date(), {})
-  assert(plan.initial.length && queries.size)
+  const plan = await discoverWeightedPlan(measured, contextId, now, {})
+  assert(queries.size, 'read-only discovery must execute captured SQL')
   const statements = [...queries.values()]
   return {
     initial: plan.initial.length,

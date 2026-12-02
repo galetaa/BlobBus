@@ -17,6 +17,13 @@ NORMAL = ROOT / "infra/evidence/benchmark-core/W1-01/medium/1"
 
 
 class ResearchBundleTest(unittest.TestCase):
+    def test_historical_release_replay_keeps_exact_pinned_archive_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "historic.zip"
+            receipt = export_core(NORMAL, out)
+            self.assertEqual(receipt["sha256"], "515cc9e9d48b9f3f798fcdda14fcf3a430b9b92f8514f8f04d036c4cea6d6a3f")
+            self.assertEqual(out.stat().st_size, 804805)
+
     def test_payload_export_contains_only_fixture_payload_and_identity(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / "payload.zip"

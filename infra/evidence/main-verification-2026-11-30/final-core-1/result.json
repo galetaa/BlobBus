@@ -1,0 +1,232 @@
+{
+  "format": "blobbus-main-local-qualification-v1",
+  "group": "core",
+  "startedAt": "2026-11-30T04:02:01.083763+00:00",
+  "baseCommit": "8405c0ad0c6cf6a053d24757bf0e02199e11b734",
+  "sourceSha256": "92c5e46b3b6a90b0d8114bd35c1b28173b967f123eaae24f1b09af2a4754e2e3",
+  "workingTreeSources": true,
+  "limitations": [
+    "Native loopback PostgreSQL with SCRAM; no live EL/CL or S3 qualification",
+    "Available Chromium143 is not pinned Playwright Chromium145",
+    "No full R1 acceptance or trusted reviewer signature"
+  ],
+  "checks": [
+    {
+      "name": "build",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:02:01.085166+00:00",
+      "finishedAt": "2026-11-30T04:02:14.992432+00:00",
+      "durationMs": 13907,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "build.log",
+      "logSha256": "00d4a952ed9d1b170859d0f9b04548291f174a18345c72b0dd6e245306c1e1d7"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:02:14.992862+00:00",
+      "finishedAt": "2026-11-30T04:02:20.444569+00:00",
+      "durationMs": 5452,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "lint.log",
+      "logSha256": "f38ac773884725eaf96b023e926321df9c28432ac0e334baba24a50019db198c"
+    },
+    {
+      "name": "types",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:02:20.445194+00:00",
+      "finishedAt": "2026-11-30T04:02:24.857129+00:00",
+      "durationMs": 4412,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "types.log",
+      "logSha256": "5a9f10cf284ab6e91d47575b1635ed90f5696e8907dbc026ed7d9d7ebcfb7322"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "pnpm",
+        "test:unit"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:02:24.857556+00:00",
+      "finishedAt": "2026-11-30T04:03:10.092957+00:00",
+      "durationMs": 45235,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "unit.log",
+      "logSha256": "c6fe9a94f8f7a878fbe4ae117cdb5bc0b992465fa25ba968791ae19a50e6abd8"
+    },
+    {
+      "name": "contracts",
+      "command": [
+        "pnpm",
+        "test:contracts"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:03:10.093408+00:00",
+      "finishedAt": "2026-11-30T04:03:11.012681+00:00",
+      "durationMs": 919,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "contracts.log",
+      "logSha256": "3c33543173b9c196287714caf375387c307c0fcef611060e8ad7538ce824dfab"
+    },
+    {
+      "name": "vectors",
+      "command": [
+        "pnpm",
+        "protocol:vectors"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:03:11.013119+00:00",
+      "finishedAt": "2026-11-30T04:03:12.435936+00:00",
+      "durationMs": 1423,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "vectors.log",
+      "logSha256": "ceec61d112514432cad509415b953d61d3f17d27f054ca5976a153b698b4c130"
+    },
+    {
+      "name": "integration",
+      "command": [
+        "pnpm",
+        "test:integration"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:03:12.436379+00:00",
+      "finishedAt": "2026-11-30T04:03:45.458563+00:00",
+      "durationMs": 33022,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "integration.log",
+      "logSha256": "e5a725ed64c039a34d1bda952a81c76cabcca67717b6f743ab6be185ea75b930"
+    },
+    {
+      "name": "replacement",
+      "command": [
+        "pnpm",
+        "test:replacement"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:03:45.459124+00:00",
+      "finishedAt": "2026-11-30T04:03:55.192446+00:00",
+      "durationMs": 9733,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "replacement.log",
+      "logSha256": "e4bb311d747569b7b81c94b65ba30ba98ad0eb38b9c4977faba1d6d870c2d012"
+    },
+    {
+      "name": "full-backup",
+      "command": [
+        "pnpm",
+        "test:backup:full"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:03:55.193054+00:00",
+      "finishedAt": "2026-11-30T04:04:05.468036+00:00",
+      "durationMs": 10275,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "full-backup.log",
+      "logSha256": "4c272b473e05301cd2e6290606b538f121aba50f3b5be06b3627acb4e1313592"
+    },
+    {
+      "name": "demo",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../ops/test/demo.integration.mjs"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:04:05.468626+00:00",
+      "finishedAt": "2026-11-30T04:04:07.301508+00:00",
+      "durationMs": 1833,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "demo.log",
+      "logSha256": "2d688c52b2f14bad1b9403b435c208cbd7c3a5c97e39a5f25e0bebbea062d03d"
+    },
+    {
+      "name": "security-regressions",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/security",
+        "-v"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:04:07.309758+00:00",
+      "finishedAt": "2026-11-30T04:04:07.427167+00:00",
+      "durationMs": 117,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "security-regressions.log",
+      "logSha256": "e406d13ec2c8488129c8420702748640e6fce374d5e7c4fe5baa8bfdeee53205"
+    },
+    {
+      "name": "release-integrity",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/release",
+        "-v"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:04:07.427602+00:00",
+      "finishedAt": "2026-11-30T04:04:12.157083+00:00",
+      "durationMs": 4729,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "release-integrity.log",
+      "logSha256": "052e36d23e405d1d4a8ee753d6d78275e1f1c52c0675b53e137fd48d820ad854"
+    },
+    {
+      "name": "course-integrity-regressions",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/course",
+        "-v"
+      ],
+      "environment": {},
+      "startedAt": "2026-11-30T04:04:12.157662+00:00",
+      "finishedAt": "2026-11-30T04:04:12.221588+00:00",
+      "durationMs": 64,
+      "exitCode": 0,
+      "state": "PASS",
+      "log": "course-integrity-regressions.log",
+      "logSha256": "ca738e603eaf62ad4905e1ab3da3c2d75d37e76017ef0a25650efb9b34b36432"
+    }
+  ],
+  "finishedAt": "2026-11-30T04:04:12.245989+00:00",
+  "sourcesUnchanged": true,
+  "state": "PASS"
+}

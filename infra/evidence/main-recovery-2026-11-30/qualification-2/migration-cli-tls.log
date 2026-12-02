@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: root migration command checks the owner and reconciles per-schema commits after a failed run
+ok 1 - root migration command checks the owner and reconciles per-schema commits after a failed run
+  ---
+  duration_ms: 7853.709983
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7912.873355

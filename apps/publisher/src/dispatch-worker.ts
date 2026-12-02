@@ -1,4 +1,5 @@
 import { failObservation } from './attempt-control.js'
+import { processReplacement } from './replacement-worker.js'
 import { finishResume } from './runtime-control.js'
 import { BaseError } from 'viem'
 import { reconcileFailure, flushBlockReason } from '@blobbus/config/policy-view'
@@ -31,8 +32,12 @@ import { cancelPrepared, reconcileFamily } from './reconciliation.js'
 import { checkRestoredNonce, type SenderLease } from './sender-account.js'
 
 import type { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
+import type { DiscoveryObserver } from './discovery-metrics.js'
+import { assertResearchWorker, type ResearchComparator } from './research-comparator.js'
 
 export interface WorkerNetwork {
+  onDiscovery?: DiscoveryObserver
+  researchComparison?: ResearchComparator
   verificationPool?: RecordVerificationPool
   fairWeights?: Readonly<Record<string, number>>
   adaptive?: { observer: ArrivalObserver; globalCap: number }
@@ -51,12 +56,14 @@ export async function dispatchTick(
   lease: SenderLease,
   configured: WorkerNetwork,
 ) {
+  await assertResearchWorker(store, lease, configured.researchComparison)
   const {
     rows: [runtime],
   } = await store.db.query(
     `SELECT (SELECT r.id FROM publisher.runtime_commands r WHERE r.context_id=a.context_id AND r.action='resume' AND r.finished_at IS NULL AND r.result IS NULL
        AND r.account_id=$2) AS resume_id,
        (SELECT j.id FROM publisher.attempt_reconciles j WHERE j.context_id=a.context_id AND j.account_id=$2 AND j.finished_at IS NULL ORDER BY j.submitted_at,j.id LIMIT 1) AS reconcile_id,
+       (SELECT j.id FROM publisher.attempt_replacements j WHERE j.context_id=a.context_id AND j.account_id=$2 AND j.finished_at IS NULL ORDER BY j.submitted_at,j.id LIMIT 1) AS replacement_id,
        l.active_fee,l.active_tip,l.active_blob_fee,l.active_gas_cap,a.dispatch_paused,f.id AS flush_id,a.runtime_revision=f.expected_revision+1 AS current
      FROM publisher.admission_counters a LEFT JOIN publisher.scheduler_flushes f ON f.context_id=a.context_id AND f.result IS NULL
      LEFT JOIN publisher.active_sender_limits l ON l.context_id=a.context_id AND l.account_id=$2
@@ -164,6 +171,7 @@ export async function dispatchTick(
     }
     return { state: 'ATTEMPT_CHECKED' }
   }
+  if (runtime.replacement_id) return processReplacement(store, lease, network, runtime.replacement_id)
   const id: string | undefined = runtime.flush_id ?? undefined
   if (!id) return runDecision(store, lease, network, runtime.dispatch_paused)
   let result: FlushResult
@@ -318,13 +326,19 @@ async function runDecision(
   if (halt) return { state: halt }
   if (paused) return { state: 'DISPATCH_PAUSED' }
   const now = new Date()
-  const fair = network.fairWeights
-    ? await discoverWeightedPlan(db, ctx, now, network.fairWeights)
+  const research = network.researchComparison
+  const comparison = research && research.profile.preset !== 'blobbus_v1'
+    ? await research.select(store, lease, now, network.fairWeights ?? {}) : undefined
+  const fair = comparison ? comparison.fair : network.fairWeights
+    ? await discoverWeightedPlan(db, ctx, now, network.fairWeights, 4096, network.onDiscovery)
     : undefined
-  const selection = fair ? undefined : await discoverFifoPlan(db, ctx, now)
-  const ids = fair
+  const selection = fair || comparison ? undefined : await discoverFifoPlan(db, ctx, now, 2000, network.onDiscovery)
+  const ids = comparison ? comparison.ids : fair
     ? fair.result.service.map((s) => s.eventId)
     : selection!.plan.eventIds
+  // A fixed comparator trigger is evaluated before any publication estimate.
+  // User flush does not silently change a preregistered comparator policy.
+  if (comparison?.wait) return { state: 'WAIT', researchComparison: comparison.evidence }
   if (network.relayCheckpoints) {
     // Pick the oldest eligible event or checkpoint when both queues have work.
     const job = (
@@ -359,7 +373,7 @@ async function runDecision(
     }
   }
   if (!ids.length) {
-    if (fair?.result.visitLimitReached) {
+    if (fair?.result.visitLimitReached || fair?.result.producerPageExhausted) {
       await store.recordFairProgress(lease, fair)
       return { state: 'SCAN_BUDGET_EXHAUSTED' }
     }
@@ -380,7 +394,7 @@ async function runDecision(
     payer,
     fees,
     funds,
-    network.requiredTransport,
+    comparison ? comparison.requiredTransport : network.requiredTransport,
   )
   if (!estimate.prices.selected)
     return {
@@ -391,7 +405,7 @@ async function runDecision(
   const nonces = await accountNonces(rpc, payer)
   if (!(await quoteIsFresh(rpc, estimate.head))) return { state: 'STALE_QUOTE' }
   let prediction: DispatchPrediction | undefined
-  if (network.adaptive && fair) {
+  if (network.adaptive && fair && !comparison) {
     const { observer, globalCap } = network.adaptive
     const state = await observer.sample(
       estimate.head,
@@ -430,6 +444,7 @@ async function runDecision(
     ...(prediction ? { prediction } : {}),
     ...(selection ? { selection } : {}),
     ...(fair ? { fair } : {}),
+    ...(research ? { research: comparison?.evidence ?? research.evidence(now.getTime(), ids, plan.batch.byteLength, prediction?.decision.reason ?? 'PRODUCTION_BLOB_BUS') } : {}),
     plan,
     estimate,
     tip: fees.maxPriorityFeePerGas,

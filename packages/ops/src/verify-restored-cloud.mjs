@@ -1,14 +1,19 @@
-// The parent starts a fresh Unix-socket-only cluster and stops it after verification.
+// The parent starts a private socket or loopback/SCRAM cluster and stops it after verification.
 import assert from 'node:assert/strict'
-import { randomUUID } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import pg from 'pg'
 import { cloudTransaction } from '@blobbus/db/cloud'
 import { verifyStore } from '@blobbus/db/migrations'
 
 const admin = new pg.Pool({ max: 1 })
-const runtime = new pg.Pool({ max: 1, user: 'bb_restore_probe' })
+const password = randomBytes(32).toString('hex')
+const runtime = new pg.Pool({ max: 1, user: 'bb_restore_probe', password })
 try {
-  await admin.query('CREATE ROLE bb_restore_probe LOGIN IN ROLE bb_cloud_app')
+  const { rows: provision } = await admin.query(
+    "SELECT format('CREATE ROLE bb_restore_probe LOGIN IN ROLE bb_cloud_app PASSWORD %L', $1::text) AS statement",
+    [password],
+  )
+  await admin.query(provision[0].statement)
   await verifyStore(runtime, 'bb_cloud')
   const { rows } = await admin.query(
     `SELECT m.workspace_id,m.installation_id,m.local_user_id,m.local_epoch,p.revision,

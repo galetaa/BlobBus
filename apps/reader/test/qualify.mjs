@@ -9,24 +9,18 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
 import pg from 'pg'
+import { testDatabaseUrl } from '../../../packages/db/test/connection.mjs'
 import { sha256Hex } from '@blobbus/config'
 const exec = promisify(execFile)
 test('Recover canonical verified occurrences from an empty independent reader database', async (t) => {
-  const tmp = process.env.PGHOST,
+  const tmp = process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST,
     dir = process.env.BB_DEVNET_DIR
   const temp = (name, contents) => {
     const target = join(tmp, name)
     writeFileSync(target, contents, { mode: 0o600 })
     return target
   }
-  const secret = (role) =>
-    temp(
-      role,
-      'postgresql://' +
-        role +
-        '@localhost/postgres?host=' +
-        encodeURIComponent(tmp),
-    )
+  const secret = (role) => temp(role, testDatabaseUrl(role))
   const app = join(dir, 'dispatch-app.json'),
     deployment = join(dir, 'manifest.json')
   const env = {

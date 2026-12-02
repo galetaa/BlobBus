@@ -518,6 +518,7 @@ export const retrievalIssues = z.strictObject({
 export const retrievalRetryRequest = z.strictObject({
   reason: z.string().trim().min(1).max(500),
   source: retrievalSource.optional(),
+  expectedGeneration: uint64.optional(),
 })
 export const retrievalRetryOperation = z.strictObject({
   operationId: z.uuid(),
@@ -526,6 +527,7 @@ export const retrievalRetryOperation = z.strictObject({
   publicationId: z.uuid(),
   appId: hash,
   source: retrievalSource.optional(),
+  expectedGeneration: uint64.optional(),
   reason: z.string().min(1).max(500),
   status: z.enum(['PENDING', 'RUNNING', 'SUCCEEDED', 'FAILED']),
   submittedAt: z.iso.datetime(),

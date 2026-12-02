@@ -1,3 +1,7 @@
+import { performance } from 'node:perf_hooks'
+import { telemetryFromEnvironment, workerMetrics } from '@blobbus/observability/telemetry'
+import { readerCollector } from '@blobbus/observability/collectors'
+import { observeRpc } from '@blobbus/observability/rpc'
 import { retrievalSource } from '@blobbus/config/reader-view'
 import { readerContext, readerReadiness } from './health.js'
 import { runArchive } from '@blobbus/archive/worker'
@@ -15,6 +19,7 @@ import { readApplication, readBounded } from '@blobbus/config/files'
 import { qualifiedSources } from '@blobbus/chain'
 import { migrateStore, verifyStore } from '@blobbus/db/migrations'
 import { HeaderScanner, provisionReader } from './scanner.js'
+import { runRecovery } from './recovery-operations.js'
 import { evaluateCheckpoints } from './checkpoints.js'
 import { projectNext } from './projections.js'
 import { verifyNext } from './verifier-store.js'
@@ -111,6 +116,7 @@ async function run() {
         manifest.appId,
         ready,
         recovery,
+        telemetryFromEnvironment('reader', readerCollector(pool, ctx)),
       )
       try {
         await app.listen({
@@ -168,11 +174,14 @@ async function run() {
     }
     await verifyStore(pool, 'reader')
     const ctx = z.uuid().parse(env('BB_READER_CONTEXT_ID'))
+    const telemetry = telemetryFromEnvironment('reader', readerCollector(pool, ctx, () => observed.head()))
+    const observed = observeRpc(telemetry, source.rpc)
+    const closeMetrics = await workerMetrics(telemetry)
     const scanner = new HeaderScanner(
       pool,
       ctx,
       manifest,
-      source.rpc,
+      observed.rpc,
       source.sourceId,
     )
     const archives = readerArchives(
@@ -196,23 +205,29 @@ async function run() {
         if (stopping) break
         try {
           await source.checkDeployment()
-          const scan = await scanner.scan()
+          const scan = await telemetry.span('reader.scan', { app_id: manifest.appId }, () => scanner.scan())
           if (scan.state === 'HALT') {
+            telemetry.alerts.update({ finalityConflict: true })
             console.log(JSON.stringify(scan))
             break
           }
           const checkpointRescan = await scanner.recoverCheckpointRange()
-          const retrieval = await verifyNext(
+          const retrievalStarted = performance.now()
+          const retrieval = await telemetry.span('publication.retrieve', { app_id: manifest.appId }, () => verifyNext(
             pool,
             ctx,
             manifest,
-            source.rpc,
+            observed.rpc,
             source.beacon,
             source.sourceId,
             archives.sources,
-          )
+          ))
+          if (retrieval.state !== 'IDLE') telemetry.registry.observe('archive_fetch_seconds', Math.max(0, performance.now() - retrievalStarted) / 1000)
+          if (retrieval.state === 'CORRUPT') telemetry.alerts.update({ corruptPublications: 1 })
           const projection = await projectNext(pool, ctx)
           const checkpointChanges = await evaluateCheckpoints(pool, ctx)
+          const operatorRecovery = await runRecovery(pool, ctx, scanner)
+          if (telemetry.enabled) await telemetry.collect()
           // REWOUND only removed the abandoned suffix. A subsequent scan must
           // check the surviving prefix and index the replacement before startup completes.
           if (
@@ -233,6 +248,7 @@ async function run() {
               projection,
               checkpointRescan,
               checkpointChanges,
+              operatorRecovery,
             }),
           )
         } catch (error) {
@@ -247,6 +263,7 @@ async function run() {
       } while (action === 'worker' && !stopping)
     } finally {
       archives.close()
+      await closeMetrics()
       process.removeListener('disconnect', stop)
       process.removeListener('SIGINT', stop)
       process.removeListener('SIGTERM', stop)

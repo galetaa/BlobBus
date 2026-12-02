@@ -16,12 +16,13 @@ import { keccak256, parseTransaction, recoverTransactionAddress } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
 import { sha256Hex } from '@blobbus/config'
 import { provisionSender } from '../dist/sender-account.js'
+import { testDatabaseUrl } from '../../../packages/db/test/connection.mjs'
 
 export async function qualifySenderRestart(
   t,
   { pool, ctx, store, signed, owner, raw },
 ) {
-  const dir = await mkdtemp(join(process.env.PGHOST, 'sender-'))
+  const dir = await mkdtemp(join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'sender-'))
   const path = async (name, value) => {
     const f = join(dir, name)
     await writeFile(f, value, { mode: 0o600, flag: 'wx' })
@@ -190,8 +191,7 @@ export async function qualifySenderRestart(
     BB_RPC_SOURCE_ID: 'restart-fixture',
     BB_PUBLISHER_DB_URL_FILE: await path(
       'publisher.url',
-      'postgresql://bb_test_publisher@localhost/postgres?host=' +
-        encodeURIComponent(process.env.PGHOST),
+      testDatabaseUrl('bb_test_publisher'),
     ),
   }
   function start() {

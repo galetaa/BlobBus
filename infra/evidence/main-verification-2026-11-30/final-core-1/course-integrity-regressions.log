@@ -1,0 +1,6 @@
+test_missing_checksum_cannot_accept_a_valid_but_unpinned_document (test_check.CurrentDocumentTests.test_missing_checksum_cannot_accept_a_valid_but_unpinned_document) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

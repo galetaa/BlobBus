@@ -43,11 +43,14 @@ def verify(path, expected):
             if bundle["includesPayload"] is not ("fixtures/payloads.jsonl" in sums):
                 raise ValueError("payload declaration mismatch")
             result = json.loads(arc.read("result.json"))
+            manifest = json.loads(arc.read("manifest.json"))
             if (
                 bundle["resultSha256"] != sums["result.json"]
                 or result["manifestSha256"] != sums["manifest.json"]
             ):
                 raise ValueError("source digest mismatch")
+            if manifest.get("mode") == "held-out-selected" and sums.get("training-selection.json") != manifest["selectionSha256"]:
+                raise ValueError("training selection digest mismatch")
             for f in result["files"]:
                 if (
                     f["file"] != "cohort.jsonl.gz"

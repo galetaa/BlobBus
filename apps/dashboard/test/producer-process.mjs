@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { URL, fileURLToPath } from 'node:url'
 import process from 'node:process'
+import { testDatabaseUrl } from '../../../packages/db/test/connection.mjs'
 export async function draftProcess(t, { file, manifestPath, digest, scopes }) {
   const resolve = (path) => fileURLToPath(new URL(path, import.meta.url))
   const key = randomBytes(32).toString('hex')
@@ -18,7 +19,7 @@ export async function draftProcess(t, { file, manifestPath, digest, scopes }) {
   await new Promise((done) => reserve.close(done))
   const origin = 'http://127.0.0.1:' + port
   async function secret(name, value) {
-    const path = join(process.env.PGHOST, name)
+    const path = join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, name)
     await writeFile(path, value, { flag: 'wx', mode: 0o600 })
     return path
   }
@@ -34,8 +35,7 @@ export async function draftProcess(t, { file, manifestPath, digest, scopes }) {
     ),
     BB_JOB_AUTH_DB_URL_FILE: await secret(
       'auth-url',
-      'postgresql://bb_test_job_auth@localhost/postgres?host=' +
-        encodeURIComponent(process.env.PGHOST),
+      testDatabaseUrl('bb_test_job_auth'),
     ),
   }
   let child

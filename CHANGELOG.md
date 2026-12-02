@@ -1,5 +1,23 @@
 # История изменений BlobBus ТЗ
 
+## 30.11.2026 — продолжение полного R1 в main
+
+Сохранён курсовой выпуск `4f5266f`; основная ветка включает его прикладной интерфейс и первоначальную настройку администратора. Новая работа закрывает обнаруженные пробелы полного плана: producer-level SQL discovery/DRR, urgent quotas после restart, общий production comparator path и возобновляемую training/held-out кампанию; operator replacement, Reader rescan/GAP/rebuild, полный encrypted backup и проверку подписанных локальных историй; защищённые metrics/traces/alerts и `demo:run`.
+
+Выполнена native репетиция обновления с настоящими историческими и текущими HTTP/dispatch процессами, сохранением UNKNOWN/nonce/bytes, compatible restore, отказом старой версии на новой схеме и guarded reconciliation/resume. Цепочка UNKNOWN → authenticated metrics → CLI action → resolved проверена целиком. Source dependencies обновлены по фактическому security scan; pinned images сохраняют блокирующие findings и не объявлены квалифицированными.
+
+Свежие локальные сборка/types/lint, 201 Node и 30 Python unit tests, 50 integration tests, шесть browser suites и отдельная 11-step operator/recovery серия прошли. Выполнены полный scheduler diagnostic 100000/600 и десятиминутный intake, сохранён точный runtime cutoff и отдельная последующая защита logging sink. Исследовательские v4 срезы25/25 и49/49 independently replayed; финансовый результат остаётся UNRESOLVED. Полные G6/G7 и R1 ACCEPT не выданы за завершённые.
+
+[Изменения, доказательства и оставшиеся условия](docs/MAIN_IMPLEMENTATION_2026-11-30.md) · [Реестр88задач](R1_STATUS.md)
+
+## 29.11.2026 — метод BlobBus в приложении и исправления аудита
+
+В курсовой ветке главный пользовательский путь начинается с метода: порядок lane, EDF/DRR по производителям, причинный cost-wait, выбор транспорта и независимая доставка. Сохранённые B0–B7 результаты сравниваются с явными охватом, сроками и расходами. Неполные результаты и отрицательный эффект не скрываются.
+
+Добавлены отдельная версия исполняемых W6/W7 и полный каталог ablation/sensitivity, асинхронный research BFF/worker, UI и независимый replay. Сетевые LOCAL_EL_CL/TESTNET используют production B7, live preflight, ограниченный payer, durable команды и canonical receipt accounting. Модель и сеть не смешиваются; consumer application сетевой runner не измеряет.
+
+Исправлены compatibility gate cloud schema и replay после DELETE; добавлены предупреждение о несохранённой policy, безопасная диагностика, постоянный контекст сети и stale/last-sync. Подтверждённый владельцем стенд A=server+PostgreSQL, B=client отражён в текущих требованиях. Исходный frozen protocol и опубликованные результаты сохранены. Нормативные G6/G7 не считаются завершёнными по локальным smoke/regression проверкам. [Подробности и проверка](coursework/CODE_UPDATE_2026-11-29.md)
+
 ## Данные Benchmark Lab в переносимой сборке
 
 Для BB-052, BB-063 и BB-069 сборщик включает закреплённые исследовательские входы, необходимые для открытия контрольных прогонов, подготовки новых симуляций и экспорта. Проверка из чистой сборки сверяет калибровку, открывает каждый контрольный прогон и повторяет два ZIP-экспорта. [Состав и проверка выпуска](scripts/release/README.md)

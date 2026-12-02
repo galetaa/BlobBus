@@ -1,7 +1,6 @@
 // T-NFR-002. Only the SQL fixture cluster and the RPC observations are local to this test.
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
-import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { loadavg } from 'node:os'
@@ -17,6 +16,7 @@ import { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
 import { prepareElectraKzg } from '@blobbus/chain'
 import { migrateStore } from '@blobbus/db/migrations'
 import { hashEvent, hashPayload } from '@blobbus/protocol'
+import { replayWeighted } from '@blobbus/scheduler'
 import { AdmissionStore } from '../dist/admission.js'
 import { ArrivalObserver } from '../dist/arrival-observer.js'
 import { DispatchStore } from '../dist/dispatch-store.js'
@@ -37,6 +37,7 @@ import { profileTick } from './tick-cpu-profile.mjs'
 import { schedulerQueryPlans } from './scheduler-query-plans.mjs'
 import { observeDiscovery } from './discovery-scans.mjs'
 import { hostProfile } from './nfr-host.mjs'
+import { runtimeIdentity, changedRuntime } from './nfr-runtime.mjs'
 
 const hex32 = (n) => numberToHex(n, { size: 32 })
 const data = (name) =>
@@ -158,6 +159,7 @@ async function rowCounters(worker, metrics) {
 }
 
 test('measure complete production dispatch decisions on a durably admitted queue', async (t) => {
+  const runtimeAtStart = runtimeIdentity()
   const smoke = process.env.BB_NFR_SMOKE === '1'
   const diagnostic = process.env.BB_NFR_FULL_DIAGNOSTIC === '1'
   assert(!(smoke && diagnostic), 'choose one campaign size')
@@ -313,6 +315,8 @@ test('measure complete production dispatch decisions on a durably admitted queue
       const {
         initial,
         successors,
+        discovered,
+        candidatesRead,
         result: decision,
         queueCount,
       } = batch.selection
@@ -326,9 +330,12 @@ test('measure complete production dispatch decisions on a durably admitted queue
       assert.equal(queueCount, count)
       assert(
         decision.headsExamined <= 1024 &&
+          candidatesRead <= 1024 &&
           initial.length <= 256 &&
           batch.message_count <= 256,
       )
+      assert.deepEqual(JSON.parse(JSON.stringify(replayWeighted(batch.selection),
+        (_key, value) => typeof value === 'bigint' ? String(value) : value)), decision)
       const rowsRead = Object.fromEntries(
         [...after]
           .map(([table, n]) => [table, n - before.get(table)])
@@ -371,8 +378,9 @@ test('measure complete production dispatch decisions on a durably admitted queue
         elapsedMs,
         heads: initial.length,
         candidates: decision.headsExamined,
+        candidateReads: candidatesRead,
         records: batch.message_count,
-        candidateMarginalBytes: [...initial, ...successors].reduce(
+        candidateMarginalBytes: [...initial, ...successors, ...discovered.map((entry) => entry.head)].reduce(
           (n, head) => n + head.marginalBytes,
           0,
         ),
@@ -442,19 +450,16 @@ test('measure complete production dispatch decisions on a durably admitted queue
     rpc: 'fixed local observations; no broadcast',
     inputState:
       'durably admitted; unsigned reservations released between measurements',
-    commit: execFileSync('git', ['rev-parse', 'HEAD'], {
-      encoding: 'utf8',
-    }).trim(),
-    trackedChanges: Boolean(
-      execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], {
-        encoding: 'utf8',
-      }).trim(),
-    ),
+    commit: runtimeAtStart.commit,
+    trackedChanges: runtimeAtStart.trackedChanges,
+    runtimeAtStart,
+    runtimeChangedDuringRun: changedRuntime(runtimeAtStart, runtimeIdentity()),
     postgres: (await metrics.query('SHOW server_version')).rows[0]
       .server_version,
     samples,
   }
   writeFileSync(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' })
+  assert.deepEqual(report.runtimeChangedDuringRun, [], 'runtime changed during measurement; raw report retained')
   t.diagnostic(JSON.stringify({ mode: report.mode, rows: count, ticks, p95Ms }))
   if (!smoke) {
     assert(

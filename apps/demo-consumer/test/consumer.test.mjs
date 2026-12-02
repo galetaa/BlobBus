@@ -347,3 +347,37 @@ test('A correctly signed invalid job transition rolls back the inbox insert; Job
     '3',
   )
 })
+
+test('consumer receipts expose committed job metadata and independently acknowledge delivery', async (t) => {
+  const { serveReceipts } = await import('../dist/receipts.js')
+  const path = database(t)
+  const store = open(path)
+  t.after(() => store.db.close())
+  const item = await delivery(events[0]), key = randomBytes(32).toString('hex')
+  const server = await serveReceipts(path, item.subscriptionId, manifest.appId, key)
+  t.after(server.close)
+  const url = `http://127.0.0.1:${server.port}/v1/receipts/${item.eventId}`
+  const read = async () => (await globalThis.fetch(url, { headers: { authorization: 'Bearer ' + key } })).json()
+  const summaryUrl = new URL('summary', url)
+  const unknown = '0x' + 'aa'.repeat(32)
+  const summary = (ids, bearer = key) => globalThis.fetch(summaryUrl, {
+    method: 'POST', headers: { authorization: 'Bearer ' + bearer, 'content-type': 'application/json' },
+    body: JSON.stringify({eventIds: ids}),
+  })
+  assert.equal((await summary([item.eventId], 'wrong')).status, 403)
+  assert.equal((await summary(['bad'])).status, 400)
+  assert.equal((await globalThis.fetch(url)).status, 403)
+  assert.deepEqual(await read(), { state: 'WAITING' })
+  await store.apply(item)
+  const [intent] = store.pending(1)
+  const receipt = await read()
+  assert.deepEqual(receipt, { state: 'APPLIED', eventId: item.eventId, commitId: intent.localCommitId,
+    committedAt: store.db.prepare('SELECT committed_at FROM inbox').get().committed_at,
+    sequence: '1', jobState: 'CREATED', acknowledged: false })
+  assert.deepEqual(await (await summary([item.eventId, unknown])).json(), {
+    states: {[item.eventId]: 'APPLIED', [unknown]: 'WAITING'},
+  })
+  store.settle(intent.id, 'ACKNOWLEDGED')
+  assert.deepEqual(await (await summary([item.eventId, item.eventId])).json(), { states: {[item.eventId]: 'ACKNOWLEDGED'} })
+  assert.deepEqual(await read(), { ...receipt, acknowledged: true })
+})

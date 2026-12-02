@@ -39,7 +39,8 @@
     "@blobbus/protocol": "workspace:*",
     "zod": "4.1.13",
     "@blobbus/chain": "workspace:*",
-    "@blobbus/db": "workspace:*"
+    "@blobbus/db": "workspace:*",
+    "@blobbus/observability": "workspace:*"
   },
   "devDependencies": {
     "viem": "2.58.8"

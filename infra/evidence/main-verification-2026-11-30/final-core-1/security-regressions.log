@@ -1,0 +1,9 @@
+test_all_runtime_images_are_digest_pinned (test_scan.SecurityGateTests.test_all_runtime_images_are_digest_pinned) ... ok
+test_secret_evidence_never_reproduces_matched_bytes (test_scan.SecurityGateTests.test_secret_evidence_never_reproduces_matched_bytes) ... ok
+test_unavailable_scanner_is_blocked_not_a_clean_scan (test_scan.SecurityGateTests.test_unavailable_scanner_is_blocked_not_a_clean_scan) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+{"state": "BLOCKED", "result": "/tmp/tmpjlelofxe/out/result.json"}

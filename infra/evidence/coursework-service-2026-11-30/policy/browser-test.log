@@ -1,0 +1,18 @@
+TAP version 13
+# ✓ Running next.config.mjs took 14ms
+# [POLICY_UI_SUBSET] Completed through publisher/UI checks; stopped before reader migration and native PostgreSQL recovery drill.
+# Subtest: POLICY_UI_SUBSET: policy navigation, admissions and browser before reader migration; recovery drill excluded
+ok 1 - POLICY_UI_SUBSET: policy navigation, admissions and browser before reader migration; recovery drill excluded
+  ---
+  duration_ms: 17395.857361
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18534.447856

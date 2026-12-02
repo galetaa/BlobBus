@@ -1,0 +1,13 @@
+{
+  "test": "completed-campaign-checksum-tamper-on-separate-copy",
+  "source": "/workspace/scratch/988189d51dc5/work/research-campaign-r1-slice",
+  "copy": "/workspace/scratch/988189d51dc5/work/research-campaign-r1-tamper-copy",
+  "sourceResultSha256": "06b5aa6b99d71f0590a1ce69cacfe3f595cff7b2db5c359b171d477e6ba2c496",
+  "tamperedResultSha256": "14b5ef3076f72f5fe147793cfe12f0aae9aae62443697ee1aedda98708303765",
+  "task": "core/W1-01/pseudorandom/medium/training/1001",
+  "originalUnchanged": true,
+  "before": "VERIFIED",
+  "after": "REJECTED",
+  "error": "receipt checksum mismatch: core/W1-01/pseudorandom/medium/training/1001",
+  "planSha256": "94277002e0b77ec42858c0b98ee6566e5fccce626d174bde47a677aa3bc0fc46"
+}

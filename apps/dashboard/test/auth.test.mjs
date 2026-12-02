@@ -1,5 +1,6 @@
 import { verifyExecutions } from './benchmark-executions.mjs'
 import { verifyPreflight } from './benchmark-preflight.mjs'
+import { verifyDashboardContext } from './dashboard-context.mjs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { verifyBenchmarks } from './benchmark-reads.mjs'
 import test from 'node:test'
@@ -33,7 +34,7 @@ import {
 } from '../dist/server.js'
 
 test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer', async (t) => {
-  process.env.BB_BENCHMARK_RUN_DIR = join(process.env.PGHOST, 'research-runs')
+  process.env.BB_BENCHMARK_RUN_DIR = join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'research-runs')
   const owner = new pg.Pool({ user: 'bb_test_migrator' }),
     control = new pg.Pool({ user: 'bb_test_control' }),
     producerAuth = new pg.Pool({ user: 'bb_test_job_auth' })
@@ -62,7 +63,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
     auth.bootstrap({ ...profile, login: 'second.owner' }, secret),
     { code: 'OWNER_EXISTS' },
   )
-  const path = join(process.env.PGHOST, 'producer.sqlite')
+  const path = join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'producer.sqlite')
   migrateProducer(path)
   const store = catalog(path),
     service = randomBytes(32).toString('hex')
@@ -195,6 +196,7 @@ test('Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout a
   csrf = r.body.csrfToken
   assert(!JSON.stringify(r.body).includes(cookie.split('=')[1]))
   assert.equal(r.body.userId, id)
+  await verifyDashboardContext({ api, cookie, csrf, publicOrigin, manifest })
   const {
     downloadUrl,
     privateUrl,

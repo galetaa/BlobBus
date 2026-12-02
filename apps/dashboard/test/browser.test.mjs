@@ -1,4 +1,5 @@
 import { courseCaptures } from './course-captures.mjs'
+import { methodBrowserChecks } from './method-browser-checks.mjs'
 import { draftProcess } from './producer-process.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
@@ -30,7 +31,7 @@ test(
   'Production Next.js interface on desktop and mobile creates an account, authenticates, edits, reads, deletes and publishes SQLite drafts',
   { timeout: 120000 },
   async (t) => {
-    process.env.BB_BENCHMARK_RUN_DIR = join(process.env.PGHOST, 'research-runs')
+    process.env.BB_BENCHMARK_RUN_DIR = join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'research-runs')
     const owner = new pg.Pool({ user: 'bb_test_migrator' }),
       control = new pg.Pool({ user: 'bb_test_control' })
     t.after(() => Promise.all([owner.end(), control.end()]))
@@ -83,6 +84,7 @@ test(
         displayName: 'Владелец установки',
         scopes: [
           ...actor.scopes,
+          'events:read', 'deliveries:read',
           'events:publish',
           'benchmarks:read',
           'benchmarks:import',
@@ -94,7 +96,7 @@ test(
     )
     const file = net
       ? join(net, 'dispatch-producer.sqlite')
-      : join(process.env.PGHOST, 'browser.sqlite')
+      : join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'browser.sqlite')
     migrateProducer(file)
     const db = new DatabaseSync(file, { readOnly: true })
     t.after(() => db.close())
@@ -161,16 +163,16 @@ test(
       await button('Войти').click()
     }
     await page.goto(base + '/jobs')
-    await page.getByText('HTTP без шифрования', { exact: false }).waitFor()
+    assert.equal(await page.getByText('HTTP без шифрования', { exact: false }).count(), 0)
     await button('Войти').waitFor()
     await shot('sc-001-login')
     await login('studio.owner', ownerPass)
     const listRoute = '**/bff/v1/benchmark-runs'
     await page.route(listRoute, (route) => route.abort('failed'), { times: 1 })
-    await link('Benchmark Lab').click()
+    await link('Исследования').click()
     await button('Обновить список').click()
     await page
-      .getByText('В этом стенде пока нет сохранённых прогонов.')
+      .getByText('Сохранённых прогонов пока нет. Подготовьте первый эксперимент выше.')
       .waitFor()
     await page.getByText('Подготовить прогон', { exact: true }).click()
     await course.step(
@@ -257,6 +259,7 @@ test(
     await link('W1-01 · seed 1').click()
     await page.getByRole('heading', { name: 'Сравнение политик' }).waitFor()
     assert.equal(await page.locator('.bench-table tbody tr').count(), 8)
+    await methodBrowserChecks({ page, base, dir })
     assert.match(
       await page.locator('.bench-table tbody tr').last().innerText(),
       /160.*176/s,
@@ -610,6 +613,7 @@ test(
         JSON.stringify(artifact) + '\n',
       )
     }
+    await page.getByText('Инструменты', { exact: true }).click()
     await link('Ключи API').click()
     await button('Создать ключ').click()
     await page.getByLabel('Название ключа').fill('Доступ к GPU очереди')
@@ -642,7 +646,7 @@ test(
     await page.getByLabel('Начальный пароль').fill(memberPass)
     await page.getByLabel('Имя', { exact: true }).fill('Оператор GPU')
     await page.getByLabel('Роль', { exact: true }).selectOption('operator')
-    for (const scope of actor.scopes)
+    for (const scope of [...actor.scopes, 'events:read', 'deliveries:read'])
       await page.getByLabel(scope, { exact: true }).check()
     await page.getByLabel('Класс 2', { exact: true }).check()
     await page
@@ -654,9 +658,9 @@ test(
     await button('Выйти').click()
     await login('demo.operator', memberPass)
     await link('Задания').click()
-    await link('Создать черновик').waitFor()
+    await link('Новое задание').waitFor()
     await shot('sc-005-first-login')
-    await link('Профиль').click()
+    await page.locator('.identity-name').click()
     const updatedPassword = randomBytes(20).toString('hex')
     await page.getByLabel('Текущий пароль', { exact: true }).fill(memberPass)
     await page.getByLabel('Новый пароль', { exact: true }).fill(updatedPassword)
@@ -668,7 +672,7 @@ test(
     await button('Войти').waitFor()
     await shot('sc-006-password-changed')
     await login('demo.operator', updatedPassword)
-    await link('Профиль').click()
+    await page.locator('.identity-name').click()
     await page.getByRole('heading', { name: 'Изменить пароль' }).waitFor()
     await shot('sc-007-profile')
     await page.goto(base + '/users')
@@ -688,17 +692,25 @@ test(
     )
     await link('Задания').click()
     async function create(id, title) {
-      await link('Создать черновик').click()
+      await link('Новое задание').click()
       await page.getByLabel('Название', { exact: true }).waitFor()
       if (id === 'gpu-research-012') await shot('sc-009-new-draft')
+      assert.equal(await page.getByLabel('Название', { exact: true }).getAttribute('maxlength'), '120')
       await page.getByLabel('Название', { exact: true }).fill(title)
+      await page.getByText('Идентификатор и поток', { exact: true }).click()
       await page.getByLabel('Job ID', { exact: true }).fill(id)
       await page
         .getByLabel('Исполнитель', { exact: true })
         .fill('gpu-worker-01')
+      await page.getByLabel('Входной файл расчёта').setInputFiles({
+        name: 'mesh.in', mimeType: 'application/octet-stream', buffer: Buffer.from('abc'),
+      })
+      await page.waitForFunction(() => globalThis.document.querySelector('input[placeholder^="0x"]')?.value ===
+        '0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')
+      await button('Ввести хеш').click()
       await page.getByLabel('Хеш входного задания').fill('0x' + 'f1'.repeat(32))
       await page.getByLabel('Единицы работы').fill('12')
-      await page.getByLabel('Класс обслуживания').selectOption('2')
+      await page.getByLabel('Приоритет').selectOption('2')
       if (id === 'gpu-research-012') {
         const units = page.getByLabel('Единицы работы')
         await units.fill('0')
@@ -743,6 +755,9 @@ test(
     await shot('sc-011-reread')
     await link('Задания').click()
     await page.getByRole('link', { name: /Проверка матрицы/ }).waitFor()
+    const row = page.getByRole('row').filter({ hasText: 'Проверка матрицы' })
+    await row.getByText('Оператор GPU', {exact:true}).waitFor()
+    await row.getByText('Черновик', {exact:true}).waitFor()
     await shot('sc-008-jobs')
     await page.getByRole('link', { name: /Проверка матрицы/ }).click()
     await link('Изменить').click()
@@ -829,9 +844,9 @@ test(
     )
     await button('Подтвердить').click()
     await button('Повторить команду').click()
-    await page
-      .getByRole('heading', { name: 'Публикация зафиксирована локально' })
-      .waitFor()
+    await page.getByRole('heading', { name: 'Состояние доставки', exact: true }).waitFor()
+    await page.getByText('Подробности публикации', { exact: true }).click()
+    await page.getByRole('heading', { name: 'Публикация зафиксирована локально', exact: true }).waitFor()
     assert.equal(await link('Изменить').count(), 0)
     assert.equal(await button('Удалить черновик').count(), 0)
     assert.equal(
@@ -843,6 +858,18 @@ test(
       1,
     )
     await shot('sc-017-published')
+    const flow = page.getByRole('region', { name: 'Журнал передачи', exact: true })
+    await flow.getByRole('button', { name: /^Подготовка/ }).click()
+    assert.equal(await flow.getByRole('button', { name: /^Подготовка/ }).getAttribute('aria-pressed'), 'true')
+    await flow.getByRole('heading', { name: 'Ожидает подписи', exact: true }).waitFor()
+    await page.getByText('Подробности публикации', { exact: true }).click()
+    await shot('job-stages')
+    if (dir) await flow.screenshot({ path: join(dir, 'job-stages-panel.png'), animations: 'disabled' })
+    await flow.getByRole('button', { name: /^Получение/ }).focus()
+    await page.keyboard.press('Space')
+    await flow.getByRole('heading', { name: 'Получатель не подключён', exact: true }).waitFor()
+    assert.equal(await flow.getByRole('button', { name: /^Получение/ }).getAttribute('aria-pressed'), 'true')
+    await flow.getByRole('button', { name: /^Подготовка/ }).click()
     const published = db
       .prepare(
         'SELECT draft_id,revision,lower(hex(published_event_id)) AS event_id FROM job_drafts WHERE state=?',
@@ -904,7 +931,7 @@ test(
 
     await page.setViewportSize({ width: 390, height: 844 })
     await button('Меню').click()
-    await link('Профиль').click()
+    await page.locator('.identity-name').click()
     await page.getByRole('heading', { name: 'Изменить пароль' }).waitFor()
     await button('Меню').click()
     await link('Задания').click()

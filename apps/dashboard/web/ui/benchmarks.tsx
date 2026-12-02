@@ -3,12 +3,15 @@ import { LiveExecution, lifecycle } from './benchmark-execution'
 import { executionDetail } from '@blobbus/config/benchmark-review'
 import { BenchmarkReview } from './benchmark-review'
 import Link from 'next/link'
+import { useRouter } from 'next/router'
+import { BenchmarkModes, NetworkBenchmarks, type BenchmarkMode } from './benchmark-network'
 import { BenchmarkExport } from './benchmark-export'
 import { useState } from 'react'
 import { z } from 'zod'
 import { benchmarkDetail, benchmarkPage } from '@blobbus/config/benchmark-view'
 import { call, date, useRead, useWrite, type Session } from './api'
 import { ErrorBox, Heading, Loading } from './shared'
+import { MethodEvidence } from './method-evidence'
 
 const runDetail = z.union([executionDetail, benchmarkDetail])
 const state = {
@@ -20,21 +23,30 @@ const whole = (n: string | number) =>
   new Intl.NumberFormat('ru-RU').format(BigInt(n))
 const received = z.object({ runIds: z.array(z.uuid()) })
 export function BenchmarkList({ s }: { s: Session }) {
+  const router = useRouter()
+  const mode: BenchmarkMode = router.query.source === 'LOCAL_EL_CL' || router.query.source === 'TESTNET' ? router.query.source : 'SIMULATION'
   const [cursor, setCursor] = useState(''),
     [notice, setNotice] = useState('')
   const read = useRead(
-    () =>
+    () => mode === 'SIMULATION' ?
       call(
         'benchmark-runs' +
           (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''),
         benchmarkPage,
-      ),
-    s.userId + cursor,
+      ) : Promise.resolve(null),
+    s.userId + '/' + s.authRevision + '/' + mode + cursor,
   )
   const writer = useWrite(s.csrfToken)
   return (
     <>
-      <Heading title="Benchmark Lab" />
+      <Heading title="Исследования" />
+      <p className="page-intro">Сравните способы доставки на одной нагрузке и проверьте поведение при отказах.</p>
+      <section className="experiment-entry">
+        <div><h2>Новый эксперимент</h2><p>Выберите сценарий, сравните политики или измените один механизм BlobBus.</p></div>
+        <Link className="primary" href="/benchmarks/research">Подготовить эксперимент</Link>
+      </section>
+      <BenchmarkModes mode={mode} choose={(source) => { void router.replace({ pathname: '/benchmarks', query: source === 'SIMULATION' ? {} : { source } }, undefined, { shallow: true }) }} />
+      {mode === 'SIMULATION' ? <>
       {s.role !== 'viewer' && <BenchmarkReview s={s} />}
       <section className="panel form">
         <div className="paneltitle">
@@ -79,7 +91,7 @@ export function BenchmarkList({ s }: { s: Session }) {
         ) : !read.data ? (
           <Loading />
         ) : !read.data.items.length ? (
-          <p>В этом стенде пока нет сохранённых прогонов.</p>
+          <p>Сохранённых прогонов пока нет. Подготовьте первый эксперимент выше.</p>
         ) : (
           <>
             <ul className="bench-runs">
@@ -116,6 +128,8 @@ export function BenchmarkList({ s }: { s: Session }) {
           </>
         )}
       </section>
+      {!!read.data?.items.length && <MethodEvidence s={s} />}
+      </> : <NetworkBenchmarks key={mode} s={s} source={mode} />}
     </>
   )
 }

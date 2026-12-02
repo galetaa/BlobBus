@@ -1,0 +1,242 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:11) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: incremental observation exceeds2048receipts, scans each new block once, resumes after nonfinal reorg, and rejects finalized history changes
+not ok 1 - incremental observation exceeds2048receipts, scans each new block once, resumes after nonfinal reorg, and rejects finalized history changes
+  ---
+  duration_ms: 1678.254052
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/dashboard/test/benchmark-network-comparison-adapter.test.mjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    HTTP request failed.
+    
+    Status: 500
+    URL: http://127.0.0.1:36861/
+    Request body: {"method":"eth_blockNumber","params":[]}
+    
+    Version: viem@2.58.8
+  code: 'ERR_TEST_FAILURE'
+  name: 'HttpRequestError'
+  stack: |-
+    Object.request (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/utils/rpc/http.js:114:27)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fn (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/clients/transports/http.js:92:25)
+    async request (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/clients/transports/http.js:97:45)
+    async withRetry.delay.count.count (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/utils/buildRequest.js:30:24)
+    async attemptRetry (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/utils/promise/withRetry.js:27:30)
+  ...
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: 38,400 immutable inputs have bounded per-offer writes, indexed due queues and bounded observation pages
+ok 2 - 38,400 immutable inputs have bounded per-offer writes, indexed due queues and bounded observation pages
+  ---
+  duration_ms: 1784.010793
+  type: 'test'
+  ...
+# {"inputs":38400,"twoOfferWalBytes":152472,"observationPage":256,"liveViewBytes":1726}
+# Subtest: incremental receipt ledger preserves more than 2048 receipts, exact bigint costs, reorg history and atomic cursors
+ok 3 - incremental receipt ledger preserves more than 2048 receipts, exact bigint costs, reorg history and atomic cursors
+  ---
+  duration_ms: 223.924031
+  type: 'test'
+  ...
+# Subtest: durable UNKNOWN and lease generations survive reopen and reject stale worker commits
+ok 4 - durable UNKNOWN and lease generations survive reopen and reject stale worker commits
+  ---
+  duration_ms: 3.735616
+  type: 'test'
+  ...
+# Subtest: orphaning a paid provisional duplicate preserves a different finalized occurrence of the same logical event
+ok 5 - orphaning a paid provisional duplicate preserves a different finalized occurrence of the same logical event
+  ---
+  duration_ms: 2.889021
+  type: 'test'
+  ...
+# (node:14) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: long preflight and start cursors resume after timeout without re-preparing or re-checking completed inputs
+ok 6 - long preflight and start cursors resume after timeout without re-preparing or re-checking completed inputs
+  ---
+  duration_ms: 232.163957
+  type: 'test'
+  ...
+# Subtest: lost submit survives worker restart, later first offers proceed, and terminal resume never extends the 42-minute horizon
+ok 7 - lost submit survives worker restart, later first offers proceed, and terminal resume never extends the 42-minute horizon
+  ---
+  duration_ms: 128.602273
+  type: 'test'
+  ...
+# Subtest: an unresolved first request cannot consume later due first offers; failed attempts remain in the exported outcome
+ok 8 - an unresolved first request cannot consume later due first offers; failed attempts remain in the exported outcome
+  ---
+  duration_ms: 132.915309
+  type: 'test'
+  ...
+# Subtest: incomplete independent observation stays UNRESOLVED and cannot be repaired by silently adding another drain window
+ok 9 - incomplete independent observation stays UNRESOLVED and cannot be repaired by silently adding another drain window
+  ---
+  duration_ms: 96.999124
+  type: 'test'
+  ...
+# (node:15) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: network qualification declares all 144 arms; one cell remains an explicit slice
+ok 10 - network qualification declares all 144 arms; one cell remains an explicit slice
+  ---
+  duration_ms: 60.464569
+  type: 'test'
+  ...
+# Subtest: crash before run creation reuses the exact durable start review and key and rejects command drift
+ok 11 - crash before run creation reuses the exact durable start review and key and rejects command drift
+  ---
+  duration_ms: 15.459835
+  type: 'test'
+  ...
+# Subtest: independent arithmetic retains huge integer money, rejects unmatched/foreign cost and preserves unresolved results
+ok 12 - independent arithmetic retains huge integer money, rejects unmatched/foreign cost and preserves unresolved results
+  ---
+  duration_ms: 33.627517
+  type: 'test'
+  ...
+# Subtest: a repeated warmup event retains its first-offer cohort when its duplicate is planned during steady measurement
+ok 13 - a repeated warmup event retains its first-offer cohort when its duplicate is planned during steady measurement
+  ---
+  duration_ms: 20.692216
+  type: 'test'
+  ...
+# Subtest: orchestrator preserves missing capabilities, refuses matrix omissions and detects changed archived arms on resume
+ok 14 - orchestrator preserves missing capabilities, refuses matrix omissions and detects changed archived arms on resume
+  ---
+  duration_ms: 93.630731
+  type: 'test'
+  ...
+# (node:31) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: real local proxy forwards a lost send once, blocks outages, preserves original clock on resume and detects evidence tamper
+ok 15 - real local proxy forwards a lost send once, blocks outages, preserves original clock on resume and detects evidence tamper
+  ---
+  duration_ms: 311.480693
+  type: 'test'
+  ...
+# Subtest: reorg proof requires a changed nonfinal block, unchanged parent and preserved EL/CL finality
+ok 16 - reorg proof requires a changed nonfinal block, unchanged parent and preserved EL/CL finality
+  ---
+  duration_ms: 0.79709
+  type: 'test'
+  ...
+# (node:36) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:36) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: missing/invalid configuration is explicitly disabled; browser cannot supply an RPC, signer or unknown field
+ok 17 - missing/invalid configuration is explicitly disabled; browser cannot supply an RPC, signer or unknown field
+  ---
+  duration_ms: 10.357109
+  type: 'test'
+  ...
+# Subtest: hard requested cap bounds the sender deployment ceiling and cannot subtract unresolved reservations
+ok 18 - hard requested cap bounds the sender deployment ceiling and cannot subtract unresolved reservations
+  ---
+  duration_ms: 8.633473
+  type: 'test'
+  ...
+# Subtest: durable network start/replay observes paid reverted cost, preserves provenance and never exposes signatures or session
+ok 19 - durable network start/replay observes paid reverted cost, preserves provenance and never exposes signatures or session
+  ---
+  duration_ms: 30.97285
+  type: 'test'
+  ...
+# Subtest: unknown admission survives restart and retries the same immutable envelope, without a new logical event
+ok 20 - unknown admission survives restart and retries the same immutable envelope, without a new logical event
+  ---
+  duration_ms: 42.235733
+  type: 'test'
+  ...
+# Subtest: graceful stop prevents later admissions, has idempotent metadata and does not reopen workload on resume
+ok 21 - graceful stop prevents later admissions, has idempotent metadata and does not reopen workload on resume
+  ---
+  duration_ms: 32.052166
+  type: 'test'
+  ...
+# Subtest: durable STOP replay returns an unresolved result without reopening its observation window
+ok 22 - durable STOP replay returns an unresolved result without reopening its observation window
+  ---
+  duration_ms: 1095.908267
+  type: 'test'
+  ...
+# Subtest: snapshot hash and explicit spend permission gate every network start
+ok 23 - snapshot hash and explicit spend permission gate every network start
+  ---
+  duration_ms: 3.036924
+  type: 'test'
+  ...
+# Subtest: preflight has a server deadline and never returns an allowed stale result or publishes after it
+ok 24 - preflight has a server deadline and never returns an allowed stale result or publishes after it
+  ---
+  duration_ms: 39.180711
+  type: 'test'
+  ...
+# Subtest: start revalidation deadline covers both inspection and the event-identity loop without a late admission
+    # Subtest: inspect
+    ok 1 - inspect
+      ---
+      duration_ms: 57.845724
+      type: 'test'
+      ...
+    # Subtest: isKnown
+    ok 2 - isKnown
+      ---
+      duration_ms: 58.455983
+      type: 'test'
+      ...
+    1..2
+ok 25 - start revalidation deadline covers both inspection and the event-identity loop without a late admission
+  ---
+  duration_ms: 120.377936
+  type: 'test'
+  ...
+# Subtest: closing a runner interrupts a stalled observation and leaves a resumable durable run
+ok 26 - closing a runner interrupts a stalled observation and leaves a resumable durable run
+  ---
+  duration_ms: 3.851571
+  type: 'test'
+  ...
+# Subtest: stop interrupts the current scan and reconciles without reopening admissions
+ok 27 - stop interrupts the current scan and reconciles without reopening admissions
+  ---
+  duration_ms: 28.572975
+  type: 'test'
+  ...
+# Subtest: provisional cost remains unresolved; later reconciliation preserves the earlier result and never repeats admission
+ok 28 - provisional cost remains unresolved; later reconciliation preserves the earlier result and never repeats admission
+  ---
+  duration_ms: 2029.879154
+  type: 'test'
+  ...
+# Subtest: durable RESUME replay does not open another window after UNRESOLVED or a crash before worker wake
+ok 29 - durable RESUME replay does not open another window after UNRESOLVED or a crash before worker wake
+  ---
+  duration_ms: 3141.585365
+  type: 'test'
+  ...
+# Subtest: production HTTP adapter qualifies pinned EL/CL/domain and reads real-shaped receipts without publishing during preflight
+ok 30 - production HTTP adapter qualifies pinned EL/CL/domain and reads real-shaped receipts without publishing during preflight
+  ---
+  duration_ms: 1707.844514
+  type: 'test'
+  ...
+1..30
+# tests 32
+# suites 0
+# pass 31
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9162.919601

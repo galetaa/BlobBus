@@ -1,5 +1,10 @@
+import { performance } from 'node:perf_hooks'
+import { telemetryFromEnvironment, workerMetrics } from '@blobbus/observability/telemetry'
+import { publisherCollector } from '@blobbus/observability/collectors'
+import { observeRpc } from '@blobbus/observability/rpc'
 import { RecordVerificationPool } from '@blobbus/protocol/node-verifier'
 import { ArrivalObserver } from './arrival-observer.js'
+import { loadResearchComparator } from './research-comparator.js'
 import { loadRuntimePolicy, type AdmissionPolicy } from './policy.js'
 import { randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -50,7 +55,11 @@ export async function runDispatch(
   env: (name: string) => string,
 ) {
   let observer: ArrivalObserver | undefined
-  const network = configuredNetwork(manifest, env)
+  const telemetry = telemetryFromEnvironment('publisher', publisherCollector(db, ctx))
+  const configured = configuredNetwork(manifest, env)
+  const researchComparison = loadResearchComparator(env, manifest, configured)
+  const observed = observeRpc(telemetry, configured.rpc)
+  const network = { ...configured, rpc: observed.rpc }
   const accountId = z.uuid().parse(env('BB_SIGNER_ACCOUNT_ID'))
   const {
     rows: [a],
@@ -70,6 +79,7 @@ export async function runDispatch(
   const verificationPool =
     action === 'dispatch-worker' ? new RecordVerificationPool() : undefined
   let startupReconciled = false
+  const closeMetrics = await workerMetrics(telemetry)
   try {
     if (verificationPool) {
       prepareElectraKzg()
@@ -145,10 +155,15 @@ export async function runDispatch(
               )
               if (startupReconciled) lifecycle.ready()
             }
-            console.log(
-              JSON.stringify(
-                await dispatchTick(store, lease, {
+            const tickStarted = performance.now()
+            try {
+              const result = await telemetry.span('scheduler.tick', { app_id: manifest.appId }, () => dispatchTick(store, lease, {
                   ...network,
+                  ...(telemetry.enabled ? { onDiscovery: (measurement: { scannedRows: number; candidateEvents: number }) => {
+                    telemetry.registry.set('scheduler_scanned_rows', measurement.scannedRows)
+                    telemetry.registry.set('scheduler_candidate_events', measurement.candidateEvents)
+                  } } : {}),
+                  ...(researchComparison ? { researchComparison } : {}),
                   ...(verificationPool ? { verificationPool } : {}),
                   ...(scheduler ? { fairWeights: scheduler.weights } : {}),
                   ...(observer
@@ -159,9 +174,12 @@ export async function runDispatch(
                         },
                       }
                     : {}),
-                }),
-              ),
-            )
+                }))
+              telemetry.worker(result.state)
+              console.log(JSON.stringify(result))
+            } finally {
+              telemetry.registry.observe('scheduler_tick_seconds', Math.max(0, performance.now() - tickStarted) / 1000)
+            }
           }
         } catch (error) {
           if (action !== 'dispatch-worker') throw error
@@ -188,5 +206,6 @@ export async function runDispatch(
     observer?.close()
     lifecycle.close()
     await verificationPool?.close()
+    await closeMetrics()
   }
 }

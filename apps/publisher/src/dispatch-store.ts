@@ -1,4 +1,5 @@
 import { cancelPrepared } from './reconciliation.js'
+import { assertResearchPreparation, type ResearchDecision } from './research-comparator.js'
 import { finishFlush } from './scheduler-flush.js'
 import type { decideWait, Predictor, WaitInput } from '@blobbus/scheduler'
 import { applyFairProgress } from './fair-state.js'
@@ -51,6 +52,7 @@ export interface DispatchPrediction {
   decision: ReturnType<typeof decideWait>
 }
 export interface PrepareInput {
+  research?: ResearchDecision
   prediction?: DispatchPrediction
   operationId: string
   flushId?: string
@@ -250,8 +252,13 @@ export class DispatchStore {
       )
       if (!safe.rowCount) return false
       const cas = await c.query(
-        'UPDATE publisher.scheduler_state SET lane_cursor=$3,revision=revision+1 WHERE context_id=$1 AND revision=$2',
-        [ctx, fair.revision, fair.nextLane ? dbBytes(fair.nextLane) : null],
+        'UPDATE publisher.scheduler_state SET lane_cursor=$3,discovery_producer_cursor=$4,revision=revision+1 WHERE context_id=$1 AND revision=$2',
+        [
+          ctx,
+          fair.revision,
+          fair.nextLane ? dbBytes(fair.nextLane) : null,
+          fair.nextProducer ? dbBytes(fair.nextProducer) : null,
+        ],
       )
       if (!cas.rowCount) throw new Error('STALE_SCHEDULER_STATE')
       await c.query(
@@ -277,7 +284,7 @@ export class DispatchStore {
   ) {
     if (
       fair.result.service.length ||
-      !fair.result.visitLimitReached ||
+      (!fair.result.visitLimitReached && !fair.result.producerPageExhausted) ||
       !fair.initial.length
     )
       throw new Error('INVALID_PROGRESS_PLAN')
@@ -303,6 +310,10 @@ export class DispatchStore {
     const { plan, estimate, nonces } = input,
       ctx = this.contextId
     const { batch, members } = plan
+    if (input.research && (input.research.encodedBytes !== batch.byteLength ||
+        input.research.eventIds.length !== batch.eventIds.length ||
+        input.research.eventIds.some((id, i) => id !== batch.eventIds[i])))
+      throw Error('RESEARCH_PLAN_MISMATCH')
     if (
       (input.selection &&
         (input.selection.plan.encodedBytes !== batch.byteLength ||
@@ -343,6 +354,7 @@ export class DispatchStore {
     const result = await inTransaction(this.db, async (c) => {
       const policy = await lockContext(c, ctx)
       const a = await guardedAccount(c, lease)
+      await assertResearchPreparation(c, ctx, input.research)
       if (policy.config_digest.toString('hex') !== this.policyDigest)
         throw new Error('POLICY_CHANGED')
       const existing = await c.query(
@@ -405,11 +417,12 @@ export class DispatchStore {
           transport,
           policy.policy_version,
           asJson({
-            algorithm: input.prediction
+            algorithm: input.research?.preset ?? (input.prediction
               ? 'blobbus_v1'
               : fair
                 ? 'EDF_DRR'
-                : 'FIFO_GUARD',
+                : 'FIFO_GUARD'),
+            researchComparison: input.research,
             prediction: input.prediction,
             selection: input.fair ?? input.selection,
             estimate,

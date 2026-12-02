@@ -1,3 +1,5 @@
+import { tracedFetch as fetch } from '@blobbus/observability/tracing'
+import { nonceView, replacementOperation, replacementRequest } from '@blobbus/config/publisher-replacement'
 import {
   publisherBatch,
   recoveryAttempts,
@@ -109,6 +111,10 @@ export class PublisherPolicyClient {
             'ATTEMPT_NOT_FOUND',
             'ATTEMPT_NOT_RECOVERABLE',
             'RECONCILE_PENDING',
+            'REPLACEMENT_PENDING',
+            'REPLACEMENT_STALE',
+            'PLAN_EXPIRED',
+            'SENDER_NOT_FOUND',
             'FLUSH_PENDING',
             'RESUME_PENDING',
             'RECONCILE_REQUIRED',
@@ -146,6 +152,22 @@ export class PublisherPolicyClient {
         method === 'GET' ? 'POLICY_SERVICE_UNAVAILABLE' : 'OUTCOME_UNKNOWN',
       )
     }
+  }
+  async nonce(session: string, payer: string) {
+    const address = z.string().regex(/^0x[0-9a-f]{40}$/).parse(payer)
+    const value = await this.request(session, 'nonce?appId=' + this.appId + '&payer=' + address, nonceView)
+    if (value.appId !== this.appId || value.payer !== address) throw new PolicyServiceFailure(503, 'UPSTREAM_UNAVAILABLE')
+    return value
+  }
+  async replaceAttempt(session: string, id: string, body: z.infer<typeof replacementRequest>, key: string) {
+    const value = await this.request(session, 'attempts/' + z.uuid().parse(id) + '/replacements', replacementOperation, 'POST', replacementRequest.parse(body), z.uuid().parse(key))
+    if (value.appId !== this.appId || value.sourceAttemptId !== id || value.expectedRevision !== body.expectedRevision || value.planSha256 !== body.planSha256 || value.reason !== body.reason) throw new PolicyServiceFailure(503, 'OUTCOME_UNKNOWN')
+    return value
+  }
+  async replacementStatus(session: string, id: string) {
+    const value = await this.request(session, 'replacements/' + z.uuid().parse(id), replacementOperation)
+    if (value.appId !== this.appId || value.operationId !== id) throw new PolicyServiceFailure(503, 'UPSTREAM_UNAVAILABLE')
+    return value
   }
   async recoverable(session: string) {
     const v = await this.request(

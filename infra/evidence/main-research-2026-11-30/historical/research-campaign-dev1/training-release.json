@@ -1,0 +1,25 @@
+{
+  "analysis": {
+    "campaign.py": "76964fb92bebe0d4edbfef9b1f3a177dde1967354ea3558f5e2f1954df2cc5d6",
+    "campaign_analysis.py": "c00e42b33953c4be761bf85173f71a3def73e3d546f2abc37db52ac3f8e4d41b",
+    "campaign_plan.py": "a7336106ea441ef05569a32e63f7ddd2335186427b38f3e8a56b23e8a9bfb422",
+    "paired.py": "e88c6b19cbb09828ead40b3301294411daf8c7d84347442b29c817d572c143b0",
+    "select_training.py": "765319fd7931deeac446cf3bc284afbbc5715ecc491392f9957adbca92266ed3"
+  },
+  "cells": {
+    "W1-01/pseudorandom/medium": {
+      "file": "selections/W1-01/pseudorandom/medium.json",
+      "selectionSha256": "eba49381d93bd0785dda9ee555f6d9d3a95d90ccf8ca6fac4d7d76dba7e66a56"
+    }
+  },
+  "planSha256": "fc31ca1b924cffab6eda24f23a84a349c393c46a81d5deb96bcb06aa00e027f5",
+  "runtime": {
+    "calibrationSha256": "1933f5f3ee38c48a84a6f15bc61b1d2b60ef75db5046c1565960c7fc247a43cc",
+    "designSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+    "lockfileSha256": "a73bfb4283f32300c76da018fbbfa7e385116cd29eb525747894eeee0ca40aaf",
+    "modelSha256": "a948f1cb005083a025a6192d6bd2d6ce9a8d4ee49e054988c871e383d9111f84",
+    "node": "v22.21.1",
+    "runtimeSha256": "0b436d5982bf5b0a0098b6f99c40bb37c7dd9a58eac0e17718564847ab96a809"
+  },
+  "version": "bb1-training-release-v1"
+}

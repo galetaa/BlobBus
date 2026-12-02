@@ -10,7 +10,7 @@ import { join } from 'node:path'
 import { cloudPool } from '@blobbus/db/cloud'
 import { randomBytes, randomUUID } from 'node:crypto'
 import pg from 'pg'
-import { migrateStore } from '@blobbus/db/migrations'
+import { migrateStore, verifyStore } from '@blobbus/db/migrations'
 import { JobDraftClient } from '@blobbus/sdk/job-drafts'
 import { dashboardServer } from '../dist/server.js'
 import { DashboardAuth } from '../dist/auth.js'
@@ -19,6 +19,7 @@ import { Passwords } from '../dist/password.js'
 import { WorkspaceCloud } from '../dist/cloud.js'
 import { CloudMembers } from '../dist/cloud-members.js'
 import { manifest } from '../../demo-producer/test/support.mjs'
+import { createTestLogin } from '../../../packages/db/test/connection.mjs'
 
 test('Workspace BFF with separate control/application databases checks current sessions, membership, two concurrent profile revisions and safe command replay', async (t) => {
   function pool(user, database = 'postgres') {
@@ -42,9 +43,7 @@ test('Workspace BFF with separate control/application databases checks current s
     ['provision', 'member'],
     ['migrator', 'migration'],
   ])
-    await admin.query(
-      'CREATE ROLE test_ws_' + login + ' LOGIN IN ROLE bb_cloud_' + role,
-    )
+    await createTestLogin(admin, 'test_ws_' + login, 'bb_cloud_' + role)
   await migrateStore(pool('test_ws_migration', 'cloud_workspace'), 'bb_cloud')
   const w = randomUUID(),
     install = randomUUID(),
@@ -100,7 +99,7 @@ test('Workspace BFF with separate control/application databases checks current s
     await admin.query(`ALTER ROLE ${user} PASSWORD '${password}'`)
     const application = cloudPool(role, {
       [variable]: `postgresql://${user}:${password}@localhost:${process.env.PGPORT}/cloud_workspace`,
-      CLOUD_TLS_CA_FILE: join(process.env.PGHOST, 'ca.pem'),
+      CLOUD_TLS_CA_FILE: join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'ca.pem'),
     })
     t.after(() => application.end())
     await assertTransport(application, user)
@@ -248,6 +247,39 @@ test('Workspace BFF with separate control/application databases checks current s
     created.json().operationId,
   )
   assert.equal((await a('GET', 'workspaces')).json().items.length, 1)
+  // Runtime checks the actual ledger on every request, even after a successful
+  // health probe. Incompatibility closes cloud reads/writes/provisioning only.
+  const ledger = (await admin.query('SELECT * FROM bb_cloud.schema_migrations ORDER BY version')).rows
+  const latest = ledger.at(-1)
+  for (const corrupt of [
+    () => admin.query("UPDATE bb_cloud.schema_migrations SET digest=repeat('0',64) WHERE version=1"),
+    () => admin.query('DELETE FROM bb_cloud.schema_migrations WHERE version=$1', [latest.version]),
+    () => admin.query("INSERT INTO bb_cloud.schema_migrations(version,name,digest) VALUES($1,'future.sql',repeat('1',64))", [latest.version + 1]),
+  ]) {
+    await corrupt()
+    try {
+      await assert.rejects(verifyStore(remote, 'bb_cloud'), /MIGRATION_(INCOMPATIBLE|REQUIRED)/)
+      assert.equal((await a('GET', 'cloud-health')).json().state, 'UNAVAILABLE')
+      for (const response of [
+        await a('GET', profile),
+        await a('PATCH', profile, { expectedRevision: '1', displayName: 'Must not commit', locale: 'ru', timezone: 'UTC' }),
+        await owner('POST', memberPath, body),
+      ]) {
+        assert.equal(response.statusCode, 503, response.body)
+        assert.equal(response.json().error.code, 'CLOUD_SCHEMA_INCOMPATIBLE')
+      }
+      assert.equal((await a('GET', 'auth/session')).statusCode, 200)
+      assert.equal((await owner('GET', 'control/users')).statusCode, 200)
+      assert.equal((await admin.query('SELECT revision FROM bb_cloud.profiles WHERE workspace_id=$1 AND local_user_id=$2', [w, viewer])).rows[0].revision, 1)
+    } finally {
+      await admin.query('DELETE FROM bb_cloud.schema_migrations')
+      for (const row of ledger)
+        await admin.query('INSERT INTO bb_cloud.schema_migrations(version,name,digest,applied_at) VALUES($1,$2,$3,$4)', [row.version, row.name, row.digest, row.applied_at])
+    }
+    assert.equal((await a('GET', 'cloud-health')).json().state, 'AVAILABLE')
+    assert.equal((await a('GET', profile)).statusCode, 200)
+  }
+  await local.query('DELETE FROM control.cloud_write_limits WHERE actor_id=ANY($1::uuid[])', [[actor, viewer]])
   const otherWorkspace = randomUUID()
   await admin.query(
     "INSERT INTO bb_cloud.workspaces(id,installation_id,name,updated_at) VALUES($1,$2,'Архивная группа','2000-01-01Z')",
@@ -327,7 +359,21 @@ test('Workspace BFF with separate control/application databases checks current s
       cursor: 'old',
     },
   }
-  const make = await a('POST', views, baseView)
+  const viewCreateKey = randomUUID()
+  const foreignApp = '0x' + 'ff'.repeat(32)
+  const foreignView = await a('POST', views, {
+    ...baseView, appId: foreignApp,
+    filters: { schemaVersion: 1, appId: foreignApp },
+  })
+  assert.equal(foreignView.statusCode, 403)
+  assert.equal(foreignView.json().error.code, 'APP_SCOPE_DENIED')
+  assert.equal((await a('GET', views + '?appId=' + foreignApp)).statusCode, 403)
+  const mismatchedFilter = await a('POST', views, {
+    ...baseView, filters: { schemaVersion: 1, appId: foreignApp },
+  })
+  assert.equal(mismatchedFilter.statusCode, 400)
+  assert.equal(mismatchedFilter.json().error.code, 'INVALID_SAVED_FILTER')
+  const make = await a('POST', views, baseView, viewCreateKey)
   assert.equal(make.statusCode, 201, make.body)
   const viewPath = views + '/' + make.json().resourceId
   assert.equal((await owner('GET', viewPath)).statusCode, 404)
@@ -360,16 +406,14 @@ test('Workspace BFF with separate control/application databases checks current s
     ).statusCode,
     403,
   )
-  assert.equal(
-    (
-      await owner('PATCH', viewPath, {
-        expectedRevision: '2',
-        name: 'moderated',
-        reason: 'Approved for group',
-      })
-    ).json().revision,
-    '3',
-  )
+  const moderationKey = randomUUID(),
+    moderationBody = {
+      expectedRevision: '2',
+      name: 'moderated',
+      reason: 'Approved for group',
+    },
+    moderated = await owner('PATCH', viewPath, moderationBody, moderationKey)
+  assert.equal(moderated.json().revision, '3')
   const personal = await a('POST', views, baseView)
   assert.equal(personal.statusCode, 201)
   const page = (await a('GET', views + '?limit=1')).json()
@@ -383,20 +427,52 @@ test('Workspace BFF with separate control/application databases checks current s
     (await owner('GET', views + '?cursor=' + page.nextCursor)).statusCode,
     400,
   )
+  const privateKey = randomUUID(),
+    privateBody = { expectedRevision: '3', visibility: 'PRIVATE' }
+  const privateView = await a('PATCH', viewPath, privateBody, privateKey)
+  assert.equal(privateView.json().revision, '4')
+  assert.equal((await owner('GET', viewPath)).statusCode, 404)
+  const hiddenReplay = await owner('PATCH', viewPath, moderationBody, moderationKey)
+  assert.equal(hiddenReplay.statusCode, 200)
+  assert.equal(hiddenReplay.json().resourceDeleted, undefined)
+  assert.equal(hiddenReplay.json().resourceUnavailable, true)
+  const hiddenOperation = await owner('GET', 'cloud-operations/' + moderated.json().operationId)
+  assert.equal(hiddenOperation.json().resourceDeleted, undefined)
+  assert.equal(hiddenOperation.json().resourceUnavailable, true)
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM bb_cloud.saved_views WHERE id=$1', [make.json().resourceId])).rows[0].n, 1)
+  assert.equal((await a('DELETE', viewPath + '?expectedRevision=4', undefined, randomUUID(), { 'x-operation-reason': 'Delete replay fixture' })).statusCode, 200)
+  for (const response of [
+    await a('POST', views, baseView, viewCreateKey),
+    await a('PATCH', viewPath, privateBody, privateKey),
+    await owner('PATCH', viewPath, moderationBody, moderationKey),
+    await a('GET', 'cloud-operations/' + make.json().operationId),
+    await owner('GET', 'cloud-operations/' + moderated.json().operationId),
+  ]) {
+    assert.equal(response.json().resourceDeleted, true, response.body)
+    assert.equal(response.json().deleted, false)
+    assert(!response.body.includes(baseView.name))
+    assert.equal(response.json().filters, undefined)
+  }
+  assert.equal((await a('GET', viewPath)).statusCode, 404)
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM bb_cloud.saved_views WHERE id=$1', [make.json().resourceId])).rows[0].n, 0)
+  await local.query('DELETE FROM control.cloud_write_limits WHERE actor_id=ANY($1::uuid[])', [[actor, viewer]])
   const noteText = 'Аннотация учебной группы',
-    note = await b('POST', notes, {
+    noteKey = randomUUID(),
+    noteBody = {
       ...eventContext,
       eventId: observed,
       body: noteText,
-    })
+    },
+    note = await b('POST', notes, noteBody, noteKey)
   assert.equal(note.statusCode, 201, note.body)
   assert(!note.body.includes(noteText))
   const path = notes + '/' + note.json().resourceId,
     noteId = note.json().resourceId
   assert.equal((await owner('GET', path)).json().body, noteText)
+  const patchKeys = [randomUUID(), randomUUID()]
   const concurrent = await Promise.all(
     [a, b].map((device, i) =>
-      device('PATCH', path, { expectedRevision: '1', body: noteText + i }),
+      device('PATCH', path, { expectedRevision: '1', body: noteText + i }, patchKeys[i]),
     ),
   )
   assert.deepEqual(concurrent.map((row) => row.statusCode).sort(), [200, 409])
@@ -416,6 +492,19 @@ test('Workspace BFF with separate control/application databases checks current s
   )
   assert.equal(receipt.json().resourceId, noteId)
   assert(!receipt.body.includes(noteText))
+  const patchWinner = concurrent.findIndex((response) => response.statusCode === 200)
+  for (const response of [
+    await a('POST', notes, noteBody, noteKey),
+    await b('PATCH', path, { expectedRevision: '1', body: noteText + patchWinner }, patchKeys[patchWinner]),
+    await a('GET', 'cloud-operations/' + note.json().operationId),
+  ]) {
+    assert([200, 201].includes(response.statusCode), response.body)
+    assert.equal(response.json().resourceDeleted, true)
+    assert.equal(response.json().deleted, false)
+    assert(!response.body.includes(noteText))
+  }
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM bb_cloud.event_notes WHERE id=$1', [noteId])).rows[0].n, 0)
+  assert.equal((await admin.query('SELECT resource_deleted FROM bb_cloud.operation_receipts WHERE operation_id=$1', [note.json().operationId])).rows[0].resource_deleted, false)
   if (process.env.BB_TEST_CLOUD_RESTORE === '1') {
     assert.ok(tls)
     await (

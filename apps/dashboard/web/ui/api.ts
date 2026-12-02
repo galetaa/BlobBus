@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { publicationStatus } from '@blobbus/config/publication'
 import { z } from 'zod'
+import { clearProblems, rememberProblem, safeDetails, safeReference, type SafeProblem } from './api-diagnostics'
 export const grant = z.object({
   appId: z.string(),
   producer: z.string(),
@@ -58,11 +59,13 @@ export const draft = z.object({
   revision: z.string(),
   updatedAt: z.string(),
   publishedEventId: z.string().nullable(),
+  createdBy: z.string(), updatedBy: z.string(), createdAt: z.string(), publishedAt: z.string().nullable(),
 })
 export type Draft = z.infer<typeof draft>
 export const detail = z.object({
   draft,
   publicationStatus: publicationStatus.optional(),
+  people: z.record(z.string(),z.string()).optional(),
 })
 export const receipt = z.object({
   draftId: z.string(),
@@ -71,6 +74,38 @@ export const receipt = z.object({
 })
 export const empty = z.unknown()
 const messages: Record<string, string> = {
+  SERVICE_UNAVAILABLE: 'Сервис временно недоступен. Повторите запрос после восстановления соединения.',
+  NETWORK_NOT_CONFIGURED: 'Этот сетевой источник ещё не настроен на сервере.',
+  NETWORK_DISABLED: 'Выбранный сетевой источник отключён в этой установке.',
+  NETWORK_CONFIGURATION_CHANGED: 'Настройки сетевого стенда изменились. Выполните проверку заново.',
+  NETWORK_CONFIGURATION_INVALID: 'Серверная конфигурация сетевого стенда не прошла проверку.',
+  NETWORK_SPEND_NOT_AUTHORIZED: 'Подтвердите разрешение на расход в пределах указанного лимита.',
+  NETWORK_BUDGET_LIMIT: 'Указанный лимит превышает допустимый бюджет стенда.',
+  NETWORK_BUDGET_INSUFFICIENT: 'Доступного бюджета недостаточно для выбранной нагрузки.',
+  NETWORK_BUDGET_NOT_ENFORCEABLE: 'Проверка не подтвердила, что отправитель ограничен выбранным бюджетом.',
+  NETWORK_ENVIRONMENT_BUSY: 'На этом сетевом стенде уже выполняется прогон. Дождитесь его завершения.',
+  NETWORK_RUNTIME_BLOCKED: 'Отправитель пока не готов к прогону. Проверьте его состояние и незавершённые попытки.',
+  NETWORK_WORKLOAD_ALREADY_USED: 'Эта подписанная нагрузка уже использована. Выберите новую нагрузку для отдельного прогона.',
+  NETWORK_PREFLIGHT_TIMEOUT: 'Сетевой стенд не завершил проверку за 90 секунд. Проверьте доступность узлов и повторите проверку.',
+  NETWORK_START_TIMEOUT: 'Сервер не завершил подтверждение запуска за 90 секунд. Повторите исходную команду с прежним ключом и проверьте список прогонов: запуск уже мог сохраниться.',
+  NETWORK_SOURCE_UNAVAILABLE: 'Узлы выбранной сети временно недоступны.',
+  NETWORK_MAINNET_FORBIDDEN: 'Этот исполнитель предназначен для локального стенда и тестовых сетей.',
+  NETWORK_POLICY_MISMATCH: 'Активная политика отличается от закреплённой в конфигурации прогона.',
+  NETWORK_RUN_NOT_FOUND: 'Сетевой прогон недоступен в текущем контексте.',
+  NETWORK_STORAGE_UNAVAILABLE: 'Хранилище сетевых прогонов временно недоступно.',
+  INVALID_RESEARCH_COMBINATION: 'Выбранный эксперимент несовместим с этим профилем нагрузки или набором политик.',
+  RESEARCH_CATALOG_UNAVAILABLE: 'Каталог исследовательских экспериментов недоступен. Проверьте установку runner.',
+  RESEARCH_BUDGET_LIMIT: 'Лимит превышает допустимое значение исследовательского прогона.',
+  RESEARCH_PREFLIGHT_BUSY: 'Предыдущая проверка ещё выполняется. Дождитесь её результата.',
+  STALE_RESEARCH_PREFLIGHT: 'Проверка устарела или её параметры изменились. Выполните её заново.',
+  RESEARCH_RUN_BUSY: 'Исследовательский прогон уже выполняется. Дождитесь результата или остановите свой прогон.',
+  RESEARCH_RATE_LIMITED: 'Слишком много исследовательских команд. Повторите через минуту.',
+  RESEARCH_STORAGE_UNAVAILABLE: 'Хранилище исследовательских прогонов недоступно или на диске недостаточно места.',
+  RESEARCH_REPORT_NOT_READY: 'Результат ещё не подготовлен. Дождитесь завершения прогона и проверки.',
+  RESEARCH_RESULT_PIN_MISMATCH: 'Результат не совпал с закреплённым SHA-256. Обновите сведения о прогоне.',
+  RESEARCH_RUN_NOT_FOUND: 'Исследовательский прогон недоступен в текущем контексте.',
+  RESEARCH_PREFLIGHT_NOT_FOUND: 'Предварительная проверка недоступна в текущем контексте.',
+  RESEARCH_ITEM_NOT_FOUND: 'Этот исследовательский материал недоступен текущему пользователю.',
   POLICY_SERVICE_UNAVAILABLE: 'Сведения о политике publisher сейчас недоступны.',
   BATCH_INDEX_INCONSISTENT: 'Состав сохранённого пакета расходится с индексом событий.',
   BATCH_NOT_FOUND: 'Пакет недоступен в этом приложении.',
@@ -107,6 +142,9 @@ const messages: Record<string, string> = {
   CLOUD_DISABLED: 'Облачные функции отключены в этой установке.',
   CLOUD_UNAVAILABLE:
     'Связь с облачной базой прервана. Сохранение не подтверждено.',
+  CLOUD_SCHEMA_INCOMPATIBLE:
+    'Версия схемы общей базы несовместима с приложением. Владелец установки должен проверить миграции; локальные задания доступны.',
+  INVALID_RESPONSE: 'Сервис вернул несовместимый ответ. Обновите данные или передайте диагностику владельцу установки.',
   WORKSPACE_NOT_FOUND: 'Рабочее пространство недоступно.',
   PROFILE_NOT_FOUND: 'Профиль ещё не создан в рабочем пространстве.',
   CHECKPOINT_NOT_FOUND:
@@ -138,6 +176,7 @@ const messages: Record<string, string> = {
   READER_HALTED: 'Reader остановлен для проверки сети.',
   RETRIEVAL_RETRY_PENDING: 'Для этой публикации уже выполняется команда. Обновите сведения.',
   READER_CONTROL_UNAVAILABLE: 'Сервис команд reader временно недоступен.',
+  CONSUMER_UNAVAILABLE: 'Квитанция получателя временно недоступна.',
   READER_UNAVAILABLE: 'Источник данных reader временно недоступен.',
   INVALID_CREDENTIALS: 'Проверьте логин и пароль.',
   SESSION_INVALID: 'Срок действия сессии истёк. Войдите снова.',
@@ -164,11 +203,27 @@ const messages: Record<string, string> = {
   LOCAL_PRODUCER_UNAVAILABLE: 'Сервис заданий временно недоступен.',
 }
 export class ApiError extends Error {
+  readonly problem: SafeProblem
   constructor(
     readonly code: string,
     readonly status: number,
+    diagnostic: Partial<Omit<SafeProblem, 'code' | 'status' | 'summary' | 'occurredAt'>> = {},
   ) {
-    super(messages[code] ?? 'Не удалось выполнить запрос (' + code + ').')
+    const summary = code === 'CLOUD_UNAVAILABLE' && diagnostic.method === 'GET'
+      ? 'Не удалось получить актуальные данные из общей базы.'
+      : messages[code] ?? 'Не удалось выполнить запрос (' + code + ').'
+    const requestId = safeReference(diagnostic.requestId)
+    super(summary + (requestId ? '\nЗапрос: ' + requestId : ''))
+    this.problem = {
+      code, status, summary, occurredAt: new Date().toISOString(),
+      retryable: diagnostic.retryable ?? (status === 429 || status >= 500),
+      method: diagnostic.method ?? 'GET', route: diagnostic.route ?? '',
+      details: safeDetails(diagnostic.details),
+      ...(requestId ? { requestId } : {}),
+      ...(safeReference(diagnostic.operationId) ? { operationId: diagnostic.operationId } : {}),
+      ...(diagnostic.retryAfterSeconds !== undefined ? { retryAfterSeconds: diagnostic.retryAfterSeconds } : {}),
+    }
+    rememberProblem(this.message, this.problem)
   }
 }
 export async function call<T>(
@@ -179,6 +234,7 @@ export async function call<T>(
   headers?: Record<string, string>,
 ) {
   let response: Response, body: unknown
+  const location = { method, route: '/bff/v1/' + path.split('?')[0] }
   try {
     response = await fetch('/bff/v1/' + path, {
       method,
@@ -186,7 +242,9 @@ export async function call<T>(
       cache: 'no-store',
       redirect: 'error',
       signal: AbortSignal.timeout(
-        /^(?:workspaces(?:[/?]|$)|cloud-)/.test(path) ? 10000 : 15000,
+        path === 'benchmark-network/preflight' || (method === 'POST' && path === 'benchmark-network/runs')
+          ? 100000
+          : /^(?:workspaces(?:[/?]|$)|cloud-)/.test(path) ? 10000 : 15000,
       ),
       headers: {
         ...(data === undefined ? {} : { 'content-type': 'application/json' }),
@@ -199,47 +257,65 @@ export async function call<T>(
     throw new ApiError(
       method === 'GET' ? 'SERVICE_UNAVAILABLE' : 'OUTCOME_UNKNOWN',
       503,
+      location,
     )
   }
   if (!response.ok) {
     const error = z
-      .object({ error: z.object({ code: z.string() }) })
+      .object({ error: z.object({ code: z.string().regex(/^[A-Z][A-Z0-9_]{0,79}$/), requestId: z.string().optional(),
+        operationId: z.string().optional(), retryable: z.boolean().optional(), details: z.unknown().optional() }) })
       .safeParse(body)
-    if (error.data?.error.code === 'SESSION_INVALID' && path !== 'auth/session')
+    if (error.data?.error.code === 'SESSION_INVALID' && path !== 'auth/session') {
+      clearProblems()
       window.dispatchEvent(new Event('bb-session-expired'))
+    }
+    const retry = response.headers.get('retry-after')
+    const retryAfterSeconds = retry && /^[0-9]{1,6}$/.test(retry) ? Number(retry) : undefined
     throw new ApiError(
       error.data?.error.code ?? 'SERVICE_UNAVAILABLE',
       response.status,
+      { ...location, ...error.data?.error,
+        details: safeDetails(error.data?.error.details),
+        requestId: error.data?.error.requestId ?? response.headers.get('x-request-id') ?? undefined,
+        ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
+      },
     )
   }
-  return schema.parse(body)
+  const parsed = schema.safeParse(body)
+  if (!parsed.success) throw new ApiError('INVALID_RESPONSE', 503, {
+    ...location, requestId: response.headers.get('x-request-id') ?? undefined,
+  })
+  if (path === 'auth/logout') clearProblems()
+  return parsed.data
 }
 export function useRead<T>(load: () => Promise<T>, identity: string) {
-  const [state, set] = useState<{ id: string; data?: T; error?: string }>({
+  const [state, set] = useState<{ id: string; data?: T; error?: string; lastSuccessAt?: string; stale?: boolean }>({
       id: '',
     }),
     [tick, refresh] = useState(0)
   const quiet = useRef(false)
+  const pending = useRef(false)
   const latest = useRef(load)
   latest.current = load
   useEffect(() => {
     let active = true
     const id = identity
     const background = quiet.current
+    pending.current = true
     if (!background) set({ id })
     quiet.current = false
     latest.current().then(
       (data) => {
-        if (active) set({ id, data })
+        if (active) set({ id, data, lastSuccessAt: new Date().toISOString(), stale: false })
       },
       (e) => {
         if (!active) return
         const transient = e instanceof ApiError && (e.status >= 500 || e.status === 429)
         set(previous => background && transient && previous.id === id
-          ? { ...previous, error: e.message }
-          : { id, error: e.message })
+          ? { ...previous, error: e.message, stale: true }
+          : { id, error: e instanceof Error ? e.message : 'Ошибка чтения', stale: true })
       },
-    )
+    ).finally(() => { if (active) pending.current = false })
     return () => {
       active = false
     }
@@ -251,6 +327,7 @@ export function useRead<T>(load: () => Promise<T>, identity: string) {
       refresh((v) => v + 1)
     },
     refreshMetadata: () => {
+      if (pending.current) return
       quiet.current = true
       refresh((v) => v + 1)
     },

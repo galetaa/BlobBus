@@ -1,4 +1,5 @@
 import { readBatch } from './batch-view.js'
+import { readNonce, readReplacement, submitReplacement } from './replacement-control.js'
 import {
   listRecoverable,
   lookupReconcile,
@@ -299,6 +300,26 @@ export function policyRoutes(
     if (q.data.appId !== undefined && q.data.appId !== store.manifest.appId)
       throw new IntakeError(403, 'SCOPE_DENIED')
   }
+  app.get('/v1/control/nonce', async (req, reply) => {
+    reply.header('Cache-Control', 'no-store')
+    const query = appQuery.extend({ payer: z.string().regex(/^0x[0-9a-f]{40}$/) }).parse(req.query)
+    if (query.appId !== store.manifest.appId) throw new IntakeError(403, 'SCOPE_DENIED')
+    return withActor(req, 'attempt', () => readNonce(store, query.payer))
+  })
+  app.post('/v1/control/attempts/:id/replacements', async (req, reply) => {
+    const key = z.uuid().safeParse(req.headers['idempotency-key'])
+    if (!key.success || Object.keys(req.query as object).length) throw new IntakeError(400, 'INVALID_REQUEST')
+    const op = await withActor(req, 'reconcile', actor => submitReplacement(store, actor, parameter(req, 'id'), key.data, req.body, req.id))
+    return reply.code(op.status === 'PENDING' ? 202 : 200).header('Location', op.statusUrl).send(op)
+  })
+  app.get('/v1/control/replacements/:id', async (req, reply) => {
+    reply.header('Cache-Control', 'no-store')
+    if (Object.keys(req.query as object).length) throw new IntakeError(400, 'INVALID_REQUEST')
+    return withActor(req, 'operation', (actor, apiKey, access) => {
+      if (apiKey || (!access.canInspect && !access.canReconcile)) throw new IntakeError(403, 'SCOPE_DENIED')
+      return readReplacement(store, actor, access.canInspect, parameter(req, 'id'))
+    })
+  })
   app.get('/v1/control/recoverable-attempts', async (req, reply) => {
     inspect(req)
     reply.header('Cache-Control', 'no-store')

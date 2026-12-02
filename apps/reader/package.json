@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b",
-    "test:integration": "pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/*.test.mjs",
+    "test:integration": "pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/*.test.mjs && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/retrieval-precondition.mjs && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/recovery-operations.mjs",
     "test:internal-call": "pnpm --filter @blobbus/contracts build && pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/internal-call.integration.mjs"
   },
   "dependencies": {
@@ -15,7 +15,7 @@
     "@blobbus/config": "workspace:*",
     "@blobbus/db": "workspace:*",
     "@blobbus/protocol": "workspace:*",
-    "fastify": "5.6.2",
+    "fastify": "5.12.8",
     "pg": "8.16.3",
     "viem": "2.58.8",
     "zod": "4.1.13",

@@ -1,0 +1,2326 @@
+{
+  "packages": 122,
+  "vulnerabilities": [
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2024-58251",
+      "PkgName": "busybox",
+      "InstalledVersion": "1.37.0-r18",
+      "FixedVersion": "1.37.0-r20",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-58251",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-46394",
+      "PkgName": "busybox",
+      "InstalledVersion": "1.37.0-r18",
+      "FixedVersion": "1.37.0-r20",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-46394",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2024-58251",
+      "PkgName": "busybox-binsh",
+      "InstalledVersion": "1.37.0-r18",
+      "FixedVersion": "1.37.0-r20",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-58251",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-46394",
+      "PkgName": "busybox-binsh",
+      "InstalledVersion": "1.37.0-r18",
+      "FixedVersion": "1.37.0-r20",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-46394",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-31789",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "CRITICAL",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31789",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-15467",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15467",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-69421",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69421",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-124709",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-14456",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-14456",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-28387",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28387",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-28388",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28388",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-28389",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28389",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-28390",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28390",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-45447",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45447",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-11187",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-11187",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-69419",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69419",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-9230",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.4-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-9230",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-9231",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.4-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-9231",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-107496",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-18798",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18798",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-2673",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-2673",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-31790",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31790",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-34182",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34182",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-34183",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34183",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42764",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42764",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-45445",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45445",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63072",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63072",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63076",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63076",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-95691",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95691",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-95692",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95692",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-15468",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15468",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-15469",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15469",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-66199",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-66199",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-68160",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-68160",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-69418",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69418",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-69420",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69420",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-9232",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.4-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-9232",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-107493",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r2",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-14457",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-14457",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-22795",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22795",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-22796",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22796",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-34180",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34180",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-34181",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34181",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42766",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42766",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42767",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42767",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42768",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42768",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42769",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42769",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42770",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42770",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-45446",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45446",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-54874",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54874",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63073",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63073",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63074",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63074",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63075",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63075",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-7383",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-7383",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-75803",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-75803",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-88822",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88822",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-88823",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88823",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-9076",
+      "PkgName": "libcrypto3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9076",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-31789",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "CRITICAL",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31789",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-15467",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15467",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-69421",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69421",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-124709",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-14456",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-14456",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-28387",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28387",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-28388",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28388",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-28389",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28389",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-28390",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-28390",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-45447",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45447",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-11187",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-11187",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-69419",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69419",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-9230",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.4-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-9230",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-9231",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.4-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-9231",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-107496",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-18798",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18798",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-2673",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-2673",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-31790",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.6-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31790",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-34182",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34182",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-34183",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34183",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42764",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42764",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-45445",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45445",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63072",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63072",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63076",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63076",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-95691",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95691",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-95692",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95692",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-15468",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15468",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-15469",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15469",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-66199",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-66199",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-68160",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-68160",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-69418",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69418",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-69420",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69420",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-9232",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.4-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-9232",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-107493",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r2",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-14457",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-14457",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-22795",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22795",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-22796",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.5-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22796",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-34180",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34180",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-34181",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-34181",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42766",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42766",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42767",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42767",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42768",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42768",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42769",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42769",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-42770",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42770",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-45446",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45446",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-54874",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54874",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63073",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63073",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63074",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63074",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-63075",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-63075",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-7383",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-7383",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-75803",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.8-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-75803",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-88822",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88822",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-88823",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.9-r1",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88823",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-9076",
+      "PkgName": "libssl3",
+      "InstalledVersion": "3.5.1-r0",
+      "FixedVersion": "3.5.7-r0",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9076",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-107891",
+      "PkgName": "musl",
+      "InstalledVersion": "1.2.5-r10",
+      "FixedVersion": "1.2.5-r13",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107891",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-40200",
+      "PkgName": "musl",
+      "InstalledVersion": "1.2.5-r10",
+      "FixedVersion": "1.2.5-r12",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40200",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-6042",
+      "PkgName": "musl",
+      "InstalledVersion": "1.2.5-r10",
+      "FixedVersion": "1.2.5-r11",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6042",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-107891",
+      "PkgName": "musl-utils",
+      "InstalledVersion": "1.2.5-r10",
+      "FixedVersion": "1.2.5-r13",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107891",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-40200",
+      "PkgName": "musl-utils",
+      "InstalledVersion": "1.2.5-r10",
+      "FixedVersion": "1.2.5-r12",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40200",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-6042",
+      "PkgName": "musl-utils",
+      "InstalledVersion": "1.2.5-r10",
+      "FixedVersion": "1.2.5-r11",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6042",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2024-58251",
+      "PkgName": "ssl_client",
+      "InstalledVersion": "1.37.0-r18",
+      "FixedVersion": "1.37.0-r20",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-58251",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2025-46394",
+      "PkgName": "ssl_client",
+      "InstalledVersion": "1.37.0-r18",
+      "FixedVersion": "1.37.0-r20",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-46394",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-22184",
+      "PkgName": "zlib",
+      "InstalledVersion": "1.3.1-r2",
+      "FixedVersion": "1.3.2-r0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22184",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-85091",
+      "PkgName": "zlib",
+      "InstalledVersion": "1.3.1-r2",
+      "FixedVersion": "1.3.2-r1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85091",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-27171",
+      "PkgName": "zlib",
+      "InstalledVersion": "1.3.1-r2",
+      "FixedVersion": "1.3.2-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-27171",
+      "Status": "fixed"
+    },
+    {
+      "target": "ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a (alpine 3.22.1)",
+      "VulnerabilityID": "CVE-2026-4738",
+      "PkgName": "zlib",
+      "InstalledVersion": "1.3.1-r2",
+      "FixedVersion": "1.4-r0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4738",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "GHSA-fj2x-735w-74vq",
+      "PkgName": "github.com/consensys/gnark-crypto",
+      "InstalledVersion": "v0.18.0",
+      "FixedVersion": "0.18.1, 0.19.2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://github.com/advisories/GHSA-fj2x-735w-74vq",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-22862",
+      "PkgName": "github.com/ethereum/go-ethereum",
+      "InstalledVersion": "v1.16.4+dirty",
+      "FixedVersion": "1.16.8",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22862",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-22868",
+      "PkgName": "github.com/ethereum/go-ethereum",
+      "InstalledVersion": "v1.16.4+dirty",
+      "FixedVersion": "1.16.8",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22868",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-26314",
+      "PkgName": "github.com/ethereum/go-ethereum",
+      "InstalledVersion": "v1.16.4+dirty",
+      "FixedVersion": "1.16.9",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-26314",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-26313",
+      "PkgName": "github.com/ethereum/go-ethereum",
+      "InstalledVersion": "v1.16.4+dirty",
+      "FixedVersion": "1.17.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-26313",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-26315",
+      "PkgName": "github.com/ethereum/go-ethereum",
+      "InstalledVersion": "v1.16.4+dirty",
+      "FixedVersion": "1.16.9",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-26315",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "GHSA-w67g-5rqw-f597",
+      "PkgName": "github.com/gorilla/websocket",
+      "InstalledVersion": "v1.4.2",
+      "FixedVersion": "1.5.3",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://github.com/advisories/GHSA-w67g-5rqw-f597",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-26014",
+      "PkgName": "github.com/pion/dtls/v2",
+      "InstalledVersion": "v2.2.7",
+      "FixedVersion": null,
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-26014",
+      "Status": "affected"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-54909",
+      "PkgName": "github.com/pion/stun/v2",
+      "InstalledVersion": "v2.0.0",
+      "FixedVersion": null,
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54909",
+      "Status": "affected"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-47913",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.43.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47913",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39828",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39828",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39829",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39829",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39830",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39830",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39831",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39831",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39832",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39832",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39835",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39835",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-42508",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42508",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-46597",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-46597",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56854",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.55.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56854",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-47914",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.45.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47914",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-58181",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.45.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58181",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39827",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39827",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39833",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39833",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39834",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39834",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-46598",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.52.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-46598",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56855",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.56.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56855",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78662",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.56.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78662",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "GO-2026-5932",
+      "PkgName": "golang.org/x/crypto",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.58.1-0.20261009181718-2f1f834330b2",
+      "Severity": "UNKNOWN",
+      "PrimaryURL": null,
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-25681",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.55.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-25681",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-27136",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.55.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-27136",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-33814",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.53.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-33814",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39821",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.57.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39821",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-46600",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.56.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-46600",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78661",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.62.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78661",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78669",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.60.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78669",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-47911",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.45.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47911",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-58190",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.45.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58190",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-25680",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.55.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-25680",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-42502",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.55.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42502",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-42506",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.55.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42506",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78659",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.60.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78659",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78660",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.60.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78660",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78663",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.60.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78663",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-97032",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.60.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97032",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-97045",
+      "PkgName": "golang.org/x/net",
+      "InstalledVersion": "v0.38.0",
+      "FixedVersion": "0.62.0",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97045",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39824",
+      "PkgName": "golang.org/x/sys",
+      "InstalledVersion": "v0.36.0",
+      "FixedVersion": "0.44.0",
+      "Severity": "UNKNOWN",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39824",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56851",
+      "PkgName": "golang.org/x/text",
+      "InstalledVersion": "v0.23.0",
+      "FixedVersion": "0.41.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56851",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56852",
+      "PkgName": "golang.org/x/text",
+      "InstalledVersion": "v0.23.0",
+      "FixedVersion": "0.39.0",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56852",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-68121",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.13, 1.25.7, 1.26.0-rc.3",
+      "Severity": "CRITICAL",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-68121",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-61726",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.12, 1.25.6",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-61726",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-61729",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.11, 1.25.5",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-61729",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-111943",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.10, 1.27.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-111943",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-25679",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.8, 1.26.1",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-25679",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-27145",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.11, 1.26.4",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-27145",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-32280",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.9, 1.26.2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-32280",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-32281",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.9, 1.26.2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-32281",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-32283",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.9, 1.26.2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-32283",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-33811",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.10, 1.26.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-33811",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-33814",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.10, 1.26.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-33814",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-33818",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-33818",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39820",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.10, 1.26.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39820",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39821",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39821",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39822",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.12, 1.26.5, 1.27.0-rc.2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39822",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39836",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.10, 1.26.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39836",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-42499",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.10, 1.26.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42499",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-42504",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.11, 1.26.4",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42504",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56853",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56853",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56858",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56858",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56859",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56859",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56860",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56860",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56862",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56862",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78667",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78667",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78669",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78669",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-97031",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "HIGH",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97031",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-47912",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47912",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-58183",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58183",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-58185",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58185",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-58187",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.9, 1.25.3",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58187",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-58188",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58188",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-58189",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58189",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-61723",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-61723",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-61724",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-61724",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-61725",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-61725",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-61727",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.11, 1.25.5",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-61727",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-61728",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.12, 1.25.6",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-61728",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-61730",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.12, 1.25.6",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-61730",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-27142",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.8, 1.26.1",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-27142",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-32282",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.9, 1.26.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-32282",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-32288",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.9, 1.26.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-32288",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-32289",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.9, 1.26.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-32289",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39823",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.10, 1.26.3",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39823",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39825",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.10, 1.26.3",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39825",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-39826",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.10, 1.26.3",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-39826",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-42505",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.12, 1.26.5, 1.27.0-rc.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42505",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-42507",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.11, 1.26.4",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42507",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56866",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56866",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78659",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78659",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78660",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78660",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-78663",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78663",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-94439",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94439",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-94440",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94440",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-94448",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-94448",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-97030",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97030",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-97032",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97032",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-97054",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.11, 1.27.4",
+      "Severity": "MEDIUM",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97054",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2025-58186",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.24.8, 1.25.2",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58186",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-27139",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.25.8, 1.26.1",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-27139",
+      "Status": "fixed"
+    },
+    {
+      "target": "usr/local/bin/geth",
+      "VulnerabilityID": "CVE-2026-56857",
+      "PkgName": "stdlib",
+      "InstalledVersion": "v1.24.7",
+      "FixedVersion": "1.26.9, 1.27.2",
+      "Severity": "LOW",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56857",
+      "Status": "fixed"
+    }
+  ],
+  "secrets": []
+}

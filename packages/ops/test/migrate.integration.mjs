@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path'
 import process from 'node:process'
 import { promisify } from 'node:util'
 import test from 'node:test'
+import { fixturePassword, testDatabaseUrl } from '../../db/test/connection.mjs'
 
 const exec = promisify(execFile)
 test('root migration command checks the owner and reconciles per-schema commits after a failed run', async (t) => {
@@ -13,18 +14,11 @@ test('root migration command checks the owner and reconciles per-schema commits 
   t.after(() => rm(directory, { recursive: true, force: true }))
   const file = join(directory, 'private-url')
   const root = resolve(import.meta.dirname, '../../..')
-  const credential = 'REDACT_MIGRATION_TEST'
+  const credential = fixturePassword() ?? 'REDACT_MIGRATION_TEST'
   const writeUser = (user) =>
     writeFile(
       file,
-      'postgresql://' +
-        user +
-        ':' +
-        credential +
-        '@localhost:' +
-        process.env.PGPORT +
-        '/postgres?host=' +
-        encodeURIComponent(process.env.PGHOST),
+      testDatabaseUrl(user),
       { mode: 0o600 },
     )
   async function run(environment = { BB_MIGRATION_DB_URL_FILE: file }) {
@@ -104,7 +98,7 @@ test('root migration command checks the owner and reconciles per-schema commits 
   assert.deepEqual((await run()).stores, second.stores)
   const secureEnv = {
     BB_MIGRATION_DB_URL_FILE: file,
-    BB_MIGRATION_TLS_CA_FILE: join(process.env.PGHOST, 'ca.pem'),
+    BB_MIGRATION_TLS_CA_FILE: join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'ca.pem'),
   }
   // psql reads the test-only password on stdin, never in the process arguments.
   const { spawn } = await import('node:child_process')

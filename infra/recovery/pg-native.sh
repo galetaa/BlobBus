@@ -32,11 +32,17 @@ fingerprint(){
 capture(){
   : "${PGHOST:?source host required}" "${PGDATABASE:?source database required}" "${PGUSER:?source login required}"
   [[ $PGDATABASE =~ ^[a-zA-Z0-9_-]+$ && $PGUSER =~ ^[a-zA-Z0-9_.-]+$ ]]
-  [[ ${PGPORT:-5432} =~ ^[0-9]{1,5}$ ]]
+  [[ ${PGPORT:-5432} =~ ^[0-9]{1,5}$ && ${PGPORT:-5432} -ge 1 && ${PGPORT:-5432} -le 65535 ]]
   source_env=("${base[@]}" PGHOST="$PGHOST" PGPORT="${PGPORT:-5432}" PGUSER="$PGUSER" PGDATABASE="$PGDATABASE" PGCONNECT_TIMEOUT=5)
   if [[ $store == cloud ]]; then
     [[ $PGHOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && ${PGSSLROOTCERT:-} = /* && -f $PGSSLROOTCERT && -n ${PGPASSFILE:-} ]]
     source_env+=(PGSSLROOTCERT="$PGSSLROOTCERT" PGSSLMODE=verify-full PGGSSENCMODE=disable)
+  elif [[ $PGHOST == 127.0.0.1 ]]; then
+    # A native loopback connection is useful on hosts without Unix sockets.
+    # Require a private credential and prove SCRAM at the libpq boundary;
+    # an accidentally configured host-trust rule must never qualify.
+    [[ -n ${PGPASSFILE:-} ]]
+    source_env+=(PGREQUIREAUTH=scram-sha-256 PGSSLMODE=disable PGGSSENCMODE=disable)
   else
     [[ $PGHOST = /* ]]
   fi
@@ -72,20 +78,48 @@ if [[ $action == capture ]]; then
   exit 0
 fi
 [[ $action == restore ]]
+transport=${BB_PG_RESTORE_TRANSPORT:-unix}
+[[ $transport == unix || $transport == tcp ]]
 target_env=("${base[@]}" PGHOST="$stage/data" PGPORT=5432 PGUSER=bb_restore_admin PGDATABASE=postgres)
 stop_cluster(){
   if [[ -f "$stage/data/postmaster.pid" ]]; then
     "${target_env[@]}" "$bin/pg_ctl" -D "$stage/data" -m fast -w stop >/dev/null
   fi
 }
-trap stop_cluster EXIT
-"${target_env[@]}" "$bin/initdb" -D "$stage/data" -U bb_restore_admin --no-locale --encoding=UTF8 --auth-local=trust --auth-host=scram-sha-256 >/dev/null
-cat >> "$stage/data/postgresql.conf" <<'CONF'
+cleanup(){
+  stop_cluster
+  rm -f -- "$stage/restore.password" "$stage/restore.pgpass"
+}
+trap cleanup EXIT
+init_flags=(--auth-local=trust --auth-host=scram-sha-256)
+if [[ $transport == tcp ]]; then
+  openssl rand -hex 32 > "$stage/restore.password"
+  target_port=$(node --input-type=module -e "import net from 'node:net'; const server=net.createServer(); server.listen(0,'127.0.0.1',()=>{console.log(server.address().port);server.close()})")
+  printf '127.0.0.1:%s:*:bb_restore_admin:%s\n' "$target_port" "$(cat "$stage/restore.password")" > "$stage/restore.pgpass"
+  target_env+=(PGHOST=127.0.0.1 PGPORT="$target_port" PGPASSFILE="$stage/restore.pgpass" PGREQUIREAUTH=scram-sha-256 PGSSLMODE=disable PGGSSENCMODE=disable)
+  init_flags+=(--pwfile="$stage/restore.password")
+fi
+"${target_env[@]}" "$bin/initdb" -D "$stage/data" -U bb_restore_admin --no-locale --encoding=UTF8 "${init_flags[@]}" >/dev/null
+if [[ $transport == tcp ]]; then
+  cat >> "$stage/data/postgresql.conf" <<CONF
+listen_addresses='127.0.0.1'
+unix_socket_directories=''
+port=$target_port
+CONF
+  cat > "$stage/data/pg_hba.conf" <<'HBA'
+local all all reject
+host all bb_restore_admin,bb_restore_probe 127.0.0.1/32 scram-sha-256
+host all all 0.0.0.0/0 reject
+host all all ::0/0 reject
+HBA
+else
+  cat >> "$stage/data/postgresql.conf" <<'CONF'
 listen_addresses=''
 unix_socket_directories='.'
 unix_socket_permissions=0700
 port=5432
 CONF
+fi
 "${target_env[@]}" "$bin/pg_ctl" -D "$stage/data" -l "$stage/postgres.log" -w start >/dev/null
 # Bootstrap cluster roles in the maintenance database. The restored database
 # itself starts empty and all restored objects are created as bb_migrator.
@@ -95,14 +129,23 @@ target_env+=(PGDATABASE=bb_drill)
 "${target_env[@]}" "$bin/pg_restore" -w --exit-on-error --single-transaction --no-owner --role="$owner" -d bb_drill "$dump_dir/store.dump"
 if [[ $store == cloud ]]; then
   "${target_env[@]}" node "$script_dir/../../packages/ops/src/verify-restored-cloud.mjs"
-  migration_required=false
+  migration_info='{"publisher":false,"reader":false,"control":false}'
 else
-  migration_required=$("${target_env[@]}" node "$script_dir/../../packages/ops/src/verify-restored-pg.mjs")
-  [[ $migration_required == true || $migration_required == false ]]
+  migration_info=$("${target_env[@]}" node "$script_dir/../../packages/ops/src/verify-restored-pg.mjs")
+  migration_pattern='^\{"publisher":(true|false),"reader":(true|false),"control":(true|false)\}$'
+  [[ $migration_info =~ $migration_pattern ]]
   "${target_env[@]}" "${sql[@]}" -f "$script_dir/pg-identity.sql" >/dev/null
 fi
 actual=$(fingerprint '' "${target_env[@]}")
+if [[ $store == postgres ]]; then
+  "${target_env[@]}" BB_RESTORE_EVIDENCE_FILE="$stage/reader-evidence.jsonl" BB_RESTORE_LOGICAL_SHA256="$actual" \
+    node "$script_dir/../../packages/ops/src/restore-reader-evidence.mjs"
+fi
+# The isolated administrator is temporary too. Remove its verifier before
+# publishing the offline cluster; provisioning a destination is a separate step.
+"${target_env[@]}" "${sql[@]}" -c 'ALTER ROLE bb_restore_admin PASSWORD NULL' >/dev/null
 stop_cluster
+rm -f -- "$stage/restore.password" "$stage/restore.pgpass"
 trap - EXIT
 # The verified offline cluster has no login route until the operator provisions
 # the destination. Recovery never copies cluster login passwords from source.
@@ -112,4 +155,6 @@ host all all 0.0.0.0/0 reject
 host all all ::0/0 reject
 HBA
 rm -- "$stage/postgres.log"
-printf '{"logicalSha256":"%s","publisherMigrationRequired":%s}\n' "$actual" "$migration_required"
+migration_required=false
+if [[ $migration_info == *'"publisher":true'* ]]; then migration_required=true; fi
+printf '{"logicalSha256":"%s","publisherMigrationRequired":%s,"migrationRequirements":%s}\n' "$actual" "$migration_required" "$migration_info"

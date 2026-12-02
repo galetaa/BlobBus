@@ -1,0 +1,106 @@
+{
+  "profile": "LOCAL_TLS_POSTGRESQL_CHROMIUM",
+  "workspace": "c98d7f4a-8c57-4e02-ab89-426b3a692720",
+  "browser": "143.0.7499.0",
+  "runtimeRole": "test_ws_runtime",
+  "provisionRole": "test_ws_member",
+  "origin": "HTTP loopback",
+  "sessions": "Two isolated Chromium contexts on one computer",
+  "readerMetadata": "Synthetic fixed response for event-note lookup",
+  "savedEventView": {
+    "applied": true,
+    "applicationContextChecked": true,
+    "applicationIdExcludedFromReaderQuery": true,
+    "serviceClass": "2",
+    "sequenceFrom": "10"
+  },
+  "captures": [
+    {
+      "id": "SC-027",
+      "file": "SC-027.png",
+      "capturedAt": "2026-11-30T00:25:09.696Z",
+      "session": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "sha256": "7cb9c0013bbd0f80a5287616c3705f43713a2900f580d6b79849e98e414f3e76",
+      "resource": "profile",
+      "revision": "2"
+    },
+    {
+      "id": "SC-030",
+      "file": "SC-030.png",
+      "capturedAt": "2026-11-30T00:25:10.040Z",
+      "session": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "f16630de9d8651914eec14be1a2a3155454bb96ec835aead2a708a983ea20c07",
+      "resource": "profile",
+      "attemptedRevision": "2",
+      "currentRevision": "3",
+      "httpStatus": 409
+    },
+    {
+      "id": "SC-031",
+      "file": "SC-031.png",
+      "capturedAt": "2026-11-30T00:25:14.714Z",
+      "session": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "sha256": "4ea62a26c19c04330a84cdb12d7949b26c74b35c96f41d4961eb4b854901d3e6",
+      "resource": "profile",
+      "confirmedRevision": "4",
+      "httpStatus": 503,
+      "localSessionStatus": 200
+    },
+    {
+      "id": "SC-028",
+      "file": "SC-028.png",
+      "capturedAt": "2026-11-30T00:25:15.144Z",
+      "session": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "sha256": "dbf04ce7d8bc3e0a55d37d5c5d16a1c6271fd7c66a0d62c8203a65547a646deb",
+      "resource": "sharedView",
+      "resourceId": "671d6465-b669-4303-95f5-7cf106684a36",
+      "revision": "1",
+      "operationId": "0e4b65fe-5a45-4952-a4db-fd755ceb99e9",
+      "httpStatus": 201
+    },
+    {
+      "id": "SC-029",
+      "file": "SC-029.png",
+      "capturedAt": "2026-11-30T00:25:15.274Z",
+      "session": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "d18ad3b8e9ee79f4f76270c12abaf1cd100551d16be4a875aee4c8bb9103c902",
+      "resource": "sharedView",
+      "resourceId": "671d6465-b669-4303-95f5-7cf106684a36",
+      "revision": "1"
+    },
+    {
+      "id": "SC-043",
+      "file": "SC-043.png",
+      "capturedAt": "2026-11-30T00:25:15.670Z",
+      "session": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "7fb9be452a1989fdc3bf373886075dff4e42778d53d96c641503f971e0ef51b4",
+      "resource": "eventNote",
+      "eventId": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "revision": "1"
+    }
+  ]
+}

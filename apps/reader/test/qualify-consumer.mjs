@@ -16,6 +16,7 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { setTimeout as sleep } from 'node:timers/promises'
 import pg from 'pg'
+import { testDatabaseUrl } from '../../../packages/db/test/connection.mjs'
 import { sha256Hex } from '@blobbus/config'
 import { migrateStore } from '@blobbus/db/migrations'
 import { observeCalldataReplay } from './a3-replay.mjs'
@@ -37,21 +38,14 @@ const run = promisify(execFile)
 const relative = (name) => fileURLToPath(new URL(name, import.meta.url))
 const read = (path) => readFileSync(path, 'utf8')
 test('A2 independent Electra scan, signed payloads over HTTP, committed consumer effects and lost ACK response', async (t) => {
-  const tmp = process.env.PGHOST,
+  const tmp = process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST,
     net = process.env.BB_DEVNET_DIR
   const file = (name, value) => {
     const f = join(tmp, name)
     writeFileSync(f, value, { mode: 0o600 })
     return f
   }
-  const dbFile = (name) =>
-    file(
-      name,
-      'postgresql://' +
-        name +
-        '@localhost/postgres?host=' +
-        encodeURIComponent(tmp),
-    )
+  const dbFile = (name) => file(name, testDatabaseUrl(name))
   const owner = new pg.Pool({ user: 'bb_test_migrator' }),
     reader = new pg.Pool({ user: 'bb_test_reader' }),
     auth = new pg.Pool({ user: 'bb_test_intake_auth' })

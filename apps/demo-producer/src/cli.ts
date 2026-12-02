@@ -1,3 +1,4 @@
+import { telemetryFromEnvironment, workerMetrics } from '@blobbus/observability/telemetry'
 import { workerLifecycle } from '@blobbus/config/worker-lifecycle'
 import { ProducerCheckpoints } from './checkpoints.js'
 import { serveDrafts } from './draft-service.js'
@@ -155,16 +156,20 @@ async function main() {
         return
       }
       const lifecycle = workerLifecycle()
+      const telemetry = telemetryFromEnvironment('demo-producer')
+      let closeMetrics: (() => Promise<void>) | undefined
       try {
+        closeMetrics = await workerMetrics(telemetry)
         if (process.env.BB_SUPERVISED === '1') await client.preflight()
         lifecycle.ready()
         while (!lifecycle.stopping) {
-          const result = await dispatchNext(store, client)
+          const result = await telemetry.span('producer.dispatch', { app_id: manifest.appId }, () => dispatchNext(store, client))
           if (result) console.log(JSON.stringify(result))
           else if (action === 'dispatch-worker') await delay(1000)
           else break
         }
       } finally {
+        await closeMetrics?.()
         lifecycle.close()
       }
     } else throw new Error('INVALID_ARGUMENTS')

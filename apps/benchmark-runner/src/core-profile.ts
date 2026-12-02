@@ -5,10 +5,11 @@ import { fileURLToPath } from 'node:url'
 import { calibration } from './calibration.js'
 import { coreModel } from './core-model.js'
 import { digest, study } from './plan.js'
+import { selectedConfigurations, type SelectionSource } from './core-selection.js'
 
 export const json = (v: unknown) =>
   JSON.stringify(v, (_, x) => (typeof x === 'bigint' ? String(x) : x))
-function fingerprint() {
+export function runtimeFingerprint() {
   const root = fileURLToPath(new URL('../../../', import.meta.url))
   const sha = createHash('sha256')
   for (const dir of [
@@ -32,21 +33,23 @@ function fingerprint() {
     node: process.version,
   }
 }
-export async function coreProfile(args: string[], budgetLimitWei?: string) {
+export async function coreProfile(args: string[], budgetLimitWei?: string, selectionSource?: SelectionSource) {
   const [scenario, seedText, content, fee, preset] = args
   const plan = study(),
     model = coreModel()
   const row = plan.core.find((r) => r.id === scenario),
     seed = Number(seedText)
   const grid = preset === 'training-grid'
+  const selected = preset === 'selected'
   const presets =
-    grid || preset === 'paired'
+    grid || selected || preset === 'paired'
       ? plan.presets
       : plan.presets.filter((p) => p === preset)
   if (
     args.length !== 5 ||
     !row ||
     (grid && !plan.seeds.training.includes(seed)) ||
+    selected !== !!selectionSource ||
     String(seed) !== seedText ||
     !Object.values(plan.seeds).flat().includes(seed) ||
     (content !== 'pseudorandom' && content !== 'zero80') ||
@@ -54,7 +57,7 @@ export async function coreProfile(args: string[], budgetLimitWei?: string) {
     !presets.length
   )
     throw Error(
-      'Usage: bench -- run core SCENARIO SEED pseudorandom|zero80 FEE_PROFILE paired|training-grid|PRESET',
+      'Usage: bench -- run core SCENARIO SEED pseudorandom|zero80 FEE_PROFILE paired|training-grid|selected|PRESET',
     )
   const designBudgetWei = plan.resources.totalBudgetWei
   if (budgetLimitWei !== undefined) {
@@ -68,7 +71,7 @@ export async function coreProfile(args: string[], budgetLimitWei?: string) {
   const trace = plan.trace(fee)
   const gas = await calibration(),
     fixed = BigInt(gas.blobExecutionGas)
-  const configurations = presets.flatMap((preset) =>
+  let configurations = presets.flatMap((preset) =>
     (grid
       ? plan.configurations(preset)
       : [{ timeoutMs: null, fillBasisPoints: null }]
@@ -81,8 +84,7 @@ export async function coreProfile(args: string[], budgetLimitWei?: string) {
         : preset,
     })),
   )
-  const manifest = {
-    ...(grid ? { mode: 'training-grid', configurations } : {}),
+  const identity = {
     ...(plan.resources.totalBudgetWei !== designBudgetWei && {
       resourceProfile: 'CUSTOM_BUDGET',
       designBudgetWei,
@@ -90,7 +92,7 @@ export async function coreProfile(args: string[], budgetLimitWei?: string) {
     controlVersion: 1,
     version: model.version,
     source: model.series,
-    ...fingerprint(),
+    ...runtimeFingerprint(),
     modelSha256: model.sha256,
     designSha256: plan.freezeSha256,
     traceSha256: plan.traceHashes[fee],
@@ -104,6 +106,17 @@ export async function coreProfile(args: string[], budgetLimitWei?: string) {
     resources: plan.resources,
     horizonMs: plan.censorAtMs,
   }
+  const selection = selectionSource
+    ? selectedConfigurations(selectionSource, identity, plan) : undefined
+  if (selection) configurations = selection.configurations
+  const manifest = {
+    ...(grid ? { mode: 'training-grid' as const, configurations } : {}),
+    ...(selection ? {
+      mode: 'held-out-selected' as const, configurations,
+      arms: selection.arms, ...selection.binding,
+    } : {}),
+    ...identity,
+  }
   return {
     row,
     plan,
@@ -113,6 +126,7 @@ export async function coreProfile(args: string[], budgetLimitWei?: string) {
     manifest,
     model,
     grid,
+    selection,
     seed,
     content,
   } as const

@@ -1,0 +1,460 @@
+{
+  "format": "blobbus-coursework-deliverables-v1",
+  "date": "2026-11-30",
+  "branch": "coursework/operations-desk",
+  "runtimeCommit": "8144a815a976e7931c9d5f62ddc146417e01d7dd",
+  "testLocatorCommit": "46e08732b6c029f00ec89165ddb650f77f2acb7f",
+  "nextBuildId": "dFh3BbK3OSr8y_vZtCWkF",
+  "artifacts": [
+    {
+      "path": "coursework/report/2026-11-30/BlobBus_Coursework_Report.docx",
+      "sha256": "2bd4d4b418cf6cc24e9685aa126e83ff9526d1b80e7e7f793c882a0a9f33c135",
+      "bytes": 2787143
+    },
+    {
+      "path": "coursework/defense/2026-11-30/BlobBus_Coursework_Presentation.pptx",
+      "sha256": "3327f954b18a508faf17cc68a8889fbb6f2417de82e5d4ab9fce8cfeec9df39d",
+      "bytes": 2237494
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "coursework/report/2026-11-30/artifact-manifest.json",
+      "sha256": "8bd07d7428c8b938e3ea849660b4ba9f22388c22d6db3aec586948167f1a0d5f",
+      "bytes": 602
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/README.md",
+      "sha256": "c9eaa1581cfbedfa3a633606060fe6c51d628da446ca2b2b1ee8a073f2c678f4",
+      "bytes": 11114
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/SOURCE_FILES_SHA256.json",
+      "sha256": "1acc9b21cedef57d535ebfb3a0c9685c7ae5296ba80c7c4b18744b1b163d9da6",
+      "bytes": 3932
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/benchmark_chart_evidence.json",
+      "sha256": "9be8f0f5505dac322c18a121e879f8eeaf6f9b9b32cec8e71e5468c1eb14c626",
+      "bytes": 2610
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/build_report.py",
+      "sha256": "cedc94c0eec3b93ebe5cf28eacdf3a174ca3f1c2afb4736c9e089c89ca0fd3ea",
+      "bytes": 26493
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/chart_metadata.json",
+      "sha256": "931db0b85209067136d10f25782e5b050486096d36b34898d7b3efb5d85f67cd",
+      "bytes": 717
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/code-excerpts-check.json",
+      "sha256": "bacb145851f8217c6649618a9f656c08b222f1af14a99e77b971cafe74deb453",
+      "bytes": 1391
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/diagram_metadata.json",
+      "sha256": "7a21f2ae1f3f4353fccec5738221b6957bc310aeef4d1d9a57b1d65a8677a1fa",
+      "bytes": 2522
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/document_checks.py",
+      "sha256": "6b880d4a074d445a828dde6f4d2994d917766c6832782be86bbd164eee087e28",
+      "bytes": 5154
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figure_index.json",
+      "sha256": "63922bdfa94be308a6706a9d792583b1ab36784e06f4d449a1077b4bcaef8ec1",
+      "bytes": 37734
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/architecture.mmd",
+      "sha256": "9c0f461cf29dfc5393d8ae48d09da350b6f0fd11ecb986c0579c9fcbcc9d9339",
+      "bytes": 440
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/architecture.png",
+      "sha256": "62f9a060701b83019b23ebe011a5f2670045332726088ad85e5817d6a5317853",
+      "bytes": 92844
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/architecture.svg",
+      "sha256": "29f21c7aae2ccee41351971b9c1f78400409d8594dcb7934e673618fc009e8a7",
+      "bytes": 25362
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/benchmark_chart.png",
+      "sha256": "3efd91fc464575ebc6e95fc7673a1a71d5d5f32c4de26005b887ab60f4383a00",
+      "bytes": 66210
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/benchmark_chart.svg",
+      "sha256": "d8aab9246883178af517ad0488f1d2b3d9d48a74517aaf04af74a7464b019674",
+      "bytes": 49701
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/cloud_classes.mmd",
+      "sha256": "3a38ef262265015613f2e85371c257beede07500dbdca5b7337c56aeafe35f54",
+      "bytes": 985
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/cloud_classes.png",
+      "sha256": "70368099a7f428300aa59d8ed5b3c2b94056f7e4fec68a88c727064f538b7915",
+      "bytes": 157458
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/cloud_classes.svg",
+      "sha256": "8a6573b1c5ff43a72d629957fc487ab68b19f9eec1a91ac4ced84489b947db5e",
+      "bytes": 41534
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/local_classes.mmd",
+      "sha256": "045a9dc2bfd5e1862fb145634b0b3e9ed0e06187ff58bc6d6acbb570de2f74a9",
+      "bytes": 686
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/local_classes.png",
+      "sha256": "b1bf4c5405fc5329107357ea4d1f095711ad3c17f92f22079cbf5992ff1e49d5",
+      "bytes": 106736
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/local_classes.svg",
+      "sha256": "6e2d82b7dcc72c6cc95a9a08a88826f49e9d3494bde2eba489ebf7cfea97329a",
+      "bytes": 32440
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/local_sequence.mmd",
+      "sha256": "fe93a00f2e37ae1dacf525796e91314fbc54916608cc745f8eeb5a63c4812ca5",
+      "bytes": 651
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/local_sequence.png",
+      "sha256": "e1a3f6c56e5983f4d843d523b9274b5cea0d2a0721659b7a454599868b841b04",
+      "bytes": 113895
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/figures/local_sequence.svg",
+      "sha256": "509341162aa10c6a5c08573fbaff9ff25e84719fd12170d6efc7b285390c1536",
+      "bytes": 32476
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/finalize_metadata.py",
+      "sha256": "ac99cbe386670ea7a3c2ebf6355303d0e6783d9ab127856b15403722f9709ca0",
+      "bytes": 5066
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/format-spec.json",
+      "sha256": "08fc4955cb6f878274861024b1d3735a002befbcc8f2bff606392b8454dfb76e",
+      "bytes": 46010
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/format-validation.json",
+      "sha256": "9414cc6a685b73fbdfa164102dd9256cda63a07c58c1a3a16fc69aaa7e0a416a",
+      "bytes": 14124
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/heading_pages.json",
+      "sha256": "14f188586182606c7271cdbeed94847616d71b86cb3478d1c31962941141d24a",
+      "bytes": 4011
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/headings.json",
+      "sha256": "9b2415eef4f90c285c7d53c0ba5917d3f9d138f222ff4205c016c913ffbb7df2",
+      "bytes": 11410
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/page-review.json",
+      "sha256": "50d095c80fa876607be68c8137fb830c14fbf0792adcd65ce694b80cc52600c6",
+      "bytes": 56670
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/plot_benchmark.py",
+      "sha256": "761cdc6d63b43a4c6e228298330c21bc4ba14dc80c481060680001241384b0d9",
+      "bytes": 1837
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/portable-build-check.json",
+      "sha256": "49e4cbb439d1788ca94c865e2b9b5700cb3772e35cf67c4dd22409b57b4cc276",
+      "bytes": 468
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/prepare_screenshots.py",
+      "sha256": "bf05d732d1fb3c7ac90c70fd6f51891f0a37ab6a2ec377ddba5c94dec0d386f5",
+      "bytes": 6216
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/reference.docx",
+      "sha256": "188f31885437fa77cce021edc60b5ae6b93336893998d5f8becb06c0abd83abf",
+      "bytes": 27399
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/reference_map.json",
+      "sha256": "844de401204762dd79d7d27d9ef0419e179b3a0ae8fc57c70b12204a654c5a26",
+      "bytes": 4294
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/references.json",
+      "sha256": "5435357328275dadd2636c727a2d86cafb31bbc70b1be8834fffced04d33b6e8",
+      "bytes": 3679
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/release_metadata.json",
+      "sha256": "c3f9a86a43e5e26cfabde70bb0e0ee6c2a21d32b28ffcd57b2c162dc8ba7cf3a",
+      "bytes": 5133
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/render_diagrams.mjs",
+      "sha256": "f86dd871f03f65073831a4e8602cb0b4a3676e7489e90e7886588efafa386479",
+      "bytes": 3269
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/report.md",
+      "sha256": "b6c388875984d95d1ab5bd13f83d448060ed95f88aa876da1db752d9fb4e5c4f",
+      "bytes": 178234
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/requirements-report.txt",
+      "sha256": "829b48bdfaf644fd10a1496ef89d59fed8e34d55980f2a9d3ef31de7d856eda7",
+      "bytes": 94
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/screenshots.json",
+      "sha256": "bf8741cde7b8409f9d4558f3dbadd80bc9adcbe45504b0395fcb873ee828515f",
+      "bytes": 24597
+    },
+    {
+      "path": "coursework/report/2026-11-30/source/update_toc.py",
+      "sha256": "2e715739d788503f8430066004a40719512e7e2e9b49906858f359c8a3254573",
+      "bytes": 1075
+    },
+    {
+      "path": "coursework/defense/2026-11-30/qa/BlobBus_coursework_presentation_v2.pptx.validation.json",
+      "sha256": "43ca9db80e4204018cbd17fab087b1be8c7b57a2352b17ec3816cea2a5fb79c0",
+      "bytes": 7382
+    },
+    {
+      "path": "coursework/defense/2026-11-30/qa/final-v2-review.json",
+      "sha256": "4a88491ce883690faa733926be7079bc42bcda0165d238a54499b589b28c24f1",
+      "bytes": 772
+    },
+    {
+      "path": "coursework/defense/2026-11-30/qa/final-visual-review.json",
+      "sha256": "31f76c08cb5f43b2f202670c4156edf40b7e01007dc7978f989e08ef153e70da",
+      "bytes": 506
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/README.md",
+      "sha256": "4c39c78d69d445bb2340635bbe06e1e348bfdd9f3d673d9c9c7cc0677d4a72df",
+      "bytes": 4392
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/SHA256SUMS",
+      "sha256": "c9e857fb9bb22daf2a8f5fe6d3879a783ce626aee16bc6d32c697b8c126e1017",
+      "bytes": 2495
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/assets/accepted.png",
+      "sha256": "e64d977240b6f348df5dbd0eac87c81ad9bf9dc95b31e1f8e3051cd693d79ae6",
+      "bytes": 125344
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/assets/confirmation.png",
+      "sha256": "2b83df02a1147172b303b5cbe3d56959f9f6a841e3e7a59dc48c3a8611f114bb",
+      "bytes": 98518
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/assets/draft.png",
+      "sha256": "8337d7fb67b8b06b998ef665971dc2341afe2717947ea9089029d19f56aadc95",
+      "bytes": 86833
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/assets/prepared.png",
+      "sha256": "2b83df02a1147172b303b5cbe3d56959f9f6a841e3e7a59dc48c3a8611f114bb",
+      "bytes": 98518
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/assets/stages.png",
+      "sha256": "101b7ef2c488dc06705cfc7318ac9e6b568bf6952bad180a3b1054e8540cc5ed",
+      "bytes": 34768
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/benchmark_chart_evidence.json",
+      "sha256": "c51b2a907f519674411b0f0718471778436981d8deea70bb9f138a5f29fa239c",
+      "bytes": 2481
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/build/build_blobbus.mjs",
+      "sha256": "51ac0b740dba1d75413c76d73ed41794ef5db35b4a9be2e9c2df448c06bffadd",
+      "bytes": 7901
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/build/content.mjs",
+      "sha256": "c7a10df42832bbcc116784c5743a387c9133fbaad5fedc51edc659635c400521",
+      "bytes": 19175
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/build/finalize_blobbus.mjs",
+      "sha256": "ffb17437b23afe056b143ec944945fb5882c3eeb3cd231e56a323a091629715c",
+      "bytes": 2398
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/build/screenshots.json",
+      "sha256": "24caf04aa6c42378fad3f963e243d54babc5464da710d0d1d84c517a5a2f3b76",
+      "bytes": 1867
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/build/verification.json",
+      "sha256": "5e1ec13f1b52f634e145f2dc51b59ce09b1f26a18d30e75f66d7c7c4c9519803",
+      "bytes": 2445
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/high-comparison.json",
+      "sha256": "e8533d54e2a706e1199e9c7390ccab5bcfe472d241ff526f7afa4376eb98e3ad",
+      "bytes": 198925
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/historical-local-finalized-delivery-2026-11-28.json",
+      "sha256": "afb106655ecb90e0f2108ed66fd30c89cba7e78b361d3965f5cbcbb7af270354",
+      "bytes": 2636
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/low-comparison.json",
+      "sha256": "3f8734ffe0f0b87b73386ef1d4fed1de3e1880152019e9e6fcf8576298bf0e40",
+      "bytes": 198261
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/medium-comparison.json",
+      "sha256": "939fe421d3aae502fbda8b8352c78c9f5af4ad89e22c3a419dd56ce07c0198f4",
+      "bytes": 198531
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/contracts.check.json",
+      "sha256": "078565ece886fe97b694d077b1777160ac79b40a26dbdfac2be111207e1848d8",
+      "bytes": 319
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/contracts.log",
+      "sha256": "e93c9c7155c93240306f97d95f61fd6081b39228f2e7411c818e342935da6760",
+      "bytes": 1027
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/jobs-browser.check.json",
+      "sha256": "a8acebce5274cbbfa68d1b01cf15212fdc80025e338b1811732b8fa120cf74cf",
+      "bytes": 439
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/python.check.json",
+      "sha256": "dcaba366ba3b6d52dec6fdf1371cceafd910b42c605804a4da52093967d3d0ae",
+      "bytes": 431
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/python.log",
+      "sha256": "5cf054ba6ae98713bd943b4fb3798276324e775b07811617b2df774a53be4ccf",
+      "bytes": 3493
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/research-browser.check.json",
+      "sha256": "ed05d935dfac93acd6fafd99d7c0d9ecce212051d29cfddca48abdd4d934de1b",
+      "bytes": 453
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/unit.check.json",
+      "sha256": "28be67936ec8bccf80f07be23fbdac24ed548d834061372912484ffed1cc21a8",
+      "bytes": 305
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/unit.log",
+      "sha256": "60d9326bddb51d4b1d9bbe82b6e0eeba8fe6ba46a39f2241bff7c25d79569cb0",
+      "bytes": 74967
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/evidence/verification/verification.json",
+      "sha256": "a8a81a87788c0526a47e5903be71a14f3be8924b18528b96da18c465e0b18bff",
+      "bytes": 10307
+    },
+    {
+      "path": "coursework/defense/2026-11-30/source/reference.pptx",
+      "sha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+      "bytes": 3504421
+    }
+  ],
+  "codeVerification": {
+    "path": "infra/evidence/coursework-service-2026-11-30/verification.json",
+    "sha256": "a8a81a87788c0526a47e5903be71a14f3be8924b18528b96da18c465e0b18bff",
+    "bytes": 10307
+  },
+  "report": {
+    "path": "coursework/report/2026-11-30/BlobBus_Coursework_Report.docx",
+    "renderedPages": 82,
+    "headings": 52,
+    "figures": 40,
+    "uiCaptures": 35,
+    "numberedTables": 15,
+    "references": 13,
+    "formalUmlDiagrams": 3,
+    "sourceCodeSections": 7,
+    "bodyFont": "Times New Roman",
+    "bodyPointSize": 12,
+    "lineSpacing": 1.5,
+    "firstLineIndentTwips": 709,
+    "pageSizeTwips": {
+      "w": 11909,
+      "h": 16834
+    },
+    "marginsTwips": {
+      "top": 1134,
+      "right": 851,
+      "bottom": 1134,
+      "left": 1701,
+      "header": 284,
+      "footer": 284,
+      "gutter": 0
+    },
+    "visualReview": "coursework/report/2026-11-30/source/page-review.json",
+    "formatValidation": "coursework/report/2026-11-30/source/format-validation.json",
+    "layoutBoundary": "82 pages in the reviewed export with actual Times New Roman and Courier New; editing or font substitution requires pagination and TOC refresh."
+  },
+  "presentation": {
+    "path": "coursework/defense/2026-11-30/BlobBus_Coursework_Presentation.pptx",
+    "slides": 11,
+    "slidesWithSpeakerNotes": 11,
+    "slideSizeEmu": [
+      12192000,
+      6858000
+    ],
+    "fonts": [
+      "Montserrat",
+      "Montserrat ExtraBold",
+      "Montserrat Light"
+    ],
+    "editableObjects": [
+      "text",
+      "two native tables",
+      "architecture elements",
+      "native chart with embedded workbook"
+    ],
+    "visualReview": "coursework/defense/2026-11-30/qa/final-v2-review.json",
+    "structuralValidation": "coursework/defense/2026-11-30/qa/BlobBus_coursework_presentation_v2.pptx.validation.json",
+    "nativePowerPointOpened": false
+  },
+  "templates": [
+    {
+      "uploadedFilename": "ТП_Отчет_по_КР_fix3.docx",
+      "sha256": "f23b8380c942f08fb015c8f732753ab25f83d59d12d80fd5dbf1a0e03f18330c"
+    },
+    {
+      "uploadedFilename": "prez.pptx",
+      "sha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a"
+    }
+  ],
+  "readiness": {
+    "documents": "PREPARED_AND_VISUALLY_REVIEWED",
+    "fullR1": "BLOCKED_WITH_OPEN_QUALIFICATION",
+    "courseworkGates": "coursework/evidence/gates.json",
+    "personalTitleFields": "Unconfirmed student, group, department and supervisor fields intentionally blank; working topic requires confirmation.",
+    "twoMachineTopology": "A=server+PostgreSQL, B=client: prior run USER_CONFIRMED, not a fresh observed two-host test.",
+    "rehearsal": "NOT_RUN",
+    "submissionAndDefense": "NOT_DONE"
+  }
+}

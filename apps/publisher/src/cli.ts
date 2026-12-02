@@ -1,3 +1,5 @@
+import { telemetryFromEnvironment } from '@blobbus/observability/telemetry'
+import { publisherCollector } from '@blobbus/observability/collectors'
 import { readDispatchFees } from '@blobbus/config/dispatch-fees'
 import { waitForHttpShutdown } from '@blobbus/config/http-lifecycle'
 import { runArchive } from '@blobbus/archive/worker'
@@ -227,6 +229,7 @@ async function main() {
             .toString('ascii')
             .trim()
         : undefined,
+      telemetryFromEnvironment('publisher', publisherCollector(db, ctx)),
     )
     const port = z.coerce
       .number()

@@ -1,0 +1,93 @@
+{
+  "metric": "Median across 20 seeds of each run conditional accepted-to-RPC p95; seconds; not pooled p95 and not on-chain finality",
+  "cells": [
+    {
+      "fee": "low",
+      "seedCount": 20,
+      "version": "bb1-core-sender-v1",
+      "source": "SIMULATED_EXOGENOUS",
+      "file": "evidence/low-comparison.json",
+      "sha256": "3f8734ffe0f0b87b73386ef1d4fed1de3e1880152019e9e6fcf8576298bf0e40",
+      "baseline": "B5 edf_drr_auto_v1",
+      "variant": "B7 blobbus_v1",
+      "medianP95Seconds": {
+        "B5": 58.7725,
+        "B7": 24.7695
+      },
+      "medianPairedP95DifferenceSeconds": -33.9105,
+      "paired95": [
+        -34.7325,
+        -32.4065
+      ],
+      "allMatchedOffered": true,
+      "allAcceptedDispatched": true,
+      "medianMissFraction": {
+        "B5": 0.0,
+        "B7": 0.0
+      },
+      "completeCostPairs": 0,
+      "completeness": [
+        "UNRESOLVED"
+      ]
+    },
+    {
+      "fee": "medium",
+      "seedCount": 20,
+      "version": "bb1-core-sender-v1",
+      "source": "SIMULATED_EXOGENOUS",
+      "file": "evidence/medium-comparison.json",
+      "sha256": "939fe421d3aae502fbda8b8352c78c9f5af4ad89e22c3a419dd56ce07c0198f4",
+      "baseline": "B5 edf_drr_auto_v1",
+      "variant": "B7 blobbus_v1",
+      "medianP95Seconds": {
+        "B5": 58.7725,
+        "B7": 27.575
+      },
+      "medianPairedP95DifferenceSeconds": -31.1555,
+      "paired95": [
+        -32.286,
+        -29.714
+      ],
+      "allMatchedOffered": true,
+      "allAcceptedDispatched": true,
+      "medianMissFraction": {
+        "B5": 0.0,
+        "B7": 0.0
+      },
+      "completeCostPairs": 0,
+      "completeness": [
+        "UNRESOLVED"
+      ]
+    },
+    {
+      "fee": "high",
+      "seedCount": 20,
+      "version": "bb1-core-sender-v1",
+      "source": "SIMULATED_EXOGENOUS",
+      "file": "evidence/high-comparison.json",
+      "sha256": "e8533d54e2a706e1199e9c7390ccab5bcfe472d241ff526f7afa4376eb98e3ad",
+      "baseline": "B5 edf_drr_auto_v1",
+      "variant": "B7 blobbus_v1",
+      "medianP95Seconds": {
+        "B5": 58.7725,
+        "B7": 15.067
+      },
+      "medianPairedP95DifferenceSeconds": -43.4465,
+      "paired95": [
+        -44.9485,
+        -42.657
+      ],
+      "allMatchedOffered": true,
+      "allAcceptedDispatched": true,
+      "medianMissFraction": {
+        "B5": 0.0,
+        "B7": 0.0
+      },
+      "completeCostPairs": 0,
+      "completeness": [
+        "UNRESOLVED"
+      ]
+    }
+  ],
+  "costClaimPermitted": false
+}

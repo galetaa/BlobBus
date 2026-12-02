@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: T-NFR-003 restarted consumer reconciles a committed remote ACK and applies the next sequence before ready
+ok 1 - T-NFR-003 restarted consumer reconciles a committed remote ACK and applies the next sequence before ready
+  ---
+  duration_ms: 1189.82948
+  type: 'test'
+  ...
+# {"readyMs":358.1449030000001,"continuedMs":359.56783500000006}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1704.765585

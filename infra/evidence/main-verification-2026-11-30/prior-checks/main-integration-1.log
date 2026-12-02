@@ -1,0 +1,240 @@
+
+> blobbus@ test:integration /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm -r --if-present run test:integration
+
+Scope: 16 of 17 workspace projects
+packages/db test:integration$ pnpm run build && bash test/postgres.sh
+packages/db test:integration: > @blobbus/db@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/db
+packages/db test:integration: > tsc -b
+packages/db test:integration: TAP version 13
+packages/db test:integration: # Subtest: Independent schema upgrades, advisory lock, real runtime login grants and forensic records
+packages/db test:integration: ok 1 - Independent schema upgrades, advisory lock, real runtime login grants and forensic records
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 240.899419
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: 1..1
+packages/db test:integration: # tests 1
+packages/db test:integration: # suites 0
+packages/db test:integration: # pass 1
+packages/db test:integration: # fail 0
+packages/db test:integration: # cancelled 0
+packages/db test:integration: # skipped 0
+packages/db test:integration: # todo 0
+packages/db test:integration: # duration_ms 297.180342
+packages/db test:integration: Done
+packages/observability test:integration$ pnpm build && bash ../db/test/postgres.sh ../observability/test/collectors.integration.mjs
+packages/observability test:integration: > @blobbus/observability@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/observability
+packages/observability test:integration: > tsc -b
+packages/observability test:integration: TAP version 13
+packages/observability test:integration: # Subtest: real runtime-role snapshots isolate contexts and count first accepted dispatch once
+packages/observability test:integration: ok 1 - real runtime-role snapshots isolate contexts and count first accepted dispatch once
+packages/observability test:integration:   ---
+packages/observability test:integration:   duration_ms: 180.986201
+packages/observability test:integration:   type: 'test'
+packages/observability test:integration:   ...
+packages/observability test:integration: 1..1
+packages/observability test:integration: # tests 1
+packages/observability test:integration: # suites 0
+packages/observability test:integration: # pass 1
+packages/observability test:integration: # fail 0
+packages/observability test:integration: # cancelled 0
+packages/observability test:integration: # skipped 0
+packages/observability test:integration: # todo 0
+packages/observability test:integration: # duration_ms 261.353406
+packages/observability test:integration: Done
+apps/demo-producer test:integration$ pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/demo-producer/test/integration/*.test.mjs
+apps/dashboard test:integration$ tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/auth.test.mjs
+apps/reader test:integration$ pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/*.test.mjs && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/retrieval-precondition.mjs
+apps/publisher test:integration$ pnpm --filter @blobbus/demo-producer build && pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/publisher/test/*.test.mjs
+apps/demo-producer test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/demo-producer
+apps/demo-producer test:integration: > tsc -b
+apps/reader test:integration: > @blobbus/reader@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/reader
+apps/reader test:integration: > tsc -b
+apps/publisher test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/demo-producer
+apps/publisher test:integration: > tsc -b
+apps/publisher test:integration: > @blobbus/publisher@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/publisher
+apps/publisher test:integration: > tsc -b
+apps/demo-producer test:integration: TAP version 13
+apps/reader test:integration: TAP version 13
+apps/publisher test:integration: TAP version 13
+apps/dashboard test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/demo-producer
+apps/dashboard test:integration: > tsc -b
+apps/demo-producer test:integration: # Subtest: Private HTTP CRUD checks live session, scope and job grants; CAS, snapshots, receipts and actor revocation persist
+apps/demo-producer test:integration: ok 1 - Private HTTP CRUD checks live session, scope and job grants; CAS, snapshots, receipts and actor revocation persist
+apps/demo-producer test:integration:   ---
+apps/demo-producer test:integration:   duration_ms: 560.394691
+apps/demo-producer test:integration:   type: 'test'
+apps/demo-producer test:integration:   ...
+apps/demo-producer test:integration: 1..1
+apps/demo-producer test:integration: # tests 1
+apps/demo-producer test:integration: # suites 0
+apps/demo-producer test:integration: # pass 1
+apps/demo-producer test:integration: # fail 0
+apps/demo-producer test:integration: # cancelled 0
+apps/demo-producer test:integration: # skipped 0
+apps/demo-producer test:integration: # todo 0
+apps/demo-producer test:integration: # duration_ms 944.089829
+apps/reader test:integration: # Subtest: Registry checkpoints use the deployed topic layout, bounded historical recovery, authorized signed prefixes and preserved contradictions
+apps/reader test:integration: ok 1 - Registry checkpoints use the deployed topic layout, bounded historical recovery, authorized signed prefixes and preserved contradictions
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 481.486553
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/publisher test:integration: # Subtest: Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+apps/publisher test:integration: ok 1 - Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 278.898408
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/demo-producer test:integration: Done
+packages/ops test:integration$ pnpm --silent --filter @blobbus/db run build && BB_TEST_CLOUD_TLS=1 bash ../db/test/postgres.sh ../ops/test/migrate.integration.mjs
+apps/reader test:integration: # Subtest: Late 3/1/2 positions, competing occurrences, finality, orphan and alternate canonical copy
+apps/reader test:integration:     # Subtest: Scoped subscription, concurrent claims, fenced expiry, idempotent ACK, ten failures and replay
+apps/reader test:integration:     ok 1 - Scoped subscription, concurrent claims, fenced expiry, idempotent ACK, ten failures and replay
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 257.396099
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/publisher test:integration: # Subtest: Authentic invalid version commits conflict evidence and blocks only its lane
+apps/publisher test:integration: ok 2 - Authentic invalid version commits conflict evidence and blocks only its lane
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 69.626627
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+apps/publisher test:integration: ok 3 - Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 63.799398
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration:     # Subtest: HTTP poll and ACK require both current grants for this subscription
+apps/reader test:integration:     ok 2 - HTTP poll and ACK require both current grants for this subscription
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 206.194498
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/dashboard test:integration: TAP version 13
+apps/publisher test:integration: # Subtest: Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+apps/publisher test:integration: ok 4 - Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 112.822364
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration:     # Subtest: DLQ metadata snapshots stay bound to the subscription and remain stable across replay
+apps/reader test:integration:     ok 3 - DLQ metadata snapshots stay bound to the subscription and remain stable across replay
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 260.047524
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/reader test:integration:     1..3
+apps/reader test:integration: ok 2 - Late 3/1/2 positions, competing occurrences, finality, orphan and alternate canonical copy
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 951.992068
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: # Subtest: Range retry commits logs with cursor, preserves orphaned evidence, retains mixed record verdicts and halts on finalized contradiction
+apps/reader test:integration: ok 3 - Range retry commits logs with cursor, preserves orphaned evidence, retains mixed record verdicts and halts on finalized contradiction
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 372.283842
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/publisher test:integration: # Subtest: T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+apps/publisher test:integration: ok 5 - T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 260.00733
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+packages/ops test:integration: TAP version 13
+apps/reader test:integration: # Subtest: Missing and damaged sources preserve distinct observations through successful KZG recovery
+apps/reader test:integration: ok 4 - Missing and damaged sources preserve distinct observations through successful KZG recovery
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 1486.461623
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: 1..4
+apps/reader test:integration: # tests 7
+apps/reader test:integration: # suites 0
+apps/reader test:integration: # pass 7
+apps/reader test:integration: # fail 0
+apps/reader test:integration: # cancelled 0
+apps/reader test:integration: # skipped 0
+apps/reader test:integration: # todo 0
+apps/reader test:integration: # duration_ms 1916.429849
+apps/reader test:integration: TAP version 13
+apps/reader test:integration: # Subtest: Archive retry binds the inspected generation under a real row lock and preserves its idempotent receipt
+apps/reader test:integration: ok 1 - Archive retry binds the inspected generation under a real row lock and preserves its idempotent receipt
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 148.828829
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: 1..1
+apps/reader test:integration: # tests 1
+apps/reader test:integration: # suites 0
+apps/reader test:integration: # pass 1
+apps/reader test:integration: # fail 0
+apps/reader test:integration: # cancelled 0
+apps/reader test:integration: # skipped 0
+apps/reader test:integration: # todo 0
+apps/reader test:integration: # duration_ms 497.161622
+apps/reader test:integration: Done
+apps/publisher test:integration: # {"time":"2026-11-30T03:18:50.619Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"9d743060-9fde-4a8b-b569-718939b8bfdc","trace_id":"5f42f5680096699b67cb4e96789aa728","span_id":"6d78591c33cc7fa0","status_code":200,"duration_seconds":0.012534355000000006}
+apps/publisher test:integration: # {"time":"2026-11-30T03:18:50.619Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"9d743060-9fde-4a8b-b569-718939b8bfdc","trace_id":"5f42f5680096699b67cb4e96789aa728","span_id":"6d78591c33cc7fa0","operation":"http.server","status_code":200,"duration_seconds":0.012844373000000018,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-11-30T03:18:50.631Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"81d0c2cc-ddb8-48d4-8537-49f9214ccbbc","trace_id":"538c6c67b906a79004f55fa1c8fb79ee","span_id":"f8ab918c58b5dee1","status_code":200,"duration_seconds":0.008258440000000008}
+apps/publisher test:integration: # {"time":"2026-11-30T03:18:50.631Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"81d0c2cc-ddb8-48d4-8537-49f9214ccbbc","trace_id":"538c6c67b906a79004f55fa1c8fb79ee","span_id":"f8ab918c58b5dee1","operation":"http.server","status_code":200,"duration_seconds":0.008278140000000007,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-11-30T03:18:50.664Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","trace_id":"8e4fcc423aa413899fd9ee9cb30da3c3","event_id":"0x09b6e3de5f85fa3ee87145565c1334c3f3ff394f361f6cf4ea7bd77848a4cb53","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"5ea040dd208fa91c","parent_span_id":"2b2f50c1c632f9a8","operation":"admission","duration_seconds":0.02715181799999999,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-11-30T03:18:50.664Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"b18208ac-959a-4253-84b8-e4a3de5ff657","trace_id":"8e4fcc423aa413899fd9ee9cb30da3c3","span_id":"2b2f50c1c632f9a8","status_code":200,"duration_seconds":0.03026383199999998}
+apps/publisher test:integration: # {"time":"2026-11-30T03:18:50.664Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"b18208ac-959a-4253-84b8-e4a3de5ff657","trace_id":"8e4fcc423aa413899fd9ee9cb30da3c3","event_id":"0x09b6e3de5f85fa3ee87145565c1334c3f3ff394f361f6cf4ea7bd77848a4cb53","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"2b2f50c1c632f9a8","operation":"http.server","status_code":200,"duration_seconds":0.030443961999999998,"state":"SUCCEEDED"}
+apps/publisher test:integration: # Subtest: Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+apps/publisher test:integration:     # Subtest: T-REL-002 kill publisher before commit and after commit before reply
+apps/publisher test:integration:     ok 1 - T-REL-002 kill publisher before commit and after commit before reply
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 1273.438315
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     1..1
+apps/publisher test:integration: ok 6 - Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 2743.97203
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/dashboard test:integration: # Subtest: Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer
+apps/dashboard test:integration: not ok 1 - Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer
+apps/dashboard test:integration:   ---
+apps/dashboard test:integration:   duration_ms: 4383.255573
+apps/dashboard test:integration:   type: 'test'
+apps/dashboard test:integration:   location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/dashboard/test/auth.test.mjs:36:1'
+apps/dashboard test:integration:   failureType: 'testCodeFailure'
+apps/dashboard test:integration:   error: |-
+apps/dashboard test:integration:     {"operationId":"db5586b0-980f-46fa-9145-1e16b30765d9","statusUrl":"/v1/control/operations/db5586b0-980f-46fa-9145-1e16b30765d9","status":"FAILED","action":"BENCHMARK_EXPORT","actorId":"a795963e-29dd-47f0-b378-8ca2d7355037","target":{"runId":"a1ed52c7-6623-44a4-a62e-56f8f2b015d7"},"createdAt":"2026-11-30T03:18:52.276Z","startedAt":"2026-11-30T03:18:52.278Z","finishedAt":"2026-11-30T03:18:52.454Z","result":null,"error":{"code":"BENCHMARK_EXPORT_FAILED"},"requestId":"6960cc28-56ae-4c88-b25d-e5cb66d974cb"}
+apps/dashboard test:integration:     + actual - expected
+apps/dashboard test:integration:     
+apps/dashboard test:integration:     + 'FAILED'
+apps/dashboard test:integration:     - 'SUCCEEDED'
+apps/dashboard test:integration:     
+apps/dashboard test:integration:   code: 'ERR_ASSERTION'
+apps/dashboard test:integration:   name: 'AssertionError'
+apps/dashboard test:integration:   expected: 'SUCCEEDED'
+apps/dashboard test:integration:   actual: 'FAILED'
+apps/dashboard test:integration:   operator: 'strictEqual'
+apps/dashboard test:integration:   stack: |-
+apps/dashboard test:integration:     verifyBenchmarks (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/dashboard/test/benchmark-reads.mjs:151:12)
+apps/dashboard test:integration:     process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+apps/dashboard test:integration:     async TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/dashboard/test/auth.test.mjs:207:7)
+apps/dashboard test:integration:     async Test.run (node:internal/test_runner/test:1054:7)
+apps/dashboard test:integration:     async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+apps/dashboard test:integration:   ...
+apps/dashboard test:integration: 1..1
+apps/dashboard test:integration: # tests 1
+apps/dashboard test:integration: # suites 0
+apps/dashboard test:integration: # pass 0
+apps/dashboard test:integration: # fail 1
+apps/dashboard test:integration: # cancelled 0
+apps/dashboard test:integration: # skipped 0
+apps/dashboard test:integration: # todo 0
+apps/dashboard test:integration: # duration_ms 4800.744425
+apps/dashboard test:integration: Failed
+/workspace/scratch/988189d51dc5/work/BlobBus-unlib/apps/dashboard:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @blobbus/dashboard@1.0.0 test:integration: `tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/auth.test.mjs`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

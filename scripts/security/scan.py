@@ -1,0 +1,170 @@
+"""Fail-closed dependency, secret and pinned-image scans with immutable DB provenance.
+
+Only redacted findings are published. Matched secret bytes never enter reports,
+CI artifacts or stdout. A missing tool/database/image is BLOCKED, not PASSED.
+"""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+LOCK = json.loads(Path(__file__).with_name("trivy.lock.json").read_text())
+SKIP = ["**/node_modules", "**/.git", "**/dist", "**/.next", "**/__pycache__"]
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def image_inventory():
+    files = [ROOT / "infra/compose/compose.yaml", ROOT / "infra/compose/compose.macos.yaml", ROOT / "infra/m0/devnet.yaml"]
+    result = set()
+    for file in files:
+        for image in re.findall(r"^\s*(?:image|el_image|cl_image):\s*([^\s#]+)", file.read_text(), re.M):
+            if not re.fullmatch(r"[A-Za-z0-9_./:-]+@sha256:[a-f0-9]{64}", image):
+                raise ValueError("UNPINNED_CONTAINER_IMAGE")
+            result.add(image)
+    if not result:
+        raise ValueError("EMPTY_CONTAINER_INVENTORY")
+    return sorted(result)
+
+
+def sanitize(report):
+    rows, secrets, packages = [], [], 0
+    for result in report.get("Results", []):
+        target = str(result.get("Target", ""))[:1024]
+        packages += len(result.get("Packages", []))
+        for issue in result.get("Vulnerabilities", []):
+            rows.append({"target": target, **{key: issue.get(key) for key in (
+                "VulnerabilityID", "PkgName", "InstalledVersion", "FixedVersion", "Severity", "PrimaryURL", "Status")}})
+        for issue in result.get("Secrets", []):
+            # No Match, Code, Content, title or line text is copied. The byte hash
+            # supports a precise investigation without reproducing credentials.
+            secrets.append({"target": target, "rule": issue.get("RuleID"), "severity": issue.get("Severity"),
+                            "startLine": issue.get("StartLine"), "endLine": issue.get("EndLine")})
+    return {"packages": packages, "vulnerabilities": rows, "secrets": secrets}
+
+
+def source_pins():
+    names = subprocess.check_output(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT).split(b"\0")
+    rows = []
+    for raw in sorted(set(names)):
+        if not raw:
+            continue
+        name = os.fsdecode(raw)
+        if any(part in ("node_modules", ".git", "dist", ".next", "__pycache__") for part in Path(name).parts):
+            continue
+        file = ROOT / name
+        if file.is_file() and not file.is_symlink():
+            rows.append({"path": name, "sha256": digest(file)})
+    return rows
+
+
+def execute(command, log, timeout):
+    with log.open("wb") as output:
+        try:
+            return subprocess.run(command, cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, timeout=timeout,
+                                  env={**os.environ, "NO_COLOR": "1"}).returncode
+        except subprocess.TimeoutExpired:
+            return 124
+
+
+def scan(trivy, cache, output, scope, refresh):
+    output.mkdir(parents=True, exist_ok=False, mode=0o700)
+    now = datetime.now(timezone.utc)
+    result = {"format": "blobbus-security-scan-v1", "startedAt": now.isoformat(), "scope": scope,
+              "state": "BLOCKED", "scanner": LOCK, "checks": []}
+    try:
+        if digest(trivy) != LOCK["binarySha256"]:
+            raise ValueError("SCANNER_BINARY_CHECKSUM_MISMATCH")
+        with tempfile.TemporaryDirectory(prefix="bb-security-") as temporary:
+            private = Path(temporary)
+            common = [str(trivy), "--cache-dir", str(cache), "--disable-telemetry", "--no-progress", "--config", ""]
+            if refresh or not (cache / "db/metadata.json").is_file():
+                code = execute(common + ["fs", "--download-db-only"], private / "database.log", 180)
+                if code:
+                    raise ValueError("VULNERABILITY_DATABASE_UNAVAILABLE")
+            metadata = json.loads((cache / "db/metadata.json").read_text())
+            updated = datetime.fromisoformat(metadata["UpdatedAt"].replace("Z", "+00:00"))
+            age = (now - updated).total_seconds()
+            if metadata.get("Version") != 2 or age < -60 or age > LOCK["databaseMaximumAgeHours"] * 3600:
+                raise ValueError("VULNERABILITY_DATABASE_STALE")
+            database = {"metadata": metadata, "sha256": digest(cache / "db/trivy.db")}
+            result["database"] = database
+            pins = source_pins()
+            (output / "source-pins.json").write_text(json.dumps(pins, indent=2) + "\n")
+            result["sourcePinsSha256"] = digest(output / "source-pins.json")
+            specs = [("source", "fs", ".")] if scope in ("source", "all") else []
+            if scope in ("images", "all"):
+                specs += [("image-" + str(i + 1), "image", item) for i, item in enumerate(image_inventory())]
+            for name, mode, target in specs:
+                report, logfile = private / (name + ".json"), private / (name + ".log")
+                command = common + [mode, "--skip-db-update", "--skip-java-db-update", "--offline-scan", "--scanners", "vuln,secret",
+                    "--ignorefile", "", "--secret-config", "", "--format", "json", "--output", str(report)]
+                if mode == "fs":
+                    command += ["--include-dev-deps"]
+                    for directory in SKIP:
+                        command += ["--skip-dirs", directory]
+                else:
+                    command += ["--image-src", "remote", "--platform", "linux/amd64"]
+                code = execute(command + [target], logfile, 600)
+                check = {"name": name, "target": target, "state": "BLOCKED", "exitCode": code}
+                if code == 0 and report.is_file():
+                    safe = sanitize(json.loads(report.read_text()))
+                    blocking = [row for row in safe["vulnerabilities"] if row["Severity"] in LOCK["blockingSeverities"]]
+                    check.update(state="FAILED" if blocking or safe["secrets"] else "PASSED",
+                                 blockingVulnerabilities=len(blocking), secretFindings=len(safe["secrets"]), packages=safe["packages"],
+                                 severities=dict(Counter(row["Severity"] for row in safe["vulnerabilities"])))
+                    published = output / (name + ".json")
+                    published.write_text(json.dumps(safe, indent=2) + "\n")
+                    check.update(report=published.name, sha256=digest(published))
+                else:
+                    check["reason"] = "SCAN_TARGET_UNAVAILABLE" if code else "SCANNER_REPORT_MISSING"
+                result["checks"].append(check)
+                print(name + ": " + check["state"], flush=True)
+            unchanged = source_pins() == pins and digest(cache / "db/trivy.db") == database["sha256"]
+            result["sourcesAndDatabaseUnchanged"] = unchanged
+            if not unchanged:
+                result["reason"] = "SCAN_INPUT_CHANGED"
+            elif any(row["state"] == "BLOCKED" for row in result["checks"]):
+                result["reason"] = "INCOMPLETE_SCAN_COVERAGE"
+            elif any(row["state"] == "FAILED" for row in result["checks"]):
+                result["state"] = "FAILED"
+            else:
+                result["state"] = "PASSED"
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        message = str(error)
+        result["reason"] = message if re.fullmatch("[A-Z_]{1,80}", message) else "SCAN_PREREQUISITE_FAILED"
+    result["finishedAt"] = datetime.now(timezone.utc).isoformat()
+    (output / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps({"state": result["state"], "result": str(output / "result.json")}))
+    return 0 if result["state"] == "PASSED" else 1 if result["state"] == "FAILED" else 2
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--trivy", type=Path, required=True)
+    parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--scope", choices=("source", "images", "all"), default="all")
+    parser.add_argument("--refresh-database", action="store_true")
+    args = parser.parse_args()
+    # Keep private/intermediate reports outside the source tree being scanned.
+    if args.output.resolve().is_relative_to(ROOT):
+        raise ValueError("SCAN_OUTPUT_MUST_BE_OUTSIDE_CHECKOUT")
+    return scan(args.trivy.resolve(), args.cache.resolve(), args.output.resolve(), args.scope, args.refresh_database)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

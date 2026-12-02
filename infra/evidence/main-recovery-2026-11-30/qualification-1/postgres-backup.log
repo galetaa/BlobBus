@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: A migrated publisher, reader and control snapshot restores to a separate cluster and retains grants and row contents
+not ok 1 - A migrated publisher, reader and control snapshot restores to a separate cluster and retains grants and row contents
+  ---
+  duration_ms: 3051.209477
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/ops/test/postgres-drill.integration.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   applied: 10,
+    -   applied: 9,
+        previousVersion: 11,
+    +   version: 21
+    -   version: 20
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    previousVersion: 11
+    version: 20
+    applied: 9
+  actual:
+    previousVersion: 11
+    version: 21
+    applied: 10
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/988189d51dc5/work/BlobBus-unlib/packages/ops/test/postgres-drill.integration.mjs:248:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3128.653637

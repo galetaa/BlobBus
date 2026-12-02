@@ -1,0 +1,418 @@
+{
+  "requirements": [
+    "T-NFR-002",
+    "REQ-NFR-002",
+    "REQ-SCH-011",
+    "REQ-SDK-005"
+  ],
+  "acceptance": {
+    "G6": "OPEN",
+    "referenceCampaign": "NOT_RUN",
+    "referenceSize": false,
+    "candidate": "REJECTED_AND_REVERTED",
+    "timingTargetMs": 100
+  },
+  "date": "2026-11-29",
+  "sourceProvenance": {
+    "recordedCommits": [
+      "ea4b04868fad226e886fe0ffd1ed3784f689dc87",
+      "fc18a5498a1adac0a2ef07cc4291ee325fd9d785"
+    ],
+    "trackedChanges": true,
+    "quietPairBaseCommit": "fc18a5498a1adac0a2ef07cc4291ee325fd9d785",
+    "fullWorkingTreeSnapshotCapturedDuringRun": false,
+    "candidateOperations": [
+      "Hoist deriveLaneId ABI grammar parsing once per module",
+      "Name selected-record SQL statement bb_selected_queue_records_v1 without changing SQL text or parameters"
+    ],
+    "controlLoader": "harness/nfr-baseline-loader.mjs.txt",
+    "candidateReproductionPatch": "candidate-reproduction.patch",
+    "predictorContext": "predictor-worktree-context.patch",
+    "predictorContextConfirmation": "Research implementation and its scheduler dist were already built before the isolated pair; no predictor edits between the two runs."
+  },
+  "host": {
+    "cpuQuota": "max 100000",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "swapMaxBytes": "max",
+    "memoryMaxBytes": "max",
+    "cpuAffinity": "0-8",
+    "logicalCpus": "9",
+    "fsType": "ext4",
+    "disk": "/dev/vdb",
+    "rotational": null,
+    "node": "v22.21.1"
+  },
+  "postgres": "17.12",
+  "settings": {
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on"
+  },
+  "rows": 400,
+  "lanes": 400,
+  "producers": 20,
+  "payloadSizes": [
+    256,
+    257,
+    1024,
+    8191,
+    8192
+  ],
+  "rpc": "fixed local observations; no broadcast",
+  "inputState": "durably admitted; unsigned reservations released between measurements",
+  "quietPair": {
+    "ticksEach": 40,
+    "uniqueHashesEach": 40,
+    "orderedBatchHashesMatch": true,
+    "transportRecordsBatchBytesPayloadMatch": true,
+    "baseline": {
+      "medianMs": 123.28647699999965,
+      "p95Ms": 155.68806399999994
+    },
+    "candidate": {
+      "medianMs": 132.22549199999958,
+      "p95Ms": 150.41394299999956
+    },
+    "maxDiscoveryRows": {
+      "baseline": 161,
+      "candidate": 161
+    },
+    "maxTotalRowsReadIncludingPrepare": {
+      "baseline": 4811,
+      "candidate": 4812
+    },
+    "phases": {
+      "beforeDiscovery": {
+        "baseline": {
+          "medianMs": 2.2820885000010094,
+          "p95Ms": 3.7097329999996873
+        },
+        "candidate": {
+          "medianMs": 2.2994794999995065,
+          "p95Ms": 3.846455999999307
+        }
+      },
+      "discovery": {
+        "baseline": {
+          "medianMs": 10.86315149999973,
+          "p95Ms": 18.744926000000305
+        },
+        "candidate": {
+          "medianMs": 11.006349499999487,
+          "p95Ms": 18.931837000000087
+        }
+      },
+      "selectionToVerifiedBatch": {
+        "baseline": {
+          "medianMs": 44.78461249999964,
+          "p95Ms": 57.507190000000264
+        },
+        "candidate": {
+          "medianMs": 47.34805299999971,
+          "p95Ms": 59.61492100000032
+        }
+      },
+      "pricingAndPrediction": {
+        "baseline": {
+          "medianMs": 47.36281599999984,
+          "p95Ms": 50.9574190000003
+        },
+        "candidate": {
+          "medianMs": 51.143348000000515,
+          "p95Ms": 61.73987699999998
+        }
+      },
+      "prepareToCommit": {
+        "baseline": {
+          "medianMs": 17.320174999999836,
+          "p95Ms": 24.738264999999956
+        },
+        "candidate": {
+          "medianMs": 19.093089500000133,
+          "p95Ms": 23.514563000000635
+        }
+      }
+    },
+    "sampling": false,
+    "concurrency": "Other agents paused CPU-heavy suites and builds for this pair. Host background activity was not controlled."
+  },
+  "allRuns": [
+    {
+      "name": "scheduler_baseline_smoke",
+      "ticks": 8,
+      "p95Ms": 168.7234070000004,
+      "fullTick": {
+        "medianMs": 132.1038865000005,
+        "p95Ms": 168.7234070000004
+      },
+      "commit": "ea4b04868fad226e886fe0ffd1ed3784f689dc87",
+      "trackedChanges": true,
+      "cpuSampling": false,
+      "use": "exploratory smoke; not acceptance",
+      "testExitStatus": 0,
+      "referenceSize": false
+    },
+    {
+      "name": "scheduler_optimized_smoke",
+      "ticks": 8,
+      "p95Ms": 211.81182399999943,
+      "fullTick": {
+        "medianMs": 147.74404949999962,
+        "p95Ms": 211.81182399999943
+      },
+      "commit": "fc18a5498a1adac0a2ef07cc4291ee325fd9d785",
+      "trackedChanges": true,
+      "cpuSampling": false,
+      "use": "exploratory smoke; not acceptance",
+      "testExitStatus": 0,
+      "referenceSize": false
+    },
+    {
+      "name": "scheduler_cpu_smoke",
+      "ticks": 2,
+      "p95Ms": 305.88657200000034,
+      "fullTick": {
+        "medianMs": 255.60972000000038,
+        "p95Ms": 305.88657200000034
+      },
+      "commit": "ea4b04868fad226e886fe0ffd1ed3784f689dc87",
+      "trackedChanges": true,
+      "cpuSampling": true,
+      "use": "CPU hotspot diagnosis only",
+      "testExitStatus": 0,
+      "referenceSize": false
+    },
+    {
+      "name": "scheduler_matched_baseline",
+      "ticks": 40,
+      "p95Ms": 176.369431000001,
+      "fullTick": {
+        "medianMs": 130.25663200000008,
+        "p95Ms": 176.369431000001
+      },
+      "commit": "fc18a5498a1adac0a2ef07cc4291ee325fd9d785",
+      "trackedChanges": true,
+      "cpuSampling": false,
+      "use": "exploratory; concurrent suites possible",
+      "testExitStatus": 0,
+      "referenceSize": false
+    },
+    {
+      "name": "scheduler_matched_optimized",
+      "ticks": 40,
+      "p95Ms": 174.6940650000006,
+      "fullTick": {
+        "medianMs": 120.0035910000006,
+        "p95Ms": 174.6940650000006
+      },
+      "commit": "fc18a5498a1adac0a2ef07cc4291ee325fd9d785",
+      "trackedChanges": true,
+      "cpuSampling": false,
+      "use": "exploratory; concurrent suites possible",
+      "testExitStatus": 0,
+      "referenceSize": false
+    },
+    {
+      "name": "scheduler_quiet_baseline",
+      "ticks": 40,
+      "p95Ms": 155.68806399999994,
+      "fullTick": {
+        "medianMs": 123.28647699999965,
+        "p95Ms": 155.68806399999994
+      },
+      "commit": "fc18a5498a1adac0a2ef07cc4291ee325fd9d785",
+      "trackedChanges": true,
+      "cpuSampling": false,
+      "use": "quiet comparison",
+      "testExitStatus": 0,
+      "referenceSize": false
+    },
+    {
+      "name": "scheduler_quiet_optimized",
+      "ticks": 40,
+      "p95Ms": 150.41394299999956,
+      "fullTick": {
+        "medianMs": 132.22549199999958,
+        "p95Ms": 150.41394299999956
+      },
+      "commit": "fc18a5498a1adac0a2ef07cc4291ee325fd9d785",
+      "trackedChanges": true,
+      "cpuSampling": false,
+      "use": "quiet comparison",
+      "testExitStatus": 0,
+      "referenceSize": false
+    }
+  ],
+  "cpuProfiles": [
+    {
+      "file": "raw/scheduler_cpu-0.cpuprofile.gz",
+      "sampledMs": 284.911,
+      "topFrames": [
+        {
+          "function": "post",
+          "url": "node:inspector",
+          "selfSampledMs": 96.49
+        },
+        {
+          "function": "(idle)",
+          "url": "",
+          "selfSampledMs": 71.86200000000002
+        },
+        {
+          "function": "verifyCellKzgProofBatch",
+          "url": "",
+          "selfSampledMs": 43.55199999999999
+        },
+        {
+          "function": "keccakP",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/sha3.js",
+          "selfSampledMs": 22.142000000000003
+        },
+        {
+          "function": "selectWeighted",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/packages/scheduler/dist/weighted.js",
+          "selfSampledMs": 3.2590000000000003
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "selfSampledMs": 3.2089999999999996
+        },
+        {
+          "function": "",
+          "url": "",
+          "selfSampledMs": 2.191
+        },
+        {
+          "function": "writev",
+          "url": "",
+          "selfSampledMs": 2.176
+        },
+        {
+          "function": "encode",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/utils/abi/encodeAbiParameters.js",
+          "selfSampledMs": 1.887
+        },
+        {
+          "function": "decodeHex",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/utils/encoding/toBytes.js",
+          "selfSampledMs": 1.664
+        },
+        {
+          "function": "init",
+          "url": "node:internal/test_runner/harness",
+          "selfSampledMs": 1.587
+        },
+        {
+          "function": "hexSlice",
+          "url": "",
+          "selfSampledMs": 1.155
+        },
+        {
+          "function": "registryBatch",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/packages/chain/dist/registry.js",
+          "selfSampledMs": 1.11
+        },
+        {
+          "function": "parseAbiParameter",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/abitype@1.2.3_typescript@5.9.3_zod@4.1.13/node_modules/abitype/dist/esm/human-readable/runtime/utils.js",
+          "selfSampledMs": 1.107
+        },
+        {
+          "function": "FastBuffer",
+          "url": "node:internal/buffer",
+          "selfSampledMs": 1.107
+        }
+      ]
+    },
+    {
+      "file": "raw/scheduler_cpu-1.cpuprofile.gz",
+      "sampledMs": 197.15400000000002,
+      "topFrames": [
+        {
+          "function": "post",
+          "url": "node:inspector",
+          "selfSampledMs": 62.783
+        },
+        {
+          "function": "verifyCellKzgProofBatch",
+          "url": "",
+          "selfSampledMs": 44.382000000000005
+        },
+        {
+          "function": "(idle)",
+          "url": "",
+          "selfSampledMs": 33.94500000000001
+        },
+        {
+          "function": "keccakP",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/sha3.js",
+          "selfSampledMs": 22.671000000000003
+        },
+        {
+          "function": "writev",
+          "url": "",
+          "selfSampledMs": 5.834
+        },
+        {
+          "function": "encode",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/utils/abi/encodeAbiParameters.js",
+          "selfSampledMs": 2.206
+        },
+        {
+          "function": "visit",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/umd/impl/parser.js",
+          "selfSampledMs": 2.176
+        },
+        {
+          "function": "encodeAbiParameters",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/viem@2.58.8_typescript@5.9.3_zod@4.1.13/node_modules/viem/_esm/utils/abi/encodeAbiParameters.js",
+          "selfSampledMs": 1.151
+        },
+        {
+          "function": "parseDataRowMessage",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/pg-protocol@1.16.1/node_modules/pg-protocol/dist/parser.js",
+          "selfSampledMs": 1.121
+        },
+        {
+          "function": "readSelection",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/publisher/dist/queue-plan.js",
+          "selfSampledMs": 1.12
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "selfSampledMs": 1.105
+        },
+        {
+          "function": "FastBuffer",
+          "url": "node:internal/buffer",
+          "selfSampledMs": 1.099
+        },
+        {
+          "function": "emit",
+          "url": "node:events",
+          "selfSampledMs": 1.093
+        },
+        {
+          "function": "",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/apps/publisher/dist/queue-plan.js",
+          "selfSampledMs": 1.092
+        },
+        {
+          "function": "abytes",
+          "url": "file:///workspace/scratch/988189d51dc5/audit/project/BlobBus-unlib/node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/utils.js",
+          "selfSampledMs": 1.091
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "400 events and 40 timing samples cannot qualify the required 100000-event/600-tick reference campaign.",
+    "CPU/memory limits are not reference-sized and SSD rotational flag is unknown.",
+    "Fixed RPC responses measure publisher local processing, not real chain latency or expense.",
+    "CPU sampling adds large profiler overhead; its elapsed p95 must not be compared with unsampled runs.",
+    "A complete immutable working-tree snapshot was not captured during each smoke; dirty commits, workload hashes, raw reports and exact A/B loader operations are preserved.",
+    "No confidence interval or claim of statistically significant acceleration is made."
+  ]
+}

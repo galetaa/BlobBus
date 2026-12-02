@@ -1,0 +1,16 @@
+{
+  "version": "bb1-r1-campaign-v1",
+  "kind": "execution-and-evidence-protocol",
+  "baseStudy": "bb1-study-v1",
+  "baseStudyIndexSha256": "2bd751f7cea941c00552dc7dca9aefc2534b433074de6ae897582304037d08b4",
+  "timelineChange": "none: preserve the original 120s warmup, 1800s arrivals and 600s drain",
+  "coreOrder": ["all declared training runs", "independent replay and training selection", "immutable training release", "held-out default and selected arms", "paired analysis"],
+  "selectedSettings": "Read the externally pinned five-seed selection; run every distinct selected configuration as well as its default. Identical arms may refer explicitly to the same journal.",
+  "researchOrder": "Execute the exact versioned experiment matrix, preserving every reference, variant, fault and adverse row and its declared seed.",
+  "unitOfReplication": "independent seed within one fixed workload/content/fee/experiment cell",
+  "bootstrap": {"resamples": 10000, "seed": 73181, "confidencePercent": 95},
+  "undefinedMetrics": "Retain undefined pairs and censoring; never bootstrap only the convenient defined subset or turn unresolved money into savings.",
+  "resume": "One writer. Reuse only checksum-verified completed runs with recorded independent replay. Preserve failed/interrupted directories before an explicit retry. Refuse runtime, analysis or plan drift.",
+  "resourceControl": "Conservative storage estimate is labeled as an estimate. Check actual free space and owned output during execution; stop the owned child and retain partial evidence at declared limits.",
+  "qualification": "Even a complete simulation campaign does not qualify local EL/CL, public testnet, NFR or human review. A declared slice and diagnostic matrix never become full G7 coverage."
+}

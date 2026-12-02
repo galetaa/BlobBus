@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: setup key accepts a private bounded file and rejects public permissions, symlinks and malformed bytes
+ok 1 - setup key accepts a private bounded file and rejects public permissions, symlinks and malformed bytes
+  ---
+  duration_ms: 9.464687
+  type: 'test'
+  ...
+# Subtest: private launcher channel reports status, rejects browser/wrong-token requests and stops only its owner
+ok 2 - private launcher channel reports status, rejects browser/wrong-token requests and stops only its owner
+  ---
+  duration_ms: 255.306318
+  type: 'test'
+  ...
+# Subtest: unreachable recorded process is never killed or claimed stopped
+ok 3 - unreachable recorded process is never killed or claimed stopped
+  ---
+  duration_ms: 63.565615
+  type: 'test'
+  ...
+# Subtest: readiness checks CSS and percent-encoded JS URLs from actual HTML
+ok 4 - readiness checks CSS and percent-encoded JS URLs from actual HTML
+  ---
+  duration_ms: 101.052441
+  type: 'test'
+  ...
+# Subtest: readiness rejects html-fallback
+ok 5 - readiness rejects html-fallback
+  ---
+  duration_ms: 17.107703
+  type: 'test'
+  ...
+# Subtest: readiness rejects missing-file
+ok 6 - readiness rejects missing-file
+  ---
+  duration_ms: 12.107016
+  type: 'test'
+  ...
+# Subtest: readiness rejects missing-manifest
+ok 7 - readiness rejects missing-manifest
+  ---
+  duration_ms: 27.556412
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 506.835499

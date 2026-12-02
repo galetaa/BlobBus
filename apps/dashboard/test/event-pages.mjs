@@ -301,7 +301,7 @@ export async function checkEventPages({
   assert.equal(maximum.items.length, 500)
   await sigBox.getByText('Фильтр подписей', { exact: true }).click()
   await sigBox.getByRole('button', { name: 'Применить фильтр' }).click()
-  await sigBox.getByText(/Более 100 000 записей/).waitFor()
+  await sigBox.getByText('Более 100 000 записей. Сузьте фильтр и повторите запрос.', { exact: true }).waitFor()
   await sigBox.getByLabel('Хеш искомой подписи').fill(last)
   await sigBox.getByRole('button', { name: 'Применить фильтр' }).click()
   await sigBox.getByText(/Страница 1 · Всего 1 ·/).waitFor()

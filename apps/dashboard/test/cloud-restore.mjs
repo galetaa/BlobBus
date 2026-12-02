@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import { execFile } from 'node:child_process'
+import { execFile, spawn } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
+import { createServer } from 'node:net'
 import { join } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath, URL } from 'node:url'
@@ -33,7 +34,7 @@ export async function verifyCloudRecovery({
       PGHOST: 'localhost',
       PGUSER: 'test_ws_migration',
       PGDATABASE: 'cloud_workspace',
-      PGSSLROOTCERT: join(process.env.PGHOST, 'ca.pem'),
+      PGSSLROOTCERT: join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'ca.pem'),
       PGPASSFILE: join(work, 'source.pass'),
     }
     await writeFile(
@@ -53,7 +54,7 @@ export async function verifyCloudRecovery({
     await assert.rejects(
       command('cloud', create, {
         ...env,
-        PGSSLROOTCERT: join(process.env.PGHOST, 'data/server.crt'),
+        PGSSLROOTCERT: join(process.env.BB_TEST_PG_RUN_DIR ?? process.env.PGHOST, 'data/server.crt'),
       }),
       /POSTGRES_CAPTURE_FAILED/,
     )
@@ -101,11 +102,46 @@ export async function verifyCloudRecovery({
       await readFile(join(data, 'pg_hba.conf'), 'utf8'),
       /local all all reject/,
     )
-    // Only this disposable drill instance accepts its owner and scoped test login by private socket.
-    await writeFile(
-      join(data, 'pg_hba.conf'),
-      'local bb_drill bb_restore_admin trust\nlocal bb_drill cloud_drill_runtime trust\n',
-    )
+    // Provision only this disposable drill destination after checking deny-all.
+    // TCP fixtures use fresh SCRAM credentials, never a temporary trust listener.
+    let options = { host: data, port: 5432, database: 'bb_drill', max: 1 }
+    const restoredPassword = randomBytes(32).toString('hex')
+    if (process.env.BB_TEST_PG_TRANSPORT === 'tcp') {
+      const listener = createServer()
+      const port = await new Promise((accept, reject) => {
+        listener.once('error', reject)
+        listener.listen(0, '127.0.0.1', () => {
+          const chosen = listener.address().port
+          listener.close((error) => (error ? reject(error) : accept(chosen)))
+        })
+      })
+      // Single-user mode is offline. The SQL and password are supplied on stdin.
+      const provision = spawn(join(bin, 'postgres'), ['--single', '-D', data, 'bb_drill'], {
+        env: { PATH: process.env.PATH, HOME: work, LC_ALL: 'C' },
+        stdio: ['pipe', 'ignore', 'ignore'],
+      })
+      const completed = new Promise((accept, reject) => {
+        provision.once('error', reject)
+        provision.once('close', accept)
+      })
+      provision.stdin.end("ALTER ROLE bb_restore_admin PASSWORD '" + restoredPassword + "';\n")
+      assert.equal(await completed, 0)
+      await writeFile(join(data, 'pg_hba.conf'), [
+        'local all all reject',
+        'host bb_drill bb_restore_admin,cloud_drill_runtime 127.0.0.1/32 scram-sha-256',
+        'host all all 0.0.0.0/0 reject',
+        'host all all ::0/0 reject',
+        '',
+      ].join('\n'))
+      await writeFile(join(data, 'postgresql.auto.conf'),
+        "listen_addresses='127.0.0.1'\nunix_socket_directories=''\nport=" + port + '\n')
+      options = { ...options, host: '127.0.0.1', port, password: restoredPassword }
+    } else {
+      await writeFile(
+        join(data, 'pg_hba.conf'),
+        'local bb_drill bb_restore_admin trust\nlocal bb_drill cloud_drill_runtime trust\n',
+      )
+    }
     await run(pgctl, [
       '-D',
       data,
@@ -114,7 +150,6 @@ export async function verifyCloudRecovery({
       join(work, 'isolated.log'),
       'start',
     ])
-    const options = { host: data, port: 5432, database: 'bb_drill', max: 1 }
     const owner = new pg.Pool({ ...options, user: 'bb_restore_admin' }),
       runtime = new pg.Pool({ ...options, user: 'cloud_drill_runtime' })
     try {
@@ -134,9 +169,11 @@ export async function verifyCloudRecovery({
         ).rows[0].isolated,
         true,
       )
-      await owner.query(
-        'CREATE ROLE cloud_drill_runtime LOGIN IN ROLE bb_cloud_app',
+      const { rows } = await owner.query(
+        "SELECT format('CREATE ROLE cloud_drill_runtime LOGIN IN ROLE bb_cloud_app PASSWORD %L', $1::text) AS statement",
+        [restoredPassword],
       )
+      await owner.query(rows[0].statement)
       const cloud = new WorkspaceCloud(runtime, ctx, secret),
         actor = { userId: viewer, role: 'viewer', appIds: ctx.appIds }
       const original = await cloud.profile(actor, workspace)

@@ -1,0 +1,18 @@
+--- measured/packages/observability/dist/logging.js
++++ final/packages/observability/dist/logging.js
+@@ -31,6 +31,13 @@
+         clean.trace_id = clean.request_id;
+     if (!clean.trace_id)
+         clean.trace_id = randomUUID();
+-    sink(JSON.stringify(clean));
++    const line = JSON.stringify(clean);
++    try {
++        sink(line);
++    }
++    catch {
++        // A synchronous logging failure cannot change a completed transaction,
++        // mask its original exception, or make an instrumentation wrapper retry it.
++    }
+ }
+ //# sourceMappingURL=logging.js.map
+\ No newline at end of file

@@ -1,3 +1,4 @@
+import { tracedFetch as fetch } from '@blobbus/observability/tracing'
 import {
   checkpointFields,
   checkpointIdentity,
@@ -29,6 +30,7 @@ import {
   occurrencePage,
 } from '@blobbus/config/reader-view'
 import { sha256Hex, type ApplicationManifest } from '@blobbus/config'
+import { readerRecoveryOperation, readerRecoveryRequest, readerRecoveryState } from '@blobbus/config/reader-recovery'
 import {
   address,
   bytes32,
@@ -301,7 +303,8 @@ export class ReaderEventClient {
     if (
       op.publicationId !== publication ||
       op.source !== request.source ||
-      op.reason !== request.reason
+      op.reason !== request.reason ||
+      op.expectedGeneration !== request.expectedGeneration
     )
       throw new ReaderEventFailure(503, 'OUTCOME_UNKNOWN')
     return op
@@ -312,6 +315,22 @@ export class ReaderEventClient {
     if (op.operationId !== operation)
       throw new ReaderEventFailure(503, 'READER_CONTROL_UNAVAILABLE')
     return op
+  }
+  async recoveryState(session: string) {
+    return this.readerControl(readerRecoveryState, session, 'recovery-state')
+  }
+  async submitRecovery(session: string, key: string, body: unknown) {
+    const request = readerRecoveryRequest.parse(body)
+    const operation = await this.readerControl(readerRecoveryOperation, session, 'recoveries', { key: z.uuid().parse(key), body: request })
+    if (operation.action !== request.action || operation.expectedRevision !== request.expectedRevision || operation.fromBlock !== request.fromBlock ||
+        operation.toBlock !== request.toBlock || operation.laneId !== request.laneId || operation.reason !== request.reason)
+      throw new ReaderEventFailure(503, 'OUTCOME_UNKNOWN')
+    return operation
+  }
+  async recoveryOperation(session: string, id: string) {
+    const expected = z.uuid().parse(id).toLowerCase(), operation = await this.readerControl(readerRecoveryOperation, session, 'operations/' + expected)
+    if (operation.operationId !== expected) throw new ReaderEventFailure(503, 'READER_CONTROL_UNAVAILABLE')
+    return operation
   }
   async previewReplay(session: string, subscription: string, delivery: string) {
     const sub = z.uuid().parse(subscription).toLowerCase(), id = z.uuid().parse(delivery).toLowerCase()
@@ -335,7 +354,7 @@ export class ReaderEventClient {
   private async readerControl<T extends {appId:string;statusUrl?:string;operationId?:string}>(
     schema:z.ZodType<T>, session: string,
     path: string,
-    command?: { key: string; body: z.infer<typeof retrievalRetryRequest> | z.infer<typeof deliveryReplayRequest> },
+    command?: { key: string; body: z.infer<typeof retrievalRetryRequest> | z.infer<typeof deliveryReplayRequest> | z.infer<typeof readerRecoveryRequest> },
     subscriptionRead = false,
   ) {
     if (!this.#controlKey)
@@ -378,6 +397,11 @@ export class ReaderEventClient {
           RETRIEVAL_RETRY_PENDING: 409,
           IDEMPOTENCY_KEY_REUSED: 409,
           SOURCE_NOT_CONFIGURED: 422,
+          RECOVERY_PENDING: 409,
+          RECOVERY_RANGE_NOT_FINALIZED: 409,
+          READER_LANE_NOT_FOUND: 404,
+          READER_LANE_NOT_GAPPED: 409,
+          RECOVERY_CONFLICT_RETAINED: 409,
         }
         if (
           code &&

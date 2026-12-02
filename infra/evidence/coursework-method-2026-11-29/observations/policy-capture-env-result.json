@@ -1,0 +1,11 @@
+{
+  "mode": "GUARD_DIAGNOSTIC_NO_DATABASE_CONNECTION",
+  "nativeScript": "infra/recovery/pg-native.sh",
+  "nodeOrSqlUsed": false,
+  "configuredHost": "127.0.0.1",
+  "exitCode": 1,
+  "rejectedUnixSocketHostGuard": true,
+  "reachedSourceTransaction": false,
+  "reachedPgDump": false,
+  "classification": "ENVIRONMENT_TRANSPORT_INCOMPATIBILITY_NOT_PRODUCT_BUG"
+}

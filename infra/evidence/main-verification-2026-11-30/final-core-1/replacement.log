@@ -1,0 +1,20 @@
+
+> blobbus@ test:replacement /workspace/scratch/988189d51dc5/work/BlobBus-unlib
+> pnpm --silent --filter '@blobbus/publisher...' --filter '@blobbus/demo-producer...' run build && pnpm --filter @blobbus/dashboard exec tsc -b && bash packages/db/test/postgres.sh ../../apps/publisher/test/replacement-operations.mjs
+
+TAP version 13
+# Subtest: RB-02: current authorization, idempotent intent, guarded same-nonce replacement and conservative failures
+ok 1 - RB-02: current authorization, idempotent intent, guarded same-nonce replacement and conservative failures
+  ---
+  duration_ms: 7232.737995
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7610.653491

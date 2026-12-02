@@ -197,6 +197,10 @@ test('Snapshot caps, invalid filters, revision bounds and publication replay ret
   const second = c.mutate(actor, 'CREATE', null, randomUUID(), fields()).body
     .draftId
   const page = pages.page(actor, input)
+  const colleague = { ...actor, id: randomUUID() }
+  assert.equal(pages.page(colleague, { ...input, mine: '1' }).totalMatched, '0')
+  assert.equal(pages.page(colleague, input).totalMatched, '2')
+  assert.throws(() => pages.page(actor, { cursor: page.nextCursor, mine: '1' }), /CURSOR_CONTEXT_MISMATCH/)
   assert.throws(
     () => pages.page(actor, { ...input, limit: '201' }),
     /INVALID_FILTER/,

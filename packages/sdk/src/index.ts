@@ -1,3 +1,4 @@
+import { tracedFetch as fetch } from '@blobbus/observability/tracing'
 import {
   checkpointReceipt,
   signedCheckpoint,

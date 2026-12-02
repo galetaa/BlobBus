@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: identity plans require drained finalized history and every active account family to be settled
+ok 1 - identity plans require drained finalized history and every active account family to be settled
+  ---
+  duration_ms: 436.250279
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1171.734833

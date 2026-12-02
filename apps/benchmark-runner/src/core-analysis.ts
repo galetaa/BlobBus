@@ -16,7 +16,7 @@ const observations = z
     uniqueFinalizedPayloadBytes: z.number().int().nonnegative().optional(),
   })
   .passthrough()
-const name = z.string().regex(/^[a-z0-9_]+(?:\.(?:[0-9]+|fixed)){0,2}$/)
+const name = z.string().regex(/^[a-z0-9_]+(?:\.(?:[0-9]+|fixed)){0,2}(?:\.selected)?$/)
 const legacy = z
   .object({
     files: z.array(

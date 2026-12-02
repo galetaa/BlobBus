@@ -18,7 +18,8 @@ const wei = z
   .regex(/^(0|[1-9][0-9]*)$/)
   .transform(BigInt)
 const envelope = z.object({
-  mode: z.literal('training-grid').optional(),
+  mode: z.enum(['training-grid', 'held-out-selected']).optional(),
+  selectionSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   resources: z.object({ totalBudgetWei: z.string() }),
   scenario: key,
   seed: nat,
@@ -272,6 +273,10 @@ async function auditLedger(
 // Restrict all user-supplied paths to fixed filenames or names from the regenerated result.
 export async function verifyCore(dir: string) {
   const source = await readFile(join(dir, 'manifest.json'))
+  if (JSON.parse(source.toString()).version === 'bb1-research-replay-v1') {
+    const { verifyExperiment } = await import('./verify-experiment.js')
+    return verifyExperiment(dir)
+  }
   const m = envelope.parse(JSON.parse(source.toString()))
   const result = z
     .object({
@@ -293,10 +298,13 @@ export async function verifyCore(dir: string) {
         String(m.seed),
         m.content,
         m.fee,
-        m.mode ?? (m.presets.length === 1 ? m.presets[0]! : 'paired'),
+        m.mode === 'held-out-selected' ? 'selected'
+          : m.mode ?? (m.presets.length === 1 ? m.presets[0]! : 'paired'),
         target,
         '--budget-wei',
         m.resources.totalBudgetWei,
+        ...(m.mode === 'held-out-selected'
+          ? ['--selection-file', join(dir, 'training-selection.json'), '--selection-sha256', m.selectionSha256 ?? ''] : []),
         ...(result.reviewSha256
           ? ['--review-sha256', result.reviewSha256]
           : []),

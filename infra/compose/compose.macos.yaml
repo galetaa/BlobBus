@@ -1,0 +1,97 @@
+# Standalone local-demo profile for macOS/Docker Desktop.
+# Do NOT merge with compose.yaml: it binds a host Unix socket directory.
+# Keep the same image pins, service names, secrets and persistent volume names.
+x-container: &container
+  read_only: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  pids_limit: 256
+  cpus: 2
+  mem_limit: 768m
+  networks: [storage]
+  group_add: ["${BB_HOST_GID:?}"]
+  tmpfs: ['/tmp:rw,nosuid,nodev,size=32m,mode=1777']
+  profiles: [local-demo]
+x-pg: &pg
+  <<: *container
+  image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+  user: "999:999"
+x-minio: &minio
+  <<: *container
+  image: bitnamilegacy/minio:2025.7.23-debian-12-r5@sha256:6dabb4a2088c9a79908de3bc05f4586c23ad2182c8908e7e3acbf61c1467fb20
+  user: "1001:0"
+services:
+  postgres:
+    <<: *pg
+    environment:
+      POSTGRES_USER: bb_admin
+      POSTGRES_DB: blobbus
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+    # /tmp is an explicit Linux socket location even when the default socket
+    # path fails. Keep the compiled-in default available on Linux tmpfs too:
+    # the upstream entrypoint needs it while creating a fresh database.
+    command: [postgres, -c, 'unix_socket_directories=/tmp,/var/run/postgresql', -c, unix_socket_permissions=0770, -c, 'listen_addresses=*']
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=32m,mode=1777
+      - /var/run/postgresql:rw,nosuid,nodev,size=1m,mode=0770,uid=999,gid=999
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [storage, local_db_host]
+    ports: ['127.0.0.1:15432:5432']
+    secrets: [db_admin]
+    healthcheck:
+      test: [CMD-SHELL, 'PGPASSWORD="$$(cat /run/secrets/db_admin)" psql -XqtA -U bb_admin -d postgres -h 127.0.0.1 -c "SELECT 1" | grep -qx 1']
+      interval: 2s
+      timeout: 5s
+      retries: 40
+  postgres-bootstrap:
+    <<: *pg
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      PGDATABASE: postgres
+      PGUSER: bb_admin
+      PGHOST: postgres
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - 'export PGPASSWORD="$$(cat /run/secrets/db_admin)"; exec psql -Xq -v ON_ERROR_STOP=1 -f /init/macos-installation.sql'
+    volumes:
+      - ${BB_STORAGE_STATE:?}/credentials/roles:/run/roles:ro
+      - ./installation.sql:/init/installation.sql:ro
+      - ./macos-installation.sql:/init/macos-installation.sql:ro
+      - ../postgres:/init/bootstrap:ro
+    secrets: [db_admin]
+  minio:
+    <<: *minio
+    environment:
+      MINIO_ROOT_USER: bb_archive_admin
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_admin
+      MINIO_BROWSER: "off"
+    entrypoint: [/opt/bitnami/minio/bin/minio]
+    command: [server, /bitnami/minio/data, --address, ':9000', --console-address, '127.0.0.1:9001']
+    secrets: [minio_admin]
+    volumes:
+      - objects:/bitnami/minio/data
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, --output, /dev/null, http://127.0.0.1:9000/minio/health/ready]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+  archive-bootstrap:
+    <<: *minio
+    depends_on:
+      minio: {condition: service_healthy}
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - 'export MC_CONFIG_DIR=/tmp/mc MC_HOST_store="http://bb_archive_admin:$$(cat /run/secrets/minio_admin)@minio:9000"; exec mc mb --ignore-existing store/blobbus-archive'
+    secrets: [minio_admin]
+networks:
+  storage: {internal: true}
+  local_db_host: {}
+volumes:
+  pgdata: {}
+  objects: {}
+secrets:
+  db_admin: {file: "${BB_STORAGE_STATE:?}/credentials/db_admin"}
+  minio_admin: {file: "${BB_STORAGE_STATE:?}/credentials/minio_admin"}

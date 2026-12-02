@@ -11,10 +11,12 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[2]
 FORMAT = "blobbus-release-candidate-v1"
 SOURCE_ROOTS = [".node-version", ".github", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
-             "tsconfig.base.json", "eslint.config.js", "apps", "contracts", "packages", "fixtures",
+             "tsconfig.base.json", "eslint.config.js", "Makefile", "apps", "contracts", "packages", "fixtures",
              "scripts", "docs", "appendices", "SPEC_BASELINE.md",
              "README.md", "CHANGELOG.md"]
 BENCHMARK_INPUTS = "scripts/release/benchmark-inputs.txt"
+RECOVERY_INPUTS = "scripts/release/recovery-inputs.txt"
+MAIN_EVIDENCE_INPUTS = "scripts/release/main-evidence-inputs.txt"
 APPS = ["publisher", "reader", "dashboard", "demo-producer", "demo-consumer", "benchmark-runner"]
 STORES = {"publisher", "reader", "control", "bb_cloud", "producer", "consumer", "direct"}
 
@@ -73,6 +75,10 @@ def source_paths(commit):
     require(re.fullmatch("[0-9a-f]{40}", commit), "invalid source revision")
     infra = git("ls-tree", "-z", "--name-only", commit + ":infra").split(b"\0")
     paths = SOURCE_ROOTS + ["infra/" + path_name(name.decode()) for name in infra if name and name != b"evidence"]
+    # Main-line acceptance status is delivered with new candidates. Preserve
+    # the exact source set of older commits which predate that register.
+    if git("ls-tree", commit, "--", "R1_STATUS.md"):
+        paths.append("R1_STATUS.md")
     # Older candidates predate the packaged Benchmark Lab inputs.
     if git("ls-tree", commit, "--", BENCHMARK_INPUTS):
         inputs = git("show", commit + ":" + BENCHMARK_INPUTS).decode().splitlines()
@@ -80,6 +86,29 @@ def source_paths(commit):
         for name in inputs:
             require(re.fullmatch(r"infra/evidence/[A-Za-z0-9._/-]+", name), "invalid benchmark input path")
             paths.append(path_name(name))
+    # Native version-transition exercises use a small, digest-pinned historical
+    # candidate. Version this explicit input list; never recursively ship the
+    # whole evidence tree or alter the source set of older candidates.
+    if git("ls-tree", commit, "--", RECOVERY_INPUTS):
+        inputs = git("show", commit + ":" + RECOVERY_INPUTS).decode().splitlines()
+        require(inputs and len(set(inputs)) == len(inputs), "empty or duplicate recovery input")
+        for name in inputs:
+            require(re.fullmatch(r"infra/evidence/release-[A-Za-z0-9._-]+/candidate\.tar\.gz", name), "invalid recovery input path")
+            require(git("ls-tree", commit, "--", name), "missing recovery input")
+            paths.append(path_name(name))
+    # A versioned, explicit list makes R1 status/verification links portable.
+    # Evidence is data: accept only regular committed files under main-*.
+    # Older releases without this list retain their original source inventory.
+    if git("ls-tree", commit, "--", MAIN_EVIDENCE_INPUTS):
+        inputs = git("show", commit + ":" + MAIN_EVIDENCE_INPUTS).decode().splitlines()
+        require(inputs and len(set(inputs)) == len(inputs), "empty or duplicate main evidence input")
+        for name in inputs:
+            require(re.fullmatch(r"infra/evidence/main-[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+", name), "invalid main evidence input path")
+            name = path_name(name)
+            entry = git("ls-tree", "-z", commit, "--", name).split(b"\0")
+            require(len(entry) == 2 and not entry[1] and entry[0].split(b"\t", 1)[0].split()[:2] in
+                    ([b"100644", b"blob"], [b"100755", b"blob"]), "missing or non-regular main evidence input")
+            paths.append(name)
     return paths
 
 

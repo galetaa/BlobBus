@@ -4,6 +4,7 @@ import process from 'node:process'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
+import { URL } from 'node:url'
 export async function editProfileInTwoSessions(
   t,
   { origin, password, workspace, eventId, withRuntimeOutage },
@@ -125,6 +126,7 @@ export async function editProfileInTwoSessions(
       const response = await failed
       assert.equal(response.status(), 503)
       assert.equal((await response.json()).error.code, 'CLOUD_UNAVAILABLE')
+      const failedRequestId = (await response.json()).error.requestId
       const retry = desktop.getByRole('button', {
         name: 'Повторить сохранение',
       })
@@ -132,6 +134,14 @@ export async function editProfileInTwoSessions(
       const refresh = await onResponse(desktop, url, 'GET')
       assert.equal(refresh.status(), 503)
       assert.equal(await field(desktop).inputValue(), draft)
+      await desktop.getByText(/^Данные устарели\. Последняя успешная синхронизация:/).first().waitFor()
+      const diagnostic = desktop.getByRole('alert').filter({ hasText: failedRequestId })
+      await diagnostic.getByText('Безопасная диагностика', { exact: true }).click()
+      const support = JSON.parse(await diagnostic.locator('pre.support-bundle').textContent())
+      assert.equal(support.requestId, failedRequestId)
+      assert.equal(support.code, 'CLOUD_UNAVAILABLE')
+      assert.equal(support.method, 'PATCH')
+      assert(!JSON.stringify(support).includes(draft), 'profile text must not enter support diagnostics')
       assert.equal(await desktop.getByText(/^Сохранена версия/).count(), 0)
       assert.equal(
         await desktop
@@ -164,11 +174,14 @@ export async function editProfileInTwoSessions(
     assert.equal(await field(mobile).inputValue(), draft)
   }
   await desktop
-    .getByRole('link', { name: 'Рабочие пространства', exact: true })
+    .getByRole('link', { name: 'Общие данные', exact: true })
     .click()
   await desktop.getByRole('button', { name: 'Создать представление' }).click()
   await desktop.getByLabel('Название представления').fill('Общий срез GPU')
   await desktop.getByLabel('Видимость').selectOption('WORKSPACE')
+  const filters = desktop.getByLabel('Фильтры в формате JSON', { exact: true })
+  const savedContext = JSON.parse(await filters.inputValue())
+  await filters.fill(JSON.stringify({ ...savedContext, serviceClass: 2, sequenceFrom: '10' }))
   const viewsUrl = origin + '/bff/v1/workspaces/' + workspace + '/views'
   const committed = onResponse(desktop, viewsUrl, 'POST')
   await desktop.getByRole('button', { name: 'Сохранить запись' }).click()
@@ -197,12 +210,26 @@ export async function editProfileInTwoSessions(
   )
   assert.equal(shared.revision, revision)
   assert.equal(shared.name, 'Общий срез GPU')
+  assert.equal(shared.filters.appId, savedContext.appId)
+  assert.equal(shared.filters.serviceClass, 2)
+  const applyView = desktop.locator('article').filter({ hasText: 'Общий срез GPU' })
+    .getByRole('link', { name: 'Применить представление', exact: true })
+  const target = new URL(await applyView.getAttribute('href'), origin)
+  assert.equal(target.pathname, '/events')
+  assert.deepEqual(Object.fromEntries(target.searchParams), { serviceClass: '2', sequenceFrom: '10' })
   await capture(
     'SC-029',
     mobile,
     mobile.locator('article').filter({ hasText: 'Общий срез GPU' }),
     { resource: 'sharedView', resourceId, revision },
   )
+  await applyView.click()
+  await desktop.waitForURL((url) => url.pathname === '/events')
+  await desktop.getByRole('heading', { name: 'События и восстановление', exact: true }).waitFor()
+  assert.equal(await desktop.getByText('Проверьте фильтры в адресе страницы.', { exact: true }).count(), 0)
+  await desktop.getByText(/^Фильтры событий/).click()
+  assert.equal(await desktop.getByLabel('Класс обслуживания', { exact: true }).inputValue(), '2')
+  assert.equal(await desktop.getByLabel('С позиции', { exact: true }).inputValue(), '10')
   await desktop.goto(origin + '/workspaces/' + eventId)
   await desktop.getByRole('button', { name: 'Добавить заметку' }).click()
   assert.equal(
@@ -267,6 +294,7 @@ export async function editProfileInTwoSessions(
           origin: 'HTTP loopback',
           sessions: 'Two isolated Chromium contexts on one computer',
           readerMetadata: 'Synthetic fixed response for event-note lookup',
+          savedEventView: { applied: true, applicationContextChecked: true, applicationIdExcludedFromReaderQuery: true, serviceClass: '2', sequenceFrom: '10' },
           captures,
         },
         null,

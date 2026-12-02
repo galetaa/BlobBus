@@ -1,0 +1,80 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1001", "status": "VERIFIED", "newlyVerified": 1}
+(node:46) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1002", "status": "VERIFIED", "newlyVerified": 2}
+(node:71) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1003", "status": "VERIFIED", "newlyVerified": 3}
+(node:96) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1004", "status": "VERIFIED", "newlyVerified": 4}
+(node:121) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/training/1005", "status": "VERIFIED", "newlyVerified": 5}
+(node:146) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2001", "status": "VERIFIED", "newlyVerified": 6}
+(node:227) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2002", "status": "VERIFIED", "newlyVerified": 7}
+(node:252) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2003", "status": "VERIFIED", "newlyVerified": 8}
+(node:277) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2004", "status": "VERIFIED", "newlyVerified": 9}
+(node:302) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2005", "status": "VERIFIED", "newlyVerified": 10}
+(node:327) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2006", "status": "VERIFIED", "newlyVerified": 11}
+(node:352) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2007", "status": "VERIFIED", "newlyVerified": 12}
+(node:377) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2008", "status": "VERIFIED", "newlyVerified": 13}
+(node:402) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2009", "status": "VERIFIED", "newlyVerified": 14}
+(node:427) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2010", "status": "VERIFIED", "newlyVerified": 15}
+(node:452) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2011", "status": "VERIFIED", "newlyVerified": 16}
+(node:477) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2012", "status": "VERIFIED", "newlyVerified": 17}
+(node:502) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2013", "status": "VERIFIED", "newlyVerified": 18}
+(node:527) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2014", "status": "VERIFIED", "newlyVerified": 19}
+(node:552) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2015", "status": "VERIFIED", "newlyVerified": 20}
+(node:577) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2016", "status": "VERIFIED", "newlyVerified": 21}
+(node:602) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2017", "status": "VERIFIED", "newlyVerified": 22}
+(node:627) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2018", "status": "VERIFIED", "newlyVerified": 23}
+(node:652) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2019", "status": "VERIFIED", "newlyVerified": 24}
+(node:677) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"task": "core/W1-01/pseudorandom/medium/held-out/2020", "status": "VERIFIED", "newlyVerified": 25}
+{"status": "COMPLETE", "scope": "DECLARED_SLICE", "coverage": {"expected": 25, "observed": {"VERIFIED": 25}, "coreCells": 1, "fullCoreCells": 150, "completeCoreCells": 1}, "report": "reports/1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5.md", "reportSha256": "1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5", "g7": "NOT_CLOSED_BY_SIMULATION"}

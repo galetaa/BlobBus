@@ -1,0 +1,138 @@
+{
+  "format": "blobbus-clean-candidate-qualification-v1",
+  "observedAt": "2026-11-30T04:33:32.847349+00:00",
+  "sourceCommit": "c0f64e49fe51b77e957face29f78cdd66ce7a39c",
+  "candidateManifestSha256": "221d753bb5f97ba7268ec3bb954da3c14330433ef9fe5ca09ceb456a3cd24ba7",
+  "buildSha256": "c43849313086116155562f2ee6b7ced16adb9fe6223421b6de266b7c206d8894",
+  "candidatePath": "/workspace/scratch/988189d51dc5/work/releases/r1-c0f64e49fe51",
+  "candidateMembers": 2151,
+  "candidateBytes": 311679372,
+  "localQualification": "PASSED",
+  "technicalReleaseAcceptance": "BLOCKED",
+  "independentHumanAcceptance": false,
+  "prepare": {
+    "exitCode": 0,
+    "state": "PREPARED",
+    "offline": true,
+    "sourceMethod": "git archive exact commit, no Git history or prior build directory",
+    "mandatoryChecks": [
+      "frozen root and M0 dependency install",
+      "fresh pnpm build",
+      "native publisher recovery signature backend",
+      "packaged Benchmark Lab pinned inputs and both ZIP exports",
+      "protocol vectors",
+      "Foundry contract tests including 256 fuzz runs",
+      "CycloneDX and notices",
+      "portable configuration",
+      "seven fresh/repeated migration ledgers"
+    ]
+  },
+  "integrity": {
+    "exitCode": 0,
+    "result": {
+      "commit": "c0f64e49fe51b77e957face29f78cdd66ce7a39c",
+      "sha256": "221d753bb5f97ba7268ec3bb954da3c14330433ef9fe5ca09ceb456a3cd24ba7",
+      "buildSha256": "c43849313086116155562f2ee6b7ced16adb9fe6223421b6de266b7c206d8894",
+      "members": 2151,
+      "configuration": {
+        "state": "PASSED",
+        "profile": "ci",
+        "applicationSha256": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+        "chainId": "31337",
+        "registry": "0x1111111111111111111111111111111111111111",
+        "files": 8,
+        "sha256": "e0f5e44ef98fda2f932d947fd5c87dae6489da8c9ec71285b4c11ceb64dad60e"
+      },
+      "migrations": {
+        "publisher": 23,
+        "reader": 24,
+        "control": 22,
+        "bb_cloud": 4,
+        "producer": 3,
+        "consumer": 3,
+        "direct": 1
+      },
+      "state": "INTEGRITY_VERIFIED"
+    }
+  },
+  "r1Gate": {
+    "exitCode": 6,
+    "result": {
+      "commit": "c0f64e49fe51b77e957face29f78cdd66ce7a39c",
+      "sha256": "221d753bb5f97ba7268ec3bb954da3c14330433ef9fe5ca09ceb456a3cd24ba7",
+      "buildSha256": "c43849313086116155562f2ee6b7ced16adb9fe6223421b6de266b7c206d8894",
+      "members": 2151,
+      "configuration": {
+        "state": "PASSED",
+        "profile": "ci",
+        "applicationSha256": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+        "chainId": "31337",
+        "registry": "0x1111111111111111111111111111111111111111",
+        "files": 8,
+        "sha256": "e0f5e44ef98fda2f932d947fd5c87dae6489da8c9ec71285b4c11ceb64dad60e"
+      },
+      "migrations": {
+        "publisher": 23,
+        "reader": 24,
+        "control": 22,
+        "bb_cloud": 4,
+        "producer": 3,
+        "consumer": 3,
+        "direct": 1
+      },
+      "state": "BLOCKED",
+      "scope": "R1",
+      "blockers": [
+        "FIXTURE_PROFILE_NO_LIVE_DEPLOYMENT",
+        "MISSING_ACCEPTANCE_DOSSIER",
+        "MISSING_ACCEPTANCE_PIN",
+        "MISSING_TRUSTED_REVIEWER_SIGNERS"
+      ]
+    }
+  },
+  "installation": {
+    "state": "PASSED",
+    "runtime": "/workspace/scratch/988189d51dc5/work/installed-r1-c0f64e49fe51",
+    "hasGitHistory": false,
+    "runtimeMode": "0o700",
+    "checkedInstalledFiles": 2138,
+    "manifestFilesUnchanged": true,
+    "candidateManifestUnchanged": true,
+    "procedure": "scripts/release/README.md: copy source, overlay build, frozen offline pnpm install",
+    "checks": [
+      {
+        "name": "installed-offline-install",
+        "state": "PASSED",
+        "exitCode": 0,
+        "durationMs": 3382,
+        "log": "installed-offline-install.log"
+      },
+      {
+        "name": "installed-browser",
+        "state": "PASSED",
+        "exitCode": 0,
+        "durationMs": 44138,
+        "log": "installed-browser.log"
+      },
+      {
+        "name": "installed-full-backup",
+        "state": "PASSED",
+        "exitCode": 0,
+        "durationMs": 10414,
+        "log": "installed-full-backup.log"
+      }
+    ]
+  },
+  "scopeLimits": [
+    "Same host and existing verified pnpm store; no independent human clean-room acceptance.",
+    "Solc 0.8.30 uses the recorded solc-js/Emscripten wrapper; no native-solc claim.",
+    "Chromium 143.0.7499.0 is the available explicit executable, not the lockfile-pinned Playwright download.",
+    "CI fixture profile; no live EL/CL, Docker, cloud-provider, reference-host performance or RPO/RTO qualification.",
+    "Restored PostgreSQL and SQLite test targets are disposable, STOPPED/DENY_ALL was asserted before cleanup; no live activation.",
+    "No signed acceptance dossier or trusted reviewer signer was supplied; gate correctly remains BLOCKED."
+  ],
+  "toolchain": "toolchain.json",
+  "commandsDriver": "install-and-qualify.py",
+  "rawInstalledObservation": "installed-result.json",
+  "uiEvidence": "installed-ui/"
+}

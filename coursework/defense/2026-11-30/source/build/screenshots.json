@@ -1,0 +1,102 @@
+{
+  "prepared": {
+    "path": "assets/prepared.png",
+    "crop": {
+      "left": 0.19399707174231332,
+      "top": 0.08233532934131736,
+      "right": 0.35212298682284043,
+      "bottom": 0.7818145759762526
+    },
+    "fit": "cover",
+    "sourceRectPx": [
+      265,
+      110,
+      620,
+      181.49572649572653
+    ],
+    "sourceSizePx": [
+      1366,
+      1336
+    ]
+  },
+  "accepted": {
+    "path": "assets/accepted.png",
+    "crop": {
+      "left": 0.21961932650073207,
+      "top": 0.734107997265892,
+      "right": 0.32650073206442165,
+      "bottom": 0.14183477341372075
+    },
+    "fit": "cover",
+    "sourceRectPx": [
+      300,
+      1074,
+      620,
+      181.49572649572653
+    ],
+    "sourceSizePx": [
+      1366,
+      1463
+    ]
+  },
+  "draft": {
+    "path": "assets/draft.png",
+    "crop": {
+      "left": 0.21815519765739386,
+      "top": 0.249396621078037,
+      "right": 0.2796486090775988,
+      "bottom": 0.5885657355610021
+    },
+    "fit": "cover",
+    "sourceRectPx": [
+      298,
+      310,
+      686,
+      201.4127906976744
+    ],
+    "sourceSizePx": [
+      1366,
+      1243
+    ]
+  },
+  "confirmation": {
+    "path": "assets/confirmation.png",
+    "crop": {
+      "left": 0.22767203513909223,
+      "top": 0.8278443113772455,
+      "right": 0.3096632503660322,
+      "bottom": 0.033264865617602016
+    },
+    "fit": "cover",
+    "sourceRectPx": [
+      311,
+      1106,
+      632,
+      185.5581395348837
+    ],
+    "sourceSizePx": [
+      1366,
+      1336
+    ]
+  },
+  "stages": {
+    "path": "assets/stages.png",
+    "crop": {
+      "left": 0.02448210922787194,
+      "top": 0.16203703703703703,
+      "right": 0.504708097928437,
+      "bottom": 0.49814276485788117
+    },
+    "fit": "cover",
+    "sourceRectPx": [
+      26,
+      70,
+      500,
+      146.80232558139534
+    ],
+    "sourceSizePx": [
+      1062,
+      432
+    ]
+  }
+}

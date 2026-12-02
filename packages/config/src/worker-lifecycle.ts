@@ -14,13 +14,16 @@ export function workerLifecycle(onStop?: () => void) {
     get stopping() {
       return stopping
     },
-    ready() {
+    ready(port?: number) {
       if (announced || stopping) return
       announced = true
       if (process.connected && process.send)
-        process.send({ state: 'RUNNING' }, (error: Error | null) => {
-          if (error) stop()
-        })
+        process.send(
+          { state: 'RUNNING', ...(port === undefined ? {} : { port }) },
+          (error: Error | null) => {
+            if (error) stop()
+          },
+        )
     },
     close() {
       process.off('SIGINT', stop)

@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: 512 singleton streams cannot change producer service, credits or deprive a third producer
+ok 1 - 512 singleton streams cannot change producer service, credits or deprive a third producer
+  ---
+  duration_ms: 441.262025
+  type: 'test'
+  ...
+# {"weights":{},"baselineScans":487,"splitScans":1068,"splitHeads":160,"splitCandidates":163}
+# {"weights":{"0x0000000000000000000000000000000000000001":7,"0x0000000000000000000000000000000000000002":2},"baselineScans":487,"splitScans":1514,"splitHeads":160,"splitCandidates":160}
+# Subtest: deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+ok 2 - deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+  ---
+  duration_ms: 1315.599347
+  type: 'test'
+  ...
+# {"baselineScans":487,"splitScans":1227,"queuedPerProducer":5000}
+# Subtest: bounded discovery rotates past 128 producers without stream-dependent starvation
+ok 3 - bounded discovery rotates past 128 producers without stream-dependent starvation
+  ---
+  duration_ms: 2897.721075
+  type: 'test'
+  ...
+# Subtest: concurrent empty progress has one CAS winner and survives a new worker process
+ok 4 - concurrent empty progress has one CAS winner and survives a new worker process
+  ---
+  duration_ms: 370.910356
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5230.361924

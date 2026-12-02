@@ -89,6 +89,13 @@ test('a dead launcher leaves no orphan dashboard or stale record', { skip: !supp
   await s.save(launcher.p.pid)
   launcher.p.kill('SIGKILL')
   await launcher.ended
+  const control = new URL('../src/local-launcher-control.ts', import.meta.url)
+  const script = `import { controlLocalLauncher } from ${JSON.stringify(control.href)};
+    await controlLocalLauncher(process.argv[1], 'stop')`
+  await assert.rejects(exec(process.execPath, ['--input-type=module', '-e', script, dirname(s.file)], {
+    env: { ...process.env, BB_MAIN_DEMO_RECOVER_STALE: '1' },
+  }), /LOCAL_LAUNCHER_UNREACHABLE/)
+  assert.equal(JSON.parse(await readFile(s.file, 'utf8')).pid, launcher.p.pid)
   await s.recover()
   assert.deepEqual(await dashboard.ended, { code: 0, signal: null })
   await assert.rejects(readFile(s.file), { code: 'ENOENT' })

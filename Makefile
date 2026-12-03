@@ -22,8 +22,10 @@ TAILSCALE ?= 0
 COURSEWORK_ENV = BB_COURSEWORK_PNPM="$(PNPM)" BB_COURSEWORK_NODE="$(NODE)"
 START_ENV = BB_ALLOW_LOCAL_HTTP="$(LOCAL_HTTP)" BB_TAILSCALE_HTTP="$(if $(filter 1,$(TAILSCALE)),true,false)" BB_TAILSCALE_HOST="$(TAILSCALE_HOST)"
 LEGACY_PROJECTS ?=
+STAND_WORKSPACE ?=
+CAMPAIGN = python3 -B scripts/ops-campaign.py $(if $(strip $(STAND_WORKSPACE)),--workspace "$(STAND_WORKSPACE)",)
 
-.PHONY: help install build setup up migrate start resume dev stop status logs down legacy-down setup-code check test test-contracts
+.PHONY: run run-status demo-stop help install build setup up migrate start resume dev stop status logs down legacy-down setup-code check test test-contracts
 
 help:
 	@printf '%s\n' \
@@ -36,7 +38,10 @@ help:
 	  '  make setup-code  Get the setup code for the first administrator' \
 	  '  make status      Show the running service status' \
 	  '  make logs        Show the last 100 lines of the local-demo launcher log' \
-	  '  make stop        Stop the application and containers and keep local-demo data' \
+	  '  make run         Start or resume all 5024 simulation groups in the background' \
+	  '  make stop        Pause the campaign and wait for saved progress (otherwise stop the demo)' \
+	  '  make run-status  Show the saved campaign position and worker state' \
+	  '  make demo-stop   Stop the application and containers and keep demo data' \
 	  '  make down        Remove the coursework local-demo containers, volumes and local state' \
 	  '  make legacy-down LEGACY_PROJECTS=...  Remove the specified legacy demo projects' \
 	  '' \
@@ -82,7 +87,7 @@ resume:
 logs:
 	@tail -n 100 "$(BB_INFRA_STATE_DIR)/local-demo/apps/launcher.log"
 
-stop:
+demo-stop:
 	$(COURSEWORK_ENV) $(NODE) packages/ops/src/coursework-demo.mjs stop
 
 down:
@@ -99,16 +104,29 @@ start:
 
 resume: start
 
-stop:
+demo-stop:
 	$(NODE) packages/ops/src/dev.ts stop $(PROFILE_FLAGS)
 
 down:
-	$(MAKE) stop
+	$(MAKE) demo-stop
 	$(PNPM) infra:down -- $(PROFILE_FLAGS)
 
 legacy-down:
 	@printf '%s\n' 'legacy-down is available only for the default local-demo' >&2; exit 2
 endif
+
+run:
+	@$(CAMPAIGN) start
+
+run-status:
+	@$(CAMPAIGN) status
+
+stop:
+	@if [ "$(PROFILE)" = local-demo ] && [ -z "$(strip $(CONFIG)$(BB_CONFIG_FILE))" ]; then \
+	  result=0; $(CAMPAIGN) pause || result=$$?; \
+	  if [ "$$result" != 3 ]; then exit "$$result"; fi; \
+	fi; \
+	$(MAKE) --no-print-directory demo-stop
 
 dev: resume
 

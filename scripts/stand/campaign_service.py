@@ -232,10 +232,12 @@ class Campaign:
             return view, 1 if view["state"] in ("INTERRUPTED","FAILED","BLOCKED_RESOURCE") else 0
 
     def pause(self, wait_seconds):
-        if not self.installation.exists():
+        if not self.control.is_dir():
             return self.status(), 3
         with (self.control/"commands.lock").open("a+b") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
+            if not self.installation.exists():
+                return self.status(), 3
             if self.busy():
                 if not self.pause_request.exists():
                     atomic_json(self.pause_request, {"operation":"pause","requestedAt":time.time()})

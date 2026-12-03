@@ -193,8 +193,7 @@ export async function* cohort(
         rowBytes,
         rowsSha256: hash.copy().digest('hex'),
       })
-      await options.pause.save(cursor)
-      return
+      if (await options.pause.save(cursor) !== 'continue') return
     }
     const next = points.next()
     if (next.done) {

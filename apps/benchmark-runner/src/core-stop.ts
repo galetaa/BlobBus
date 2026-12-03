@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import {
   closeSync,
   fsyncSync,
@@ -82,13 +82,13 @@ const snapshot = z.object({
         journal: z.string().regex(/^[a-z0-9_.-]{1,100}$/),
         accepted: natural,
         refusalAttempts: natural,
-        dispatched: natural,
-        included: natural,
-        finalized: natural,
         applied: natural,
         unmined: natural,
         provisional: natural,
-      }),
+      }).and(z.union([
+        z.object({ dispatched: natural, included: natural, finalized: natural }),
+        z.object({ requests: natural, uniqueOffered: natural, diagnosticApplied: natural }),
+      ])),
     )
     .max(100),
 })
@@ -129,10 +129,19 @@ function lastState(dir: string) {
   const ended = terminal(dir)
   if (ended) return ended
   const worker = workerState(dir)
-  if (worker === 'EXITED')
-    return (
-      terminal(dir) ?? { status: 'FAILED' as const, error: 'WORKER_EXITED' }
-    )
+  if (worker === 'EXITED') {
+    const ended = terminal(dir)
+    if (ended) return ended
+    const saved = readOptional(join(dir, 'checkpoint.json'))
+    if (saved !== null) {
+      const checkpoint = z.object({ version: z.literal('bb1-group-checkpoint-v1'), generation: z.uuid(),
+        workerSha256: z.string(), offered: natural, pauseRequested: z.boolean(), modelTimeMs: natural }).parse(JSON.parse(saved))
+      const sameWorker = createHash('sha256').update(readFileSync(join(dir, 'worker.json'))).digest('hex') === checkpoint.workerSha256
+      return { status: checkpoint.pauseRequested && sameWorker ? 'PAUSED_CHECKPOINTED' as const : 'INTERRUPTED' as const,
+        checkpoint: checkpoint.generation, committedOffers: checkpoint.offered, modelTimeMs: checkpoint.modelTimeMs }
+    }
+    return { status: 'FAILED' as const, error: 'WORKER_EXITED' }
+  }
   return {
     status: stopPending(dir) ? ('STOPPING' as const) : ('RUNNING' as const),
     worker,

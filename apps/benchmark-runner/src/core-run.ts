@@ -11,7 +11,6 @@ import {
   readFileSync,
   statfsSync,
   writeFileSync,
-  renameSync,
 } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { coreProfile, json } from './core-profile.js'
@@ -21,20 +20,13 @@ import { cohort } from './cohort.js'
 import { CoreReplay } from './core-replay.js'
 import { digest } from './plan.js'
 
-function publish(dir: string, file: string, body: unknown) {
-  const temp = join(dir, file + '.tmp')
-  writeFileSync(temp, json(body) + '\n', {
-    flag: 'wx',
-    mode: 0o600,
-    flush: true,
-  })
-  renameSync(temp, join(dir, file))
-  syncDirectory(dir)
-}
+import { GroupCheckpoint, PausedCheckpoint, publishJson as publish, type CohortHeader } from './group-checkpoint.js'
+
 export async function runCore(
   args: string[],
   replayStop?: StopBoundary,
   managedControl?: string,
+  campaignControl?: string,
 ) {
   if (!args[5]) throw Error('MISSING_OUTPUT_DIRECTORY')
   const options = coreOptions(args.slice(6), true)
@@ -62,27 +54,27 @@ export async function runCore(
     if (space.bavail * space.bsize < BigInt(reviewed.minimumOutputBytes))
       throw Error('INSUFFICIENT_STORAGE')
   }
-  mkdirSync(dir, { mode: 0o700 })
-  syncDirectory(dirname(dir))
+  const group = campaignControl ? new GroupCheckpoint(dir, campaignControl, manifest, args) : undefined
+  if (group) group.openDirectory()
+  else { mkdirSync(dir, { mode: 0o700 }); syncDirectory(dirname(dir)) }
   const files: Journal[] = []
   try {
     publish(dir, 'worker.json', workerIdentity())
-    publish(dir, 'manifest.json', manifest)
-    if (selection) {
+    if (!group?.saved) publish(dir, 'manifest.json', manifest)
+    if (selection && !group?.saved) {
       writeFileSync(join(dir, 'training-selection.json'), selection.bytes, { flag: 'wx', mode: 0o600, flush: true })
       syncDirectory(dir)
     }
     if (reviewed) publish(dir, 'dry-run.json', reviewed)
-    const journal = (name: string) => {
-      const j = new Journal(name + '.jsonl.gz', dir)
-      files.push(j)
-      return j
-    }
-    const input = journal('cohort')
+    const names = ['cohort', ...configurations.map(c => c.journal)]
+    if (group) await group.openJournals(names, files)
+    else for (const name of names) files.push(new Journal(name + '.jsonl.gz', dir))
+    const input = files[0]!
     const engines = new Map<string, CoreReplay>()
-    let inputDigest = '',
-      offered = 0,
-      lastOfferAt = 0
+    let header = group?.saved?.header
+    let inputDigest = group?.saved?.inputDigest ?? '',
+      offered = group?.saved?.offered ?? 0,
+      lastOfferAt = group?.saved?.lastAt ?? 0
     const start = performance.now()
     const startedAt = new Date().toISOString()
     let lastSample = -Infinity
@@ -95,7 +87,7 @@ export async function runCore(
       if (phase === next && now - lastSample < 1000) return
       phase = next
       lastSample = now
-      publish(dir, 'progress.json', {
+      const sample = {
         startedAt,
         sampledAt: new Date().toISOString(),
         elapsedMs: Math.floor(now - start),
@@ -107,7 +99,9 @@ export async function runCore(
           journal,
           ...engine.progress(),
         })),
-      })
+      }
+      group?.recordProgress(sample)
+      publish(dir, 'progress.json', sample)
     }
     let stop: StopBoundary | undefined
     function shouldStop(phase: StopBoundary['phase'], atMs: number) {
@@ -128,13 +122,49 @@ export async function runCore(
       }
       return requested
     }
-    for await (const entry of cohort(
+    function initialize(entry: CohortHeader) {
+      const producers = entry.application.allowedProducerEpochs.map(
+        (g) => g.producer,
+      )
+      for (const [i, config] of configurations.entries()) {
+        const target = files[i + 1]!
+        engines.set(
+          config.journal,
+          new CoreReplay(
+            plan,
+            model,
+            trace,
+            config.preset,
+            producers,
+            row.producerWeights ?? [1],
+            fixed,
+            (kind, item) => target.row({ kind, ...item }),
+            {
+              ...(config.timeoutMs !== null && {
+                timeoutMs: config.timeoutMs,
+              }),
+              ...(config.fillBasisPoints !== null && {
+                fillBasisPoints: config.fillBasisPoints,
+              }),
+            },
+          ),
+        )
+      }
+    }
+    if (header) { initialize(header); await group!.restore(engines, header) }
+    const resume = group?.resumeCursor()
+    if (!inputDigest) for await (const entry of cohort(
       row,
       seed,
       content,
       plan.version,
       plan.timeline.warmup + plan.timeline.steady,
       {
+        ...(resume && { resume }),
+        ...(group && { pause: {
+          requested: () => group.due(),
+          save: cursor => group.save({ header: header!, offered, lastAt: lastOfferAt, inputDigest, cursor }, files, engines),
+        } }),
         stopGeneration: () => shouldStop('GENERATING', lastOfferAt),
         onVerifiedOffer(e, t) {
           offered++
@@ -146,33 +176,8 @@ export async function runCore(
     )) {
       input.row(entry)
       if (entry.kind === 'manifest') {
-        const producers = entry.application.allowedProducerEpochs.map(
-          (g) => g.producer,
-        )
-        for (const config of configurations) {
-          const target = journal(config.journal)
-          engines.set(
-            config.journal,
-            new CoreReplay(
-              plan,
-              model,
-              trace,
-              config.preset,
-              producers,
-              row.producerWeights ?? [1],
-              fixed,
-              (kind, item) => target.row({ kind, ...item }),
-              {
-                ...(config.timeoutMs !== null && {
-                  timeoutMs: config.timeoutMs,
-                }),
-                ...(config.fillBasisPoints !== null && {
-                  fillBasisPoints: config.fillBasisPoints,
-                }),
-              },
-            ),
-          )
-        }
+        header = entry
+        initialize(entry)
         progress('GENERATING', 0)
       }
       if (entry.kind === 'complete' || entry.kind === 'stopped') {
@@ -191,7 +196,8 @@ export async function runCore(
       throw Error('REVIEWED_WORKLOAD_CHANGED')
     // During drain, each boundary precedes all work at that timestamp. Keep
     // all policies on the same clock so that a stop can be replayed exactly.
-    for (let at = lastOfferAt; at < plan.censorAtMs; at += plan.fees.slotMs) {
+    for (let at = group?.saved?.drainAt ?? lastOfferAt; at < plan.censorAtMs; at += plan.fees.slotMs) {
+      if (group?.due() && !stop) group.save({ header: header!, offered, lastAt: lastOfferAt, inputDigest, drainAt: at }, files, engines)
       shouldStop('DRAINING', at)
       const end = Math.min(at + plan.fees.slotMs - 1, plan.censorAtMs - 1)
       for (const engine of engines.values()) engine.advance(end)
@@ -237,6 +243,7 @@ export async function runCore(
     )
       throw Error('REVIEWED_WORKLOAD_CHANGED')
     publish(dir, 'result.json', result)
+    group?.retire()
     return {
       directory: dir,
       status: result.status,
@@ -246,8 +253,12 @@ export async function runCore(
       results,
     }
   } catch (e) {
+    if (e instanceof PausedCheckpoint || group?.recoverable()) {
+      for (const f of files) f.suspend()
+      throw e
+    }
     for (const f of files) f.close()
     publish(dir, 'failure.json', { status: 'FAILED' })
     throw e
-  }
+  } finally { group?.close() }
 }

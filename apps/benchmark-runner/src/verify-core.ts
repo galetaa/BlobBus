@@ -371,7 +371,7 @@ export async function verifyCore(dir: string) {
       )
       const counters = progress.policies.find((p) => p.journal === journal)
       check(
-        counters &&
+        counters && 'dispatched' in counters &&
           Object.entries(a.progress).every(
             ([k, v]) => counters[k as keyof typeof a.progress] === v,
           ),

@@ -1,3 +1,4 @@
+import { PausedCheckpoint } from './group-checkpoint.js'
 import { once } from 'node:events'
 import { failureTimeline } from './faults.js'
 import { verifyCohort } from './verify-cohort.js'
@@ -115,11 +116,11 @@ async function main() {
     if (isResearchRun(args.slice(2))) {
       const { runExperiment } = await import('./experiment-run.js')
       const { json } = await import('./core-profile.js')
-      console.log(json(await runExperiment(args.slice(2))))
+      console.log(json(await runExperiment(args.slice(2), undefined, undefined, undefined, process.env.BB_CAMPAIGN_CONTROL_DIR)))
       return
     }
     const { runCore, json } = await import('./core-run.js')
-    console.log(json(await runCore(args.slice(2))))
+    console.log(json(await runCore(args.slice(2), undefined, undefined, process.env.BB_CAMPAIGN_CONTROL_DIR)))
     return
   }
   if (
@@ -257,6 +258,10 @@ async function main() {
     )
 }
 main().catch((error: Error) => {
+  if (error instanceof PausedCheckpoint) {
+    console.log(JSON.stringify({ status: 'PAUSED_CHECKPOINTED', directory: error.directory, offered: error.offered }))
+    return
+  }
   console.error(error.message)
   process.exitCode = 1
 })

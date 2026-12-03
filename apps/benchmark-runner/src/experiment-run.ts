@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { setImmediate } from 'node:timers/promises'
 import { loadApplicationManifest, verifyEnvelope } from '@blobbus/config'
@@ -12,17 +12,14 @@ import { failureTimeline } from './faults.js'
 import { experimentOptions, experimentPolicy, experimentProfile, type ExperimentProfile } from './experiments.js'
 import { ResearchReplay } from './research-replay.js'
 
-function publish(dir: string, name: string, value: unknown) {
-  const temporary = join(dir, name + '.tmp')
-  writeFileSync(temporary, json(value) + '\n', { flag: 'wx', mode: 0o600, flush: true })
-  renameSync(temporary, join(dir, name)); syncDirectory(dir)
-}
-function source(profile: ExperimentProfile, stopGeneration?: () => boolean) {
+import { GroupCheckpoint, PausedCheckpoint, publishJson as publish, applicationFromHeader, type CohortHeader } from './group-checkpoint.js'
+
+function source(profile: ExperimentProfile, controls: NonNullable<Parameters<typeof cohort>[5]> = {}) {
   return cohort(profile.row, profile.seed, profile.content, profile.plan.version,
     profile.plan.timeline.warmup + profile.plan.timeline.steady, {
       scenarioId: profile.selected.scenarioId,
       ...(profile.selected.adversarial && { adversarial: profile.selected.adversarial }),
-      ...(stopGeneration && { stopGeneration }),
+      ...controls,
     })
 }
 export async function previewExperiment(profile: ExperimentProfile) {
@@ -52,21 +49,27 @@ export async function previewExperiment(profile: ExperimentProfile) {
   }
   return { ...result, previewSha256: digest(json(result)) }
 }
-export async function runExperiment(args: string[], replayStop?: StopBoundary, managedControl?: string, maxOutputBytes?: number) {
+export async function runExperiment(args: string[], replayStop?: StopBoundary, managedControl?: string, maxOutputBytes?: number, campaignControl?: string) {
   if (!args[5]) throw Error('MISSING_OUTPUT_DIRECTORY')
   const options = experimentOptions(args.slice(6)), profile = await experimentProfile(args.slice(0, 5), options)
-  const dir = resolve(args[5]); mkdirSync(dir, { mode: 0o700 }); syncDirectory(dirname(dir))
+  const dir = resolve(args[5])
+  const group = campaignControl ? new GroupCheckpoint(dir, campaignControl, profile.manifest, args) : undefined
+  if (group) group.openDirectory()
+  else { mkdirSync(dir, { mode: 0o700 }); syncDirectory(dirname(dir)) }
   const files: Journal[] = [], engines = new Map<string, ResearchReplay>()
-  const journal = (name: string) => { const j = new Journal(name + '.jsonl.gz', dir); files.push(j); return j }
-  let requests = 0, lastAt = 0, inputDigest = '', stop: StopBoundary | undefined
+  let header = group?.saved?.header
+  let requests = group?.saved?.offered ?? 0, lastAt = group?.saved?.lastAt ?? 0,
+    inputDigest = group?.saved?.inputDigest ?? '', stop: StopBoundary | undefined
   const start = performance.now(), startedAt = new Date().toISOString()
   let lastProgress = -Infinity, lastPhase = ''
   function progress(phase: string, atMs: number) {
     if (phase === lastPhase && performance.now() - lastProgress < 1000) return
     lastProgress = performance.now(); lastPhase = phase
-    publish(dir, 'progress.json', { startedAt, sampledAt: new Date().toISOString(),
+    const sample = { startedAt, sampledAt: new Date().toISOString(),
       elapsedMs: Math.floor(performance.now() - start), phase, modelTimeMs: atMs,
-      offered: requests, plannedOffers: null, policies: [...engines].map(([journal, e]) => ({ journal, ...e.progress() })) })
+      offered: requests, plannedOffers: null, policies: [...engines].map(([journal, e]) => ({ journal, ...e.progress() })) }
+    group?.recordProgress(sample)
+    publish(dir, 'progress.json', sample)
   }
   function shouldStop(phase: StopBoundary['phase'], atMs: number) {
     if (stop) return true
@@ -83,22 +86,37 @@ export async function runExperiment(args: string[], replayStop?: StopBoundary, m
     return requested
   }
   try {
-    publish(dir, 'worker.json', workerIdentity()); publish(dir, 'manifest.json', profile.manifest)
-    const input = journal('cohort')
+    publish(dir, 'worker.json', workerIdentity())
+    if (!group?.saved) publish(dir, 'manifest.json', profile.manifest)
+    const names = ['cohort', ...profile.configurations.map(c => c.journal)]
+    if (group) await group.openJournals(names, files)
+    else for (const name of names) files.push(new Journal(name + '.jsonl.gz', dir))
+    const input = files[0]!
     let application: ReturnType<typeof loadApplicationManifest> | undefined
-    for await (const entry of source(profile, () => shouldStop('GENERATING', lastAt))) {
+    function initialize(entry: CohortHeader) {
+      application = applicationFromHeader(entry)
+      const grants = entry.application.allowedProducerEpochs.map((g) => g.producer)
+      for (const [i, config] of profile.configurations.entries()) {
+        const out = files[i + 1]!, policy = experimentPolicy(profile.variant, config.preset)
+        if (!group?.saved) out.row({ kind: 'RESEARCH_POLICY', preset: config.preset, policy, experimentSha256: profile.manifest.research.experimentSha256 })
+        engines.set(config.journal, new ResearchReplay(profile.plan, profile.model, profile.trace,
+          config.preset, grants, profile.row.producerWeights ?? [1], profile.fixed,
+          (kind, item) => out.row({ kind, ...item }), policy, profile.failure))
+      }
+    }
+    if (header) { initialize(header); await group!.restore(engines, header) }
+    const resume = group?.resumeCursor()
+    if (!inputDigest) for await (const entry of source(profile, {
+      stopGeneration: () => shouldStop('GENERATING', lastAt),
+      ...(resume && { resume }),
+      ...(group && { pause: { requested: () => group.due(),
+        save: cursor => group.save({ header: header!, offered: requests, lastAt, inputDigest, cursor }, files, engines),
+      } }),
+    })) {
       input.row(entry)
       if (entry.kind === 'manifest') {
-        application = loadApplicationManifest(Buffer.from(JSON.stringify(entry.application) + '\n'), entry.manifestSha256,
-          new Map([[entry.application.schemas[0]!.file, Buffer.from(entry.schemaFileUtf8)]]))
-        const grants = entry.application.allowedProducerEpochs.map((g) => g.producer)
-        for (const config of profile.configurations) {
-          const out = journal(config.journal), policy = experimentPolicy(profile.variant, config.preset)
-          out.row({ kind: 'RESEARCH_POLICY', preset: config.preset, policy, experimentSha256: profile.manifest.research.experimentSha256 })
-          engines.set(config.journal, new ResearchReplay(profile.plan, profile.model, profile.trace,
-            config.preset, grants, profile.row.producerWeights ?? [1], profile.fixed,
-            (kind, item) => out.row({ kind, ...item }), policy, profile.failure))
-        }
+        header = entry
+        initialize(entry)
         progress('GENERATING', 0)
       } else if (entry.kind === 'offered') {
         if (!application) throw Error('MISSING_RESEARCH_MANIFEST')
@@ -114,7 +132,8 @@ export async function runExperiment(args: string[], replayStop?: StopBoundary, m
       }
     }
     if (!inputDigest || engines.size !== profile.configurations.length) throw Error('INCOMPLETE_RESEARCH_INPUT')
-    for (let at = lastAt; at < profile.plan.censorAtMs; at += profile.plan.fees.slotMs) {
+    for (let at = group?.saved?.drainAt ?? lastAt; at < profile.plan.censorAtMs; at += profile.plan.fees.slotMs) {
+      if (group?.due() && !stop) group.save({ header: header!, offered: requests, lastAt, inputDigest, drainAt: at }, files, engines)
       shouldStop('DRAINING', at)
       const end = Math.min(at + profile.plan.fees.slotMs - 1, profile.plan.censorAtMs - 1)
       for (const engine of engines.values()) engine.advance(end)
@@ -133,10 +152,15 @@ export async function runExperiment(args: string[], replayStop?: StopBoundary, m
       experimentSha256: profile.manifest.research.experimentSha256,
       inputDigest, offered: requests, files: files.map((j) => j.finish()), results }
     publish(dir, 'result.json', result)
+    group?.retire()
     return { directory: dir, ...result, resultSha256: digest(readFileSync(join(dir, 'result.json'))) }
   } catch (error) {
+    if (error instanceof PausedCheckpoint || group?.recoverable()) {
+      for (const j of files) j.suspend()
+      throw error
+    }
     for (const j of files) j.close()
     publish(dir, 'failure.json', { version: 'bb1-research-failure-v1', status: 'FAILED' })
     throw error
-  }
+  } finally { group?.close() }
 }

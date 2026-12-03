@@ -9,7 +9,8 @@ export interface CohortCheckpointFile {
 }
 export interface CohortPause {
   requested(): boolean
-  save(file: CohortCheckpointFile): void | Promise<void>
+  // Return 'continue' for a periodic snapshot during an uninterrupted run.
+  save(file: CohortCheckpointFile): void | 'continue' | Promise<void | 'continue'>
 }
 export interface CohortResume extends CohortCheckpointFile {
   // Exact UTF-8 bytes of previously yielded data rows, each followed by LF.

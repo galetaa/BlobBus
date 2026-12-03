@@ -2,11 +2,14 @@
 """Start, inspect and pause the full local simulation without touching application services."""
 import argparse
 from collections import Counter
+from datetime import datetime
 import fcntl
+import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
+import sqlite3
 import stat
 import subprocess
 import sys
@@ -47,7 +50,10 @@ def read(path):
 
 
 def optional(path):
-    return read(path) if path.is_file() else {}
+    try:
+        return read(path)
+    except FileNotFoundError:
+        return {}
 
 
 def digest(path):
@@ -69,6 +75,74 @@ def private_directory(path):
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def model_phase_progress(sample, design):
+    """Fraction of the frozen model clock window for the sampled phase."""
+    phase = sample.get("phase")
+    if phase not in ("GENERATING", "DRAINING") or "modelTimeMs" not in sample:
+        return None
+    timeline = design["timelineMs"]
+    last_offer_ms = timeline["warmup"] + timeline["steady"]
+    start, end = (
+        (0, last_offer_ms)
+        if phase == "GENERATING"
+        else (last_offer_ms, design["analysis"]["censorAtMs"])
+    )
+    if end <= start:
+        return None
+    position = min(end, max(start, sample["modelTimeMs"]))
+    return {
+        "phase": phase,
+        "modelTimeMs": sample["modelTimeMs"],
+        "windowStartMs": start,
+        "windowEndMs": end,
+        "modelTimePercent": round(100 * (position - start) / (end - start), 2),
+    }
+
+
+def generation_speed(directory, sample):
+    """Measure a short contiguous window from this generator invocation only."""
+    if sample.get("phase") != "GENERATING" or not sample.get("elapsedMs"):
+        return {}
+    history = directory / "progress-history.sqlite"
+    try:
+        db = sqlite3.connect(history.as_uri() + "?mode=ro", uri=True, timeout=0)
+        try:
+            rows = db.execute("SELECT json_gzip FROM samples ORDER BY id DESC LIMIT 32").fetchall()
+        finally:
+            db.close()
+    except sqlite3.OperationalError:
+        # The group may just be opening or closing the progress database.
+        return {}
+    oldest = sample
+    for (blob,) in rows:
+        previous = json.loads(gzip.decompress(blob))
+        if previous["startedAt"] != sample["startedAt"] or previous["phase"] != sample["phase"]:
+            break
+        elapsed = sample["elapsedMs"] - previous["elapsedMs"]
+        if elapsed < 0:
+            continue
+        if elapsed > 30000:
+            break
+        oldest = previous
+    seconds = (sample["elapsedMs"] - oldest["elapsedMs"]) / 1000
+    if seconds <= 0 or oldest["offered"] > sample["offered"]:
+        return {}
+    return {
+        "offeredEventsPerSecond": round((sample["offered"] - oldest["offered"]) / seconds, 2),
+        "sampleSeconds": round(seconds, 3),
+        "sampledAt": sample["sampledAt"],
+    }
+
+
+def replay_sample(study, source):
+    manifest = optional(source / "manifest.json")
+    if manifest:
+        for folder in (study / "replay-tmp").glob("*/run"):
+            if optional(folder / "manifest.json") == manifest:
+                return optional(folder / "progress.json")
+    return {}
 
 
 class Campaign:
@@ -200,15 +274,19 @@ class Campaign:
 
     def status(self):
         if not self.installation.exists():
-            return {"state": "NOT_STARTED", "total": GROUPS}
+            return {"state": "NOT_STARTED", "verified": 0, "total": GROUPS, "overallPercent": 0.0}
         plan = read(self.study / "plan.json")
         runner = optional(self.study / "status.json")
         service = optional(self.control / "service.json")
         receipts = self.study / "receipts"
         done = {
-            p.relative_to(receipts).with_suffix("").as_posix() for p in receipts.rglob("*.json")
+            p.relative_to(receipts).with_suffix("").as_posix(): p.stat().st_mtime
+            for p in receipts.rglob("*.json")
         }
-        active = next((t["id"] for t in plan["tasks"] if t["id"] not in done), None)
+        tasks = plan["tasks"]
+        done = {t["id"]: done[t["id"]] for t in tasks if t["id"] in done}
+        next_task = next((t for t in tasks if t["id"] not in done), None)
+        active = next_task["id"] if next_task else None
         busy = self.busy()
         if busy:
             state = "PAUSING" if self.pause_request.exists() else "RUNNING"
@@ -230,6 +308,22 @@ class Campaign:
             "directory": str(self.study),
             "planSha256": read(self.installation)["planSha256"],
         }
+        view["overallPercent"] = round(100 * len(done) / len(tasks), 2)
+        now = time.time()
+        view["speed"] = {
+            "verifiedGroupsLastHour": sum(now - 3600 < stamp <= now for stamp in done.values())
+        }
+        if next_task:
+            stage = (next_task["kind"], next_task["split"])
+            members = [t["id"] for t in tasks if (t["kind"], t["split"]) == stage]
+            verified = sum(member in done for member in members)
+            view["stage"] = {
+                "kind": stage[0],
+                "split": stage[1],
+                "verified": verified,
+                "total": len(members),
+                "percent": round(100 * verified / len(members), 2),
+            }
         if runner.get("phase") and runner.get("task") == active:
             view["phase"] = runner["phase"]
         if active:
@@ -240,6 +334,20 @@ class Campaign:
                 view["progress"] = {
                     k: progress[k] for k in ("phase", "offered", "modelTimeMs") if k in progress
                 }
+            sample = {}
+            phase = view.get("phase")
+            if (
+                phase == "RUN"
+                and busy
+                and progress.get("startedAt")
+                and service.get("state") == "RUNNING"
+                and datetime.fromisoformat(progress["startedAt"]).timestamp()
+                >= service["startedAt"]
+            ):
+                sample = progress
+                view["speed"].update(generation_speed(directory, sample))
+            elif phase == "VERIFY" and busy:
+                sample = replay_sample(self.study, directory)
             checkpoint = directory / "checkpoint.json"
             try:
                 saved = read(checkpoint)
@@ -248,6 +356,13 @@ class Campaign:
             else:
                 view["checkpoint"] = str(checkpoint)
                 view["saved"] = {k: saved[k] for k in ("offered", "phase") if k in saved}
+                if not busy and phase == "RUN":
+                    sample = saved
+            if sample:
+                design = read(self.runtime / "apps/benchmark-runner/protocol/design.json")
+                measured = model_phase_progress(sample, design)
+                if measured:
+                    view["phaseProgress"] = {"operation": phase, **measured}
         if not busy and runner.get("reason") is not None:
             view["reason"] = runner["reason"]
         if not busy and runner.get("reasons"):
@@ -265,7 +380,12 @@ class Campaign:
                 except BlockingIOError:
                     return self.status(), 0
                 if optional(self.study / "status.json").get("status") == "COMPLETE":
-                    return {"state": "COMPLETE", "verified": GROUPS, "total": GROUPS}, 0
+                    return {
+                        "state": "COMPLETE",
+                        "verified": GROUPS,
+                        "total": GROUPS,
+                        "overallPercent": 100.0,
+                    }, 0
                 self.verify_runtime(config)
                 if digest(self.study / "plan.json") != config["planSha256"]:
                     raise ValueError("Frozen plan has changed")

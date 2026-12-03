@@ -1,3 +1,10 @@
+import {
+  encodeCursor,
+  restoreCursor,
+  type CohortPause,
+  type CohortResume,
+  type HeldOffer,
+} from './cohort-checkpoint.js'
 import type { AdversarialScenario } from './faults.js'
 import { randomStream } from './random.js'
 import { createHash } from 'node:crypto'
@@ -53,6 +60,8 @@ export async function* cohort(
     onVerifiedPreload?: (event: VerifiedRecord) => void
     boundary?: BoundaryScenario
     adversarial?: AdversarialScenario
+    pause?: CohortPause
+    resume?: CohortResume
   } = {},
 ) {
   if (!Number.isSafeInteger(horizonMs) || horizonMs < 1 || horizonMs > 1920000)
@@ -98,7 +107,7 @@ export async function* cohort(
     sha256Hex(manifestBytes),
     new Map([[schemaFile, schema]]),
   )
-  yield {
+  const header = {
     kind: 'manifest' as const,
     source: options.boundary ? 'SYNTHETIC_PRELOADED' : 'SYNTHETIC_OFFERED',
     scenario: options.scenarioId ?? row.id,
@@ -117,36 +126,86 @@ export async function* cohort(
     manifestSha256: manifest.digest,
     schemaFileUtf8: schema.toString('utf8'),
   }
-  const tips = new Map<string, { sequence: bigint; id: typeof zero }>(),
-    hash = createHash('sha256')
   const faults = options.adversarial
-  const chooseDuplicate = randomStream(version, seed, row.id, 'fault-duplicate')
-  const chooseInvalid = randomStream(
-    version,
-    seed,
-    row.id,
-    'fault-invalid-signature',
-  )
-  type Held = {
-    kind: 'offered'
-    ordinal: number
-    offeredAtMs: number
-    cohort: string
-    envelope: { producer: string; streamId: string }
-    injection: string
-    generatedAtMs: number
+  const inputSha256 = createHash('sha256').update(JSON.stringify([
+    row, seed, content, version, horizonMs, options.scenarioId ?? row.id,
+    options.boundary ?? null, faults ?? null, manifest.digest,
+  ])).digest('hex')
+  const restored = options.resume
+    ? await restoreCursor(options.resume, inputSha256, application.allowedProducerEpochs.length)
+    : undefined
+  const saved = restored?.data
+  if (saved && ((saved.source.kind === 'preloaded') !== !!options.boundary))
+    throw Error('COHORT_CURSOR_INPUT_MISMATCH')
+  const tips = new Map<string, { sequence: bigint; id: typeof zero }>()
+  if (saved) {
+    const streams = new Set(application.allowedProducerEpochs.map(grant => grant.streamId))
+    let generated = 0n
+    for (const [stream, sequence, id] of saved.tips) {
+      if (!streams.has(stream) || tips.has(stream) || sequence === '0')
+        throw Error('COHORT_CURSOR_INVALID_TIP')
+      tips.set(stream, { sequence: BigInt(sequence), id })
+      generated += BigInt(sequence)
+    }
+    const consumed = saved.source.kind === 'offered' ? saved.source.cursor.nextOrdinal - 1 : saved.source.index
+    if (generated !== BigInt(consumed) || (saved.source.kind === 'preloaded' && saved.rows !== consumed))
+      throw Error('COHORT_CURSOR_POSITION_MISMATCH')
   }
-  let pending: Held | undefined
-  let count = 0
+  const hash = restored?.hashState ?? createHash('sha256')
+  const chooseDuplicate = randomStream(version, seed, row.id, 'fault-duplicate', saved?.duplicateOffset)
+  const chooseInvalid = randomStream(version, seed, row.id, 'fault-invalid-signature', saved?.invalidOffset)
+  let pending: HeldOffer | undefined = saved?.pending ?? undefined
+  if (pending) {
+    const checked = await verifyEnvelope(pending.envelope, manifest)
+    const injection = faults?.injections.find(entry => entry.offeredOrdinal === pending!.ordinal)
+    if (injection?.kind !== 'withhold-predecessor' ||
+        pending.generatedAtMs + injection.releaseAfterMs !== pending.offeredAtMs ||
+        !checked.valid || checked.event.eventId !== pending.envelope.expectedEventId)
+      throw Error('COHORT_CURSOR_INVALID_HELD_OFFER')
+  }
+  let count = saved?.rows ?? 0
+  let rowBytes = saved?.rowBytes ?? 0
   function track<T>(record: T) {
-    hash.update(JSON.stringify(record) + '\n')
+    const bytes = Buffer.from(JSON.stringify(record) + '\n')
+    hash.update(bytes)
+    rowBytes += bytes.length
     count++
     return record
   }
-  const points = options.boundary
-    ? preloadedPoints(options.boundary)
-    : offered(row, seed, horizonMs, version)
-  for (const point of points) {
+  let preloadIndex = saved?.source.kind === 'preloaded' ? saved.source.index : 0
+  const workloads = options.boundary ? undefined
+    : offered(row, seed, horizonMs, version, saved?.source.kind === 'offered' ? saved.source.cursor : undefined)
+  const points = workloads ?? preloadedPoints(options.boundary!, preloadIndex)
+  if (!restored) yield header
+  for (;;) {
+    // All emissions for the preceding ordinal (including its duplicate and
+    // conflicting occurrence) must reach the consumer before this boundary.
+    if (options.pause?.requested()) {
+      const cursor = encodeCursor({
+        format: 'bb1-cohort-cursor-v1',
+        inputSha256,
+        source: workloads ? { kind: 'offered', cursor: workloads.checkpoint() } : { kind: 'preloaded', index: preloadIndex },
+        tips: Array.from(tips, ([stream, tip]) => [stream, tip.sequence.toString(), tip.id]),
+        duplicateOffset: chooseDuplicate.position(),
+        invalidOffset: chooseInvalid.position(),
+        pending: pending ?? null,
+        rows: count,
+        rowBytes,
+        rowsSha256: hash.copy().digest('hex'),
+      })
+      await options.pause.save(cursor)
+      return
+    }
+    const next = points.next()
+    if (next.done) {
+      if (!pending) break
+      const trailing = pending
+      pending = undefined
+      yield track(trailing)
+      continue
+    }
+    const point = next.value
+    if (options.boundary) preloadIndex++
     if (options.stopGeneration?.()) {
       yield {
         kind: 'stopped' as const,
@@ -294,7 +353,6 @@ export async function* cohort(
     }
     if (duplicate) yield track({ ...record, injection: 'DUPLICATE' })
   }
-  if (pending) yield track(pending)
   if (options.boundary) {
     yield {
       kind: 'preload-complete' as const,

@@ -29,7 +29,7 @@ const streamOffsets = z.strictObject({
   size: z.string(),
   serviceClass: z.string(),
 })
-const offeredCursor = z.strictObject({
+export const offeredCursor = z.strictObject({
   format: z.literal('bb1-offered-cursor-v1'),
   inputSha256: z.string().regex(/^[0-9a-f]{64}$/),
   nextOrdinal: z.number().int().positive(),
@@ -182,10 +182,12 @@ export interface BoundaryScenario {
 
 // Deliberately bypass modeled admission in W8. Position zero is a loaded
 // queue snapshot and has no offered-throughput or admission-latency sample.
-export function* preloadedPoints(b: BoundaryScenario) {
+export function* preloadedPoints(b: BoundaryScenario, firstIndex = 0) {
   if (b.preloadedEvents !== b.producers * b.perProducer)
     throw Error('INVALID_PRELOAD_SIZE')
-  for (let i = 0; i < b.preloadedEvents; i++) {
+  if (!Number.isSafeInteger(firstIndex) || firstIndex < 0 || firstIndex > b.preloadedEvents)
+    throw Error('INVALID_PRELOAD_CURSOR')
+  for (let i = firstIndex; i < b.preloadedEvents; i++) {
     const producerIndex = i % b.producers,
       sequenceIndex = Math.floor(i / b.producers)
     yield {

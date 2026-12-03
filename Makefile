@@ -46,7 +46,7 @@ help:
 	  '  make logs        Show the last 100 lines of the local-demo launcher log' \
 	  '  make run         Start or resume all 5024 simulation groups in the background' \
 	  '  make stop        Pause the campaign and wait for saved progress (otherwise stop the demo)' \
-	  '  make run-status  Show the saved campaign position and worker state' \
+	  '  make run-status  Show campaign progress and speed (FORMAT=json for scripts)' \
 	  '  make demo-stop   Stop the application and containers and keep demo data' \
 	  '  make down        Remove the main local-demo containers, volumes and local state' \
 	  '  make legacy-down LEGACY_PROJECTS=...  Remove the specified legacy demo projects' \
@@ -126,7 +126,7 @@ run:
 	@$(CAMPAIGN) start
 
 run-status:
-	@$(CAMPAIGN) status
+	@$(CAMPAIGN) status --format "$(or $(FORMAT),text)"
 
 stop:
 	@if [ "$(PROFILE)" = local-demo ] && [ -z "$(strip $(CONFIG)$(BB_CONFIG_FILE))" ]; then \

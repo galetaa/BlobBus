@@ -42,7 +42,7 @@ The default location is `.blobbus-stand` next to the repository's shared Git dir
 
 Disk space is allocated as results arrive. The worker checks space for the next group and its replay, and monitors free space during execution with a 2 GiB floor. If storage stops the campaign, free space on the workspace filesystem before resuming. Counts and durations refer to the local simulation.
 
-Read `overallPercent` as the percentage of planned groups with an independent verification receipt. Each group counts once, even though their runtimes vary. `stage.percent` uses only the current plan section, identified by `kind` and `split`. For example, core training has 750 groups. Use `watch -n 5 make run-status` for a live view.
+By default, `make run-status` prints a terminal summary. Use `make run-status FORMAT=json` for the detailed machine-readable output. Read `overallPercent` as the percentage of planned groups with an independent verification receipt. Each group counts once, even though their runtimes vary. `stage.percent` uses only the current plan section, identified by `kind` and `split`. For example, core training has 750 groups. Use `watch -n 5 make run-status` for a live view.
 
 Within a group, `phaseProgress.modelTimePercent` tracks the frozen model clock through the generation or drain window. The operation is `RUN` for the original simulation and `VERIFY` for its independent replay. When paused within a run, the percentage uses the durable checkpoint. Writing, auditing and finalizing have no measured phase percentage.
 

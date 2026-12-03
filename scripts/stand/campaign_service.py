@@ -492,9 +492,63 @@ class Campaign:
         return {}, code
 
 
+def format_status(view):
+    rows = [
+        ("Campaign", view["state"]),
+        (
+            "Overall",
+            f"{view['overallPercent']:.2f}%  ({view['verified']:,} / {view['total']:,} groups verified)",
+        ),
+    ]
+    if stage := view.get("stage"):
+        rows.append(
+            (
+                "Stage",
+                f"{stage['percent']:.2f}%  ({stage['verified']:,} / {stage['total']:,} verified in {stage['kind']}/{stage['split']})",
+            )
+        )
+    if group := view.get("nextUnverifiedGroup"):
+        rows.append(("Next unverified group", group))
+    if phase := view.get("phaseProgress"):
+        rows.append(
+            (
+                "Group phase",
+                f"{phase['modelTimePercent']:.2f}% of model time  ({phase['operation']} / {phase['phase']})",
+            )
+        )
+    elif view.get("phase"):
+        label = view["phase"]
+        if label == "RUN" and view.get("progress"):
+            label += " / " + view["progress"]["phase"]
+        rows.append(("Group phase", label))
+    if speed := view.get("speed"):
+        rate = speed.get("offeredEventsPerSecond")
+        rows.append(
+            (
+                "Generation speed",
+                (
+                    "No current sample"
+                    if rate is None
+                    else f"{rate:,.2f} events/s over {speed['sampleSeconds']:g} s"
+                ),
+            )
+        )
+        rows.append(("Groups verified (1h)", f"{speed['verifiedGroupsLastHour']:,}"))
+    if saved := view.get("saved"):
+        rows.append(
+            ("Saved checkpoint", f"{saved['offered']:,} offered events  ({saved['phase']})")
+        )
+    if view.get("reason"):
+        rows.append(("Reason", view["reason"]))
+    if view.get("reasons"):
+        rows.append(("Reasons", ", ".join(view["reasons"])))
+    return "\n".join(f"{label:<23} {value}" for label, value in rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["start", "pause", "status", "worker"])
+    parser.add_argument("--format", choices=("json", "text"), default="json")
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--wait-seconds", type=int, default=60)
     parser.add_argument("--lock-fd", type=int, help=argparse.SUPPRESS)
@@ -516,7 +570,11 @@ def main():
         result, code = campaign.pause(args.wait_seconds)
     else:
         result, code = campaign.status(), 0
-    print(json.dumps(result, indent=2))
+    print(
+        format_status(result)
+        if args.action == "status" and args.format == "text"
+        else json.dumps(result, indent=2)
+    )
     return code
 
 

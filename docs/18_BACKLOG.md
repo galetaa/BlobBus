@@ -98,13 +98,13 @@
 | BB-060 | P1 QA | Freeze hypotheses, metrics, workload matrix, tuning budget и seeds | BB-042, reference sources | Preregistered experiment manifest |
 | BB-061 | P1 TL | 8 comparator presets на общем codec/admission/fee engine | BB-047,060 | No privileged resources/future information |
 | BB-062 | P1 QA | Workload/fee trace generators и deterministic replay harness | BB-060,061 | Same offered cohort per paired run |
-| BB-063 | P1 BE | Benchmark run lifecycle, resumable export/checksums и analysis API | BB-062 | Incomplete run retained, status contract |
+| BB-063 | P1 BE | Benchmark run lifecycle, resumable export/checksums и analysis API; LOCAL_150GB lossless store, durable checkpoints и streaming resolver по стендовому §24 | BB-062 | Incomplete run retained; exact full roundtrip; pause/reboot/resume; LS-38–42, без сокращения матрицы |
 | BB-064 | P1 QA | Calibrate simulated gas against real execution на каждом fork | BB-024,063 | Error distribution и model correction |
 | BB-065 | P1 QA | Training/held-out paired comparisons и ablations | BB-058,064 | Raw runs, intervals, negative results |
 | BB-066 | P1 TL | Research report и корректная формулировка собственного вклада | BB-065 | Strong baseline comparison, limitations |
 | BB-067 | P0 QA | Сквозная P0 acceptance campaign G0–G4 | BB-039,041,049,053,057 | All mandatory P0 assertions pass |
 | BB-068 | P1 QA | R1 campaign G5–G7 и новые APP/CLOUD, предварительная traceability evidence | BB-040,055..059,065..067,081,082 | No unresolved S0/S1, G5–G7 ready; G8 после BB-069/070 |
-| BB-069 | P1 TL | Clean-room setup/run/recovery, README/API/runbooks и полный release/course bundle | BB-068,087 | Другой инженер повторяет demo |
+| BB-069 | P1 TL | Clean-room setup/run/recovery, README/API/runbooks и полный release/course bundle; общий возобновляемый стендовый цикл в 150 GB + 50 GB | BB-068,087 | Другой инженер повторяет demo; LS-37–43 проверяют полный storage/continuity контракт |
 | BB-070 | P1 TL | Ownership handoff, known limitations, roadmap, version freeze и финальное закрытие G8 | BB-069 | Подписанный финальный G0–G8 acceptance record |
 
 ## 8. Дополнения полного R1 для курсовой

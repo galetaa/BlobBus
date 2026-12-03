@@ -45,6 +45,12 @@ node "$producer" serve --db "$run_dir/producer.sqlite" \
 
 Результаты миграции, восстановления, проверки прав и остановки процесса приведены в [отчёте о каталоге](../../infra/evidence/local-draft-api.md).
 
+### Метрики каталога
+
+При настроенных `BB_METRICS_TOKEN_FILE` и `BB_METRICS_ENVIRONMENT` приватный HTTP API предоставляет защищённый `/metrics`. Credential передаётся только в `Authorization: Bearer`; без настроенного token-файла маршрут отсутствует. `blobbus_job_drafts{state="DRAFT"}` и `blobbus_job_drafts{state="PUBLISHED"}` показывают количество зафиксированных строк приложения из manifest, включая задания всех владельцев. Удалённый draft уменьшает счётчик; опубликованная запись сохраняется. Незавершённая SQLite-транзакция не становится успешным снимком метрик.
+
+`blobbus_job_draft_command_failures_total` учитывает завершённые ошибочные HTTP-команды с классами `create`, `update`, `delete`, `publish` и ограниченным набором причин: `UNAUTHORIZED`, `DENIED`, `CONFLICT`, `LIMITED`, `UNAVAILABLE`, `INVALID`. Счётчик относится к процессу и сбрасывается при его замене; повтор ошибочного HTTP-запроса считается новой попыткой. Для истории бизнес-команд используется durable audit. Чтение карточек, неизвестные маршруты и запросы мониторинга не увеличивают счётчик команд. Labels не содержат actor, job, event IDs, содержимое задания или credentials. [Проверки SQLite и HTTP](test/draft-metrics.test.mjs)
+
 ## Подписанная граница потока
 
 Миграция 003 добавляет журнал контрольных точек в SQLite. Передайте `prepare-checkpoint` общие параметры manifest, SQLite и `--command` с полями `commandKey` (UUID), `producer`, `producerEpoch`, `streamId`. По умолчанию команда фиксирует текущую голову outbox. Необязательный `lastSequence` выбирает существующую позицию или ноль. В обеих командах ниже используйте те же параметры manifest и SQLite.

@@ -1,0 +1,586 @@
+(node:2486) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> blobbus@ test:integration /workspace/scratch/988189d51dc5/work/BlobBus
+> pnpm -r --if-present run test:integration
+
+(node:2498) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: 16 of 17 workspace projects
+packages/db test:integration$ pnpm run build && bash test/postgres.sh
+packages/db test:integration: (node:2510) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/db test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/db test:integration: > @blobbus/db@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/db
+packages/db test:integration: > tsc -b
+packages/db test:integration: (node:2552) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/db test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/db test:integration: (node:2576) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/db test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/db test:integration: TAP version 13
+packages/db test:integration: # (node:2582) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/db test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/db test:integration: # Subtest: cloud SQL endpoints preserve DNS SNI and verify IPv4/IPv6 certificate identities without URI brackets
+packages/db test:integration: ok 1 - cloud SQL endpoints preserve DNS SNI and verify IPv4/IPv6 certificate identities without URI brackets
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 15.393606
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: # (node:2583) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/db test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/db test:integration: # Subtest: Independent schema upgrades, advisory lock, real runtime login grants and forensic records
+packages/db test:integration: ok 2 - Independent schema upgrades, advisory lock, real runtime login grants and forensic records
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 490.341706
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: # (node:2584) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/db test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/db test:integration: # Subtest: transaction observations measure acquisition separately and acknowledge only successful commit
+packages/db test:integration: ok 3 - transaction observations measure acquisition separately and acknowledge only successful commit
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 21.805388
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: # Subtest: failed acquisition and unknown commit cannot advance a successful-commit observation
+packages/db test:integration: ok 4 - failed acquisition and unknown commit cannot advance a successful-commit observation
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 0.739141
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: # Subtest: rollback and throwing telemetry never change the transaction result or cause a second commit
+packages/db test:integration: ok 5 - rollback and throwing telemetry never change the transaction result or cause a second commit
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 0.385079
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: # Subtest: out-of-order cloud observer detach cannot resurrect a closed registration
+packages/db test:integration: ok 6 - out-of-order cloud observer detach cannot resurrect a closed registration
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 0.637909
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: # Subtest: cloud observers restore only still-active registrations and each token detaches independently
+packages/db test:integration: ok 7 - cloud observers restore only still-active registrations and each token detaches independently
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 0.546922
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: 1..7
+packages/db test:integration: # tests 7
+packages/db test:integration: # suites 0
+packages/db test:integration: # pass 7
+packages/db test:integration: # fail 0
+packages/db test:integration: # cancelled 0
+packages/db test:integration: # skipped 0
+packages/db test:integration: # todo 0
+packages/db test:integration: # duration_ms 575.879836
+packages/db test:integration: Done
+packages/observability test:integration$ pnpm build && bash ../db/test/postgres.sh ../observability/test/collectors.integration.mjs
+packages/observability test:integration: (node:2636) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/observability test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/observability test:integration: > @blobbus/observability@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/observability
+packages/observability test:integration: > tsc -b
+packages/observability test:integration: (node:2678) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/observability test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/observability test:integration: (node:2702) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/observability test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/observability test:integration: TAP version 13
+packages/observability test:integration: # (node:2708) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/observability test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/observability test:integration: # Subtest: real runtime-role snapshots isolate contexts and count first accepted dispatch once
+packages/observability test:integration: ok 1 - real runtime-role snapshots isolate contexts and count first accepted dispatch once
+packages/observability test:integration:   ---
+packages/observability test:integration:   duration_ms: 298.618714
+packages/observability test:integration:   type: 'test'
+packages/observability test:integration:   ...
+packages/observability test:integration: 1..1
+packages/observability test:integration: # tests 1
+packages/observability test:integration: # suites 0
+packages/observability test:integration: # pass 1
+packages/observability test:integration: # fail 0
+packages/observability test:integration: # cancelled 0
+packages/observability test:integration: # skipped 0
+packages/observability test:integration: # todo 0
+packages/observability test:integration: # duration_ms 393.236046
+packages/observability test:integration: Done
+apps/dashboard test:integration$ tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/auth.test.mjs
+apps/demo-producer test:integration$ pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/demo-producer/test/integration/*.test.mjs
+apps/publisher test:integration$ pnpm --filter @blobbus/demo-producer build && pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/publisher/test/*.test.mjs
+apps/reader test:integration$ pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/*.test.mjs && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/retrieval-precondition.mjs && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/recovery-operations.mjs
+apps/reader test:integration: (node:2735) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: (node:2733) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:integration: (node:2728) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:integration: (node:2761) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: > @blobbus/reader@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/reader
+apps/reader test:integration: > tsc -b
+apps/demo-producer test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/demo-producer
+apps/demo-producer test:integration: > tsc -b
+apps/publisher test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/demo-producer
+apps/publisher test:integration: > tsc -b
+apps/dashboard test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/demo-producer
+apps/dashboard test:integration: > tsc -b
+apps/publisher test:integration: (node:2842) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: > @blobbus/publisher@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/publisher
+apps/publisher test:integration: > tsc -b
+apps/reader test:integration: (node:2914) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:integration: (node:2943) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:integration: (node:2952) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: (node:2988) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: TAP version 13
+apps/reader test:integration: # (node:2997) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:integration: (node:3038) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:integration: TAP version 13
+apps/dashboard test:integration: (node:3044) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:integration: TAP version 13
+apps/demo-producer test:integration: # (node:3050) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:integration: # (node:3057) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: (node:3064) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: (node:3093) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: TAP version 13
+apps/publisher test:integration: # (node:3104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:integration: # (node:3050) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/dashboard test:integration: # (node:3057) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/reader test:integration: # Subtest: Registry checkpoints use the deployed topic layout, bounded historical recovery, authorized signed prefixes and preserved contradictions
+apps/reader test:integration: ok 1 - Registry checkpoints use the deployed topic layout, bounded historical recovery, authorized signed prefixes and preserved contradictions
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 955.432763
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/demo-producer test:integration: # Subtest: Private HTTP CRUD checks live session, scope and job grants; CAS, snapshots, receipts and actor revocation persist
+apps/demo-producer test:integration: ok 1 - Private HTTP CRUD checks live session, scope and job grants; CAS, snapshots, receipts and actor revocation persist
+apps/demo-producer test:integration:   ---
+apps/demo-producer test:integration:   duration_ms: 709.466574
+apps/demo-producer test:integration:   type: 'test'
+apps/demo-producer test:integration:   ...
+apps/demo-producer test:integration: 1..1
+apps/demo-producer test:integration: # tests 1
+apps/demo-producer test:integration: # suites 0
+apps/demo-producer test:integration: # pass 1
+apps/demo-producer test:integration: # fail 0
+apps/demo-producer test:integration: # cancelled 0
+apps/demo-producer test:integration: # skipped 0
+apps/demo-producer test:integration: # todo 0
+apps/demo-producer test:integration: # duration_ms 1463.256928
+apps/reader test:integration: # (node:2998) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: # Subtest: Late 3/1/2 positions, competing occurrences, finality, orphan and alternate canonical copy
+apps/reader test:integration:     # Subtest: Scoped subscription, concurrent claims, fenced expiry, idempotent ACK, ten failures and replay
+apps/reader test:integration:     ok 1 - Scoped subscription, concurrent claims, fenced expiry, idempotent ACK, ten failures and replay
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 697.231715
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/demo-producer test:integration: Done
+packages/ops test:integration$ pnpm --silent --filter @blobbus/db run build && BB_TEST_CLOUD_TLS=1 bash ../db/test/postgres.sh ../ops/test/migrate.integration.mjs
+packages/ops test:integration: (node:3208) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # Subtest: Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+apps/publisher test:integration: ok 1 - Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 581.976345
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration:     # Subtest: HTTP poll and ACK require both current grants for this subscription
+apps/reader test:integration:     ok 2 - HTTP poll and ACK require both current grants for this subscription
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 351.494683
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/publisher test:integration: # Subtest: Authentic invalid version commits conflict evidence and blocks only its lane
+apps/publisher test:integration: ok 2 - Authentic invalid version commits conflict evidence and blocks only its lane
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 261.62081
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+apps/publisher test:integration: ok 3 - Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 151.210453
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration:     # Subtest: DLQ metadata snapshots stay bound to the subscription and remain stable across replay
+apps/reader test:integration:     ok 3 - DLQ metadata snapshots stay bound to the subscription and remain stable across replay
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 582.007491
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/reader test:integration:     1..3
+apps/reader test:integration: ok 2 - Late 3/1/2 positions, competing occurrences, finality, orphan and alternate canonical copy
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 2023.890642
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: # (node:2999) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: # Subtest: Range retry commits logs with cursor, preserves orphaned evidence, retains mixed record verdicts and halts on finalized contradiction
+apps/reader test:integration: ok 3 - Range retry commits logs with cursor, preserves orphaned evidence, retains mixed record verdicts and halts on finalized contradiction
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 936.952847
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/publisher test:integration: # Subtest: Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+apps/publisher test:integration: ok 4 - Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 214.045707
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+packages/ops test:integration: (node:3295) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # (node:3104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/publisher test:integration: # Subtest: T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+apps/publisher test:integration: ok 5 - T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 433.009286
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+packages/ops test:integration: (node:3309) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: # (node:3006) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: # Subtest: Missing and damaged sources preserve distinct observations through successful KZG recovery
+apps/reader test:integration: ok 4 - Missing and damaged sources preserve distinct observations through successful KZG recovery
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 2912.304408
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: 1..4
+apps/reader test:integration: # tests 7
+apps/reader test:integration: # suites 0
+apps/reader test:integration: # pass 7
+apps/reader test:integration: # fail 0
+apps/reader test:integration: # cancelled 0
+apps/reader test:integration: # skipped 0
+apps/reader test:integration: # todo 0
+apps/reader test:integration: # duration_ms 3448.088084
+packages/ops test:integration: (node:3335) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:integration: TAP version 13
+packages/ops test:integration: # (node:3347) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: (node:3415) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: (node:3458) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: TAP version 13
+apps/reader test:integration: # (node:3464) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # (node:3495) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: # (node:3464) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/reader test:integration: # Subtest: Archive retry binds the inspected generation under a real row lock and preserves its idempotent receipt
+apps/reader test:integration: ok 1 - Archive retry binds the inspected generation under a real row lock and preserves its idempotent receipt
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 242.345985
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: 1..1
+apps/reader test:integration: # tests 1
+apps/reader test:integration: # suites 0
+apps/reader test:integration: # pass 1
+apps/reader test:integration: # fail 0
+apps/reader test:integration: # cancelled 0
+apps/reader test:integration: # skipped 0
+apps/reader test:integration: # todo 0
+apps/reader test:integration: # duration_ms 979.755632
+apps/publisher test:integration: # (node:3536) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: (node:3592) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: (node:3636) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/reader test:integration: TAP version 13
+apps/reader test:integration: # (node:3642) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/reader test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # {"time":"2026-12-03T13:21:27.651Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"e78406b0-85f3-4285-bb21-c5247d17d733","trace_id":"8b6f8d1b50860d024ec750e1230d90e3","span_id":"abde561276ab80bc","status_code":200,"duration_seconds":0.017583413999999947}
+apps/publisher test:integration: # {"time":"2026-12-03T13:21:27.652Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"e78406b0-85f3-4285-bb21-c5247d17d733","trace_id":"8b6f8d1b50860d024ec750e1230d90e3","span_id":"abde561276ab80bc","operation":"http.server","status_code":200,"duration_seconds":0.018005657999999924,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-12-03T13:21:27.669Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"8c2a024c-850b-4386-89b3-6c77d95447e1","trace_id":"825a3124d30eb1033dd352bb0187daea","span_id":"a4fca4be396a2388","status_code":200,"duration_seconds":0.01021619700000008}
+apps/publisher test:integration: # {"time":"2026-12-03T13:21:27.669Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"8c2a024c-850b-4386-89b3-6c77d95447e1","trace_id":"825a3124d30eb1033dd352bb0187daea","span_id":"a4fca4be396a2388","operation":"http.server","status_code":200,"duration_seconds":0.010211870999999973,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-12-03T13:21:27.743Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","trace_id":"cd93bbf0154027ae8db3255e1f9215bd","event_id":"0x493d684ce01258aaf47148e5111b50b73b4a6700d99452352cf2ef8ad91c9d7a","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"c6ca58e412158027","parent_span_id":"99922210df8b63ff","operation":"admission","duration_seconds":0.06087630999999999,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-12-03T13:21:27.744Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"eaf115e6-8106-4d3d-8fec-2c4e3ba7c4e6","trace_id":"cd93bbf0154027ae8db3255e1f9215bd","span_id":"99922210df8b63ff","status_code":200,"duration_seconds":0.07222176400000001}
+apps/publisher test:integration: # {"time":"2026-12-03T13:21:27.744Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"eaf115e6-8106-4d3d-8fec-2c4e3ba7c4e6","trace_id":"cd93bbf0154027ae8db3255e1f9215bd","event_id":"0x493d684ce01258aaf47148e5111b50b73b4a6700d99452352cf2ef8ad91c9d7a","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"99922210df8b63ff","operation":"http.server","status_code":200,"duration_seconds":0.07252431899999999,"state":"SUCCEEDED"}
+apps/publisher test:integration: # Subtest: Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+apps/publisher test:integration:     # Subtest: T-REL-002 kill publisher before commit and after commit before reply
+apps/publisher test:integration:     ok 1 - T-REL-002 kill publisher before commit and after commit before reply
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 2401.306113
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     1..1
+apps/publisher test:integration: ok 6 - Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 4067.164747
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration: # (node:3642) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/reader test:integration: # Subtest: bounded recovery discovers an omitted finalized batch, verifies GAP and retains scan/ACK history across stale workers
+apps/reader test:integration: ok 1 - bounded recovery discovers an omitted finalized batch, verifies GAP and retains scan/ACK history across stale workers
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 406.31826
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: 1..1
+apps/reader test:integration: # tests 1
+apps/reader test:integration: # suites 0
+apps/reader test:integration: # pass 1
+apps/reader test:integration: # fail 0
+apps/reader test:integration: # cancelled 0
+apps/reader test:integration: # skipped 0
+apps/reader test:integration: # todo 0
+apps/reader test:integration: # duration_ms 1021.760628
+apps/reader test:integration: Done
+apps/publisher test:integration: # Subtest: Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+apps/publisher test:integration: ok 7 - Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 3492.409082
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+apps/publisher test:integration: ok 8 - A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 135.309413
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+apps/publisher test:integration: ok 9 - PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 242.205799
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+apps/publisher test:integration: ok 10 - An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 78.12249
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+apps/publisher test:integration: ok 11 - Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 183.364013
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+apps/publisher test:integration: ok 12 - Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 106.348372
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+apps/publisher test:integration: ok 13 - Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 354.817781
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+apps/publisher test:integration: ok 14 - Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 232.61795
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+packages/ops test:integration: # Subtest: root migration command checks the owner and reconciles per-schema commits after a failed run
+packages/ops test:integration: ok 1 - root migration command checks the owner and reconciles per-schema commits after a failed run
+packages/ops test:integration:   ---
+packages/ops test:integration:   duration_ms: 13229.174584
+packages/ops test:integration:   type: 'test'
+packages/ops test:integration:   ...
+packages/ops test:integration: 1..1
+packages/ops test:integration: # tests 1
+packages/ops test:integration: # suites 0
+packages/ops test:integration: # pass 1
+packages/ops test:integration: # fail 0
+packages/ops test:integration: # cancelled 0
+packages/ops test:integration: # skipped 0
+packages/ops test:integration: # todo 0
+packages/ops test:integration: # duration_ms 13307.230927
+packages/ops test:integration: Done
+apps/publisher test:integration: # Subtest: T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+apps/publisher test:integration: ok 15 - T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 21566.065983
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"readyMs":15128.753281000001,"continuedMs":15234.273755000002,"queueState":"SETTLED"}
+apps/publisher test:integration: # (node:3105) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # Subtest: 512 singleton streams cannot change producer service, credits or deprive a third producer
+apps/publisher test:integration: ok 16 - 512 singleton streams cannot change producer service, credits or deprive a third producer
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 1439.763317
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"weights":{},"baselineScans":479,"splitScans":376,"splitHeads":160,"splitCandidates":163}
+apps/publisher test:integration: # {"weights":{"0x0000000000000000000000000000000000000001":7,"0x0000000000000000000000000000000000000002":2},"baselineScans":479,"splitScans":255,"splitHeads":160,"splitCandidates":160}
+apps/publisher test:integration: # Subtest: deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+apps/publisher test:integration: ok 17 - deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 2764.353416
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"baselineScans":479,"splitScans":535,"queuedPerProducer":5000}
+apps/publisher test:integration: # Subtest: bounded discovery rotates past 128 producers without stream-dependent starvation
+apps/publisher test:integration: ok 18 - bounded discovery rotates past 128 producers without stream-dependent starvation
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 5486.65743
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: 4096 singleton streams cannot turn producer discovery into an unbounded scan
+apps/publisher test:integration: ok 19 - 4096 singleton streams cannot turn producer discovery into an unbounded scan
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 1655.763836
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"rowsRead":376,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":104},"queue_items":{"heapSequential":0,"indexEntries":208},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":63}},"probeMs":5.1352700000006735,"startedAt":11695.073935,"committedAt":11881.243244}
+apps/publisher test:integration: # {"resumedRowsRead":376}
+apps/publisher test:integration: # Subtest: 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+apps/publisher test:integration: ok 20 - 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 4152.716112
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"scenario":{"delayed":true},"rowsRead":477,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":5}},"probeMs":0.9994119999973918,"startedAt":13304.10955,"committedAt":13344.807708,"explainedScans":476}
+apps/publisher test:integration: # {"scenario":{"delayed":true,"urgentDelayed":true},"rowsRead":506,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":34}},"probeMs":1.2552549999982148,"startedAt":14763.921142,"committedAt":14815.263586,"explainedScans":476}
+apps/publisher test:integration: # {"scenario":{"delayed":"all"},"rowsRead":9,"byTable":{"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":8}},"probeMs":1.1929009999985283,"startedAt":16109.595898,"committedAt":16122.860589,"explainedScans":1}
+apps/publisher test:integration: # (node:4153) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # Subtest: concurrent empty progress has one CAS winner and survives a new worker process
+apps/publisher test:integration: ok 21 - concurrent empty progress has one CAS winner and survives a new worker process
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 488.297188
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: weighted service across a producer-page boundary matches the full snapshot with carried credits
+apps/publisher test:integration: ok 22 - weighted service across a producer-page boundary matches the full snapshot with carried credits
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 7234.477604
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"profile":{"heavy":true,"payload":256,"depth":200,"ticks":12},"selected":1896,"boundedProgress":0}
+apps/publisher test:integration: # {"profile":{"heavy":false,"payload":256,"depth":4,"ticks":12},"selected":1644,"boundedProgress":9}
+apps/publisher test:integration: # {"profile":{"heavy":false,"payload":8192,"depth":4,"ticks":24},"selected":112,"boundedProgress":16}
+apps/publisher test:integration: # Subtest: optional discovery metrics match actual transaction reads and cannot change a decision
+apps/publisher test:integration: ok 23 - optional discovery metrics match actual transaction reads and cannot change a decision
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 320.838535
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # (node:3106) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # Subtest: discovery counts filtered sequential tuples and heap-free index entries only on its own backend
+apps/publisher test:integration: ok 24 - discovery counts filtered sequential tuples and heap-free index entries only on its own backend
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 120.41434
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # (node:3112) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # Subtest: ordinary worker needs no optional research environment variables
+apps/publisher test:integration: ok 25 - ordinary worker needs no optional research environment variables
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 1.124018
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: all eight isolated policies use durable admission, common budget/nonce, real signing and valid KZG
+apps/publisher test:integration:     # Subtest: calldata_immediate_v1
+apps/publisher test:integration:     ok 1 - calldata_immediate_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 304.520746
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: calldata_batched_v1
+apps/publisher test:integration:     ok 2 - calldata_batched_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 3454.117101
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: blob_full_timeout_v1
+apps/publisher test:integration:     ok 3 - blob_full_timeout_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 264.996365
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: bam_like_v1
+apps/publisher test:integration:     ok 4 - bam_like_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 283.409712
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: auto_current_v1
+apps/publisher test:integration:     ok 5 - auto_current_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 193.234987
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: edf_drr_auto_v1
+apps/publisher test:integration:     ok 6 - edf_drr_auto_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 184.280044
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: amfs_adapt_v1
+apps/publisher test:integration:     ok 7 - amfs_adapt_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 264.237912
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: blobbus_v1
+apps/publisher test:integration:     ok 8 - blobbus_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 166.089578
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     1..8
+apps/publisher test:integration: ok 26 - all eight isolated policies use durable admission, common budget/nonce, real signing and valid KZG
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 7852.833779
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # (node:3113) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/publisher test:integration: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/publisher test:integration: # Subtest: durable urgent byte buckets limit distinct floods, preserve duplicate tokens and refill across a new process
+apps/publisher test:integration: ok 27 - durable urgent byte buckets limit distinct floods, preserve duplicate tokens and refill across a new process
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 3434.539541
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: 1..27
+apps/publisher test:integration: # tests 36
+apps/publisher test:integration: # suites 0
+apps/publisher test:integration: # pass 36
+apps/publisher test:integration: # fail 0
+apps/publisher test:integration: # cancelled 0
+apps/publisher test:integration: # skipped 0
+apps/publisher test:integration: # todo 0
+apps/publisher test:integration: # duration_ms 32878.970042
+apps/publisher test:integration: Done
+apps/dashboard test:integration: # Subtest: Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer
+apps/dashboard test:integration: ok 1 - Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer
+apps/dashboard test:integration:   ---
+apps/dashboard test:integration:   duration_ms: 34879.200097
+apps/dashboard test:integration:   type: 'test'
+apps/dashboard test:integration:   ...
+apps/dashboard test:integration: 1..1
+apps/dashboard test:integration: # tests 1
+apps/dashboard test:integration: # suites 0
+apps/dashboard test:integration: # pass 1
+apps/dashboard test:integration: # fail 0
+apps/dashboard test:integration: # cancelled 0
+apps/dashboard test:integration: # skipped 0
+apps/dashboard test:integration: # todo 0
+apps/dashboard test:integration: # duration_ms 35780.917314
+apps/dashboard test:integration: Done

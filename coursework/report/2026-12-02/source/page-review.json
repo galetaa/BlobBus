@@ -1,0 +1,2509 @@
+{
+  "date": "2026-12-02",
+  "status": "PASS",
+  "pageCount": 93,
+  "docxSha256": "2eecc6b5c02f36aee29b9be6bb0842579e1df53385682d6b1380445f7104a7a3",
+  "pdfSha256": "fa3744f15daec3e2077ba25f8ad083a1583d85b34c97dd9358d7a7c9d6ad8b8d",
+  "render": "final_render_v6",
+  "method": "Every page body was visually inspected as an individual full-resolution PNG. When final pagination changed, exact RGB pixel comparison transferred the review only for identical bodies; all changed bodies were visually re-inspected. The excluded 120-pixel bottom strip contains only the page number. Final PDF footers were independently checked for every page.",
+  "reviewerCoverage": {
+    "/root/report_main_20261202": [
+      [
+        1,
+        33
+      ],
+      [
+        72,
+        93
+      ]
+    ],
+    "/root/patch_audit_20261202": [
+      [
+        34,
+        71
+      ]
+    ]
+  },
+  "independentAudit": "qa/independent-page-comparison.json",
+  "independentAuditSha256": "cb7e7fdf8045d5b43dc1863f819e59be96937db59b2698e7fab397c69e27f48b",
+  "resolvedFindings": [
+    "PENDING_SIGNATURE breaks at its underscore, preserving a complete word instead of a single orphan E.",
+    "Removed a redundant conclusion paragraph that created a near-empty page.",
+    "Kept sample TOC styles unchanged; moved submission administration to README so a lone service heading does not create an extra TOC page.",
+    "Shortened the supplied live-publication caption without changing its evidence meaning.",
+    "Aligned SHA-256 inventory lines to the left for readable exact identifiers."
+  ],
+  "acceptedLayoutNotes": [
+    "Tall portrait screenshots keep their original aspect and readable text; some preceding pages contain substantial white space.",
+    "Chapter and appendix openings retain the sample page-break structure."
+  ],
+  "unresolvedVisualDefects": [],
+  "pages": [
+    {
+      "page": 1,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "a3009d79ba2c1a50d4db4512b68977b2ba1a0d74fd0aec18fc5cb33495853fc6",
+      "inspectedSource": {
+        "render": "render-pass-1",
+        "page": 1,
+        "pngSha256": "a3009d79ba2c1a50d4db4512b68977b2ba1a0d74fd0aec18fc5cb33495853fc6",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "e70e448788241987b26a9370334ed8dec768093b8e49b0cd951142a3252c41a7",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 2,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "ae5c9ee8ea0861a5998e4cf10c95a5db74194a782d73066a0ddc9b33cf061bc9",
+      "inspectedSource": {
+        "render": "render-pass-1",
+        "page": 2,
+        "pngSha256": "ae5c9ee8ea0861a5998e4cf10c95a5db74194a782d73066a0ddc9b33cf061bc9",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "3487437aadff4e74d29ebdf2fb277afce5305263018ebbb020d16fe5101f0e95",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 3,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "befce8486fd4262e009751e19255e7d7443158281e6ab1e8b35f7507a5fac87d",
+      "inspectedSource": {
+        "render": "final_render_v4",
+        "page": 3,
+        "pngSha256": "befce8486fd4262e009751e19255e7d7443158281e6ab1e8b35f7507a5fac87d",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "d5a6cc26fbd802cc87bd94cb0683272bf6f61b01a07ba5dea486d0a7a3d237fb",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 4,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "7956ac9ec6808b5841220f93b4d786286e66fa254aea146b954824850b2bd5ed",
+      "inspectedSource": {
+        "render": "final_render_v4",
+        "page": 4,
+        "pngSha256": "7956ac9ec6808b5841220f93b4d786286e66fa254aea146b954824850b2bd5ed",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "cae358808cba86a79cef7af08b518ab023cd60dce448da7f29da7788e4bd0310",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 5,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "dc10e45af0e5062c49a4c741d80a6651ddf1241a8dd268b12f2908de5f1a34f8",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 6,
+        "pngSha256": "d138396151963db42e8832a0b3457da13278c42469a6e06c0d2c3322123ded45",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "925879ef43ed030acdb50edff2d4c2e519b3b4b57f3229eafb7c1cd9a7dbf338",
+      "fullImageDifferenceBounds": [
+        751,
+        1906,
+        764,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 6,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "13cf81dc65787352b5f3f1c60115c8039a057a858a756e03bbcc1adef9b52bd1",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 7,
+        "pngSha256": "cfd5f977094fc296452c8f3cb9de90bc19108794f6bc3d2a68bc3e8a44f87ca9",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "838a2f1b0f00ebc5fd42f67f1719ad09d6ce78f193ace4d3ba19c3e3f55ecdc4",
+      "fullImageDifferenceBounds": [
+        751,
+        1906,
+        764,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 7,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "04916b961e6a42e24dd1cc935b32274dc44aa4d97128c25736896c3b56aca274",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 8,
+        "pngSha256": "c668bfdcc21acecf40073f1cbfc41740b506bfa5f60d32afc2824bd0a8708f9f",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "6cb9f45142b6cde346c39946b6c0ae7ccb40cbd53ac81b67c4943109977f78e4",
+      "fullImageDifferenceBounds": [
+        751,
+        1906,
+        764,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 8,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "a528fc6fec310d304533e89ded7a2d6df13349865813268a0b77944248b10718",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 9,
+        "pngSha256": "0b15e9497ac5a8d582965a1f538c6aa1c65e3fa55051290a3d648bcee6e91133",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "0ceab10f59a3b1724126135763378797c55bfcb26756a97e791c64a4826dc652",
+      "fullImageDifferenceBounds": [
+        751,
+        1906,
+        764,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 9,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "05507159142ba412c2cbfa70b92a854ea422d617a648e0f1878664e6d6088a2e",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 10,
+        "pngSha256": "3d67c2722d519acb5c0b6fff34f1fb26f9cd6e59150105b78038cce8acf5d30f",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "a9c530df3d9b0fcab2848d08bed6a3d86a4769498195caad99de7e90b7fe11c1",
+      "fullImageDifferenceBounds": [
+        746,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 10,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "923a42de886c84155a43861d624fe334ea667623c40af7c88c6b6ccbf75cc698",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 11,
+        "pngSha256": "78521deabd680009ad65d0863675b26e1e9df08d460db8bcdd05a78587f5f4f9",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "a6a8e4416cce5f6d4fdd2afbbf6d5f4d62caf8df0b89b5d0b50b642a04cda0c5",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 11,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "7a28bb38354a77d703e62790e28f6d04da6b04554f5a29b781536a6e145a2cdf",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 12,
+        "pngSha256": "95239446a496b9c179ded9e7f3e5a76e923c0cfd90f563573f9287c29d46ef55",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "425f3950bac5d1838fe092095bf43c1f0af1d21f4dd8b3e074f0f7fa88aeb72a",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 12,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "f8759dfdcaf18e9b77382a3a0e38e1a73ca4e11949093f1e9ac38fd4be6cff38",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 13,
+        "pngSha256": "b1a1d1009bf95addf338bce491cd8b6c67f5ecd47a63e64bc54c71506c516540",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "86b0565ef023bd4001bfee00b473d697c0cc858187fd70995be917b699ab247e",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 13,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "4825d42baa79634bcea9225157a812ab4ed7ccf1288f02742ac083a779f3ea44",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 14,
+        "pngSha256": "54f1eb0c77181fedc1033367a1dee3dac602206b80e0bfc416fa3bf73cb7f1f4",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "8865c939e499c762fd5991f94c5b54e9fb30db328658082546125d0897247878",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 14,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "05add7dca979ccf21f925b7e73703fe96dcbfec498fe32f51970bae6b08ad2be",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 15,
+        "pngSha256": "05f2d53ab6574e8e759cfd366e28118fc440d416c8ca2e0d3137147f878d445b",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "76c734a2b489df3a5d9be8d95dda25558d3b80f9e06c4181ff1c8332e0637e67",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 15,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "2a7f3ff22b05ec1538f8fd5fb5a8b3d9be04e89303be5015f4ad3cb212e36116",
+      "inspectedSource": {
+        "render": "render-pass-2",
+        "page": 16,
+        "pngSha256": "b651b102696d7fde50c73a9ed650ebc96b16c20b827090a741db978286faf610",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "d00547343fcd2d822bbbcefd1efb298f20401c714e3d1ff996d2e8758c470391",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 16,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "00235714897b70a0f8e041369a799616614c72fbc04b5e6b6a28d7708c485af4",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 17,
+        "pngSha256": "d49c6b7073f3f7a48fd0fc393d9247d2fe89197b88b12c53f4be2dcffb124a28",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "2b9da63a46dc4a1be19d5bc1819ca4f255d5c9bc74873e16dd7d8891128f35ea",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 17,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "6009b3dad8ea3cfe70a31d4c230f1006bf18d8e631051b98236b63682f252bc3",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 18,
+        "pngSha256": "3edbc618d1ca830cb2945248861ce6bde575cf31be5f49ba29a6a92b2eb80dd9",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "31cf4190f22bd47ec8b5f36945df4a5d95a1aa98994cae8ff889f4286591021a",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 18,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "0b05735d82792b088bc6f84273b36d1511998e33e070fe3bce9b4ceeca1bc77f",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 19,
+        "pngSha256": "4d2fcb4236aa1a7dab43f2995aebf62144ec1d3c8dc69d97dd831a1699fee0a4",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "8ba7ece1e96e5ede94070407dbe8f3adbb50170b03cdf821acaaa3739a7dec52",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 19,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "40d5e23d448f8f4206dc31846fa708c90b0a8b4c44dacbc8045d9d8d8e58423a",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 20,
+        "pngSha256": "7062e97addef9cead22cd056a9e919299419a168e0def8b43ca0acabff791321",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "beb9e01d4839ba1ebee6baf1108440dc11f514565d3e1f806b62fe07f1740b88",
+      "fullImageDifferenceBounds": [
+        743,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 20,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "481eaf2b2d2f7d64a3f4fed339c8adbadeb72f358ac386e7c14ce8b28d0a75fe",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 21,
+        "pngSha256": "6d829f657244e8aa8bc7878bae2840399646b76477384fc44a62abcdc5e60a61",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "6a3c112528494ee2eb3e9842246d72e93ccba6a28307f5e0079a7c3c9be55375",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 21,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "a26897b12c0781183aad4324b1a208987849f92eeb6846ae8892743be49d2bca",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 22,
+        "pngSha256": "5754e5cdb82d95fabddaa8d41c4d8046d7df23138d38e3a777894ab848a264fb",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "29c43eea196bd2f177d7930e711f06709ea99179cb12477bdf48c74542e8bf65",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 22,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "e7510766fe9a0d992d9f5aad75c0ba8a88a6ede6801cd5e9c55c365bce5e2460",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 23,
+        "pngSha256": "281a51d956cbc269dbd913e60211903a51987fb52836e8624cb3bbb4dd0fb89e",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "2560cd8399483d3912464625431390d51c33c7b817d6e58f1c8ec628ac9b0f3a",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 23,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "ccbd2cedbb81305a82ab47be64f21746b4aac0fd8f9d9e7f541ad1dc93684a56",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 24,
+        "pngSha256": "07de146155d0ac04ac1f5a6b227f04f2f099e730b5a40869799d97e6460c0791",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "e459e8350c2b1566f606fbdf4938bfd9b7eab46fedbd18777a1aa2c09e88fb71",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 24,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "57d7d307105339c85b63ecf828749a82e7621aac75d87970c353b090cccdbd8b",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 25,
+        "pngSha256": "017bc7ce8a1b82b21110af3ce7f8c436464870d16d32a1b6cd37b3870ffca340",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "bb5d78577949a4b8bf571de73f044557415557311265167a4e7bec5959aacbe4",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 25,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "09442b952c6cb2b207abe0f9d64865a2ff7fc66d2822faebc6c8906738adfc3c",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 26,
+        "pngSha256": "700fa7c0b21c00c4978ba6d49f91273e333d71a04f4263aa84be9b61a4d23e80",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "f5928c3a7ba0cbcf53bf970952e5656201cffb6aa4fd755315c9db754062f3f2",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 26,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "820355b0cddfb373c7d9753e1f5372feba9810a768ed63c5d5b525ba277d0698",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 27,
+        "pngSha256": "91cb2470697a340f9147f5e2a2dd4a1a1a254775f02be48fe0c3c6fa830afe0b",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "6b0fcb0540c63cb423a094d027343be7217101530983901fe7be7d6ca12c3d7e",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 27,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "9dfb1bb70db3241a116369394b90df39df3dfff7831d8032052bddb6a30584cd",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 28,
+        "pngSha256": "67be1e9de6cf16f083360f36c3f7b1b4df72509a0ab0d1ed83bfbc3de831d766",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "3b9bf1a1208fd1c809500d49133c3f35f44f0ae09662504b4482d65b51afa1fe",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 28,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "a59fe375572943dc49c60a30d7e87dbdb1e9fcf56eed7f0ef30179a2591c8594",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 29,
+        "pngSha256": "943edd49dacf409d6c6f2996a4470196518097613d325fa10491e82994441eb8",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "ca0f5dec6193b898ef3f01ec85c4de89f239233b9d5c16e46a70028ead97589c",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 29,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "c1735cdacd1b09049da79f9ebaba0264cda4c98b4746ac1b81597626f662adcc",
+      "inspectedSource": {
+        "render": "render-pass-4",
+        "page": 30,
+        "pngSha256": "cf459acbc779babb03d01915f2f2eb321ce7a5d06f7b27bc61db43d5946a7179",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "6a37b247f4addb1a5adba9ce1fccf7a6af0dd4889d23dbef19442d1d555ef32d",
+      "fullImageDifferenceBounds": [
+        743,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 30,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "e5311514a571d442fce23ab3207c62a3c688dc9cf20685d04c4ca9b43608a90e",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 31,
+        "pngSha256": "c4d5bc54a95b5fb91ee690e80ea58629c32a759614a45f6e69e9320f3a50095c",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "82413fa44680ed817304473c84d73a9daf08fda60a969ff5eb10893b479d91df",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 31,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "918fee32d3052dca3ccd3a20c6b819eca626f85a6462c028d3c4c033c522ea2c",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 32,
+        "pngSha256": "471e3f2fb57b607903f5bb7352cfcddaeb918eef953b96ae37a9b7281aa71836",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "c9ab7301402074a994727e4e09a974da65e1c6f0d12031a6308cb37205c92e2d",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 32,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "0c84baf918cf252cb0c51e50c2a65de87eeec7b2e82ca5e9acd5aeab5ab9a8fd",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 33,
+        "pngSha256": "a1f5cf3ecb9734a2b8735ce5bc1e2876be5a3cc5fc278e76614d8e66ab3f1eb0",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "9267ea382142efd5ac0e1b19bbb34b3fc86d26a4f83d44460e7e66f7644cb33a",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 33,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "e76356b47bb81d1483733868810bdd00b6c55dd706bde4f647c65d4e1e80e564",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 34,
+        "pngSha256": "bd6d81a9865bc698638911652378ad685780950a40c3e5b5996d13602add3da0",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "5716419529e68149ff2dfe4b9165b067d22e749c23ab2bbcf5c36519d8e38891",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 34,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "2c5d6d1feb20abc14af26c9bfa6ac2fe99dc71a02fd350bc9aebbe12e8acfcdf",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 35,
+        "pngSha256": "4c11ddf0e9e58bd91b9811c6d1cd1d79b4e039058431a72c63c448db4f66c73f",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "272eab2d8be542bf6101b34cdb3666c8127a58f892e4dedfe40c9448fc012d4e",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 35,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "125869560214042ef8f7e3a983328e26cc2e7c38fbc8fb81738dd0c83c4f4f2f",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 36,
+        "pngSha256": "7a06c1f980b8afbc9646eb35ce47993ecee92934dcd5d1e04b5aa996947c2707",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "510dcb3896255ea31adface90634130bfa307b56da039fb15360f73a07b19da2",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 36,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "1d7b1d020e91e81ed07081c25b9988410a36f2b245ac85f35749ce9c588a2006",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 37,
+        "pngSha256": "42003c82f902930a828aadceade09f038900f4ea3b4b7dce0f7add10fa22f358",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "94c6a7d30a367da5a9199b1ab72c38e4dd39af60849a59341f931433faf702c8",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 37,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "a39aff30ab76e4b136b677dda80700d240645109c93c88d1c4cbb1387a82f2bb",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 38,
+        "pngSha256": "3375fe4d7aca240c18087e8256422f1bc2a2d7c2031702bad0705f74926f6a3b",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "6dfcc023b01123033bee2805e4fd94adafcd1366ba017fd96aeb36386b9eb45c",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 38,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "55cdaf930fcf9bdcc1783303d295b1643223e73c57dbc4fecfdb0cc8c74da096",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 39,
+        "pngSha256": "6c1a6505031cce813c25885d77c9e2f99849b1ab9d7c6a04bbe87b2bd89c5ec9",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "2c958f7d347f232ec1d0778d6df0db4c3ca5a14e82870dd140454d4bd4012c88",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 39,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "66ee6b86464fb0c4e1113cfa7085a05926141e45a407b7d7481df611aea1a7b5",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 40,
+        "pngSha256": "12189349d5e51723dddf9b2b023cbc6a0eba364190d1b27f96f8a257b814aa8a",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "2180a2c5cafbe3a2219016d999d401fe5c51ce2e5b8acef1eff45a5520f04438",
+      "fullImageDifferenceBounds": [
+        743,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 40,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "b4220e0911dd014f541877d84726ddd397a601ad4f3f649a4402407f74371d30",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 41,
+        "pngSha256": "accc8256a9deefb822270086ffbbe297ac03bca58acdbf2b0bce38ad9b308acd",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "012ce506c68ee3315e82d5c5b7947897bd921f9a025de4e6a21d0aa743a11e66",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 41,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "92f283dc99fafb1d0f975d651c194a74cf0674dc57dc2a997f79dda101b071ae",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 42,
+        "pngSha256": "8c324c630cc5350c0c049d827201e73606427a50466fe278bd4d64b88ef16e3c",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "575c6869f62cddbfeebab900ef55c469e08310eb37eb02bb5caac35dc0bbc4e1",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 42,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "91bafba9a00682735c13e886d3ece0a5949012129bad3856fba7eeed77b329a2",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 43,
+        "pngSha256": "315796961fed65c70a1736a0196326047eaf03aa61ef333f47349e431c638846",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "df1f1ceba18c9d17d8726ec0b503643b5a9899f425c164992e7af98f7952ec2a",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 43,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "ec2f22414fba4c471fd393cd1183a1b84afe3fdc820b88d325ecdb4472d0e479",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 44,
+        "pngSha256": "718da11f05054d41f4ac7baa9f30efc8e3b91fb1bacf4d1192e888d74531d0b8",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "1602fe58c98b8e6caea600b50d47927972caa267cc79b0b0e6c5efcd227089bd",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 44,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "be4c5d9f801e3f12c51df8cfd98561852144095beec92c4345728f2897ba5363",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 45,
+        "pngSha256": "871ff79aeb5cdf26db64ab330fb663b22da1544e59e03419207223e27ca2c291",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "ffeed421d5144c55e30f7ace1abf17404d53da4214d2962b15385a719b3b913e",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 45,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "1c69120118fe94266ca3402029d1a5839e870ba60945abe36d2fdfb8a51f8f61",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 46,
+        "pngSha256": "9939dba870b8031b1bb756be617a4e5562b9d3429d6d24a84c9246d24d3e7a09",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "1c8601479e729285fd09a6734a7673f1d798a1d755fee845825b3d0b5d558684",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 46,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "f84e95269393316e9b702fd9079fbd4c95a20f02ec5d7ba13bf2ebf8acf053b7",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 47,
+        "pngSha256": "5b9be8cfca382060e3d54e432c2fc0b38f686ddc469f82e180de303cb62ded5f",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "b323913475c3c74fcf5c03034958a903595bbc1d916e5311d9bd7185426c7562",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 47,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "79ff4e7f9a6b221b1d373248d0bd74ece52a65f10241be79afedf4a0a2c2596c",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 48,
+        "pngSha256": "9ab6274a722dcefbe1bc89ab01392e71c53bd15220b38f02963a4bae5251b588",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "60dae39b57a6fb7405737b8f8f9850edc5a268daaa7acd2bc170f4c9278bf5cb",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 48,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "9ff39e6e9fc2059900f438782654464a31ba2dd32f7a896d3d11f7fad2a1b0b7",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 49,
+        "pngSha256": "58ebc7f2d3376e50475f283c10dc423964fdc68000f94ade70c9615c7648275f",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "787355a5b4de4fa8d591883ceb26f439ffd4fa916720ea7738a021a9c65fcf1d",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 49,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "523a91f5e6fa55a585d4b56b1df00b8d7fe8e7ea1e2aca2a4bd0caee7b9ec354",
+      "inspectedSource": {
+        "render": "final_render_v4",
+        "page": 49,
+        "pngSha256": "523a91f5e6fa55a585d4b56b1df00b8d7fe8e7ea1e2aca2a4bd0caee7b9ec354",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "3b75fee333f9993bc96e8ab990a160abf5ee49a88908d02915dfd0650028a75d",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 50,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "d618e485edaf2ebad43d68aa9ed1e73a70bae93c2c0876f17287797dc8339db2",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 51,
+        "pngSha256": "694f5efb26e9921546d3382b41f3786045456229bc8eaffdd40c8688d4a061dc",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "6a6d38b2a8c979ba1bbbaff813da0337501fa89477c5305024453a2481fdd1af",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 51,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "920a753f73bb0adcc05656c6dc501dd9e72aec8817c93e400d91b1b4ef5ecfb2",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 52,
+        "pngSha256": "9ab0aa0c8728ac7fd2fd6b125856ffa0672eac4522ebf88d3713f86a945ff8b1",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "03818db094b441a70f683896b2a372597d727f42da6eb5e90f73e3fc7386b321",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 52,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "885c8ea22f8a01260758aa55b2d1031762920022a76c790bb2f349392478ac5f",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 53,
+        "pngSha256": "ef7fedb99a769dee6fba1e3191ab4399cbfd53bff9f7b61c5480a061196ed543",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "4566210bd0a54abc3c13f288e6857f381e69070029cd93cb66262ab85e15468e",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 53,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "130be1f85962bd5bd6dc4f387668e09ffc71971f64effc495655d8fdf640f38c",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 54,
+        "pngSha256": "8a490b2bf05ca0143d34e9b13e4ad3ab1b7a2252411bf9b8fd7e53b45851a7c6",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "ad3cb3e9adb93ffff0d86e34a4e3455a1f1d446066b09e296b6057b630697ac5",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 54,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "f847db27eed8831412ab359e623b429acb9fbb95ed876c65f2c3b1ebacc1e4d1",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 55,
+        "pngSha256": "9e895f98fe80dfff4d33b9766ea4067d5e063a644d1821d007d9fd7686541e5f",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "f0d1c48213ecdd8cee111928ff4a9fa4af78878fd3ade1f52106249ab698216b",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 55,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "6f3e3062703b5afb0f45e4a5e37d052b05931dba546ffff388a8abe07dfa0012",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 56,
+        "pngSha256": "1ba62af901f700b7e54b33a13176c54268d79dcd83881ba1e553964e28ae1335",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "a46ff796a58732c1cc3e971defa02ac9d4daf0b3167ce8cda456b254461430c8",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 56,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "639888dcc3fb050610ba53d53592aae7d0ea046c69ad46f681fd837188512443",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 57,
+        "pngSha256": "2fee0bd495e46862f3c0d2d661040472fb3aec262078bd19e108245f8e9d3ba3",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "d653cf75233ceca2a1187615e0e4ec9060ffeed14f817131abb5307f72f5ff3e",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 57,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "61b61fc610fd228dfbdef136df9ffb532614ac72630fb981fc2d77529b0cbf87",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 58,
+        "pngSha256": "c2d5b662be1bceb735571db097785a9149f80e7a872506cd3dde78aaaabae1cd",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "97e3cc4c8ab2f1070404c81237bc56b8c48d0c1a9bbf05349ab85d1678de19be",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 58,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "455fdcc8f27c32e98030a21d808f388279e5adc5e4573bb4b36d39db65b57cb3",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 59,
+        "pngSha256": "b766b6388e2200b30534351438ae10d523b290f4e2817bed4b86f1fdc224761b",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "c5c10195d83a50cfbe837e1a430bb9da20c88613707033ad23bb0597b1a98d9b",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 59,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "650926706a480b8d99b9e7c09c719d4a4debc9c4df3e336b81a2bcfb67010b49",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 60,
+        "pngSha256": "577b08e1838bc0c6bb6903d96cc2f1da8a66737e4856ec75079755f6c548d8ea",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "14c9aa576218d050af27826ba401a19af3547cdfc2c89b23a5d9392766232e48",
+      "fullImageDifferenceBounds": [
+        744,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 60,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "3269182cb52c41e07910d403c0f31411ee1bf29eb0acf5805c7203e62875b491",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 61,
+        "pngSha256": "103923c8f2cd46ca8e2e6ffef9b2e7d4f912118bb82c5ab7b26991d6e3f3de6e",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "e712954643f1efff66bf98a395a4f7d6ab34c01316866e236db7e4e818611762",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 61,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "3dfe7c3d21009eebbfa8eafac1c38f18a2a0e1b8387ecf0cc4bf397c68e2b087",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 62,
+        "pngSha256": "1509760d5c0af60f4698b58c2d4acb96fbb1bc3aa0380b73626bfaa5b4bd0518",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "5cd101b2e13e8c3c19e727b62f1f223fdd62ccda251d711f0afca9182455e99c",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 62,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "d092137671e7446f76d0063d06cd30642a9c07da3fa3cbc4a1937ce79c102c62",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 63,
+        "pngSha256": "ff16ae2ace8ebde25056e23795d85c7a27f04022f2da47602862a49944495a48",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "9d38a337828118e50f203a25ff8fe3d7a44bfd256e6b0a340a3ca14de5e678a8",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 63,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "9bedcf7ebf0a56d3c2ec96ca4aa4f5d77516cf6644f86f430a27bd2c8e9baf24",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 64,
+        "pngSha256": "bc98f0d8a0537bec084316010542ba82272dc7c575b9621e972e675bf46f0027",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "6e6df74c9cbb20e5c3b7b8445f639775a19516ceaea57ade07be0932e0c557f5",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 64,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "8169c14d5105618c88a6dbe24f6eee7c044f358327776aa232ca499f3d83d8d3",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 65,
+        "pngSha256": "ac203ba9a6663c7914441d75d95c55fa3cc550f4450ad81284d96f12e32748cf",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "946dab95012cfc0b650cb9afbf2999f799ce57d809f8def9594e47e2720709c1",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 65,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "79b9c5263958c3e59328728e75e85ab5fbef9ad278298c02d096282f2e952984",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 66,
+        "pngSha256": "e4b38776b4e2e18611e124f889c3710e41847df2ba603a14da7169eabed95403",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "eeea34a7653b00fc5f1c374be6336702947db948e465a86cee7632e93cc9fd21",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 66,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "1fa5de29d877efb49d299a5bbf48b137bcf0562e7455c47b64a2fcf2d2e81e3c",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 67,
+        "pngSha256": "d32a1767c1aec9c833c8799fa31ec048f4d04069bd920720a8a6d9096c313d8e",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "b7a37e36a09948be0feafbbbf3633d46f1a3af397717a1d52bda226fe8687904",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 67,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "c184d498b77bd375530f1b98f8eda5e2be7d93648597b19eb0054616e88c659e",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 68,
+        "pngSha256": "300dae99a3cf93189ad90b08a0c6f0590545e886940d8e0f8741104305ae9824",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "811761dddced0c760d9269236dc3affa66104dada6023ba6d0a954dd88fa2563",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 68,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "1abf65e544e6ac59e3d5cab4a06d656be100365f757b39033421b902e3829f04",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 69,
+        "pngSha256": "690b7992442995f51c593857240f66a7fc244dd841747995fd44451ba6112798",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "1c79c0e7eddaf1c97985cb8f8ffc17abfc902a2fd5cbcda2dde137e170907626",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 69,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "ae46fea8cb4f63d480a477351af9f8597398cb20645efa123048ca112ef49d97",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 70,
+        "pngSha256": "b00d043fdc0d69335873a4b083d0bae961927a2059b1062fa1b873fce9ff4849",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "5b0c5a3ae7f4022438bca90379480c88c88fe9882b0ae86ce5ab92d3e6864681",
+      "fullImageDifferenceBounds": [
+        744,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 70,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "e9f9ba725b674fa68ad1ffc258ae4dcb5b9c44397b28cd88d96bba2a7190c31a",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 71,
+        "pngSha256": "042c42d9b46fde23ed67cf2a08f72ef130174437802ce33b167a652c051e5b57",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "c46771a282867a45c6ae885d2a227a607c5c69f8a4afde16575f4b5cbd7ed9f5",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 71,
+      "reviewer": "/root/patch_audit_20261202",
+      "status": "PASS",
+      "finalPngSha256": "85e0f1e70ca4da4b786f210195e0486b9264a06c131e2748d37c0f391fb11c4a",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 72,
+        "pngSha256": "4206263b6e6eaa0f55a28f2b7026eb814920aeea29b55ef9267f8380a3f418e4",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "4603c24c02c2bdb35cba5be6d04703bef7e8128c4fdfe62306c7f5a28096760b",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 72,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "b7b3f3858597ac733662c221922c7e09914307103fb5c3df641e27dc1d718283",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 73,
+        "pngSha256": "66bedc982339f9f207eb9e3176c3faef3dd611dd7ed4a702b627c2ab4573c712",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "4cfb602b084abb54fea5859723205f8395073ce3ec9410f71e08258f1d2f0154",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 73,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "3596bd5dc7900646628d49faf07695eeb5c6630b3d212261cc0367e2f2aebe37",
+      "inspectedSource": {
+        "render": "render-pass-4",
+        "page": 74,
+        "pngSha256": "465c2f48dfd80d59e84bcd7368ab57bd971833fa0f3a886a88c8652495c7daab",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "72eb655e6756c51de9ce2f35fb6f2192428ee632dbcef182fe2792d9b32ba708",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 74,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "7e785edac1c344caad523b80357f5edfbc5824da47eba79ef528452675be14fe",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 75,
+        "pngSha256": "f9ea7f514ad99fc8117dfe7fb392612cc74558ae32077fa5e34b1a99e17dc031",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "7774c28151c3e4f9c391320da24cf138c1dcbd575b17a3bcb7d7c25f18fe900a",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 75,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "228d261a4e7e645f91def3b09c0ce4c3f57b7f4cef50c7084ea3ecaddd15d889",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 76,
+        "pngSha256": "04506887902035000dcc2880083006e88b1bcf74e9d656ecdbbd1963b6049ba4",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "ee418d56b00339f592402e5cdd3a203d1a327cbd60d5fd30535f9821b38e9c88",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 76,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "09df1da6b6ac09b7e91aae10fc0ad1c49a96cae2a2f6b36040395d7bfecc913f",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 77,
+        "pngSha256": "dba5d7e3747c54b2b76d5c2f45101a34d6815081149629ef3071256102ebe7d2",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "dcdb985e220f619232b8660303b33259cad978e9a15f58941d40599d143330d5",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 77,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "0b691c6b4ef79caab94bf49c4310441ec164eb434720ede89bc1c30564c487f3",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 78,
+        "pngSha256": "2508774366e5892664ac8aa31863163c9e787b7872f8e2f32380fc83f47e0650",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "abfbba691c16201a1621a1fab5e5c5cb1939df7dbcdf524f18062994872ba837",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 78,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "16d9049cf9d4192db3faf4bbc1a07247aca698a7bce3e261c34e18416dc43cd6",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 79,
+        "pngSha256": "e04a200bf9df8333a014adc782ba20af8a88cbbbf81dcc5d4ca1bd8edda4fb2e",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "308de97cb4a1fa240620fee05d222b98cd7caf3348dcb929d92d55167398faea",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 79,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "01b1ccf6b3240e5161aaf45805675d86a473416e62e812a53c5e8b7904d1497a",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 80,
+        "pngSha256": "0bcf2ab3c95826cb13b1f05a2ef0cfb8b5b3aaedc11fb34f2ef774229fb03af7",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "55e158ee74aa0456fb27a256ae14ca2e6297b9c14627d81ffd0246c7c37ad193",
+      "fullImageDifferenceBounds": [
+        744,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 80,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "d940e563eddc506a2d58b5ff0dc7a9fde356bee118d72bd0d1ef3c990a08a18c",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 81,
+        "pngSha256": "dc2f6e9295b40dafd105ed02b968087b60562e8e08233069716443664b933b83",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "5ac2714ea29b3002db120539e189642880372719182f930c025776a816ed7364",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 81,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "1e58914a2c8a453289c28afcbceabf5c0ded4b8aa5dbd33bcf4324d63e315df2",
+      "inspectedSource": {
+        "render": "final_render_v4",
+        "page": 81,
+        "pngSha256": "1e58914a2c8a453289c28afcbceabf5c0ded4b8aa5dbd33bcf4324d63e315df2",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "a7ef30331d23ce28d1f85702df87e27c9a97a6bd586cba28f23ab0596978c9b0",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 82,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "a37bbd059821065004f7b557c8a25772b8a6ac23829a160b7f752aff1d9d5eb0",
+      "inspectedSource": {
+        "render": "final_render_v4",
+        "page": 82,
+        "pngSha256": "a37bbd059821065004f7b557c8a25772b8a6ac23829a160b7f752aff1d9d5eb0",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "30653cfe2ffbb8c138813c6ec919be419c0bb680853f3b4ee1e81240e4ac8b13",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 83,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "d979f619b6dca1449a3969d7c29afbe484d19959c4d7b643f7f25cef65859a52",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 85,
+        "pngSha256": "2aefea0eb17a5e86a61b77cd99ae126892edbf5331b45614735b0d97e37a2689",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "6fc94d1a660d9d9225dbe196d972b9719e312c33c3d2e6c970f8ccb2457e0f35",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        770,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 84,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "f8aaccf4007d5636eba2bcbc11eb9e007d97797573a9a88910b0f5eaa8332ea0",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 86,
+        "pngSha256": "b63ea123b6d1503687efb18ff08560bae0979779b22293148c71db968f7f2c02",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "11dffbf062e16101219b857bdce3eca3fe13782c628b91bef2e8b602702cdbc9",
+      "fullImageDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 85,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "a255ae6b287e91415d9dcd61fd362c13dbd758d1984f62310c462fe669fe2ccb",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 87,
+        "pngSha256": "f85412040ce5ab5e7037318a5db24a88d974216a9c4e3659807e661055417463",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "3925e80d6c65f355ac0bacb4ef505a9db80c0559175d006852f339027db2a50f",
+      "fullImageDifferenceBounds": [
+        758,
+        1907,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 86,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "542c2bfb701bd8829d581783ce6a08cca05c797c66d1ba837dae904669b09950",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 88,
+        "pngSha256": "553adc474fc0f9f49f7c93e1c050307902894a50d6264a9596362a53d70a7e8e",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "5d2b2424133604a36977625594f019474b2845559077d6e520083418441eb810",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 87,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "1a738325f576f72d31bb59447c65de814d6ea00786548f169e93f4e0f2217f0a",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 89,
+        "pngSha256": "ada3ad7d672e8b35a8b9d342899001e2c23e56213339567ce68004de5dbcef29",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "a41f8446de5f7ff8a79698024708cd2fa63343a6e31bb7c141b9431080cad1f6",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 88,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "d88a9d74127bb46dfde7cf12e8327ba9f68e7ca79607da2f96cc6a7d04b7f318",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 90,
+        "pngSha256": "83f6976d332569137af31460b273001c9244c88f0252ceb9eb3bffe883f916c4",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "c8ee81725fc28a8809541abf032740946569016199c53b37240281decdb85892",
+      "fullImageDifferenceBounds": [
+        744,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 89,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "894e6a3e99013a9557414db5d01f9c54a8eaa0706e0658845d576b2cabb0c3aa",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 91,
+        "pngSha256": "f32f12519b658d62d780afd7e86abee43c75b407527e19849eda9f73ff83e80c",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "9831e87cd5c32847ac1f2a79f40daca5440e554fac3be8648d70f77f0b0139c6",
+      "fullImageDifferenceBounds": [
+        744,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 90,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "c74182f82cbf3ef34b0b3c0d28d598f0df7a57f91a95887472dcadf261a52c86",
+      "inspectedSource": {
+        "render": "render-pass-3",
+        "page": 92,
+        "pngSha256": "7c7d20a77f01603c783a9df915ab82ae0013f4d055c069b8bac173cd88ea40c0",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "f46a1dce209e5f2a6e39170b8740e1ac22f52ecab3d935d7540d6d13d1749e38",
+      "fullImageDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 91,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "6691ab67b57bdd6deed2a37453064a70421db3a199662bd498c9a7225ae54ccd",
+      "inspectedSource": {
+        "render": "final_render_v4",
+        "page": 91,
+        "pngSha256": "6691ab67b57bdd6deed2a37453064a70421db3a199662bd498c9a7225ae54ccd",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "8bc092f88187e203d282cff0779a6d0a09c1612b090185cfda55f4a62e4db13c",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 92,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "58f64f64a0b424d21b79a8e6e77190c0123282868353411cfc4b53d553b82acb",
+      "inspectedSource": {
+        "render": "final_render_v4",
+        "page": 92,
+        "pngSha256": "58f64f64a0b424d21b79a8e6e77190c0123282868353411cfc4b53d553b82acb",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "01d9bbad7d5e113fcb61ff5331557a874bfc31e822d94a85a0d4d63e8af64abc",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    },
+    {
+      "page": 93,
+      "reviewer": "/root/report_main_20261202",
+      "status": "PASS",
+      "finalPngSha256": "9c321a13c5a04c00352c2a112138a481eb9e344f7d31caebf3ed8a887f32d512",
+      "inspectedSource": {
+        "render": "final_render_v5",
+        "page": 93,
+        "pngSha256": "9c321a13c5a04c00352c2a112138a481eb9e344f7d31caebf3ed8a887f32d512",
+        "inspection": "Individual original-resolution page PNG; not a contact sheet"
+      },
+      "finalBodyPixelIdentity": true,
+      "bodyRectanglePixels": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "bodyPixelSha256": "b5f3c4d05ff19ab15ef51508a16ea2db726340bb196d8aaccc19254770800b87",
+      "fullImageDifferenceBounds": null,
+      "footerCheckedAgainstFinalPdfPageNumber": true
+    }
+  ],
+  "containerMetadataCleanup": {
+    "oldReferenceDatesRemoved": true,
+    "editionDate": "2026-12-02",
+    "all93FinalPagePngHashesIdenticalToVisuallyCheckedEdition": true
+  }
+}

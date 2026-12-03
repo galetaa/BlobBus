@@ -1,0 +1,32 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: selected main demo port is validated and never overrides explicit configuration
+ok 1 - selected main demo port is validated and never overrides explicit configuration
+  ---
+  duration_ms: 7.13603
+  type: 'test'
+  ...
+# Subtest: Make selects disposable lifecycle only for the main built-in installation
+ok 2 - Make selects disposable lifecycle only for the main built-in installation
+  ---
+  duration_ms: 143.717942
+  type: 'test'
+  ...
+# Subtest: operator failure JSON survives a genuine Node SQLite warning and rejects ambiguous reports
+ok 3 - operator failure JSON survives a genuine Node SQLite warning and rejects ambiguous reports
+  ---
+  duration_ms: 152.510216
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 464.503717

@@ -1,0 +1,75 @@
+{
+  "format": "blobbus-evidence-hashes-v1",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5882,
+      "sha256": "d1027d1725570176024cf872371a73abfde54346c00a39c162c7e98cdb692a78"
+    },
+    {
+      "path": "audit/resume-audit.md",
+      "bytes": 45857,
+      "sha256": "0680096abdf522f785277fdcb73dc5cb9eb83a0373e536124aaf92ea22976a60"
+    },
+    {
+      "path": "audit/stand-budget-review.md",
+      "bytes": 24542,
+      "sha256": "a72874b54bcd5226bd305296464fbb43eb6410e05dbbe23d351830711668a03d"
+    },
+    {
+      "path": "audit/storage-audit.md",
+      "bytes": 23121,
+      "sha256": "1de42e14af8f02860581894e9b3e31a34b5aad9c79036e607a2dbff00bdd10a1"
+    },
+    {
+      "path": "checks/docs-build.log",
+      "bytes": 51,
+      "sha256": "3f3d39d024f1782345c48abf2cbc639ed268224a96fa720b271af5712d5ef39b"
+    },
+    {
+      "path": "checks/docs-check.log",
+      "bytes": 51,
+      "sha256": "3f3d39d024f1782345c48abf2cbc639ed268224a96fa720b271af5712d5ef39b"
+    },
+    {
+      "path": "checks/frozen-inputs.log",
+      "bytes": 395,
+      "sha256": "5e3609d69cb2db21ed981a1d697ee0cc4d756307ae862b062fb8f818c8d2a728"
+    },
+    {
+      "path": "checks/git-whitespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "checks/resume-final-review.json",
+      "bytes": 8495,
+      "sha256": "eabd5572db224aea0dd2473744047d1db48d730d2470622121a8d549f61d10f2"
+    },
+    {
+      "path": "checks/stand-budget-final-review.json",
+      "bytes": 2929,
+      "sha256": "66106de7ca02c43573e9cc0a3124ab96511551fd4882f6167bad854c1e3d15e8"
+    },
+    {
+      "path": "checks/storage-final-review.json",
+      "bytes": 6108,
+      "sha256": "310e62e66630956a8fc7086a077d021be3b3a96c59d8ae1063d0a860687a7b98"
+    },
+    {
+      "path": "diagnostic/measure_storage.py",
+      "bytes": 3234,
+      "sha256": "b76cfa70a48c95857fc1937f86f3a4eee9cb032c35d8c27503bf9b048a6b1088"
+    },
+    {
+      "path": "diagnostic/storage-diagnostic.json",
+      "bytes": 5846,
+      "sha256": "1120322d1f436e40189986415e591b416ef1d2f862c594fe1f9a79c9f00dff10"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 4852,
+      "sha256": "67e0a34d14cd075d2c897a2051306d366a43ed7ab9d92116af6e75e0dbb4d5d8"
+    }
+  ]
+}

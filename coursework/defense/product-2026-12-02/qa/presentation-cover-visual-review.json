@@ -1,0 +1,17 @@
+{
+  "schema": "blobbus.cover-visual-review.v1",
+  "status": "PASS_VISUAL",
+  "candidateSha256": "159808a127ca914275bc0e9c9a63648f27e1ef492a64d2544723fb0da763194d",
+  "sourceSha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+  "sourceRender": "build/reference-cover.png",
+  "candidateRender": "build/candidate-render/slide-1.png",
+  "reviewer": "slides_product_revision",
+  "independentCandidateReviewer": "demo_product_script",
+  "findings": [
+    "Yellow background and original abstract artwork preserved.",
+    "Original title frame and typography retained; simplified three-line product title has clear space below.",
+    "Subtitle readable; no overlap or clipping.",
+    "Old topic and authoring metadata removed as required."
+  ],
+  "powerPointApplicationTested": false
+}

@@ -1,0 +1,120 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:11) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cloud SQL endpoints preserve DNS SNI and verify IPv4/IPv6 certificate identities without URI brackets
+ok 1 - cloud SQL endpoints preserve DNS SNI and verify IPv4/IPv6 certificate identities without URI brackets
+  ---
+  duration_ms: 19.265783
+  type: 'test'
+  ...
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: transaction observations measure acquisition separately and acknowledge only successful commit
+ok 2 - transaction observations measure acquisition separately and acknowledge only successful commit
+  ---
+  duration_ms: 22.529125
+  type: 'test'
+  ...
+# Subtest: failed acquisition and unknown commit cannot advance a successful-commit observation
+ok 3 - failed acquisition and unknown commit cannot advance a successful-commit observation
+  ---
+  duration_ms: 0.927904
+  type: 'test'
+  ...
+# Subtest: rollback and throwing telemetry never change the transaction result or cause a second commit
+ok 4 - rollback and throwing telemetry never change the transaction result or cause a second commit
+  ---
+  duration_ms: 0.487262
+  type: 'test'
+  ...
+# Subtest: out-of-order cloud observer detach cannot resurrect a closed registration
+ok 5 - out-of-order cloud observer detach cannot resurrect a closed registration
+  ---
+  duration_ms: 0.71885
+  type: 'test'
+  ...
+# Subtest: cloud observers restore only still-active registrations and each token detaches independently
+ok 6 - cloud observers restore only still-active registrations and each token detaches independently
+  ---
+  duration_ms: 0.614573
+  type: 'test'
+  ...
+# (node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Prometheus histograms are cumulative and database snapshots do not double count
+ok 7 - Prometheus histograms are cumulative and database snapshots do not double count
+  ---
+  duration_ms: 2.244601
+  type: 'test'
+  ...
+# Subtest: closed metric labels and actual output series budget reject high cardinality
+ok 8 - closed metric labels and actual output series budget reject high cardinality
+  ---
+  duration_ms: 0.830116
+  type: 'test'
+  ...
+# Subtest: cloud and draft metrics have a bounded vocabulary and never accept resource or user labels
+ok 9 - cloud and draft metrics have a bounded vocabulary and never accept resource or user labels
+  ---
+  duration_ms: 3.024412
+  type: 'test'
+  ...
+# Subtest: alerts need observed new heads, preserve critical facts through failed probes, and link real runbooks
+ok 10 - alerts need observed new heads, preserve critical facts through failed probes, and link real runbooks
+  ---
+  duration_ms: 5.305768
+  type: 'test'
+  ...
+# Subtest: structured logs keep bounded correlation fields and remove secrets, bodies, URLs and exceptions
+ok 11 - structured logs keep bounded correlation fields and remove secrets, bodies, URLs and exceptions
+  ---
+  duration_ms: 4.064153
+  type: 'test'
+  ...
+# Subtest: metrics endpoint is absent without a token and rejects cookie, query and wrong-token access
+ok 12 - metrics endpoint is absent without a token and rejects cookie, query and wrong-token access
+  ---
+  duration_ms: 93.358941
+  type: 'test'
+  ...
+# Subtest: parallel scrapes share one collection and a failed database probe returns 503
+ok 13 - parallel scrapes share one collection and a failed database probe returns 503
+  ---
+  duration_ms: 11.409315
+  type: 'test'
+  ...
+# Subtest: RPC observer preserves responses and errors, observes fee age, and issues no added calls
+ok 14 - RPC observer preserves responses and errors, observes fee age, and issues no added calls
+  ---
+  duration_ms: 1.414935
+  type: 'test'
+  ...
+# Subtest: unusable fee-history responses cannot clear the stale-quote alert
+ok 15 - unusable fee-history responses cannot clear the stale-quote alert
+  ---
+  duration_ms: 5.438087
+  type: 'test'
+  ...
+# Subtest: metrics credentials require a private owner file and refuse symlinks
+ok 16 - metrics credentials require a private owner file and refuse symlinks
+  ---
+  duration_ms: 9.392375
+  type: 'test'
+  ...
+# Subtest: partial recovery cannot satisfy full RPO; failed and older verifications cannot refresh the cutoff
+ok 17 - partial recovery cannot satisfy full RPO; failed and older verifications cannot refresh the cutoff
+  ---
+  duration_ms: 3.654188
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 622.44148

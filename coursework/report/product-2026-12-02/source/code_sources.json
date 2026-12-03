@@ -1,0 +1,50 @@
+[
+  {
+    "path": "packages/protocol/src/identity.ts",
+    "sha256": "54fede8f7aa8c5298093d7058dc71c6f59599af4b521c106850f7fef66ff6caf"
+  },
+  {
+    "path": "apps/demo-producer/src/drafts.ts",
+    "sha256": "7a2e8e4fa62f19c39275fbc953ce0c855200ab52a2a7e63f5aff8a6c76dac433"
+  },
+  {
+    "path": "packages/scheduler/src/cost.ts",
+    "sha256": "2fe448246e68ff1aeeef459b02eb9e98369cbd9458f644ec9519489e8cf4e48c"
+  },
+  {
+    "path": "packages/scheduler/src/predictor.ts",
+    "sha256": "b2ebaa31b78039678451bef50a5fbfe19a5344a61ba0a2968fc1416b06543ac6"
+  },
+  {
+    "path": "apps/demo-producer/migrations/002_drafts.sql",
+    "sha256": "21bb1317f4a303b8ca2d834ebdec9bf30b24572e2dce5d13b7289a5a257b3e8d"
+  },
+  {
+    "path": "packages/db/src/cloud.ts",
+    "sha256": "b4eec1db5816a74f4a42316c957859b0dbfd65560458aa4c7798b23a0db9b7bd"
+  },
+  {
+    "path": "apps/dashboard/src/auth.ts",
+    "sha256": "8d187a9d60084589b75a724c191b6e9b24b5767e57b9383c0274c0fb999319b9"
+  },
+  {
+    "path": "apps/demo-consumer/src/database.ts",
+    "sha256": "227d08c7914648a89b30b430e6043cec1021260acfbcebd015205c8596e8b19f"
+  },
+  {
+    "path": "packages/sdk/src/consumer-transaction.ts",
+    "sha256": "7e040759c3f9d259929ddf85efba9c873b207b95481d2007bcb87fd752ed4cdb"
+  },
+  {
+    "path": "apps/publisher/src/sender-account.ts",
+    "sha256": "8f2e0c48c79593d8b41f690b2070bef5c734d2ebd162224b04e9cc8c6ff6fce1"
+  },
+  {
+    "path": "apps/publisher/src/producer-discovery.ts",
+    "sha256": "4e651785dc8f9145dc750e43c3ecb9b0e56e9440756bf6c0b1a23e3020fa66e3"
+  },
+  {
+    "path": "apps/dashboard/web/ui/job-delivery.tsx",
+    "sha256": "f9c5216275b3405709736ad615c3699429547521a4ac40f75d6617ced2ee7447"
+  }
+]

@@ -1,0 +1,180 @@
+Scope: all 17 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +255
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 255, reused 0, downloaded 0, added 0
+Progress: resolved 255, reused 0, downloaded 1, added 0
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 10.18.3 → 12.25.1.   │
+   │   Changelog: https://pnpm.io/v/12.25.1   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+Progress: resolved 255, reused 0, downloaded 16, added 16
+Progress: resolved 255, reused 0, downloaded 17, added 16
+Progress: resolved 255, reused 0, downloaded 32, added 32
+Progress: resolved 255, reused 0, downloaded 33, added 32
+Progress: resolved 255, reused 0, downloaded 48, added 48
+Progress: resolved 255, reused 0, downloaded 49, added 48
+Progress: resolved 255, reused 0, downloaded 64, added 64
+Progress: resolved 255, reused 0, downloaded 65, added 64
+Progress: resolved 255, reused 0, downloaded 80, added 80
+Progress: resolved 255, reused 0, downloaded 81, added 80
+Progress: resolved 255, reused 0, downloaded 96, added 96
+Progress: resolved 255, reused 0, downloaded 97, added 96
+Progress: resolved 255, reused 0, downloaded 111, added 111
+Progress: resolved 255, reused 0, downloaded 112, added 112
+Progress: resolved 255, reused 0, downloaded 113, added 112
+Progress: resolved 255, reused 0, downloaded 128, added 128
+Progress: resolved 255, reused 0, downloaded 129, added 128
+Progress: resolved 255, reused 0, downloaded 144, added 144
+Progress: resolved 255, reused 0, downloaded 145, added 144
+Progress: resolved 255, reused 0, downloaded 160, added 160
+Progress: resolved 255, reused 0, downloaded 161, added 160
+Progress: resolved 255, reused 0, downloaded 175, added 175
+Progress: resolved 255, reused 0, downloaded 176, added 175
+Progress: resolved 255, reused 0, downloaded 176, added 176
+Progress: resolved 255, reused 0, downloaded 190, added 190
+Progress: resolved 255, reused 0, downloaded 192, added 192
+Progress: resolved 255, reused 0, downloaded 193, added 192
+Progress: resolved 255, reused 0, downloaded 207, added 207
+Progress: resolved 255, reused 0, downloaded 208, added 208
+Progress: resolved 255, reused 0, downloaded 209, added 208
+Progress: resolved 255, reused 0, downloaded 224, added 224
+Progress: resolved 255, reused 0, downloaded 225, added 224
+Progress: resolved 255, reused 0, downloaded 240, added 240
+Progress: resolved 255, reused 0, downloaded 241, added 240
+Progress: resolved 255, reused 0, downloaded 255, added 255, done
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install$ node-gyp rebuild
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info it worked if it ends with ok
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info using node-gyp@11.1.0
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info using node@22.21.1 | linux | x64
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info find Python using Python version 3.12.16 found at "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp http GET https://nodejs.org/download/release/v22.21.1/node-v22.21.1-headers.tar.gz
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp http 200 https://nodejs.org/download/release/v22.21.1/node-v22.21.1-headers.tar.gz
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp http GET https://nodejs.org/download/release/v22.21.1/SHASUMS256.txt
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp http 200 https://nodejs.org/download/release/v22.21.1/SHASUMS256.txt
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args [
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '/workspace/scratch/988189d51dc5/work/tools/pnpm10/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args 'binding.gyp',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-f',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args 'make',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-I',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '/workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/build/config.gypi',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-I',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '/workspace/scratch/988189d51dc5/work/tools/pnpm10/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-I',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '/home/agent/.cache/node-gyp/22.21.1/include/node/common.gypi',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-Dlibrary=shared_library',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-Dvisibility=default',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-Dnode_root_dir=/home/agent/.cache/node-gyp/22.21.1',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-Dnode_gyp_dir=/workspace/scratch/988189d51dc5/work/tools/pnpm10/node_modules/pnpm/dist/node_modules/node-gyp',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-Dnode_lib_file=/home/agent/.cache/node-gyp/22.21.1/<(target_arch)/node.lib',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-Dmodule_root_dir=/workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-Dnode_engine=v8',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '--depth=.',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '--no-parallel',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '--generator-output',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args 'build',
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args '-Goutput_dir=.'
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args ]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn make
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: make: Entering directory '/workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/build'
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:   CXX(target) Release/obj.target/kzg/src/kzg.o
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:   CC(target) Release/obj.target/kzg/deps/blst/src/server.o
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:   CC(target) Release/obj.target/kzg/deps/c-kzg/ckzg.o
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: In file included from /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/ec.h:20,
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:                  from /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/alloc.h:19,
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:                  from ../deps/c-kzg/common/alloc.c:17,
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:                  from ../deps/c-kzg/ckzg.c:17:
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/fr.h:44:29: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    44 | static const fr_t FR_ZERO = {0L, 0L, 0L, 0L};
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                             ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                              {             }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/fr.h:47:28: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    47 | static const fr_t FR_ONE = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                            ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    48 |     0x00000001fffffffeL, 0x5884b7fa00034802L, 0x998c4fefecbc4ff5L, 0x1824b159acc5056fL
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |     {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    49 | };
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       | }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/fr.h:52:29: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    52 | static const fr_t FR_NULL = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                             ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    53 |     0xffffffffffffffffL, 0xffffffffffffffffL, 0xffffffffffffffffL, 0xffffffffffffffffL
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |     {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    54 | };
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       | }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/ec.h:34:33: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    34 | static const g1_t G1_IDENTITY = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                                 ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    35 |     {0L, 0L, 0L, 0L, 0L, 0L}, {0L, 0L, 0L, 0L, 0L, 0L}, {0L, 0L, 0L, 0L, 0L, 0L}
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |      {                     }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/ec.h:34:33: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    34 | static const g1_t G1_IDENTITY = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                                 ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    35 |     {0L, 0L, 0L, 0L, 0L, 0L}, {0L, 0L, 0L, 0L, 0L, 0L}, {0L, 0L, 0L, 0L, 0L, 0L}
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |      {                     }   {                     }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/ec.h:34:33: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    34 | static const g1_t G1_IDENTITY = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                                 ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    35 |     {0L, 0L, 0L, 0L, 0L, 0L}, {0L, 0L, 0L, 0L, 0L, 0L}, {0L, 0L, 0L, 0L, 0L, 0L}
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |      {                     }   {                     }   {                     }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: /workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/deps/c-kzg/common/ec.h:34:33: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    34 | static const g1_t G1_IDENTITY = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                                 ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    35 |     {0L, 0L, 0L, 0L, 0L, 0L}, {0L, 0L, 0L, 0L, 0L, 0L}, {0L, 0L, 0L, 0L, 0L, 0L}
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |      {                     }   {                     }   {                     }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: In file included from ../deps/c-kzg/ckzg.c:27:
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: ../deps/c-kzg/eip7594/fft.c:37:43: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    37 | static const fr_t RECOVERY_SHIFT_FACTOR = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                                           ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    38 |     0x0000000efffffff1L, 0x17e363d300189c0fL, 0xff9c57876f8457b0L, 0x351332208fc5a8c4L
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |     {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    39 | };
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       | }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: ../deps/c-kzg/eip7594/fft.c:50:47: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    50 | static const fr_t INV_RECOVERY_SHIFT_FACTOR = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                                               ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    51 |     0xdb6db6dadb6db6dcL, 0xe6b5824adb6cc6daL, 0xf8b356e005810db9L, 0x66d0f1e660ec4796L
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |     {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    52 | };
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       | }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: In file included from ../deps/c-kzg/ckzg.c:31:
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: ../deps/c-kzg/setup/setup.c:81:35: warning: missing braces around initializer [-Wmissing-braces]
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    81 | static const fr_t ROOT_OF_UNITY = {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |                                   ^
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    82 |     0xa33d279ff0ccffc9L, 0x41fac79f59e91972L, 0x065d227fead1139bL, 0x71db41abda03e055L
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       |     {
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:    83 | };
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:       | }
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:   CC(target) Release/obj.target/kzg/deps/blst/build/assembly.o
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:   SOLINK_MODULE(target) Release/obj.target/kzg.node
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install:   COPY Release/kzg.node
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: make: Leaving directory '/workspace/scratch/988189d51dc5/work/BlobBus/node_modules/.pnpm/c-kzg@4.1.0/node_modules/c-kzg/build'
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info ok 
+.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: Done
+
+devDependencies:
++ @eslint/js 9.39.1
++ @types/node 22.20.7
++ eslint 9.39.1
++ js-yaml 4.3.2
++ typescript 5.9.3
++ typescript-eslint 8.48.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: argon2.                                             │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1m 9.8s using pnpm v10.18.3

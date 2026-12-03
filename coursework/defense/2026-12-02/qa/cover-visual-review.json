@@ -1,0 +1,15 @@
+{
+  "schema": "blobbus.cover-visual-review.v1",
+  "status": "PASS_VISUAL",
+  "candidateSha256": "fa9bef25edb8b8dabf5a3503bba0be0dc739e30dec8438cbf2738ac1b36c32cd",
+  "sourceSha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+  "sourceRenderSha256": "a57f1b0a6db1c0f50922376528ba6a515c527022d1536282ef47a9b30ac2c983",
+  "candidateRenderSha256": "fde1b71e2342b764cd30326f8b1ec9f1d1edf78b68964e4be8db06d55932f9e2",
+  "reviewer": "slides_main_20261202",
+  "date": "2026-12-02",
+  "inspection": "Source and revised candidate cover individually viewed at 1600x900. The complete five-line title fits the original frame without collisions. Font size, weight, family, colour and spacing are independently compared in the OOXML audit. This manual route does not claim native PowerPoint execution.",
+  "independentReviewer": "patch_audit_20261202 (source/candidate cover and OOXML comparison)",
+  "powerPointApplicationTested": false,
+  "limitation": "Native PowerPoint is unavailable; review uses Artifact Tool renders and original OOXML. No claim of a native PowerPoint application test.",
+  "previousCandidateSha256": "d2b2361ecc64ea54a7beefdd6e9b98c88be71b8ff138cf5cfd0699beb6e9c3b5"
+}

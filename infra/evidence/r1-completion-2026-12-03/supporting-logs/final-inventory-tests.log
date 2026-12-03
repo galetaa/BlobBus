@@ -1,0 +1,26 @@
+(node:3) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> blobbus@ test:inventory /workspace/scratch/988189d51dc5/work/BlobBus
+> node --test scripts/release/inventory.test.mjs
+
+(node:15) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:21) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: release inventory describes the installed package versions, scoped dependency graph, image pins and collected notices
+ok 1 - release inventory describes the installed package versions, scoped dependency graph, image pins and collected notices
+  ---
+  duration_ms: 4755.154703
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4837.268986

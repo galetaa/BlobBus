@@ -1,0 +1,1047 @@
+[
+  {
+    "name": "architecture",
+    "number": 1,
+    "caption": "Логическая архитектура BlobBus и владельцы данных",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/coursework/report/2026-12-02/source/figures/architecture.png",
+    "metadata": {}
+  },
+  {
+    "name": "local_classes",
+    "number": 2,
+    "caption": "UML-диаграмма классов локального каталога и outbox",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/coursework/report/2026-12-02/source/figures/local_classes.png",
+    "metadata": {}
+  },
+  {
+    "name": "local_sequence",
+    "number": 3,
+    "caption": "UML-диаграмма последовательности публикации и фонового подписания",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/coursework/report/2026-12-02/source/figures/local_sequence.png",
+    "metadata": {}
+  },
+  {
+    "name": "cloud_classes",
+    "number": 4,
+    "caption": "UML-модель данных совместного рабочего пространства",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/coursework/report/2026-12-02/source/figures/cloud_classes.png",
+    "metadata": {}
+  },
+  {
+    "name": "setup",
+    "number": 5,
+    "caption": "Первый запуск: создание учётной записи администратора",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/setup/first-admin.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/setup/first-admin.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/setup/first-admin.png",
+      "route": "/jobs — первый запуск",
+      "scenario": "Создание первого owner без ранее созданных пользователей",
+      "source": "REAL_POSTGRES_BFF_CHROMIUM",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "ce541d717edab5e96e4f7f30d74daf6a9dafd0cb7b37092e4e10251c8962bea2",
+      "pixels": [
+        1366,
+        967
+      ],
+      "crop_px": [
+        365,
+        25,
+        1000,
+        930
+      ],
+      "max_height_cm": 19.8
+    }
+  },
+  {
+    "name": "login",
+    "number": 6,
+    "caption": "Обычная форма входа после первоначальной настройки",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-001-login.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-001-login.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-001-login.png",
+      "route": "/jobs — вход",
+      "scenario": "SC-001",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "7d762dc9ddbe565730845a09d3753b95c9718bb70ed86881150832eacc61a662",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        455,
+        140,
+        910,
+        610
+      ],
+      "width_cm": 11.8
+    }
+  },
+  {
+    "name": "users",
+    "number": 7,
+    "caption": "Управление учётными записями",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-002-users.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-002-users.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-002-users.png",
+      "route": "/users",
+      "scenario": "SC-002",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "8f7bce1b0df25ed9655ee6da743edd3de80dcc8d8d1ec88d575c65c2753e9f50",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        250,
+        100,
+        1335,
+        380
+      ]
+    }
+  },
+  {
+    "name": "user_create",
+    "number": 8,
+    "caption": "Форма создания пользователя и назначения прав",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-003-new-account.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-003-new-account.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-003-new-account.png",
+      "route": "/users — новая запись",
+      "scenario": "SC-003",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "b9a56a9cd6ff6199ba24c8d10dd4d41936e0f4e86965e52de8e512c5282f9759",
+      "pixels": [
+        1366,
+        1143
+      ],
+      "crop_px": [
+        255,
+        160,
+        995,
+        1100
+      ],
+      "max_height_cm": 19.8
+    }
+  },
+  {
+    "name": "profile",
+    "number": 9,
+    "caption": "Профиль пользователя и изменение пароля",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-007-profile.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-007-profile.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-007-profile.png",
+      "route": "/profile",
+      "scenario": "SC-007",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "f1618baafc5c2b9ded4cd31d03c0897f7ff172aba48395de1da0fc5d11e9ca67",
+      "pixels": [
+        1366,
+        933
+      ],
+      "crop_px": [
+        255,
+        160,
+        995,
+        710
+      ]
+    }
+  },
+  {
+    "name": "jobs_list",
+    "number": 10,
+    "caption": "Основной рабочий экран со списком заданий",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-008-jobs.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-008-jobs.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-008-jobs.png",
+      "route": "/jobs",
+      "scenario": "SC-008",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "0ce51bb488f88634f6dafbe29d9b7ebc134a0d8f0c549056afbe9cb7dc6ced6f",
+      "pixels": [
+        1366,
+        768
+      ]
+    }
+  },
+  {
+    "name": "job_new",
+    "number": 11,
+    "caption": "Форма подготовки задания с последовательными блоками",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-009-new-draft.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-009-new-draft.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-009-new-draft.png",
+      "route": "/jobs/new",
+      "scenario": "SC-009",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "8337d7fb67b8b06b998ef665971dc2341afe2717947ea9089029d19f56aadc95",
+      "pixels": [
+        1366,
+        1243
+      ],
+      "crop_px": [
+        255,
+        105,
+        1025,
+        1200
+      ],
+      "max_height_cm": 19.8
+    }
+  },
+  {
+    "name": "job_saved",
+    "number": 12,
+    "caption": "Сохранённая карточка черновика в локальном каталоге",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-011-reread.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-011-reread.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-011-reread.png",
+      "route": "/jobs/:draftId",
+      "scenario": "SC-011",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "3f59c897908ba8007b6c9536a89df0169571e06c530463b89627d5921a327c3c",
+      "pixels": [
+        1366,
+        838
+      ],
+      "crop_px": [
+        255,
+        355,
+        995,
+        800
+      ]
+    }
+  },
+  {
+    "name": "job_edit",
+    "number": 13,
+    "caption": "Обновлённый черновик и подтверждённая версия записи",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-013-reread.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-013-reread.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-013-reread.png",
+      "route": "/jobs/:draftId",
+      "scenario": "SC-013",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "4c6b2f82e6d4bddfbcdf3b30c3400aec8731305579e01bc3afe23a29e503d928",
+      "pixels": [
+        1366,
+        838
+      ],
+      "crop_px": [
+        250,
+        100,
+        1335,
+        800
+      ]
+    }
+  },
+  {
+    "name": "job_delete",
+    "number": 14,
+    "caption": "Подтверждение удаления непубликованного черновика",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-014-delete-review.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-014-delete-review.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-014-delete-review.png",
+      "route": "/jobs/:draftId — удаление",
+      "scenario": "SC-014",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "a0041a9ca26656c81775212ceaf394bfd3256344a60fc82d8744dacf8826a6c1",
+      "pixels": [
+        1366,
+        1074
+      ],
+      "crop_px": [
+        285,
+        715,
+        965,
+        1005
+      ]
+    }
+  },
+  {
+    "name": "job_deleted",
+    "number": 15,
+    "caption": "Список после подтверждённого удаления черновика",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-015-absent-after-restart.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-015-absent-after-restart.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-015-absent-after-restart.png",
+      "route": "/jobs",
+      "scenario": "SC-015",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "e6e0d3e0cd5798fb54a4045875ecd5e2ead8224a189d98ce5d8f12165f6b2c13",
+      "pixels": [
+        1366,
+        830
+      ],
+      "crop_px": [
+        255,
+        200,
+        1335,
+        785
+      ]
+    }
+  },
+  {
+    "name": "job_publish",
+    "number": 16,
+    "caption": "Предварительная проверка и подтверждение публикации",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-016-publication.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-016-publication.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-016-publication.png",
+      "route": "/jobs/:draftId — публикация",
+      "scenario": "SC-016",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "4711be69134720035f128e5e17899483753cebb5f65955aeb443d547f4b4a2f8",
+      "pixels": [
+        1366,
+        1336
+      ],
+      "crop_px": [
+        285,
+        715,
+        965,
+        1265
+      ]
+    }
+  },
+  {
+    "name": "job_published",
+    "number": 17,
+    "caption": "Локально зафиксированная публикация и ссылка на событие",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-017-published.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-017-published.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-017-published.png",
+      "route": "/jobs/:draftId",
+      "scenario": "SC-017",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "570cbe5b2ed2ac4fabf113c370cb61e7bca920601104f0a678192286150f8ad8",
+      "pixels": [
+        1366,
+        1463
+      ],
+      "crop_px": [
+        285,
+        1070,
+        965,
+        1415
+      ]
+    }
+  },
+  {
+    "name": "job_delivery",
+    "number": 18,
+    "caption": "Журнал передачи при ожидании подписи и недоступном reader",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/job-stages-panel.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/job-stages-panel.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/job-stages-panel.png",
+      "route": "/jobs/:draftId — журнал",
+      "scenario": "Журнал передачи: текущая промежуточная стадия",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "36609a42124206ad1b5195fca46e946cb54a338a81f13f79c5c73a3c4dd8b5be",
+      "pixels": [
+        1062,
+        432
+      ]
+    }
+  },
+  {
+    "name": "job_finality",
+    "number": 19,
+    "caption": "Состояние интерфейса при воспроизведении проверенного наблюдения в UI-тесте",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs-guards/job-waiting-for-finality-panel.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs-guards/job-waiting-for-finality-panel.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs-guards/job-waiting-for-finality-panel.png",
+      "route": "/jobs/:draftId — журнал",
+      "scenario": "Воспроизведение сохранённого наблюдения reader в UI-тесте",
+      "source": "RECORDED_READER_OBSERVATION_REPLAY",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02T02:17:42.912Z",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3 / UI replay",
+      "sha256": "fa37646315b4a551b0f352ca616d71ff63974c2ebad1229a70655b35053fa480",
+      "pixels": [
+        1062,
+        332
+      ],
+      "liveNetworkObservation": false,
+      "provenanceFile": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs-guards/job-waiting-for-finality-provenance.json"
+    }
+  },
+  {
+    "name": "streams",
+    "number": 20,
+    "caption": "Позиции потока в reader на контролируемых данных",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-020.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-020.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-020.png",
+      "route": "/events/lane/:laneId",
+      "scenario": "SC-020",
+      "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "38d8b5bb2f16a5a726ae2912786135f310968c4157cfff0783356c952f38171a",
+      "pixels": [
+        360,
+        800
+      ],
+      "crop_px": [
+        10,
+        62,
+        350,
+        800
+      ],
+      "width_cm": 8.0,
+      "max_height_cm": 17.3
+    }
+  },
+  {
+    "name": "policy",
+    "number": 21,
+    "caption": "Редактор политики и проверка конфигурации",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/policy/SC-021.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/policy/SC-021.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/policy/SC-021.png",
+      "route": "/streams/policy?version=2",
+      "scenario": "SC-021",
+      "source": "REAL_BFF_POSTGRES_CONTROLLED_POLICY_FIXTURE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "b450167c5afb791af76cff1759024ab2127389690f3740d7d86c3259e42bb0f1",
+      "pixels": [
+        360,
+        800
+      ],
+      "crop_px": [
+        10,
+        305,
+        350,
+        800
+      ],
+      "width_cm": 10.0
+    }
+  },
+  {
+    "name": "runtime",
+    "number": 22,
+    "caption": "Контекст подтверждения возобновления отправки",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/policy/runtime-review.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/policy/runtime-review.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/policy/runtime-review.png",
+      "route": "/streams/policy — управление",
+      "scenario": "Подтверждение возобновления отправки",
+      "source": "REAL_BFF_POSTGRES_CONTROLLED_POLICY_FIXTURE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "d9fb6821985cc565cf7aec975eb97100b1b1de44cb510dc9d8ff06150935f53f",
+      "pixels": [
+        360,
+        800
+      ],
+      "crop_px": [
+        19,
+        40,
+        341,
+        760
+      ],
+      "width_cm": 9.0,
+      "max_height_cm": 19.0
+    }
+  },
+  {
+    "name": "events",
+    "number": 23,
+    "caption": "Найденное событие и причины ожидания доставки",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/reader/search-event.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/reader/search-event.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/reader/search-event.png",
+      "route": "/events",
+      "scenario": "Результат поиска события",
+      "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "fd2312ac8c8587569cc86f3dee61ff92a31eaff49fcdbcc3bc6e3453d6de24fe",
+      "pixels": [
+        294,
+        750
+      ],
+      "width_cm": 8.0,
+      "max_height_cm": 19.0
+    }
+  },
+  {
+    "name": "event_detail",
+    "number": 24,
+    "caption": "Карточка публикации на контролируемых данных reader",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-024.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-024.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-024.png",
+      "route": "/events/publication/:publicationId",
+      "scenario": "SC-024",
+      "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "819bb5e820e367923a76042e81c3a51bae0add2bd2ac1fc6e7f367f0df59ad9c",
+      "pixels": [
+        360,
+        800
+      ],
+      "width_cm": 8.5,
+      "max_height_cm": 18.8
+    }
+  },
+  {
+    "name": "event_problem",
+    "number": 25,
+    "caption": "Свидетельство конфликта двух подписанных событий",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-025.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-025.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-025.png",
+      "route": "/events/lane/:laneId",
+      "scenario": "SC-025",
+      "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "0b37ecbc2952fe221337fe3a7444087a13e745804c95bc45328fe85ab8468505",
+      "pixels": [
+        360,
+        800
+      ],
+      "crop_px": [
+        10,
+        340,
+        350,
+        735
+      ],
+      "width_cm": 10.0,
+      "max_height_cm": 18.8
+    }
+  },
+  {
+    "name": "recovery",
+    "number": 26,
+    "caption": "Повторное получение данных и наблюдение операции восстановления",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-026.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-026.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/reader/SC-026.png",
+      "route": "/events/publication/:publicationId — retrieval",
+      "scenario": "SC-026",
+      "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "4ead8d1f1c6873029b178fa7892cd40182b9bfec196714594990935ed4b24760",
+      "pixels": [
+        360,
+        800
+      ],
+      "crop_px": [
+        0,
+        0,
+        360,
+        789
+      ],
+      "width_cm": 8.5,
+      "max_height_cm": 18.8
+    }
+  },
+  {
+    "name": "delivery_retry",
+    "number": 27,
+    "caption": "Квитанция разрешённого повтора доставки из DLQ",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/reader/delivery-replay.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/reader/delivery-replay.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/reader/delivery-replay.png",
+      "route": "/deliveries/:subscriptionId",
+      "scenario": "Квитанция повтора из DLQ",
+      "source": "REAL_BFF_POSTGRES_CONTROLLED_READER_FIXTURE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "fde04c6b14932d9b22b288b5e5bf790a3f858631b70a7ca357f88917497f7699",
+      "pixels": [
+        360,
+        1831
+      ],
+      "crop_px": [
+        10,
+        390,
+        350,
+        1260
+      ],
+      "width_cm": 8.0,
+      "max_height_cm": 19.0
+    }
+  },
+  {
+    "name": "workspace",
+    "number": 28,
+    "caption": "Рабочее пространство с серверным хранением",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-027.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-027.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-027.png",
+      "route": "/profile — профиль пространства",
+      "scenario": "SC-027",
+      "source": "REAL_TLS_POSTGRES_TWO_BROWSER_CONTEXTS",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "951b6ef57bd0189342cc90c6f065dbe28b17d8b801d8cde25ec1a44fe2c6eb45",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        255,
+        80,
+        995,
+        725
+      ]
+    }
+  },
+  {
+    "name": "workspace_edit",
+    "number": 29,
+    "caption": "Создание или изменение общей записи",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-028.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-028.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-028.png",
+      "route": "/workspaces — представления",
+      "scenario": "SC-028",
+      "source": "REAL_TLS_POSTGRES_TWO_BROWSER_CONTEXTS",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "888dee713a499d07bb6dd7094cc70815f89e3d981d81ebb5e3717cd811353941",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        255,
+        160,
+        995,
+        645
+      ]
+    }
+  },
+  {
+    "name": "workspace_conflict",
+    "number": 30,
+    "caption": "Конфликт версий при совместном редактировании",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-030.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-030.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-030.png",
+      "route": "/profile — конфликт revision",
+      "scenario": "SC-030",
+      "source": "REAL_TLS_POSTGRES_TWO_BROWSER_CONTEXTS",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "39f9bc63dadfab969365dfc39a4cce9b333639aa1aaebe1779ccfb0f1206a6bc",
+      "pixels": [
+        390,
+        844
+      ],
+      "width_cm": 8.5,
+      "max_height_cm": 18.8
+    }
+  },
+  {
+    "name": "workspace_outage",
+    "number": 31,
+    "caption": "Состояние недоступности общей базы без ложного успеха",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-031.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-031.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/cloud/SC-031.png",
+      "route": "/profile — общая БД недоступна",
+      "scenario": "SC-031",
+      "source": "REAL_TLS_POSTGRES_CONTROLLED_OUTAGE",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "d8051960430ea8dc2beca3cfed926aa25f4455a9717cec61120d96556be61534",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        285,
+        135,
+        965,
+        695
+      ]
+    }
+  },
+  {
+    "name": "benchmark_lab",
+    "number": 32,
+    "caption": "Раздел «Исследования» и переход к подготовке эксперимента",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-workspace-desktop-full.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-workspace-desktop-full.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-workspace-desktop-full.png",
+      "route": "/benchmarks",
+      "scenario": "Общий экран исследования",
+      "source": "REAL_BFF_POSTGRES_MODEL_UI",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "5362a969cb3a3553f86c7ae475be364558338ae511c8d07c5a110619f17ca75b",
+      "pixels": [
+        1366,
+        2633
+      ],
+      "crop_px": [
+        0,
+        0,
+        1366,
+        500
+      ]
+    }
+  },
+  {
+    "name": "research_design",
+    "number": 33,
+    "caption": "Выбор сценария и одного изменяемого механизма BlobBus",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-catalog-desktop.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-catalog-desktop.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-catalog-desktop.png",
+      "route": "/benchmarks/research",
+      "scenario": "Выбор вопроса и фактора",
+      "source": "REAL_BFF_POSTGRES_MODEL_UI",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "318ae6563e15b0e22bba7c5b2787964f1c7a4b4bee3a944eb802c1cb6f3259e6",
+      "pixels": [
+        1366,
+        1442
+      ],
+      "crop_px": [
+        255,
+        570,
+        995,
+        1195
+      ]
+    }
+  },
+  {
+    "name": "benchmark_preflight",
+    "number": 34,
+    "caption": "Предварительная проверка параметров эксперимента",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-033.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-033.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-033.png",
+      "route": "/benchmarks — проверка",
+      "scenario": "SC-033",
+      "source": "REAL_BFF_POSTGRES_SIMULATED_EXOGENOUS",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "9e1f35f60dc2bb58561e89e69593fe3c7070cd4842dcfbfc1c1c86e3cd93c8d5",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        255,
+        0,
+        995,
+        768
+      ]
+    }
+  },
+  {
+    "name": "benchmark_progress",
+    "number": 35,
+    "caption": "Фазы исполнения исследовательского запуска",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-034.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-034.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-034.png",
+      "route": "/benchmarks/:runId",
+      "scenario": "SC-034",
+      "source": "REAL_BFF_POSTGRES_SIMULATED_EXOGENOUS",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "0393f249b98b991673109f10ef4f04044891424dbae7b95d4ede18ac58ca48d1",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        255,
+        350,
+        995,
+        725
+      ]
+    }
+  },
+  {
+    "name": "benchmark_result",
+    "number": 36,
+    "caption": "Результат модельного исследования и независимое воспроизведение",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/research/research-result-desktop.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/research/research-result-desktop.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/research/research-result-desktop.png",
+      "route": "/benchmarks/research/:runId",
+      "scenario": "Независимое воспроизведение",
+      "source": "REAL_BFF_POSTGRES_DETACHED_MODEL_REPLAY",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "166a1e7df91f48c6c13d4cbc2c0ece062544f9449ef23cbfc5a18f151241df94",
+      "pixels": [
+        1366,
+        1782
+      ],
+      "crop_px": [
+        255,
+        212,
+        995,
+        780
+      ]
+    }
+  },
+  {
+    "name": "benchmark_compare",
+    "number": 37,
+    "caption": "Сопоставление стратегий на одинаковых входных данных",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-036.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-036.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-036.png",
+      "route": "/benchmarks/:runId",
+      "scenario": "SC-036",
+      "source": "REAL_BFF_POSTGRES_SIMULATED_EXOGENOUS",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "26b640ce5e6414cfe4de9ae30b6549066fcfd2e92b379fc21e7313729fe0139b",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        255,
+        20,
+        1335,
+        690
+      ]
+    }
+  },
+  {
+    "name": "benchmark_export",
+    "number": 38,
+    "caption": "Экспорт проверяемых материалов эксперимента",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-zip-mobile.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-zip-mobile.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/research-zip-mobile.png",
+      "route": "/benchmarks/:runId — экспорт",
+      "scenario": "SC-037",
+      "source": "REAL_BFF_POSTGRES_SIMULATED_EXOGENOUS",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "ea9b57174fcb5fb0920d4d3bd1ba0e29d275dd2bb1a9ea377f38d004cfb80a7f",
+      "pixels": [
+        328,
+        816
+      ],
+      "width_cm": 8.0,
+      "max_height_cm": 19.0
+    }
+  },
+  {
+    "name": "mobile",
+    "number": 39,
+    "caption": "Рабочий сценарий на узком экране",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/jobs-mobile.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/jobs-mobile.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/jobs-mobile.png",
+      "route": "/jobs",
+      "scenario": "SC-038",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "38c6c71f17fdcea079bae5bea672cf02ab7c938adcb17d6a6bbfad46996b476d",
+      "pixels": [
+        390,
+        868
+      ],
+      "width_cm": 8.5,
+      "max_height_cm": 18.9
+    }
+  },
+  {
+    "name": "validation",
+    "number": 40,
+    "caption": "Валидация формы и доступная обратная связь",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-039.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-039.png",
+      "evidence_path": "infra/evidence/main-patch-review-2026-12-02/screenshots/course/jobs/SC-039.png",
+      "route": "/jobs/new",
+      "scenario": "SC-039",
+      "source": "REAL_BFF_SQLITE_POSTGRES_SYNTHETIC_DATA",
+      "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "Chromium headless-shell 145.0.7632.6",
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / main 5b06fb3",
+      "sha256": "bd1ac12fb01cc6427ba8eabcf7ce18ddbf87bcadc56c49334fab54b21c3d0fcd",
+      "pixels": [
+        1366,
+        768
+      ],
+      "crop_px": [
+        285,
+        255,
+        995,
+        500
+      ]
+    }
+  },
+  {
+    "name": "live_receipt",
+    "number": 41,
+    "caption": "Квитанция сетевой публикации: приложенный прогон 02.12.2026",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-integration-2026-12-02/admission-receipt.png",
+    "metadata": {
+      "path": "/workspace/scratch/988189d51dc5/work/BlobBus/infra/evidence/main-integration-2026-12-02/admission-receipt.png",
+      "evidence_path": "infra/evidence/main-integration-2026-12-02/admission-receipt.png",
+      "route": "/jobs/:draftId — admission",
+      "scenario": "Browser-to-consumer live Electra",
+      "source": "USER_SUPPLIED_LIVE_ELECTRA_BROWSER_CAPTURE",
+      "releaseCommit": null,
+      "capturedAt": "2026-12-02",
+      "provenanceLabel": "02.12.2026 / приложенный live-прогон",
+      "sha256": "7c6ae9b7471c221d1dd31db765ab4dd29ffc73f3f69069ad7fdfd8b3d0dca365",
+      "pixels": [
+        668,
+        510
+      ],
+      "width_cm": 15.5,
+      "max_height_cm": 12.5
+    }
+  },
+  {
+    "name": "benchmark_chart",
+    "number": 42,
+    "caption": "Двадцать парных разностей условного p95 B7 и B5, main v4, W1-01/medium",
+    "path": "/workspace/scratch/988189d51dc5/work/BlobBus/coursework/report/2026-12-02/source/figures/benchmark_chart.png",
+    "metadata": {}
+  }
+]

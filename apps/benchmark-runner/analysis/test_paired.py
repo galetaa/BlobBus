@@ -45,6 +45,34 @@ class ComparisonTest(unittest.TestCase):
         self.assertIsNone(flags["savingFraction"])
         self.assertIsNone(delta["wholeRunFinalCostWeiAtEqualCoverage"])
 
+    def test_paid_reverts_without_delivered_events_do_not_produce_savings(self):
+        # Both policies can pay for reverted attempts while delivering nothing.
+        # Equal empty identities are not a completed cohort on which to claim
+        # economic improvement, even when both financial ledgers are settled.
+        empty = {
+            "finalizedEventIdsSha256": "empty-cohort",
+            "due": 10,
+            "misses": 10,
+            "conditionalAcceptedToRpcP95Ms": 25,
+            "uniqueFinalized": 0,
+            "offered": 10,
+        }
+        baseline = {
+            "steady": empty,
+            "warmup": empty,
+            "finalizedWei": "100",
+            "financialStatus": "SETTLED",
+        }
+        variant = {**baseline, "finalizedWei": "10"}
+        flags, delta = contrast(variant, baseline)
+        self.assertTrue(flags["identicalFinalizedIds"])
+        self.assertTrue(flags["settled"])
+        self.assertFalse(flags["comparableSlo"])
+        self.assertIsNone(flags["savingFraction"])
+        self.assertIsNone(delta["wholeRunFinalCostWeiAtEqualCoverage"])
+        self.assertEqual(delta["steadyCoverageFraction"], 0)
+        self.assertEqual(delta["steadyMissFraction"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

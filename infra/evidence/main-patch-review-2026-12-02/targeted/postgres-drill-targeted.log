@@ -1,0 +1,23 @@
+(node:25) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:61) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A migrated publisher, reader and control snapshot restores to a separate cluster and retains grants and row contents
+ok 1 - A migrated publisher, reader and control snapshot restores to a separate cluster and retains grants and row contents
+  ---
+  duration_ms: 14176.810283
+  type: 'test'
+  ...
+# {"state":"PASSED","operation":"postgres-drill","cutoff":"2026-12-02T02:13:10.642Z","logicalSha256":"e7bcd58da5abc64fdfff007dab843b6ac9091aade327dcf99217070a9f3ead7f","captureMs":512,"restoreAndVerifyMs":1782}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14267.133018

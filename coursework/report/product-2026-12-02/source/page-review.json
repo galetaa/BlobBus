@@ -1,0 +1,547 @@
+{
+  "review_date": "2026-12-02",
+  "status": "PASS",
+  "pdf_sha256": "c40bb1f2531fbd7d70d17837d0f38aecadf12e8042d518de7e7bf74a72923b84",
+  "docx_sha256": "85984cdf6aa3c4d4f2da888ceb4360896e2b7241f448bd498a9745cf2acc5b0b",
+  "method": "Every page viewed separately at full 96-dpi PNG resolution. Pages changed during corrections were re-viewed; unchanged pages verified by SHA-256.",
+  "page_count": 87,
+  "reviewed_page_count": 87,
+  "reviewers": [
+    "report_product_revision",
+    "demo_product_script"
+  ],
+  "reviewer_records": [
+    "qa/review-1-44.json",
+    "qa/review-45-87.json"
+  ],
+  "open_defects": [],
+  "resolved_issues": [
+    "Figure/table reference numbers kept with the reference word.",
+    "Figure8 reference restored before its illustration.",
+    "Figure29 reference and caption corrected to the saved event-list view."
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "dfb2c5e92fab35d7c1587f0ffe0d47e1ffe2c0c3e0a81f03f0a468154a3e57dc",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 2,
+      "sha256": "ed3335a35db2f86af0835ffea5fb94bb9610baa89a8f78c1841f30729562c40a",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 3,
+      "sha256": "8d36ff0bc7594d2db2a948d3b08b4f1f54c83ef4a39a8eaab53798f16386445b",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 4,
+      "sha256": "0856e5c2c517890bca78e7483ee2a97161120e64b32a5e07e0a1a68a67af3c55",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 5,
+      "sha256": "34ad27b58e21d8ef9a1213f3a791cbb0bf38d9e54898f8bd560b2865e9d73bf6",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 6,
+      "sha256": "da2ba0ce835deadc953ffb8f455cf2e3afe791daeba2464c50b12066428a5944",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 7,
+      "sha256": "d36f64ec801260b2dbe157b115e6d7943f9bf65966967d29692a13c3f482703c",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 8,
+      "sha256": "31727e0a9b8b01b0a0fcbff6d5a7bcee968378033518b6e569a17051fac457fd",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 9,
+      "sha256": "2afaf6f3c52187196169c003ed9f2f4f879d434a21341eca1bcdc5f26c585d42",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 10,
+      "sha256": "55a5575ea05701f47beabd6f6ef2a1ebd6fedab1623da05dd36bc115a369d826",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 11,
+      "sha256": "b747905419ece98fba8f2c4e36c6283ae3b50d5069ba55ee3b05f6b0775254e1",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 12,
+      "sha256": "e4967ab5210fc9ec487dc29f6d701a95ff694729ccc34b07241b8bfdde8fb829",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 13,
+      "sha256": "fd5c9be78626522602870696c2a9fb3f510f645416ff99973700f5ca28f68e0a",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 14,
+      "sha256": "7f527cacb1675edb6e00d1de1c7bfb7575fa60f13ef93c5235a7d4fe1ce5d992",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 15,
+      "sha256": "6c90e3d6996f26d9f2e73af392c6bf7544db1b0d70c14d2ca0773560277c2468",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 16,
+      "sha256": "2687662983856821a7abdb6445a6d5b1ec1f19c4870b29bb3bd595f8690b14c7",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 17,
+      "sha256": "f97b3467852f910093e3acabf769f9a985f11f2f88146a5daa6d209c731e52ec",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 18,
+      "sha256": "3c118653bfe00b53b659d95da555601f96dc7565109245019198493208209ca8",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 19,
+      "sha256": "bb242d3cfb4dae9aa101bbfbe895fcc31d3dfee8cd0e85901ecb04c20dbacf9c",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 20,
+      "sha256": "e1c2a32b2022317f6cd64a83170ae1460288e302570264fdf97e4fc0298cad40",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 21,
+      "sha256": "fc7fcc30cbffc5c44d0459138e9ba6391a2c52df7fbf239894db77c74d5d826c",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 22,
+      "sha256": "c6a68d3ad01f3653298fe23d80b5211772c934044437b3d7ab560b351cbbfc93",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 23,
+      "sha256": "4bda6d837ec4111d3ab85b0f48f1529a67a4d5c86ea75947373da51c85c4c894",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 24,
+      "sha256": "11ca745164de4a9bf80dbab40ea09369f6d30f5ad3a0f86e4f7275c99a1f38c0",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 25,
+      "sha256": "6471042ed327e5f6539eb86f750ccef18470495c9e433de4d3dcbde8de2a4ca5",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 26,
+      "sha256": "3285cee1b0707d78ae98676ba69872817eed334cc646f70ca72f2b4daa52c020",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 27,
+      "sha256": "4a8f0e94e26815998efdd36fbb8b66bc9b0301a08c6b66edf4d75034389ae14c",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 28,
+      "sha256": "2635dd5e8521d23baa8497392461754d2f623e85265de1395780d0b13fe2f233",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 29,
+      "sha256": "6a089a5b1d9a90e9cd3d0f57fa22a4c53cdffbc4f32b4c3204cea91b6597ba70",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 30,
+      "sha256": "79dc558a264d2f1ba3a3dda4c9ca6e0d96df72f0c362180c8805812992f663b7",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 31,
+      "sha256": "656ac83bd54669bb1bb36af7c91f0f35c228910da7f2c554bd8c977b73472123",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 32,
+      "sha256": "1e3e7d43066c87942a1f917f76286ba740ef84b8f0581748217ff4025538d5cf",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 33,
+      "sha256": "958eeb1083d6f3c2ca548a34236d557b56f8ecda6f96e818bf07b8fdf02178c7",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 34,
+      "sha256": "e9057a12f8d1ab098daaf304975a9bcadba66f9b0138d0b99c789f99b8690763",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 35,
+      "sha256": "f8527032c712bc0a4b6069a2525e00a72a59d2b1f2ff370aa35d499983f29f09",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 36,
+      "sha256": "ee8fc940a0d7603b2381a4b94b5791f8eaaf7bc95f8e725913e5f584841c9638",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 37,
+      "sha256": "efe28ef2acf5ae7797541ff52e9ebfde54358f91298092e8bbbad79ecd27d70f",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 38,
+      "sha256": "a8201c67570a8f22909e021f1b34b0e57aaf5e5bf43e5fd885ce492268e737b9",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 39,
+      "sha256": "374e6bc89cc9721a803424e31ee9025a35c0201a104453b7c27f520339d55b8b",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 40,
+      "sha256": "b0f13a8bdd566ae8661dda5207f7145ae33b0d49ba8df8e1616eefbb0f86430d",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 41,
+      "sha256": "311ea53bfbb076899c65ee664926ea3ad210a323b0b69104b18651b10bc0afa9",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 42,
+      "sha256": "e4a112e3d13a6e7e20c8ed515140c6a1ff680c32ba020521ef4583220df00c86",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 43,
+      "sha256": "cf7cbbcdefbbf651980edf548ce684859d408f9ac0a08d4a15ec7805f9778d13",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 44,
+      "sha256": "722cb6298a855f16d612048ee5bfea6983c08a253cd1a34998889b4f32bf7757",
+      "status": "PASS",
+      "reviewer": "report_product_revision"
+    },
+    {
+      "page": 45,
+      "sha256": "895c455c8b52452fd94284d964aa456cffdf59c091dbccc6e33cf08e8dbf59c5",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 46,
+      "sha256": "a88f273914c18b64db3a8568696b23d97166c93f7aa869ae8d4fb51ffd578ea9",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 47,
+      "sha256": "af06dd3a6d6dcca44c454b8d8688bf06c6d135dfd6864489730bea4d0308bf0e",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 48,
+      "sha256": "fa27603152365ddb8ded936e42655ccedd56a92fabb270a113b144ba0e89fe23",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 49,
+      "sha256": "78ed708c1fdba55d5aed17df6f9d7c74101f893b6319f4905914eefe06650b8a",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 50,
+      "sha256": "6194c034144ab44ab145bdf36f43d867904ac300ddeb2b6e3089a415e00fa51e",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 51,
+      "sha256": "40c874b1964fc7637090c59a2fa811b2515c64b7f87bbd1f3c86389b671defa9",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 52,
+      "sha256": "445c9b904a091d34241646f50412df492c88ec9ee91e9e9ad22b60c62e6c3062",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 53,
+      "sha256": "93d45150e1f77381b3054e6bbc2552c5e7e72f7c2f36619cd5f26ef9691b40ff",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 54,
+      "sha256": "08c5ae6f586efb097a6c600fdb6ae6843dd384bc13060773927cf229e0a4a1ad",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 55,
+      "sha256": "5da0e2e06f743750fc3341822a753cf52a611f2a54a19b4d6f52e1cb62845ed4",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 56,
+      "sha256": "a83c9e03afd270479bde128c1b8bbab12ac15635fc28534f4693637d6a6363cb",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 57,
+      "sha256": "da7fb39d898c431c5d49c420e1a0e8e41cc32833ab3f62ea4ada2a3312e396e5",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 58,
+      "sha256": "8a968c1df5123f34a2bf31fc8e984828569d52e20227d4c45ea27d919a37151b",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 59,
+      "sha256": "bfc23098525c06a06543d3992c73e81b2e7bf967ae79c2ee275ff04819e75345",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 60,
+      "sha256": "173e0a31daf504fe039e37e1c44dcad6f1672047b66723e3f6b623d21b5f2abd",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 61,
+      "sha256": "91ac5a8fff4bca9ee82690e05a0e2e9b048031a3b649072742d2acda9d5b7a84",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 62,
+      "sha256": "32e614adf8ef223be573062b0e6dc467e36c7c533228c475d387f3883730e47f",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 63,
+      "sha256": "ae35b549377e9aacbb972f11bc0c32ed319afa992d4fe6bc38e12d39f2980b70",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 64,
+      "sha256": "0c1e84420920bdac3e7077a433a213b6767eef434047a47f81a38e6833acf4e8",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 65,
+      "sha256": "2ffaab2cdf1419a0ffc1f096e746d33d2e4aeacf3f09813b0e702c3ba8b1e6ae",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 66,
+      "sha256": "8d2ec8063eb1b8e0184486e4e2fce43b01e4bf1a68184e39910146b4c79d273b",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 67,
+      "sha256": "eb5030a3d88789b0534341897a36b24cfddb4f86b34ed5f88d8128ce360a91c6",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 68,
+      "sha256": "67d2cad2c753758a43374a0944c5cc61356296c202bfe325b0c0ed68d7617224",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 69,
+      "sha256": "f19bc61e3b36601c018c27c795880cb3d53c738bbad466b7f0c7a8d102dfc2c9",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 70,
+      "sha256": "53f4ea5531000170e907135da4eb279b06ab7e97b61db97963184cddec9d6ab4",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 71,
+      "sha256": "cfdfbec54fcfd60b6fde1c6061e5332c690b85063f57f5d08180da91173a5d8c",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 72,
+      "sha256": "92030ee5d4405f6e33d3ea361f086fb96121f6be978db2a69c58b70e0122c16b",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 73,
+      "sha256": "caf2d954b2d66aa159dd4b6f40103a24339658ba2be117969cfe15abc3faeacf",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 74,
+      "sha256": "bf89a03d057c8d70f0913b799907da2053ccf6f46bdfc0c3c1afa86bc722b529",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 75,
+      "sha256": "e2bb1b01ad396290f63075705ad00da0e77d2ce10ea3cad85f428c2d7d0298f2",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 76,
+      "sha256": "75d17a8d07245e025ec718657a997ba7a531888d1ddcdc99271b096fa7410c0d",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 77,
+      "sha256": "89798bbe6ddc4876466c446a92d5a49d1d35714a70705483ba06637411e81353",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 78,
+      "sha256": "0d0c3649396b58f1bde7612483244ebf590b3ff0e73c15bdd3f538dafd3186e5",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 79,
+      "sha256": "a2c114ed6f6788681531b2db5037c2f8e0eb128689358998989454966d5ec6cf",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 80,
+      "sha256": "444e19eebafb540f4a01dabd4fa67d1dc8abc78184fa638c0ec28f798848fe76",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 81,
+      "sha256": "e6ecb567b5f1f143e3e65284d894221d682bc9201bcd988a79c319b317c79d96",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 82,
+      "sha256": "54317c96c21c71e4e5ef1fe54d60619387e59574569cd0dab198b68a5704a113",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 83,
+      "sha256": "c62b3f8ef4e38f7b08a621e2a86f8f78cf4ac30c31e2e77f73faf922d7e90980",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 84,
+      "sha256": "6fa572010c680b9a38f2cb13318de7dd373bac745155f48eff4541bc6f89373e",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 85,
+      "sha256": "07fd3153f69fbda2b6e2e324f06e7fa5ad7f9a1ab941f0fddc5623f4af176c7e",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 86,
+      "sha256": "8e1275c6eef738481d2ced5188b483f6461aa229006f617ad9bc574662bebc60",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    },
+    {
+      "page": 87,
+      "sha256": "1d4049f780670adf02c652426e1753215f9f0b52f2f2b1ba5badf3e49955656e",
+      "status": "PASS",
+      "reviewer": "demo_product_script"
+    }
+  ]
+}

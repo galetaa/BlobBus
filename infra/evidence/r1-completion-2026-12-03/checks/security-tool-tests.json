@@ -1,0 +1,26 @@
+{
+  "name": "security-tool-tests",
+  "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+  "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+  "trackedChangedFiles": [
+    "AGENTS.md"
+  ],
+  "branch": "main",
+  "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+  "command": [
+    "pnpm",
+    "test:security"
+  ],
+  "startedAt": "2026-12-03T13:24:23.466474+00:00",
+  "environment": {
+    "BB_TEST_PG_TRANSPORT": "tcp",
+    "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "status": "PASS",
+  "finishedAt": "2026-12-03T13:24:23.810221+00:00",
+  "elapsedSeconds": 0.343,
+  "exitCode": 0,
+  "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+  "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+  "log": "checks/security-tool-tests.log"
+}

@@ -1,0 +1,12 @@
+{
+  "pptx": "/workspace/scratch/988189d51dc5/work/slides-main-20261202/output-v2/BlobBus_Coursework_Presentation.pptx",
+  "pdf": "/workspace/scratch/988189d51dc5/work/slides-main-20261202/output-v2/BlobBus_Coursework_Presentation.pdf",
+  "slides": 11,
+  "render": "/workspace/scratch/988189d51dc5/work/slides-main-20261202/build/final-render",
+  "pdfRender": "/workspace/scratch/988189d51dc5/work/slides-main-20261202/build/pdf-render",
+  "pptxRenderEngine": "Artifact Tool: reimport of exact finalized PPTX",
+  "pdfRenderEngine": "Bundled LibreOffice Impress export, Poppler 120 dpi",
+  "primaryPdfExportIssue": "ReferenceError: Worker is not defined in PNG alpha decode (Artifact Tool Node runtime)",
+  "pptxSha256": "c6d04aec6df25861993e547e8738f1ab7ad16ddd276d2d18dbd5be34a7bd5f49",
+  "pdfSha256": "803d9353556b2825d6b5bdd29a744b61522c8042289aa97fb64a090dae6d61ca"
+}

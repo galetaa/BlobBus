@@ -1,0 +1,111 @@
+{
+  "version": "bb1-storage-readonly-diagnostic-v1",
+  "scope": "Historical two runs only, raw JSONL lexical factoring; no production artifact mutation",
+  "full150GbCampaignQualified": false,
+  "limitations": [
+    "Whole-policy streams held in RAM only in this small diagnostic; production must bound memory and chunk size.",
+    "Original gzip bytes not reconstructed; only uncompressed exact bytes roundtripped. Existing receipt file hashes must not be rewritten.",
+    "Storage for manifests, filename/boundary index, crash tails, stdout/stderr, reconstruction runtime, historical attempts and reservations not included in factored sizes.",
+    "Small historical runs do not establish full campaign compression ratio."
+  ],
+  "results": [
+    {
+      "case": "infra/evidence/benchmark-core/W4-5-100/medium/1",
+      "inputFiles": [
+        {
+          "file": "infra/evidence/benchmark-core/W4-5-100/medium/1/amfs_adapt_v1.jsonl.gz",
+          "compressedBytes": 2892159,
+          "compressedSha256": "9827b4bda0d4a5186624192a545b8495fa981fc8d692925871eda7a43a3a1cc1",
+          "rawBytes": 28648934,
+          "rawSha256": "5f2cbb719ad89e7a3bac89ec3d0b8fbad1ba6ccc2ea3b6aa41f035d5729e39fa",
+          "roundtripRawSha256": "5f2cbb719ad89e7a3bac89ec3d0b8fbad1ba6ccc2ea3b6aa41f035d5729e39fa"
+        },
+        {
+          "file": "infra/evidence/benchmark-core/W4-5-100/medium/1/auto_current_v1.jsonl.gz",
+          "compressedBytes": 2844674,
+          "compressedSha256": "b2f29379634852c5fd4a1213ae064e0c97bdedc038f2ac79427434b0ae6d5f36",
+          "rawBytes": 28648934,
+          "rawSha256": "c4211edab68851285a39300a4eebafe3cdc4bd48e29ec3e9cc52db7dc94271fa",
+          "roundtripRawSha256": "c4211edab68851285a39300a4eebafe3cdc4bd48e29ec3e9cc52db7dc94271fa"
+        },
+        {
+          "file": "infra/evidence/benchmark-core/W4-5-100/medium/1/bam_like_v1.jsonl.gz",
+          "compressedBytes": 2519638,
+          "compressedSha256": "4cc0ba3a64563298eecf1e7bc59711eb49c6378b4c6cc0553d46898a4fb5fbe7",
+          "rawBytes": 12359406,
+          "rawSha256": "e41f65f02725e0ef5d0a8182bc5d5236e2af3b9003dc1b59c20222ef55ef5069",
+          "roundtripRawSha256": "e41f65f02725e0ef5d0a8182bc5d5236e2af3b9003dc1b59c20222ef55ef5069"
+        },
+        {
+          "file": "infra/evidence/benchmark-core/W4-5-100/medium/1/blob_full_timeout_v1.jsonl.gz",
+          "compressedBytes": 2844674,
+          "compressedSha256": "b2f29379634852c5fd4a1213ae064e0c97bdedc038f2ac79427434b0ae6d5f36",
+          "rawBytes": 28648934,
+          "rawSha256": "c4211edab68851285a39300a4eebafe3cdc4bd48e29ec3e9cc52db7dc94271fa",
+          "roundtripRawSha256": "c4211edab68851285a39300a4eebafe3cdc4bd48e29ec3e9cc52db7dc94271fa"
+        },
+        {
+          "file": "infra/evidence/benchmark-core/W4-5-100/medium/1/blobbus_v1.jsonl.gz",
+          "compressedBytes": 3009991,
+          "compressedSha256": "ffaf05b46d371867805209cf07232603494cc50a5b713fe1c88a7fb8ffa40430",
+          "rawBytes": 28625952,
+          "rawSha256": "ba84ef261351b8d0a9aa8733a40f0538afd45cdb9dd8d14fef6ecd3cc5f645ed",
+          "roundtripRawSha256": "ba84ef261351b8d0a9aa8733a40f0538afd45cdb9dd8d14fef6ecd3cc5f645ed"
+        },
+        {
+          "file": "infra/evidence/benchmark-core/W4-5-100/medium/1/calldata_batched_v1.jsonl.gz",
+          "compressedBytes": 3174300,
+          "compressedSha256": "4a72b46ac293ba751e519ad1c751b8a2aff831eec5e967fe6556417334e41b7b",
+          "rawBytes": 39712030,
+          "rawSha256": "e472aa2d3d00ccb9ab296c38efbdf5f30c0daa428b76d5e3ff02182981f1c012",
+          "roundtripRawSha256": "e472aa2d3d00ccb9ab296c38efbdf5f30c0daa428b76d5e3ff02182981f1c012"
+        },
+        {
+          "file": "infra/evidence/benchmark-core/W4-5-100/medium/1/calldata_immediate_v1.jsonl.gz",
+          "compressedBytes": 2750231,
+          "compressedSha256": "5c84142438f277602d9405abd0f6371e7b9afd6eec95d082c77c3cb51069af34",
+          "rawBytes": 14025226,
+          "rawSha256": "49be79d81b1dcba0b55b5f44813bced5e04e9cdfd719ac3672ae4827382de2ce",
+          "roundtripRawSha256": "49be79d81b1dcba0b55b5f44813bced5e04e9cdfd719ac3672ae4827382de2ce"
+        },
+        {
+          "file": "infra/evidence/benchmark-core/W4-5-100/medium/1/edf_drr_auto_v1.jsonl.gz",
+          "compressedBytes": 2797912,
+          "compressedSha256": "fa95f586266ffddc1299dc0e5880b6699d83f8534cb0c8dd4082ea413fa40e35",
+          "rawBytes": 25157841,
+          "rawSha256": "0b49f9f576ec8ee8916f013a9d25bf0f282df1ab98615672c2bfc229b8e12cc7",
+          "roundtripRawSha256": "0b49f9f576ec8ee8916f013a9d25bf0f282df1ab98615672c2bfc229b8e12cc7"
+        }
+      ],
+      "sourcePolicyGzipBytes": 22833579,
+      "rawBytes": 205827257,
+      "rawRoundtripVerified": true,
+      "dictionaryEntries": 11690,
+      "factoredSingleStreamGzipBytes": 5432260,
+      "dictionaryGzipBytes": 447882,
+      "factoredTotalGzipBytes": 5880142,
+      "originalGzipByteRoundtripVerified": false
+    },
+    {
+      "case": "infra/evidence/benchmark-fairness-windows/run",
+      "inputFiles": [
+        {
+          "file": "infra/evidence/benchmark-fairness-windows/run/blobbus_v1.jsonl.gz",
+          "compressedBytes": 6991530,
+          "compressedSha256": "30984ae0e122152d10dd6ed2e86c02ce9fc7ea10f733a683068a39f71192fc65",
+          "rawBytes": 47828905,
+          "rawSha256": "8302e87e5b6d7a38ef301e780216ea2f2cc2bd6004db69593993b09f4684f033",
+          "roundtripRawSha256": "8302e87e5b6d7a38ef301e780216ea2f2cc2bd6004db69593993b09f4684f033"
+        }
+      ],
+      "sourcePolicyGzipBytes": 6991530,
+      "rawBytes": 47828905,
+      "rawRoundtripVerified": true,
+      "dictionaryEntries": 39008,
+      "factoredSingleStreamGzipBytes": 2215344,
+      "dictionaryGzipBytes": 1494392,
+      "factoredTotalGzipBytes": 3709736,
+      "originalGzipByteRoundtripVerified": false
+    }
+  ]
+}

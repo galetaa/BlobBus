@@ -1,0 +1,32 @@
+{
+  "name": "spec-consistency-final",
+  "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+  "trackedDiffSha256": "35379d8ee2be8c8a3e1f8fb1ef7d9ee0500a341806082fe4273fc7d1e1698348",
+  "trackedChangedFiles": [
+    "AGENTS.md",
+    "BlobBus_TZ_FULL.md",
+    "MANIFEST.md",
+    "R1_STATUS.md",
+    "README.md"
+  ],
+  "branch": "main",
+  "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/spec/build.py",
+    "--check"
+  ],
+  "startedAt": "2026-12-03T13:39:33.497800+00:00",
+  "environment": {
+    "BB_TEST_PG_TRANSPORT": "tcp",
+    "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "status": "PASS",
+  "finishedAt": "2026-12-03T13:39:33.675014+00:00",
+  "elapsedSeconds": 0.177,
+  "exitCode": 0,
+  "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+  "trackedDiffSha256After": "35379d8ee2be8c8a3e1f8fb1ef7d9ee0500a341806082fe4273fc7d1e1698348",
+  "log": "checks/spec-consistency-final.log"
+}

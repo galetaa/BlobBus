@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "reviewer": "independent subagent demo_product_script",
+  "pagesInspected": {
+    "BlobBus_Speech.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "BlobBus_Demo_Guide.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "renderSource": "handouts-render-final; final files inspected at full page resolution",
+  "checks": {
+    "allPagesVisuallyReviewed": true,
+    "clippedOrOverlappingText": false,
+    "tablesAndPageNumbersChecked": true,
+    "emptyTrailingPages": false,
+    "markdownToDocxWordSequenceMatches": true,
+    "emDashesInVisibleText": 0,
+    "fonts": "Times New Roman; Courier New for code; OpenSymbol for native bullets"
+  },
+  "speech": {
+    "spokenWords": 948,
+    "plannedTotalSeconds": 540,
+    "includedDemoSeconds": 140,
+    "estimatedSecondsAt120to135WordsPerMinute": [
+      507,
+      560
+    ],
+    "timingMethod": "Estimated speaking pace plus clicks and pauses; not a claim of live rehearsal"
+  },
+  "files": {
+    "speaker-script.md": {
+      "sha256": "6cccaa4297c0530a740a198b367901dad2db642ac67d2ff3750d1e8f0cf3e8e7",
+      "bytes": 18491
+    },
+    "demo-runbook.md": {
+      "sha256": "74b88f5c4d02f53ab6a73fcb863e45aebd474b39b0c52ad4c18784d40f69d873",
+      "bytes": 24069
+    },
+    "BlobBus_Speech.docx": {
+      "sha256": "f88f95e8c533414a5c6550c4f581d4f18c3358b211c405b1e698e6efe4861e79",
+      "bytes": 44024
+    },
+    "BlobBus_Speech.pdf": {
+      "sha256": "f5579b43a730746961eeb31204b6a3db19736cdbfb9a97922c8e4a0f833a2be4",
+      "bytes": 252258
+    },
+    "BlobBus_Demo_Guide.docx": {
+      "sha256": "deccab9fa1333c6a5fa29a00699a07f1ca7db89fe0caf623f28cbc7bfe94d409",
+      "bytes": 46044
+    },
+    "BlobBus_Demo_Guide.pdf": {
+      "sha256": "79f1c362cc7e5ff1b4f870f53551f3e4d3dd3a2617602f7dd5dc75556690e225",
+      "bytes": 333684
+    },
+    "demo-task.json": {
+      "sha256": "c2b3c99774f7725b91c3219dcea930e3b43876865ab5c8aeb97602302cbd16d9",
+      "bytes": 130
+    }
+  },
+  "finalCorrection": {
+    "reason": "The file-input UI displays the message «Контрольная сумма готова»; the hash itself is not visible in this mode. The script now names the actual message.",
+    "source": "apps/dashboard/web/ui/jobs.tsx: input-digest-note",
+    "changedPage": 3,
+    "reviewer": "demo_product_script",
+    "status": "PASS",
+    "unchangedPagesVerifiedByByteComparison": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "renderSource": "handouts-render-corrected/BlobBus_Demo_Guide"
+  }
+}

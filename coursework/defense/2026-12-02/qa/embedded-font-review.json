@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "embeddedFontBinaryMultisetPreserved": true,
+  "source": [
+    {
+      "part": "ppt/fonts/font9.fntdata",
+      "bytes": 374524,
+      "sha256": "d238b89bdd671dce229cfa593628ccc0525580b6c0240d1c547104e18b2be7aa"
+    },
+    {
+      "part": "ppt/fonts/font8.fntdata",
+      "bytes": 108094,
+      "sha256": "343bea8bc8e5e575cb1d1540b86a3eafaf479e3327a04908adb4e2adb6588b7f"
+    },
+    {
+      "part": "ppt/fonts/font7.fntdata",
+      "bytes": 108094,
+      "sha256": "343bea8bc8e5e575cb1d1540b86a3eafaf479e3327a04908adb4e2adb6588b7f"
+    },
+    {
+      "part": "ppt/fonts/font6.fntdata",
+      "bytes": 374876,
+      "sha256": "f277b0b5e69bdcc83c4a5893ef310971c77ee73e85556d181cf177882cc43fff"
+    },
+    {
+      "part": "ppt/fonts/font5.fntdata",
+      "bytes": 108497,
+      "sha256": "69a5480eecfebee45d82dcf703328fc97159a9a82e5a0121004e02025520e86a"
+    },
+    {
+      "part": "ppt/fonts/font4.fntdata",
+      "bytes": 107753,
+      "sha256": "12bd7f21ef11cfee778ef41c4c6874f332a9d9995e69ec563e70923e01bb68e6"
+    },
+    {
+      "part": "ppt/fonts/font3.fntdata",
+      "bytes": 374776,
+      "sha256": "105c089d3f58ee3d7b16fa395db341e0441a9176995120172d46a94d8037361d"
+    },
+    {
+      "part": "ppt/fonts/font2.fntdata",
+      "bytes": 374684,
+      "sha256": "1923a8dcf7a76a3c6ac95068a68e5a83cb93c1a8d3351e600e9b4217642d073b"
+    },
+    {
+      "part": "ppt/fonts/font1.fntdata",
+      "bytes": 569567,
+      "sha256": "7e4b52dd1924e59f9a9a49ec3792827bd0a6ce0b965808ef49dc7e6b4ed5a2d6"
+    },
+    {
+      "part": "ppt/fonts/font10.fntdata",
+      "bytes": 106506,
+      "sha256": "51c71eb995288375471a8b80fdcd4a5a69a07225d1770fe6e7d2d374ab4ad04a"
+    }
+  ],
+  "final": [
+    {
+      "part": "ppt/fonts/font.dat",
+      "bytes": 569567,
+      "sha256": "7e4b52dd1924e59f9a9a49ec3792827bd0a6ce0b965808ef49dc7e6b4ed5a2d6"
+    },
+    {
+      "part": "ppt/fonts/font2.dat",
+      "bytes": 374684,
+      "sha256": "1923a8dcf7a76a3c6ac95068a68e5a83cb93c1a8d3351e600e9b4217642d073b"
+    },
+    {
+      "part": "ppt/fonts/font3.dat",
+      "bytes": 374776,
+      "sha256": "105c089d3f58ee3d7b16fa395db341e0441a9176995120172d46a94d8037361d"
+    },
+    {
+      "part": "ppt/fonts/font4.dat",
+      "bytes": 107753,
+      "sha256": "12bd7f21ef11cfee778ef41c4c6874f332a9d9995e69ec563e70923e01bb68e6"
+    },
+    {
+      "part": "ppt/fonts/font5.dat",
+      "bytes": 108497,
+      "sha256": "69a5480eecfebee45d82dcf703328fc97159a9a82e5a0121004e02025520e86a"
+    },
+    {
+      "part": "ppt/fonts/font6.dat",
+      "bytes": 374876,
+      "sha256": "f277b0b5e69bdcc83c4a5893ef310971c77ee73e85556d181cf177882cc43fff"
+    },
+    {
+      "part": "ppt/fonts/font7.dat",
+      "bytes": 108094,
+      "sha256": "343bea8bc8e5e575cb1d1540b86a3eafaf479e3327a04908adb4e2adb6588b7f"
+    },
+    {
+      "part": "ppt/fonts/font8.dat",
+      "bytes": 108094,
+      "sha256": "343bea8bc8e5e575cb1d1540b86a3eafaf479e3327a04908adb4e2adb6588b7f"
+    },
+    {
+      "part": "ppt/fonts/font9.dat",
+      "bytes": 374524,
+      "sha256": "d238b89bdd671dce229cfa593628ccc0525580b6c0240d1c547104e18b2be7aa"
+    },
+    {
+      "part": "ppt/fonts/font10.dat",
+      "bytes": 106506,
+      "sha256": "51c71eb995288375471a8b80fdcd4a5a69a07225d1770fe6e7d2d374ab4ad04a"
+    }
+  ]
+}

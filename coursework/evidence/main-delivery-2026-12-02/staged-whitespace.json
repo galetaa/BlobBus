@@ -1,0 +1,75 @@
+{
+  "status": "FORMATTING_WARNINGS_PRESERVED",
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exitCode": 2,
+  "explanation": "Original tool logs, generated SVG geometry, upstream font license and final blank line in frozen speaker notes are preserved byte-for-byte; no application source warning. This includes newly staged files not in the earlier unstaged diff check.",
+  "warnings": [
+    {
+      "path": "coursework/defense/2026-12-02/qa/pdf-conversion.log",
+      "kind": "new blank line at EOF.",
+      "count": 1
+    },
+    {
+      "path": "coursework/defense/2026-12-02/source/evidence/fresh-checks/build.log",
+      "kind": "trailing whitespace.",
+      "count": 3
+    },
+    {
+      "path": "coursework/defense/2026-12-02/source/evidence/fresh-checks/jobs-browser.log",
+      "kind": "trailing whitespace.",
+      "count": 2
+    },
+    {
+      "path": "coursework/defense/2026-12-02/source/evidence/fresh-checks/lint.log",
+      "kind": "new blank line at EOF.",
+      "count": 1
+    },
+    {
+      "path": "coursework/defense/2026-12-02/source/fonts/OFL.txt",
+      "kind": "trailing whitespace.",
+      "count": 1
+    },
+    {
+      "path": "coursework/defense/2026-12-02/speaker-notes.md",
+      "kind": "new blank line at EOF.",
+      "count": 1
+    },
+    {
+      "path": "coursework/report/2026-12-02/source/figures/benchmark_chart.svg",
+      "kind": "trailing whitespace.",
+      "count": 1515
+    },
+    {
+      "path": "infra/evidence/main-patch-review-2026-12-02/checks/build.log",
+      "kind": "trailing whitespace.",
+      "count": 3
+    },
+    {
+      "path": "infra/evidence/main-patch-review-2026-12-02/checks/jobs-browser.log",
+      "kind": "trailing whitespace.",
+      "count": 2
+    },
+    {
+      "path": "infra/evidence/main-patch-review-2026-12-02/checks/lint.log",
+      "kind": "new blank line at EOF.",
+      "count": 1
+    },
+    {
+      "path": "infra/evidence/main-patch-review-2026-12-02/targeted/frozen-install.log",
+      "kind": "trailing whitespace.",
+      "count": 1
+    },
+    {
+      "path": "infra/evidence/main-patch-review-2026-12-02/targeted/git-bundle-verify.log",
+      "kind": "trailing whitespace.",
+      "count": 1
+    }
+  ],
+  "log": "staged-whitespace.log",
+  "logSha256": "d47b7715f73896cd7dbf2cfa8e478f0d5d87c8e463adf5023a539fbd18ebe437"
+}

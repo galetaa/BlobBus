@@ -1,6 +1,45 @@
 # BlobBus R1 — выполнение оставшегося плана
 
-Рабочая ветка: `main`. Курсовой выпуск сохранён в `coursework/operations-desk` на `4f5266f`. Исходная main `0bfb5b5` восстановлена из refs оригинального пользовательского архива и fast-forward интегрирована с проверенными улучшениями. [Происхождение веток](infra/evidence/main-continuation-2026-11-30/branch-origin.json).
+Рабочая ветка: `main`. Исторический курсовой выпуск `4f5266f` сохранён; итоговый пользовательский bundle содержит отдельно курсовую ветку `a6581b6`. Исходная main `0bfb5b5` восстановлена из refs оригинального пользовательского архива и fast-forward интегрирована с проверенными улучшениями. [Происхождение веток 30 ноября](infra/evidence/main-continuation-2026-11-30/branch-origin.json).
+
+## Уточнение стендового ТЗ: 150 GB + 50 GB, 3 декабря 2026 года
+
+По прямому указанию владельца прежний план выделить многотерабайтное рабочее хранилище заменён hard limits **150000000000 bytes** на research/evidence и **50000000000 bytes** на окружение, включая временные файлы и резервы. [Полное ТЗ версии 1.1](docs/LOCAL_STAND_COMPLETION_TZ.md) содержит 24 раздела; новый §24 определяет compact lossless storage, bounded execution/replay/export, quotas, durable checkpoints и полный цикл с нуля с pause/reboot/resume. [Чек-лист](docs/LOCAL_STAND_CHECKLIST.json) содержит 43 задачи; [профиль](docs/LOCAL_STAND_PROFILE_150GB.json) и [порядок запуска](docs/LOCAL_STAND_START_150GB.md) явно обозначают будущие команды, требующие реализации.
+
+Аудит кода установил: исторические 10.18 TB являются аналитической суммой всех 5024 групп в прежнем layout; текущий preflight считает весь остаток до применения `--max-runs`. Journals уже gzip, corpus общий внутри группы. Существующий campaign resume сохраняет завершённые группы, но interrupted group повторяется целиком; настоящего mid-run simulation checkpoint и общего G0–G8 controller нет.
+
+- [x] Переписать ТЗ под оба hard cap без обязательного внешнего архива и без сокращения frozen matrix.
+- [x] Задать полное сохранение original streams/observations/negative attempts, exact roundtrip, decoder closure и legacy compatibility.
+- [x] Согласовать старт с нуля, паузы, SIGINT/SIGTERM/SIGKILL, перезагрузку, real-time measurement boundaries и RS-01–26.
+- [ ] LS-37–41: реализовать и квалифицировать storage/quotas/controller/checkpoints/streaming readers и fault handling.
+- [ ] LS-42: выполнить заранее объявленные representative capacity pilots и обосновать compact retained forecast/ancillary peak.
+- [ ] LS-43: пройти полный фактический цикл в обоих пределах; затем LS-36 завершает review и подписанный итог.
+
+Эта задача меняет документацию. Production runtime, frozen research inputs, wire bytes, зависимости, миграции, отчёт и презентация сохранены. **Вместимость всей кампании в 150 GB пока не измерена; новый режим IMPLEMENTATION_REQUIRED, полный R1 остаётся BLOCKED.** Документальные проверки не являются исполнением новых storage/recovery tests. При нехватке места предусмотрена сохранная пауза, а не удаление результатов или скрытое сокращение матрицы.
+
+## Доведение реализации и стендовое ТЗ от 3 декабря 2026 года
+
+Новая проверка продолжает принятую историю `ce36480`, включая итоговый пользовательский runtime `5b06fb3`. В `6860a92a04df66e1f6fd2d84a07254e29566ffbf` исправлены шесть выявленных дефектов: проверка identity metadata Reader, повтор UI-команд после любого 5xx, безопасное восстановление policy storage, IPv6 cloud SQL hostname, ложная экономия на пустой finalized cohort и несвязанный с результатом replay proof. Завершены требуемые §24.7 cloud/JobDraft metrics. Независимый review дополнительно проверил отсутствие влияния telemetry на HTTP/COMMIT, учёт HEAD и lifecycle observers.
+
+На зафиксированном runtime прошли ESLint, TypeScript, полная сборка, **236 Node.js + 32 Python unit**, **56 integration**, **6 Foundry tests**, protocol vectors, настоящий PostgreSQL TLS/RLS, cloud desktop/mobile и policy browser regressions. Release/security tooling и dependency inventory также проверены. [Подробный текущий аудит](infra/evidence/r1-completion-2026-12-03/README.md) и [точные журналы команд](infra/evidence/r1-completion-2026-12-03/verification.json) отделены от исторических запусков. Frozen протокол, schemas, lockfile и SQL migrations сохранены.
+
+- [x] Сверить core/delivery, scheduler/research, UI/cloud и эксплуатационные границы по действующему ТЗ.
+- [x] Исправить обнаруженные доступные программные пробелы, провести независимый просмотр и общие проверки.
+- [x] Подготовить [полное ТЗ для локального стенда](docs/LOCAL_STAND_COMPLETION_TZ.md), [машинный список работ](docs/LOCAL_STAND_CHECKLIST.json) и актуальные инструкции AGENTS.
+- [ ] На стенде завершить окончательную EL/CL, APP/CLOUD/HTTPS, archive/DR и image security qualification.
+- [ ] Реализовать и проверить live A7/W7 competing-branch driver по отдельному контракту; текущие controlled-RPC tests не заменяют эту работу.
+- [ ] Выполнить нормативный G6, полную G7 матрицу и независимый повтор.
+- [ ] Провести clean installation/promotion/rollback окончательного release, CI observation, ownership handover и действительное подписанное решение.
+
+Полный R1 по-прежнему **BLOCKED**. В текущей среде нет Docker/Kurtosis; новый полный image scan и физическая установка не выполнялись. Исторический preflight прежнего файлового представления остановлен с `BLOCKED_RESOURCE`: оценка **10 197 229 809 664 B** при наблюдавшихся **11 891 138 560 B**, `estimateIsBound=false`. Это сохранённый результат старого estimator, не актуальное требование к диску владельца: новый контракт 150 GB + 50 GB задан выше. Полная network matrix содержит 144 arms; 100.8 часов составляют только их заранее определённые измерительные окна, не уже выполненную полную кампанию.
+
+Отчёт и презентация не входят в новую инженерную задачу и сохранены. Учебная сдача/защита и ранее подтверждённая пользователем допустимая топология не требуют нового запроса разрешения; они не подменяют новую техническую квалификацию.
+
+## Проверка итогового пользовательского патча и документов от 2 декабря
+
+За основу принят `5b06fb3`; его продуктовые исходники сохранены без изменений. После повторной проверки добавлены только дополнительные browser assertions (`9876ce8`), отчёт, презентация и материалы проверки. 232 Node.js +30 Python unit, 50 integration, 6 Foundry tests, 8 browser invocations и целевые recovery/discovery проверки прошли. Точные границы и все ранние неуспешные попытки запуска инструментов сохранены в [отдельном реестре](infra/evidence/main-patch-review-2026-12-02/verification.json).
+
+Новые документы описывают текущий main, его команды и пользовательский путь; предыдущий курсовой комплект сохранён как история. Повторный локальный PASS не закрывает нормативные G6/G7, image security gate или внешнюю приёмку. Ниже сохранены исходные датированные результаты; текущая проверка не подменяет их условия.
 
 ## Проверка на рабочей машине 2 декабря
 

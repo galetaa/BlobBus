@@ -1,0 +1,268 @@
+(node:21) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:51) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+ok 1 - Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+  ---
+  duration_ms: 564.51707
+  type: 'test'
+  ...
+# Subtest: Authentic invalid version commits conflict evidence and blocks only its lane
+ok 2 - Authentic invalid version commits conflict evidence and blocks only its lane
+  ---
+  duration_ms: 204.208279
+  type: 'test'
+  ...
+# Subtest: Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+ok 3 - Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+  ---
+  duration_ms: 146.5349
+  type: 'test'
+  ...
+# Subtest: Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+ok 4 - Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+  ---
+  duration_ms: 194.391693
+  type: 'test'
+  ...
+# Subtest: T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+ok 5 - T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+  ---
+  duration_ms: 374.926252
+  type: 'test'
+  ...
+# (node:51) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:210) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:224) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"time":"2026-12-03T13:06:30.797Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"7944ec4c-4d3d-4dc1-b4ff-87464c20bdb3","trace_id":"5760bf8f5e8e7cd9be6c843a2c2dab7a","span_id":"34c25ae2c52a2d88","status_code":200,"duration_seconds":0.018471284999999966}
+# {"time":"2026-12-03T13:06:30.797Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"7944ec4c-4d3d-4dc1-b4ff-87464c20bdb3","trace_id":"5760bf8f5e8e7cd9be6c843a2c2dab7a","span_id":"34c25ae2c52a2d88","operation":"http.server","status_code":200,"duration_seconds":0.018921009999999912,"state":"SUCCEEDED"}
+# {"time":"2026-12-03T13:06:30.810Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"3cf2f157-de25-4f62-97b4-e4680b5ebf62","trace_id":"3287686481fe182ebd58db13beb39a6e","span_id":"9cb14367162e02b5","status_code":200,"duration_seconds":0.006214865000000031}
+# {"time":"2026-12-03T13:06:30.810Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"3cf2f157-de25-4f62-97b4-e4680b5ebf62","trace_id":"3287686481fe182ebd58db13beb39a6e","span_id":"9cb14367162e02b5","operation":"http.server","status_code":200,"duration_seconds":0.006231099000000085,"state":"SUCCEEDED"}
+# {"time":"2026-12-03T13:06:30.860Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","trace_id":"245288f2ffb67c10e031b2ec6d321c83","event_id":"0x66ae2d247d669d146c7648caee4a539b88e48a2ea90c75728209d9f29d6868cc","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"1d9207f80b982131","parent_span_id":"1ca42381cf5283d2","operation":"admission","duration_seconds":0.043793538000000014,"state":"SUCCEEDED"}
+# {"time":"2026-12-03T13:06:30.861Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"488a01ac-2376-4312-bbc0-822e8fb27184","trace_id":"245288f2ffb67c10e031b2ec6d321c83","span_id":"1ca42381cf5283d2","status_code":200,"duration_seconds":0.048291744}
+# {"time":"2026-12-03T13:06:30.861Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"488a01ac-2376-4312-bbc0-822e8fb27184","trace_id":"245288f2ffb67c10e031b2ec6d321c83","event_id":"0x66ae2d247d669d146c7648caee4a539b88e48a2ea90c75728209d9f29d6868cc","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"1ca42381cf5283d2","operation":"http.server","status_code":200,"duration_seconds":0.048584104000000024,"state":"SUCCEEDED"}
+# Subtest: Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+    # Subtest: T-REL-002 kill publisher before commit and after commit before reply
+    ok 1 - T-REL-002 kill publisher before commit and after commit before reply
+      ---
+      duration_ms: 1904.144534
+      type: 'test'
+      ...
+    1..1
+ok 6 - Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+  ---
+  duration_ms: 3476.969466
+  type: 'test'
+  ...
+# Subtest: Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+ok 7 - Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+  ---
+  duration_ms: 3249.309853
+  type: 'test'
+  ...
+# Subtest: A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+ok 8 - A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+  ---
+  duration_ms: 107.54004
+  type: 'test'
+  ...
+# Subtest: PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+ok 9 - PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+  ---
+  duration_ms: 179.547975
+  type: 'test'
+  ...
+# Subtest: An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+ok 10 - An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+  ---
+  duration_ms: 56.790842
+  type: 'test'
+  ...
+# Subtest: Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+ok 11 - Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+  ---
+  duration_ms: 104.592968
+  type: 'test'
+  ...
+# Subtest: Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+ok 12 - Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+  ---
+  duration_ms: 75.532626
+  type: 'test'
+  ...
+# Subtest: Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+ok 13 - Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+  ---
+  duration_ms: 245.659806
+  type: 'test'
+  ...
+# Subtest: Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+ok 14 - Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+  ---
+  duration_ms: 196.6085
+  type: 'test'
+  ...
+# Subtest: T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+ok 15 - T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+  ---
+  duration_ms: 21398.322043
+  type: 'test'
+  ...
+# {"readyMs":15144.052576999999,"continuedMs":15248.349203000002,"queueState":"SETTLED"}
+# (node:52) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 512 singleton streams cannot change producer service, credits or deprive a third producer
+ok 16 - 512 singleton streams cannot change producer service, credits or deprive a third producer
+  ---
+  duration_ms: 1277.255479
+  type: 'test'
+  ...
+# {"weights":{},"baselineScans":479,"splitScans":376,"splitHeads":160,"splitCandidates":163}
+# {"weights":{"0x0000000000000000000000000000000000000001":7,"0x0000000000000000000000000000000000000002":2},"baselineScans":479,"splitScans":255,"splitHeads":160,"splitCandidates":160}
+# Subtest: deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+ok 17 - deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+  ---
+  duration_ms: 2505.609526
+  type: 'test'
+  ...
+# {"baselineScans":479,"splitScans":535,"queuedPerProducer":5000}
+# Subtest: bounded discovery rotates past 128 producers without stream-dependent starvation
+ok 18 - bounded discovery rotates past 128 producers without stream-dependent starvation
+  ---
+  duration_ms: 4951.272326
+  type: 'test'
+  ...
+# Subtest: 4096 singleton streams cannot turn producer discovery into an unbounded scan
+ok 19 - 4096 singleton streams cannot turn producer discovery into an unbounded scan
+  ---
+  duration_ms: 1405.708877
+  type: 'test'
+  ...
+# {"rowsRead":376,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":104},"queue_items":{"heapSequential":0,"indexEntries":208},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":63}},"probeMs":0.9745440000006056,"startedAt":10634.554712,"committedAt":10696.333488}
+# {"resumedRowsRead":376}
+# Subtest: 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+ok 20 - 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+  ---
+  duration_ms: 4085.921279
+  type: 'test'
+  ...
+# {"scenario":{"delayed":true},"rowsRead":515,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":43}},"probeMs":0.8845479999999952,"startedAt":11985.667229,"committedAt":12018.484263,"explainedScans":476}
+# {"scenario":{"delayed":true,"urgentDelayed":true},"rowsRead":505,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":33}},"probeMs":1.0941930000008142,"startedAt":13477.620109,"committedAt":13512.342815,"explainedScans":476}
+# {"scenario":{"delayed":"all"},"rowsRead":1,"byTable":{"scheduler_state":{"heapSequential":0,"indexEntries":1}},"probeMs":0.9315700000006473,"startedAt":14836.120757,"committedAt":14842.086008,"explainedScans":1}
+# (node:308) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: concurrent empty progress has one CAS winner and survives a new worker process
+ok 21 - concurrent empty progress has one CAS winner and survives a new worker process
+  ---
+  duration_ms: 495.994529
+  type: 'test'
+  ...
+# Subtest: weighted service across a producer-page boundary matches the full snapshot with carried credits
+ok 22 - weighted service across a producer-page boundary matches the full snapshot with carried credits
+  ---
+  duration_ms: 6638.627686
+  type: 'test'
+  ...
+# {"profile":{"heavy":true,"payload":256,"depth":200,"ticks":12},"selected":1896,"boundedProgress":0}
+# {"profile":{"heavy":false,"payload":256,"depth":4,"ticks":12},"selected":1644,"boundedProgress":9}
+# {"profile":{"heavy":false,"payload":8192,"depth":4,"ticks":24},"selected":112,"boundedProgress":16}
+# Subtest: optional discovery metrics match actual transaction reads and cannot change a decision
+ok 23 - optional discovery metrics match actual transaction reads and cannot change a decision
+  ---
+  duration_ms: 245.443173
+  type: 'test'
+  ...
+# (node:53) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: discovery counts filtered sequential tuples and heap-free index entries only on its own backend
+ok 24 - discovery counts filtered sequential tuples and heap-free index entries only on its own backend
+  ---
+  duration_ms: 213.418222
+  type: 'test'
+  ...
+# (node:59) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary worker needs no optional research environment variables
+ok 25 - ordinary worker needs no optional research environment variables
+  ---
+  duration_ms: 3.597183
+  type: 'test'
+  ...
+# Subtest: all eight isolated policies use durable admission, common budget/nonce, real signing and valid KZG
+    # Subtest: calldata_immediate_v1
+    ok 1 - calldata_immediate_v1
+      ---
+      duration_ms: 263.794008
+      type: 'test'
+      ...
+    # Subtest: calldata_batched_v1
+    ok 2 - calldata_batched_v1
+      ---
+      duration_ms: 2693.582095
+      type: 'test'
+      ...
+    # Subtest: blob_full_timeout_v1
+    ok 3 - blob_full_timeout_v1
+      ---
+      duration_ms: 283.435174
+      type: 'test'
+      ...
+    # Subtest: bam_like_v1
+    ok 4 - bam_like_v1
+      ---
+      duration_ms: 250.730042
+      type: 'test'
+      ...
+    # Subtest: auto_current_v1
+    ok 5 - auto_current_v1
+      ---
+      duration_ms: 144.777408
+      type: 'test'
+      ...
+    # Subtest: edf_drr_auto_v1
+    ok 6 - edf_drr_auto_v1
+      ---
+      duration_ms: 154.233303
+      type: 'test'
+      ...
+    # Subtest: amfs_adapt_v1
+    ok 7 - amfs_adapt_v1
+      ---
+      duration_ms: 221.367724
+      type: 'test'
+      ...
+    # Subtest: blobbus_v1
+    ok 8 - blobbus_v1
+      ---
+      duration_ms: 159.260154
+      type: 'test'
+      ...
+    1..8
+ok 26 - all eight isolated policies use durable admission, common budget/nonce, real signing and valid KZG
+  ---
+  duration_ms: 6806.055666
+  type: 'test'
+  ...
+# (node:65) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: durable urgent byte buckets limit distinct floods, preserve duplicate tokens and refill across a new process
+ok 27 - durable urgent byte buckets limit distinct floods, preserve duplicate tokens and refill across a new process
+  ---
+  duration_ms: 3224.426319
+  type: 'test'
+  ...
+1..27
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31304.947806

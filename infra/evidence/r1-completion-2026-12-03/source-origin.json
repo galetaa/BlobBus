@@ -1,0 +1,24 @@
+{
+  "format": "blobbus-restored-source-origin-v1",
+  "initialMain": "ce36480c02c782b7158d0616b31c9a5eaa003796",
+  "userRuntime": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "inputArchives": [
+    {
+      "name": "BlobBus full-history bundle combined",
+      "bytes": 626823037,
+      "sha256": "52a4d073cbd10df5b1c6a7cd14a88199fd093bb80aec34eee7235285c99aa42c"
+    },
+    {
+      "name": "BlobBus-2026-12-02.patch.zip",
+      "bytes": 223413108,
+      "sha256": "ce9f5a5d387e6c54c0c2bc3d5f8fb2a1bd8dc96e0e6c571562741f91dc6df091"
+    },
+    {
+      "name": "BlobBus_Product_2026-12-02.zip",
+      "bytes": 45860070,
+      "sha256": "bc502d08db40f4aac376226eda03d6a5371879286f6b29b77469661b93fd5b10"
+    }
+  ],
+  "historyAction": "Verified bundle prerequisites and fast-forwarded main; no forced reset of user history, no external push.",
+  "courseworkHistoryPreserved": true
+}

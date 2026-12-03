@@ -12,6 +12,8 @@ import { join } from 'node:path'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { URL, fileURLToPath } from 'node:url'
 import { sha256Hex } from '@blobbus/config'
+import { readerEvent } from '@blobbus/config/reader-view'
+import { consumerReceipt } from '@blobbus/config/publication'
 import { readApplication } from '@blobbus/config/files'
 import process from 'node:process'
 import pg from 'pg'
@@ -882,22 +884,91 @@ test(
     const included = { ...finalized.occurrences[0], chainState: 'INCLUDED' }
     delete included.finalizedAt
     delete included.finalityAnchor
-    const pending = { ...finalized, readyForDelivery: false, blockingReasons: ['NOT_FINALIZED', 'NO_VERIFIED_OCCURRENCE', 'PREFIX_PENDING'] }
-    let evidence = { ...pending, occurrences: [{ ...included, availability: 'CORRUPT' }] }
-    await page.route(eventPath, route => route.fulfill({ json: evidence }))
+    const pending = readerEvent.parse({ ...finalized, readyForDelivery: false,
+      blockingReasons: ['NOT_FINALIZED', 'NO_VERIFIED_OCCURRENCE', 'PREFIX_PENDING'], occurrences: [included] })
+    // These are explicit reader/consumer response fixtures for the real built UI.
+    // They exercise the presentation guard, not a new network publication.
+    let evidence = pending, readerUnavailable = false, localReceipt = { state: 'WAITING' }
+    const consumerPath = '**/bff/v1/jobs/drafts/' + published.draft_id + '/consumer'
+    await page.route(eventPath, route => route.fulfill(readerUnavailable
+      ? { status: 503, json: { error: { code: 'READER_UNAVAILABLE' } } }
+      : { json: evidence }))
+    await page.route(consumerPath, route => route.fulfill({ json: consumerReceipt.parse(localReceipt) }))
     const refresh = flow.getByRole('button', { name: 'Обновить журнал' })
     const waiting = flow.getByText('Подпись и данные проверены. Ожидание финальности сети.', { exact: true })
-    await refresh.click()
-    await flow.getByRole('button', { name: /Публикация.*Включено в блок/ }).waitFor()
-    assert.equal(await waiting.count(), 0)
-    evidence = { ...pending, occurrences: [included] }
-    await refresh.click()
-    await waiting.waitFor()
-    evidence = finalized
-    await refresh.click()
-    await flow.getByRole('button', { name: /Публикация.*Блок финализирован/ }).waitFor()
-    assert.equal(await waiting.count(), 0)
-    await page.unroute(eventPath)
+    const observe = async (value, visible) => {
+      evidence = readerEvent.parse(value)
+      await refresh.click()
+      await waiting.waitFor({ state: visible ? 'visible' : 'hidden' })
+    }
+    try {
+      await observe(pending, true)
+      if (dir) {
+        await shot('job-waiting-for-finality')
+        await flow.screenshot({ path: join(dir, 'job-waiting-for-finality-panel.png'), animations: 'disabled' })
+        await writeFile(join(dir, 'job-waiting-for-finality-provenance.json'), JSON.stringify({
+          evidenceScope: 'RECORDED_READER_OBSERVATION_REPLAY',
+          liveNetworkObservation: false,
+          capturedAt: new Date().toISOString(),
+          sourceEvidence: 'infra/evidence/job-ui-electra.json',
+          sourceEvidenceSha256: sha256Hex(await readFile(new URL('../../../infra/evidence/job-ui-electra.json', import.meta.url))),
+          sourceComponent: 'apps/dashboard/web/ui/job-delivery.tsx',
+          sourceComponentSha256: sha256Hex(await readFile(new URL('../web/ui/job-delivery.tsx', import.meta.url))),
+          readerObservation: pending,
+          consumerObservation: consumerReceipt.parse(localReceipt),
+          files: ['job-waiting-for-finality.png', 'job-waiting-for-finality-panel.png'],
+        }, null, 2) + '\n')
+      }
+      for (const [label, observation] of [
+        ['unverified signature', { ...pending, verification: 'UNVERIFIED' }],
+        ['invalid signature', { ...pending, verification: 'INVALID' }],
+        ['conflicting verification', { ...pending, verification: 'CONFLICT' }],
+        ['unauthorized producer', { ...pending, authorizationResult: 'UNAUTHORIZED' }],
+        ['authorization not checked', { ...pending, authorizationResult: 'UNCHECKED' }],
+        ['reader halted', { ...pending, blockingReasons: [...pending.blockingReasons, 'READER_HALTED'] }],
+        ['conflict blocks delivery', { ...pending, blockingReasons: [...pending.blockingReasons, 'CONFLICT'] }],
+        ['no observed inclusion', { ...pending, occurrences: [] }],
+        ['orphaned block', { ...pending, occurrences: [{ ...included, chainState: 'ORPHANED' }] }],
+        ['unknown data availability', { ...pending, occurrences: [{ ...included, availability: 'UNKNOWN' }] }],
+        ['unavailable data', { ...pending, occurrences: [{ ...included, availability: 'UNAVAILABLE' }] }],
+        ['corrupt data', { ...pending, occurrences: [{ ...included, availability: 'CORRUPT' }] }],
+      ]) {
+        // Observe the positive state first: a hidden assertion must not pass
+        // merely because the previous asynchronous response has not arrived.
+        await observe(pending, true)
+        await flow.getByRole('button', { name: /Публикация.*Включено в блок/ }).waitFor()
+        await observe(observation, false)
+        t.diagnostic('JobDelivery suppresses finality message: ' + label)
+      }
+      await observe(pending, true)
+      readerUnavailable = true
+      await refresh.click()
+      await flow.getByRole('alert').getByText('Источник данных reader временно недоступен.', { exact: true }).waitFor()
+      // useRead retains the last valid snapshot on a transient HTTP failure.
+      // The guard must honor the error even when the cached evidence is VALID.
+      await flow.getByRole('button', { name: /Проверка.*Подлинность подтверждена/ }).waitFor()
+      await waiting.waitFor({ state: 'hidden' })
+      readerUnavailable = false
+      await observe(pending, true)
+      for (const acknowledged of [false, true]) {
+        localReceipt = { state: 'WAITING' }
+        await observe(pending, true)
+        localReceipt = consumerReceipt.parse({ state: 'APPLIED', eventId, commitId: randomUUID(),
+          committedAt: new Date().toISOString(), sequence: '1', jobState: 'CREATED', acknowledged })
+        await refresh.click()
+        await flow.getByRole('button', { name: acknowledged
+          ? /Получение.*Доставка подтверждена/ : /Получение.*Сохранено получателем/ }).waitFor()
+        await waiting.waitFor({ state: 'hidden' })
+      }
+      localReceipt = { state: 'WAITING' }
+      await observe(pending, true)
+      await observe(finalized, false)
+      await flow.getByRole('button', { name: /Публикация.*Блок финализирован/ }).waitFor()
+    } finally {
+      await page.unroute(eventPath)
+      await page.unroute(consumerPath)
+      await refresh.click()
+    }
     const snapshot = () =>
       db
         .prepare(

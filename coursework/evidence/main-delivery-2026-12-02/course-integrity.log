@@ -1,0 +1,144 @@
+
+> blobbus@ course:check /workspace/scratch/988189d51dc5/work/BlobBus
+> python3 -B scripts/course/check.py --integrity-only --json
+
+{
+  "integrity": "VERIFIED",
+  "submissionCandidate": false,
+  "gates": {
+    "C0": {
+      "status": "BLOCKED",
+      "open": "Требуются утверждённая тема, реквизиты и индивидуальный календарь."
+    },
+    "C1": {
+      "status": "BLOCKED",
+      "open": "Двухмашинная топология A=сервер+PostgreSQL, B=клиент принята по подтверждению пользователя (USER_CONFIRMED); отдельный provider/третий узел не требуются. Это прежний запуск, не новое наблюдение двух физических машин. Программные сценарии runtime 8144a81 повторно проверены в своей области, но сводная приёмка полного R1 и нормативные G6/G7 остаются неподтверждёнными. C1 не является оценкой отчёта или защиты."
+    },
+    "C2": {
+      "status": "BLOCKED",
+      "open": "Подготовлен отчёт от 30.11.2026 по образцу пользователя с актуальными материалами runtime 8144a81; контроль итогового файла фиксируется в deliverables-2026-11-30.json. Для C2 остаются подтверждённые реквизиты, согласованная тема и официальный титульный бланк подразделения. Наличие документа и свежих проверок интерфейса не означает итоговую учебную приёмку."
+    },
+    "C3": {
+      "status": "NOT_RUN",
+      "open": "Отдельный clone runtime 8144a81: offline frozen install и полная сборка PASS. На Next build dFh3BbK3OSr8y_vZtCWkF Jobs/Reader/Research browser, setup и cloud TLS/browser PASS в описанных областях; 46e0873 меняет только locator reader-теста. Policy — PASS_SUBSET до миграции reader, без native recovery и последующего хвоста role/scope-revocation. Полная квалификация текущего выпуска, свежий live EL/CL, полный Compose lifecycle/recovery и нормативные G6/G7 не подтверждены; C3 целиком остаётся NOT_RUN. Двухмашинный запуск — USER_CONFIRMED, не свежий физический прогон."
+    },
+    "C4": {
+      "status": "NOT_RUN",
+      "open": "Подготовлен файл презентации от 30.11.2026 по образцу пользователя. Живая репетиция с замером времени на согласованном стенде, проверка проектора и T-COURSE-012 ещё не проведены; C4 остаётся NOT_RUN."
+    },
+    "C5": {
+      "status": "NOT_RUN",
+      "open": "Внешние подтверждения подачи и защиты в реестре отсутствуют."
+    }
+  },
+  "missingConfirmedMetadata": [
+    "approvedTopic",
+    "topicApprovalEvidence",
+    "studentName",
+    "group",
+    "unit",
+    "titleTemplate",
+    "teacherForGroup",
+    "defenseSlot",
+    "reportUploadDeadline"
+  ],
+  "screenshots": {
+    "indexed": {
+      "SC-001": "local-crud",
+      "SC-002": "local-crud",
+      "SC-003": "local-crud",
+      "SC-004": "local-crud",
+      "SC-005": "local-crud",
+      "SC-006": "local-crud",
+      "SC-007": "local-crud",
+      "SC-008": "local-crud",
+      "SC-009": "local-crud",
+      "SC-010": "local-crud",
+      "SC-011": "local-crud",
+      "SC-012": "local-crud",
+      "SC-013": "local-crud",
+      "SC-014": "local-crud",
+      "SC-015": "local-crud",
+      "SC-016": "local-crud",
+      "SC-017": "local-crud",
+      "SC-027": "LOCAL_TLS_POSTGRESQL_CHROMIUM",
+      "SC-030": "LOCAL_TLS_POSTGRESQL_CHROMIUM",
+      "SC-031": "LOCAL_TLS_POSTGRESQL_CHROMIUM",
+      "SC-028": "LOCAL_TLS_POSTGRESQL_CHROMIUM",
+      "SC-029": "LOCAL_TLS_POSTGRESQL_CHROMIUM",
+      "SC-043": "LOCAL_TLS_POSTGRESQL_CHROMIUM",
+      "SC-032": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-033": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-035": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-036": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-037": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-034": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-040": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-039": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-038": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-041": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-044": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES_SIMULATED_BENCHMARK",
+      "SC-021": "LOCAL_PUBLISHER_POSTGRES_BFF_CHROMIUM",
+      "SC-022": "LOCAL_PUBLISHER_POSTGRES_BFF_CHROMIUM",
+      "SC-023": "LOCAL_PUBLISHER_POSTGRES_BFF_CHROMIUM",
+      "SC-024": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM_FIXTURE_EL_CL_REAL_KZG",
+      "SC-020": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM_FIXTURE_EL_CL_REAL_KZG",
+      "SC-025": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM_FIXTURE_EL_CL_REAL_KZG",
+      "SC-026": "LOCAL_POSTGRESQL_READER_BFF_CHROMIUM_FIXTURE_EL_CL_REAL_KZG",
+      "SC-018": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+      "SC-019": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE",
+      "SC-042": "PRIVATE_ELECTRA_GETH_LIGHTHOUSE"
+    },
+    "withoutIndexedCapture": [],
+    "optional": [
+      "SC-045"
+    ]
+  },
+  "documents": {
+    "reportStatus": "WORKING_DRAFT",
+    "reportFigures": 53,
+    "guideScreenshots": 44,
+    "slidesWithNotes": 10
+  },
+  "currentDocuments": {
+    "integrity": "VERIFIED",
+    "runtimeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+    "report": {
+      "path": "coursework/report/2026-12-02/BlobBus_Coursework_Report.docx",
+      "pdf": "coursework/report/2026-12-02/BlobBus_Coursework_Report.pdf",
+      "pages": 93,
+      "figures": 42,
+      "numberedTables": 17,
+      "validation": "coursework/report/2026-12-02/source/document_checks.json"
+    },
+    "presentation": {
+      "path": "coursework/defense/2026-12-02/BlobBus_Coursework_Presentation.pptx",
+      "pdf": "coursework/defense/2026-12-02/BlobBus_Coursework_Presentation.pdf",
+      "slides": 11,
+      "speakerNotes": 11,
+      "templateStyle": "Source PPTX fonts, page dimensions and composition preserved",
+      "cyrillicCoverGate": "Automated MANUAL_REVIEW retained; independent visual/OOXML comparison completed",
+      "validation": "coursework/defense/2026-12-02/qa/complete-validation.json",
+      "independentReview": "coursework/defense/2026-12-02/qa/independent-review.json",
+      "nativePowerPointApplicationTested": false
+    },
+    "checkedSourceFiles": 165,
+    "readiness": {
+      "documentContentPrepared": true,
+      "formalR1Qualification": "OPEN",
+      "personalizationRequired": [
+        "department",
+        "studentName",
+        "group",
+        "supervisor",
+        "approvedTopic"
+      ],
+      "rehearsal": "NOT_RUN",
+      "submission": "NOT_DONE",
+      "defense": "NOT_DONE",
+      "physicalABTopology": "USER_CONFIRMED; current browser checks used one execution host",
+      "courseCriteriaReview": "coursework/evidence/review-2026-12-02.md",
+      "scope": "Prepared technical and document materials; no grade or completed defense is asserted"
+    }
+  }
+}

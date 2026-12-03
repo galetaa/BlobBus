@@ -1,0 +1,348 @@
+{
+  "schema": "blobbus.presentation.verification.v1",
+  "complete": true,
+  "finalCodeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+  "regressionTestCommit": "9876ce84375af2b8395cf9133e2bdffa6cfe8072",
+  "scope": "These listed checks and screenshots; not full R1 acceptance.",
+  "counts": {
+    "nodeUnit": 232,
+    "pythonUnit": 30,
+    "nodeIntegration": 50,
+    "foundry": 6,
+    "successfulBrowserInvocations": 8,
+    "distinctBrowserScenarios": 7,
+    "additionalJobsGuardSuite": 1
+  },
+  "checks": [
+    {
+      "name": "build",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "startedAt": "2026-12-02T02:07:26.704010+00:00",
+      "finishedAt": "2026-12-02T02:08:09.796791+00:00",
+      "metadataSha256": "0d7da2d763e2596d42c52250cef85052f656a100e6f14766951b59302c2423b4",
+      "logSha256": "2a53a086cf97fe2951e2e0e430ed1bf8019c28caa97c121b3498bb60f687dbe5",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/build.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/build.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "lint",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "startedAt": "2026-12-02T02:07:26.708979+00:00",
+      "finishedAt": "2026-12-02T02:07:35.710523+00:00",
+      "metadataSha256": "70d570fa344b3d3cd8471cced3759cc7e0285ff76ebd465b8c2bc66762aa22b2",
+      "logSha256": "77dcc67b2ba353ab87e407d1d2512d63a2116b157b3a56c1e1cef11e1fc7bef4",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/lint.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/lint.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "startedAt": "2026-12-02T02:09:01.949666+00:00",
+      "finishedAt": "2026-12-02T02:09:13.804782+00:00",
+      "metadataSha256": "50fdbdc295bbc49ea116269fb34222e0ed74f415b8ac07a2c43e77453decbcaa",
+      "logSha256": "4e069b9e1da5a679b940d8969b63a93ecc265076055e47fe620c03d18fc2bb4a",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/typecheck.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/typecheck.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "docs",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "pnpm",
+        "docs:check"
+      ],
+      "startedAt": "2026-12-02T02:07:26.713006+00:00",
+      "finishedAt": "2026-12-02T02:07:27.328331+00:00",
+      "metadataSha256": "3f4c57336d88fe3e39c0592750c5ee722481bc0b3c6f0dfe48ea157c700dfc56",
+      "logSha256": "a29b58edd258638f708ea6c34e554af390975cd368da636452d06bb4e342df45",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/docs.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/docs.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "unit",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "pnpm",
+        "test:unit"
+      ],
+      "startedAt": "2026-12-02T02:09:01.951041+00:00",
+      "finishedAt": "2026-12-02T02:10:09.482527+00:00",
+      "metadataSha256": "01aae21daff15bd4c15b4d80a452ed90e879cbefd65a1f11d0ba2bb6a69fa883",
+      "logSha256": "8e4e37fdc0c5c6126a10ab20ec4c36bc2e9473d5551b86dd4e6cb8d39c7eb4ab",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/unit.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/unit.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "integration",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "pnpm",
+        "test:integration"
+      ],
+      "startedAt": "2026-12-02T02:10:29.941773+00:00",
+      "finishedAt": "2026-12-02T02:11:09.847156+00:00",
+      "metadataSha256": "ff729acf351cf8380072223b14d8d45cab1a42218d43b7ecd412b7302ea82c8d",
+      "logSha256": "fe915d3be36ba1106e2704e4273604ffc843bf68e87a3e2140e9f423a9e55af0",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/integration.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/integration.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "contracts",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "pnpm",
+        "test:contracts"
+      ],
+      "startedAt": "2026-12-02T02:09:01.938092+00:00",
+      "finishedAt": "2026-12-02T02:09:03.230018+00:00",
+      "metadataSha256": "84235f3438acc1bebdca5068bd3cf435f810e862d0e802cea4254fdd16bb9cb3",
+      "logSha256": "8eddc625fa229b8b04191392edabb9e9a17a0b8a2856c8b52d3d1cfc54bdb828",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/contracts.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/contracts.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "protocol-vectors",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "pnpm",
+        "protocol:vectors"
+      ],
+      "startedAt": "2026-12-02T02:10:29.796440+00:00",
+      "finishedAt": "2026-12-02T02:10:32.189978+00:00",
+      "metadataSha256": "7f82465027c6db1db6e563355d43035f76c44a231170c340277f4ef7c931b738",
+      "logSha256": "b400d4bc2661d4050348ac26e93e97c06af7b5581a38ddae0ea42c73102253d3",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/protocol-vectors.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/protocol-vectors.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "setup-browser",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/initial-setup-browser.mjs"
+      ],
+      "startedAt": "2026-12-02T02:11:15.716446+00:00",
+      "finishedAt": "2026-12-02T02:11:21.087081+00:00",
+      "metadataSha256": "fd306fc50ac2a6a0dd7e5376426a26331b59f5cd11935f2f528219e257281701",
+      "logSha256": "ab9780a36040b9c529a08dde1c5a6d22f2735fe542a38be0e76b4c39dbdcf816",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/setup-browser.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/setup-browser.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "jobs-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/browser.test.mjs"
+      ],
+      "startedAt": "2026-12-02T02:11:15.714431+00:00",
+      "finishedAt": "2026-12-02T02:12:13.710381+00:00",
+      "metadataSha256": "cf76c54a25928475e344a2592a2156493e1af4015066ca6e827dd0e741635f6e",
+      "logSha256": "8d38a8d25f549dd8b60ef78059ce7d5e6116c46c799fb3b4fc0abfe2e86855cd",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/jobs-headless.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/jobs-headless.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "cloud-browser",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/cloud-workspace.mjs"
+      ],
+      "startedAt": "2026-12-02T02:11:15.714423+00:00",
+      "finishedAt": "2026-12-02T02:11:29.420500+00:00",
+      "metadataSha256": "7d3235b4f115c47ddbcf32f6c743563bb5ab2374585ecfa63e8ce4a01a82ef24",
+      "logSha256": "4dcf6d996de061a77086022efb43c463c4b9b89a933c5948f409f6fde81dfa86",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/cloud-browser.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/cloud-browser.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "policy-browser",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/policy-browser.mjs"
+      ],
+      "startedAt": "2026-12-02T02:12:32.813526+00:00",
+      "finishedAt": "2026-12-02T02:13:07.659860+00:00",
+      "metadataSha256": "c9e33e8edfb3472936ffdbcc7d3f6aed757f27055bddc99e93243e046c68476a",
+      "logSha256": "9bedc4ac327a2bc748de2ed8835a787050efcf91a19034058177e6f38aa1d7f4",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/policy-browser.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/policy-browser.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "reader-browser",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/event-content.mjs"
+      ],
+      "startedAt": "2026-12-02T02:12:32.812518+00:00",
+      "finishedAt": "2026-12-02T02:13:47.421328+00:00",
+      "metadataSha256": "2e11e2cd47d060829a9bb90ad6025c4cb6a69ea1ef3df54f580516bbff24d3e9",
+      "logSha256": "3d18559928096ef1cf7fbcc4ba83a0f1b9d6667d528ab76c164b72f1b3bc03f0",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/reader-browser.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/reader-browser.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "research-browser",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/benchmark-research.mjs"
+      ],
+      "startedAt": "2026-12-02T02:12:32.824091+00:00",
+      "finishedAt": "2026-12-02T02:13:00.306515+00:00",
+      "metadataSha256": "3b8058dfe7c016e53a3bd30cd79048c28fe33cbb6cf9b7894d38b0bee57b5e95",
+      "logSha256": "78bdf0adde4beb55c0c28413dc564d9fb734b613747792dfbfab4cb45af17963",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/research-browser.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/research-browser.log",
+      "trackedChangedFiles": []
+    },
+    {
+      "name": "jobs-finality-guards",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/browser.test.mjs"
+      ],
+      "startedAt": "2026-12-02T02:16:45.142653+00:00",
+      "finishedAt": "2026-12-02T02:17:46.769199+00:00",
+      "metadataSha256": "f548a5c698100a2acde119a2a3ae94072ac1e27700c3101aadd0b9098e9ddbb3",
+      "logSha256": "f0ad2b30db2d9d47450f7813a6274f959cdce241912cb3680d2d1a37b1f8f15e",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/jobs-finality-guards.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/jobs-finality-guards.log",
+      "trackedChangedFiles": [
+        "apps/dashboard/test/browser.test.mjs"
+      ]
+    },
+    {
+      "name": "setup-lost-response",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/initial-setup-browser.mjs"
+      ],
+      "startedAt": "2026-12-02T02:16:45.080340+00:00",
+      "finishedAt": "2026-12-02T02:16:50.647242+00:00",
+      "metadataSha256": "cc28eecbeafbf89fac8c2bd65a9e982dfcd04b0ff85acd67afd1c7172f8e0c30",
+      "logSha256": "90cb6f3a4fc56c2ef6559b2c14fd04d91763ca009afc805f13605e9572fac5f0",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/setup-lost-response.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/setup-lost-response.log",
+      "trackedChangedFiles": [
+        "apps/dashboard/test/browser.test.mjs"
+      ]
+    },
+    {
+      "name": "cloud-rls",
+      "status": "PASS",
+      "exitCode": 0,
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "test/cloud-rls.mjs"
+      ],
+      "startedAt": "2026-12-02T02:16:45.127746+00:00",
+      "finishedAt": "2026-12-02T02:16:48.620048+00:00",
+      "metadataSha256": "8c97948ed1c3b9953f8b55e942b4c40e5275a2ca4c9cfc019a080397912d5a4b",
+      "logSha256": "bc1ca1d497f26088143fbcfbdb34d97d17e1543402b8cde691c59bebce71d515",
+      "sourceMetadata": "infra/evidence/main-patch-review-2026-12-02/checks/cloud-rls.json",
+      "sourceLog": "infra/evidence/main-patch-review-2026-12-02/checks/cloud-rls.log",
+      "trackedChangedFiles": [
+        "apps/dashboard/test/browser.test.mjs"
+      ]
+    }
+  ],
+  "preservedEarlierAttempt": {
+    "name": "jobs-browser",
+    "status": "FAIL",
+    "reason": "Full Chromium could not initialize platform AF_UNIX sockets before page load. The official same-version headless shell completed the browser suite.",
+    "successfulReplacement": "jobs-headless"
+  },
+  "runtime": {
+    "node": "22.21.1",
+    "pnpm": "10.18.3",
+    "postgres": "17.12",
+    "chromium": "145.0.7632.6",
+    "browserFlavor": "official chrome-headless-shell",
+    "postgresTestTransport": "loopback TCP/SCRAM"
+  },
+  "notRerunHere": [
+    "private Electra full delivery",
+    "stale-sender live-network recovery",
+    "physical two-machine deployment",
+    "complete G6/G7"
+  ],
+  "notes": [
+    "Текущая проверка на исходном приложении main 5b06fb3: 232 Node.js unit, 30 Python unit, 50 integration и 6 Foundry tests; все перечисленные suite metadata содержат PASS/exitCode 0.",
+    "Семь браузерных сценариев и дополнительный повтор Jobs guards (восемь успешных запусков) выполнены официальным Chromium headless-shell 145.0.7632.6 с настоящими BFF, PostgreSQL и SQLite. Первый полный Chromium не инициализировал AF_UNIX до загрузки страницы; этот отказ сохранён отдельно, не скрыт.",
+    "Дополнительная Jobs suite имеет только тестовое изменение browser.test.mjs. Она воспроизводит записанное reader observation; снимок ожидания финальности не является новой сетевой публикацией. Код job-delivery.tsx соответствует 5b06fb3."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "archive": {
+    "format": "blobbus-user-patch-preflight-v1",
+    "state": "PASS_STATIC_ONLY",
+    "archive": "BlobBus-2026-12-02.patch.zip",
+    "archiveBytes": 223413108,
+    "archiveSha256": "ce9f5a5d387e6c54c0c2bc3d5f8fb2a1bd8dc96e0e6c571562741f91dc6df091",
+    "zipMemberCRC": "PASS",
+    "duplicateMembers": false,
+    "updaterPythonAST": "PARSED_NOT_EXECUTED",
+    "overlayPaths": [
+      "AGENTS.md",
+      "BlobBus_TZ_FULL.md",
+      "MANIFEST.md"
+    ],
+    "bundlePrerequisite": "4f5266fbf47dc482988b6b5f3cfca4c20089f26e",
+    "declaredMain": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+    "declaredCoursework": "a6581b67eb6f1d705b5776887f38e6674a893b09",
+    "runtimeCodeTested": false,
+    "scope": "Archive structure, full CRC, Python parsing and static updater/overlay review only. Actual git ancestry and runtime checks require restored base repository."
+  },
+  "adoptedBranch": "main",
+  "adoptedProductCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "previousMain": "39392076b818590ad9e8554717a4b2dabbdaffc3",
+  "integrationMethod": "verified Git bundle; fast-forward of main",
+  "courseworkHeadPreserved": "a6581b67eb6f1d705b5776887f38e6674a893b09",
+  "courseworkWorkingTreeOverlayAppliedToMain": false,
+  "regressionTestCommit": "9876ce84375af2b8395cf9133e2bdffa6cfe8072",
+  "productCodeModifiedAfterUserPatch": false,
+  "applicationTreeDelta": [
+    "apps/dashboard/test/browser.test.mjs"
+  ],
+  "regressionDiffSha256": "7a385113be2fe471d4b86c3dd1178e5d1262b433bb8b54440020d90056c39142"
+}

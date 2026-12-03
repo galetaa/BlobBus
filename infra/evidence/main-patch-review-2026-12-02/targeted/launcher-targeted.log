@@ -1,0 +1,219 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: caller exits after READY; detached HTTP process and its log remain usable
+ok 1 - caller exits after READY; detached HTTP process and its log remain usable
+  ---
+  duration_ms: 239.479568
+  type: 'test'
+  ...
+# Subtest: failure before READY returns nonzero and preserves the actual diagnostic, not stale READY
+ok 2 - failure before READY returns nonzero and preserves the actual diagnostic, not stale READY
+  ---
+  duration_ms: 169.063333
+  type: 'test'
+  ...
+# Subtest: missing or unfinished READY times out and terminates the owned child gracefully
+ok 3 - missing or unfinished READY times out and terminates the owned child gracefully
+  ---
+  duration_ms: 914.620642
+  type: 'test'
+  ...
+# Subtest: interrupt during startup stops the detached child before returning
+ok 4 - interrupt during startup stops the detached child before returning
+  ---
+  duration_ms: 266.603343
+  type: 'test'
+  ...
+# (node:13) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: built-in fixture guard rejects live or modified configuration
+ok 5 - built-in fixture guard rejects live or modified configuration
+  ---
+  duration_ms: 1.678098
+  type: 'test'
+  ...
+# Subtest: one stable main identity overrides old env; external migration is never selected
+ok 6 - one stable main identity overrides old env; external migration is never selected
+  ---
+  duration_ms: 0.288486
+  type: 'test'
+  ...
+# [main demo] Остановлено, данные сохранены: blobbus-local-demo-db0f1ac30636e58f
+# [main demo] Очищено: blobbus-local-demo-db0f1ac30636e58f
+# [main demo] Очищено: blobbus-local-demo-db0f1ac30636e58f
+# Subtest: stop removes containers/network but preserves exact volumes and SQLite; down removes both
+ok 7 - stop removes containers/network but preserves exact volumes and SQLite; down removes both
+  ---
+  duration_ms: 19.571172
+  type: 'test'
+  ...
+# Subtest: failed Docker cleanup never removes SQLite or credentials
+ok 8 - failed Docker cleanup never removes SQLite or credentials
+  ---
+  duration_ms: 7.634333
+  type: 'test'
+  ...
+# Subtest: foreign services, identity mismatches and symlink state are rejected
+ok 9 - foreign services, identity mismatches and symlink state are rejected
+  ---
+  duration_ms: 7.306908
+  type: 'test'
+  ...
+# Subtest: legacy resolution requires exact selected project and matching owned path identity
+ok 10 - legacy resolution requires exact selected project and matching owned path identity
+  ---
+  duration_ms: 1.386356
+  type: 'test'
+  ...
+# [main demo] Остановлено, данные сохранены: blobbus-local-demo-535a7a754cd197b1
+# [main demo] Остановлено, данные сохранены: blobbus-local-demo-535a7a754cd197b1
+# [main demo] Сборка приложения
+# [main demo] Остановлено, данные сохранены: blobbus-local-demo-535a7a754cd197b1
+# [main demo] Сборка приложения
+# [main demo] Очищено: blobbus-local-demo-535a7a754cd197b1
+# [main demo] Подготовка PostgreSQL и MinIO
+# [main demo] Создание синтетических черновиков
+# [main demo] Фоновый запуск панели (готовность подтверждается после проверки JS/CSS)
+# Subtest: failed build or occupied port preserves data; fresh start seeds after up and migration
+ok 11 - failed build or occupied port preserves data; fresh start seeds after up and migration
+  ---
+  duration_ms: 13.788247
+  type: 'test'
+  ...
+# [main demo] Остановлено, данные сохранены: blobbus-local-demo-29727135f58d60e1
+# [main demo] Сборка приложения
+# [main demo] Подготовка PostgreSQL и MinIO
+# [main demo] Фоновый запуск панели (готовность подтверждается после проверки JS/CSS)
+# Subtest: resume does not wipe volumes or reseed
+ok 12 - resume does not wipe volumes or reseed
+  ---
+  duration_ms: 16.39498
+  type: 'test'
+  ...
+# [main demo] Остановлено, данные сохранены: blobbus-local-demo-ee8af191725c7f25
+# Subtest: private launcher is stopped before its database containers
+ok 13 - private launcher is stopped before its database containers
+  ---
+  duration_ms: 9.811485
+  type: 'test'
+  ...
+# Subtest: unlabelled same-name Docker volumes are never deleted or reused
+ok 14 - unlabelled same-name Docker volumes are never deleted or reused
+  ---
+  duration_ms: 9.963134
+  type: 'test'
+  ...
+# [main demo] Остановлено, данные сохранены: blobbus-local-demo-4e4e4b2505809c9e
+# [main demo] Сборка приложения
+# [main demo] Очищено: blobbus-local-demo-4e4e4b2505809c9e
+# [main demo] Подготовка PostgreSQL и MinIO
+# [main demo] Создание синтетических черновиков
+# [main demo] Фоновый запуск панели (готовность подтверждается после проверки JS/CSS)
+# Subtest: unreachable old launcher is recovered and fresh start proceeds to seed and READY
+ok 15 - unreachable old launcher is recovered and fresh start proceeds to seed and READY
+  ---
+  duration_ms: 10.633708
+  type: 'test'
+  ...
+# Subtest: unverified recovery or unsafe launcher state cannot trigger destructive cleanup
+ok 16 - unverified recovery or unsafe launcher state cannot trigger destructive cleanup
+  ---
+  duration_ms: 17.470835
+  type: 'test'
+  ...
+# (node:14) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: recovery falls back when the first Python lacks pidfd, and refuses if none work
+ok 17 - recovery falls back when the first Python lacks pidfd, and refuses if none work
+  ---
+  duration_ms: 36.162097
+  type: 'test'
+  ...
+# Subtest: a zombie PID is stale although kill(pid,0) succeeds
+ok 18 - a zombie PID is stale although kill(pid,0) succeeds
+  ---
+  duration_ms: 67.639697
+  type: 'test'
+  ...
+# Subtest: a stale record pointing to an unrelated live PID is removed without signalling it
+ok 19 - a stale record pointing to an unrelated live PID is removed without signalling it
+  ---
+  duration_ms: 115.622982
+  type: 'test'
+  ...
+# Subtest: a dead launcher leaves no orphan dashboard or stale record
+ok 20 - a dead launcher leaves no orphan dashboard or stale record
+  ---
+  duration_ms: 325.895783
+  type: 'test'
+  ...
+# Subtest: a verified unresponsive launcher stops gracefully and orphan dashboard is also stopped
+ok 21 - a verified unresponsive launcher stops gracefully and orphan dashboard is also stopped
+  ---
+  duration_ms: 143.196713
+  type: 'test'
+  ...
+# Subtest: only a positively identified hung demo launcher is escalated to SIGKILL
+ok 22 - only a positively identified hung demo launcher is escalated to SIGKILL
+  ---
+  duration_ms: 354.081345
+  type: 'test'
+  ...
+# Subtest: a stopped launcher with an existing PID can be recovered
+ok 23 - a stopped launcher with an existing PID can be recovered
+  ---
+  duration_ms: 355.993387
+  type: 'test'
+  ...
+# Subtest: a separate live launcher for the same installation prevents stale-record cleanup
+ok 24 - a separate live launcher for the same installation prevents stale-record cleanup
+  ---
+  duration_ms: 136.808284
+  type: 'test'
+  ...
+# Subtest: a launcher with a custom profile configuration is never terminated by fallback
+ok 25 - a launcher with a custom profile configuration is never terminated by fallback
+  ---
+  duration_ms: 100.160182
+  type: 'test'
+  ...
+# Subtest: malformed or symlinked launcher records are not removed
+ok 26 - malformed or symlinked launcher records are not removed
+  ---
+  duration_ms: 65.429839
+  type: 'test'
+  ...
+# (node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: private launcher channel reports status, rejects browser/wrong-token requests and stops only its owner
+ok 27 - private launcher channel reports status, rejects browser/wrong-token requests and stops only its owner
+  ---
+  duration_ms: 174.578893
+  type: 'test'
+  ...
+# Subtest: unreachable recorded process is never killed or claimed stopped
+ok 28 - unreachable recorded process is never killed or claimed stopped
+  ---
+  duration_ms: 6.650536
+  type: 'test'
+  ...
+# (node:21) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: supervisor propagates only a fixed safe dashboard startup code
+ok 29 - supervisor propagates only a fixed safe dashboard startup code
+  ---
+  duration_ms: 55.935384
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1829.43253

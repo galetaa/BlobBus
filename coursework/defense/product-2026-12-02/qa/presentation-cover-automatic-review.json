@@ -1,0 +1,22 @@
+{
+  "cover_title_reference_shape_id": "3",
+  "cover_title_status": "manual_review",
+  "cover_title_text_sha256": "14fc07a948f72fcd26379718b8ee14ad330d88679ef4833e11f39f002210c9c9",
+  "coverage_ratio": null,
+  "dimensions_match": null,
+  "generated_slide_count": 11,
+  "geometry_match": null,
+  "issue_codes": [
+    "cover_title_reference_style_unresolved"
+  ],
+  "matched_family_count": 0,
+  "matched_generated_slide_count": 0,
+  "minimum_coverage_ratio": null,
+  "passed": false,
+  "photographic_background_matched": null,
+  "photographic_background_required": false,
+  "prompt_or_slide_text_included": false,
+  "reference_family_count": 0,
+  "schema_version": "template_source_fidelity.v1",
+  "status": "failed"
+}

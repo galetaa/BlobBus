@@ -1,0 +1,23 @@
+(node:85) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:109) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:115) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:115) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: bounded recovery discovers an omitted finalized batch, verifies GAP and retains scan/ACK history across stale workers
+ok 1 - bounded recovery discovers an omitted finalized batch, verifies GAP and retains scan/ACK history across stale workers
+  ---
+  duration_ms: 410.884606
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 991.577115

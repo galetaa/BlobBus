@@ -1,0 +1,606 @@
+{
+  "schema": "blobbus.presentation.independent-review.v1",
+  "reviewer": "patch_audit_20261202",
+  "reviewedAt": "2026-12-02T02:54:48.847557+00:00",
+  "status": "PASS",
+  "scope": "Independent read-only review of final presentation content, native notes, package/data consistency, all 11 PPTX renders and all 11 PDF pages. This is presentation QA, not product R1 acceptance.",
+  "productCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "regressionTestCommit": "9876ce84375af2b8395cf9133e2bdffa6cfe8072",
+  "artifacts": {
+    "BlobBus_Coursework_Presentation.pptx": {
+      "sha256": "c6d04aec6df25861993e547e8738f1ab7ad16ddd276d2d18dbd5be34a7bd5f49",
+      "bytes": 2241890
+    },
+    "BlobBus_Coursework_Presentation.pdf": {
+      "sha256": "803d9353556b2825d6b5bdd29a744b61522c8042289aa97fb64a090dae6d61ca",
+      "bytes": 737007
+    }
+  },
+  "slideCount": 11,
+  "pdfPageCount": 11,
+  "slideSizeEmu": {
+    "width": 12192000,
+    "height": 6858000
+  },
+  "visualReview": [
+    {
+      "slide": 1,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-1.png",
+        "sha256": "fde1b71e2342b764cd30326f8b1ec9f1d1edf78b68964e4be8db06d55932f9e2",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-01.png",
+        "sha256": "df47311dd6532d2941eaa0995f31a1dd18c33f312d3c301d3fd770531efe53c1",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "Полное название, подзаголовок и дата сохранены. Неизвестные данные автора не выдуманы; стиль обложки сопоставлен с reference через OOXML и PDF."
+    },
+    {
+      "slide": 2,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-2.png",
+        "sha256": "d3d9cc2b77b72c8e6208e6952fd18cb2f957a56a4aceb7da6d7e2b4c95833b71",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-02.png",
+        "sha256": "5118f25d09ea84c2d23e347b5e3ac80900c4267aed85d84ff249add89eae761f",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "Локальный PENDING_SIGNATURE отделён от подписи, включения, финальности и применения. Гарантия повтора ограничена одним локальным результатом."
+    },
+    {
+      "slide": 3,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-3.png",
+        "sha256": "62aa6250df13eb2eaa5f2da82f830ffb3c1e256b40cf48489b5a2d4ad1d31c04",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-03.png",
+        "sha256": "1c7e98f1ff5821f4080cddb29972eea2950bd4eac4eaa562c95074e5c6d3020a",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "Сопоставление аналогов по назначению; инженерная интеграция не объявлена изобретением blob, подписей или EDF/DRR/EWMA."
+    },
+    {
+      "slide": 4,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-4.png",
+        "sha256": "b4e6d3d2330d7b88adb591b73e59a99ecf181027cf6cfe62d847e6cc68f1fd07",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-04.png",
+        "sha256": "276abd45931cc9b908795674973eb78ac56f15c7e06b1e125e4a3b0b09d853a4",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "Реальный CRUD/публикация; правый кадр явно помечен как воспроизведение в UI-тесте. Неизменяемость опубликованного снимка и первый owner отражены корректно."
+    },
+    {
+      "slide": 5,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-5.png",
+        "sha256": "f3dc08c95666707b7c4c9d0ef9a47ca4624192882056df929a0d3e910ebf70f8",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-05.png",
+        "sha256": "e541f28c13115d1c571c92cbcec21f8cfdf18682d4a9d15c275f1181777e09d5",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "re-viewed after final change"
+      },
+      "observation": "Машина Б — браузер, машина А — сервер/SQLite/PostgreSQL. Обновлённый футер различает прежний двухмашинный стенд и один текущий физический хост."
+    },
+    {
+      "slide": 6,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-6.png",
+        "sha256": "3270624cfb2e2fb08763662180236095ddec2a36113566234d8e714eb83a66ea",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-06.png",
+        "sha256": "e985f2551e090dd6008be2192b1f9355f370faf691ff38fed419a33984628e70",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "На ветви публикации явно указано «через BFF»; независимый reader и ссылки UML читаемы, пересечений нет."
+    },
+    {
+      "slide": 7,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-7.png",
+        "sha256": "b9685810e8f8d826cb64c054ae70d576f81ea67ff124aa33b339426dd41fec65",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-07.png",
+        "sha256": "3a1746293e5997cc381bd1748c734bdeeef67f507b0883fef1256382ce7f2a37",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "EDF/DRR/EWMA показаны без обещания безусловного SLO или обученного AI; один шаг ожидания ≤ 1 с, ограничения срока/бюджета сохранены."
+    },
+    {
+      "slide": 8,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-8.png",
+        "sha256": "24e70297371f089a7354939968f0614fea62f73659237760da38dad91b3d7021",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-08.png",
+        "sha256": "aa2bce688b3c4a5f1ddd870aafbb040548c47cd1495af0cf9bfd57a57ab55448",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "232 Node.js + 30 Python unit, 50 integration и 6 Foundry согласованы с текущим журналом. Поставленные Electra/recovery не названы новым сетевым прогоном."
+    },
+    {
+      "slide": 9,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-9.png",
+        "sha256": "9847e8eb1f7fe43b3914c3f808428f2ddfad091ab55c42da79b38e9f2b6da8cc",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-09.png",
+        "sha256": "213338bbe235489e6f1eb41d9355709078dcf3c617b2e1bafe66ddf51398692e",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "Нативный график и embedded workbook содержат 4652/376. 4652 — поставленное «до», 376 повторно измерены; единица — просмотренные строки на запрос, не задержка или экономия."
+    },
+    {
+      "slide": 10,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-10.png",
+        "sha256": "9a705cdf6fc3c11de8d482a4391c36c049c5a16650acbbf3aee8cddd549384b7",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-10.png",
+        "sha256": "980420090cc689de78d35b7f7ed0dd998d0df6af687e7fa3294ef7d3985d6571",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "re-viewed after final change"
+      },
+      "observation": "Исправленная таблица не пересекается с метриками. 25 основных групп в одной ячейке отделены от 49 диагностических; денежный итог UNRESOLVED, G6/G7/R1 открыты."
+    },
+    {
+      "slide": 11,
+      "status": "PASS_READABILITY_AND_LAYOUT",
+      "artifactToolRender": {
+        "path": "qa/render/slide-11.png",
+        "sha256": "7148f2d195c588cb290ebaa6157ab4578811aa42c324724112263637d6934845",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "individuallyViewedFinalRevision": true
+      },
+      "pdfRender": {
+        "path": "qa/pdf-render/slide-11.png",
+        "sha256": "923b0ec66194b18799a9ade144d377102642ed581452f6631b4b39012ac270eb",
+        "dimensions": [
+          1601,
+          900
+        ],
+        "individuallyViewed": true,
+        "finalRevisionBasis": "byte-identical to individually viewed page; equality asserted"
+      },
+      "observation": "Итоги ограничены реализованными и подтверждёнными сценариями; notes явно сохраняют будущую G6/G7/независимую приёмку и ограничение смысла подписи."
+    }
+  ],
+  "notesReview": [
+    {
+      "slide": 1,
+      "part": "ppt/notesSlides/notesSlide1.xml",
+      "sha256": "88d042da3c1f50b9d5ecbe6a824ade0b5aba08735aa121b5e48bf212fbddb922",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 2,
+      "part": "ppt/notesSlides/notesSlide2.xml",
+      "sha256": "0bae3fa351320eacfa012246eca97c20591e9518217fdf75091d9b2e03152d4c",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 3,
+      "part": "ppt/notesSlides/notesSlide3.xml",
+      "sha256": "4f5adff7766eb421fd41d5609df10199caad6b1942bb7612dd6f3a030ec46c1d",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 4,
+      "part": "ppt/notesSlides/notesSlide4.xml",
+      "sha256": "bddc74419c150cb85819b8165f89d018b7ae429d64ee77b87d16823b9d3ab80e",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 5,
+      "part": "ppt/notesSlides/notesSlide5.xml",
+      "sha256": "c82964ad1852f592e002f2275f1b6e3d1d86799608498ee7e21e3dbc55ad5c34",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 6,
+      "part": "ppt/notesSlides/notesSlide6.xml",
+      "sha256": "28c98ed0f012f455518392109609f07137f5784519349e830ffd8ac3379a11ca",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 7,
+      "part": "ppt/notesSlides/notesSlide7.xml",
+      "sha256": "c933b66e64bb376adf486f79bfb83b45ed65b61bb4de06e2c1d5a4f6d64bf59d",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 8,
+      "part": "ppt/notesSlides/notesSlide8.xml",
+      "sha256": "e4af1d64a0d42281b7440783a5b8c5fa635004a5e441270d9dc5c886bb4e7f78",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 9,
+      "part": "ppt/notesSlides/notesSlide9.xml",
+      "sha256": "35785d3b502aebf33a02da3c4dcc3d590a164ab16b8c6b1ce58d42ed646274ed",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 10,
+      "part": "ppt/notesSlides/notesSlide10.xml",
+      "sha256": "bfc4d7b727440163a63a819574c1801ffe8ca600f604a3060199b7a89968b31a",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    },
+    {
+      "slide": 11,
+      "part": "ppt/notesSlides/notesSlide11.xml",
+      "sha256": "50abf5867d5eb0d2da199e28f08c9dfbf483d98baaef490213782998ce964db9",
+      "contentReviewed": true,
+      "nativeNotesFormat": "PASS",
+      "twoBlankParagraphsBeforeSources": true
+    }
+  ],
+  "programmaticChecks": {
+    "zipIntegrity": "PASS",
+    "nativeNotesFormatting": "PASS",
+    "nativeTableSlides": [
+      3,
+      10
+    ],
+    "chart": {
+      "slide": 9,
+      "part": "ppt/slides/charts/chart1.xml",
+      "cachedValues": [
+        "4652",
+        "376"
+      ],
+      "workbookPart": "ppt/embeddings/chart-data-snapshot-001.xlsx",
+      "workbookSha256": "3537482b1d872546c1612af8b30edc91961bfd80f63fd19f333302909cbfb9ba",
+      "workbookNumericValues": [
+        "4652",
+        "376"
+      ],
+      "cacheAndWorkbookAgree": true
+    },
+    "referenceFontBinaries": {
+      "count": 10,
+      "sha256MultisetEqual": true,
+      "partNamesRenamed": true
+    },
+    "coverEffectiveStyleMatchesReference": true,
+    "coverStyle": {
+      "geometry": {
+        "off": {
+          "x": "530352",
+          "y": "640080"
+        },
+        "ext": {
+          "cx": "11082528",
+          "cy": "3913632"
+        }
+      },
+      "bodyAttributes": {
+        "wrap": "square",
+        "lIns": "0",
+        "tIns": "0",
+        "rIns": "0",
+        "bIns": "0",
+        "anchor": "t"
+      },
+      "noAutofit": true,
+      "paragraphs": [
+        {
+          "alignment": "l",
+          "before": "0",
+          "after": "200",
+          "runs": [
+            [
+              "4350",
+              "1",
+              "Montserrat ExtraBold",
+              "171717"
+            ]
+          ]
+        },
+        {
+          "alignment": "l",
+          "before": "0",
+          "after": "200",
+          "runs": [
+            [
+              "4350",
+              "1",
+              "Montserrat ExtraBold",
+              "171717"
+            ]
+          ]
+        },
+        {
+          "alignment": "l",
+          "before": "0",
+          "after": "200",
+          "runs": [
+            [
+              "4350",
+              "1",
+              "Montserrat ExtraBold",
+              "171717"
+            ]
+          ]
+        },
+        {
+          "alignment": "l",
+          "before": "0",
+          "after": "200",
+          "runs": [
+            [
+              "4350",
+              "1",
+              "Montserrat ExtraBold",
+              "171717"
+            ]
+          ]
+        },
+        {
+          "alignment": "l",
+          "before": "0",
+          "after": "200",
+          "runs": [
+            [
+              "4350",
+              "1",
+              "Montserrat ExtraBold",
+              "171717"
+            ]
+          ]
+        }
+      ]
+    },
+    "pdfFonts": {
+      "allEmbedded": true,
+      "families": [
+        "Montserrat-Bold",
+        "Montserrat-ExtraBold",
+        "Montserrat-Light",
+        "Montserrat-Regular"
+      ]
+    },
+    "canonicalVerificationCopyByteIdentical": true,
+    "derivedVerificationCountsAndLogHashesAgree": true,
+    "unchangedPreviouslyViewedPdfPages": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11
+    ]
+  },
+  "factChecks": {
+    "localReceiptIsNotChainFinality": true,
+    "readerReplayExplicitlyLabelled": true,
+    "suppliedElectraAndRecoveryNotClaimedAsFreshRuns": true,
+    "sqlBeforeOrigin": "USER_SUPPLIED_RECORD; 4652 not re-measured here",
+    "sqlAfterOrigin": "376 in supplied record and repeated current regression, including force_generic_plan",
+    "sqlMetric": "rows/tuples examined per producer discovery query; not latency, throughput or monetary savings",
+    "historicalResearchScope": "2026-11-30; 25 main groups in one of 150 cells; 49 diagnostic groups covering 24 variant IDs; eight NO_ELIGIBLE_CONFIGURATION training summaries",
+    "financialConclusion": "UNRESOLVED; no savings or B7 victory claim",
+    "formalR1Qualification": "OPEN",
+    "fullG6AndG7QualificationClaimed": false,
+    "twoMachineTopology": "Prior A server/databases + B browser deployment is user-confirmed; current verification uses one physical host",
+    "mainLifecycleNotes": "Built-in disposable checkout-main start resets its own fixture, eight drafts, detached READY; stop/resume retain state; down/next start reset fixture; custom/release operation remains persistent",
+    "setupNotes": "First owner requires server setup key, password at least 12 characters, publish permission not automatically granted",
+    "counts": {
+      "nodeUnitPassed": 232,
+      "pythonUnitPassed": 30,
+      "nodeIntegrationPassed": 50,
+      "foundryPassed": 6,
+      "successfulBrowserInvocations": 8,
+      "distinctBrowserScenarios": 7
+    },
+    "unknownStudentMetadataInvented": false
+  },
+  "resolvedFindings": [
+    {
+      "slide": 6,
+      "issue": "Publication path could imply browser bypass of BFF",
+      "resolution": "Explicit «через BFF» label and matching native note; verified visually in PPTX and PDF"
+    },
+    {
+      "slide": 9,
+      "issue": "Earlier candidate label «После исправления» above historical 4652 was ambiguous",
+      "resolution": "«До и после» and provenance footer; native note states before was not repeated"
+    },
+    {
+      "slide": 10,
+      "issue": "Earlier 25 + 49 wording combined distinct research series",
+      "resolution": "Separate labelled 25 main and 49 diagnostic groups; compact «Разные серии» table cell"
+    },
+    {
+      "slide": 10,
+      "issue": "Expanded native table cell overlapped lower metrics in an intermediate finalization",
+      "resolution": "Author shortened cell; final table and metrics reviewed separately in both engines, no overlap"
+    },
+    {
+      "slide": 5,
+      "issue": "Need explicit current-host versus prior two-machine scope",
+      "resolution": "Final footer and note distinguish the two scopes"
+    }
+  ],
+  "renderingQualifications": {
+    "pptxRenderEngine": "Artifact Tool; reimport of the exact final saved PPTX",
+    "pdfEngine": "Bundled LibreOffice Impress export, Poppler 120 dpi",
+    "artifactToolHeadingFontVariation": "Observed between reimport processes despite unchanged effective OOXML font properties and byte-identical embedded font binaries. Final Artifact Tool images pass content/readability/layout review; exact font appearance is assessed using the native PDF and source OOXML. User preview uses PDF renders.",
+    "nativeTableBorderVariation": "Artifact Tool shows black table grid, LibreOffice PDF white grid. Author reproduced the same native PDF behavior with the original template; text and geometry remain intact.",
+    "automaticCoverGateStatus": "manual_review; packaged gate does not resolve non-Latin reference title",
+    "manualCoverResolution": "Original and final cover exact effective OOXML geometry, font, size, weight, color and spacing match; independently reviewed source/final cover and PDF. Original automatic issue retained.",
+    "directArtifactToolPdfExport": "Failed with Worker undefined; failure record preserved. Delivered PDF uses the documented LibreOffice fallback.",
+    "powerPointApplicationTested": false
+  },
+  "evidence": {
+    "canonicalVerification": {
+      "path": "source/evidence/canonical-main-verification.json",
+      "sha256": "280778de6f42f1881bb19a451967c01fea9baafb79458a3ffca4f73eff0b12ca"
+    },
+    "derivedVerification": {
+      "path": "source/evidence/final-verification.json",
+      "sha256": "84ae8041f9d395b141680ec4d23becec8bafc8b780b6d7960fc16f97265cf1f7"
+    },
+    "suppliedChecks": {
+      "path": "source/evidence/supplied-checks-2026-12-02.json",
+      "sha256": "8c38a8d0ef87a899157a3d75f843b960d323da5127c2c388ab8a4ab465e48dde"
+    },
+    "replayProvenance": {
+      "path": "source/evidence/waiting-for-finality-provenance.json",
+      "sha256": "9c97014603d4561580e774ae6b1670d50d196dee6e0e74cb92193ad23dec38d8"
+    },
+    "referenceTemplate": {
+      "path": "source/reference.pptx",
+      "sha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a"
+    }
+  },
+  "openBlockingFindings": [],
+  "reviewerModifiedProductOrPresentation": false,
+  "reviewerWrittenArtifact": "qa/independent-review.json"
+}

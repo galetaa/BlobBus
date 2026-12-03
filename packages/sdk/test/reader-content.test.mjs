@@ -20,6 +20,111 @@ const manifest = readApplication(
   fileURLToPath(new URL('../../config/schemas/', import.meta.url)),
 )
 
+test('reader event metadata binds every identity field without treating forensic validity as a digest check', async (t) => {
+  const metadata = readerEvent.shape.metadata.strip().parse(envelope)
+  const payloadHash = hashPayload(Buffer.from(envelope.payload.slice(2), 'hex'))
+  const fields = {
+    ...metadata,
+    producerEpoch: BigInt(metadata.producerEpoch),
+    sequence: BigInt(metadata.sequence),
+    createdAtMs: BigInt(metadata.createdAtMs),
+    payloadHash,
+  }
+  const eventId = envelope.expectedEventId
+  assert.equal(hashEvent(manifest.domain, fields), eventId)
+  const record = {
+    eventId,
+    laneId: deriveLaneId(manifest.domain, fields),
+    metadata,
+    payloadHash,
+    verification: 'VALID',
+    validationRevision: '1',
+    verifierVersion: 'fixture',
+    manifestVersion: manifest.manifestVersion,
+    reasonCodes: [],
+    occurrences: [],
+    occurrencesTruncated: false,
+    contentAvailable: true,
+    signatureEvidence: [],
+    signatureEvidenceCount: '0',
+    signatureEvidenceTruncated: false,
+    readyForDelivery: false,
+    blockingReasons: ['NO_FINALIZED_OCCURRENCE'],
+    firstSeenAt: '2026-11-28T00:00:00.000Z',
+    updatedAt: '2026-11-28T00:00:00.000Z',
+    requestId: 'fixture',
+  }
+  let body = record
+  let requestedId = eventId
+  const server = createServer((req, res) => {
+    assert.equal(req.url, '/v1/events/' + requestedId)
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify(body))
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => {
+    server.closeAllConnections()
+    return new Promise((resolve) => server.close(resolve))
+  })
+  const client = new ReaderEventClient(
+    'http://127.0.0.1:' + server.address().port,
+    formatApiKey(randomUUID(), randomBytes(32)),
+    manifest,
+  )
+  const read = () => client.get(requestedId)
+  assert.deepEqual(await read(), record)
+  const hash = '0x' + '22'.repeat(32)
+  const changedMetadata = [
+    { producer: '0x' + '22'.repeat(20) },
+    { producerEpoch: '1' },
+    { streamId: hash },
+    { sequence: '2' },
+    { previousEventId: hash },
+    { schemaId: hash },
+    { eventType: 2 },
+    { createdAtMs: '1700000000001' },
+    { serviceClass: 3 },
+  ]
+  for (const overrides of [
+    ...changedMetadata.map((change) => ({ metadata: { ...metadata, ...change } })),
+    { payloadHash: hash },
+    { laneId: hash },
+  ]) {
+    body = { ...record, ...overrides }
+    await assert.rejects(read, {
+      status: 503,
+      code: 'READER_EVENT_MISMATCH',
+    })
+  }
+  for (const change of [
+    { appId: hash },
+    { registry: '0x' + '22'.repeat(20) },
+    { chainId: '1' },
+  ]) {
+    body = { ...record, metadata: { ...metadata, ...change } }
+    await assert.rejects(read, {
+      status: 503,
+      code: 'READER_DOMAIN_MISMATCH',
+    })
+  }
+  for (const verification of ['UNVERIFIED', 'CONFLICT']) {
+    body = { ...record, verification }
+    assert.deepEqual(await read(), body)
+  }
+  // A forbidden sequence is still inspectable as retained forensic metadata
+  // when its declared eventId matches those exact fields and payload hash.
+  requestedId = hashEvent(manifest.domain, { ...fields, sequence: 0n })
+  body = {
+    ...record,
+    eventId: requestedId,
+    metadata: { ...metadata, sequence: '0' },
+    verification: 'INVALID',
+    reasonCodes: ['INVALID_FIELDS'],
+  }
+  assert.deepEqual(await read(), body)
+})
+
 test('reader content binds retained bytes, chosen evidence, lane and signed metadata even for an invalid record', async (t) => {
   const metadata = readerEvent.shape.metadata.strip().parse(envelope)
   const bytes = Buffer.alloc(99000, 0x61),

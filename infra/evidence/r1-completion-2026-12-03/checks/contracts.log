@@ -1,0 +1,29 @@
+(node:4266) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> blobbus@ test:contracts /workspace/scratch/988189d51dc5/work/BlobBus
+> pnpm --filter @blobbus/contracts run test:contracts
+
+(node:4278) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @blobbus/contracts@ test:contracts /workspace/scratch/988189d51dc5/work/BlobBus/contracts
+> forge test && node scripts/check-reader-abi.mjs
+
+No files changed, compilation skipped
+
+Ran 2 tests for test/ReferenceVector.t.sol:ReferenceVectorTest
+[PASS] testAppendixCABI() (gas: 3106)
+[PASS] testAppendixCEventCheckpointAndLane() (gas: 20901)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.13ms (1.51ms CPU time)
+
+Ran 4 tests for test/Registry.t.sol:RegistryTest
+[PASS] testBlobLogAndCardinality() (gas: 22336)
+[PASS] testCheckpointReplayAndValidation() (gas: 69574)
+[PASS] testFuzzCalldataHash(bytes) (runs: 256, μ: 15394, ~: 15612)
+[PASS] testHeaderValidationOrder() (gas: 26867)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 5.35ms (7.99ms CPU time)
+
+Ran 2 test suites in 6.61ms (7.48ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+(node:4368) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)

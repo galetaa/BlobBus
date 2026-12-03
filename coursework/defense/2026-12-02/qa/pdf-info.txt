@@ -1,0 +1,19 @@
+Title:           Presentation
+Author:          Walnut Exporter
+Creator:         Impress
+Producer:        LibreOfficeDev 26.8.0.0.alpha0 (X86_64)
+CreationDate:    Wed Dec  2 05:49:20 2026 MSK
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           11
+Encrypted:       no
+Page size:       960.009 x 540 pts
+Page rot:        0
+File size:       737007 bytes
+Optimized:       no
+PDF version:     1.7

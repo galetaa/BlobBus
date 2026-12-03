@@ -1,0 +1,141 @@
+{
+  "schema": "blobbus.presentation.visual-review.v1",
+  "status": "PASS",
+  "reviewer": "slides_main_20261202",
+  "date": "2026-12-02",
+  "pptxSha256": "c6d04aec6df25861993e547e8738f1ab7ad16ddd276d2d18dbd5be34a7bd5f49",
+  "pdfSha256": "803d9353556b2825d6b5bdd29a744b61522c8042289aa97fb64a090dae6d61ca",
+  "slideCount": 11,
+  "pdfPageCount": 11,
+  "nativePowerPointApplicationTested": false,
+  "reviewedSlides": [
+    {
+      "slide": 1,
+      "status": "PASS",
+      "artifactPng": "render/slide-1.png",
+      "artifactPngSha256": "fde1b71e2342b764cd30326f8b1ec9f1d1edf78b68964e4be8db06d55932f9e2",
+      "pdfPng": "pdf-render/slide-01.png",
+      "pdfPngSha256": "df47311dd6532d2941eaa0995f31a1dd18c33f312d3c301d3fd770531efe53c1",
+      "fullSizeIndividualReview": true,
+      "observation": "Полное название в исходной пятистрочной рамке; нет чужих реквизитов."
+    },
+    {
+      "slide": 2,
+      "status": "PASS",
+      "artifactPng": "render/slide-2.png",
+      "artifactPngSha256": "d3d9cc2b77b72c8e6208e6952fd18cb2f957a56a4aceb7da6d7e2b4c95833b71",
+      "pdfPng": "pdf-render/slide-02.png",
+      "pdfPngSha256": "5118f25d09ea84c2d23e347b5e3ac80900c4267aed85d84ff249add89eae761f",
+      "fullSizeIndividualReview": true,
+      "observation": "Реальные кадры черновика и локальной команды; PENDING_SIGNATURE читается."
+    },
+    {
+      "slide": 3,
+      "status": "PASS",
+      "artifactPng": "render/slide-3.png",
+      "artifactPngSha256": "62aa6250df13eb2eaa5f2da82f830ffb3c1e256b40cf48489b5a2d4ad1d31c04",
+      "pdfPng": "pdf-render/slide-03.png",
+      "pdfPngSha256": "1c7e98f1ff5821f4080cddb29972eea2950bd4eac4eaa562c95074e5c6d3020a",
+      "fullSizeIndividualReview": true,
+      "observation": "Таблица аналогов, смысл и колонки целы; белая сетка в PDF совпадает с исходным LibreOffice-рендером."
+    },
+    {
+      "slide": 4,
+      "status": "PASS",
+      "artifactPng": "render/slide-4.png",
+      "artifactPngSha256": "b4e6d3d2330d7b88adb591b73e59a99ecf181027cf6cfe62d847e6cc68f1fd07",
+      "pdfPng": "pdf-render/slide-04.png",
+      "pdfPngSha256": "276abd45931cc9b908795674973eb78ac56f15c7e06b1e125e4a3b0b09d853a4",
+      "fullSizeIndividualReview": true,
+      "observation": "Три этапа, реальные UI-фрагменты, явная подпись воспроизведения справа."
+    },
+    {
+      "slide": 5,
+      "status": "PASS",
+      "artifactPng": "render/slide-5.png",
+      "artifactPngSha256": "f3dc08c95666707b7c4c9d0ef9a47ca4624192882056df929a0d3e910ebf70f8",
+      "pdfPng": "pdf-render/slide-05.png",
+      "pdfPngSha256": "e541f28c13115d1c571c92cbcec21f8cfdf18682d4a9d15c275f1181777e09d5",
+      "fullSizeIndividualReview": true,
+      "observation": "Два хранилища и двухмашинная схема; новый однострочный футер помещается."
+    },
+    {
+      "slide": 6,
+      "status": "PASS",
+      "artifactPng": "render/slide-6.png",
+      "artifactPngSha256": "3270624cfb2e2fb08763662180236095ddec2a36113566234d8e714eb83a66ea",
+      "pdfPng": "pdf-render/slide-06.png",
+      "pdfPngSha256": "e985f2551e090dd6008be2192b1f9355f370faf691ff38fed419a33984628e70",
+      "fullSizeIndividualReview": true,
+      "observation": "Граница BFF явно подписана; UML, связи и кратности не перекрывают текст."
+    },
+    {
+      "slide": 7,
+      "status": "PASS",
+      "artifactPng": "render/slide-7.png",
+      "artifactPngSha256": "b9685810e8f8d826cb64c054ae70d576f81ea67ff124aa33b339426dd41fec65",
+      "pdfPng": "pdf-render/slide-07.png",
+      "pdfPngSha256": "3a1746293e5997cc381bd1748c734bdeeef67f507b0883fef1256382ce7f2a37",
+      "fullSizeIndividualReview": true,
+      "observation": "Планирование, EWMA, ограничение ожидания; соединители читаются."
+    },
+    {
+      "slide": 8,
+      "status": "PASS",
+      "artifactPng": "render/slide-8.png",
+      "artifactPngSha256": "24e70297371f089a7354939968f0614fea62f73659237760da38dad91b3d7021",
+      "pdfPng": "pdf-render/slide-08.png",
+      "pdfPngSha256": "aa2bce688b3c4a5f1ddd870aafbb040548c47cd1495af0cf9bfd57a57ab55448",
+      "fullSizeIndividualReview": true,
+      "observation": "232/50/6 и 30 Python; свежие и поставленные результаты разделены."
+    },
+    {
+      "slide": 9,
+      "status": "PASS",
+      "artifactPng": "render/slide-9.png",
+      "artifactPngSha256": "9847e8eb1f7fe43b3914c3f808428f2ddfad091ab55c42da79b38e9f2b6da8cc",
+      "pdfPng": "pdf-render/slide-09.png",
+      "pdfPngSha256": "213338bbe235489e6f1eb41d9355709078dcf3c617b2e1bafe66ddf51398692e",
+      "fullSizeIndividualReview": true,
+      "observation": "Нативная диаграмма4652/376, шкала0–5000, единицы и происхождение указаны."
+    },
+    {
+      "slide": 10,
+      "status": "PASS",
+      "artifactPng": "render/slide-10.png",
+      "artifactPngSha256": "9a705cdf6fc3c11de8d482a4391c36c049c5a16650acbbf3aee8cddd549384b7",
+      "pdfPng": "pdf-render/slide-10.png",
+      "pdfPngSha256": "980420090cc689de78d35b7f7ed0dd998d0df6af687e7fa3294ef7d3985d6571",
+      "fullSizeIndividualReview": true,
+      "observation": "Таблица сокращена до «Разные серии»;25/49 раздельны, наложения исправлены;UNRESOLVED/G6/G7/R1 сохранены."
+    },
+    {
+      "slide": 11,
+      "status": "PASS",
+      "artifactPng": "render/slide-11.png",
+      "artifactPngSha256": "7148f2d195c588cb290ebaa6157ab4578811aa42c324724112263637d6934845",
+      "pdfPng": "pdf-render/slide-11.png",
+      "pdfPngSha256": "923b0ec66194b18799a9ade144d377102642ed581452f6631b4b39012ac270eb",
+      "fullSizeIndividualReview": true,
+      "observation": "Два блока итогов, строка вывода и номер11 без обрезания."
+    }
+  ],
+  "textAssertions": {
+    "nativeNotes": 11,
+    "sourceHeadingOnEverySlide": true,
+    "unrelatedOriginalProjectTextAbsent": true,
+    "separateHistoricalSeries": true
+  },
+  "fixedBeforeDelivery": [
+    "Слайд6: уточнена граница команд «через BFF».",
+    "Слайд9: правильный заголовок «До и после» и SQL provenance.",
+    "Слайд10: после длинного уточнения серий таблица увеличивалась; сокращение устранило наложение."
+  ],
+  "renderingNotes": [
+    "Final PPTX reimported with Artifact Tool; final PDF converted by LibreOffice and rasterized with Poppler.",
+    "PDF pages1–4,6–9,11 were pixel-identical before/after final text refinement and were individually reviewed; changed5/10 re-reviewed. All final Artifact Tool PNGs re-reviewed after export.",
+    "Source EOT family alias warnings affect Artifact Tool visual resolution of ExtraBold in this environment. Original ten font binaries and OOXML font roles are unchanged; PDF uses embedded Montserrat and is stable. Native PowerPoint is not claimed.",
+    "Source and output LibreOffice table grid colours match; Artifact Tool draws black default grids for the same retained source table settings."
+  ],
+  "coverReview": "Separate exact OOXML comparison and visual review; unmodified automatic Cyrillic manual_review retained."
+}

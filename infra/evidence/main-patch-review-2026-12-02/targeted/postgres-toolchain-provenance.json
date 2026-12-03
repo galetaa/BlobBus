@@ -1,0 +1,27 @@
+{
+  "package": "@embedded-postgres/linux-x64",
+  "version": "17.12.0-beta.19",
+  "source": "https://registry.npmjs.org/@embedded-postgres/linux-x64/-/linux-x64-17.12.0-beta.19.tgz",
+  "integrity": "sha512-8N6O9R9fadbb8Fnab2DUwhjVr4zKck8+Z1kTuEKiMdPvlzySv1vVNZLCttsv3ErkIkDwvHq0eWBNi9kAmfrPcw==",
+  "sha256": "f9d4f8a45653a6cbebc1f988fcb0f07861723ce76908121bb5ad619ec7269ec9",
+  "prefix": "/workspace/scratch/988189d51dc5/work/tools/postgres",
+  "purpose": "Temporary PostgreSQL 17.12 test toolchain outside the project repository; not a project dependency change.",
+  "clientPackages": [
+    {
+      "file": "postgresql-client-17_17.12-0+deb13u1_amd64.deb",
+      "sha256": "53466b127f3f6e95c7a30352db7fcdd7b83d2143a03efbdcd005032b5047aa83",
+      "fields": "Package: postgresql-client-17\nVersion: 17.12-0+deb13u1\nArchitecture: amd64\nDepends: libpq5 (>= 17.12), postgresql-client-common (>= 182~), sensible-utils, libc6 (>= 2.38), liblz4-1 (>= 0.0~r127), libreadline8t64 (>= 6.0), libssl3t64 (>= 3.0.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)\n"
+    },
+    {
+      "file": "libpq5_17.12-0+deb13u1_amd64.deb",
+      "sha256": "b93ae6e06672919c28eb018e7e13af34f1a94fc357f21e28488d339faf53ec98",
+      "fields": "Package: libpq5\nVersion: 17.12-0+deb13u1\nArchitecture: amd64\nDepends: libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libldap2 (>= 2.6.2), libssl3t64 (>= 3.0.0)\n"
+    },
+    {
+      "file": "libpq-dev_17.12-0+deb13u1_amd64.deb",
+      "sha256": "1b85e44447cb99c8de59995be228d6f3763ca3200c1234caba72f1f74b86acf6",
+      "fields": "Package: libpq-dev\nVersion: 17.12-0+deb13u1\nArchitecture: amd64\nDepends: libpq5 (= 17.12-0+deb13u1), libssl-dev\n"
+    }
+  ],
+  "adapter": "pg_config maps portable server paths; client launchers scope LD_LIBRARY_PATH to Debian libpq17.12. Source checkout unchanged."
+}

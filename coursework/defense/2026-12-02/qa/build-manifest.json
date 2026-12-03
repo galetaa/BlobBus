@@ -1,0 +1,20 @@
+{
+  "candidate": "/workspace/scratch/988189d51dc5/work/slides-main-20261202/build/blobbus-main-candidate.pptx",
+  "slideCount": 11,
+  "imageCount": 5,
+  "isFinal": true,
+  "inputMainCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "finalCodeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "templateSha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+  "nativeChart": {
+    "slide": 9,
+    "metric": "PostgreSQL tuples examined per producer discovery query",
+    "source": "evidence/supplied-checks-2026-12-02.json",
+    "values": {
+      "before": 4652,
+      "after": 376,
+      "limit": 4096
+    }
+  },
+  "format": "Imported original template; text/table/chart/image content edited in place; native UML added in replaced raster pipeline band."
+}

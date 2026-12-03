@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-12-02T02:05:27.294101+00:00",
+  "scope": "Isolated PostgreSQL toolchain only; not BlobBus qualification",
+  "prefix": "/workspace/scratch/988189d51dc5/work/tools/postgres",
+  "checks": {
+    "initdb": true
+  },
+  "version": "postgres (PostgreSQL) 17.12",
+  "state": "FAIL",
+  "errorType": "CalledProcessError",
+  "stderr": "pg_ctl: could not start server\nExamine the log output.\n",
+  "finishedAt": "2026-12-02T02:05:28.115156+00:00"
+}

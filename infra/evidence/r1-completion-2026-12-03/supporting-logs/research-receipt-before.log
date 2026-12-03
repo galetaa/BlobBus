@@ -1,0 +1,15 @@
+test_replay_result_digest_cannot_disagree_with_current_artifacts (test_campaign_integrity.ReplayReceiptTest.test_replay_result_digest_cannot_disagree_with_current_artifacts) ... FAIL
+
+======================================================================
+FAIL: test_replay_result_digest_cannot_disagree_with_current_artifacts (test_campaign_integrity.ReplayReceiptTest.test_replay_result_digest_cannot_disagree_with_current_artifacts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/988189d51dc5/work/BlobBus/apps/benchmark-runner/analysis/test_campaign_integrity.py", line 52, in test_replay_result_digest_cannot_disagree_with_current_artifacts
+    with self.assertRaisesRegex(ValueError, "replay result checksum mismatch"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

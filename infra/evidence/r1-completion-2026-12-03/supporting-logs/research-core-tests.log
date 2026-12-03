@@ -1,0 +1,135 @@
+(node:3) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:9) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: every paid canonical attempt is charged exactly once, including rejected content, full/partial duplicates, checkpoints and reverts
+ok 1 - every paid canonical attempt is charged exactly once, including rejected content, full/partial duplicates, checkpoints and reverts
+  ---
+  duration_ms: 2.475368
+  type: 'test'
+  ...
+# Subtest: unknown and orphaned hashes remain unresolved until their family settles; provisional charged separately
+ok 2 - unknown and orphaned hashes remain unresolved until their family settles; provisional charged separately
+  ---
+  duration_ms: 1.128465
+  type: 'test'
+  ...
+# Subtest: payload denominators use the unique verified payload bytes including zero-sized records
+ok 3 - payload denominators use the unique verified payload bytes including zero-sized records
+  ---
+  duration_ms: 0.448153
+  type: 'test'
+  ...
+# Subtest: private paid duplicate fixture reproduces the saved accounting and unique payload denominator
+ok 4 - private paid duplicate fixture reproduces the saved accounting and unique payload denominator
+  ---
+  duration_ms: 485.897758
+  type: 'test'
+  ...
+# (node:10) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FIFO baselines respect durable admission order, prefix, timeout and ABI framing
+ok 5 - FIFO baselines respect durable admission order, prefix, timeout and ABI framing
+  ---
+  duration_ms: 3.545055
+  type: 'test'
+  ...
+# Subtest: B3 packs ready whole lane prefixes oldest first and skips a whole prefix that exceeds remaining space
+ok 6 - B3 packs ready whole lane prefixes oldest first and skips a whole prefix that exceeds remaining space
+  ---
+  duration_ms: 0.630196
+  type: 'test'
+  ...
+# Subtest: current-price baseline shares feasible integer-wei accounting and forced transports cannot borrow another path
+ok 7 - current-price baseline shares feasible integer-wei accounting and forced transports cannot borrow another path
+  ---
+  duration_ms: 0.45275
+  type: 'test'
+  ...
+# Subtest: B5 and B7 share exact EDF/DRR service; fair and predictor state stay tentative when a quote cannot publish
+ok 8 - B5 and B7 share exact EDF/DRR service; fair and predictor state stay tentative when a quote cannot publish
+  ---
+  duration_ms: 30.459619
+  type: 'test'
+  ...
+# Subtest: B6 ranks bounded whole lane prefixes and updates weights only on subsequent observed rounds
+ok 9 - B6 ranks bounded whole lane prefixes and updates weights only on subsequent observed rounds
+  ---
+  duration_ms: 0.981244
+  type: 'test'
+  ...
+# Subtest: eight selectors replay the signed manifest against the exact common ABI
+ok 10 - eight selectors replay the signed manifest against the exact common ABI
+  ---
+  duration_ms: 430.773759
+  type: 'test'
+  ...
+# Subtest: receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment
+ok 11 - receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment
+  ---
+  duration_ms: 472.437596
+  type: 'test'
+  ...
+# Subtest: the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits
+ok 12 - the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits
+  ---
+  duration_ms: 0.473291
+  type: 'test'
+  ...
+# Subtest: 400-head FIFO and score stress preserves all contenders, global uniqueness and bounds beyond the weighted discovery window
+ok 13 - 400-head FIFO and score stress preserves all contenders, global uniqueness and bounds beyond the weighted discovery window
+  ---
+  duration_ms: 21.028422
+  type: 'test'
+  ...
+# Subtest: frozen W4-20-100 signed workload exercises all eight presets with its actual119 admitted lane heads
+ok 14 - frozen W4-20-100 signed workload exercises all eight presets with its actual119 admitted lane heads
+  ---
+  duration_ms: 13829.717595
+  type: 'test'
+  ...
+# Frozen W4 signed warmup: 2319 offered, 2319 admitted, 119 lane heads; eight selectors exercised. This is a regression, not a full2520s campaign.
+# (node:11) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Weighted Jain counts eligible unserved producers, has no value without service, and preserves exact rational shares
+ok 15 - Weighted Jain counts eligible unserved producers, has no value without service, and preserves exact rational shares
+  ---
+  duration_ms: 1.536809
+  type: 'test'
+  ...
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: W7 failure observations respect half-open intervals and one-shot reorgs
+ok 16 - W7 failure observations respect half-open intervals and one-shot reorgs
+  ---
+  duration_ms: 24.623664
+  type: 'test'
+  ...
+# Subtest: future outage substitutions cannot change earlier observations; overlapping intervals remain active
+ok 17 - future outage substitutions cannot change earlier observations; overlapping intervals remain active
+  ---
+  duration_ms: 0.434963
+  type: 'test'
+  ...
+# Subtest: W6 delivers the withheld bytes after a descendant and creates an independently authorized conflict at the same position
+ok 18 - W6 delivers the withheld bytes after a descendant and creates an independently authorized conflict at the same position
+  ---
+  duration_ms: 1612.229749
+  type: 'test'
+  ...
+# Subtest: W8 preloads exactly 5000 scores per producer and enforces bounds without counting admission
+ok 19 - W8 preloads exactly 5000 scores per producer and enforces bounds without counting admission
+  ---
+  duration_ms: 1504.490117
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15161.2788

@@ -1,0 +1,152 @@
+{
+  "schema": "blobbus.presentation.screenshots.v1",
+  "complete": true,
+  "images": {
+    "prepared": {
+      "path": "assets/ui-sc-016-publication.png",
+      "sha256": "4711be69134720035f128e5e17899483753cebb5f65955aeb443d547f4b4a2f8",
+      "sourcePath": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-016-publication.png",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "applicationCodeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "145.0.7632.6",
+      "origin": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES",
+      "liveNetworkObservation": false,
+      "fit": "cover",
+      "crop": {
+        "left": 0.19326500732064422,
+        "top": 0.09880239520958084,
+        "right": 0.25036603221083453,
+        "bottom": 0.7346716822764727
+      },
+      "cropPixels": [
+        264,
+        132,
+        760,
+        222.4786324786325
+      ],
+      "originalSize": [
+        1366,
+        1336
+      ],
+      "alt": "Черновик перед подтверждением публикации. Реальный BFF/SQLite UI.",
+      "pixelsEdited": false
+    },
+    "accepted": {
+      "path": "assets/ui-sc-017-published.png",
+      "sha256": "570cbe5b2ed2ac4fabf113c370cb61e7bca920601104f0a678192286150f8ad8",
+      "sourcePath": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-017-published.png",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "applicationCodeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "145.0.7632.6",
+      "origin": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES",
+      "liveNetworkObservation": false,
+      "fit": "cover",
+      "crop": {
+        "left": 0.21376281112737922,
+        "top": 0.7382091592617909,
+        "right": 0.2986822840409956,
+        "bottom": 0.12852936537147053
+      },
+      "cropPixels": [
+        292,
+        1080,
+        666,
+        194.9615384615385
+      ],
+      "originalSize": [
+        1366,
+        1463
+      ],
+      "alt": "Команда принята локально, outbox PENDING_SIGNATURE; подпись ещё готовится.",
+      "pixelsEdited": false
+    },
+    "draft": {
+      "path": "assets/ui-sc-009-new-draft.png",
+      "sha256": "8337d7fb67b8b06b998ef665971dc2341afe2717947ea9089029d19f56aadc95",
+      "sourcePath": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-009-new-draft.png",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "applicationCodeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "145.0.7632.6",
+      "origin": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES",
+      "liveNetworkObservation": false,
+      "fit": "cover",
+      "crop": {
+        "left": 0.21669106881405564,
+        "top": 0.2574416733708769,
+        "right": 0.3806734992679356,
+        "bottom": 0.6126447641677113
+      },
+      "cropPixels": [
+        296,
+        320,
+        550,
+        161.48255813953486
+      ],
+      "originalSize": [
+        1366,
+        1243
+      ],
+      "alt": "Поля создания нового черновика.",
+      "pixelsEdited": false
+    },
+    "confirmation": {
+      "path": "assets/ui-sc-016-publication.png",
+      "sha256": "4711be69134720035f128e5e17899483753cebb5f65955aeb443d547f4b4a2f8",
+      "sourcePath": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-016-publication.png",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "applicationCodeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "145.0.7632.6",
+      "origin": "LOCAL_CHROMIUM_REAL_BFF_SQLITE_POSTGRES",
+      "liveNetworkObservation": false,
+      "fit": "cover",
+      "crop": {
+        "left": 0.22693997071742314,
+        "top": 0.8308383233532934,
+        "right": 0.3704245973645681,
+        "bottom": 0.048291498398551735
+      },
+      "cropPixels": [
+        310,
+        1110,
+        550,
+        161.48255813953486
+      ],
+      "originalSize": [
+        1366,
+        1336
+      ],
+      "alt": "Причина и кнопка подтверждения публикации.",
+      "pixelsEdited": false
+    },
+    "stages": {
+      "path": "assets/ui-job-waiting-for-finality-panel.png",
+      "sha256": "fa37646315b4a551b0f352ca616d71ff63974c2ebad1229a70655b35053fa480",
+      "sourcePath": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs-guards/job-waiting-for-finality-panel.png",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "applicationCodeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "browser": "145.0.7632.6",
+      "origin": "RECORDED_READER_OBSERVATION_REPLAY",
+      "liveNetworkObservation": false,
+      "fit": "cover",
+      "crop": {
+        "left": 0.504708097928437,
+        "top": 0.26506024096385544,
+        "right": 0.02259887005649719,
+        "bottom": 0.2909953768562623
+      },
+      "cropPixels": [
+        536,
+        88,
+        502,
+        147.38953488372093
+      ],
+      "originalSize": [
+        1062,
+        332
+      ],
+      "alt": "Проверка подлинности и ожидание применения. Состояние воспроизведено в UI-тесте.",
+      "pixelsEdited": false
+    }
+  },
+  "note": "All captures are actual application UI. Replay caption is visible on slide 4. Native PPTX cropping only; original PNG bytes and source hashes are retained."
+}

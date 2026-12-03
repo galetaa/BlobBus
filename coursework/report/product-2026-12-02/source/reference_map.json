@@ -1,0 +1,67 @@
+[
+  {
+    "number": 1,
+    "key": "eip4844",
+    "entry": "EIP-4844: Shard Blob Transactions / V. Buterin, D. Feist, D. Loerakker [et al.] // Ethereum Improvement Proposals. – URL: https://eips.ethereum.org/EIPS/eip-4844 (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 2,
+    "key": "blobbus",
+    "entry": "BlobBus. Исходный код, техническая спецификация и результаты испытаний : программные материалы курсовой работы. – Санкт-Петербург, 2026. – Электронные данные."
+  },
+  {
+    "number": 3,
+    "key": "rollup_econ",
+    "entry": "Crapis, D. EIP-4844 Economics and Rollup Strategies / D. Crapis, E. W. Felten, A. Mamageishvili. – 2023. – DOI: 10.48550/arXiv.2310.01155. – URL: https://arxiv.org/abs/2310.01155 (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 4,
+    "key": "batch_strategy",
+    "entry": "Mamageishvili, A. Efficient Rollup Batch Posting Strategy on Base Layer / A. Mamageishvili, E. W. Felten. – Версия 2. – 2023. – DOI: 10.48550/arXiv.2212.10337. – URL: https://arxiv.org/abs/2212.10337 (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 5,
+    "key": "bam",
+    "entry": "BAM – Blob Authenticated Messaging : официальный репозиторий / Wonderland. – URL: https://github.com/defi-wonderland/bam (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 6,
+    "key": "blobscan",
+    "entry": "Blobscan : официальный репозиторий обозревателя blob-транзакций. – URL: https://github.com/Blobscan/blobscan (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 7,
+    "key": "op_batcher",
+    "entry": "Batcher configuration / Optimism // Optimism Documentation. – URL: https://docs.optimism.io/chain-operators/guides/configuration/batcher (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 8,
+    "key": "drr",
+    "entry": "Varghese, G. Efficient Fair Queueing Using Deficit Round Robin / G. Varghese, M. Shreedhar. – Technical Report WUCS-94-17. – Washington University in St. Louis, 1994. – DOI: 10.7936/K7513WG9. – URL: https://repository.library.washu.edu/cse_research/339/ (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 9,
+    "key": "course",
+    "entry": "Проектирование информационных систем : требования к курсовой работе, предоставленные в составе материалов проекта. – 2026. – Текст : электронный."
+  },
+  {
+    "number": 10,
+    "key": "sqlite_wal",
+    "entry": "Write-Ahead Logging : официальная документация / SQLite. – URL: https://www.sqlite.org/wal.html (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 11,
+    "key": "postgres_rls",
+    "entry": "Row Security Policies / PostgreSQL Global Development Group // PostgreSQL 17 Documentation. – URL: https://www.postgresql.org/docs/17/ddl-rowsecurity.html (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 12,
+    "key": "eip712",
+    "entry": "Bloemen, R. EIP-712: Typed Structured Data Hashing and Signing / R. Bloemen, L. Logvinov, J. Evans // Ethereum Improvement Proposals. – URL: https://eips.ethereum.org/EIPS/eip-712 (дата обращения: 02.12.2026). – Текст : электронный."
+  },
+  {
+    "number": 13,
+    "key": "owasp_session",
+    "entry": "Session Management Cheat Sheet / OWASP Foundation // OWASP Cheat Sheet Series. – URL: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html (дата обращения: 02.12.2026). – Текст : электронный."
+  }
+]

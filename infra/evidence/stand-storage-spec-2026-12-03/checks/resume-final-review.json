@@ -1,0 +1,183 @@
+{
+  "format": "blobbus-document-review-v1",
+  "scope": "DOCUMENT_REVIEW_ONLY",
+  "status": "PASS",
+  "reviewedAt": "2026-12-03T14:50:59.993613+00:00",
+  "reviewerRole": "independent subagent /root/resume_contract_audit",
+  "baseCommit": "f2eb0c2a807867663786fe0bf9620cea45bf8176",
+  "reviewedWorkingTree": true,
+  "inputs": [
+    {
+      "path": "docs/LOCAL_STAND_COMPLETION_TZ.md",
+      "bytes": 246510,
+      "sha256": "d00707d6b2c6d571b31c036b79b1b8ada79ce7e67766f50bc26e9987b83bfc27"
+    },
+    {
+      "path": "docs/LOCAL_STAND_START_150GB.md",
+      "bytes": 10503,
+      "sha256": "089d17ea9086393e31c94bd2992455a5d5a0758a0622b4121e548b4f472052ab"
+    },
+    {
+      "path": "docs/LOCAL_STAND_PROFILE_150GB.json",
+      "bytes": 6304,
+      "sha256": "632b14c56bc90779807f4ed09814187a621795a93c24fdf18b34f65a252b24c1"
+    },
+    {
+      "path": "docs/LOCAL_STAND_CHECKLIST.json",
+      "bytes": 147472,
+      "sha256": "ff516a811fcccdd45ee5dd5fd6af8632c77be7963e668c3438005ad329b89e5f"
+    }
+  ],
+  "checks": [
+    {
+      "id": "DOC-01",
+      "status": "PASS",
+      "assertion": "The checklist contains all 43 distinct tasks and records no unperformed qualification as passed.",
+      "evidence": "LOCAL_STAND_CHECKLIST.json tasks/status"
+    },
+    {
+      "id": "DOC-02",
+      "status": "PASS",
+      "assertion": "The complete dependency graph is acyclic and references known tasks.",
+      "evidence": "Computed recursive dependency closure of all tasks"
+    },
+    {
+      "id": "DOC-03",
+      "status": "PASS",
+      "assertion": "The final full-cycle audit waits for every preceding task, including LS-10/15/16, and final signing follows the audit without a cycle.",
+      "evidence": "LS-43/LS-36 dependency closures"
+    },
+    {
+      "id": "DOC-04",
+      "status": "PASS",
+      "assertion": "Capacity qualification precedes the normative plan, and calibration precedes the simulation.",
+      "evidence": "LS-25/LS-26 dependencies and §24.10 step 7"
+    },
+    {
+      "id": "DOC-05",
+      "status": "PASS",
+      "assertion": "Budget allocations sum to exact decimal 150 GB research and 50 GB environment, with reserves included.",
+      "evidence": "LOCAL_STAND_PROFILE_150GB.json research/environment.envelopes"
+    },
+    {
+      "id": "DOC-06",
+      "status": "PASS",
+      "assertion": "The normal profile does not hide overflow in mandatory off-machine storage or the ancillary budget.",
+      "evidence": "Profile accounting; §24.1-2, §24.6"
+    },
+    {
+      "id": "DOC-07",
+      "status": "PASS",
+      "assertion": "The normative durability contract specifies WAL/FULL, effective writer verification and durable file/directory publication before index commit.",
+      "evidence": "§24.7; profile.checkpoint"
+    },
+    {
+      "id": "DOC-08",
+      "status": "PASS",
+      "assertion": "A pause request receipt is distinguished from confirmed durable PAUSED_CHECKPOINTED.",
+      "evidence": "§24.7, §24.11; guide pause section"
+    },
+    {
+      "id": "DOC-09",
+      "status": "PASS",
+      "assertion": "Admission uses unconsumed reservations and accounts preallocated emergency space once.",
+      "evidence": "§24.6; profile.accounting"
+    },
+    {
+      "id": "DOC-10",
+      "status": "PASS",
+      "assertion": "Both bounded bytes and compute safe-point time are required; I/O/fsync time is included in healthy pause confirmation, and a hung disk cannot yield a false save acknowledgment.",
+      "evidence": "§24.8; profile.checkpoint"
+    },
+    {
+      "id": "DOC-11",
+      "status": "PASS",
+      "assertion": "Simulation pause keeps the same model clock and attempt, without terminal STOP, extra drain or censoring.",
+      "evidence": "§16.4; §24.8; LS-26 actions; guide resume section"
+    },
+    {
+      "id": "DOC-12",
+      "status": "PASS",
+      "assertion": "Default pause mode agrees across profile, checklist and CLI; after-unit is an explicit choice for uninterrupted timed measurements.",
+      "evidence": "Profile.execution; LS-39; §24.9/24.11; quick guide"
+    },
+    {
+      "id": "DOC-13",
+      "status": "PASS",
+      "assertion": "Interrupted live/NFR windows retain raw evidence and require explicit new timed attempts; clocks cannot be stretched or partial intervals stitched into PASS.",
+      "evidence": "§24.9/24.11; quick guide; LS-39/41"
+    },
+    {
+      "id": "DOC-14",
+      "status": "PASS",
+      "assertion": "Full retention requires self-contained exact decoding of every original stream and every observed field, preserving failed/interrupted attempts; seeds/hashes and summary-only substitutes are rejected.",
+      "evidence": "§24.3-4; profile.retention; LS-38/40"
+    },
+    {
+      "id": "DOC-15",
+      "status": "PASS",
+      "assertion": "All 26 explicit fault boundaries are covered and process-kill tests are not mislabeled as power-loss proof.",
+      "evidence": "§24.15"
+    },
+    {
+      "id": "DOC-16",
+      "status": "PASS",
+      "assertion": "Ordinary checkpoint continuation is separated from terminal retry; legacy STOPPED and unsupported checkpoint formats cannot be relabeled as resumable.",
+      "evidence": "LS-26; §24.12"
+    },
+    {
+      "id": "DOC-17",
+      "status": "PASS",
+      "assertion": "Reviewer/signing identity may be deferred until dependent review stages; owner, release and quota prerequisites remain required at initialization.",
+      "evidence": "Checklist requiredInputs REVIEWER and LS-01; profile.description; quick guide step 5"
+    },
+    {
+      "id": "DOC-18",
+      "status": "PASS",
+      "assertion": "New controller/Make commands are labeled planned and are not represented as available or tested in the current runtime.",
+      "evidence": "§24.11; checklist plannedCommandExamples; profile flags; guide opening warning"
+    },
+    {
+      "id": "DOC-19",
+      "status": "PASS",
+      "assertion": "Capacity pilots and forecast are not treated as proven full completion; the actual full cycle, quota peaks and preserved evidence are required before capability PASS.",
+      "evidence": "§24.14-18; LS-42/43/36; profile qualification"
+    },
+    {
+      "id": "DOC-20",
+      "status": "PASS",
+      "assertion": "The workflow separates implementation qualification from a fresh normative installation and covers initialization through evidence, release and review without reset on resume.",
+      "evidence": "§24.10 steps 0-11; checklist.executionPhases; quick guide"
+    },
+    {
+      "id": "DOC-21",
+      "status": "PASS",
+      "assertion": "Offline verification proves retained evidence/integrity and available frozen simulation replay, not fresh live-network qualification.",
+      "evidence": "§24.11 offline verification paragraph"
+    },
+    {
+      "id": "DOC-22",
+      "status": "PASS",
+      "assertion": "The original complete research matrix is preserved rather than reduced for storage.",
+      "evidence": "§16.1/24.5; profile.qualification; LS-25/26/27"
+    }
+  ],
+  "openFindings": [],
+  "resolvedFindings": [
+    "Specified SQLite WAL/FULL and effective connection PRAGMA; durable pause acknowledgment distinct from request receipt.",
+    "Defined unconsumed reservations and preallocated emergency accounting without double counting.",
+    "Required both bounded frame bytes and <=10-second healthy compute safe points.",
+    "Added missing LS-10, LS-15 and LS-16 ancestry to final full-cycle audit LS-43.",
+    "Aligned default checkpoint pause across checklist/profile/guides; after-unit remains explicit.",
+    "Allowed reviewer/signing identity to remain pending before dependent stages without blocking initial independent work.",
+    "Separated ordinary same-attempt simulation resume from terminal failed/legacy retry in LS-26."
+  ],
+  "limitations": [
+    "This is a review of documentation and JSON consistency only. No new runner, codec, filesystem quota, checkpoint or power-loss implementation was executed.",
+    "Full completion within 150000000000 research bytes and 50000000000 environment bytes remains NOT_RUN and must be established by the future measured complete cycle.",
+    "Required live EL/CL, testnet, reference-host performance, independent reviewer and release acceptance remain separate actual qualification activities.",
+    "The specification promises durability only for confirmed committed data; in-flight RAM at power loss is not claimed to be preserved."
+  ],
+  "runtimeCapabilityStatus": "IMPLEMENTATION_REQUIRED",
+  "runtimeQualificationStatus": "NOT_RUN"
+}

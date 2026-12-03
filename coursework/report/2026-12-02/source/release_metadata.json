@@ -1,0 +1,91 @@
+{
+  "release": "5b06fb32988f",
+  "runtime_commit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "branch": "main",
+  "as_of": "2026-12-02",
+  "status": "FINAL_REVIEW",
+  "supplied_integration_path": "infra/evidence/main-integration-2026-12-02",
+  "validation_summary": "Повторная проверка от 2 декабря 2026 года выполнена для продуктового кода main 5b06fb32988f. Дополнительные отрицательные проверки интерфейса сохранены отдельным test-only commit 9876ce84375a и не меняют приложение. Сборка, статические проверки, модульные, интеграционные, контрактные и браузерные сценарии завершились успешно в описанной ниже среде. Полная инженерная квалификация R1 остаётся OPEN; результат проверки патча не подменяет её.",
+  "regression_test_commit": "9876ce84375af2b8395cf9133e2bdffa6cfe8072",
+  "evidence_path": "infra/evidence/main-patch-review-2026-12-02/verification.json",
+  "evidence_sha256": "280778de6f42f1881bb19a451967c01fea9baafb79458a3ffca4f73eff0b12ca",
+  "formal_r1_qualification": "OPEN",
+  "verification_scope": "Review and repeat local verification of the supplied main patch; not full R1 acceptance",
+  "validation_table": [
+    [
+      "Проверка",
+      "Фактический результат",
+      "Граница вывода"
+    ],
+    [
+      "Сборка и статический анализ",
+      "build, lint, typecheck, docs:check, protocol:vectors — PASS",
+      "Принятый код main 5b06fb3"
+    ],
+    [
+      "Модульные тесты",
+      "232 Node.js + 30 Python — PASS",
+      "Повторный запуск в текущей среде"
+    ],
+    [
+      "Интеграция и контракты",
+      "50 интеграционных + 6 Foundry — PASS",
+      "PostgreSQL 17.12; native solc 0.8.30"
+    ],
+    [
+      "Браузерные сценарии",
+      "7 различных сценариев; 8 успешных запусков",
+      "Jobs повторён с дополнительными finality guards"
+    ],
+    [
+      "Первый администратор",
+      "Создание, устаревшая форма, потерянный ответ — PASS",
+      "Восстановление обычным входом после успешного commit"
+    ],
+    [
+      "Подсказка ожидания финальности",
+      "Положительная и отрицательные ветви — PASS",
+      "Записанное наблюдение reader воспроизведено в UI; не новый live"
+    ],
+    [
+      "Общая PostgreSQL",
+      "RLS, TLS verify-full, конфликт revision, изоляция сессий — PASS",
+      "Независимые браузерные контексты одного хоста"
+    ],
+    [
+      "Ограниченный discovery",
+      "376 rowsRead; generic plan также 376; лимит 4096 — PASS",
+      "4096 одноэлементных потоков; целевая регрессия"
+    ],
+    [
+      "Восстановление",
+      "Native PostgreSQL snapshot drill и независимый reader rebuild — PASS",
+      "Локальные целевые проверки; не универсальный RTO"
+    ],
+    [
+      "Среда выполнения",
+      "Linux x86_64; Node 22.21.1; PG 17.12; headless-shell 145",
+      "Один хост; PostgreSQL по TCP/SCRAM"
+    ],
+    [
+      "Исходная попытка Chrome",
+      "AF_UNIX недоступен до загрузки страницы",
+      "Повтор официальным headless-shell той же версии успешен"
+    ],
+    [
+      "Сетевые и инфраструктурные прогоны",
+      "Приложенные Electra, Docker, MinIO, Tailscale изучены",
+      "Здесь повторно не выполнялись; исходное происхождение сохранено"
+    ],
+    [
+      "Физические машины A и B",
+      "USER_CONFIRMED",
+      "Сервер/БД и удалённый клиент по подтверждению владельца"
+    ],
+    [
+      "Полная инженерная приёмка",
+      "R1 OPEN; новый G6/G7 и финансовый эффект не заявлены",
+      "Полный campaign, security qualification и внешние условия отдельно"
+    ]
+  ]
+}

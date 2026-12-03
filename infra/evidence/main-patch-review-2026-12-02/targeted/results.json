@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-12-02T02:22:16.419965+00:00",
+  "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "baselineCommit": "39392076b818590ad9e8554717a4b2dabbdaffc3",
+  "inputPatchZipSha256": "ce9f5a5d387e6c54c0c2bc3d5f8fb2a1bd8dc96e0e6c571562741f91dc6df091",
+  "branch": "main",
+  "provenance": "Fresh targeted execution in the current review environment; does not relabel supplied main-integration evidence.",
+  "toolchain": {
+    "NODE": "22.21.1",
+    "pnpm": "10.18.3",
+    "PostgreSQLServer": "17.12",
+    "PostgreSQLClients": "17.12 (Debian 17.12-0+deb13u1)",
+    "PGTransport": "loopback TCP/SCRAM via the unchanged repository runner",
+    "testToolchainProvenance": "postgres-toolchain-provenance.json"
+  },
+  "runs": [
+    {
+      "id": "launcher",
+      "state": "PASS",
+      "exitCode": 0,
+      "commandFromRepositoryRoot": "node --test packages/ops/test/coursework-background.test.mjs packages/ops/test/coursework-demo.test.mjs packages/ops/test/coursework-recovery.test.mjs packages/ops/test/local-processes-diagnostics.test.mjs packages/ops/test/local-launcher-control.test.mjs",
+      "log": "launcher-targeted.log",
+      "logSha256": "65eb1605b6572a53dda9022e84f769338177a48f2b5d4b4cb5008778cf36131f",
+      "completedAtUtc": "2026-12-02T02:04:25.054111+00:00",
+      "counts": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Existing regressions; includes real detached test children and Linux pidfd; Compose state is an explicit Docker test double."
+    },
+    {
+      "id": "gateway",
+      "state": "PASS",
+      "exitCode": 0,
+      "commandFromRepositoryRoot": "node --test packages/config/test/gateway-tailscale.test.mjs",
+      "log": "gateway-targeted.log",
+      "logSha256": "12ef7d0b0e34b87a0b8dd7bd7bca5a159c28ff49ab732f66467fdd980840e4db",
+      "completedAtUtc": "2026-12-02T02:08:03.924249+00:00",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Pure origin/bind guards; no real Tailscale interface in this execution host."
+    },
+    {
+      "id": "discovery",
+      "state": "PASS",
+      "exitCode": 0,
+      "commandFromRepositoryRoot": "BB_TEST_PG_TRANSPORT=tcp BB_TEST_PG_PROFILE=1 bash packages/db/test/postgres.sh '--test-name-pattern=4096 singleton streams' ../../apps/publisher/test/discovery-fairness.test.mjs",
+      "log": "discovery-regression.log",
+      "logSha256": "8d4ca895c61688c8e9c96910e15fefba5fec724ddfecef202df62979fda96a54",
+      "completedAtUtc": "2026-12-02T02:09:53.131306+00:00",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Real PostgreSQL17.12 metadata selection with pg_stat_statements; synthetic queue fixture, not cryptographic/network admission."
+    },
+    {
+      "id": "postgresRecovery",
+      "state": "PASS",
+      "exitCode": 0,
+      "commandFromRepositoryRoot": "BB_TEST_PG_TRANSPORT=tcp bash packages/db/test/postgres.sh ../ops/test/postgres-drill.integration.mjs",
+      "log": "postgres-drill-targeted.log",
+      "logSha256": "14fc04cc7e519629d27e22c6420404409b23bb37193a51dad57cf9493cf44ba1",
+      "completedAtUtc": "2026-12-02T02:13:23.873232+00:00",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Real encrypted PostgreSQL snapshot and isolated restore; TCP restore path, not AF_UNIX short socket branch."
+    },
+    {
+      "id": "readerRebuild",
+      "state": "PASS",
+      "exitCode": 0,
+      "commandFromRepositoryRoot": "BB_TEST_PG_TRANSPORT=tcp bash packages/db/test/postgres.sh ../ops/test/reader-rebuild.integration.mjs",
+      "log": "reader-rebuild-targeted.log",
+      "logSha256": "8a19a46a4c88049b39a903cb20dab76101f9bed2001f2f5ce0ce9a975ed64316",
+      "completedAtUtc": "2026-12-02T02:13:25.249271+00:00",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Independent real PostgreSQL reader rebuild; EL/CL observations are explicit fixtures."
+    },
+    {
+      "id": "patchContracts",
+      "state": "PASS",
+      "exitCode": 0,
+      "commandFromRepositoryRoot": "node --test infra/evidence/main-patch-review-2026-12-02/targeted/patch-contracts.mjs",
+      "log": "patch-contracts.log",
+      "logSha256": "433a14c00b680e5debf15fae677e60626360c133bcae2f184a78d7896799e409",
+      "completedAtUtc": "2026-12-02T02:15:29.240763+00:00",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Built-in port and Make mode boundaries (dry run only), genuine SQLite warning on operator stderr, ambiguous report rejection. Re-run after adding browser tests; production source unchanged.",
+      "executionSourceState": {
+        "productionCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+        "trackedTestChanges": [
+          "apps/dashboard/test/browser.test.mjs"
+        ],
+        "trackedDiffSha256": "7a385113be2fe471d4b86c3dd1178e5d1262b433bb8b54440020d90056c39142",
+        "note": "This run occurred with the additional finality-guard browser assertions in the working tree; no production files were changed."
+      }
+    },
+    {
+      "id": "postgresRunner",
+      "state": "PASS",
+      "exitCode": 0,
+      "commandFromRepositoryRoot": "BB_TEST_PG_TRANSPORT=tcp BB_TEST_CLOUD_TLS=1 BB_TEST_PG_PROFILE=1 bash packages/db/test/postgres.sh /absolute/path/to/targeted/postgres-runner-smoke.mjs",
+      "log": "postgres-runner-smoke.log",
+      "logSha256": "ea72f2b263acbe50b8a02c516ec937e3023e9bdb631c6432b6b7de9925e11e4c",
+      "completedAtUtc": "2026-12-02T02:07:06.950654+00:00",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "scope": "Environment qualification only: actual server170012, SCRAM and verify-full TLS, loaded pg_stat_statements. Original invocation used the identical external helper before copying into this dossier."
+    }
+  ],
+  "discoveryMeasurement": {
+    "initialRowsRead": 376,
+    "resumedRowsRead": 376,
+    "limit": 4096,
+    "beforeMeasurement": null,
+    "beforeMeasurementNote": "4652 is supplied historical evidence; not re-measured here."
+  },
+  "limitations": [
+    "Docker and Tailscale executables are unavailable: no new full Compose lifecycle or physical tailnet-client drill.",
+    "AF_UNIX socket binding is denied by this host. Initial toolchain bootstrap failures are retained; all passing database tests use the documented TCP runner.",
+    "No fresh private Electra or multi-machine measurement; supplied live-publication/recovery evidence remains separate.",
+    "Test counts overlap broader root-owned suites and must not be added as independent product coverage.",
+    "No R1/G6/G7 qualification claim."
+  ],
+  "testOnlyTrackedChangeAtReport": "",
+  "productFixes": [],
+  "additionalRootOwnedChecks": {
+    "jobs-finality-guards": {
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "../checks/jobs-finality-guards.json",
+      "resultSha256": "f548a5c698100a2acde119a2a3ae94072ac1e27700c3101aadd0b9098e9ddbb3",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "trackedDiffSha256": "7a385113be2fe471d4b86c3dd1178e5d1262b433bb8b54440020d90056c39142"
+    },
+    "guards-lint": {
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "../checks/guards-lint.json",
+      "resultSha256": "d98dacb52ab58f8390389339afef23148c82d7cca8ce144535b950b7d5962c36",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "trackedDiffSha256": "7a385113be2fe471d4b86c3dd1178e5d1262b433bb8b54440020d90056c39142"
+    }
+  },
+  "browserReplayEvidence": "../screenshots/jobs-guards/job-waiting-for-finality-provenance.json",
+  "reportGeneratedAtCommit": "9876ce84375af2b8395cf9133e2bdffa6cfe8072",
+  "reportGenerationNote": "The summary was recorded after the test-only review commit. sourceCommit identifies the production source actually exercised by the targeted runs, not HEAD at summary generation."
+}

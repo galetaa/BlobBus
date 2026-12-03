@@ -41,6 +41,8 @@ def checked_run(root, task, plan, plan_sha):
     require(receipt["verification"]["verified"] is True, "receipt lacks independent replay")
     hashes = artifact_hashes(directory)
     require(hashes == receipt["artifacts"], f"receipt checksum mismatch: {task['id']}")
+    require(receipt["verification"].get("resultSha256") == hashes["result.json"],
+            f"replay result checksum mismatch: {task['id']}")
     manifest, result = [read_json(directory / name) for name in ("manifest.json", "result.json")]
     require(result["status"] == "COMPLETED" and result["source"] == "SIMULATED_EXOGENOUS",
             "non-completed modeled run in receipt")
@@ -108,8 +110,7 @@ def pair_statistics(rows, settings, eligible=True):
     samples = []
     for seed, variant, baseline in rows:
         flags, delta = contrast(variant, baseline)
-        nonempty = all(p["warmup"]["uniqueFinalized"] + p["steady"]["uniqueFinalized"] > 0 for p in (variant, baseline))
-        if not eligible or not nonempty:
+        if not eligible:
             flags["savingFraction"] = None
             flags["comparableSlo"] = False
             delta["wholeRunFinalCostWeiAtEqualCoverage"] = None

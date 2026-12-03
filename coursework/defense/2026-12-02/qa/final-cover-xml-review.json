@@ -1,0 +1,184 @@
+{
+  "schema": "blobbus.cover-style-review.v1",
+  "status": "PASS_XML",
+  "sourceSha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+  "outputSha256": "c6d04aec6df25861993e547e8738f1ab7ad16ddd276d2d18dbd5be34a7bd5f49",
+  "sourceTitleShapeId": 3,
+  "checks": {
+    "entireIntendedTitle": true,
+    "originalTitleShapeId": true,
+    "exactGeometry": true,
+    "exactBodyAttributes": true,
+    "exactParagraphSpacingAlignment": true,
+    "sameFiveLineStructure": true,
+    "sameFontSizeWeightColorOnEveryRun": true,
+    "noAutofitPreserved": true
+  },
+  "source": {
+    "text": "Разработка\nструктурно-диагностического\nконвейера для офлайн-HTR\nрусскоязычного\nрукописного текста",
+    "lineCount": 5,
+    "geometry": {
+      "off": {
+        "x": "530352",
+        "y": "640080"
+      },
+      "ext": {
+        "cx": "11082528",
+        "cy": "3913632"
+      }
+    },
+    "bodyAttributes": {
+      "wrap": "square",
+      "lIns": "0",
+      "tIns": "0",
+      "rIns": "0",
+      "bIns": "0",
+      "anchor": "t"
+    },
+    "noAutofit": true,
+    "paragraphs": [
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      }
+    ],
+    "styles": [
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      }
+    ]
+  },
+  "output": {
+    "text": "BlobBus:\nадаптивное пакетирование\nи проверяемая доставка\nподписанных событий\nчерез Ethereum",
+    "lineCount": 5,
+    "geometry": {
+      "off": {
+        "x": "530352",
+        "y": "640080"
+      },
+      "ext": {
+        "cx": "11082528",
+        "cy": "3913632"
+      }
+    },
+    "bodyAttributes": {
+      "wrap": "square",
+      "lIns": "0",
+      "tIns": "0",
+      "rIns": "0",
+      "bIns": "0",
+      "anchor": "t"
+    },
+    "noAutofit": true,
+    "paragraphs": [
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      }
+    ],
+    "styles": [
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      }
+    ]
+  },
+  "automaticGateLimitation": "Packaged _cover_run_styles returns unresolved for non-Latin letters, including Cyrillic.",
+  "visualReviewRequired": true,
+  "powerPointApplicationTested": false
+}

@@ -1,0 +1,248 @@
+{
+  "format": "blobbus-main-patch-review-v1",
+  "date": "2026-12-02",
+  "status": "PASS",
+  "scope": "Review and repeat local verification of the supplied main patch; not full R1 acceptance",
+  "generatedAt": "2026-12-02T02:20:49.924837+00:00",
+  "source": "source-provenance.json",
+  "environment": "environment.json",
+  "productCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "regressionTestCommit": "9876ce84375af2b8395cf9133e2bdffa6cfe8072",
+  "counts": {
+    "nodeUnitPassed": 232,
+    "pythonUnitPassed": 30,
+    "nodeIntegrationPassed": 50,
+    "foundryPassed": 6,
+    "successfulBrowserInvocations": 8,
+    "distinctBrowserScenarios": 7
+  },
+  "checks": {
+    "build": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/build.json",
+      "recordSha256": "0d7da2d763e2596d42c52250cef85052f656a100e6f14766951b59302c2423b4",
+      "log": "checks/build.log",
+      "logSha256": "2a53a086cf97fe2951e2e0e430ed1bf8019c28caa97c121b3498bb60f687dbe5",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "cloud-browser": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/cloud-browser.json",
+      "recordSha256": "7d3235b4f115c47ddbcf32f6c743563bb5ab2374585ecfa63e8ce4a01a82ef24",
+      "log": "checks/cloud-browser.log",
+      "logSha256": "4dcf6d996de061a77086022efb43c463c4b9b89a933c5948f409f6fde81dfa86",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "cloud-rls": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/cloud-rls.json",
+      "recordSha256": "8c97948ed1c3b9953f8b55e942b4c40e5275a2ca4c9cfc019a080397912d5a4b",
+      "log": "checks/cloud-rls.log",
+      "logSha256": "bc1ca1d497f26088143fbcfbdb34d97d17e1543402b8cde691c59bebce71d515",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "contracts": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/contracts.json",
+      "recordSha256": "84235f3438acc1bebdca5068bd3cf435f810e862d0e802cea4254fdd16bb9cb3",
+      "log": "checks/contracts.log",
+      "logSha256": "8eddc625fa229b8b04191392edabb9e9a17a0b8a2856c8b52d3d1cfc54bdb828",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "docs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/docs.json",
+      "recordSha256": "3f4c57336d88fe3e39c0592750c5ee722481bc0b3c6f0dfe48ea157c700dfc56",
+      "log": "checks/docs.log",
+      "logSha256": "a29b58edd258638f708ea6c34e554af390975cd368da636452d06bb4e342df45",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "guards-lint": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/guards-lint.json",
+      "recordSha256": "d98dacb52ab58f8390389339afef23148c82d7cca8ce144535b950b7d5962c36",
+      "log": "checks/guards-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "integration": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/integration.json",
+      "recordSha256": "ff729acf351cf8380072223b14d8d45cab1a42218d43b7ecd412b7302ea82c8d",
+      "log": "checks/integration.log",
+      "logSha256": "fe915d3be36ba1106e2704e4273604ffc843bf68e87a3e2140e9f423a9e55af0",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "jobs-browser": {
+      "status": "FAIL",
+      "exitCode": 1,
+      "record": "checks/jobs-browser.json",
+      "recordSha256": "82f17b1c7a7dc38ea1f0d8086aee8fb5f44b7f2486ffa81e3d3f3021e9c506fd",
+      "log": "checks/jobs-browser.log",
+      "logSha256": "2cce1dcfa0363b613c3a59cd827db734669a49573dc98a7479d97e0ee3bd7e21",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+      "classification": "ENVIRONMENT_BLOCKED_BEFORE_PAGE_LOAD",
+      "resolvedBy": "jobs-headless"
+    },
+    "jobs-finality-guards": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/jobs-finality-guards.json",
+      "recordSha256": "f548a5c698100a2acde119a2a3ae94072ac1e27700c3101aadd0b9098e9ddbb3",
+      "log": "checks/jobs-finality-guards.log",
+      "logSha256": "f0ad2b30db2d9d47450f7813a6274f959cdce241912cb3680d2d1a37b1f8f15e",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "jobs-headless": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/jobs-headless.json",
+      "recordSha256": "cf76c54a25928475e344a2592a2156493e1af4015066ca6e827dd0e741635f6e",
+      "log": "checks/jobs-headless.log",
+      "logSha256": "8d38a8d25f549dd8b60ef78059ce7d5e6116c46c799fb3b4fc0abfe2e86855cd",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "lint": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/lint.json",
+      "recordSha256": "70d570fa344b3d3cd8471cced3759cc7e0285ff76ebd465b8c2bc66762aa22b2",
+      "log": "checks/lint.log",
+      "logSha256": "77dcc67b2ba353ab87e407d1d2512d63a2116b157b3a56c1e1cef11e1fc7bef4",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "policy-browser": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/policy-browser.json",
+      "recordSha256": "c9e33e8edfb3472936ffdbcc7d3f6aed757f27055bddc99e93243e046c68476a",
+      "log": "checks/policy-browser.log",
+      "logSha256": "9bedc4ac327a2bc748de2ed8835a787050efcf91a19034058177e6f38aa1d7f4",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "protocol-vectors": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/protocol-vectors.json",
+      "recordSha256": "7f82465027c6db1db6e563355d43035f76c44a231170c340277f4ef7c931b738",
+      "log": "checks/protocol-vectors.log",
+      "logSha256": "b400d4bc2661d4050348ac26e93e97c06af7b5581a38ddae0ea42c73102253d3",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "reader-browser": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/reader-browser.json",
+      "recordSha256": "2e11e2cd47d060829a9bb90ad6025c4cb6a69ea1ef3df54f580516bbff24d3e9",
+      "log": "checks/reader-browser.log",
+      "logSha256": "3d18559928096ef1cf7fbcc4ba83a0f1b9d6667d528ab76c164b72f1b3bc03f0",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "research-browser": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/research-browser.json",
+      "recordSha256": "3b8058dfe7c016e53a3bd30cd79048c28fe33cbb6cf9b7894d38b0bee57b5e95",
+      "log": "checks/research-browser.log",
+      "logSha256": "78bdf0adde4beb55c0c28413dc564d9fb734b613747792dfbfab4cb45af17963",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "setup-browser": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/setup-browser.json",
+      "recordSha256": "fd306fc50ac2a6a0dd7e5376426a26331b59f5cd11935f2f528219e257281701",
+      "log": "checks/setup-browser.log",
+      "logSha256": "ab9780a36040b9c529a08dde1c5a6d22f2735fe542a38be0e76b4c39dbdcf816",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "setup-lost-response": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/setup-lost-response.json",
+      "recordSha256": "cc28eecbeafbf89fac8c2bd65a9e982dfcd04b0ff85acd67afd1c7172f8e0c30",
+      "log": "checks/setup-lost-response.log",
+      "logSha256": "90cb6f3a4fc56c2ef6559b2c14fd04d91763ca009afc805f13605e9572fac5f0",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/typecheck.json",
+      "recordSha256": "50fdbdc295bbc49ea116269fb34222e0ed74f415b8ac07a2c43e77453decbcaa",
+      "log": "checks/typecheck.log",
+      "logSha256": "4e069b9e1da5a679b940d8969b63a93ecc265076055e47fe620c03d18fc2bb4a",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    },
+    "unit": {
+      "status": "PASS",
+      "exitCode": 0,
+      "record": "checks/unit.json",
+      "recordSha256": "01aae21daff15bd4c15b4d80a452ed90e879cbefd65a1f11d0ba2bb6a69fa883",
+      "log": "checks/unit.log",
+      "logSha256": "8e4e37fdc0c5c6126a10ab20ec4c36bc2e9473d5551b86dd4e6cb8d39c7eb4ab",
+      "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+    }
+  },
+  "browserScenarioNames": [
+    "Jobs CRUD, accounts, publishing and responsive UI",
+    "First administrator and stale setup form",
+    "Lost setup response recovered by ordinary login",
+    "Cloud profile, shared data, conflicts, session and membership isolation",
+    "Publisher policy, budgets and operation controls",
+    "Reader evidence, content access, recovery and delivery replay",
+    "Research jobs, stop/restart and verified exports"
+  ],
+  "extraFinalityGuard": {
+    "status": "PASS",
+    "sourceFile": "apps/dashboard/test/browser.test.mjs",
+    "checks": [
+      "positive valid authorized included available observation",
+      "unverified/invalid/conflicting signature state",
+      "unauthorized or unchecked producer authorization",
+      "halted reader and conflict blocking reasons",
+      "missing/orphaned/corrupt/unavailable/unknown observation",
+      "HTTP503 while a prior VALID observation remains cached",
+      "consumer APPLIED before and after acknowledgment",
+      "transition to finalized occurrence"
+    ],
+    "imageProvenance": "screenshots/jobs-guards/job-waiting-for-finality-provenance.json",
+    "newLiveChainObservation": false
+  },
+  "targetedEvidence": "targeted/",
+  "discoveryRegression": {
+    "status": "PASS",
+    "observedRows": 376,
+    "genericPreparedPlanRows": 376,
+    "limit": 4096,
+    "log": "targeted/discovery-regression.log",
+    "beforeValue4652Origin": "supplied main-integration-2026-12-02/checks.json; not re-measured here"
+  },
+  "suppliedEvidence": {
+    "directory": "../main-integration-2026-12-02",
+    "classification": "USER_SUPPLIED_RECORDS_REVIEWED_NOT_REEXECUTED_HERE",
+    "items": [
+      "checks.json",
+      "launcher.json",
+      "transport.json",
+      "live-publication.json",
+      "recovery.json"
+    ]
+  },
+  "limits": [
+    "Full desktop Chrome could not create its AF_UNIX singleton socket; same-version official headless shell passed the real browser scenarios.",
+    "PostgreSQL used the built-in loopback TCP/SCRAM runner; native Unix socket branch was not exercised in this restricted environment.",
+    "One execution host and independent browser sessions; the owner-confirmed physical A/B topology remains separate user evidence.",
+    "Docker, Tailscale, native MinIO and private Electra were not rerun here; their supplied records retain their original scope.",
+    "No new normative G6 performance campaign, full G7 matrix, security image qualification or financial-savings claim."
+  ],
+  "formalR1Qualification": "OPEN",
+  "studentMetadataAndDefense": "Unknown metadata is left explicit; no submission or defense is claimed."
+}

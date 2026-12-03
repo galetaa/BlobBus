@@ -1,0 +1,25 @@
+{
+  "name": "jobs-browser",
+  "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "branch": "main",
+  "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+  "command": [
+    "bash",
+    "packages/db/test/postgres.sh",
+    "../../apps/dashboard/test/browser.test.mjs"
+  ],
+  "startedAt": "2026-12-02T02:09:01.938291+00:00",
+  "environment": {
+    "BB_TEST_PG_TRANSPORT": "tcp",
+    "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome",
+    "FOUNDRY_SOLC": "/workspace/scratch/988189d51dc5/work/tools/bin/solc",
+    "NODE_NO_WARNINGS": "1",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+  "status": "FAIL",
+  "finishedAt": "2026-12-02T02:09:06.140795+00:00",
+  "elapsedSeconds": 4.202,
+  "exitCode": 1,
+  "sourceCommitAfter": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "log": "checks/jobs-browser.log"
+}

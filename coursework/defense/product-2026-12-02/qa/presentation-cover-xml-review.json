@@ -1,0 +1,165 @@
+{
+  "schema": "blobbus.cover-style-review.v2",
+  "status": "PASS_XML",
+  "sourceSha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+  "outputSha256": "159808a127ca914275bc0e9c9a63648f27e1ef492a64d2544723fb0da763194d",
+  "sourceTitleShapeId": 3,
+  "checks": {
+    "entireIntendedTitle": true,
+    "originalTitleShapeId": true,
+    "exactGeometry": true,
+    "exactBodyAttributes": true,
+    "uniformSourceParagraphStyle": true,
+    "paragraphSpacingAlignmentPreserved": true,
+    "intendedThreeLineProductTitle": true,
+    "uniformSourceRunStyle": true,
+    "sameFontSizeWeightColorOnEveryRun": true,
+    "noAutofitPreserved": true
+  },
+  "source": {
+    "text": "Разработка\nструктурно-диагностического\nконвейера для офлайн-HTR\nрусскоязычного\nрукописного текста",
+    "lineCount": 5,
+    "geometry": {
+      "off": {
+        "x": "530352",
+        "y": "640080"
+      },
+      "ext": {
+        "cx": "11082528",
+        "cy": "3913632"
+      }
+    },
+    "bodyAttributes": {
+      "wrap": "square",
+      "lIns": "0",
+      "tIns": "0",
+      "rIns": "0",
+      "bIns": "0",
+      "anchor": "t"
+    },
+    "noAutofit": true,
+    "paragraphs": [
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      }
+    ],
+    "styles": [
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      }
+    ]
+  },
+  "output": {
+    "text": "BlobBus\nПроверяемая\nпередача событий",
+    "lineCount": 3,
+    "geometry": {
+      "off": {
+        "x": "530352",
+        "y": "640080"
+      },
+      "ext": {
+        "cx": "11082528",
+        "cy": "3913632"
+      }
+    },
+    "bodyAttributes": {
+      "wrap": "square",
+      "lIns": "0",
+      "tIns": "0",
+      "rIns": "0",
+      "bIns": "0",
+      "anchor": "t"
+    },
+    "noAutofit": true,
+    "paragraphs": [
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      },
+      {
+        "alignment": "l",
+        "before": "0",
+        "after": "200"
+      }
+    ],
+    "styles": [
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      },
+      {
+        "font": "Montserrat ExtraBold",
+        "sizeHundredthsPt": "4350",
+        "bold": "1",
+        "color": "171717"
+      }
+    ]
+  },
+  "authorizedContentChange": "The product presentation replaces the original five-line topic with a concise three-line product title. Original title frame, typeface, size, weight, color and paragraph styling are retained.",
+  "automaticGateLimitation": "Packaged cover_run_styles cannot resolve non-Latin title styling.",
+  "visualReviewRequired": true,
+  "powerPointApplicationTested": false
+}

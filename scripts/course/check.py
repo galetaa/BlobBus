@@ -178,7 +178,7 @@ def validate_documents(screens):
 
 def validate_current_documents():
     """Check the current delivery without replacing historical evidence checks."""
-    manifest = read(EVIDENCE / "deliverables-2026-11-30.json")
+    manifest = read(EVIDENCE / "deliverables-product-2026-12-02.json")
     require(
         manifest["format"] == "blobbus-coursework-deliverables-v1",
         "Unknown current deliverables manifest",

@@ -1,0 +1,140 @@
+{
+  "scope": "Local integration verification, 2026-12-02 Europe/Amsterdam",
+  "restoredMain": "39392076b818590ad9e8554717a4b2dabbdaffc3",
+  "comparedCoursework": "9aea128f69103dbe532aba62bdd0acc6cdf52a61",
+  "functionalChanges": {
+    "producerDiscovery": "4326818",
+    "bffSingleOrigin": "6ea2737",
+    "localTailscale": "de8ba9e",
+    "postgresDeepPath": "2d33853",
+    "browserPublication": "2644c77",
+    "cliReports": "b6793e3"
+  },
+  "toolchain": {
+    "architecture": "x64",
+    "compose": "5.8.0",
+    "dockerEngine": "29.10.0",
+    "forge": "1.7.1",
+    "kzg": "4.1.0",
+    "node": "22.21.1",
+    "pnpm": "10.18.3",
+    "solc": "0.8.30",
+    "sqlite": "3.50.4",
+    "typescript": "5.9.3",
+    "viem": "2.58.8"
+  },
+  "suites": {
+    "build": {
+      "exitCode": 0
+    },
+    "docs:check": {
+      "exitCode": 0
+    },
+    "lint": {
+      "exitCode": 0
+    },
+    "protocol:vectors": {
+      "exitCode": 0
+    },
+    "test:archive": {
+      "exitCode": 0
+    },
+    "test:backup:archive": {
+      "exitCode": 0
+    },
+    "test:backup:cloud": {
+      "exitCode": 0
+    },
+    "test:backup:full": {
+      "exitCode": 0
+    },
+    "test:backup:postgres": {
+      "exitCode": 0
+    },
+    "test:backup:sqlite": {
+      "exitCode": 0
+    },
+    "test:campaign": {
+      "exitCode": 0
+    },
+    "test:cloud": {
+      "exitCode": 0
+    },
+    "test:contracts": {
+      "exitCode": 0,
+      "foundryPassed": 6
+    },
+    "test:demo": {
+      "exitCode": 0
+    },
+    "test:dev": {
+      "exitCode": 0
+    },
+    "test:fault": {
+      "exitCode": 0
+    },
+    "test:infra": {
+      "exitCode": 0
+    },
+    "test:integration": {
+      "exitCode": 0,
+      "nodePassed": 50,
+      "pythonPassed": 0
+    },
+    "test:inventory": {
+      "exitCode": 0
+    },
+    "test:ops:recovery": {
+      "exitCode": 0
+    },
+    "test:property": {
+      "exitCode": 0
+    },
+    "test:replacement": {
+      "exitCode": 0
+    },
+    "test:security": {
+      "exitCode": 0
+    },
+    "test:unit": {
+      "exitCode": 0,
+      "nodePassed": 232,
+      "pythonPassed": 30
+    },
+    "typecheck": {
+      "exitCode": 0
+    }
+  },
+  "browserSuites": {
+    "browser.test": 0,
+    "policy-browser": 0,
+    "event-content": 0,
+    "cloud-workspace": 0,
+    "benchmark-research": 0
+  },
+  "physicalClientMachines": 1,
+  "measuredDiscoveryRows": {
+    "before": 4652,
+    "after": 376,
+    "limit": 4096
+  },
+  "formalR1Qualification": "OPEN",
+  "releaseIntegrity": {
+    "state": "INTEGRITY_VERIFIED",
+    "commit": "881aada737190bc599e7458347814aee66f3eb12",
+    "sha256": "23c1770b7891551ee7206352f298fa9a6495cf6789b4c9cb0a97d72724e390d9",
+    "buildSha256": "255c0679874369ffb6aa8aec7b1d6aa4e4bfdcea02b425772677dca7475f233e",
+    "members": 2248
+  },
+  "releaseToolPythonTestsPassed": 10,
+  "liveDrills": {
+    "applications": {
+      "passed": true,
+      "evidence": "live-publication.json"
+    },
+    "senderRecoveryWithFinality": {
+      "passed": true,
+      "evidence": "recovery.json"
+    }
+  }
+}

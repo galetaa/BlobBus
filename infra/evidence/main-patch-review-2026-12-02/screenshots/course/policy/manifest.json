@@ -1,0 +1,53 @@
+{
+  "environment": "LOCAL_PUBLISHER_POSTGRES_BFF_CHROMIUM",
+  "releaseCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "trackedChanges": false,
+  "configHash": "18fb7a8fcdca2d45795dcb38e107bc1ed11fb28ac5268584bfc31d213b2ffe11",
+  "browser": "145.0.7632.6",
+  "captures": [
+    {
+      "id": "SC-021",
+      "file": "SC-021.png",
+      "capturedAt": "2026-12-02T02:12:42.594Z",
+      "role": "owner",
+      "route": "/streams/policy",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "caption": "Проверка новой версии политики на очереди до её активации.",
+      "sha256": "b450167c5afb791af76cff1759024ab2127389690f3740d7d86c3259e42bb0f1",
+      "policyVersion": 2
+    },
+    {
+      "id": "SC-022",
+      "file": "SC-022.png",
+      "capturedAt": "2026-12-02T02:12:43.180Z",
+      "role": "owner",
+      "route": "/streams/policy",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "caption": "После активации стандартный срок новой версии равен 91 секунде. Ранее принятое событие сохраняет свой срок.",
+      "sha256": "096c8465d2f3d499a06f5269f2dfbd0a3ed228e3e32cb7dde5f5b32f4d77e908",
+      "policyVersion": 2,
+      "revision": "4"
+    },
+    {
+      "id": "SC-023",
+      "file": "SC-023.png",
+      "capturedAt": "2026-12-02T02:12:46.162Z",
+      "role": "owner",
+      "route": "/streams/dispatch",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "caption": "Повторная проверка отправки завершилась с указанием причины. Бюджет исчерпан.",
+      "sha256": "4de43ba27fd27122cebcbca85d7bb2db0c6ec9a4a99e0ef07eb03f86ba8a6067",
+      "result": "BLOCKED",
+      "reason": "BUDGET_EXHAUSTED"
+    }
+  ]
+}

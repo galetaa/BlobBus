@@ -1,0 +1,9 @@
+{
+  "task": "image-batch",
+  "batch": "demo-42",
+  "items": [
+    "frame-001.png",
+    "frame-002.png",
+    "frame-003.png"
+  ]
+}

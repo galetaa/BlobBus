@@ -1,0 +1,11 @@
+{
+  "method": "Native Word TOC and PAGEREF fields; cached values updated from final PDF outline and verified against every heading bookmark",
+  "final_pages": 87,
+  "headings": 54,
+  "last_update_changed": 0,
+  "mismatches": {},
+  "pdf_sha256": "c40bb1f2531fbd7d70d17837d0f38aecadf12e8042d518de7e7bf74a72923b84",
+  "docx_sha256": "85984cdf6aa3c4d4f2da888ceb4360896e2b7241f448bd498a9745cf2acc5b0b",
+  "cross_reference_rule": "Nonbreaking spaces connect figure/table names and numbers in body text",
+  "visible_em_dash_count": 0
+}

@@ -1,0 +1,547 @@
+{
+  "format": "blobbus-r1-local-completion-verification-v1",
+  "date": "2026-12-03",
+  "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+  "baseCommit": "ce36480c02c782b7158d0616b31c9a5eaa003796",
+  "localImplementationStatus": "PASS_FOR_RECORDED_CHECKS",
+  "overallR1Status": "BLOCKED",
+  "scope": "Recorded local implementation and regression checks only; not a signed release acceptance record.",
+  "sourceManifest": "runtime-source-manifest.json",
+  "runtimeFilesVerified": 823,
+  "runtimeChangedAfterCodeCommit": [],
+  "checks": [
+    {
+      "name": "build",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "startedAt": "2026-12-03T13:19:48.745078+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:20:06.791523+00:00",
+      "elapsedSeconds": 18.046,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/build.log"
+    },
+    {
+      "name": "cloud-browser",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/cloud-workspace.mjs"
+      ],
+      "startedAt": "2026-12-03T13:22:25.120034+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_TEST_CLOUD_TLS": "1",
+        "BB_TEST_CLOUD_BROWSER": "1",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:22:39.392867+00:00",
+      "elapsedSeconds": 14.273,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/cloud-browser.log"
+    },
+    {
+      "name": "cloud-rls",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "test/cloud-rls.mjs"
+      ],
+      "startedAt": "2026-12-03T13:22:21.187354+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_TEST_CLOUD_TLS": "1",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:22:25.072476+00:00",
+      "elapsedSeconds": 3.885,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/cloud-rls.log"
+    },
+    {
+      "name": "contracts",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "test:contracts"
+      ],
+      "startedAt": "2026-12-03T13:21:56.874383+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:21:57.708469+00:00",
+      "elapsedSeconds": 0.834,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/contracts.log"
+    },
+    {
+      "name": "frozen-inputs",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "35379d8ee2be8c8a3e1f8fb1ef7d9ee0500a341806082fe4273fc7d1e1698348",
+      "trackedChangedFiles": [
+        "AGENTS.md",
+        "BlobBus_TZ_FULL.md",
+        "MANIFEST.md",
+        "R1_STATUS.md",
+        "README.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "sha256sum",
+        "--check",
+        "apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "startedAt": "2026-12-03T13:39:33.755911+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:39:33.760740+00:00",
+      "elapsedSeconds": 0.005,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "35379d8ee2be8c8a3e1f8fb1ef7d9ee0500a341806082fe4273fc7d1e1698348",
+      "log": "checks/frozen-inputs.log"
+    },
+    {
+      "name": "integration",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "test:integration"
+      ],
+      "startedAt": "2026-12-03T13:21:14.811047+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:21:56.787204+00:00",
+      "elapsedSeconds": 41.976,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/integration.log"
+    },
+    {
+      "name": "inventory-tests",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "test:inventory"
+      ],
+      "startedAt": "2026-12-03T13:24:23.856841+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:24:29.622043+00:00",
+      "elapsedSeconds": 5.765,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/inventory-tests.log"
+    },
+    {
+      "name": "lint",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "startedAt": "2026-12-03T13:19:30.948278+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:19:40.039947+00:00",
+      "elapsedSeconds": 9.091,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/lint.log"
+    },
+    {
+      "name": "policy-browser",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "bash",
+        "packages/db/test/postgres.sh",
+        "../../apps/dashboard/test/policy-browser.mjs"
+      ],
+      "startedAt": "2026-12-03T13:22:39.447670+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:23:13.831803+00:00",
+      "elapsedSeconds": 34.384,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/policy-browser.log"
+    },
+    {
+      "name": "protocol-vectors",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "protocol:vectors"
+      ],
+      "startedAt": "2026-12-03T13:21:57.759767+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:21:59.839764+00:00",
+      "elapsedSeconds": 2.08,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/protocol-vectors.log"
+    },
+    {
+      "name": "release-tool-tests",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/release",
+        "-v"
+      ],
+      "startedAt": "2026-12-03T13:24:14.292517+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:24:23.419813+00:00",
+      "elapsedSeconds": 9.127,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/release-tool-tests.log"
+    },
+    {
+      "name": "security-tool-tests",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "test:security"
+      ],
+      "startedAt": "2026-12-03T13:24:23.466474+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:24:23.810221+00:00",
+      "elapsedSeconds": 0.343,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/security-tool-tests.log"
+    },
+    {
+      "name": "spec-consistency-final",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "35379d8ee2be8c8a3e1f8fb1ef7d9ee0500a341806082fe4273fc7d1e1698348",
+      "trackedChangedFiles": [
+        "AGENTS.md",
+        "BlobBus_TZ_FULL.md",
+        "MANIFEST.md",
+        "R1_STATUS.md",
+        "README.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/spec/build.py",
+        "--check"
+      ],
+      "startedAt": "2026-12-03T13:39:33.497800+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:39:33.675014+00:00",
+      "elapsedSeconds": 0.177,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "35379d8ee2be8c8a3e1f8fb1ef7d9ee0500a341806082fe4273fc7d1e1698348",
+      "log": "checks/spec-consistency-final.log"
+    },
+    {
+      "name": "spec-consistency",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/spec/build.py",
+        "--check"
+      ],
+      "startedAt": "2026-12-03T13:24:29.671310+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "FAIL",
+      "finishedAt": "2026-12-03T13:24:29.723780+00:00",
+      "elapsedSeconds": 0.052,
+      "exitCode": 1,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/spec-consistency.log",
+      "supersededBy": "spec-consistency-final"
+    },
+    {
+      "name": "typecheck",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "startedAt": "2026-12-03T13:19:40.095059+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:19:48.676666+00:00",
+      "elapsedSeconds": 8.581,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/typecheck.log"
+    },
+    {
+      "name": "unit",
+      "sourceCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "trackedChangedFiles": [
+        "AGENTS.md"
+      ],
+      "branch": "main",
+      "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+      "command": [
+        "pnpm",
+        "test:unit"
+      ],
+      "startedAt": "2026-12-03T13:20:06.838039+00:00",
+      "environment": {
+        "BB_TEST_PG_TRANSPORT": "tcp",
+        "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      },
+      "status": "PASS",
+      "finishedAt": "2026-12-03T13:21:14.763134+00:00",
+      "elapsedSeconds": 67.925,
+      "exitCode": 0,
+      "sourceCommitAfter": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+      "trackedDiffSha256After": "7009cc252ced1235f9899307aa0d8a4c74d3de278acc54ea61f32f34bedf3d75",
+      "log": "checks/unit.log"
+    }
+  ],
+  "suiteCounts": {
+    "unit": {
+      "nodeTests": 236,
+      "pythonTests": 32
+    },
+    "integration": {
+      "nodeTests": 56,
+      "pythonTests": 0
+    },
+    "cloud-rls": {
+      "nodeTests": 1,
+      "pythonTests": 0
+    },
+    "cloud-browser": {
+      "nodeTests": 1,
+      "pythonTests": 0
+    },
+    "policy-browser": {
+      "nodeTests": 1,
+      "pythonTests": 0
+    },
+    "inventory-tests": {
+      "nodeTests": 1,
+      "pythonTests": 0
+    },
+    "release-tool-tests": {
+      "nodeTests": 0,
+      "pythonTests": 10
+    },
+    "security-tool-tests": {
+      "nodeTests": 0,
+      "pythonTests": 3
+    }
+  },
+  "contractTests": 6,
+  "contractFuzzIterations": 256,
+  "frozenFilesVerified": 11,
+  "supplementaryPropertyCases": 128,
+  "supplementaryPropertySelectionsPerLayout": 4505,
+  "counterNote": "Repeated suites and vector subcases must not be added as unique tests. Integration uses controlled RPC with real isolated PostgreSQL.",
+  "notPerformed": [
+    "Live EL/CL M0/A2-A9 requalification on this runtime",
+    "Live A7 competing-branch driver implementation and execution",
+    "Normative G6 reference-host performance campaign",
+    "Full G7 simulation, local network comparison, testnet and independent replay",
+    "Current complete source+image security qualification",
+    "User deployment HTTPS/physical-client acceptance, full stand DR and credential rotation",
+    "External CI observation, clean stand release promotion and signed acceptance"
+  ],
+  "earlyAttempts": [
+    {
+      "log": "supporting-logs/research-paired-before.log",
+      "status": "EXPECTED_FAIL",
+      "reason": "False savings for an empty completed cohort reproduced before the fix."
+    },
+    {
+      "log": "supporting-logs/research-receipt-before.log",
+      "status": "EXPECTED_FAIL",
+      "reason": "Replay proof for a different result accepted before the fix."
+    },
+    {
+      "log": "supporting-logs/dashboard-cloud-browser.log",
+      "status": "FAIL_TEST_ASSERTION",
+      "reason": "New test initially required equal requestId across different HTTP requests; corrected to stable receipt plus distinct requestId."
+    },
+    {
+      "log": "supporting-logs/release-tests.log",
+      "status": "ENVIRONMENT_FAIL",
+      "reason": "Separate infra/m0 c-kzg dependency missing before frozen installation."
+    },
+    {
+      "log": "supporting-logs/release-tests-node22.log",
+      "status": "ENVIRONMENT_FAIL",
+      "reason": "Correct Node but separate infra/m0 dependencies still absent; subsequent complete-environment run passed."
+    },
+    {
+      "log": "supporting-logs/browser-install.log",
+      "status": "ENVIRONMENT_BLOCKED",
+      "reason": "Playwright CDN HTTP 403; official same-version Chrome for Testing fallback installed without disabling TLS."
+    },
+    {
+      "log": "checks/spec-consistency.log",
+      "status": "FAIL_DOCUMENT_REFERENCE",
+      "reason": "New stand guide repeated plain-table normative test definitions. Reference formatting and generated files were corrected; final check passed."
+    },
+    {
+      "log": "resource-preflight/research-full-preflight.json",
+      "status": "BLOCKED_RESOURCE",
+      "reason": "Estimated required free storage 10197229809664 bytes exceeds observed free 11891138560 bytes; full campaign not started."
+    }
+  ]
+}

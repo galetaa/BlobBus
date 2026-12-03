@@ -12,6 +12,7 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import pg from 'pg'
 import { migrateStore, verifyStore } from '@blobbus/db/migrations'
 import { JobDraftClient } from '@blobbus/sdk/job-drafts'
+import { ServiceTelemetry } from '@blobbus/observability/telemetry'
 import { dashboardServer } from '../dist/server.js'
 import { DashboardAuth } from '../dist/auth.js'
 import { OwnerUsers } from '../dist/users.js'
@@ -121,7 +122,16 @@ test('Workspace BFF with separate control/application databases checks current s
       'test_ws_member',
       'CLOUD_PROVISION_DATABASE_URL',
     )
+  const telemetry = new ServiceTelemetry('dashboard', { environment: 'ci' })
+  const metric = (name, labels = {}) => {
+    const line = telemetry.registry.render().split('\n').find((row) =>
+      row.startsWith('blobbus_' + name + '{') &&
+      Object.entries(labels).every(([key, value]) => row.includes(key + '="' + value + '"')),
+    )
+    return line ? Number(line.slice(line.lastIndexOf(' ') + 1)) : undefined
+  }
   async function withRuntimeOutage(exercise) {
+    const lastCommit = metric('cloud_last_successful_commit_timestamp_seconds', { pool_role: 'runtime' })
     await admin.query('ALTER ROLE test_ws_runtime NOLOGIN')
     try {
       await admin.query(
@@ -137,6 +147,8 @@ test('Workspace BFF with separate control/application databases checks current s
       assert.deepEqual(rows, [
         { revision: '4', display_name: 'С телефона', receipts: 0 },
       ])
+      assert.equal(metric('cloud_last_successful_commit_timestamp_seconds', { pool_role: 'runtime' }), lastCommit)
+      assert(metric('cloud_pool_acquire_failures_total', { pool_role: 'runtime' }) > 0)
     } finally {
       await admin.query('ALTER ROLE test_ws_runtime LOGIN')
     }
@@ -174,7 +186,13 @@ test('Workspace BFF with separate control/application databases checks current s
       metadata,
       cloud,
       members,
+      undefined,
+      undefined,
+      undefined,
+      telemetry,
     )
+  assert.equal(metric('cloud_last_successful_commit_timestamp_seconds', { pool_role: 'runtime' }), undefined)
+  assert.equal(metric('cloud_last_successful_commit_timestamp_seconds', { pool_role: 'provision' }), undefined)
   if (process.env.BB_TEST_CLOUD_BROWSER === '1') {
     await (
       await import('../dist/web.js')
@@ -214,6 +232,20 @@ test('Workspace BFF with separate control/application databases checks current s
   assert.equal((await a('GET', profile)).statusCode, 404)
   assert.equal((await a('POST', memberPath, body, key)).statusCode, 403)
   assert.equal((await owner('POST', memberPath, body, key)).statusCode, 404)
+  assert.equal(metric('cloud_provisioning_failures_total', { state: '4xx' }), 1)
+  const increment = telemetry.registry.increment
+  telemetry.registry.increment = function (name, ...args) {
+    if (name === 'cloud_provisioning_failures_total') throw new RangeError('METRIC_SERIES_BUDGET')
+    return increment.call(this, name, ...args)
+  }
+  try {
+    const failedProvision = await owner('POST', memberPath, body)
+    assert.equal(failedProvision.statusCode, 404)
+    assert.equal(failedProvision.json().error.code, 'WORKSPACE_NOT_FOUND')
+    assert(!failedProvision.body.includes('METRIC_SERIES_BUDGET'))
+  } finally {
+    telemetry.registry.increment = increment
+  }
   assert.equal(
     (
       await local.query(
@@ -344,6 +376,25 @@ test('Workspace BFF with separate control/application databases checks current s
   assert.equal((await b('GET', profile)).json().displayName, winner.displayName)
   const operation = await a('GET', 'cloud-operations/' + first.operationId)
   assert.equal(operation.json().revision, '2')
+  const writesBeforeHead = Object.fromEntries(['profile_write', 'views_write', 'notes_write'].map((operation) =>
+    [operation, metric('cloud_requests_total', { operation, state: '2xx' })],
+  ))
+  for (const [path, operation] of [
+    ['cloud-health', 'health'],
+    ['workspaces', 'workspaces'],
+    [profile, 'profile_read'],
+    ['workspaces/' + w + '/views', 'views_read'],
+    ['workspaces/' + w + '/notes', 'notes_read'],
+    ['cloud-operations/' + first.operationId, 'operation_read'],
+  ]) {
+    const before = metric('cloud_requests_total', { operation, state: '2xx' }) ?? 0
+    const head = await a('HEAD', path)
+    assert.equal(head.statusCode, 200)
+    assert.equal(head.body, '')
+    assert.equal(metric('cloud_requests_total', { operation, state: '2xx' }), before + 1)
+  }
+  for (const [operation, before] of Object.entries(writesBeforeHead))
+    assert.equal(metric('cloud_requests_total', { operation, state: '2xx' }), before)
   assert(!operation.body.includes(winner.displayName))
   const views = 'workspaces/' + w + '/views',
     notes = 'workspaces/' + w + '/notes'
@@ -623,4 +674,17 @@ test('Workspace BFF with separate control/application databases checks current s
     (await (await client('viewer.ws', viewerPass))('GET', profile)).statusCode,
     200,
   )
+  for (const pool_role of ['runtime', 'provision']) {
+    assert(metric('cloud_pool_acquire_duration_seconds_count', { pool_role }) > 0)
+    assert(metric('cloud_last_successful_commit_timestamp_seconds', { pool_role }) > 0)
+    assert.equal(metric('cloud_pool_waiting', { pool_role }), 0)
+  }
+  assert(metric('cloud_requests_total', { operation: 'profile_write', state: '2xx' }) > 0)
+  assert(metric('cloud_request_duration_seconds_count', { operation: 'profile_write' }) > 0)
+  assert(metric('cloud_errors_total', { operation: 'profile_write', state: '5xx' }) > 0)
+  assert(metric('cloud_conflicts_total', { operation: 'profile_write' }) > 0)
+  assert(metric('cloud_provisioning_failures_total', { state: '5xx' }) > 0)
+  const exposition = telemetry.registry.render()
+  for (const privateValue of [pass, viewerPass, w, viewer, observed, noteText, secret.toString('hex')])
+    assert(!exposition.includes(privateValue), 'Cloud metrics must not contain credentials, identities, or user content')
 })

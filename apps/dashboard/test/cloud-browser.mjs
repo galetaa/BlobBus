@@ -173,6 +173,66 @@ export async function editProfileInTwoSessions(
     await mobile.reload()
     assert.equal(await field(mobile).inputValue(), draft)
   }
+  await desktop.unroute(url)
+  // The BFF can commit successfully before a gateway replaces its response
+  // with JSON 5xx. Keep the same immutable command and resolve its receipt.
+  for (const status of [500, 502, 504]) {
+    const before = await (await desktop.request.get(url)).json()
+    const draft = 'Подтверждение после HTTP ' + status
+    const attempts = []
+    let committed
+    const gatewayFailure = async (route) => {
+      if (route.request().method() !== 'PATCH') return route.continue()
+      attempts.push({
+        key: route.request().headers()['idempotency-key'],
+        body: route.request().postDataJSON(),
+      })
+      if (attempts.length === 1) {
+        const accepted = await route.fetch()
+        assert.equal(accepted.status(), 200)
+        committed = await accepted.json()
+        return route.fulfill({
+          status,
+          json: { error: { code: 'SERVICE_UNAVAILABLE' } },
+        })
+      }
+      return route.continue()
+    }
+    await desktop.route(url, gatewayFailure)
+    await field(desktop).fill(draft)
+    const failed = onResponse(desktop, url, 'PATCH')
+    await desktop.getByRole('button', { name: 'Сохранить профиль' }).click()
+    assert.equal((await failed).status(), status)
+    const retry = desktop.getByRole('button', { name: 'Повторить сохранение' })
+    await retry.waitFor()
+    assert.equal(await field(desktop).isDisabled(), true)
+    assert.equal(await field(desktop).inputValue(), draft)
+    assert.equal(await desktop.getByText('Сохранена версия ' + committed.revision + '.', { exact: true }).count(), 0)
+    const stored = await (await desktop.request.get(url)).json()
+    assert.equal(stored.displayName, draft)
+    assert.equal(BigInt(stored.revision), BigInt(before.revision) + 1n)
+    const resolved = onResponse(desktop, url, 'PATCH')
+    await retry.click()
+    const response = await resolved
+    assert.equal(response.status(), 200)
+    const { requestId: firstRequestId, ...committedReceipt } = committed
+    const { requestId: replayRequestId, ...replayedReceipt } = await response.json()
+    assert.deepEqual(replayedReceipt, committedReceipt)
+    assert.notEqual(replayRequestId, firstRequestId)
+    await desktop.getByText('Сохранена версия ' + stored.revision + '.', { exact: true }).waitFor()
+    assert.equal(await field(desktop).isDisabled(), false)
+    assert.equal(attempts.length, 2)
+    assert.ok(attempts[0].key)
+    assert.deepEqual(attempts[1], attempts[0])
+    const after = await (await desktop.request.get(url)).json()
+    assert.equal(after.revision, stored.revision)
+    assert.equal(after.displayName, draft)
+    await desktop.waitForFunction(
+      (value) => globalThis.document.querySelector('input[maxlength="120"]')?.value === value,
+      draft,
+    )
+    await desktop.unroute(url, gatewayFailure)
+  }
   await desktop
     .getByRole('link', { name: 'Общие данные', exact: true })
     .click()

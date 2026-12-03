@@ -1,0 +1,11 @@
+{
+  "pptx": "/workspace/scratch/988189d51dc5/work/product-revision/coursework/defense/product-2026-12-02/BlobBus_Presentation.pptx",
+  "pdf": "/workspace/scratch/988189d51dc5/work/product-revision/coursework/defense/product-2026-12-02/BlobBus_Presentation.pdf",
+  "slides": 11,
+  "render": "/workspace/scratch/988189d51dc5/work/product-revision/coursework/defense/product-2026-12-02/build/final-render",
+  "pdfRender": "/workspace/scratch/988189d51dc5/work/product-revision/coursework/defense/product-2026-12-02/build/pdf-render",
+  "pptxRenderEngine": "Artifact Tool: reimport of exact finalized PPTX",
+  "pdfRenderEngine": "Bundled LibreOffice Impress export of exact finalized PPTX, Poppler 120 dpi",
+  "pptxSha256": "159808a127ca914275bc0e9c9a63648f27e1ef492a64d2544723fb0da763194d",
+  "pdfSha256": "c4432285b189f77d08affc137b1753ef922bdf492b3195617e9dd24058ffa19d"
+}

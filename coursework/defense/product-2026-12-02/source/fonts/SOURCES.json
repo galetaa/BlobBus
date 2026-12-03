@@ -1,0 +1,39 @@
+{
+  "sourceRepository": "https://github.com/JulietaUla/Montserrat",
+  "license": "OFL.txt",
+  "licenseSource": "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/OFL.txt",
+  "licenseSha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+  "acquired": "2026-12-02",
+  "fonts": [
+    {
+      "file": "Montserrat-Bold.ttf",
+      "source": "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Bold.ttf",
+      "sha256": "bc6e854971cea46b463be6f9eef4d9cd52f51cfc1fc0dd90c9d3e6483dc0ec61",
+      "bytes": 454864
+    },
+    {
+      "file": "Montserrat-ExtraBold.ttf",
+      "source": "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-ExtraBold.ttf",
+      "sha256": "d3ac6a843d3ba6d5cafd44cf39e437055c8aed7e261010f595f57d3c7b3e2c1b",
+      "bytes": 455468
+    },
+    {
+      "file": "Montserrat-Italic.ttf",
+      "source": "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Italic.ttf",
+      "sha256": "b8fa0ea7f433669d94d27e66ea81cc627deb71861ed9d20f53d7afa1f33ba86a",
+      "bytes": 449764
+    },
+    {
+      "file": "Montserrat-Light.ttf",
+      "source": "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Light.ttf",
+      "sha256": "853de0dd715d6681f7038cf6cd53c1695b614657cbc57c8f542fe08d5b84e006",
+      "bytes": 444356
+    },
+    {
+      "file": "Montserrat-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Regular.ttf",
+      "sha256": "3e8abe50c44c82e2242e97d1ec8c0d385c4890cdc50447bcdb8605c81a38cfb2",
+      "bytes": 445928
+    }
+  ]
+}

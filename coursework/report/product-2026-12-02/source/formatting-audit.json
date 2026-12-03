@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-02",
+  "status": "PASS",
+  "formatting_basis": "formatting-research.json",
+  "reference_template": "reference.docx",
+  "pages": 87,
+  "figures": 42,
+  "tables": 15,
+  "appendix_code_sections": 12,
+  "native_toc_entries": 54,
+  "native_equations": 2,
+  "native_variable_definitions": 10,
+  "checks": {
+    "all_figure_captions_6pt_before_12pt_after": true,
+    "figure_captions_centered_single_spaced": true,
+    "all_figures_referenced": true,
+    "all_tables_referenced": true,
+    "all_tables_whole_on_page": true,
+    "chapters_and_structural_elements_new_page": true,
+    "chapter_alignment_first_line_indent": true,
+    "genuine_fonts_in_pdf": true,
+    "body_within_requested_margins": true,
+    "continuous_footer_numbering_title_hidden": true,
+    "toc_pageref_stable": true,
+    "no_visible_U2014": true,
+    "source_image_hashes_preserved": true,
+    "code_excerpt_source_hashes_verified": true,
+    "all_87_pages_visually_reviewed": true,
+    "bibliography_checked_against_guap_example": true,
+    "figure29_reference_matches_image": true
+  },
+  "source_history": "Source provenance remains in JSON metadata and the repository; it is not printed as an appendix.",
+  "limits": [
+    "Personal cover fields remain blank because confirmed values were not supplied.",
+    "Rendering engines and font installations may change pagination when edited."
+  ],
+  "qa_records": [
+    "document_checks.json",
+    "page-review.json",
+    "qa/review-1-44.json",
+    "qa/review-45-87.json",
+    "toc_spacing_validation.json"
+  ],
+  "docx_sha256": "85984cdf6aa3c4d4f2da888ceb4360896e2b7241f448bd498a9745cf2acc5b0b",
+  "pdf_sha256": "c40bb1f2531fbd7d70d17837d0f38aecadf12e8042d518de7e7bf74a72923b84"
+}

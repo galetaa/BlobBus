@@ -1,0 +1,106 @@
+{
+  "schema": "blobbus.product.presentation.visual-review.v1",
+  "status": "PASS_VISUAL",
+  "pptxSha256": "159808a127ca914275bc0e9c9a63648f27e1ef492a64d2544723fb0da763194d",
+  "pdfSha256": "c4432285b189f77d08affc137b1753ef922bdf492b3195617e9dd24058ffa19d",
+  "sourceTemplateSha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+  "reviewer": "slides_product_revision",
+  "independentReviewer": "demo_product_script",
+  "slideCount": 11,
+  "totalPlannedDurationSeconds": 540,
+  "demoDurationSeconds": 140,
+  "finalPdfPagesReviewedIndividually": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "reviewedAtPixels": [
+    1601,
+    900
+  ],
+  "findings": [
+    {
+      "slides": [
+        1
+      ],
+      "result": "Original cover palette, frame, font, subtitle and artwork preserved. Three-line product title has clear space below."
+    },
+    {
+      "slides": [
+        2,
+        3
+      ],
+      "result": "Readable problem and event model; author, content, identity and order are explained without counters or development history."
+    },
+    {
+      "slides": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "result": "Native editable diagrams remain legible; attached arrows and orthogonal routes are intact. No overlaps or cut text."
+    },
+    {
+      "slides": [
+        8,
+        9
+      ],
+      "result": "Actual screenshot crops retain content and aspect. Demo steps remain readable. Two-line final heading on page 9 has clear space before body content."
+    },
+    {
+      "slides": [
+        10,
+        11
+      ],
+      "result": "Use cases and product value close the story, with no unsupported adoption or savings claims."
+    }
+  ],
+  "nativeNotes": "Full speech, timing, presenter cues and sources are present on all eleven slides.",
+  "technicalChecks": [
+    "11 slides and 11 PDF pages",
+    "948 spoken words and 540-second plan",
+    "Original 16:9 dimensions and embedded font files preserved",
+    "No U+2014 in visible text or audience speech",
+    "No main, patches, development history or device-configuration discussion in visible text or speech",
+    "Original UI asset bytes preserved; screenshots are not fabricated finality evidence",
+    "All native slide text retained in PDF"
+  ],
+  "powerPointApplicationTested": false,
+  "liveDemoRehearsalCompleted": false,
+  "openVisualDefects": [],
+  "independentFinalPdfReview": {
+    "status": "PASS_VISUAL",
+    "pagesReviewedIndividually": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sha256Verified": true,
+    "findings": [
+      "All eleven final PDF pages inspected individually.",
+      "Montserrat and ExtraBold remain readable; Cyrillic is correct.",
+      "No clipped or overlapping content, missing elements or page-number defects.",
+      "The two-line heading on slide 9 has sufficient clearance.",
+      "Long headings on slides 3 and 6 fit.",
+      "Content and honest demonstration transition match the speech; no unsupported promises were introduced."
+    ]
+  },
+  "frozen": true
+}

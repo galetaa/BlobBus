@@ -60,6 +60,13 @@ def contrast(variant, baseline):
         variant[g]["finalizedEventIdsSha256"] == baseline[g]["finalizedEventIdsSha256"]
         for g in ("warmup", "steady")
     )
+    # Equal empty hashes can also describe two failed delivery runs that only
+    # paid for reverted attempts. Keep their absolute costs/coverage visible,
+    # but do not turn the lower failed-attempt spend into economic savings.
+    nonempty = all(
+        p["warmup"]["uniqueFinalized"] + p["steady"]["uniqueFinalized"] > 0
+        for p in (variant, baseline)
+    )
     settled = all(p["financialStatus"] == "SETTLED" for p in (variant, baseline))
     miss_delta = difference(
         ratio(left["misses"], left["due"]), ratio(right["misses"], right["due"])
@@ -72,13 +79,14 @@ def contrast(variant, baseline):
         "identicalFinalizedIds": same_completed,
         "settled": settled,
         "comparableSlo": same_completed
+        and nonempty
         and miss_delta is not None
         and miss_delta <= 0
         and p95_delta is not None
         and p95_delta <= 0,
         "savingFraction": (
             exact(ratio(-cost_delta, int(baseline["finalizedWei"])))
-            if same_completed and settled
+            if same_completed and nonempty and settled
             else None
         ),
     }, {
@@ -89,7 +97,7 @@ def contrast(variant, baseline):
         "steadyMissFraction": miss_delta,
         "steadyConditionalP95Ms": p95_delta,
         "wholeRunFinalCostWeiAtEqualCoverage": (
-            cost_delta if same_completed and settled else None
+            cost_delta if same_completed and nonempty and settled else None
         ),
     }
 

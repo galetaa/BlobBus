@@ -148,7 +148,9 @@ export function PolicyEditor({
     [status, setStatus] = useState(''),
     [server, setServer] = useState<View>(),
     [latestActive, setLatestActive] = useState<number>(),
-    [saved, setSaved] = useState<Command | null>(null)
+    [saved, setSaved] = useState<Command | null>(null),
+    [storageReady, setStorageReady] = useState(false),
+    [storageIssue, setStorageIssue] = useState<{ message: string; raw?: string } | null>(null)
   const key = ['bb-policy-command', s.userId, s.authRevision, view.appId].join(
     '/',
   )
@@ -170,18 +172,46 @@ export function PolicyEditor({
     else sessionStorage.removeItem(key)
     setSaved(v)
   }
+  function readCommand() {
+    if (running.current) return
+    setStorageReady(false)
+    try {
+      const raw = sessionStorage.getItem(key)
+      let parsed: Command | null = null
+      if (raw !== null) {
+        try { parsed = savedCommand.parse(JSON.parse(raw)) }
+        catch {
+          setStorageIssue({
+            message: 'Сохранённая команда политики повреждена или имеет несовместимый формат. Исход прежней операции пока не установлен.',
+            raw,
+          })
+          return
+        }
+      }
+      setSaved(parsed)
+      setStorageIssue(null)
+      setStorageReady(true)
+      if (parsed?.operationId) void send(parsed)
+    } catch {
+      setStorageIssue({ message: 'Нет доступа к сохранённой команде политики в браузере. Разрешите доступ к хранилищу и повторите чтение.' })
+    }
+  }
+  function resetCommand() {
+    if (running.current || storageIssue?.raw === undefined || !window.confirm(
+      'Вы сверили историю версий и исход прежней операции? Удалится только повреждённая запись в этом браузере. Серверная операция не отменяется. Если её исход ещё неизвестен, нажмите «Отмена». Сбросить локальную запись?',
+    )) return
+    try {
+      // A newer command must survive an older reset confirmation.
+      if (sessionStorage.getItem(key) === storageIssue.raw) sessionStorage.removeItem(key)
+      readCommand()
+    } catch {
+      setStorageReady(false)
+      setStorageIssue({ ...storageIssue, message: 'Браузер не разрешил удалить повреждённую запись. Новые команды заблокированы; разрешите доступ к хранилищу и повторите чтение.' })
+    }
+  }
   useEffect(() => {
     mounted.current = true
-    const raw = sessionStorage.getItem(key)
-    if (raw) {
-      try {
-        const parsed = savedCommand.parse(JSON.parse(raw))
-        setSaved(parsed)
-        if (parsed.operationId) void send(parsed)
-      } catch {
-        sessionStorage.removeItem(key)
-      }
-    }
+    readCommand()
     return () => {
       mounted.current = false
     }
@@ -304,6 +334,7 @@ export function PolicyEditor({
     }
   }
   function start(action: PolicyAction) {
+    if (!storageReady || storageIssue || saved || running.current) return
     try {
       const changes = draft ? editValues() : {}
       if (action === 'validate' && Object.keys(changes).length)
@@ -340,7 +371,7 @@ export function PolicyEditor({
       )
     }
   }
-  const disabled = busy || saved !== null
+  const disabled = busy || !storageReady || storageIssue !== null || saved !== null
   return (
     <section className="panel form">
       <h2>{draft ? 'Редактирование черновика' : 'Управление версией'}</h2>
@@ -487,6 +518,16 @@ export function PolicyEditor({
       )}
       {status && <p role="status">{status}</p>}
       <ErrorBox message={error} />
+      {storageIssue && (
+        <section className="network-notice" aria-label="Восстановление команды политики">
+          <p role="alert">{storageIssue.message}</p>
+          <p>Сначала сверьте историю версий и состояние прежней операции. Сброс удаляет только повреждённую запись в этом браузере и не изменяет серверную операцию.</p>
+          <button type="button" disabled={busy} onClick={readCommand}>Повторить чтение команды</button>
+          {storageIssue.raw !== undefined && (
+            <button type="button" disabled={busy} onClick={resetCommand}>Сбросить повреждённую запись</button>
+          )}
+        </section>
+      )}
       {server && (
         <div>
           <p>
@@ -530,7 +571,7 @@ export function PolicyEditor({
           <button onClick={() => { if (confirmPendingChanges()) refresh() }}>Перечитать версию</button>
         </div>
       )}
-      {saved && !busy && (
+      {saved && !busy && storageReady && !storageIssue && (
         <button onClick={() => void send(saved)}>
           {saved.operationId
             ? 'Проверить результат'

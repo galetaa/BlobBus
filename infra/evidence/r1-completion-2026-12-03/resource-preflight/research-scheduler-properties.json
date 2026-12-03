@@ -1,0 +1,24 @@
+{
+  "requirement": "REQ-SCH-004",
+  "test": "T-SCH-003",
+  "seed": "bb-r1-research-20261203",
+  "start": 0,
+  "requested": 128,
+  "completed": 128,
+  "selectionsPerLayout": 4505,
+  "offeredPerProducer": 512,
+  "timing": {
+    "durationSeconds": null,
+    "startedAt": "2026-12-03T12:56:38.710Z",
+    "finishedAt": "2026-12-03T12:56:38.812Z",
+    "elapsedMs": 101.565897,
+    "cpuMicros": {
+      "user": 160627,
+      "system": 7051
+    }
+  },
+  "traceSha256": "0799b1cd363f3ecc8fc65fb8865f323445d05003f56e2039c6341e1210a20120",
+  "node": "v22.21.1",
+  "commit": "ce36480c02c782b7158d0616b31c9a5eaa003796",
+  "trackedChanges": true
+}

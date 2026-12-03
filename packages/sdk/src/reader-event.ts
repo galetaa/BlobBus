@@ -555,6 +555,25 @@ export class ReaderEventClient {
       value.metadata.chainId !== String(this.manifest.domain.chainId)
     )
       throw new ReaderEventFailure(503, 'READER_DOMAIN_MISMATCH')
+    const m = value.metadata
+    const fields = {
+      appId: bytes32(m.appId),
+      producer: address(m.producer),
+      producerEpoch: BigInt(m.producerEpoch),
+      streamId: bytes32(m.streamId),
+      previousEventId: bytes32(m.previousEventId),
+      sequence: BigInt(m.sequence),
+      schemaId: bytes32(m.schemaId),
+      eventType: m.eventType,
+      createdAtMs: BigInt(m.createdAtMs),
+      serviceClass: m.serviceClass,
+      payloadHash: bytes32(value.payloadHash),
+    }
+    if (
+      hashEvent(this.manifest.domain, fields) !== eventId ||
+      deriveLaneId(this.manifest.domain, fields) !== value.laneId
+    )
+      throw new ReaderEventFailure(503, 'READER_EVENT_MISMATCH')
     return value
   }
 }

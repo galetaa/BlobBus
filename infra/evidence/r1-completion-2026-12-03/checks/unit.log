@@ -1,0 +1,1852 @@
+(node:793) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> blobbus@ test:unit /workspace/scratch/988189d51dc5/work/BlobBus
+> pnpm -r --if-present run test:unit && pnpm test:benchmark:analysis
+
+(node:805) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: 16 of 17 workspace projects
+packages/protocol test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/protocol test:unit: (node:817) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/protocol test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/protocol test:unit: > @blobbus/protocol@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/protocol
+packages/protocol test:unit: > tsc -b tsconfig.json tsconfig.node.json
+packages/protocol test:unit: (node:841) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/protocol test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/protocol test:unit: TAP version 13
+packages/protocol test:unit: # (node:847) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/protocol test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/protocol test:unit: # (node:847) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/protocol test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/protocol test:unit: # Subtest: publisher recovery and viem agree on BB-1 signatures and EOA addresses
+packages/protocol test:unit: ok 1 - publisher recovery and viem agree on BB-1 signatures and EOA addresses
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 851.80942
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # (node:848) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/protocol test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/protocol test:unit: # Subtest: T-API-005 preserves full integer widths in decimal JSON
+packages/protocol test:unit: ok 2 - T-API-005 preserves full integer widths in decimal JSON
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 1.606213
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: IDs use exact typed bytes
+packages/protocol test:unit: ok 3 - IDs use exact typed bytes
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 3.608392
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # (node:849) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/protocol test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/protocol test:unit: # Subtest: Appendix C EIP-712 digests, lane and producer recovery
+packages/protocol test:unit: ok 4 - Appendix C EIP-712 digests, lane and producer recovery
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 42.353891
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: Appendix C exact record, ABI bytes and 31-byte frame
+packages/protocol test:unit: ok 5 - Appendix C exact record, ABI bytes and 31-byte frame
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 4.914224
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: ABI structural failures reject the entire batch; bounded semantic errors survive decode
+packages/protocol test:unit: ok 6 - ABI structural failures reject the entire batch; bounded semantic errors survive decode
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 3.446739
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: Physical byte cap is independent of record count and payload size
+packages/protocol test:unit: ok 7 - Physical byte cap is independent of record count and payload size
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 9.276799
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: BB-1 outbound bytes require a verified record in the same context
+packages/protocol test:unit: ok 8 - BB-1 outbound bytes require a verified record in the same context
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 21.078547
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: # Subtest: Decoder bounds the array and each dynamic offset/length at every high-byte position
+packages/protocol test:unit: ok 9 - Decoder bounds the array and each dynamic offset/length at every high-byte position
+packages/protocol test:unit:   ---
+packages/protocol test:unit:   duration_ms: 2.108118
+packages/protocol test:unit:   type: 'test'
+packages/protocol test:unit:   ...
+packages/protocol test:unit: 1..9
+packages/protocol test:unit: # tests 9
+packages/protocol test:unit: # suites 0
+packages/protocol test:unit: # pass 9
+packages/protocol test:unit: # fail 0
+packages/protocol test:unit: # cancelled 0
+packages/protocol test:unit: # skipped 0
+packages/protocol test:unit: # todo 0
+packages/protocol test:unit: # duration_ms 1162.667654
+packages/protocol test:unit: Done
+packages/config test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/scheduler test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/config test:unit: (node:870) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/config test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/scheduler test:unit: (node:872) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/scheduler test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/config test:unit: > @blobbus/config@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/config
+packages/config test:unit: > tsc -b
+packages/scheduler test:unit: > @blobbus/scheduler@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/scheduler
+packages/scheduler test:unit: > tsc -b
+packages/config test:unit: (node:919) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/config test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/scheduler test:unit: (node:925) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/scheduler test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/scheduler test:unit: TAP version 13
+packages/config test:unit: TAP version 13
+packages/config test:unit: # (node:933) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/config test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/scheduler test:unit: # (node:931) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/scheduler test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/config test:unit: # Subtest: The server accepts one BB credential encoding and existing client files retain the same 32-byte verifier
+packages/config test:unit: ok 1 - The server accepts one BB credential encoding and existing client files retain the same 32-byte verifier
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 3.480419
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # (node:935) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/config test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/config test:unit: # Subtest: Tailscale addresses are bounded to 100.64.0.0/10
+packages/config test:unit: ok 2 - Tailscale addresses are bounded to 100.64.0.0/10
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 2.88115
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Direct Tailscale HTTP needs an explicit matching origin and a private bind
+packages/config test:unit: ok 3 - Direct Tailscale HTTP needs an explicit matching origin and a private bind
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 0.530908
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Existing loopback HTTP and HTTPS behavior is preserved
+packages/config test:unit: ok 4 - Existing loopback HTTP and HTTPS behavior is preserved
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 0.340792
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/scheduler test:unit: # Subtest: five complete bins and three different canonical heads gate the rational forecast
+packages/scheduler test:unit: ok 1 - five complete bins and three different canonical heads gate the rational forecast
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 2.837353
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: deadline and operational gates dominate savings; budgets and canonical freshness preclude hopeful sends
+packages/scheduler test:unit: ok 2 - deadline and operational gates dominate savings; budgets and canonical freshness preclude hopeful sends
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.395314
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: five percent equality, horizon ties and large wei are compared exactly
+packages/scheduler test:unit: ok 3 - five percent equality, horizon ties and large wei are compared exactly
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.324498
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # (node:932) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/scheduler test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/scheduler test:unit: # Subtest: eligible prefix inherits urgent deadline and releases its ordinary successor back to FIFO
+packages/scheduler test:unit: ok 4 - eligible prefix inherits urgent deadline and releases its ordinary successor back to FIFO
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 1.897402
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: a blocked large head leaves remaining capacity for another lane; never bypass it
+packages/scheduler test:unit: ok 5 - a blocked large head leaves remaining capacity for another lane; never bypass it
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.554182
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: reject broken successor, duplicate head lane and malformed codec size
+packages/scheduler test:unit: ok 6 - reject broken successor, duplicate head lane and malformed codec size
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.584138
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # (node:934) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/scheduler test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/scheduler test:unit: # Subtest: bounded lane disclosure preserves producer service and credit conservation under 48 stream splits
+packages/scheduler test:unit: ok 7 - bounded lane disclosure preserves producer service and credit conservation under 48 stream splits
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 85.435265
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: discovery rejects duplicate lanes, a foreign producer and a noncontiguous successor
+packages/scheduler test:unit: ok 8 - discovery rejects duplicate lanes, a foreign producer and a noncontiguous successor
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.779441
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: an unfinished producer page cannot create a local DRR round and EDF still progresses
+packages/scheduler test:unit: ok 9 - an unfinished producer page cannot create a local DRR round and EDF still progresses
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.27914
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # (node:941) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/scheduler test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/scheduler test:unit: # Subtest: normal reserve is in marginal whole records and urgent service earns and debits no DRR credit
+packages/scheduler test:unit: ok 10 - normal reserve is in marginal whole records and urgent service earns and debits no DRR credit
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 5.668948
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: eight bounded progress ticks accumulate credit and a ninth serves a max record once
+packages/scheduler test:unit: ok 11 - eight bounded progress ticks accumulate credit and a ninth serves a max record once
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 0.772581
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: # Subtest: one and one hundred streams get the same byte share at equal producer weight
+packages/scheduler test:unit: ok 12 - one and one hundred streams get the same byte share at equal producer weight
+packages/scheduler test:unit:   ---
+packages/scheduler test:unit:   duration_ms: 179.157632
+packages/scheduler test:unit:   type: 'test'
+packages/scheduler test:unit:   ...
+packages/scheduler test:unit: 1..12
+packages/scheduler test:unit: # tests 12
+packages/scheduler test:unit: # suites 0
+packages/scheduler test:unit: # pass 12
+packages/scheduler test:unit: # fail 0
+packages/scheduler test:unit: # cancelled 0
+packages/scheduler test:unit: # skipped 0
+packages/scheduler test:unit: # todo 0
+packages/scheduler test:unit: # duration_ms 491.678114
+packages/scheduler test:unit: Done
+packages/config test:unit: # (node:948) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/config test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/config test:unit: # Subtest: Approved application vector round trips through wire verification and ABI
+packages/config test:unit: ok 5 - Approved application vector round trips through wire verification and ABI
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 14.918367
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Changed schema bytes / supplied pin / duplicate grants or event types reject at startup
+packages/config test:unit: ok 6 - Changed schema bytes / supplied pin / duplicate grants or event types reject at startup
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 23.972571
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Authentic invalid payload remains evidence, unauthorized class or epoch does not
+packages/config test:unit: ok 7 - Authentic invalid payload remains evidence, unauthorized class or epoch does not
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 32.49054
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: All four demo schemas validate exact payloads, uint64 boundaries and eventType/schema binding
+packages/config test:unit: ok 8 - All four demo schemas validate exact payloads, uint64 boundaries and eventType/schema binding
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 50.85192
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Strict JSON rejects escaped duplicate keys, comments, overflows, BOM, excessive depth and bad UTF-8
+packages/config test:unit: ok 9 - Strict JSON rejects escaped duplicate keys, comments, overflows, BOM, excessive depth and bad UTF-8
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 1.097008
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: a pinned octet-array schema validates exact raw bytes, including zeros, and enforces byte bounds
+packages/config test:unit: ok 10 - a pinned octet-array schema validates exact raw bytes, including zeros, and enforces byte bounds
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 19.806611
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: batched verification binds each digest, signature and policy result to the original position
+packages/config test:unit: ok 11 - batched verification binds each digest, signature and policy result to the original position
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 295.28249
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: verification snapshots mutable inputs and drains earlier shards when a later record is invalid
+packages/config test:unit: ok 12 - verification snapshots mutable inputs and drains earlier shards when a later record is invalid
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 273.414452
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: threadless verification and pool shutdown preserve bounded verification
+packages/config test:unit: ok 13 - threadless verification and pool shutdown preserve bounded verification
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 207.729544
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # (node:968) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/config test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/config test:unit: # Subtest: Decode split UTF-8 and CRLF while preserving complete ordered hints
+packages/config test:unit: ok 14 - Decode split UTF-8 and CRLF while preserving complete ordered hints
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 18.965528
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: # Subtest: Reject private fields, mismatched references, unknown kinds and incomplete or oversized frames
+packages/config test:unit: ok 15 - Reject private fields, mismatched references, unknown kinds and incomplete or oversized frames
+packages/config test:unit:   ---
+packages/config test:unit:   duration_ms: 7.400269
+packages/config test:unit:   type: 'test'
+packages/config test:unit:   ...
+packages/config test:unit: 1..15
+packages/config test:unit: # tests 15
+packages/config test:unit: # suites 0
+packages/config test:unit: # pass 15
+packages/config test:unit: # fail 0
+packages/config test:unit: # cancelled 0
+packages/config test:unit: # skipped 0
+packages/config test:unit: # todo 0
+packages/config test:unit: # duration_ms 1445.630344
+packages/config test:unit: Done
+packages/chain test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/chain test:unit: (node:995) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/chain test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/chain test:unit: > @blobbus/chain@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/chain
+packages/chain test:unit: > tsc -b
+packages/chain test:unit: (node:1019) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/chain test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/chain test:unit: TAP version 13
+packages/chain test:unit: # (node:1025) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/chain test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/chain test:unit: # Subtest: One verified batch binds both Registry calls, KZG material, typed tx hash and recovered payer
+packages/chain test:unit: ok 1 - One verified batch binds both Registry calls, KZG material, typed tx hash and recovered payer
+packages/chain test:unit:   ---
+packages/chain test:unit:   duration_ms: 2340.084071
+packages/chain test:unit:   type: 'test'
+packages/chain test:unit:   ...
+packages/chain test:unit: # Subtest: Integer estimates compare the identical plan, ties use calldata and both caps constrain upper costs
+packages/chain test:unit: ok 2 - Integer estimates compare the identical plan, ties use calldata and both caps constrain upper costs
+packages/chain test:unit:   ---
+packages/chain test:unit:   duration_ms: 0.600883
+packages/chain test:unit:   type: 'test'
+packages/chain test:unit:   ...
+packages/chain test:unit: # Subtest: Quote freshness checks canonical hash even at the same height
+packages/chain test:unit: ok 3 - Quote freshness checks canonical hash even at the same height
+packages/chain test:unit:   ---
+packages/chain test:unit:   duration_ms: 0.29308
+packages/chain test:unit:   type: 'test'
+packages/chain test:unit:   ...
+packages/chain test:unit: 1..3
+packages/chain test:unit: # tests 3
+packages/chain test:unit: # suites 0
+packages/chain test:unit: # pass 3
+packages/chain test:unit: # fail 0
+packages/chain test:unit: # cancelled 0
+packages/chain test:unit: # skipped 0
+packages/chain test:unit: # todo 0
+packages/chain test:unit: # duration_ms 2741.138721
+packages/chain test:unit: Done
+apps/benchmark-runner test:unit$ pnpm run build && node --test test/*.test.mjs && python3 -m unittest discover -s test -p '*_test.py'
+packages/observability test:unit$ pnpm build && node --test test/*.test.mjs
+packages/observability test:unit: (node:1035) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/observability test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1033) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/observability test:unit: > @blobbus/observability@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/observability
+packages/observability test:unit: > tsc -b
+apps/benchmark-runner test:unit: > @blobbus/benchmark-runner@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/benchmark-runner
+apps/benchmark-runner test:unit: > tsc -b
+packages/observability test:unit: (node:1082) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/observability test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/observability test:unit: TAP version 13
+apps/benchmark-runner test:unit: (node:1088) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: TAP version 13
+packages/observability test:unit: # (node:1094) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/observability test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # (node:1106) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/observability test:unit: # Subtest: Prometheus histograms are cumulative and database snapshots do not double count
+packages/observability test:unit: ok 1 - Prometheus histograms are cumulative and database snapshots do not double count
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 2.517714
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: closed metric labels and actual output series budget reject high cardinality
+packages/observability test:unit: ok 2 - closed metric labels and actual output series budget reject high cardinality
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 0.733653
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: cloud and draft metrics have a bounded vocabulary and never accept resource or user labels
+packages/observability test:unit: ok 3 - cloud and draft metrics have a bounded vocabulary and never accept resource or user labels
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 2.467628
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: alerts need observed new heads, preserve critical facts through failed probes, and link real runbooks
+packages/observability test:unit: ok 4 - alerts need observed new heads, preserve critical facts through failed probes, and link real runbooks
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 8.824801
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: structured logs keep bounded correlation fields and remove secrets, bodies, URLs and exceptions
+packages/observability test:unit: ok 5 - structured logs keep bounded correlation fields and remove secrets, bodies, URLs and exceptions
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 5.356138
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: metrics endpoint is absent without a token and rejects cookie, query and wrong-token access
+packages/observability test:unit: ok 6 - metrics endpoint is absent without a token and rejects cookie, query and wrong-token access
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 121.595148
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: parallel scrapes share one collection and a failed database probe returns 503
+packages/observability test:unit: ok 7 - parallel scrapes share one collection and a failed database probe returns 503
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 29.990564
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: RPC observer preserves responses and errors, observes fee age, and issues no added calls
+packages/observability test:unit: ok 8 - RPC observer preserves responses and errors, observes fee age, and issues no added calls
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 1.847096
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: unusable fee-history responses cannot clear the stale-quote alert
+packages/observability test:unit: ok 9 - unusable fee-history responses cannot clear the stale-quote alert
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 2.953228
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: metrics credentials require a private owner file and refuse symlinks
+packages/observability test:unit: ok 10 - metrics credentials require a private owner file and refuse symlinks
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 13.399444
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: partial recovery cannot satisfy full RPO; failed and older verifications cannot refresh the cutoff
+packages/observability test:unit: ok 11 - partial recovery cannot satisfy full RPO; failed and older verifications cannot refresh the cutoff
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 4.962186
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # (node:1095) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/observability test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/observability test:unit: # Subtest: real concurrent HTTP requests retain W3C parent/child spans and redact credential/payload fields
+packages/observability test:unit: ok 12 - real concurrent HTTP requests retain W3C parent/child spans and redact credential/payload fields
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 174.891671
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: failed and disabled spans preserve the original exception and never retry or log its contents
+packages/observability test:unit: ok 13 - failed and disabled spans preserve the original exception and never retry or log its contents
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 1.539984
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: # Subtest: a failed synchronous log sink cannot alter completed work or replace its original exception
+packages/observability test:unit: ok 14 - a failed synchronous log sink cannot alter completed work or replace its original exception
+packages/observability test:unit:   ---
+packages/observability test:unit:   duration_ms: 0.663447
+packages/observability test:unit:   type: 'test'
+packages/observability test:unit:   ...
+packages/observability test:unit: 1..14
+packages/observability test:unit: # tests 14
+packages/observability test:unit: # suites 0
+packages/observability test:unit: # pass 14
+packages/observability test:unit: # fail 0
+packages/observability test:unit: # cancelled 0
+packages/observability test:unit: # skipped 0
+packages/observability test:unit: # todo 0
+packages/observability test:unit: # duration_ms 456.927423
+packages/observability test:unit: Done
+apps/benchmark-runner test:unit: # Subtest: every paid canonical attempt is charged exactly once, including rejected content, full/partial duplicates, checkpoints and reverts
+apps/benchmark-runner test:unit: ok 1 - every paid canonical attempt is charged exactly once, including rejected content, full/partial duplicates, checkpoints and reverts
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1.768207
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: unknown and orphaned hashes remain unresolved until their family settles; provisional charged separately
+apps/benchmark-runner test:unit: ok 2 - unknown and orphaned hashes remain unresolved until their family settles; provisional charged separately
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 5.048876
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: payload denominators use the unique verified payload bytes including zero-sized records
+apps/benchmark-runner test:unit: ok 3 - payload denominators use the unique verified payload bytes including zero-sized records
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.335244
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: private paid duplicate fixture reproduces the saved accounting and unique payload denominator
+apps/benchmark-runner test:unit: ok 4 - private paid duplicate fixture reproduces the saved accounting and unique payload denominator
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 666.332809
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1107) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: FIFO baselines respect durable admission order, prefix, timeout and ABI framing
+apps/benchmark-runner test:unit: ok 5 - FIFO baselines respect durable admission order, prefix, timeout and ABI framing
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 5.455137
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: B3 packs ready whole lane prefixes oldest first and skips a whole prefix that exceeds remaining space
+apps/benchmark-runner test:unit: ok 6 - B3 packs ready whole lane prefixes oldest first and skips a whole prefix that exceeds remaining space
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.800092
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: current-price baseline shares feasible integer-wei accounting and forced transports cannot borrow another path
+apps/benchmark-runner test:unit: ok 7 - current-price baseline shares feasible integer-wei accounting and forced transports cannot borrow another path
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.632821
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: B5 and B7 share exact EDF/DRR service; fair and predictor state stay tentative when a quote cannot publish
+apps/benchmark-runner test:unit: ok 8 - B5 and B7 share exact EDF/DRR service; fair and predictor state stay tentative when a quote cannot publish
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 38.652359
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: B6 ranks bounded whole lane prefixes and updates weights only on subsequent observed rounds
+apps/benchmark-runner test:unit: ok 9 - B6 ranks bounded whole lane prefixes and updates weights only on subsequent observed rounds
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2.065104
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: eight selectors replay the signed manifest against the exact common ABI
+apps/benchmark-runner test:unit: ok 10 - eight selectors replay the signed manifest against the exact common ABI
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 456.595759
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment
+apps/benchmark-runner test:unit: ok 11 - receipt calibration reconstructs exact Registry calldata and tracks held-out gas error by deployment
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 659.901295
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits
+apps/benchmark-runner test:unit: ok 12 - the count trigger makes all registered BAM fill thresholds equivalent under BB-1 record limits
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.443156
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: 400-head FIFO and score stress preserves all contenders, global uniqueness and bounds beyond the weighted discovery window
+apps/benchmark-runner test:unit: ok 13 - 400-head FIFO and score stress preserves all contenders, global uniqueness and bounds beyond the weighted discovery window
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 19.892721
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: frozen W4-20-100 signed workload exercises all eight presets with its actual119 admitted lane heads
+apps/benchmark-runner test:unit: ok 14 - frozen W4-20-100 signed workload exercises all eight presets with its actual119 admitted lane heads
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 15859.762147
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Frozen W4 signed warmup: 2319 offered, 2319 admitted, 119 lane heads; eight selectors exercised. This is a regression, not a full2520s campaign.
+apps/benchmark-runner test:unit: # (node:1108) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: paired generation preserves arrival, producer, class and length schedules when byte content changes
+apps/benchmark-runner test:unit: ok 15 - paired generation preserves arrival, producer, class and length schedules when byte content changes
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 625.008871
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: frozen W3 burst increases arrivals during its ten seconds; W5 classes and maximum payloads follow their own streams
+apps/benchmark-runner test:unit: ok 16 - frozen W3 burst increases arrivals during its ten seconds; W5 classes and maximum payloads follow their own streams
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 16.359131
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: file verification rejects a missing footer, changed fee-independent input, oversized line and appended row
+apps/benchmark-runner test:unit: ok 17 - file verification rejects a missing footer, changed fee-independent input, oversized line and appended row
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 3800.547438
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1114) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: reviewed run writes the exact forecast cohort and enforces the selected budget at replay
+apps/benchmark-runner test:unit: ok 18 - reviewed run writes the exact forecast cohort and enforces the selected budget at replay
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 29079.46834
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: unfunded and gas-capped branches carry reasons and cannot authorize a reviewed run
+apps/benchmark-runner test:unit: ok 19 - unfunded and gas-capped branches carry reasons and cannot authorize a reviewed run
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2891.150263
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: budget syntax and option grammar reject ambiguous or excessive values
+apps/benchmark-runner test:unit: ok 20 - budget syntax and option grammar reject ambiguous or excessive values
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 35.98774
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1120) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: nonce release follows mined inclusion and money follows finality
+apps/benchmark-runner test:unit: ok 21 - nonce release follows mined inclusion and money follows finality
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 31.10932
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: signed run reproduces all bytes, preserves unresolved costs and detects journal tampering
+apps/benchmark-runner test:unit: ok 22 - signed run reproduces all bytes, preserves unresolved costs and detects journal tampering
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 5859.755881
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: online decisions have the same prefix after changing future offers and fees
+apps/benchmark-runner test:unit: ok 23 - online decisions have the same prefix after changing future offers and fees
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 259.425266
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: the training grid executes each allowed setting on the paired input and exactly reproduces defaults
+apps/benchmark-runner test:unit: ok 24 - the training grid executes each allowed setting on the paired input and exactly reproduces defaults
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 10216.483995
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1123) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: held-out executes distinct selected settings, retains default aliases and replays portable pinned selection
+apps/benchmark-runner test:unit: ok 25 - held-out executes distinct selected settings, retains default aliases and replays portable pinned selection
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 11203.470311
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: selection rejects held-out leakage, wrong context, non-grid settings and missing pins
+apps/benchmark-runner test:unit: ok 26 - selection rejects held-out leakage, wrong context, non-grid settings and missing pins
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 3082.911165
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1134) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: actual stop command retains the generated prefix, reconciles prepared work and is repeatable
+apps/benchmark-runner test:unit: ok 27 - actual stop command retains the generated prefix, reconciles prepared work and is repeatable
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 9622.558443
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: stop before admission preserves the full review and a reproducible empty prefix
+apps/benchmark-runner test:unit: ok 28 - stop before admission preserves the full review and a reproducible empty prefix
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 3728.031605
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: stop during drain retains all generated rows and unresolved fee reservations through horizon
+apps/benchmark-runner test:unit: ok 29 - stop during drain retains all generated rows and unresolved fee reservations through horizon
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 3139.508144
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: hard worker loss retains its last snapshot and is distinguishable from a successful stop
+apps/benchmark-runner test:unit: ok 30 - hard worker loss retains its last snapshot and is distinguishable from a successful stop
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 989.522841
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1140) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: Weighted Jain counts eligible unserved producers, has no value without service, and preserves exact rational shares
+apps/benchmark-runner test:unit: ok 31 - Weighted Jain counts eligible unserved producers, has no value without service, and preserves exact rational shares
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1.88379
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1180) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: W7 failure observations respect half-open intervals and one-shot reorgs
+apps/benchmark-runner test:unit: ok 32 - W7 failure observations respect half-open intervals and one-shot reorgs
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 25.238063
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: future outage substitutions cannot change earlier observations; overlapping intervals remain active
+apps/benchmark-runner test:unit: ok 33 - future outage substitutions cannot change earlier observations; overlapping intervals remain active
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 0.475955
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: W6 delivers the withheld bytes after a descendant and creates an independently authorized conflict at the same position
+apps/benchmark-runner test:unit: ok 34 - W6 delivers the withheld bytes after a descendant and creates an independently authorized conflict at the same position
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1906.033788
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: W8 preloads exactly 5000 scores per producer and enforces bounds without counting admission
+apps/benchmark-runner test:unit: ok 35 - W8 preloads exactly 5000 scores per producer and enforces bounds without counting admission
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2092.994482
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1198) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: reacquiring the run lock retains the partial output after abrupt managed worker exit
+apps/benchmark-runner test:unit: ok 36 - reacquiring the run lock retains the partial output after abrupt managed worker exit
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 3979.445928
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1248) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: frozen W6 workload rebinds public fixture signatures and preserves duplicates, invalid signatures, conflicts and withheld predecessor chronology
+apps/benchmark-runner test:unit: ok 37 - frozen W6 workload rebinds public fixture signatures and preserves duplicates, invalid signatures, conflicts and withheld predecessor chronology
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 13611.038583
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1255) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: each core and fault cohort gets eight presets and disjoint training and held-out seeds
+apps/benchmark-runner test:unit: ok 38 - each core and fault cohort gets eight presets and disjoint training and held-out seeds
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 73.706938
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: future substitution is invisible across the inclusive observed-at boundary
+apps/benchmark-runner test:unit: ok 39 - future substitution is invisible across the inclusive observed-at boundary
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1.616488
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: synthetic header chain preserves observation lag, gas bounds and parent-based fee changes
+apps/benchmark-runner test:unit: ok 40 - synthetic header chain preserves observation lag, gas bounds and parent-based fee changes
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 5.171568
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: training grid respects applicability and equal twelve-configuration budget for each preset
+apps/benchmark-runner test:unit: ok 41 - training grid respects applicability and equal twelve-configuration budget for each preset
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 55.987569
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1269) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: historical transport reports match signed BB-1 bytes and reject an altered journal
+apps/benchmark-runner test:unit: ok 42 - historical transport reports match signed BB-1 bytes and reject an altered journal
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1914.211666
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # (node:1276) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: # Subtest: the versioned catalog implements every frozen ablation and adverse input, with explicit controls and stable matrix hash
+apps/benchmark-runner test:unit: ok 43 - the versioned catalog implements every frozen ablation and adverse input, with explicit controls and stable matrix hash
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1027.998298
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: W6 actually rejects signature faults, returns duplicates idempotently, recovers gaps and blocks authentic conflicting lanes for all B0-B7
+apps/benchmark-runner test:unit: ok 44 - W6 actually rejects signature faults, returns duplicates idempotently, recovers gaps and blocks authentic conflicting lanes for all B0-B7
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 2420.895336
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: RPC outages prevent execution, lost replies retain UNKNOWN without fabricated response timestamps, and reorgs reverse provisional costs
+apps/benchmark-runner test:unit: ok 45 - RPC outages prevent execution, lost replies retain UNKNOWN without fabricated response timestamps, and reorgs reverse provisional costs
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 28.971472
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: an invalid signature cannot poison the same logical event when a valid retry arrives later
+apps/benchmark-runner test:unit: ok 46 - an invalid signature cannot poison the same logical event when a valid retry arrives later
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 62.190306
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: archive failure changes actual verified availability and censoring; verification-off stays diagnostic with no verified denominator
+apps/benchmark-runner test:unit: ok 47 - archive failure changes actual verified availability and censoring; verification-off stays diagnostic with no verified denominator
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 716.256464
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: all sensitivity controls reach execution: transport/cost wait, alpha, selection, reserve, guard and B6 prefix
+apps/benchmark-runner test:unit: ok 48 - all sensitivity controls reach execution: transport/cost wait, alpha, selection, reserve, guard and B6 prefix
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 884.299245
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: adverse inputs get separate manifest hashes and change prices, tail intensity or resource ceilings explicitly
+apps/benchmark-runner test:unit: ok 49 - adverse inputs get separate manifest hashes and change prices, tail intensity or resource ceilings explicitly
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 1931.779688
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: fresh versioned run has immutable input/provenance, independent ledger audit, byte replay and tamper detection
+apps/benchmark-runner test:unit: ok 50 - fresh versioned run has immutable input/provenance, independent ledger audit, byte replay and tamper detection
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 6182.017646
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: a complete one-command ablation pair checks matched inputs and refuses a savings ratio for unresolved debits
+apps/benchmark-runner test:unit: ok 51 - a complete one-command ablation pair checks matched inputs and refuses a savings ratio for unresolved debits
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 6986.62308
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: # Subtest: future fees, arrivals and failures cannot influence earlier research decisions
+apps/benchmark-runner test:unit: ok 52 - future fees, arrivals and failures cannot influence earlier research decisions
+apps/benchmark-runner test:unit:   ---
+apps/benchmark-runner test:unit:   duration_ms: 478.440125
+apps/benchmark-runner test:unit:   type: 'test'
+apps/benchmark-runner test:unit:   ...
+apps/benchmark-runner test:unit: 1..52
+apps/benchmark-runner test:unit: # tests 52
+apps/benchmark-runner test:unit: # suites 0
+apps/benchmark-runner test:unit: # pass 52
+apps/benchmark-runner test:unit: # fail 0
+apps/benchmark-runner test:unit: # cancelled 0
+apps/benchmark-runner test:unit: # skipped 0
+apps/benchmark-runner test:unit: # todo 0
+apps/benchmark-runner test:unit: # duration_ms 32535.03922
+apps/benchmark-runner test:unit: (node:1320) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1327) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1334) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1341) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1348) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1355) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1362) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: ..(node:1369) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1376) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1383) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1390) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1397) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: (node:1404) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: .(node:1411) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: .(node:1418) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/benchmark-runner test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/benchmark-runner test:unit: ...
+apps/benchmark-runner test:unit: ----------------------------------------------------------------------
+apps/benchmark-runner test:unit: Ran 7 tests in 11.457s
+apps/benchmark-runner test:unit: OK
+apps/benchmark-runner test:unit: Done
+packages/sdk test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/sdk test:unit: (node:1426) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/sdk test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/sdk test:unit: > @blobbus/sdk@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/sdk
+packages/sdk test:unit: > tsc -b
+packages/sdk test:unit: (node:1450) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/sdk test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/sdk test:unit: TAP version 13
+packages/sdk test:unit: # (node:1456) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/sdk test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/sdk test:unit: # (node:1456) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+packages/sdk test:unit: # Subtest: direct payer cannot be a producer on another authorized lane
+packages/sdk test:unit: ok 1 - direct payer cannot be a producer on another authorized lane
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 7.568256
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: direct calldata preserves the signed event, survives restart after send and charges exactly one finalized fee across replacements
+packages/sdk test:unit: ok 2 - direct calldata preserves the signed event, survives restart after send and charges exactly one finalized fee across replacements
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 2254.918638
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: manual default, stable waiting threshold, paid duplicate permission, budget cap and unknown nonce stop
+packages/sdk test:unit: ok 3 - manual default, stable waiting threshold, paid duplicate permission, budget cap and unknown nonce stop
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 211.585414
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: blob fallback persists separate signed type-3 transaction and network sidecar before the RPC call
+packages/sdk test:unit: ok 4 - blob fallback persists separate signed type-3 transaction and network sidecar before the RPC call
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 171.596154
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # (node:1457) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/sdk test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/sdk test:unit: # Subtest: reader event metadata binds every identity field without treating forensic validity as a digest check
+packages/sdk test:unit: ok 5 - reader event metadata binds every identity field without treating forensic validity as a digest check
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 81.009744
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: reader content binds retained bytes, chosen evidence, lane and signed metadata even for an invalid record
+packages/sdk test:unit: ok 6 - reader content binds retained bytes, chosen evidence, lane and signed metadata even for an invalid record
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 149.32958
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: reader lane detail binds the portable key to the request and configured domain
+packages/sdk test:unit: ok 7 - reader lane detail binds the portable key to the request and configured domain
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 25.515971
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: # Subtest: publication detail binds its KZG commitment, Registry announcement and selected log
+packages/sdk test:unit: ok 8 - publication detail binds its KZG commitment, Registry announcement and selected log
+packages/sdk test:unit:   ---
+packages/sdk test:unit:   duration_ms: 19.00383
+packages/sdk test:unit:   type: 'test'
+packages/sdk test:unit:   ...
+packages/sdk test:unit: 1..8
+packages/sdk test:unit: # tests 8
+packages/sdk test:unit: # suites 0
+packages/sdk test:unit: # pass 8
+packages/sdk test:unit: # fail 0
+packages/sdk test:unit: # cancelled 0
+packages/sdk test:unit: # skipped 0
+packages/sdk test:unit: # todo 0
+packages/sdk test:unit: # duration_ms 3042.167966
+packages/sdk test:unit: Done
+apps/demo-consumer test:unit$ pnpm run build && node --test test/*.test.mjs
+apps/demo-producer test:unit$ pnpm run build && node --test test/*.test.mjs
+packages/ops test:unit$ pnpm --silent --filter '@blobbus/demo-producer...' --filter '@blobbus/demo-consumer...' run build && node --test test/*.test.mjs
+apps/dashboard test:unit$ node --test test/api-diagnostics.test.mjs test/method-metrics.test.mjs test/network-review-guards.test.mjs test/benchmark-network.test.mjs test/command-storage.test.mjs test/web-assets.test.mjs test/initial-setup-key.test.mjs test/benchmark-network-comparison.test.mjs test/benchmark-network-faults.test.mjs test/benchmark-network-comparison-adapter.test.mjs test/benchmark-network-comparison-journal.test.mjs test/benchmark-network-comparison-worker.test.mjs
+apps/dashboard test:unit: (node:1477) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:unit: (node:1473) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-consumer test:unit: (node:1471) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-consumer test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: (node:1475) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: TAP version 13
+apps/dashboard test:unit: # (node:1501) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # Subtest: support diagnostics discard credentials, payloads and arbitrary upstream messages
+apps/dashboard test:unit: ok 1 - support diagnostics discard credentials, payloads and arbitrary upstream messages
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 2.533206
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: diagnostics memory is bounded and clears on session end
+apps/dashboard test:unit: ok 2 - diagnostics memory is bounded and clears on session end
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.331468
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/demo-producer test:unit: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/demo-producer
+apps/demo-producer test:unit: > tsc -b
+apps/demo-consumer test:unit: > @blobbus/demo-consumer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/demo-consumer
+apps/demo-consumer test:unit: > tsc -b
+apps/demo-producer test:unit: (node:1603) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:unit: TAP version 13
+apps/demo-producer test:unit: # (node:1637) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-consumer test:unit: (node:1653) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-consumer test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-consumer test:unit: TAP version 13
+apps/demo-consumer test:unit: # (node:1687) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-consumer test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # (node:1502) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:unit: # (node:1637) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/demo-producer test:unit: # Subtest: coursework seed uses real CRUD receipts and leaves all examples unpublished
+apps/demo-producer test:unit: ok 1 - coursework seed uses real CRUD receipts and leaves all examples unpublished
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 68.161595
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # (node:1639) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:unit: # (node:1639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/demo-producer test:unit: # Subtest: draft inventory metrics use committed application rows across owners and reset absent states to zero
+apps/demo-producer test:unit: ok 2 - draft inventory metrics use committed application rows across owners and reset absent states to zero
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 19.445565
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: draft HTTP failure metrics keep bounded operation classes and leave command outcomes and monitoring auth intact
+apps/demo-producer test:unit: ok 3 - draft HTTP failure metrics keep bounded operation classes and leave command outcomes and monitoring auth intact
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 127.981058
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+packages/ops test:unit: (node:1860) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: TAP version 13
+packages/ops test:unit: # (node:1866) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: Portable configuration verifies exact schema bytes after source loss and leaves external credentials to provisioning
+packages/ops test:unit: ok 1 - Portable configuration verifies exact schema bytes after source loss and leaves external credentials to provisioning
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 299.617558
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1867) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: caller exits after READY; detached HTTP process and its log remain usable
+packages/ops test:unit: ok 2 - caller exits after READY; detached HTTP process and its log remain usable
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 298.672618
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: failure before READY returns nonzero and preserves the actual diagnostic, not stale READY
+packages/ops test:unit: ok 3 - failure before READY returns nonzero and preserves the actual diagnostic, not stale READY
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 487.803108
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+apps/demo-consumer test:unit: # (node:1687) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/demo-consumer test:unit: # Subtest: SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId
+apps/demo-consumer test:unit: ok 1 - SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 1256.554711
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery
+apps/demo-consumer test:unit: ok 2 - T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 94.373419
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs
+apps/demo-consumer test:unit: ok 3 - Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 544.428811
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor
+apps/demo-consumer test:unit: ok 4 - Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 100.063071
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts
+apps/demo-consumer test:unit: ok 5 - Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 64.011572
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor
+apps/demo-consumer test:unit: ok 6 - A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 64.781689
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: consumer receipts expose committed job metadata and independently acknowledge delivery
+apps/demo-consumer test:unit: ok 7 - consumer receipts expose committed job metadata and independently acknowledge delivery
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 227.231276
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # (node:1688) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-consumer test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-consumer test:unit: # (node:1688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/demo-consumer test:unit: # Subtest: T-REL-011 lost HTTP response after a downstream commit, with and without a durable idempotency key
+apps/demo-consumer test:unit: ok 8 - T-REL-011 lost HTTP response after a downstream commit, with and without a durable idempotency key
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 201.34334
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # (node:1689) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-consumer test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-consumer test:unit: # (node:1689) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/demo-consumer test:unit: # Subtest: T-REL-008 application handler suspends after business DML, rolls back, retries and commits once across fresh leases
+apps/demo-consumer test:unit: ok 9 - T-REL-008 application handler suspends after business DML, rolls back, retries and commits once across fresh leases
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 111.753316
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: schema v1 with installed job trigger upgrades an existing UNKNOWN command and retains its downstream identity
+apps/demo-consumer test:unit: ok 10 - schema v1 with installed job trigger upgrades an existing UNKNOWN command and retains its downstream identity
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 19.158468
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: # Subtest: overlapping SQLite writers preserve a previously committed ACK settlement when another lane rolls back
+apps/demo-consumer test:unit: ok 11 - overlapping SQLite writers preserve a previously committed ACK settlement when another lane rolls back
+apps/demo-consumer test:unit:   ---
+apps/demo-consumer test:unit:   duration_ms: 46.8276
+apps/demo-consumer test:unit:   type: 'test'
+apps/demo-consumer test:unit:   ...
+apps/demo-consumer test:unit: 1..11
+apps/demo-consumer test:unit: # tests 11
+apps/demo-consumer test:unit: # suites 0
+apps/demo-consumer test:unit: # pass 11
+apps/demo-consumer test:unit: # fail 0
+apps/demo-consumer test:unit: # cancelled 0
+apps/demo-consumer test:unit: # skipped 0
+apps/demo-consumer test:unit: # todo 0
+apps/demo-consumer test:unit: # duration_ms 3709.738268
+apps/demo-consumer test:unit: Done
+packages/ops test:unit: # Subtest: missing or unfinished READY times out and terminates the owned child gracefully
+packages/ops test:unit: ok 4 - missing or unfinished READY times out and terminates the owned child gracefully
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 965.879409
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: interrupt during startup stops the detached child before returning
+packages/ops test:unit: ok 5 - interrupt during startup stops the detached child before returning
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 448.896051
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1868) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: built-in fixture guard rejects live or modified configuration
+packages/ops test:unit: ok 6 - built-in fixture guard rejects live or modified configuration
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 3.208459
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: one stable main identity overrides old env; external migration is never selected
+packages/ops test:unit: ok 7 - one stable main identity overrides old env; external migration is never selected
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 0.400983
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # [main demo] Остановлено, данные сохранены: blobbus-local-demo-9cb654d9b8a8bf7e
+packages/ops test:unit: # [main demo] Очищено: blobbus-local-demo-9cb654d9b8a8bf7e
+packages/ops test:unit: # [main demo] Очищено: blobbus-local-demo-9cb654d9b8a8bf7e
+packages/ops test:unit: # Subtest: stop removes containers/network but preserves exact volumes and SQLite; down removes both
+packages/ops test:unit: ok 8 - stop removes containers/network but preserves exact volumes and SQLite; down removes both
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 33.47279
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: failed Docker cleanup never removes SQLite or credentials
+packages/ops test:unit: ok 9 - failed Docker cleanup never removes SQLite or credentials
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 20.050828
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: foreign services, identity mismatches and symlink state are rejected
+packages/ops test:unit: ok 10 - foreign services, identity mismatches and symlink state are rejected
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 5.454453
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: legacy resolution requires exact selected project and matching owned path identity
+packages/ops test:unit: ok 11 - legacy resolution requires exact selected project and matching owned path identity
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 1.297279
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # [main demo] Остановлено, данные сохранены: blobbus-local-demo-ba7138dfab4aabbf
+packages/ops test:unit: # [main demo] Остановлено, данные сохранены: blobbus-local-demo-ba7138dfab4aabbf
+packages/ops test:unit: # [main demo] Сборка приложения
+packages/ops test:unit: # [main demo] Остановлено, данные сохранены: blobbus-local-demo-ba7138dfab4aabbf
+packages/ops test:unit: # [main demo] Сборка приложения
+packages/ops test:unit: # [main demo] Очищено: blobbus-local-demo-ba7138dfab4aabbf
+packages/ops test:unit: # [main demo] Подготовка PostgreSQL и MinIO
+packages/ops test:unit: # [main demo] Создание синтетических черновиков
+packages/ops test:unit: # [main demo] Фоновый запуск панели (готовность подтверждается после проверки JS/CSS)
+packages/ops test:unit: # Subtest: failed build or occupied port preserves data; fresh start seeds after up and migration
+packages/ops test:unit: ok 12 - failed build or occupied port preserves data; fresh start seeds after up and migration
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 39.952703
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # [main demo] Остановлено, данные сохранены: blobbus-local-demo-834993428a3c1f72
+packages/ops test:unit: # [main demo] Сборка приложения
+packages/ops test:unit: # [main demo] Подготовка PostgreSQL и MinIO
+packages/ops test:unit: # [main demo] Фоновый запуск панели (готовность подтверждается после проверки JS/CSS)
+packages/ops test:unit: # Subtest: resume does not wipe volumes or reseed
+packages/ops test:unit: ok 13 - resume does not wipe volumes or reseed
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 17.443332
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # [main demo] Остановлено, данные сохранены: blobbus-local-demo-c7d19e6576bc3262
+packages/ops test:unit: # Subtest: private launcher is stopped before its database containers
+packages/ops test:unit: ok 14 - private launcher is stopped before its database containers
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 6.474305
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: unlabelled same-name Docker volumes are never deleted or reused
+packages/ops test:unit: ok 15 - unlabelled same-name Docker volumes are never deleted or reused
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 3.502691
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # [main demo] Остановлено, данные сохранены: blobbus-local-demo-a7a5c59aa0a5f029
+packages/ops test:unit: # [main demo] Сборка приложения
+packages/ops test:unit: # [main demo] Очищено: blobbus-local-demo-a7a5c59aa0a5f029
+packages/ops test:unit: # [main demo] Подготовка PostgreSQL и MinIO
+packages/ops test:unit: # [main demo] Создание синтетических черновиков
+packages/ops test:unit: # [main demo] Фоновый запуск панели (готовность подтверждается после проверки JS/CSS)
+packages/ops test:unit: # Subtest: unreachable old launcher is recovered and fresh start proceeds to seed and READY
+packages/ops test:unit: ok 16 - unreachable old launcher is recovered and fresh start proceeds to seed and READY
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 31.265238
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: unverified recovery or unsafe launcher state cannot trigger destructive cleanup
+packages/ops test:unit: ok 17 - unverified recovery or unsafe launcher state cannot trigger destructive cleanup
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 24.725921
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1874) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: recovery falls back when the first Python lacks pidfd, and refuses if none work
+packages/ops test:unit: ok 18 - recovery falls back when the first Python lacks pidfd, and refuses if none work
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 88.150186
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: a zombie PID is stale although kill(pid,0) succeeds
+packages/ops test:unit: ok 19 - a zombie PID is stale although kill(pid,0) succeeds
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 122.980635
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: a stale record pointing to an unrelated live PID is removed without signalling it
+packages/ops test:unit: ok 20 - a stale record pointing to an unrelated live PID is removed without signalling it
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 199.634573
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: a dead launcher leaves no orphan dashboard or stale record
+packages/ops test:unit: ok 21 - a dead launcher leaves no orphan dashboard or stale record
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 703.035631
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: a verified unresponsive launcher stops gracefully and orphan dashboard is also stopped
+packages/ops test:unit: ok 22 - a verified unresponsive launcher stops gracefully and orphan dashboard is also stopped
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 461.345686
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: only a positively identified hung demo launcher is escalated to SIGKILL
+packages/ops test:unit: ok 23 - only a positively identified hung demo launcher is escalated to SIGKILL
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 449.683307
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: a stopped launcher with an existing PID can be recovered
+packages/ops test:unit: ok 24 - a stopped launcher with an existing PID can be recovered
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 423.829588
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: a separate live launcher for the same installation prevents stale-record cleanup
+packages/ops test:unit: ok 25 - a separate live launcher for the same installation prevents stale-record cleanup
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 160.951763
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: a launcher with a custom profile configuration is never terminated by fallback
+packages/ops test:unit: ok 26 - a launcher with a custom profile configuration is never terminated by fallback
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 121.064662
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: malformed or symlinked launcher records are not removed
+packages/ops test:unit: ok 27 - malformed or symlinked launcher records are not removed
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 72.585361
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1876) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: private launcher channel reports status, rejects browser/wrong-token requests and stops only its owner
+packages/ops test:unit: ok 28 - private launcher channel reports status, rejects browser/wrong-token requests and stops only its owner
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 257.300343
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: unreachable recorded process is never killed or claimed stopped
+packages/ops test:unit: ok 29 - unreachable recorded process is never killed or claimed stopped
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 52.684637
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1887) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: supervisor propagates only a fixed safe dashboard startup code
+packages/ops test:unit: ok 30 - supervisor propagates only a fixed safe dashboard startup code
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 125.102518
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1890) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: launcher enables explicit monitoring without leaking unrelated environment or colliding worker ports
+packages/ops test:unit: ok 31 - launcher enables explicit monitoring without leaking unrelated environment or colliding worker ports
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 2.026845
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1899) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # (node:1899) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+packages/ops test:unit: # Subtest: identity plans require drained finalized history and every active account family to be settled
+packages/ops test:unit: ok 32 - identity plans require drained finalized history and every active account family to be settled
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 465.230386
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1939) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: published JSON schema follows the parser and resolves a profile selected through the environment
+packages/ops test:unit: ok 33 - published JSON schema follows the parser and resolves a profile selected through the environment
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 14.924287
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: profile, duplicate fields, unknown fields and incompatible live modes fail before opening a source
+packages/ops test:unit: ok 34 - profile, duplicate fields, unknown fields and incompatible live modes fail before opening a source
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 333.350944
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: effective configuration is deterministic, validates exact bytes and enforces the B7 deadline floor
+packages/ops test:unit: ok 35 - effective configuration is deterministic, validates exact bytes and enforces the B7 deadline floor
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 2101.857346
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+apps/demo-producer test:unit: # (node:1641) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:unit: # (node:1641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/demo-producer test:unit: # Subtest: Version 1 upgrades existing GPU jobs and signed identities; a conflicting reservation rolls back the entire migration
+apps/demo-producer test:unit: ok 4 - Version 1 upgrades existing GPU jobs and signed identities; a conflicting reservation rolls back the entire migration
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 29.427123
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/dashboard test:unit: # Subtest: incremental observation exceeds2048receipts, scans each new block once, resumes after nonfinal reorg, and rejects finalized history changes
+apps/dashboard test:unit: ok 3 - incremental observation exceeds2048receipts, scans each new block once, resumes after nonfinal reorg, and rejects finalized history changes
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 6450.754781
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1503) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # (node:1503) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/dashboard test:unit: # Subtest: 38,400 immutable inputs have bounded per-offer writes, indexed due queues and bounded observation pages
+apps/dashboard test:unit: ok 4 - 38,400 immutable inputs have bounded per-offer writes, indexed due queues and bounded observation pages
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 2631.261635
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # {"inputs":38400,"twoOfferWalBytes":152472,"observationPage":256,"liveViewBytes":1726}
+apps/dashboard test:unit: # Subtest: incremental receipt ledger preserves more than 2048 receipts, exact bigint costs, reorg history and atomic cursors
+apps/dashboard test:unit: ok 5 - incremental receipt ledger preserves more than 2048 receipts, exact bigint costs, reorg history and atomic cursors
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 531.857438
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: durable UNKNOWN and lease generations survive reopen and reject stale worker commits
+apps/dashboard test:unit: ok 6 - durable UNKNOWN and lease generations survive reopen and reject stale worker commits
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 11.301526
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: orphaning a paid provisional duplicate preserves a different finalized occurrence of the same logical event
+apps/dashboard test:unit: ok 7 - orphaning a paid provisional duplicate preserves a different finalized occurrence of the same logical event
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 8.392075
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1504) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # (node:1504) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/dashboard test:unit: # Subtest: long preflight and start cursors resume after timeout without re-preparing or re-checking completed inputs
+apps/dashboard test:unit: ok 8 - long preflight and start cursors resume after timeout without re-preparing or re-checking completed inputs
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 292.554582
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: lost submit survives worker restart, later first offers proceed, and terminal resume never extends the 42-minute horizon
+apps/dashboard test:unit: ok 9 - lost submit survives worker restart, later first offers proceed, and terminal resume never extends the 42-minute horizon
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 502.514444
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: an unresolved first request cannot consume later due first offers; failed attempts remain in the exported outcome
+apps/dashboard test:unit: ok 10 - an unresolved first request cannot consume later due first offers; failed attempts remain in the exported outcome
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 411.806946
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: incomplete independent observation stays UNRESOLVED and cannot be repaired by silently adding another drain window
+apps/dashboard test:unit: ok 11 - incomplete independent observation stays UNRESOLVED and cannot be repaired by silently adding another drain window
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 381.660005
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1505) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # (node:1505) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/dashboard test:unit: # Subtest: network qualification declares all 144 arms; one cell remains an explicit slice
+apps/dashboard test:unit: ok 12 - network qualification declares all 144 arms; one cell remains an explicit slice
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 77.215693
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: crash before run creation reuses the exact durable start review and key and rejects command drift
+apps/dashboard test:unit: ok 13 - crash before run creation reuses the exact durable start review and key and rejects command drift
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 81.36363
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: independent arithmetic retains huge integer money, rejects unmatched/foreign cost and preserves unresolved results
+apps/dashboard test:unit: ok 14 - independent arithmetic retains huge integer money, rejects unmatched/foreign cost and preserves unresolved results
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 153.902932
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: a repeated warmup event retains its first-offer cohort when its duplicate is planned during steady measurement
+apps/dashboard test:unit: ok 15 - a repeated warmup event retains its first-offer cohort when its duplicate is planned during steady measurement
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 40.311984
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: orchestrator preserves missing capabilities, refuses matrix omissions and detects changed archived arms on resume
+apps/dashboard test:unit: ok 16 - orchestrator preserves missing capabilities, refuses matrix omissions and detects changed archived arms on resume
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 436.496834
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1506) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # (node:1506) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/dashboard test:unit: # Subtest: real local proxy forwards a lost send once, blocks outages, preserves original clock on resume and detects evidence tamper
+apps/dashboard test:unit: ok 17 - real local proxy forwards a lost send once, blocks outages, preserves original clock on resume and detects evidence tamper
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 789.960379
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: reorg proof requires a changed nonfinal block, unchanged parent and preserved EL/CL finality
+apps/dashboard test:unit: ok 18 - reorg proof requires a changed nonfinal block, unchanged parent and preserved EL/CL finality
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 1.586574
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+packages/ops test:unit: # Subtest: doctor diagnoses a busy port and a configured storage minimum independently
+packages/ops test:unit: ok 36 - doctor diagnoses a busy port and a configured storage minimum independently
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 2539.845055
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Publish rollback, restart replay and competing publish/delete serialize business, reservation, lane, outbox and draft receipt
+apps/demo-producer test:unit: ok 5 - Publish rollback, restart replay and competing publish/delete serialize business, reservation, lane, outbox and draft receipt
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 5850.765739
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Snapshot caps, invalid filters, revision bounds and publication replay retain independent current state
+apps/demo-producer test:unit: ok 6 - Snapshot caps, invalid filters, revision bounds and publication replay retain independent current state
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 38.069124
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: The all-state snapshot limit includes published rows; the active cap counts only drafts and a failed snapshot leaves no rows
+apps/demo-producer test:unit: ok 7 - The all-state snapshot limit includes published rows; the active cap counts only drafts and a failed snapshot leaves no rows
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 556.791141
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: SQLite online backup restores mutable drafts, a deleted receipt, a frozen publication and their reservations together
+apps/demo-producer test:unit: ok 8 - SQLite online backup restores mutable drafts, a deleted receipt, a frozen publication and their reservations together
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 11.633975
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+packages/ops test:unit: # Subtest: live preflight checks both sources, rejects changed registry code and redacts endpoint secrets
+packages/ops test:unit: ok 37 - live preflight checks both sources, rejects changed registry code and redacts endpoint secrets
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 1518.556446
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: the payer reads the exact pinned fee file and rejects unrepresentable policy values
+packages/ops test:unit: ok 38 - the payer reads the exact pinned fee file and rejects unrepresentable policy values
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 8.317215
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:1971) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # (node:1971) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+packages/ops test:unit: # Subtest: restored producer cryptography, unsigned intent, contiguous outbox and business/checkpoint bounds are independently replayed
+packages/ops test:unit: ok 39 - restored producer cryptography, unsigned intent, contiguous outbox and business/checkpoint bounds are independently replayed
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 188.532651
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:2030) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: macOS local-demo selects loopback without changing project identity or Linux profiles
+packages/ops test:unit: ok 40 - macOS local-demo selects loopback without changing project identity or Linux profiles
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 59.375749
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: legacy macOS installation converts DSNs, preserving every generated secret; retry is idempotent
+packages/ops test:unit: ok 41 - legacy macOS installation converts DSNs, preserving every generated secret; retry is idempotent
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 77.198621
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: legacy conversion rejects foreign DSNs before rewriting any generated URL
+packages/ops test:unit: ok 42 - legacy conversion rejects foreign DSNs before rewriting any generated URL
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 50.960589
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: a partially converted legacy set can safely resume without rotating secrets
+packages/ops test:unit: ok 43 - a partially converted legacy set can safely resume without rotating secrets
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 55.399846
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # (node:2061) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+packages/ops test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+packages/ops test:unit: # Subtest: readiness checks CSS and percent-encoded JS URLs from actual HTML
+packages/ops test:unit: ok 44 - readiness checks CSS and percent-encoded JS URLs from actual HTML
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 41.732106
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: readiness rejects html-fallback
+packages/ops test:unit: ok 45 - readiness rejects html-fallback
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 15.011409
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: readiness rejects missing-file
+packages/ops test:unit: ok 46 - readiness rejects missing-file
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 8.317714
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: # Subtest: readiness rejects missing-manifest
+packages/ops test:unit: ok 47 - readiness rejects missing-manifest
+packages/ops test:unit:   ---
+packages/ops test:unit:   duration_ms: 5.363185
+packages/ops test:unit:   type: 'test'
+packages/ops test:unit:   ...
+packages/ops test:unit: 1..47
+packages/ops test:unit: # tests 47
+packages/ops test:unit: # suites 0
+packages/ops test:unit: # pass 47
+packages/ops test:unit: # fail 0
+packages/ops test:unit: # cancelled 0
+packages/ops test:unit: # skipped 0
+packages/ops test:unit: # todo 0
+packages/ops test:unit: # duration_ms 7293.138448
+packages/ops test:unit: Done
+apps/dashboard test:unit: # (node:1532) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # (node:1532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/dashboard test:unit: # Subtest: missing/invalid configuration is explicitly disabled; browser cannot supply an RPC, signer or unknown field
+apps/dashboard test:unit: ok 19 - missing/invalid configuration is explicitly disabled; browser cannot supply an RPC, signer or unknown field
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 32.619547
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: hard requested cap bounds the sender deployment ceiling and cannot subtract unresolved reservations
+apps/dashboard test:unit: ok 20 - hard requested cap bounds the sender deployment ceiling and cannot subtract unresolved reservations
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 10.53642
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: durable network start/replay observes paid reverted cost, preserves provenance and never exposes signatures or session
+apps/dashboard test:unit: ok 21 - durable network start/replay observes paid reverted cost, preserves provenance and never exposes signatures or session
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 39.378401
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: unknown admission survives restart and retries the same immutable envelope, without a new logical event
+apps/dashboard test:unit: ok 22 - unknown admission survives restart and retries the same immutable envelope, without a new logical event
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 39.597961
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: graceful stop prevents later admissions, has idempotent metadata and does not reopen workload on resume
+apps/dashboard test:unit: ok 23 - graceful stop prevents later admissions, has idempotent metadata and does not reopen workload on resume
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 52.384502
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: durable STOP replay returns an unresolved result without reopening its observation window
+apps/dashboard test:unit: ok 24 - durable STOP replay returns an unresolved result without reopening its observation window
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 1139.871446
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: snapshot hash and explicit spend permission gate every network start
+apps/dashboard test:unit: ok 25 - snapshot hash and explicit spend permission gate every network start
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 9.390306
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: preflight has a server deadline and never returns an allowed stale result or publishes after it
+apps/dashboard test:unit: ok 26 - preflight has a server deadline and never returns an allowed stale result or publishes after it
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 36.27609
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: start revalidation deadline covers both inspection and the event-identity loop without a late admission
+apps/dashboard test:unit:     # Subtest: inspect
+apps/dashboard test:unit:     ok 1 - inspect
+apps/dashboard test:unit:       ---
+apps/dashboard test:unit:       duration_ms: 61.451968
+apps/dashboard test:unit:       type: 'test'
+apps/dashboard test:unit:       ...
+apps/dashboard test:unit:     # Subtest: isKnown
+apps/dashboard test:unit:     ok 2 - isKnown
+apps/dashboard test:unit:       ---
+apps/dashboard test:unit:       duration_ms: 57.944599
+apps/dashboard test:unit:       type: 'test'
+apps/dashboard test:unit:       ...
+apps/dashboard test:unit:     1..2
+apps/dashboard test:unit: ok 27 - start revalidation deadline covers both inspection and the event-identity loop without a late admission
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 120.661978
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: closing a runner interrupts a stalled observation and leaves a resumable durable run
+apps/dashboard test:unit: ok 28 - closing a runner interrupts a stalled observation and leaves a resumable durable run
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 10.927214
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: stop interrupts the current scan and reconciles without reopening admissions
+apps/dashboard test:unit: ok 29 - stop interrupts the current scan and reconciles without reopening admissions
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 29.388025
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: provisional cost remains unresolved; later reconciliation preserves the earlier result and never repeats admission
+apps/dashboard test:unit: ok 30 - provisional cost remains unresolved; later reconciliation preserves the earlier result and never repeats admission
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 2068.679028
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: durable RESUME replay does not open another window after UNRESOLVED or a crash before worker wake
+apps/dashboard test:unit: ok 31 - durable RESUME replay does not open another window after UNRESOLVED or a crash before worker wake
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 3144.100899
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: production HTTP adapter qualifies pinned EL/CL/domain and reads real-shaped receipts without publishing during preflight
+apps/dashboard test:unit: ok 32 - production HTTP adapter qualifies pinned EL/CL/domain and reads real-shaped receipts without publishing during preflight
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 2718.701034
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1538) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # Subtest: corrupt and incompatible commands stay blocked until an explicit confirmed local reset
+apps/dashboard test:unit: ok 33 - corrupt and incompatible commands stay blocked until an explicit confirmed local reset
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 15.180768
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: a corrupt record replaced by a valid command is never deleted by an older confirmation
+apps/dashboard test:unit: ok 34 - a corrupt record replaced by a valid command is never deleted by an older confirmation
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 12.526019
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: read-only storage reports reset failure and can recover after access is restored
+apps/dashboard test:unit: ok 35 - read-only storage reports reset failure and can recover after access is restored
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 10.886326
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: unavailable storage is retried without fabricating an empty command or deleting its original key
+apps/dashboard test:unit: ok 36 - unavailable storage is retried without fabricating an empty command or deleting its original key
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.829606
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: an already durable ticket permits exact retry with read-only storage; a new ticket cannot be sent
+apps/dashboard test:unit: ok 37 - an already durable ticket permits exact retry with read-only storage; a new ticket cannot be sent
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 8.215603
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: durable command persistence and cleanup cannot overwrite or erase another command
+apps/dashboard test:unit: ok 38 - durable command persistence and cleanup cannot overwrite or erase another command
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 6.392584
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1561) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # Subtest: setup key accepts a private bounded file and rejects public permissions, symlinks and malformed bytes
+apps/dashboard test:unit: ok 39 - setup key accepts a private bounded file and rejects public permissions, symlinks and malformed bytes
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 22.694245
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1581) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # Subtest: method comparison keeps wei above the Number precision limit exact and shows losses
+apps/dashboard test:unit: ok 40 - method comparison keeps wei above the Number precision limit exact and shows losses
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 47.492122
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: savings are unavailable when coverage, application or financial settlement is incomplete
+apps/dashboard test:unit: ok 41 - savings are unavailable when coverage, application or financial settlement is incomplete
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.357757
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: zero denominators have no savings percentage and relative bars stay bounded
+apps/dashboard test:unit: ok 42 - zero denominators have no savings percentage and relative bars stay bounded
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.301343
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1622) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # Subtest: network spending limit is an exact decimal string, never a floating-point amount
+apps/dashboard test:unit: ok 43 - network spending limit is an exact decimal string, never a floating-point amount
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 16.623555
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: network start requires a successful, unexpired preflight for every exact selection field
+apps/dashboard test:unit: ok 44 - network start requires a successful, unexpired preflight for every exact selection field
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 0.580131
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: network command cannot omit the reviewed identity, digest, explicit source or reason
+apps/dashboard test:unit: ok 45 - network command cannot omit the reviewed identity, digest, explicit source or reason
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 1.596459
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # (node:1681) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/dashboard test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/dashboard test:unit: # Subtest: resolves the encoded catch-all JS chunk, CSS and build manifest with correct media types
+apps/dashboard test:unit: ok 46 - resolves the encoded catch-all JS chunk, CSS and build manifest with correct media types
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 67.257097
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: missing chunks, nonstatic paths, invalid URLs, and directory requests are not assets
+apps/dashboard test:unit: ok 47 - missing chunks, nonstatic paths, invalid URLs, and directory requests are not assets
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 32.104694
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: # Subtest: rejects traversal and symlinks escaping the production static directory
+apps/dashboard test:unit: ok 48 - rejects traversal and symlinks escaping the production static directory
+apps/dashboard test:unit:   ---
+apps/dashboard test:unit:   duration_ms: 35.983071
+apps/dashboard test:unit:   type: 'test'
+apps/dashboard test:unit:   ...
+apps/dashboard test:unit: 1..48
+apps/dashboard test:unit: # tests 50
+apps/dashboard test:unit: # suites 0
+apps/dashboard test:unit: # pass 50
+apps/dashboard test:unit: # fail 0
+apps/dashboard test:unit: # cancelled 0
+apps/dashboard test:unit: # skipped 0
+apps/dashboard test:unit: # todo 0
+apps/dashboard test:unit: # duration_ms 10687.579132
+apps/dashboard test:unit: Done
+apps/demo-producer test:unit: # Subtest: Competing processes with the same revision serialize update/update, update/delete and update/publish
+apps/demo-producer test:unit: ok 9 - Competing processes with the same revision serialize update/update, update/delete and update/publish
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 1538.705706
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: draft detail projects the admission receipt only for the matching published event
+apps/demo-producer test:unit: ok 10 - draft detail projects the admission receipt only for the matching published event
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 6.791923
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # (node:1648) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+apps/demo-producer test:unit: # (Use `node --trace-warnings ...` to show where the warning was created)
+apps/demo-producer test:unit: # (node:1648) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/demo-producer test:unit: # Subtest: T-REL-001 crash before commit, after commit, and between signature and CAS
+apps/demo-producer test:unit: ok 11 - T-REL-001 crash before commit, after commit, and between signature and CAS
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 2056.627686
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Independent concurrent writers allocate contiguous positions and preserve command outcomes
+apps/demo-producer test:unit: ok 12 - Independent concurrent writers allocate contiguous positions and preserve command outcomes
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 1001.463647
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+apps/demo-producer test:unit: ok 13 - Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 47.883446
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: SQLite backup restores committed outbox, lane and command outcome
+apps/demo-producer test:unit: ok 14 - SQLite backup restores committed outbox, lane and command outcome
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 17.658745
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: # Subtest: Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+apps/demo-producer test:unit: ok 15 - Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+apps/demo-producer test:unit:   ---
+apps/demo-producer test:unit:   duration_ms: 39.993595
+apps/demo-producer test:unit:   type: 'test'
+apps/demo-producer test:unit:   ...
+apps/demo-producer test:unit: 1..15
+apps/demo-producer test:unit: # tests 15
+apps/demo-producer test:unit: # suites 0
+apps/demo-producer test:unit: # pass 15
+apps/demo-producer test:unit: # fail 0
+apps/demo-producer test:unit: # cancelled 0
+apps/demo-producer test:unit: # skipped 0
+apps/demo-producer test:unit: # todo 0
+apps/demo-producer test:unit: # duration_ms 9596.785408
+apps/demo-producer test:unit: Done
+(node:2412) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> blobbus@ test:benchmark:analysis /workspace/scratch/988189d51dc5/work/BlobBus
+> python3 -B -m unittest discover -s apps/benchmark-runner/analysis -p 'test_*.py' -v
+
+test_replay_result_digest_cannot_disagree_with_current_artifacts (test_campaign_integrity.ReplayReceiptTest.test_replay_result_digest_cannot_disagree_with_current_artifacts) ... ok
+test_concurrent_retry_keeps_one_identical_archive_with_scoped_data (test_export_core.ResearchBundleTest.test_concurrent_retry_keeps_one_identical_archive_with_scoped_data) ... ok
+test_historical_release_replay_keeps_exact_pinned_archive_bytes (test_export_core.ResearchBundleTest.test_historical_release_replay_keeps_exact_pinned_archive_bytes) ... ok
+test_payload_export_contains_only_fixture_payload_and_identity (test_export_core.ResearchBundleTest.test_payload_export_contains_only_fixture_payload_and_identity) ... ok
+test_resume_uses_authenticated_journal_parts_and_fails_closed_on_damaged_input (test_export_core.ResearchBundleTest.test_resume_uses_authenticated_journal_parts_and_fails_closed_on_damaged_input) ... ok
+test_allocation_after_urgent_ancestor_and_stop (test_fairness_windows.FairnessTest.test_allocation_after_urgent_ancestor_and_stop) ... ok
+test_cli_input_binding (test_fairness_windows.FairnessTest.test_cli_input_binding) ... ok
+test_detect_altered_journal (test_fairness_windows.FairnessTest.test_detect_altered_journal) ... ok
+test_global_budget_keeps_backlog_and_zero_service (test_fairness_windows.FairnessTest.test_global_budget_keeps_backlog_and_zero_service) ... ok
+test_prefix_eligibility_against_integer_clock (test_fairness_windows.FairnessTest.test_prefix_eligibility_against_integer_clock) ... ok
+test_windows_shares_and_censoring (test_fairness_windows.FairnessTest.test_windows_shares_and_censoring) ... ok
+test_changed_tuning_cannot_be_labeled_as_the_stock_control (test_heldout_release.HeldoutReleaseTest.test_changed_tuning_cannot_be_labeled_as_the_stock_control) ... ok
+test_freeze_and_published_results_survive_retries (test_heldout_release.HeldoutReleaseTest.test_freeze_and_published_results_survive_retries) ... ok
+test_registry_contains_the_reviewed_cell_choices_and_disjoint_full_split (test_heldout_release.HeldoutReleaseTest.test_registry_contains_the_reviewed_cell_choices_and_disjoint_full_split) ... ok
+test_reproducible_chunk_and_checked_resume (test_pack_heldout.HeldoutArchiveTest.test_reproducible_chunk_and_checked_resume) ... ok
+test_restore_requires_the_exact_seed_members_and_pin (test_pack_heldout.HeldoutArchiveTest.test_restore_requires_the_exact_seed_members_and_pin) ... ok
+test_different_completed_ids_and_unresolved_fees_exclude_savings (test_paired.ComparisonTest.test_different_completed_ids_and_unresolved_fees_exclude_savings) ... ok
+test_paid_reverts_without_delivered_events_do_not_produce_savings (test_paired.ComparisonTest.test_paid_reverts_without_delivered_events_do_not_produce_savings) ... ok
+test_uses_independent_pairs_and_suppresses_incomplete_interval (test_paired.ComparisonTest.test_uses_independent_pairs_and_suppresses_incomplete_interval) ... ok
+test_lock_rejects_concurrent_seed_writer (test_run_training.CampaignTest.test_lock_rejects_concurrent_seed_writer) ... ok
+test_stop_ends_campaign_and_explicit_resume_preserves_stopped_seed (test_run_training.CampaignTest.test_stop_ends_campaign_and_explicit_resume_preserves_stopped_seed) ... ok
+test_verified_resume_preserves_partial_and_leaves_published_selection_immutable (test_run_training.CampaignTest.test_verified_resume_preserves_partial_and_leaves_published_selection_immutable) ... ok
+test_front_and_tie_break_are_exact_above_js_integer_range (test_select_training.SelectionTest.test_front_and_tie_break_are_exact_above_js_integer_range) ... ok
+test_incomplete_seed_and_undefined_metrics_cannot_qualify (test_select_training.SelectionTest.test_incomplete_seed_and_undefined_metrics_cannot_qualify) ... ok
+test_selection_rejects_holdout_missing_and_mixed_cells_before_replay (test_select_training.SelectionTest.test_selection_rejects_holdout_missing_and_mixed_cells_before_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.013s
+
+OK

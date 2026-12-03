@@ -1,0 +1,250 @@
+{
+  "schema": "blobbus.presentation-content-fidelity.v1",
+  "status": "PASS",
+  "pptxSha256": "159808a127ca914275bc0e9c9a63648f27e1ef492a64d2544723fb0da763194d",
+  "pdfSha256": "c4432285b189f77d08affc137b1753ef922bdf492b3195617e9dd24058ffa19d",
+  "referenceSha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+  "speechSha256": "cfe4cab684405e709d4fbcbddb92fdd8dc244aae830fd1e7c2c75b00021d4c9b",
+  "slideCount": 11,
+  "totalDurationSeconds": 540,
+  "spokenWordCount": 948,
+  "slideDimensionsEmu": {
+    "cx": "12192000",
+    "cy": "6858000"
+  },
+  "embeddedFontFilesPreserved": 10,
+  "originalScreenshotBytesPreserved": [
+    "jobs-list",
+    "draft-form"
+  ],
+  "pdfFonts": [
+    "BAAAAA+Montserrat-ExtraBold",
+    "CAAAAA+Montserrat-Regular",
+    "DAAAAA+Montserrat-ExtraBold",
+    "EAAAAA+Montserrat-Light",
+    "FAAAAA+Montserrat-Bold",
+    "GAAAAA+Montserrat-Regular",
+    "HAAAAA+Montserrat-Bold",
+    "IAAAAA+Montserrat-Regular",
+    "JAAAAA+Montserrat-Bold",
+    "KAAAAA+Montserrat-Bold",
+    "LAAAAA+Montserrat-Regular",
+    "MAAAAA+Montserrat-Regular",
+    "NAAAAA+Montserrat-Bold",
+    "OAAAAA+Montserrat-Bold",
+    "PAAAAA+Montserrat-Regular",
+    "QAAAAA+Montserrat-Bold",
+    "RAAAAA+Montserrat-Regular",
+    "SAAAAA+Montserrat-Bold",
+    "TAAAAA+Montserrat-Bold",
+    "UAAAAA+Montserrat-Regular",
+    "VAAAAA+Montserrat-Bold",
+    "WAAAAA+Montserrat-Bold",
+    "XAAAAA+Montserrat-Regular"
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "durationSeconds": 20,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [],
+      "nativeTextShapeCount": 2,
+      "nativeConnectorCount": 0,
+      "pictureCount": 1
+    },
+    {
+      "slide": 2,
+      "durationSeconds": 45,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 16,
+      "nativeConnectorCount": 0,
+      "pictureCount": 2
+    },
+    {
+      "slide": 3,
+      "durationSeconds": 45,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 17,
+      "nativeConnectorCount": 0,
+      "pictureCount": 2
+    },
+    {
+      "slide": 4,
+      "durationSeconds": 45,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 18,
+      "nativeConnectorCount": 3,
+      "pictureCount": 2
+    },
+    {
+      "slide": 5,
+      "durationSeconds": 60,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 19,
+      "nativeConnectorCount": 4,
+      "pictureCount": 2
+    },
+    {
+      "slide": 6,
+      "durationSeconds": 50,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 12,
+      "nativeConnectorCount": 5,
+      "pictureCount": 2
+    },
+    {
+      "slide": 7,
+      "durationSeconds": 45,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 10,
+      "nativeConnectorCount": 3,
+      "pictureCount": 2
+    },
+    {
+      "slide": 8,
+      "durationSeconds": 35,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 5,
+      "nativeConnectorCount": 0,
+      "pictureCount": 3
+    },
+    {
+      "slide": 9,
+      "durationSeconds": 140,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 12,
+      "nativeConnectorCount": 0,
+      "pictureCount": 3
+    },
+    {
+      "slide": 10,
+      "durationSeconds": 35,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 16,
+      "nativeConnectorCount": 0,
+      "pictureCount": 2
+    },
+    {
+      "slide": 11,
+      "durationSeconds": 20,
+      "fullSpeechCuesSourcesInNativeNotes": true,
+      "visibleTitleMatches": true,
+      "forbiddenAudienceText": [],
+      "pdfNativeTextPreserved": true,
+      "templateFurnitureGeometryAndHeadingFontsChecked": [
+        "Rectangle 1",
+        "Picture 2",
+        "TextBox 3",
+        "Connector 4",
+        "Picture 5",
+        "TextBox 6"
+      ],
+      "nativeTextShapeCount": 8,
+      "nativeConnectorCount": 0,
+      "pictureCount": 2
+    }
+  ],
+  "claimBoundary": "Automated content/OOXML comparison plus PDF text preservation. Separate visual review is required. Native PowerPoint execution and live demo rehearsal are not claimed."
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "blobbus-course-report-main-chart-v1",
+  "sourceDate": "2026-11-30",
+  "source": "SIMULATED_EXOGENOUS",
+  "runtimeSha256": "e483017511adf396b09bcf7a7f1cddc420789d121301b5dced01fdf1c4bd9e92",
+  "cells": [
+    {
+      "file": "infra/evidence/main-research-2026-11-30/campaigns/release-v4/reports/1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5.json",
+      "sha256": "1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5",
+      "cell": "W1-01/pseudorandom/medium"
+    }
+  ],
+  "contrast": "default:blobbus_v1-minus-edf_drr_auto_v1",
+  "metric": "steadyConditionalP95Ms",
+  "units": "seconds",
+  "pairs": 20,
+  "medianPairedDifferenceSeconds": "-62311/2000",
+  "bootstrap95Seconds": [
+    "-16143/500",
+    "-14857/500"
+  ],
+  "financialDefinedPairs": 0,
+  "sourceSamples": [
+    {
+      "seed": 2001,
+      "differenceSeconds": "-7947/250"
+    },
+    {
+      "seed": 2002,
+      "differenceSeconds": "-7589/250"
+    },
+    {
+      "seed": 2003,
+      "differenceSeconds": "-31289/1000"
+    },
+    {
+      "seed": 2004,
+      "differenceSeconds": "-6221/200"
+    },
+    {
+      "seed": 2005,
+      "differenceSeconds": "-29377/1000"
+    },
+    {
+      "seed": 2006,
+      "differenceSeconds": "-30051/1000"
+    },
+    {
+      "seed": 2007,
+      "differenceSeconds": "-3506/125"
+    },
+    {
+      "seed": 2008,
+      "differenceSeconds": "-16821/500"
+    },
+    {
+      "seed": 2009,
+      "differenceSeconds": "-6861/200"
+    },
+    {
+      "seed": 2010,
+      "differenceSeconds": "-28819/1000"
+    },
+    {
+      "seed": 2011,
+      "differenceSeconds": "-25489/1000"
+    },
+    {
+      "seed": 2012,
+      "differenceSeconds": "-15603/500"
+    },
+    {
+      "seed": 2013,
+      "differenceSeconds": "-33493/1000"
+    },
+    {
+      "seed": 2014,
+      "differenceSeconds": "-15913/500"
+    },
+    {
+      "seed": 2015,
+      "differenceSeconds": "-13027/500"
+    },
+    {
+      "seed": 2016,
+      "differenceSeconds": "-34213/1000"
+    },
+    {
+      "seed": 2017,
+      "differenceSeconds": "-6059/250"
+    },
+    {
+      "seed": 2018,
+      "differenceSeconds": "-15451/500"
+    },
+    {
+      "seed": 2019,
+      "differenceSeconds": "-16769/500"
+    },
+    {
+      "seed": 2020,
+      "differenceSeconds": "-16373/500"
+    }
+  ],
+  "limitations": [
+    "Conditional accepted-to-RPC metric; not finality latency.",
+    "One of 150 core cells; full G7 remains open.",
+    "All financial outcomes unresolved; no saving estimate."
+  ]
+}

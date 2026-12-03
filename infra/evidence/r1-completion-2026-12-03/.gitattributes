@@ -1,0 +1,2 @@
+# Captured stdout/stderr is evidence; preserve the original bytes.
+*.log -whitespace

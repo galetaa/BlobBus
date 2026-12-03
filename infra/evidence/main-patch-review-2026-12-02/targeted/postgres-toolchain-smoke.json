@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-02T02:05:55.667395+00:00",
+  "scope": "Isolated PostgreSQL toolchain only; not BlobBus qualification",
+  "prefix": "/workspace/scratch/988189d51dc5/work/tools/postgres",
+  "checks": {
+    "initdb": true,
+    "verifiedTlsConnection": true,
+    "pg_stat_statements": true,
+    "dumpRestore": true
+  },
+  "version": "postgres (PostgreSQL) 17.12",
+  "serverVersion": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "state": "PASS",
+  "finishedAt": "2026-12-02T02:05:56.834014+00:00"
+}

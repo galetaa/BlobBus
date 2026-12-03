@@ -1,0 +1,24 @@
+{
+  "name": "contracts",
+  "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "branch": "main",
+  "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+  "command": [
+    "pnpm",
+    "test:contracts"
+  ],
+  "startedAt": "2026-12-02T02:09:01.938092+00:00",
+  "environment": {
+    "BB_TEST_PG_TRANSPORT": "tcp",
+    "BB_CHROMIUM_PATH": "/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome",
+    "FOUNDRY_SOLC": "/workspace/scratch/988189d51dc5/work/tools/bin/solc",
+    "NODE_NO_WARNINGS": "1",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+  "status": "PASS",
+  "finishedAt": "2026-12-02T02:09:03.230018+00:00",
+  "elapsedSeconds": 1.292,
+  "exitCode": 0,
+  "sourceCommitAfter": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "log": "checks/contracts.log"
+}

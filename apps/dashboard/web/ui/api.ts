@@ -121,6 +121,7 @@ const messages: Record<string, string> = {
   READER_PUBLICATION_MISMATCH: 'Reader вернул несогласованные сведения о публикации.',
   READER_CONTENT_NOT_FOUND: 'Reader не нашёл выбранное свидетельство.',
   READER_CONTENT_MISMATCH: 'Проверка целостности содержимого не прошла.',
+  READER_EVENT_MISMATCH: 'Проверка целостности сведений о событии не прошла.',
   STALE_DRY_RUN:
     'Параметры или версия проверки изменились. Проверьте прогон снова.',
   DRY_RUN_INFEASIBLE:
@@ -371,7 +372,9 @@ export function useWrite(csrf: string) {
       done(v)
     } catch (e) {
       setCode(e instanceof ApiError ? e.code : 'INVALID_RESPONSE')
-      const unknown = e instanceof ApiError && e.status === 503
+      // A server or gateway failure may be returned after the command commits.
+      // Preserve its key and exact input until a retry resolves the outcome.
+      const unknown = e instanceof ApiError && e.status >= 500
       if (!unknown) pending.current = null
       setUncertain(unknown)
       setError(e instanceof Error ? e.message : 'Ошибка запроса')

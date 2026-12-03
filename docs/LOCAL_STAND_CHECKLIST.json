@@ -1,0 +1,3708 @@
+{
+  "format": "blobbus-local-stand-checklist-v1",
+  "document": "LOCAL_STAND_COMPLETION_TZ.md",
+  "createdDate": "2026-12-03",
+  "scope": "R1_TECHNICAL_P0_P1",
+  "template": true,
+  "automaticExecution": false,
+  "reviewedRuntimeCommit": "6860a92a04df66e1f6fd2d84a07254e29566ffbf",
+  "runtimeSourceManifest": "../infra/evidence/r1-completion-2026-12-03/runtime-source-manifest.json",
+  "releaseCommit": null,
+  "runLabel": null,
+  "statusDefinitions": {
+    "NOT_RUN": "No execution has started for this stand/candidate.",
+    "PASS": "All assertions actually executed and passed on pinned inputs, with artifacts.",
+    "FAIL": "Observed violation; preserve original run and record defect.",
+    "BLOCKED": "Concrete missing resource/access/prerequisite; owner, next action and required input must be recorded."
+  },
+  "instructions": [
+    "Use a new copy for each stand/candidate; this checked-in template records no completed qualification.",
+    "Commands are examples of supported entry points; set all private prerequisites in the linked document before execution. Do not execute the JSON automatically.",
+    "Every task inherits global requiredInputs and completed dependency outputs; an empty task requiredInputs list means no additional inputs. A global item with requiredByTaskIds is blocking only for those tasks: its unresolved value may remain pending during init and other independent tasks. Inputs without that explicit scope retain their existing prerequisites.",
+    "Each execution record must contain command, start/end timestamps with timezone, exitCode, release/config/runtime pins, assertions, status and artifact SHA-256.",
+    "Task family references are context, not a substitute for final per-REQ/T implementation/assertion/evidence traceability.",
+    "Record historical PASS separately with provenance and reviewer applicability decision; never rename it a new run.",
+    "Preserve FAIL/BLOCKED/UNKNOWN and raw negative research results. A rerun gets new attempt identity.",
+    "Implementation tasks LS-16/LS-17 and LS-38/LS-39/LS-40 describe required work, not an already existing CLI. Controlled RPC tests do not prove live reorg; current make resume does not resume the whole stand qualification.",
+    "Every mandatory technical task is required for R1; provider choice is optional, cloud technical assertions are not.",
+    "P2 and coursework report/presentation/rehearsal/submission are outside this technical checklist.",
+    "The owner requires research<=150000000000 bytes plus environment<=50000000000 bytes; GB is decimal, reserves are included, and no mandatory external archive may hide additional storage.",
+    "The present runtime does not implement this complete limited-space profile. LS-38..LS-41 are implementation/qualification work. A specification or planned CLI is not a measured capability.",
+    "Perform missing implementation and engineering qualification first; pin the resulting final release before the normative fresh-start run. Engineering attempts and the final campaign have separate immutable identities.",
+    "Full retention means self-contained lossless reconstruction of every original artifact and observed field, verified before removing its expanded copy. Seed+hash, regenerated ideal traces or summary-only export are not full intermediate-result preservation.",
+    "The controller journal must preserve every completed and interrupted attempt, exact pins, commands, timestamps, receipts and artifact digests through pause, reboot and resource exhaustion. Task statuses remain NOT_RUN/PASS/FAIL/BLOCKED; execution lifecycle is a separate record.",
+    "A graceful pause occurs at a durable checkpoint or after the current unit. Hard interruption recovers committed state; never promise recovery of RAM that was not durably recorded.",
+    "NFR/live clock windows are not stretched or spliced after a pause. Preserve interrupted raw observations and explicitly request a new timed attempt with original protocol windows.",
+    "Storage quotas include all owned paths, Docker/Kurtosis data roots and logs, temporary files, dependency/browser/security caches, PostgreSQL WAL and restore/snapshot peaks. Check actual free space on shared devices as well as both quota limits.",
+    "If lossless full retention or a required execution/replay/export peak cannot fit, preserve durable results and record the precise resource block. Do not shrink the frozen matrix, erase failures, change units or silently require off-machine storage.",
+    "Planned controller commands and entries marked implementationRequired are contracts for a future qualified release, not commands verified as available in the currently reviewed runtime.",
+    "Storage-only lossless repack is distinct from changing the scientific runtime: preserve original scientific pins, original artifact digests/receipts and all attempts, record a new decoder/migration identity, verify every original stream and commit the transition atomically under §24.12.",
+    "Portable decoder closure belongs to retained research evidence within150 GB; any separate installed working copy also consumes environment budget within50 GB. Neither file references nor offline verification may depend on hidden external caches.",
+    "REVIEWER and the final signing identity may remain pending until the tasks that actually require independent review/signing; they do not block init or unrelated work. OWNER, RELEASE_COMMIT and validated storage profile/quota identity are mandatory at init. Existing REVIEWER_KEY/TRUSTED_SIGNERS inputs remain required for LS-36 signing."
+  ],
+  "requiredInputs": [
+    {
+      "name": "RELEASE_COMMIT",
+      "value": null,
+      "requirement": "40-character final Git commit; not main branch name; new code/config/images require requalification",
+      "requiredAtInitialization": true
+    },
+    {
+      "name": "BB_CONFIG_FILE",
+      "value": null,
+      "requirement": "Absolute private profile JSON with exact deployment/application/schema pins"
+    },
+    {
+      "name": "BB_INFRA_STATE_DIR",
+      "value": null,
+      "requirement": "Dedicated private installation state, not the existing user installation"
+    },
+    {
+      "name": "BB_ENV",
+      "value": null,
+      "requirement": "Ops profile selection; PROFILE is the Make variable"
+    },
+    {
+      "name": "BB_PUBLIC_ORIGIN",
+      "value": null,
+      "requirement": "Actual HTTPS origin; prepare TLS proxy/certificate before first local-full make start"
+    },
+    {
+      "name": "EVIDENCE_ROOT",
+      "value": null,
+      "requirement": "New evidence directory outside checkout and accounted within STUDY_ROOT research quota; sanitized public exports and private originals have separate permissions but no hidden extra disk allowance."
+    },
+    {
+      "name": "STUDY_ROOT",
+      "value": null,
+      "requirement": "Canonical local root for the whole study, retained evidence, control journal and working/replay/packing areas, enforced total <=150000000000 bytes under §24; old 10 TB expanded estimate is not a local capacity requirement."
+    },
+    {
+      "name": "OWNER",
+      "value": null,
+      "requirement": "Real responsible operator/deployment owner",
+      "requiredAtInitialization": true
+    },
+    {
+      "name": "REVIEWER",
+      "value": null,
+      "requirement": "Real independent reviewer with authorized signing identity for review/acceptance; may remain pending before the tasks listed in requiredByTaskIds. No invented reviewer or signature.",
+      "requiredAtInitialization": false,
+      "requiredByTaskIds": [
+        "LS-30",
+        "LS-36",
+        "LS-43"
+      ],
+      "pendingDoesNotBlockIndependentTasks": true
+    },
+    {
+      "name": "ENV_ROOT",
+      "value": null,
+      "requirement": "Canonical owned environment root and explicit mapping of all additional project paths/volumes; total environment footprint <=50000000000 bytes, including Docker/Kurtosis, dependencies, logs, tmp, DB/WAL and restore staging."
+    },
+    {
+      "name": "STAND_PROFILE_FILE",
+      "value": null,
+      "requirement": "Versioned local-150gb-plus-50gb-v1 profile JSON with exact byte limits, private roots/mounts, subbudgets, OS quota mapping, emergency reserve and measured admission reservations.",
+      "requiredAtInitialization": true
+    },
+    {
+      "name": "STAND_STATE_FILE",
+      "value": null,
+      "requirement": "Durable controller state file for the new normative run, normally STUDY_ROOT/RUN_LABEL/control/stand-state.sqlite; source pins and stage journal survive reboot."
+    }
+  ],
+  "prerequisiteNotes": {
+    "toolchain": {
+      "node": "22.21.1",
+      "pnpm": "10.18.3",
+      "forge": "1.7.1",
+      "solc": "0.8.30",
+      "postgresqlMajor": 17,
+      "kurtosis": "1.23.0",
+      "ethereumPackage": "5.0.1",
+      "trivy": "0.76.2",
+      "playwright": "1.58.2"
+    },
+    "doctor": "pnpm --silent run doctor -- ...; pnpm doctor is a different built-in command.",
+    "pythonPnpmScripts": "security:install/scan and release:prepare/configure/verify/test:electra take flags directly, without an extra literal --.",
+    "makeLifecycle": "On main with default configuration make start recreates fixture; make resume preserves it. Use explicit CONFIG and separate state for stand qualification.",
+    "cloudStandaloneEnvironment": [
+      "BB_CONTROL_DB_URL_FILE",
+      "BB_SESSION_KEY_FILE",
+      "BB_CONTROL_DIGEST_KEY_FILE",
+      "BB_APP_MANIFEST_FILE",
+      "BB_APP_MANIFEST_SHA256",
+      "BB_SCHEMA_DIR"
+    ],
+    "cloudTokenFiles": "CLOUD_OWNER_SESSION_FILE and CLOUD_OWNER_CSRF_FILE are raw files; BB_OPS_SESSION_FILE is JSON and is not interchangeable.",
+    "cloudRotation": "File replacement is not hot reload; restart BFF/recreate runtime+provision pools with preserved state.",
+    "cloudNativeBackup": "PGHOST DNS/IPv4, or DNS AAAA for IPv6 deployment; backup login requires SET ROLE bb_cloud_migrator.",
+    "fullLocalBackup": "PGHOST local socket/127.0.0.1, PGDATABASE, PGUSER with SET ROLE bb_migrator; TCP also PGPORT/PGPASSFILE.",
+    "archiveCapture": "Go is required for go version -m on pinned MinIO binary even if prebuilt.",
+    "researchPins": "Changed scientific engine/generator/analysis/configuration requires a new runtime snapshot and campaign identity. A verified storage-only repack may preserve original scientific pins and study identity with a separately versioned migration/decoder identity under §24.12; never rewrite original receipts or hashes.",
+    "storageProfile": "Hard decimal 150e9 research +50e9 ancillary, reserves included. All paths and volume peaks count; no mandatory external archive. New format/controller require implementation and qualification before final campaign.",
+    "standResume": "App make resume is not full stand resume. The planned scripts/stand/control.py CLI must be implemented, qualified and release-pinned first; its journal distinguishes execution lifecycle from acceptance status.",
+    "timedInterruptions": "Graceful after-unit for continuous NFR/live measurements; immediate interruption preserves the raw incomplete attempt and requires explicit retry, without extending original deadlines.",
+    "profileVariables": "STAND_PROFILE_FILE is the input profile JSON for the controller. Planned Make wrappers use the separate STAND_PROFILE variable; this is not the application PROFILE/BB_ENV.",
+    "storageReservation": "Count physically preallocated emergency reserve exactly once: exclude it from actualNonReserveAllocated, then add fullEmergencyReserve alongside unconsumed reservations and next-operation worst case. Physical free-space accounting remains complete."
+  },
+  "gates": {
+    "G0": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-01",
+        "LS-02",
+        "LS-03",
+        "LS-04",
+        "LS-13",
+        "LS-32",
+        "LS-35",
+        "LS-37",
+        "LS-38",
+        "LS-39",
+        "LS-41",
+        "LS-42",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    },
+    "G1": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-02",
+        "LS-11",
+        "LS-13",
+        "LS-35"
+      ],
+      "decisionEvidence": []
+    },
+    "G2": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-05",
+        "LS-06",
+        "LS-07",
+        "LS-08",
+        "LS-09",
+        "LS-11",
+        "LS-12",
+        "LS-14",
+        "LS-21",
+        "LS-22",
+        "LS-35",
+        "LS-39",
+        "LS-41"
+      ],
+      "decisionEvidence": []
+    },
+    "G3": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-13",
+        "LS-14",
+        "LS-15",
+        "LS-16",
+        "LS-17",
+        "LS-18",
+        "LS-19",
+        "LS-20",
+        "LS-27",
+        "LS-28",
+        "LS-29",
+        "LS-32",
+        "LS-39"
+      ],
+      "decisionEvidence": []
+    },
+    "G4": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-03",
+        "LS-04",
+        "LS-06",
+        "LS-07",
+        "LS-08",
+        "LS-09",
+        "LS-10",
+        "LS-11",
+        "LS-22",
+        "LS-23",
+        "LS-32",
+        "LS-34",
+        "LS-35"
+      ],
+      "decisionEvidence": []
+    },
+    "G5": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-11",
+        "LS-12",
+        "LS-15",
+        "LS-16",
+        "LS-17",
+        "LS-18",
+        "LS-19",
+        "LS-20",
+        "LS-21",
+        "LS-22",
+        "LS-23",
+        "LS-33",
+        "LS-35",
+        "LS-38",
+        "LS-39",
+        "LS-41",
+        "LS-42",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    },
+    "G6": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-21",
+        "LS-24",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    },
+    "G7": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-17",
+        "LS-18",
+        "LS-25",
+        "LS-26",
+        "LS-27",
+        "LS-28",
+        "LS-29",
+        "LS-30",
+        "LS-38",
+        "LS-39",
+        "LS-40",
+        "LS-41",
+        "LS-42",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    },
+    "G8": {
+      "status": "NOT_RUN",
+      "owner": null,
+      "tasks": [
+        "LS-01",
+        "LS-04",
+        "LS-31",
+        "LS-32",
+        "LS-33",
+        "LS-34",
+        "LS-35",
+        "LS-36",
+        "LS-37",
+        "LS-38",
+        "LS-39",
+        "LS-40",
+        "LS-41",
+        "LS-42",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    }
+  },
+  "acceptanceScenarios": {
+    "A1": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-01",
+        "LS-02",
+        "LS-03",
+        "LS-04",
+        "LS-05",
+        "LS-06",
+        "LS-13",
+        "LS-31",
+        "LS-32",
+        "LS-34",
+        "LS-35",
+        "LS-36",
+        "LS-37",
+        "LS-38",
+        "LS-39",
+        "LS-40",
+        "LS-41",
+        "LS-42",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    },
+    "A2": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-13",
+        "LS-14",
+        "LS-32",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A3": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-15",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A4": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-11",
+        "LS-12",
+        "LS-16",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A5": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-11",
+        "LS-12",
+        "LS-16",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A6": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-10",
+        "LS-11",
+        "LS-12",
+        "LS-15",
+        "LS-19",
+        "LS-21",
+        "LS-23",
+        "LS-33",
+        "LS-36",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    },
+    "A7": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-17",
+        "LS-18",
+        "LS-27",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A8": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-20",
+        "LS-21",
+        "LS-36",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    },
+    "A9": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-20",
+        "LS-23",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A10": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-17",
+        "LS-18",
+        "LS-24",
+        "LS-25",
+        "LS-26",
+        "LS-27",
+        "LS-28",
+        "LS-29",
+        "LS-30",
+        "LS-36",
+        "LS-37",
+        "LS-38",
+        "LS-39",
+        "LS-40",
+        "LS-41",
+        "LS-42",
+        "LS-43"
+      ],
+      "decisionEvidence": []
+    },
+    "A11": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-05",
+        "LS-07",
+        "LS-11",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A12": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-07",
+        "LS-10",
+        "LS-11",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A13": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-05",
+        "LS-06",
+        "LS-08",
+        "LS-09",
+        "LS-11",
+        "LS-22",
+        "LS-32",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    },
+    "A14": {
+      "status": "NOT_RUN",
+      "tasks": [
+        "LS-08",
+        "LS-09",
+        "LS-10",
+        "LS-11",
+        "LS-22",
+        "LS-36"
+      ],
+      "decisionEvidence": []
+    }
+  },
+  "courseworkGates": {
+    "C0": {
+      "status": "NOT_RUN",
+      "outsideTechnicalAcceptance": true,
+      "note": "Topic/calendar/scope and real course identifiers are external course inputs."
+    },
+    "C1": {
+      "status": "NOT_RUN",
+      "outsideTechnicalAcceptance": true,
+      "note": "Technical system evidence may be reused; course UML/artifact review is separate."
+    },
+    "C2": {
+      "status": "NOT_RUN",
+      "outsideTechnicalAcceptance": true,
+      "note": "Course report and formatting are out of scope."
+    },
+    "C3": {
+      "status": "NOT_RUN",
+      "outsideTechnicalAcceptance": true,
+      "note": "Course evidence/reproducibility requires a separate coursework decision."
+    },
+    "C4": {
+      "status": "NOT_RUN",
+      "outsideTechnicalAcceptance": true,
+      "note": "Presentation rehearsal/live defense demo is out of scope."
+    },
+    "C5": {
+      "status": "NOT_RUN",
+      "outsideTechnicalAcceptance": true,
+      "note": "Actual submission/defense/result requires external factual confirmation."
+    }
+  },
+  "tasks": [
+    {
+      "id": "LS-01",
+      "title": "Зафиксировать выпуск, владельцев, scope и evidence",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "1",
+        "2",
+        "4",
+        "24"
+      ],
+      "gates": [
+        "G0",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1"
+      ],
+      "requirementFamilies": [
+        "REQ-ACC-*",
+        "REQ-REL-*"
+      ],
+      "testIds": [],
+      "dependsOn": [],
+      "kind": "PREPARATION",
+      "requiredInputs": [
+        "RELEASE_COMMIT",
+        "RUN_LABEL",
+        "BB_INFRA_STATE_DIR",
+        "EVIDENCE_ROOT",
+        "STUDY_ROOT",
+        "OWNER",
+        "ENV_ROOT",
+        "STAND_PROFILE_FILE",
+        "STAND_STATE_FILE"
+      ],
+      "actions": [
+        "Выбрать полный RELEASE_COMMIT, чистый изолированный checkout и новую серию; сохранить runtime manifest comparison.",
+        "Заполнить installation record, реального owner, scope и отдельные state/evidence/study каталоги; reviewer/signing identity допускаются pending до независимого review, без блокировки init и независимых задач.",
+        "Определить private originals, public allowlist, бюджет, срок хранения и порядок повторов без удаления FAIL.",
+        "Разделить engineering prequalification и normative fresh-start: после разработки нового storage/controller зафиксировать окончательный commit, не продолжать прежнюю pinned campaign новым runtime.",
+        "Назначить владельцев research/environment quota и восстановительных ключей; зафиксировать ENV_ROOT, STAND_PROFILE_FILE и STAND_STATE_FILE."
+      ],
+      "commandExamples": [
+        "git rev-parse HEAD",
+        "git status --porcelain",
+        "sha256sum -c apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "passCriteria": [
+        "Commit/config/runtime inputs однозначны; frozen bytes совпадают; нет tracked diff; новые каталоги не затрагивают рабочую установку."
+      ],
+      "failConditions": [
+        "Несовпадение immutable pins, незаявленный runtime diff, подмена historical evidence новым запуском."
+      ],
+      "blockedConditions": [
+        "Нет окончательного commit, доступа к source objects или владельца целевого deployment."
+      ],
+      "expectedArtifacts": [
+        "installation-record.json",
+        "runtime-comparison.json",
+        "run-index.json",
+        "defect-register.json",
+        "frozen-checksums.log"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-02",
+      "title": "Подготовить toolchain и выполнить базовые gates",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "5",
+        "6",
+        "9"
+      ],
+      "gates": [
+        "G0",
+        "G1"
+      ],
+      "acceptanceScenarios": [
+        "A1"
+      ],
+      "requirementFamilies": [
+        "REQ-CORE-*",
+        "REQ-PROTO-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-01",
+        "LS-37"
+      ],
+      "kind": "EXISTING_COMMANDS",
+      "requiredInputs": [
+        "NODE_22_21_1",
+        "PNPM_10_18_3",
+        "FORGE_1_7_1",
+        "SOLC_0_8_30",
+        "POSTGRES_17_TOOLS",
+        "CHROMIUM"
+      ],
+      "actions": [
+        "Установить pinned toolchain и native dependencies, оба frozen lockfile, Chromium и KZG trusted setup.",
+        "Исполнить build/static/unit/contract/vector checks с exact inventory.",
+        "Doctor вызывать только через pnpm run: встроенный pnpm doctor не проверяет BlobBus.",
+        "До скачивания и сборки применить LS-37 mapping/лимиты; TMPDIR, pnpm/browser/security caches и build staging должны входить в budget. Не считать общий disk free substitute for quota."
+      ],
+      "commandExamples": [
+        "pnpm install --frozen-lockfile",
+        "pnpm build",
+        "pnpm --silent run doctor -- --profile local-demo --json",
+        "pnpm lint",
+        "pnpm typecheck",
+        "pnpm docs:check",
+        "pnpm test:unit",
+        "pnpm test:contracts",
+        "pnpm protocol:vectors"
+      ],
+      "passCriteria": [
+        "Каждая обязательная команда успешна; native crypto/runtime exports работают; source/build/component inventory сохранён."
+      ],
+      "failConditions": [
+        "Test failure, mismatch ABI/bytecode/vector/schema/native setup."
+      ],
+      "blockedConditions": [
+        "Нет нужной архитектуры, compiler/browser/PostgreSQL utilities или registry access."
+      ],
+      "expectedArtifacts": [
+        "versions.json",
+        "doctor.json",
+        "build.log",
+        "static-and-unit.log",
+        "contracts.log",
+        "vectors.log"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-03",
+      "title": "Подготовить отдельный профиль, TLS origin и безопасный lifecycle",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "7.1",
+        "7.2"
+      ],
+      "gates": [
+        "G0",
+        "G4"
+      ],
+      "acceptanceScenarios": [
+        "A1"
+      ],
+      "requirementFamilies": [
+        "REQ-OPS-*",
+        "REQ-SEC-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-02"
+      ],
+      "kind": "CONFIGURATION",
+      "requiredInputs": [
+        "BB_CONFIG_FILE",
+        "BB_INFRA_STATE_DIR",
+        "BB_PUBLIC_ORIGIN",
+        "BB_ENV",
+        "TLS_PROXY",
+        "DEPLOYMENT_PINS"
+      ],
+      "actions": [
+        "Подготовить real deployment/application/schema/admission pins и owner-only endpoint/key files.",
+        "До первого make start задать фактический BB_PUBLIC_ORIGIN=https://..., CA и готовый TLS reverse proxy.",
+        "Использовать explicit CONFIG и отдельный state dir. main make start без них пересоздаёт fixture; make resume сохраняет.",
+        "В операторской shell задать BB_ENV; PROFILE относится к Make.",
+        "Explicit CONFIG/state/profile привязать к журналу будущего stand controller. App start/resume не заменяет восстановление G0-G8, а default main make start не использовать для continuation."
+      ],
+      "commandExamples": [
+        "pnpm infra:up -- --profile local-full --config \"$BB_CONFIG_FILE\" --json",
+        "pnpm config:validate -- --profile local-full --config \"$BB_CONFIG_FILE\" --json",
+        "pnpm --silent run doctor -- --profile local-full --config \"$BB_CONFIG_FILE\" --json",
+        "make start PROFILE=local-full CONFIG=\"$BB_CONFIG_FILE\""
+      ],
+      "passCriteria": [
+        "Effective config и capabilities соответствуют deployment; TLS trust/Origin/Host проверены; restart сохраняет нужный state."
+      ],
+      "failConditions": [
+        "Различные domain/config pins, небезопасные secrets, ложная квалификация fixture как real network."
+      ],
+      "blockedConditions": [
+        "Нет TLS proxy/certificate, реальных endpoints/deployment artifacts или private files."
+      ],
+      "expectedArtifacts": [
+        "profile-sanitized.json",
+        "config-validation.json",
+        "doctor-live.json",
+        "tls-probe.json",
+        "lifecycle.log"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-04",
+      "title": "Отобрать и переквалифицировать безопасные image digests",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "13"
+      ],
+      "gates": [
+        "G0",
+        "G4",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1"
+      ],
+      "requirementFamilies": [
+        "REQ-SEC-*",
+        "REQ-REL-*",
+        "REQ-CHAIN-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-01",
+        "LS-02"
+      ],
+      "kind": "EXISTING_COMMANDS_AND_REMEDIATION",
+      "requiredInputs": [
+        "TRIVY_PATH",
+        "TRIVY_CACHE",
+        "SECURITY_OUTPUT",
+        "EXACT_IMAGE_DIGESTS"
+      ],
+      "actions": [
+        "Сканировать source и все точные images; pinned tag без digest недостаточен.",
+        "При HIGH/CRITICAL исправить source или подобрать новые exact digests и повторить relevant PG/S3/EL/CL compatibility.",
+        "Изменение production inputs требует нового RELEASE_COMMIT/candidate и повторов affected tasks."
+      ],
+      "commandExamples": [
+        "pnpm security:install --output \"$TRIVY_PATH\"",
+        "pnpm security:scan --trivy \"$TRIVY_PATH\" --cache \"$TRIVY_CACHE\" --output \"$SECURITY_OUTPUT\" --scope all --refresh-database"
+      ],
+      "passCriteria": [
+        "HIGH=0, CRITICAL=0 и secret findings=0; scanner DB не старше 48h; проверены все final images и source."
+      ],
+      "failConditions": [
+        "Любой обязательный HIGH/CRITICAL/secret finding, пропущенный image или несовпадающий digest."
+      ],
+      "blockedConditions": [
+        "Нет scanner artifact/DB, registry access или возможности квалифицировать replacement image."
+      ],
+      "expectedArtifacts": [
+        "security-result.json",
+        "source-pins.json",
+        "image-digests.json",
+        "scanner-database-provenance.json",
+        "compatibility-evidence-index.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-05",
+      "title": "Проверить migrations, роли и durable storage",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "7.2",
+        "9"
+      ],
+      "gates": [
+        "G2"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A11",
+        "A13"
+      ],
+      "requirementFamilies": [
+        "REQ-DATA-*",
+        "REQ-APP-*",
+        "REQ-CLOUD-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-02",
+        "LS-03"
+      ],
+      "kind": "EXISTING_COMMANDS",
+      "requiredInputs": [],
+      "actions": [
+        "Выполнить migrations на пустой DB, повтор и additive upgrade поддерживаемого ledger.",
+        "Проверить runtime без DDL/owner/BYPASSRLS, SQL checksums и startup refusal future schema.",
+        "Сохранить committed state после restart и bounded connection budget всех replicas."
+      ],
+      "commandExamples": [
+        "pnpm db:migrate -- --profile local-full --config \"$BB_CONFIG_FILE\" --json",
+        "pnpm test:integration"
+      ],
+      "passCriteria": [
+        "Ledgers согласованы, повтор идемпотентен, committed rows сохраняются, runtime privileges минимальны."
+      ],
+      "failConditions": [
+        "Удаление данных, future schema acceptance, checksum mismatch без отказа или privilege escalation."
+      ],
+      "blockedConditions": [
+        "Нет PostgreSQL/SQLite durability, мигратор credential или поддерживаемого previous ledger."
+      ],
+      "expectedArtifacts": [
+        "migration-ledgers-before-after.json",
+        "role-inventory.json",
+        "restart-persistence.json",
+        "integration.log"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-06",
+      "title": "Первый owner, login, account roles и операторская сессия",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "7.3",
+        "8.1"
+      ],
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A13"
+      ],
+      "requirementFamilies": [
+        "REQ-SEC-*",
+        "REQ-UI-*",
+        "REQ-APP-*",
+        "REQ-CLOUD-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-03",
+        "LS-05"
+      ],
+      "kind": "UI_AND_EXISTING_COMMANDS",
+      "requiredInputs": [
+        "BB_ENV",
+        "BB_PUBLIC_ORIGIN",
+        "BB_OPS_SESSION_FILE",
+        "OPS_CREDENTIALS_FILE"
+      ],
+      "actions": [
+        "На пустой disposable установке создать одного owner через setup code; проверить race двух bootstrap clients.",
+        "Проверить login/password/profile/logout/revoke, viewer/operator/benchmark_runner и app grants.",
+        "Создать owner-only credentials JSON и новый BB_OPS_SESSION_FILE; export BB_ENV/BB_PUBLIC_ORIGIN в текущей shell.",
+        "Серверные/чужие secrets не попадают в browser storage/URL/DOM; введённые password/setup code очищаются."
+      ],
+      "commandExamples": [
+        "make setup-code PROFILE=local-full CONFIG=\"$BB_CONFIG_FILE\"",
+        "pnpm --filter @blobbus/dashboard test:setup",
+        "pnpm --filter @blobbus/dashboard test:setup-browser",
+        "pnpm ops -- session login --credentials-file \"$OPS_CREDENTIALS_FILE\"",
+        "pnpm ops -- status --json"
+      ],
+      "passCriteria": [
+        "Ровно один owner, закрытый bootstrap, реальные CSRF/Origin/RBAC, invalidated sessions после смены security state."
+      ],
+      "failConditions": [
+        "Второй owner, повторное использование setup token, обход scopes или утечка secrets."
+      ],
+      "blockedConditions": [
+        "Нет HTTPS origin, разрешённого пустого target или owner/session input."
+      ],
+      "expectedArtifacts": [
+        "bootstrap-assertions.json",
+        "auth-rbac-observations.json",
+        "sanitized-browser-captures",
+        "ops-session-smoke.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-07",
+      "title": "Local CRUD и immutable publish races",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "8.1"
+      ],
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "acceptanceScenarios": [
+        "A11",
+        "A12"
+      ],
+      "requirementFamilies": [
+        "REQ-APP-*",
+        "REQ-DATA-*",
+        "REQ-UI-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-05",
+        "LS-06"
+      ],
+      "kind": "UI_AND_EXISTING_COMMANDS",
+      "requiredInputs": [],
+      "actions": [
+        "Create/read/update/delete DRAFT, reload и persisted restart, затем publish отдельного draft.",
+        "Проверить publish/edit/delete одной revision, ownership/CAS/stale snapshot и retry исходной команды.",
+        "Раздельно проверить quota 10000 state=DRAFT/app и configured PENDING_SIGNATURE limit, штатно 64."
+      ],
+      "commandExamples": [
+        "pnpm test:app",
+        "pnpm test:demo"
+      ],
+      "passCriteria": [
+        "Один immutable signed snapshot/outbox/event, одна receipt, сохранность истории и unsaved input при конфликте."
+      ],
+      "failConditions": [
+        "Double publish/effect, частичный commit, исчезновение опубликованной истории или silent overwrite."
+      ],
+      "blockedConditions": [
+        "Нет app manifests/scopes/private SQLite target или browser runtime."
+      ],
+      "expectedArtifacts": [
+        "crud-journey.json",
+        "publish-race.json",
+        "quota-observations.json",
+        "outbox-and-receipt-inventory.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-08",
+      "title": "TLS, cloud schema/roles и provisioning",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "8.2"
+      ],
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "acceptanceScenarios": [
+        "A13",
+        "A14"
+      ],
+      "requirementFamilies": [
+        "REQ-CLOUD-*",
+        "REQ-SEC-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-03",
+        "LS-05",
+        "LS-06"
+      ],
+      "kind": "CONFIGURATION_AND_EXISTING_COMMANDS",
+      "requiredInputs": [
+        "BB_CONTROL_DB_URL_FILE",
+        "BB_SESSION_KEY_FILE",
+        "BB_CONTROL_DIGEST_KEY_FILE",
+        "BB_APP_MANIFEST_FILE",
+        "BB_APP_MANIFEST_SHA256",
+        "BB_SCHEMA_DIR",
+        "CLOUD_DATABASE_URL_FILE",
+        "CLOUD_PROVISION_DATABASE_URL_FILE",
+        "CLOUD_MIGRATION_DATABASE_URL_FILE",
+        "CLOUD_TLS_CA_FILE",
+        "CLOUD_OWNER_SESSION_FILE",
+        "CLOUD_OWNER_CSRF_FILE",
+        "CLOUD_WORKSPACE_COMMAND_FILE"
+      ],
+      "actions": [
+        "Подготовить собственную shared PostgreSQL, separate runtime/provision/migrator roles и verify-full TLS.",
+        "Перед standalone CLI export BB_CONTROL_DB_URL_FILE, BB_SESSION_KEY_FILE, BB_CONTROL_DIGEST_KEY_FILE, BB_APP_MANIFEST_FILE, BB_APP_MANIFEST_SHA256, BB_SCHEMA_DIR той же установки.",
+        "Подготовить CLOUD_* files; raw owner session/CSRF не равны JSON BB_OPS_SESSION_FILE.",
+        "Проверить hostname/CA mismatch fail-closed, DNS/IPv4 и при заявлении literal IPv6 identity, scope/row isolation."
+      ],
+      "commandExamples": [
+        "pnpm db:migrate:cloud",
+        "pnpm cloud:provision",
+        "pnpm test:cloud"
+      ],
+      "passCriteria": [
+        "Runtime cloud grants минимальны, RLS/CAS работают, provision scoped и аудируем, TLS identity verified."
+      ],
+      "failConditions": [
+        "TLS verification выключен, cross-owner/workspace access, runtime DDL или неподтверждённое сохранение."
+      ],
+      "blockedConditions": [
+        "Нет TLS DB, private role credentials, installation keys/manifest pins или owner session."
+      ],
+      "expectedArtifacts": [
+        "cloud-schema-ledger.json",
+        "cloud-role-and-rls.json",
+        "tls-positive-negative.json",
+        "provisioning-receipts.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-09",
+      "title": "Два реальных клиента: shared view/note, partial failure и outage",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "8.3"
+      ],
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "acceptanceScenarios": [
+        "A13",
+        "A14"
+      ],
+      "requirementFamilies": [
+        "REQ-CLOUD-*",
+        "REQ-APP-*",
+        "REQ-UI-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-07",
+        "LS-08"
+      ],
+      "kind": "USER_STAND_QUALIFICATION",
+      "requiredInputs": [],
+      "actions": [
+        "С двух реальных клиентов выполнить profile/view/note create/read/update/delete, refresh/restart и conflict.",
+        "Отказать cloud DB, подтвердить сохранение unsaved data и продолжение независимого core pipeline actual receipt.",
+        "Проверить local-account success/remote-membership failure и явную reconciliation.",
+        "Сохранить фактическую топологию без требования managed provider; прежнее USER_CONFIRMED не переименовывать в новый запуск."
+      ],
+      "commandExamples": [
+        "pnpm cloud:reconcile"
+      ],
+      "passCriteria": [
+        "Shared committed state виден второму клиенту, stale revision даёт 409, отсутствие cloud не блокирует независимый основной поток."
+      ],
+      "failConditions": [
+        "Ложный save/green status, lost update, cross-workspace leakage или core coupling к cloud."
+      ],
+      "blockedConditions": [
+        "Нет второго реального клиента, доступа к целевой DB или scoped owner session."
+      ],
+      "expectedArtifacts": [
+        "two-client-observations.json",
+        "cas-and-membership-results.json",
+        "cloud-outage-recovery.json",
+        "redacted-screenshots"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-10",
+      "title": "UNKNOWN retry, policy recovery и UI error states",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "8.3",
+        "9"
+      ],
+      "gates": [
+        "G4"
+      ],
+      "acceptanceScenarios": [
+        "A6",
+        "A12",
+        "A14"
+      ],
+      "requirementFamilies": [
+        "REQ-UI-*",
+        "REQ-API-*",
+        "REQ-APP-*",
+        "REQ-CLOUD-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-07",
+        "LS-08"
+      ],
+      "kind": "UI_AND_REGRESSION",
+      "requiredInputs": [],
+      "actions": [
+        "Потерять ответ mutation/получить 5xx и повторить exact key/body/revision; edit образует новую команду.",
+        "Проверить storage denied/corrupt policy record fail-closed и явный reset после receipt/history read.",
+        "Старое подтверждение reset не удаляет command bytes, изменившиеся после чтения.",
+        "Проверить mobile widths 360/390, desktop 1366/1920, zoom 200%, keyboard, refresh/back/forward."
+      ],
+      "commandExamples": [
+        "pnpm test:e2e",
+        "pnpm test:cloud",
+        "pnpm test:app"
+      ],
+      "passCriteria": [
+        "UNKNOWN остаётся неизвестным до reconciliation, повтор безопасен, dirty input и meaningful status сохранены."
+      ],
+      "failConditions": [
+        "Новый idempotency key для retry UNKNOWN, implicit policy command deletion, скрытый конфликт или недоступное действие."
+      ],
+      "blockedConditions": [
+        "Нет browser/TLS/regression dependencies или управляемого fault proxy."
+      ],
+      "expectedArtifacts": [
+        "retry-key-body-observations.json",
+        "policy-storage-and-reset-race.json",
+        "responsive-accessibility-checks.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-11",
+      "title": "Полный регрессионный контур release",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "6",
+        "9"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G4",
+        "G5"
+      ],
+      "acceptanceScenarios": [
+        "A4",
+        "A5",
+        "A6",
+        "A11",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "requirementFamilies": [
+        "REQ-PROTO-*",
+        "REQ-DATA-*",
+        "REQ-SEC-*",
+        "REQ-TEST-*",
+        "REQ-APP-*",
+        "REQ-CLOUD-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-02",
+        "LS-05"
+      ],
+      "kind": "EXISTING_COMMANDS",
+      "requiredInputs": [],
+      "actions": [
+        "Выполнить полный набор поддерживаемых tests на pinned code, учитывая native/ptrace dependencies.",
+        "Включить Reader metadata identity, 5xx retry, policy storage/reset, IPv6 TLS и metrics regressions.",
+        "Проверить HEAD как read, best-effort metrics failure preserving HTTP error, detach всех pool observers.",
+        "Controlled RPC tests не считать живым A7 reorg."
+      ],
+      "commandExamples": [
+        "pnpm test:unit",
+        "pnpm test:integration",
+        "pnpm test:contracts",
+        "pnpm protocol:vectors",
+        "pnpm test:property",
+        "pnpm test:e2e",
+        "pnpm test:app",
+        "pnpm test:cloud",
+        "pnpm test:ops:recovery"
+      ],
+      "passCriteria": [
+        "Все обязательные assertions проходят без skips; результаты связываются с release inputs."
+      ],
+      "failConditions": [
+        "Любая воспроизводимая regression, неверная identity или mutation из telemetry."
+      ],
+      "blockedConditions": [
+        "Недоступны native PostgreSQL, browser, minio/ptrace или требуемая fixture capability."
+      ],
+      "expectedArtifacts": [
+        "regression-command-index.json",
+        "raw-regression-logs",
+        "test-results.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-12",
+      "title": "Crash boundaries и durable UNKNOWN: локальная fault matrix",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "12.1"
+      ],
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "acceptanceScenarios": [
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "requirementFamilies": [
+        "REQ-DATA-*",
+        "REQ-SDK-*",
+        "REQ-API-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-05",
+        "LS-11"
+      ],
+      "kind": "EXISTING_COMMANDS",
+      "requiredInputs": [],
+      "actions": [
+        "Проверить admission/sign/send/receipt/consumer commit/ACK boundaries и durable retry.",
+        "Сопоставить SQLite outbox, PostgreSQL queue/attempt, consumer inbox/cursor и ACK.",
+        "Записать scope controlled tests отдельно от реальной сети."
+      ],
+      "commandExamples": [
+        "pnpm test:fault",
+        "pnpm test:restart:reader",
+        "pnpm test:restart:consumer",
+        "pnpm test:replacement"
+      ],
+      "passCriteria": [
+        "Ни один committed event не теряется; повтор не создаёт второй business effect; UNKNOWN family сохраняет nonce/bytes."
+      ],
+      "failConditions": [
+        "Потеря durable state, unsafe nonce reuse, double apply или ложный terminal success."
+      ],
+      "blockedConditions": [
+        "Нет fault injection capability, native DB или ptrace/strace."
+      ],
+      "expectedArtifacts": [
+        "fault-matrix.json",
+        "restart-assertions.json",
+        "unknown-ledger-observations.json",
+        "replacement-regression.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-13",
+      "title": "Квалифицировать настоящие EL/CL/Registry и полный pipeline",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "10.1",
+        "10.2"
+      ],
+      "gates": [
+        "G0",
+        "G1",
+        "G3"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A2"
+      ],
+      "requirementFamilies": [
+        "REQ-CHAIN-*",
+        "REQ-PROTO-*",
+        "REQ-CORE-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-03",
+        "LS-04",
+        "LS-11"
+      ],
+      "kind": "LIVE_EXISTING_HARNESS",
+      "requiredInputs": [],
+      "actions": [
+        "Поднять pinned disposable Kurtosis network; проверить active Electra, execution payload, genesis and Registry code/domain.",
+        "Выполнить настоящий type2/type3 roundtrip и full application path.",
+        "Для следующих fixtures создать отдельную long-lived сеть: M0 harness сам завершает свою сеть.",
+        "Держать один active live arm; учитывать все Kurtosis/EL/CL/validator images, volumes и logs в environment quota. Для reorg несколько nodes допустимы только внутри проверенного peak; evidence запечатывать до удаления disposable mutable state."
+      ],
+      "commandExamples": [
+        "bash infra/m0/run.sh",
+        "pnpm test:dev:electra",
+        "pnpm test:dr:electra"
+      ],
+      "passCriteria": [
+        "Real blob/proof retrieval, independent decode/signature/finality и consumer APPLIED/ACK; actual receipt arithmetic."
+      ],
+      "failConditions": [
+        "Optimistic/fork mismatch, неполные blob bytes, wrong Registry/domain или имитация finality."
+      ],
+      "blockedConditions": [
+        "Нет Docker/Kurtosis images/resources либо квалифицированных client capabilities."
+      ],
+      "expectedArtifacts": [
+        "capabilities.json",
+        "registry-observation.json",
+        "m0-roundtrip.json",
+        "application-publication.json",
+        "sender-recovery.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-14",
+      "title": "A2: exact 60 events и независимый consumer",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "10.2",
+        "10.3"
+      ],
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "acceptanceScenarios": [
+        "A2"
+      ],
+      "requirementFamilies": [
+        "REQ-CORE-*",
+        "REQ-DATA-*",
+        "REQ-PROTO-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-13"
+      ],
+      "kind": "LIVE_EXISTING_HARNESS",
+      "requiredInputs": [],
+      "actions": [
+        "На отдельной свежей qualified сети выполнить A2 publisher и два independent consumer runs.",
+        "Сохранить первый consumer report до повторного запуска; compare не должен сравнивать файл с самим собой."
+      ],
+      "commandExamples": [
+        "BB_QUALIFY_SCENARIO=A2 bash apps/publisher/test/qualify-dispatch.sh",
+        "bash packages/db/test/postgres.sh ../../apps/reader/test/qualify-consumer.mjs",
+        "node apps/reader/test/compare-a2.mjs \"$PUBLISHER_A2\" \"$CONSUMER_A2_FIRST\" \"$CONSUMER_A2_SECOND\""
+      ],
+      "passCriteria": [
+        "60 unique identities, 60 inbox, 6 cursors sequence10, 18 COMPLETED/6 CREATED и 18 result units; второй run не меняет effects."
+      ],
+      "failConditions": [
+        "Пропуск, double effect, неверный cursor или результат прикладного fixture."
+      ],
+      "blockedConditions": [
+        "Нет fresh network, Unix socket support нужного harness или exact app/producer fixtures."
+      ],
+      "expectedArtifacts": [
+        "publisher-a2.json",
+        "consumer-a2-first.json",
+        "consumer-a2.json",
+        "a2-comparison.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-15",
+      "title": "A3 CALLDATA duplicate и отдельный DIRECT fallback",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "10.4"
+      ],
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "acceptanceScenarios": [
+        "A3",
+        "A6"
+      ],
+      "requirementFamilies": [
+        "REQ-SDK-*",
+        "REQ-PROTO-*",
+        "REQ-CHAIN-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-13",
+        "LS-14"
+      ],
+      "kind": "LIVE_EXISTING_HARNESS",
+      "requiredInputs": [],
+      "actions": [
+        "Для A3 в новой сети сначала создать A2 fixture, затем CALLDATA duplicates с отдельным payer.",
+        "Для DIRECT использовать ещё одну свежую сеть и самостоятельный durable fallback sender.",
+        "Сохранить actual costs обоих occurrences, same eventId/signature, explicit paid duplicate policy и budgets."
+      ],
+      "commandExamples": [
+        "BB_QUALIFY_SCENARIO=A2 bash apps/publisher/test/qualify-dispatch.sh",
+        "bash apps/publisher/test/qualify-a3.sh",
+        "node apps/reader/test/compare-a3.mjs capture \"$BB_DEVNET_DIR\" \"$A3_REPORT\"",
+        "node apps/reader/test/compare-a3.mjs verify \"$A3_REPORT\"",
+        "BB_QUALIFY_SCENARIO=DIRECT bash apps/publisher/test/qualify-dispatch.sh"
+      ],
+      "passCriteria": [
+        "A3:120 occurrences/60 effects; DIRECT safe idempotency/nonce; поздний publisher не дублирует business application."
+      ],
+      "failConditions": [
+        "Changed event bytes, unapproved fallback, hidden duplicate cost или второй effect."
+      ],
+      "blockedConditions": [
+        "Нет отдельных fresh fixtures/payers/budget или live txpool capability."
+      ],
+      "expectedArtifacts": [
+        "a3-report.json",
+        "direct-report.json",
+        "payer-ledger-reconciliation.json",
+        "fallback-policy-observations.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-16",
+      "title": "A4/A5: реальные GAP и equivocation fixtures",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "10.5"
+      ],
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "acceptanceScenarios": [
+        "A4",
+        "A5"
+      ],
+      "requirementFamilies": [
+        "REQ-PROTO-*",
+        "REQ-DATA-*",
+        "REQ-API-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-13"
+      ],
+      "kind": "STAND_SCENARIO_IMPLEMENTATION",
+      "requiredInputs": [],
+      "actions": [
+        "Подготовить отдельно реальные signed submissions: seq3 до seq2 после seq1, затем доставка seq2.",
+        "Для equivocation создать две разрешённые signed версии одного sequence; сохранить обе как evidence.",
+        "A4/A5 не являются поддерживаемыми значениями BB_QUALIFY_SCENARIO: оформить standalone stand procedure/driver и review, не изобретать CLI."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "GAP удерживает cursor на1, после valid seq2 progression до3; конфликт сохраняется, второй effect отсутствует."
+      ],
+      "failConditions": [
+        "Cursor перепрыгивает gap, конфликт затирается или применяется второе несовместимое событие."
+      ],
+      "blockedConditions": [
+        "Нет reviewed standalone fixture driver, authorized test signing identity или fresh network."
+      ],
+      "expectedArtifacts": [
+        "a4-scenario-definition.json",
+        "a4-chain-and-cursor-observations.json",
+        "a5-signed-conflict-evidence.json",
+        "fixture-driver-source-and-hash"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-17",
+      "title": "Реализовать живой competing-branch reorg driver",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "11.1",
+        "11.2",
+        "11.3",
+        "11.4"
+      ],
+      "gates": [
+        "G3",
+        "G5",
+        "G7"
+      ],
+      "acceptanceScenarios": [
+        "A7",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-CHAIN-*",
+        "REQ-TEST-*",
+        "REQ-BENCH-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-13"
+      ],
+      "kind": "IMPLEMENTATION_REQUIRED",
+      "requiredInputs": [
+        "REORG_DRIVER",
+        "REORG_DRIVER_SHA256",
+        "REORG_TOPOLOGY",
+        "PRIVATE_VALIDATOR_KEYS"
+      ],
+      "actions": [
+        "Создать deterministic controller реальных EL/CL/validator nodes, partition/rejoin и canonical competing branch выше finalized.",
+        "Реализовать input contract, scope guard, pinned executable SHA, argv без shell, deadline и persistent crash journal.",
+        "W7 contract: BB_RESEARCH_CHAIN_ID/REORG_DEPTH/REORG_HEAD/REORG_HEAD_NUMBER/FINALIZED_HASH/SCOPE, depth 1 same-height replacement.",
+        "Исполнение ограничено disposable local network; validator keys не дублируются; operator cleanup восстанавливает topology.",
+        "Новой готовой CLI пока нет; scripts/test:fault и synthetic RPC не заменяют разработку."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Reviewable source + tests, real competing blocks и bounded lifecycle; resumes не сдвигают schedule и не выполняют повторную mutation молча."
+      ],
+      "failConditions": [
+        "Mock block generation вместо live EL/CL, finalized divergence, double-sign risk, shell injection или lost journal."
+      ],
+      "blockedConditions": [
+        "Нет совместимых client control APIs, topology/resources либо детерминированного branch control."
+      ],
+      "expectedArtifacts": [
+        "reorg-driver-source",
+        "reorg-driver.sha256",
+        "topology.json",
+        "driver-contract.json",
+        "lifecycle-tests.json",
+        "review-decision.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-18",
+      "title": "Квалифицировать A7 и W7 depth1 на live chain",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "11.5",
+        "17.3"
+      ],
+      "gates": [
+        "G3",
+        "G5",
+        "G7"
+      ],
+      "acceptanceScenarios": [
+        "A7",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-CHAIN-*",
+        "REQ-DATA-*",
+        "REQ-BENCH-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-17"
+      ],
+      "kind": "LIVE_NEW_DRIVER",
+      "requiredInputs": [],
+      "actions": [
+        "Создать orphan occurrence A, сменить canonical head реальной конкурирующей ветвью, дождаться finalized occurrence B.",
+        "Проверить scan rewind/common ancestor, сохранённый orphan, отсутствие irreversible effect до finality и exactly one final apply.",
+        "Отдельно выполнить controlled finalized contradiction/HALT как негативный test, не называть его фактическим consensus break."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Headers/bodies/CL roots показывают real reorg; parent/finalized stable для W7 depth1, cursor восстанавливается, final effect один."
+      ],
+      "failConditions": [
+        "Новый finalized hash, пропущенный диапазон, lost orphan, duplicate/pre-final application или unsafe nonce reuse."
+      ],
+      "blockedConditions": [
+        "Driver/topology не прошёл review или невозможен настоящий canonical switch."
+      ],
+      "expectedArtifacts": [
+        "el-cl-before-after.json",
+        "orphan-and-canonical-receipts.json",
+        "driver-journal.json",
+        "reader-transition-timeline.json",
+        "consumer-effect-proof.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-19",
+      "title": "Live UNKNOWN, sender restart и fee replacement",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "12.1"
+      ],
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "acceptanceScenarios": [
+        "A6"
+      ],
+      "requirementFamilies": [
+        "REQ-SDK-*",
+        "REQ-OPS-*",
+        "REQ-DATA-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-12",
+        "LS-13"
+      ],
+      "kind": "LIVE_SCENARIO",
+      "requiredInputs": [],
+      "actions": [
+        "Передать tx upstream и потерять ответ caller; crash/restart sender с сохранёнными bytes/nonce family.",
+        "Через ops preview/apply проверить replacement только fee fields, actual txpool bump и один canonical receipt.",
+        "Сопоставить provisional/finalized/upperReserved budget и фактические расходы; retry delta не резервируется дважды."
+      ],
+      "commandExamples": [
+        "pnpm test:dr:electra",
+        "pnpm test:replacement"
+      ],
+      "passCriteria": [
+        "UNKNOWN разрешён наблюдением сети, payload/blob/nonce/to/value/gasLimit immutable, один canonical nonce winner."
+      ],
+      "failConditions": [
+        "Новая mutation вместо UNKNOWN retry, изменённый payload, nonce reuse или double budget debit."
+      ],
+      "blockedConditions": [
+        "Нет lost-reply proxy, действующего txpool/fee budget или scoped operator."
+      ],
+      "expectedArtifacts": [
+        "live-unknown-timeline.json",
+        "sender-restart-proof.json",
+        "replacement-plan-receipts.json",
+        "canonical-cost-reconciliation.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-20",
+      "title": "A8/A9: archive, checkpoints и independent rebuild",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "12.2",
+        "12.4"
+      ],
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "acceptanceScenarios": [
+        "A8",
+        "A9"
+      ],
+      "requirementFamilies": [
+        "REQ-ARCH-*",
+        "REQ-DATA-*",
+        "REQ-PROTO-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-13",
+        "LS-14"
+      ],
+      "kind": "LIVE_AND_NATIVE_HARNESS",
+      "requiredInputs": [
+        "BB_MINIO_BIN",
+        "GO",
+        "ARCHIVE_PRIMARY",
+        "ARCHIVE_SECONDARY"
+      ],
+      "actions": [
+        "В новой CHECKPOINTS fixture опубликовать signed prefixes, архивировать и read-back exact bytes.",
+        "Восстановить пустого reader без publisher DB; проверить 6 signed prefixes и исходную projection.",
+        "Отключить network и оба archive: UNAVAILABLE/GAP без ложной completeness; восстановить доступ.",
+        "Для compare-archive capture нужен Go даже при готовом pinned MinIO binary."
+      ],
+      "commandExamples": [
+        "BB_QUALIFY_SCENARIO=CHECKPOINTS bash apps/publisher/test/qualify-dispatch.sh",
+        "bash packages/db/test/postgres.sh ../../apps/reader/test/qualify-consumer.mjs",
+        "node packages/archive/test/with-minio.mjs bash apps/publisher/test/qualify-archive.sh",
+        "node apps/reader/test/compare-archive.mjs capture \"$CHECKPOINT_PROOF\"",
+        "node apps/reader/test/compare-archive.mjs verify \"$CHECKPOINT_PROOF\"",
+        "pnpm test:archive",
+        "pnpm test:backup:archive",
+        "pnpm test:backup:prefix"
+      ],
+      "passCriteria": [
+        "Exact blob/KZG/manifest/domain verification; durable retry/read-back; signed prefix соответствует всем отсутствующим/восстановленным событиям."
+      ],
+      "failConditions": [
+        "Corrupt bytes accepted, archive elevates finality, пропуск gap или удаление protected history."
+      ],
+      "blockedConditions": [
+        "Нет pinned MinIO/Go metadata, native socket capability, secondary archive или checkpoint fixture."
+      ],
+      "expectedArtifacts": [
+        "checkpoint-proof.json",
+        "archive-export-manifest.json",
+        "independent-rebuild.json",
+        "a9-unavailability-recovery.json",
+        "retention-and-holds.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-21",
+      "title": "Полный local backup/restore и измеренный DR",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "12.3",
+        "12.4",
+        "15.3"
+      ],
+      "gates": [
+        "G2",
+        "G5",
+        "G6"
+      ],
+      "acceptanceScenarios": [
+        "A6",
+        "A8"
+      ],
+      "requirementFamilies": [
+        "REQ-OPS-*",
+        "REQ-DATA-*",
+        "REQ-NFR-*"
+      ],
+      "testIds": [
+        "T-NFR-003",
+        "T-NFR-004"
+      ],
+      "dependsOn": [
+        "LS-06",
+        "LS-12",
+        "LS-20"
+      ],
+      "kind": "USER_STAND_RECOVERY",
+      "requiredInputs": [
+        "PGHOST",
+        "PGDATABASE",
+        "PGUSER",
+        "PGPORT",
+        "PGPASSFILE",
+        "FULL_BACKUP_SOURCE",
+        "RECOVERY_KEY_FILE",
+        "NEW_RESTORE_TARGET"
+      ],
+      "actions": [
+        "Подготовить source PGHOST Unix/127.0.0.1, PGDATABASE, PGUSER с SET ROLE bb_migrator; для TCP PGPORT/PGPASSFILE.",
+        "Source apps dir содержит producer.sqlite+consumer.sqlite; backup parent private 0700, recovery key 0600.",
+        "Снять/verify encrypted full backup, восстановить в новый isolated target, reconcile nonce/cursors/ACK/archive и проверить prefix.",
+        "Измерить restart RTO <=60 s и DR RPO <=24 h / RTO <=4 h; rollback не удаляет durable attempts.",
+        "Учитывать одновременно original, encrypted backup, sealed copy и restore stage в квотах. Исходные данные не освобождать до roundtrip/restore verification; промежуточный stage не считать verified backup."
+      ],
+      "commandExamples": [
+        "pnpm test:backup:postgres",
+        "pnpm test:backup:sqlite",
+        "pnpm test:backup:full",
+        "pnpm test:backup:prefix",
+        "pnpm test:ops:recovery"
+      ],
+      "passCriteria": [
+        "Verified restore сохраняет identities/data/keys/history, committed events и один effect; нормативные RPO/RTO выполнены."
+      ],
+      "failConditions": [
+        "Unverified promotion, nonce reuse, lost prefix, неизвестный RPO или превышение RTO."
+      ],
+      "blockedConditions": [
+        "Нет native PG utilities/source role/recovery key/storage или разрешённого isolated target."
+      ],
+      "expectedArtifacts": [
+        "full-backup-manifest.json",
+        "full-verify.json",
+        "restore-assertions.json",
+        "recovery-prefix.json",
+        "rpo-rto-measurements.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-22",
+      "title": "Cloud backup, restore и credential rotation",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "12.5"
+      ],
+      "gates": [
+        "G2",
+        "G4",
+        "G5"
+      ],
+      "acceptanceScenarios": [
+        "A13",
+        "A14"
+      ],
+      "requirementFamilies": [
+        "REQ-CLOUD-*",
+        "REQ-SEC-*",
+        "REQ-OPS-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-08",
+        "LS-09"
+      ],
+      "kind": "USER_STAND_RECOVERY",
+      "requiredInputs": [],
+      "actions": [
+        "Native cloud backup использует DNS/IPv4 PGHOST; IPv6 deployment обслуживается DNS с AAAA и matching SAN.",
+        "Backup login имеет SET ROLE bb_cloud_migrator и owner-only passfile; snapshot/restore сохраняет remote CAS/workspace data.",
+        "После ALTER ROLE и смены secret files выполнить controlled BFF restart/recreate pools: DSN читается один раз.",
+        "Проверить new credential verified TLS и отказ старого; event identity/control/session keys сохраняются.",
+        "Остановку backup/restore фиксировать в controller journal; ambiguous cloud mutations reconcile before retry, credentials не входят в public evidence. Любые локальные backup/stage bytes включить в квоты."
+      ],
+      "commandExamples": [
+        "pnpm test:backup:cloud"
+      ],
+      "passCriteria": [
+        "Verified isolated restore отражает committed shared state; secret rotation действует после pool recreation без потери installation identity."
+      ],
+      "failConditions": [
+        "Data loss, TLS downgrade, принятый старый credential после закрытия sessions или ошибочная hot-reload claim."
+      ],
+      "blockedConditions": [
+        "Нет backup role/CA/passfile/native tools или isolated target."
+      ],
+      "expectedArtifacts": [
+        "cloud-backup-manifest.json",
+        "cloud-restore-proof.json",
+        "credential-rotation-timeline.json",
+        "tls-reconnect-proof.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-23",
+      "title": "Наблюдаемость, alerts и operator runbooks",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "14"
+      ],
+      "gates": [
+        "G4",
+        "G5"
+      ],
+      "acceptanceScenarios": [
+        "A6",
+        "A9"
+      ],
+      "requirementFamilies": [
+        "REQ-OPS-*",
+        "REQ-SEC-*",
+        "REQ-UI-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-06",
+        "LS-07",
+        "LS-08",
+        "LS-12"
+      ],
+      "kind": "USER_STAND_OBSERVABILITY",
+      "requiredInputs": [
+        "BB_METRICS_TOKEN_FILE",
+        "BB_RECOVERY_OBSERVATION_FILE",
+        "METRICS_PORTS",
+        "ALERT_RECEIVER"
+      ],
+      "actions": [
+        "Настроить metrics token и distinct loopback ports; проверить отсутствие unauthenticated scrape и fixed 512 series budget.",
+        "Сверить HTTP request/error/conflict, pool acquisition/waiting, ACKed successful commit и committed draft gauges с actual state.",
+        "После process restart counters reset; прежние labels означают reset той же Prometheus series.",
+        "Проверить alert triggers, локальный согласованный receiver и operator restart/recovery/UNKNOWN/GAP actions."
+      ],
+      "commandExamples": [
+        "pnpm ops -- status --json"
+      ],
+      "passCriteria": [
+        "Metrics отражают наблюдаемый scope, collection failure 503 + collection_success=0, UNKNOWN/finality не выводятся из telemetry.",
+        "Alerts и runbooks имеют измеренные observations и actor/reason/revision receipt."
+      ],
+      "failConditions": [
+        "Secrets/high-cardinality labels, fake success/finality, новые RPC/mutations из scrape или silent collection failure."
+      ],
+      "blockedConditions": [
+        "Нет metrics key, observation file, receiver или нужных fault inputs."
+      ],
+      "expectedArtifacts": [
+        "metrics-before-after.prom",
+        "metrics-semantics-assertions.json",
+        "alert-delivery.json",
+        "operator-drill.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-24",
+      "title": "G6: reference performance и overload",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "15"
+      ],
+      "gates": [
+        "G6"
+      ],
+      "acceptanceScenarios": [
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-NFR-*",
+        "REQ-SCH-*",
+        "REQ-API-*"
+      ],
+      "testIds": [
+        "T-NFR-001",
+        "T-NFR-002",
+        "T-NFR-003",
+        "T-NFR-004",
+        "T-NFR-005"
+      ],
+      "dependsOn": [
+        "LS-11",
+        "LS-21",
+        "LS-23"
+      ],
+      "kind": "RESOURCE_QUALIFICATION",
+      "requiredInputs": [
+        "NFR_OUTPUT",
+        "REFERENCE_CGROUP",
+        "SSD_DATA_DIRECTORY"
+      ],
+      "actions": [
+        "Выделить 4 vCPU / 8 GiB cgroup v2 с nproc 4 и SSD для фактической PG data directory; PG+Node в общем measurement scope.",
+        "Выполнить полный admission 60 s warmup + 600 s и scheduler 100000 queue / 600 ticks без smoke/diagnostic flags.",
+        "Измерить overload/global-cap/hot-producer/slowRPC+archive: bounded memory/queue, drops/reasons и drain.",
+        "Приложить отдельные T-NFR-003/004 recovery measurements из LS-21, не считать их частью nfr.sh.",
+        "Pause по умолчанию после полного measurement unit; немедленный stop сохраняет raw prefix как interrupted. Возобновление не склеивает интервалы и не продлевает observation window; повтор имеет новую attempt identity."
+      ],
+      "commandExamples": [
+        "BB_TEST_PG_TRANSPORT=tcp pnpm test:nfr all \"$NFR_OUTPUT\""
+      ],
+      "passCriteria": [
+        "Admission >=100 новых durable accepted/s, server p95 <=250 ms; scheduler p95 <=100 ms, discovery <=4096; correct resource profile и runtimeChangedDuringRun=[].",
+        "Overload bounded, no loss/hidden rejection; RTO/RPO criteria подтверждены отдельно."
+      ],
+      "failConditions": [
+        "Любой SLO failure, tmpfs вместо SSD, неправильный cgroup или исключение медленных samples."
+      ],
+      "blockedConditions": [
+        "Нет reference CPU/RAM/cgroup/SSD visibility либо свободного изолированного хоста."
+      ],
+      "expectedArtifacts": [
+        "host-profile.json",
+        "admission.json",
+        "admission.json.gz",
+        "scheduler.json",
+        "resource-timeseries",
+        "overload-report.json",
+        "timed-interruption-and-retry-evidence.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-25",
+      "title": "G7: зафиксировать новый runtime/полный plan после квалификации профиля 150 GB + 50 GB",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "16.1",
+        "16.2",
+        "16.3",
+        "24"
+      ],
+      "gates": [
+        "G7"
+      ],
+      "acceptanceScenarios": [
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-01",
+        "LS-04",
+        "LS-11",
+        "LS-42"
+      ],
+      "kind": "RESEARCH_PREPARATION",
+      "requiredInputs": [
+        "RESEARCH_RUNTIME",
+        "CAMPAIGN_DIR",
+        "PLAN_SHA256",
+        "STUDY_ROOT",
+        "ENV_ROOT",
+        "STAND_PROFILE_FILE",
+        "STAND_STATE_FILE",
+        "STORAGE_CAPACITY_QUALIFICATION"
+      ],
+      "actions": [
+        "Сохранить frozen inputs, новый immutable runtime capture и новую campaign dir; старые кампании новым анализом не продолжать.",
+        "Согласовать 5024 groups: 750 training / 3000 held-out / 1274 research; учесть19500 training + 24000 default held-out policy executions.",
+        "Квалифицировать локальный peak: research<=150000000000, environment<=50000000000 bytes, все резервы внутри. Для нового формата подтвердить объём полного retained result и максимумы generation/packing/replay/export; старый 10 TB estimate сохранить как diagnostic baseline. Memory 2048 MiB означает V8 heap, не полный RSS.",
+        "Для нормативной полной кампании использовать только новый реализованный и квалифицированный controller/storage release. Старый campaign preflight не обходить изменением констант или удалением raw файлов."
+      ],
+      "commandExamples": [
+        "sha256sum -c apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "passCriteria": [
+        "Plan/runtime/analysis pins exact; все 5024 groups и обязательные configurations/seeds объявлены; перед первым run new format/controller qualified; измеренные консервативные retained+working+replay/packing reservations укладываются в обе квоты. Capacity pilot не называется полным G7."
+      ],
+      "failConditions": [
+        "Изменение frozen design, reuse старого pin новым analysis или скрытое уменьшение матрицы."
+      ],
+      "blockedConditions": [
+        "Новый storage/controller ещё не реализован или не квалифицирован; measured retained forecast либо peak превышает 150/50; не покрыт формат full evidence/replay; недостаток CPU/time или actual free space. Сохранить конкретный blocker без урезания матрицы."
+      ],
+      "expectedArtifacts": [
+        "runtime-manifest.json",
+        "campaign-plan.json",
+        "plan-pin.txt",
+        "resource-preflight.json",
+        "resource-budget.json",
+        "storage-format-version.json",
+        "capacity-qualification.json",
+        "runtime-pin-and-controller-capabilities.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null,
+      "legacyEntryPoints": {
+        "status": "DIAGNOSTIC_ONLY_FOR_LIMITED_PROFILE",
+        "note": "The existing capture_runtime.py and campaign.py entry points remain available for the legacy expanded format; their presence does not satisfy the 150/50 controller contract.",
+        "commands": [
+          "python3 -B apps/benchmark-runner/analysis/capture_runtime.py \"$RESEARCH_RUNTIME\"",
+          "python3 -B \"$RESEARCH_RUNTIME/apps/benchmark-runner/analysis/campaign.py\" preflight \"$CAMPAIGN_DIR\" --plan-sha256 \"$PLAN_SHA256\" --min-free-bytes 1073741824"
+        ]
+      }
+    },
+    {
+      "id": "LS-26",
+      "title": "G7: исполнить все simulation groups и неизменяемый training selection",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "16.4",
+        "16.5",
+        "19",
+        "24"
+      ],
+      "gates": [
+        "G7"
+      ],
+      "acceptanceScenarios": [
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-SCH-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-25",
+        "LS-28"
+      ],
+      "kind": "FULL_RESEARCH_CAMPAIGN",
+      "requiredInputs": [],
+      "actions": [
+        "Выполнить все training до первого held-out, затем immutable training-release и selected configs; NO_ELIGIBLE_CONFIGURATION сохраняется.",
+        "Исполнить B0–B7, все 24 experiments / 49 rows и declared seeds без subset substitution.",
+        "Use same snapshot; lock запрещает второго writer. Ordinary simulation pause/crash продолжает ту же attempt из durable checkpoint без retry-incomplete. Terminal failed/legacy incomplete attempt сохраняется целиком; её новый явный retry не подменяет mid-run resume и получает отдельную identity.",
+        "Проверить all receipts,resultSha256,replay и undefined cost/coverage/CI semantics.",
+        "Выполнять full matrix ограниченными units под reservations; после каждого sealed unit verify full lossless closure, затем освобождать только восстановимую expanded copy.",
+        "Паузы/аварии сохраняют все committed intermediate states и incomplete attempts; resume проверяет format/runtime/input pins, не повторяет завершённые units и не меняет training freeze.",
+        "Все retained artifacts и временные generation/packing/replay/report/export peaks остаются в research<=150e9; текущий single-campaign expanded runner не считать готовым ограниченным режимом."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Полная матрица исполнилась и воспроизводима; все declared pairs сохранены; экономический отрицательный результат допустим."
+      ],
+      "failConditions": [
+        "Cherry-pick held-out, missing groups, altered raw files, undefined denominators превращены в процент или mismatched result verification."
+      ],
+      "blockedConditions": [
+        "Resource limit, interrupted/incomplete runs или отсутствует valid calibration/model domain."
+      ],
+      "expectedArtifacts": [
+        "training-release.json",
+        "campaign-report.json",
+        "campaign-verification.json",
+        "all-run-receipts",
+        "raw-results-and-costs",
+        "paired-statistics.json",
+        "storage-high-watermarks.json",
+        "all-checkpoint-receipts",
+        "pause-resume-history.json",
+        "lossless-roundtrip-index.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null,
+      "plannedControllerExecution": {
+        "implementationRequired": true,
+        "entryPoint": "python3 scripts/stand/control.py",
+        "subcommands": [
+          "run",
+          "pause",
+          "status",
+          "resume",
+          "verify"
+        ],
+        "stateArgument": "--state \"$STAND_STATE_FILE\"",
+        "note": "Only use after LS-38..LS-42 qualify the implemented release. Full command contract is in §24."
+      }
+    },
+    {
+      "id": "LS-27",
+      "title": "G7: 144 real local EL/CL arms с W7 faults",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "17",
+        "19",
+        "24"
+      ],
+      "gates": [
+        "G3",
+        "G7"
+      ],
+      "acceptanceScenarios": [
+        "A7",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-CHAIN-*",
+        "REQ-SCH-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-13",
+        "LS-18",
+        "LS-19",
+        "LS-25",
+        "LS-28"
+      ],
+      "kind": "FULL_LIVE_RESEARCH_SERIES",
+      "requiredInputs": [
+        "CELLS_FILE",
+        "NETWORK_RUNTIME_SHA256",
+        "NETWORK_PLAN",
+        "NETWORK_PLAN_SHA256",
+        "STACKS_FILE",
+        "STACKS_FILE_SHA256",
+        "NETWORK_RESULTS"
+      ],
+      "actions": [
+        "Подготовить18 cells × 8 presets: W1/W2/W4 seeds 2001..2005 и W6 duplicates 1/10, W7 seed 2001.",
+        "Для каждого arm fresh prepared DB/payer/app/snapshot, qualified endpoints/proxies и server-side budget.",
+        "Выполнить144 arms × 2520 s; planning 100.8 hours без setup/reset; не смешивать resource profiles.",
+        "W7: 240–300 EL 503, 480–510 lost send reply, 720–840 archive 503, 960 depth 1 reorg; original clock/journal сохраняются.",
+        "Проверить audit; causalFeeEffectClaim=false и applied=null пока отдельный consumer instrumentation отсутствует.",
+        "Выполнять один live arm за раз; prepared pristine state/snapshot и active arm размещать в проверенной environment quota, завершённое полное evidence в research quota.",
+        "Штатная pause после arm сохраняет непрерывный interval; immediate stop сохраняет interrupted raw attempt, выполняет UNKNOWN reconciliation и требует explicit retry на pristine baseline. Deadline/drain не растягивать.",
+        "Проверить byte-level storage reservations до reset/snapshot/restore и sealed evidence до освобождения mutable arm state; один hash или summary не заменяет raw originals."
+      ],
+      "commandExamples": [
+        "node apps/dashboard/dist/benchmark-network-comparison-cli.js identity",
+        "node apps/dashboard/dist/benchmark-network-comparison-cli.js matrix",
+        "node apps/dashboard/dist/benchmark-network-comparison-cli.js plan \"$CELLS_FILE\" \"$NETWORK_RUNTIME_SHA256\" \"$NETWORK_PLAN\"",
+        "node apps/dashboard/dist/benchmark-network-comparison-cli.js run \"$NETWORK_PLAN\" \"$NETWORK_PLAN_SHA256\" \"$STACKS_FILE\" \"$STACKS_FILE_SHA256\" \"$NETWORK_RESULTS\" --allow-spend",
+        "node apps/dashboard/dist/benchmark-network-comparison-cli.js audit \"$NETWORK_RESULTS\" \"$NETWORK_PLAN_SHA256\"",
+        "python3 -B apps/benchmark-runner/analysis/network_comparison.py \"$NETWORK_RESULTS\" --plan-sha256 \"$NETWORK_PLAN_SHA256\""
+      ],
+      "passCriteria": [
+        "Все 144 arms имеют actual chain/receipt/cost/canonicality observations; W7 подтверждён actual upstream events и reorg.",
+        "Source/cells раздельны, coverage/deadline/censoring/uncertainty честны, budget reconciliation settled."
+      ],
+      "failConditions": [
+        "TEST_CLOCK, bypass proxy, missing W7 observation, unqualified fault превращён в PASS, incomplete series или causal claim без основания."
+      ],
+      "blockedConditions": [
+        "Недостаточно изолированных стэков/времени/storage/budget либо reorg driver не квалифицирован."
+      ],
+      "expectedArtifacts": [
+        "network-plan.json",
+        "network-audit.json",
+        "network-analysis.json",
+        "fault-evidence.sqlite",
+        "all-arm-reports",
+        "fee-budget-ledgers",
+        "network-storage-peaks.json",
+        "network-interrupted-attempts-index.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-28",
+      "title": "Новая gas calibration qualified fork",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "18.1",
+        "19"
+      ],
+      "gates": [
+        "G3",
+        "G7"
+      ],
+      "acceptanceScenarios": [
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-CHAIN-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-13",
+        "LS-25"
+      ],
+      "kind": "LIVE_CALIBRATION",
+      "requiredInputs": [],
+      "actions": [
+        "До fit объявить exact batch sizes/payload/ABI boundary corpus и независимые fit/check inputs.",
+        "Получить actual type2/type3 receipts, encoded calls, code/domain pins, canonical/finality anchor и model residuals.",
+        "Исторические 6 receipts сохранить; replay historical не называть новой live calibration."
+      ],
+      "commandExamples": [
+        "pnpm --silent bench -- report gas-calibration"
+      ],
+      "passCriteria": [
+        "Actual gas/cost arithmetic проверена по новым receipts; model domain/fork и error distribution явно ограничены."
+      ],
+      "failConditions": [
+        "Скрытое model mismatch, смешение fit/check или historical replay выдан за новую серию."
+      ],
+      "blockedConditions": [
+        "Нет real qualified network, pinned contract, permissible payer/budget или declared input corpus."
+      ],
+      "expectedArtifacts": [
+        "gas-calibration-plan.json",
+        "new-live-receipts",
+        "gas-fit-check-report.json",
+        "historical-replay.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-29",
+      "title": "Testnet qualification: BLOB/CALLDATA по 1/8/32 events",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "18.2"
+      ],
+      "gates": [
+        "G3",
+        "G7"
+      ],
+      "acceptanceScenarios": [
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-CHAIN-*",
+        "REQ-BENCH-*",
+        "REQ-PROTO-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-13",
+        "LS-28"
+      ],
+      "kind": "EXTERNAL_NETWORK_QUALIFICATION",
+      "requiredInputs": [
+        "TESTNET_PROFILE",
+        "TESTNET_PAYER_FILE",
+        "TESTNET_BUDGET_WEI",
+        "TESTNET_READER"
+      ],
+      "actions": [
+        "Подготовить qualified TESTNET environment, real scoped payer, explicit enforceable ceiling и отдельный independent reader.",
+        "Выполнить минимум 6 комбинаций BLOB/CALLDATA×1/8/32, проверить actual decoded count/type, blob proof и finality.",
+        "Использовать штатный qualified transport path; LOCAL_DISPOSABLE_RESEARCH CLI не переименовывать в testnet runner."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Все 6 комбинаций имеют real receipts, independent verified bytes и canonical finality; cost scope testnet выделен отдельно."
+      ],
+      "failConditions": [
+        "Wrong chain/fork/type/count, unverified blob, fabricated cost или causal comparison со simulation."
+      ],
+      "blockedConditions": [
+        "Нет testnet access/funding authorization/supported fork или enforceable budget."
+      ],
+      "expectedArtifacts": [
+        "testnet-capabilities.json",
+        "six-combination-receipts.json",
+        "independent-reader-results.json",
+        "testnet-cost-arithmetic.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-30",
+      "title": "Независимый исследовательский повтор и аудит статистики",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "19",
+        "20",
+        "24"
+      ],
+      "gates": [
+        "G7"
+      ],
+      "acceptanceScenarios": [
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-TEST-*",
+        "REQ-ACC-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-24",
+        "LS-26",
+        "LS-27",
+        "LS-29"
+      ],
+      "kind": "INDEPENDENT_REVIEW",
+      "requiredInputs": [],
+      "actions": [
+        "Другой исполнитель повторяет W1,W4 и fault на clean stand с declared pinned inputs.",
+        "Проверить paired bootstrap 10000 / seed 73181 / 95% CI, cell/seed independent unit, все undefined pairs сохранены.",
+        "Сверить absolute costs, completed cohort, deadline denominator, fairness windows/tails и source separation.",
+        "Отрицательные результаты публикуются без подбора выгодного subset; report достаточен для воспроизведения.",
+        "Независимый verifier читает sealed lossless evidence и выполняет replay по одному unit, без развёртывания всей кампании; проверить closure original bytes/digests и полноту failed/interrupted attempts."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Независимый повтор воспроизводит assertions/метрики в заявленных границах; source/result fingerprints согласованы."
+      ],
+      "failConditions": [
+        "Нет independence, missing raw pairs, подмена null нулём/процентом или unverifiable provenance."
+      ],
+      "blockedConditions": [
+        "Нет независимого reviewer/ресурсов или обязательная исходная серия незавершена."
+      ],
+      "expectedArtifacts": [
+        "independent-repeat-plan.json",
+        "independent-repeat-results.json",
+        "statistical-audit.json",
+        "research-evidence-index.json",
+        "independent-bounded-replay.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-31",
+      "title": "Собрать clean release candidate и проверить integrity",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "21.1",
+        "24"
+      ],
+      "gates": [
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1"
+      ],
+      "requirementFamilies": [
+        "REQ-REL-*",
+        "REQ-ACC-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-01",
+        "LS-02",
+        "LS-04",
+        "LS-11"
+      ],
+      "kind": "EXISTING_COMMANDS",
+      "requiredInputs": [
+        "CANDIDATE",
+        "CANDIDATE_SHA256",
+        "QUALIFIED_PROFILE_FILE",
+        "NEW_CANDIDATE"
+      ],
+      "actions": [
+        "Prepare точный commit в новый output вне checkout; pin candidate SHA отдельно.",
+        "Сверить source/build inventory, lockfiles, SBOM/notices, schema/ABI/bytecode/migration pins.",
+        "При live config использовать release:configure в новый output; не редактировать manifest вручную.",
+        "Перед release preparation зарезервировать source/build/temp/configured-copy peak в environment quota; final export не создаёт вторую неучтённую копию всего research dataset."
+      ],
+      "commandExamples": [
+        "pnpm --silent release:prepare --commit \"$RELEASE_COMMIT\" --output \"$CANDIDATE\"",
+        "pnpm --silent release:verify --bundle \"$CANDIDATE\" --sha256 \"$CANDIDATE_SHA256\" --integrity-only",
+        "pnpm --silent release:configure --bundle \"$CANDIDATE\" --sha256 \"$CANDIDATE_SHA256\" --config \"$QUALIFIED_PROFILE_FILE\" --output \"$NEW_CANDIDATE\""
+      ],
+      "passCriteria": [
+        "INTEGRITY_VERIFIED на exact bundle; hashes/locks/SBOM/notices и executable bits полны."
+      ],
+      "failConditions": [
+        "Inventory mismatch, missing artifacts/secrets в bundle или невалидный profile pin."
+      ],
+      "blockedConditions": [
+        "Нет Git objects/build/native dependencies либо qualified config."
+      ],
+      "expectedArtifacts": [
+        "release.json",
+        "bundle-sha256.txt",
+        "integrity-verification.json",
+        "SBOM-and-notices"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-32",
+      "title": "A1: установка поставки другим инженером и installed live roundtrip",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "21.2",
+        "24"
+      ],
+      "gates": [
+        "G0",
+        "G3",
+        "G4",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A2",
+        "A13"
+      ],
+      "requirementFamilies": [
+        "REQ-REL-*",
+        "REQ-ACC-*",
+        "REQ-OPS-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-31",
+        "LS-06",
+        "LS-13"
+      ],
+      "kind": "INDEPENDENT_INSTALLATION",
+      "requiredInputs": [],
+      "actions": [
+        "Передать bundle и pin независимым каналом; развернуть source/build в новую директорию.",
+        "Выполнить frozen install, migrated clean DB, owner/bootstrap/profile, ready и переносимый Benchmark UI.",
+        "Выполнить installed Electra roundtrip artifact Registry→liveblob→independentconsumer; export только allowlist.",
+        "Offline flag применим только при заранее подготовленном store/browser; images остаются отдельным prerequisite.",
+        "На окончательном release выполнить нормативный fresh-start согласно §24: инвентарь пустых declared roots, контрольные остановки/перезагрузка/status/resume, сохранность stage journal и параметров. Инженерная установка автора не подменяет этот независимый повтор."
+      ],
+      "commandExamples": [
+        "pnpm install --frozen-lockfile",
+        "node --test scripts/release/benchmark-inputs.test.mjs",
+        "pnpm --filter @blobbus/dashboard exec playwright-core install chromium",
+        "BB_TEST_PG_TRANSPORT=tcp bash packages/db/test/postgres.sh ../../apps/dashboard/test/browser.test.mjs",
+        "pnpm --silent release:test:electra --bundle \"$CANDIDATE\" --sha256 \"$CANDIDATE_SHA256\" --offline"
+      ],
+      "passCriteria": [
+        "Другой исполнитель установил exact bundle с нуля, observed ready и actual installed application/finality/consumer evidence."
+      ],
+      "failConditions": [
+        "Скопированная working DB вместо clean install, source mismatch, fixture вместо live или утечка private runtime files."
+      ],
+      "blockedConditions": [
+        "Нет independent installer, target resources/secrets или требуемого offline store при offline запуске."
+      ],
+      "expectedArtifacts": [
+        "clean-install-record.json",
+        "installed-application.json",
+        "publication.json.gz",
+        "publication-replay.json",
+        "installed-browser-captures",
+        "fresh-start-pause-reboot-resume.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-33",
+      "title": "Upgrade, совместимый rollback и forward repair",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "21.3",
+        "24"
+      ],
+      "gates": [
+        "G5",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A6"
+      ],
+      "requirementFamilies": [
+        "REQ-OPS-*",
+        "REQ-DATA-*",
+        "REQ-REL-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-21",
+        "LS-31"
+      ],
+      "kind": "USER_STAND_UPGRADE",
+      "requiredInputs": [],
+      "actions": [
+        "На предыдущей поддерживаемой установке подготовить backlog/UNKNOWN/leases/cursors/ACK/policy/archive state.",
+        "Pause через preview/apply, verified full backup, single writer stop, additive migrate, reconcile и resume.",
+        "Проверить compatible rollback; incompatible binary отказывает до READY, downgrade запрещён, forward repair/restore сохраняет history.",
+        "Upgrade/restore pause сохраняет nonce/keys/journals и все attempt records; смена scientific engine/generator/analysis требует новой campaign identity. Только storage-format repack по §24.12 может сохранить исходные scientific pins при новой decoder/migration identity, exact roundtrip и атомарном переходе в тех же limits."
+      ],
+      "commandExamples": [
+        "pnpm test:ops:recovery"
+      ],
+      "passCriteria": [
+        "Старый ledger prefix сохранён, nonce/effects не повторены; UNKNOWN receipt одна; real transition timings и refusal подтверждены."
+      ],
+      "failConditions": [
+        "Concurrent writers, schema downgrade/data deletion, lost UNKNOWN или duplicate effect."
+      ],
+      "blockedConditions": [
+        "Нет previous supported release, verified backup или разрешённого isolated upgrade target."
+      ],
+      "expectedArtifacts": [
+        "upgrade-plan.json",
+        "before-after-ledgers.json",
+        "pause-resume-receipts.json",
+        "incompatible-start-refusal.json",
+        "forward-repair-result.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-34",
+      "title": "Финальный source/images scan и sanitization evidence",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "4",
+        "13",
+        "21"
+      ],
+      "gates": [
+        "G4",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1"
+      ],
+      "requirementFamilies": [
+        "REQ-SEC-*",
+        "REQ-REL-*",
+        "REQ-ACC-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-04",
+        "LS-30",
+        "LS-31",
+        "LS-32",
+        "LS-33"
+      ],
+      "kind": "FINAL_SECURITY_VERIFICATION",
+      "requiredInputs": [],
+      "actions": [
+        "Повторить scan actual final source/exact final image digests с актуальной DB <=48 h.",
+        "Проверить public evidence allowlist; удалить secret Match/Code/rawline/credentials/URLs/txbytes из public export, originals сохранитьprivate.",
+        "Сверить candidate/runtime/config pins с evidence всех обязательных gates.",
+        "Проверить storage manifests, private/public boundaries и references не раскрывают секреты; raw originals доступны только авторизованному verifier. После длинной паузы обновить stale vulnerability DB и создать новую scan attempt."
+      ],
+      "commandExamples": [
+        "pnpm security:scan --trivy \"$TRIVY_PATH\" --cache \"$TRIVY_CACHE\" --output \"$FINAL_SECURITY_OUTPUT\" --scope all --refresh-database"
+      ],
+      "passCriteria": [
+        "Zero HIGH/CRITICAL/secrets, все final digests покрыты; public bundle без secret material; unrelated private originals не экспортированы."
+      ],
+      "failConditions": [
+        "Finding, obsolete DB, непокрытый image или утечка в final evidence."
+      ],
+      "blockedConditions": [
+        "Нет registry/scanner DB или неполный artifact inventory."
+      ],
+      "expectedArtifacts": [
+        "final-security-result.json",
+        "evidence-sanitization.json",
+        "final-pins-comparison.json",
+        "public-evidence-checksums.txt"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-35",
+      "title": "Наблюдаемый внешний CI final commit",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "21.6"
+      ],
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1"
+      ],
+      "requirementFamilies": [
+        "REQ-OPS-*",
+        "REQ-TEST-*",
+        "REQ-REL-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-02",
+        "LS-04",
+        "LS-11",
+        "LS-31"
+      ],
+      "kind": "EXTERNAL_CI_QUALIFICATION",
+      "requiredInputs": [
+        "CI_REPOSITORY",
+        "CI_REF",
+        "CI_RUN_ACCESS",
+        "CI_ARTIFACT_OWNER"
+      ],
+      "actions": [
+        "На разрешённом repository/ref запустить существующие BlobBus checks (push/pull_request) и Security qualification (push/pull_request/workflow_dispatch) для final commit.",
+        "Проверить ubuntu-24.04, timeout 60m, contents:read, SHA-pinned actions, checkout persist-credentials:false и фактический toolchain/native dependencies.",
+        "Не передавать production secrets или funded keys в untrusted PR; новая публичная публикация source не предполагается.",
+        "Получить property-samples/research-browser-evidence/protocol-and-registry/security-qualification; проверить checksums и сохранить failures до нового run.",
+        "Сохранить run/job IDs, URLs, head/checkout SHA, step conclusions, expiry и owner архивации; CI не заменяет G6/G7."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Обе workflow серии на final inputs успешны; все обязательные steps исполнены без disabled/continue-on-error; четыре artifact groups проверены.",
+        "Security all scope: zero HIGH/CRITICAL/secrets, final exact image digests и source; artifacts доступны до передачи."
+      ],
+      "failConditions": [
+        "Любой failed/timed-out/skipped обязательный step, pins mismatch, отсутствующий artifact или скрытые findings."
+      ],
+      "blockedConditions": [
+        "Нет authorized repository/ref, Actions/runner permissions или registry access."
+      ],
+      "expectedArtifacts": [
+        "ci-run-index.json",
+        "ci-toolchain-inventory.json",
+        "ci-step-conclusions.json",
+        "four-artifact-groups",
+        "ci-artifact-checksums.txt",
+        "artifact-expiry-ownership.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-36",
+      "title": "Подписанное решение G0–G8 и техническая передача",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "21.4",
+        "21.5",
+        "22",
+        "23",
+        "24"
+      ],
+      "gates": [
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14"
+      ],
+      "requirementFamilies": [
+        "REQ-ACC-*",
+        "REQ-REL-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-01",
+        "LS-02",
+        "LS-03",
+        "LS-04",
+        "LS-05",
+        "LS-06",
+        "LS-07",
+        "LS-08",
+        "LS-09",
+        "LS-10",
+        "LS-11",
+        "LS-12",
+        "LS-13",
+        "LS-14",
+        "LS-15",
+        "LS-16",
+        "LS-17",
+        "LS-18",
+        "LS-19",
+        "LS-20",
+        "LS-21",
+        "LS-22",
+        "LS-23",
+        "LS-24",
+        "LS-25",
+        "LS-26",
+        "LS-27",
+        "LS-28",
+        "LS-29",
+        "LS-30",
+        "LS-31",
+        "LS-32",
+        "LS-33",
+        "LS-34",
+        "LS-35",
+        "LS-43"
+      ],
+      "kind": "INDEPENDENT_ACCEPTANCE",
+      "requiredInputs": [
+        "DOSSIER",
+        "REVIEWER_KEY",
+        "ACCEPTANCE_SHA256",
+        "TRUSTED_SIGNERS"
+      ],
+      "actions": [
+        "Создать per-REQ/T/G/A traceability с source paths/assertions/evidence, defect dispositions и exact pins.",
+        "Реальный уполномоченный reviewer формирует ACCEPT/BLOCKED/FAIL, подписывает acceptance.json своим ключом.",
+        "ACCEPT допускается только при всех P0/P1 gates PASS и отсутствии open S0/S1; integrity alone недостаточно.",
+        "Передать ownership, setup/profiles/runbooks/key recovery procedures, backups/retention/budgets и known limits.",
+        "C-gates хранятся отдельно; не объявлять состоявшуюся защиту/отчёт/презентацию частью technical PASS.",
+        "После LS-43 проверить bounded final manifest/signature append и обновлённые high-water marks в тех же150/50; только затем подписать окончательное LOCAL_150GB/G8 решение. Не требовать финальную подпись LS-36 как предусловие LS-43."
+      ],
+      "commandExamples": [
+        "ssh-keygen -Y sign -f \"$REVIEWER_KEY\" -n blobbus-release \"$DOSSIER/acceptance.json\"",
+        "pnpm --silent release:verify --bundle \"$CANDIDATE\" --sha256 \"$CANDIDATE_SHA256\" --acceptance \"$DOSSIER\" --acceptance-sha256 \"$ACCEPTANCE_SHA256\" --allowed-signers \"$TRUSTED_SIGNERS\""
+      ],
+      "passCriteria": [
+        "REVIEW_VERIFIED на реальном signed dossier; все technical P0/P1 полностью покрыты; operator успешно исполнил restart/recovery/UNKNOWN/GAP.",
+        "Профиль 150 GB + 50 GB подтверждён actual peak accounting всего цикла, полной сохранностью промежуточного результата и независимым чтением/воспроизведением; новый CLI реально реализован, а не только описан."
+      ],
+      "failConditions": [
+        "Поддельный reviewer, ACCEPT при open gate/S0/S1, нарушенные pins либо отсутствующий обязательный trace."
+      ],
+      "blockedConditions": [
+        "Нет независимого подписанта/полного комплекта либо любой mandatory gate остаётся BLOCKED/NOT_RUN."
+      ],
+      "expectedArtifacts": [
+        "acceptance.json",
+        "acceptance.sig",
+        "allowed-signers-provenance.json",
+        "review-verification.json",
+        "handover-record.json",
+        "full-evidence-index.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-37",
+      "title": "Зафиксировать все storage paths, владельцев и две квоты до установки",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "5",
+        "16",
+        "24"
+      ],
+      "gates": [
+        "G0",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-OPS-*",
+        "REQ-ACC-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-01"
+      ],
+      "kind": "CAPACITY_PREPARATION",
+      "implementationRequired": false,
+      "requiredInputs": [
+        "STAND_PROFILE_FILE",
+        "STUDY_ROOT",
+        "ENV_ROOT",
+        "STAND_STATE_FILE"
+      ],
+      "actions": [
+        "Считать 150000000000 и 50000000000 как hard decimal bytes, reserve внутри; inventory всех canonical paths/devices/mounts/volume owners и действующего user data baseline.",
+        "Назначить research envelopes 90/30/15/10/5 GB и environment 12/10/12/8/3/5 GB, versioned reallocation допустима только внутри totals и до запуска.",
+        "Установить OS quota/isolated filesystem и preallocated emergency journal reserve. Проверять shared physical free space, allocated bytes, inodes и hardlink/reflink accounting; исключить path/symlink escapes.",
+        "Перенаправить и учесть Docker/Kurtosis root, writable layers/logs, TMPDIR, pnpm/browser/Trivy cache, build/release scratch, PG WAL и snapshots. Запрещены global prune, удаление чужих данных и обязательный внешний archive.",
+        "На инженерном этапе подготовить environment для разработки missing capabilities; нормативный запуск затем повторяет bootstrap уже с выпущенным controller.",
+        "Категории environment:12GB source/toolchain/dependencies;10GB images/build cache;12GB active services;8GB snapshots/restore/release staging;3GB security DB/install/tmp/logs;5GB emergency. Учитывать физически preallocated emergency только один раз в admission формуле."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Both hard quotas and complete ownership/path map are present before heavyweight writes; unrelated user data remains unchanged; every writer and temporary peak has a charged budget."
+      ],
+      "failConditions": [
+        "Hidden storage outside inventory, GiB substituted for GB, reserve added above total, symlink escape, global destructive cleanup."
+      ],
+      "blockedConditions": [
+        "No rights/capability to enforce quotas or identify Docker/Kurtosis storage, insufficient physical free space, unknown owner of existing data."
+      ],
+      "expectedArtifacts": [
+        "storage-profile.json",
+        "storage-inventory.json",
+        "quota-proof.json",
+        "baseline-disk-usage.json",
+        "reserve-allocation.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-38",
+      "title": "Реализовать полное lossless evidence storage с ограниченным рабочим объёмом",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "5",
+        "16",
+        "24"
+      ],
+      "gates": [
+        "G0",
+        "G5",
+        "G7",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-OPS-*",
+        "REQ-ACC-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-02",
+        "LS-11"
+      ],
+      "kind": "IMPLEMENTATION_REQUIRED",
+      "implementationRequired": true,
+      "requiredInputs": [
+        "STAND_PROFILE_FILE",
+        "STUDY_ROOT",
+        "ENV_ROOT",
+        "STAND_STATE_FILE"
+      ],
+      "actions": [
+        "Ввести версионированный самодостаточный формат sealed chunks/manifests: exact decoder, all runtime/input dependencies, every original file bytes/digest/length and every observed-field residual.",
+        "Общие corpus/events/configs хранить один раз по content identity; структурную нормализацию/дельты/сжатие применять только с exact byte roundtrip. Seed+hash-only, ideal regenerated traces и current summary export не сохраняют полный intermediate result.",
+        "Для каждого original artifact выполнить encode→decode→exact digest/length comparison до освобождения expanded copy; closure должна работать offline на чистом verifier без первоначального каталога.",
+        "Сохранять FAIL/UNKNOWN/incomplete/paid-revert histories, raw logs, decisions, receipts и private recovery originals. Snapshot/checkpoint не заменяет immutable attempt records.",
+        "Реализовать reservations before all writes, chunk fsync+atomic publish+directory sync, bounded working unit, quota-aware seal/decode/replay, отсутствие двойного writer и безопасную recovery частичного chunk.",
+        "На resource pressure зафиксировать точный checkpoint/BLOCKED; нельзя удалять единственную original copy, превышать150/50 или менять frozen workload/configurations.",
+        "Portable decoder/source/dependency closure хранить в research retained; отдельную materialized installed copy учитывать также в environment quota. Storage-only repack сохраняет original scientific pins/receipts и получает отдельную migration/decoder identity по §24.12."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Lossless closure demonstrated on all artifact classes, including negative/incomplete runs and high-entropy original bytes; exact roundtrip precedes every permitted removal; byte reservations enforce both limits."
+      ],
+      "failConditions": [
+        "Hash/seed-only storage, missing observed fields, decoder requires original data, deletion before verified closure, output truncated, failed attempts pruned."
+      ],
+      "blockedConditions": [
+        "Format/codec/decoder absent, unsupported artifact class, fit not demonstrated, insufficient space for atomic transition preserving original."
+      ],
+      "expectedArtifacts": [
+        "storage-format-specification.json",
+        "codec-and-closure-tests.json",
+        "exact-roundtrip-index.json",
+        "atomic-publication-fault-tests.json",
+        "artifact-class-coverage.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-39",
+      "title": "Реализовать durable controller полного цикла с нуля, pause/status/resume",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "5",
+        "16",
+        "24"
+      ],
+      "gates": [
+        "G0",
+        "G2",
+        "G3",
+        "G5",
+        "G7",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-OPS-*",
+        "REQ-ACC-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-38"
+      ],
+      "kind": "IMPLEMENTATION_REQUIRED",
+      "implementationRequired": true,
+      "requiredInputs": [
+        "STAND_PROFILE_FILE",
+        "STUDY_ROOT",
+        "ENV_ROOT",
+        "STAND_STATE_FILE"
+      ],
+      "actions": [
+        "Реализовать scripts/stand/control.py init/preflight/run/pause/status/resume/verify/export как адаптер существующих команд с pinning и фазами G0-G8, не подменять ими реальные assertions.",
+        "Держать durable stage/command/attempt journal, dependencies, source/config/runtime/format hashes, owned processes, byte reservations, committed output receipts и checkpoint sequence; progress признаётся выполненным только после durable commit.",
+        "Init безопасно создаёт новую series, фиксирует empty-root baseline и exact release; resume не пересоздаёт fixture/owner/DB/campaign и не запускает неизвестные мутации с новым idempotency key.",
+        "Реализовать pause modes checkpoint/after-unit, SIGINT/SIGTERM handlers, process ownership/single-writer lock, atomic checkpoint model state/PRNG/clock/queue/cursors и fsync journal.",
+        "После reboot/SIGKILL восстановить complete committed state, incomplete chunks/attempts и UNKNOWN receipts; reconciliation before sends, no false promise about uncommitted RAM.",
+        "Непрерывные NFR/live windows не freeze/extend. Immediate interruption сохраняется и требует resume --retry-interrupted для нового timed attempt; Default pause mode — checkpoint. Для завершения непрерывного timed unit оператор явно выбирает after-unit; этот режим не применяется молча вместо запрошенного checkpoint.",
+        "Status показывает done/current/pending, durable checkpoint, active unit, причины ожидания, remaining reservation и exact resume command без secrets."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "A released controller actually supports the whole workflow and independent status/resume after process loss; pins, stage graph, records and all committed intermediate outputs survive."
+      ],
+      "failConditions": [
+        "Documentation-only CLI declared operational, reset on resume, duplicate command/nonce effect, accepted progress ahead of durability, timed windows spliced or extended."
+      ],
+      "blockedConditions": [
+        "Controller not implemented/qualified, storage format unavailable, version/pin mismatch, missing credentials or unknown mutation needing reconciliation."
+      ],
+      "expectedArtifacts": [
+        "controller-command-contract.json",
+        "stage-journal-schema.json",
+        "fresh-init-proof.json",
+        "checkpoint-coverage.json",
+        "resume-idempotency-tests.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null,
+      "plannedCommandExamples": [
+        {
+          "command": "python3 scripts/stand/control.py init --profile \"$STAND_PROFILE_FILE\" --release-commit \"$RELEASE_COMMIT\" --run-label \"$RUN_LABEL\"",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py preflight --state \"$STAND_STATE_FILE\"",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py run --state \"$STAND_STATE_FILE\"",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py status --state \"$STAND_STATE_FILE\" --json",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py verify --state \"$STAND_STATE_FILE\" --all --offline",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py export --state \"$STAND_STATE_FILE\" --format evidence-pack-v2 --parts-dir \"$STUDY_ROOT/$RUN_LABEL/staging/export\"",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py pause --state \"$STAND_STATE_FILE\" --mode checkpoint --idempotency-key pause-001",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py pause --state \"$STAND_STATE_FILE\" --mode after-unit --idempotency-key pause-002",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py resume --state \"$STAND_STATE_FILE\"",
+          "implementationRequired": true
+        },
+        {
+          "command": "python3 scripts/stand/control.py resume --state \"$STAND_STATE_FILE\" --retry-interrupted",
+          "implementationRequired": true
+        }
+      ]
+    },
+    {
+      "id": "LS-40",
+      "title": "Реализовать streaming analysis, replay, verify и полный bounded export",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "5",
+        "16",
+        "24"
+      ],
+      "gates": [
+        "G7",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-OPS-*",
+        "REQ-ACC-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-38"
+      ],
+      "kind": "IMPLEMENTATION_REQUIRED",
+      "implementationRequired": true,
+      "requiredInputs": [
+        "STAND_PROFILE_FILE",
+        "STUDY_ROOT",
+        "ENV_ROOT",
+        "STAND_STATE_FILE"
+      ],
+      "actions": [
+        "Analysis/report/training selection читать sealed data поточно/по одному arm; сохранить exact integer arithmetic, paired cohorts, denominator/coverage/censoring semantics и immutable training freeze.",
+        "Replay/decode удерживает только один ограниченный unit, проверяет resultSha256/replay receipts и извлекает полный raw файл по запросу; не требует распаковки всей кампании.",
+        "Export создаёт полный самодостаточный segmented package/manifests и decoder/closure без второй скрытой полной копии; public allowlist не уничтожает private originals.",
+        "Для failed/incomplete attempts доступны actual durable original prefixes/metadata, а не только статистический summary; никакие recreated ideal results не выдаются за наблюдавшиеся.",
+        "Каждый этап report/verify/export имеет собственный durable checkpoint, resume и reservations всех temporary bytes; финальный комплект можно проверить на чистом хосте в том же150/50."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Full analysis/replay/export completes one bounded unit at a time; all original artifacts are recoverable with verified exact hashes, integrity checks and no whole-campaign expansion."
+      ],
+      "failConditions": [
+        "Only aggregate export, verification omits files/attempts, hidden monolithic tar staging, result/receipt digest mismatch or altered training selection."
+      ],
+      "blockedConditions": [
+        "Streaming reader/decoder/analysis absent, unsupported evidence reference or necessary peak cannot fit quota."
+      ],
+      "expectedArtifacts": [
+        "streaming-analysis-equivalence.json",
+        "bounded-replay-tests.json",
+        "full-export-closure.json",
+        "clean-verifier-instructions.json",
+        "export-resume-tests.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-41",
+      "title": "Квалифицировать pause/crash/reboot/ENOSPC на всех фазах без потери evidence",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "5",
+        "16",
+        "24"
+      ],
+      "gates": [
+        "G0",
+        "G2",
+        "G5",
+        "G7",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-OPS-*",
+        "REQ-ACC-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-39",
+        "LS-40"
+      ],
+      "kind": "CONTINUITY_QUALIFICATION",
+      "implementationRequired": false,
+      "requiredInputs": [
+        "STAND_PROFILE_FILE",
+        "STUDY_ROOT",
+        "ENV_ROOT",
+        "STAND_STATE_FILE"
+      ],
+      "actions": [
+        "Заранее перечислить fault points generation/scheduling/flush/seal/selection/report/replay/export, stage command start/finish, backup/restore/mutation reconciliation и resource reservation.",
+        "Исполнить штатные pause/checkpoint/after-unit, SIGTERM, SIGKILL, реальный restart/reboot или явно квалифицированный equivalent failure model, short write/ENOSPC и concurrent second-writer попытку.",
+        "Сравнить uninterrupted и paused/crashed canonical simulation decisions/identities/integer costs, original-file closure и complete attempt history. Operational timestamps классифицировать явно, не выдумывать identical wall clock.",
+        "Проверить power-loss boundary durable writes; записанные chunks/receipts не теряются, incomplete prefix сохраняется, checkpoint pin mismatch блокирует дальнейшие writes.",
+        "Timed NFR/live interruption не превращается в valid stitched interval; explicit retry не стирает ранний attempt и не вводит cherry-picking. Реальные timed сценарии окончательно подтверждаются LS24/LS27.",
+        "Проверить emergency reserve, both quotas и disk watermark после fault; no uncontrolled cleanup и no automatic retry funded UNKNOWN."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "All specified stop/crash boundaries preserve every committed artifact and correct resume state, enforced disk caps hold, duplicate external effects absent and incomplete timed attempts remain explicit."
+      ],
+      "failConditions": [
+        "Lost committed evidence, duplicate effect, erased failure history, unbounded temporary writes, false PASS after interrupted timed experiment."
+      ],
+      "blockedConditions": [
+        "A declared fault model could not be exercised or actual durable filesystem behavior is unqualified; record exact untested scope."
+      ],
+      "expectedArtifacts": [
+        "continuity-fault-matrix.json",
+        "uninterrupted-vs-resumed.json",
+        "reboot-resume-proof.json",
+        "enospc-reserve-proof.json",
+        "all-interrupted-attempts-index.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-42",
+      "title": "Подтвердить capacity pilots и полную retained projection для 150 GB + 50 GB",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "5",
+        "16",
+        "24"
+      ],
+      "gates": [
+        "G0",
+        "G5",
+        "G7",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A10"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-OPS-*",
+        "REQ-ACC-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-04",
+        "LS-11",
+        "LS-18",
+        "LS-21",
+        "LS-22",
+        "LS-41"
+      ],
+      "kind": "CAPACITY_QUALIFICATION",
+      "implementationRequired": false,
+      "requiredInputs": [
+        "STAND_PROFILE_FILE",
+        "STUDY_ROOT",
+        "ENV_ROOT",
+        "STAND_STATE_FILE"
+      ],
+      "actions": [
+        "До production campaign объявить pilot selection по максимальной интенсивности/размеру/26 configs/обоим payload modes/fee series/fault classes, а не выбирать после просмотра выгодных результатов.",
+        "Измерить actual expanded vs sealed sizes, artifact closure, safe unit size, encode/replay/export peaks и скорость; получить консервативный full 5024-group retained projection с неопределённостью и headroom.",
+        "Измерить обе research и ancillary квоты: builds/tools/cache/OCI/Kurtosis, full required reorg topology, active services, PG/WAL, backups/snapshots/restore, one live arm, raw logs and temporary peaks.",
+        "Требовать fit final retained+active+replay/packing+reserve внутри150e9 и environment inside50e9. Не выдавать compression pilot ratio за доказанную универсальную bound.",
+        "Если projection не помещается, доработать lossless representation/unit sizing и повторить qualification на новой версии; сохранить неудачные pilots. Внешний mandatory archive и сокращениеfrozen plan не являются исполнением этого профиля.",
+        "Все pilot данные diagnostic и отделены от нормативной campaign identity; initial implementation changes требуют новой final runtime/plan before LS25; последующий storage-only repack подчиняется отдельному контракту §24.12 без смены scientific pins."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "Representative predeclared pilots and conservative full-retention projection support both hard limits, all required artifact classes roundtrip exactly, actual environment/live/DR peaks measured and bounded."
+      ],
+      "failConditions": [
+        "Projected final retained data exceeds fit, missed large/high-entropy/fault class, artifact sampling substituted for full retention, external archive used to hide local-only failure."
+      ],
+      "blockedConditions": [
+        "Required topology/backup/restore/peak measurement absent, uncertainty cannot be bounded safely, projection above limits; preserve pilot/evidence and specific next implementation action."
+      ],
+      "expectedArtifacts": [
+        "pilot-plan.json",
+        "pilot-results-and-negative-attempts",
+        "full-retained-projection.json",
+        "research-high-watermarks.json",
+        "environment-high-watermarks.json",
+        "capacity-qualification.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    },
+    {
+      "id": "LS-43",
+      "title": "Проверить весь завершённый цикл в лимите и полноту сохранённых промежуточных результатов",
+      "scope": "R1_TECHNICAL_P0_P1",
+      "status": "NOT_RUN",
+      "owner": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "documentSections": [
+        "5",
+        "16",
+        "24"
+      ],
+      "gates": [
+        "G0",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "acceptanceScenarios": [
+        "A1",
+        "A10",
+        "A6",
+        "A8"
+      ],
+      "requirementFamilies": [
+        "REQ-BENCH-*",
+        "REQ-OPS-*",
+        "REQ-ACC-*",
+        "REQ-TEST-*"
+      ],
+      "testIds": [],
+      "dependsOn": [
+        "LS-24",
+        "LS-26",
+        "LS-27",
+        "LS-29",
+        "LS-30",
+        "LS-31",
+        "LS-32",
+        "LS-33",
+        "LS-34",
+        "LS-35",
+        "LS-10",
+        "LS-15",
+        "LS-16"
+      ],
+      "kind": "FINAL_BUDGET_AND_CONTINUITY_AUDIT",
+      "implementationRequired": false,
+      "requiredInputs": [
+        "STAND_PROFILE_FILE",
+        "STUDY_ROOT",
+        "ENV_ROOT",
+        "STAND_STATE_FILE"
+      ],
+      "actions": [
+        "Собрать фактический chronological disk ledger всего fresh-start→final export, учесть каждый owned filesystem/path/volume и каждые временные stage/restore копии; сравнить enforced peaks150e9/50e9.",
+        "Проверить stage journal и полноту всех предшествующих execution data, полную5024/144arm matrix, every successful/negative/interrupted attempt, exact original byte recovery и immutable training release. LS-36 пока ожидает финального review; audit LS-43 не требует её будущей подписи или собственного уже выданного PASS.",
+        "На чистом verifier подтвердить full self-contained package closure и bounded replay без прежнего source artifacts directory или mandatory external archive.",
+        "Проверить реальную stop/reboot/resume последовательность независимого оператора и отсутствие reset, duplicate mutation/nonce/effect либо stretched timed windows.",
+        "Отдельно зафиксировать hard-disk-loss границу: сохранный resume на том же диске не объявлять независимой DR копией; required backup/restore evidence остаётся отдельным.",
+        "Передать reviewer resource/continuity verdict на exact final dossier digest, сохраняя известные blockers. Документ, pilot или partial COMPLETE не закрывают full G7/G8.",
+        "Для финального manifest/signature append LS-36 сохранить ограниченную reservation и продолжающийся footprint journal; итоговый LOCAL_150GB/G8 PASS относится к решению LS-36 после успешного LS-43, а не подменяет его."
+      ],
+      "commandExamples": [],
+      "passCriteria": [
+        "All actual full-cycle peaks remain <=150000000000/50000000000 bytes, all planned results and intermediate attempt history are intact and independently reconstructible; final workflow is reproducible with the implemented CLI."
+      ],
+      "failConditions": [
+        "Any over-cap write/hidden storage, missing original/intermediate artifact, omitted attempt/group/arm, unverifiable checkpoint, falsely claimed full completion."
+      ],
+      "blockedConditions": [
+        "Full final cycle not run, independent verifier unavailable, cap history incomplete, unresolved resource or required technical gate."
+      ],
+      "expectedArtifacts": [
+        "full-cycle-storage-ledger.json",
+        "final-capacity-verdict.json",
+        "stage-continuity-audit.json",
+        "full-artifact-closure.json",
+        "independent-fresh-start-resume-audit.json"
+      ],
+      "observations": [],
+      "executions": [],
+      "artifactRecords": [],
+      "blocker": null,
+      "nextAction": null
+    }
+  ],
+  "finalAcceptance": {
+    "status": "NOT_RUN",
+    "decision": null,
+    "reviewer": null,
+    "signedAt": null,
+    "requiredConditions": [
+      "All technical P0/P1 requirements traced and satisfied",
+      "G0 through G8 PASS with evidence",
+      "A1 through A14 satisfied in their declared scopes",
+      "No unresolved S0/S1",
+      "Final source and exact images security gate PASS",
+      "Clean independent installation and operator handover complete",
+      "Actual authorized reviewer signs exact candidate dossier",
+      "Actual complete fresh-start run, all intermediate results and every attempt retained losslessly with independently verified closure",
+      "Research hard maximum150000000000 bytes and environment hard maximum50000000000 bytes hold throughout generation, execution, pause/resume, replay and export; no mandatory off-machine archive",
+      "New storage/controller capabilities implemented and qualified; completed tasks survive pause/reboot, timed interruptions do not alter original windows",
+      "LS-37 through LS-43 complete with actual evidence; an estimated fit or updated specification is not full-capacity PASS"
+    ],
+    "artifactRecords": []
+  },
+  "documentVersion": "1.1",
+  "updatedDate": "2026-12-03",
+  "resourceProfile": {
+    "id": "local-150gb-plus-50gb-v1",
+    "units": "decimal_bytes",
+    "researchMaximumBytes": 150000000000,
+    "environmentMaximumBytes": 50000000000,
+    "researchEnvelopes": {
+      "retainedEvidenceBytes": 90000000000,
+      "activeExecutionBytes": 30000000000,
+      "replayBytes": 15000000000,
+      "packingAndRestoreTemporaryBytes": 10000000000,
+      "emergencyReserveBytes": 5000000000
+    },
+    "environmentEnvelopes": {
+      "sourceToolsAndDependenciesBytes": 12000000000,
+      "containerImagesAndBuildCacheBytes": 10000000000,
+      "activeServicesStateBytes": 12000000000,
+      "snapshotsRestoreAndReleaseStagingBytes": 8000000000,
+      "securityCacheLogsAndTemporaryBytes": 3000000000,
+      "emergencyReserveBytes": 5000000000
+    },
+    "envelopePolicy": "Initial allocations may be changed before execution within the same hard totals. Reserves are inside the totals. Reallocation is versioned; measured final retention and worst-case active/staging peaks must fit.",
+    "qualificationStatus": "NOT_RUN",
+    "currentRuntimeSupportsProfile": false,
+    "localOnly": true,
+    "mandatoryExternalArchive": false,
+    "parallelLiveArms": 1,
+    "enforcement": "Required OS-enforced quota or isolated bounded filesystem plus reservations before writes, byte-level accounting, shared-device free-space check and emergency journaling reserve.",
+    "scope": "All study artifacts, failed/incomplete attempts, exact reconstructible raw evidence and private records count towards research; all owned installation/OCI/Kurtosis/cache/tmp/DB WAL/snapshot/restore/build paths count towards environment. No symlink or unregistered external-path escape.",
+    "fullMatrixUnchanged": true,
+    "historicalExpandedOutputEstimateBytes": 10181999243264,
+    "historicalEstimateIsTargetCapacityRequirement": false,
+    "fullCompletionWithinLimitsProven": false,
+    "specificationSections": [
+      "5",
+      "16",
+      "24"
+    ],
+    "reservationFormula": "actualNonReserveAllocated + unconsumedReservations + nextOperationWorstCase + fullEmergencyReserve <= hardLimit; physically preallocated emergency bytes are excluded from actualNonReserveAllocated and counted once in fullEmergencyReserve. Actual filesystem free-space/inode accounting includes every physical allocation.",
+    "decoderAccounting": "The complete portable decoder/source/dependency closure is retained evidence within 150 GB. A separately materialized installed working copy is charged to the 50 GB environment limit. External hidden decoder dependencies are prohibited."
+  },
+  "executionPhases": [
+    {
+      "id": "ENGINEERING_PREQUALIFICATION",
+      "purpose": "Implement and qualify missing bounded-storage and controller capabilities on explicitly versioned candidates. Preserve all earlier attempts and source pins. This is not the final G7 campaign."
+    },
+    {
+      "id": "NORMATIVE_FRESH_START",
+      "purpose": "After capabilities are implemented and qualified, freeze the final release, create a fresh installation record and full plan, then execute G0-G8 from empty declared roots with durable pause/resume. Do not resume a historical pinned campaign using the new runtime."
+    }
+  ]
+}

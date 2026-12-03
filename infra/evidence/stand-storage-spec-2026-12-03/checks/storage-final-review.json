@@ -1,0 +1,182 @@
+{
+  "format": "blobbus-document-storage-review-v1",
+  "scope": "DOCUMENT_REVIEW_ONLY",
+  "reviewer": "/root/storage_estimate_audit",
+  "reviewedAt": "2026-12-03T14:49:11.155667+00:00",
+  "decision": "PASS",
+  "inputFiles": [
+    {
+      "path": "docs/LOCAL_STAND_COMPLETION_TZ.md",
+      "sha256": "d00707d6b2c6d571b31c036b79b1b8ada79ce7e67766f50bc26e9987b83bfc27",
+      "bytes": 246510
+    },
+    {
+      "path": "docs/LOCAL_STAND_PROFILE_150GB.json",
+      "sha256": "632b14c56bc90779807f4ed09814187a621795a93c24fdf18b34f65a252b24c1",
+      "bytes": 6304
+    },
+    {
+      "path": "docs/LOCAL_STAND_START_150GB.md",
+      "sha256": "089d17ea9086393e31c94bd2992455a5d5a0758a0622b4121e548b4f472052ab",
+      "bytes": 10503
+    }
+  ],
+  "method": "Independent source-informed manual review of complete storage/resume requirements, planned commands and profile; deterministic JSON arithmetic/consistency checks. No production runtime modifications or new full-study execution.",
+  "checks": [
+    {
+      "name": "research_quota_sum",
+      "status": "PASS",
+      "detail": "Decimal budget including reserve"
+    },
+    {
+      "name": "environment_quota_sum",
+      "status": "PASS",
+      "detail": "Decimal budget including reserve"
+    },
+    {
+      "name": "combined_limit",
+      "status": "PASS",
+      "detail": "Two independent hard limits plus physical/inode checks"
+    },
+    {
+      "name": "no_existing_capability_claim",
+      "status": "PASS",
+      "detail": "Profile is a future implementation template, not runtime PASS"
+    },
+    {
+      "name": "no_hidden_archive",
+      "status": "PASS",
+      "detail": "No mandatory external spill or quota bypass"
+    },
+    {
+      "name": "full_matrix_unchanged",
+      "status": "PASS",
+      "detail": "No coverage reduction to meet disk limit"
+    },
+    {
+      "name": "full_retention_contract",
+      "status": "PASS",
+      "detail": "Actual observations, negative attempts and intermediate snapshots are covered"
+    },
+    {
+      "name": "exact_byte_roundtrip",
+      "status": "PASS",
+      "detail": "Raw-frame comparison and legacy gzip-byte integrity distinguished"
+    },
+    {
+      "name": "decoder_closure_budget",
+      "status": "PASS",
+      "detail": "Portable dependency closure belongs to retained research budget"
+    },
+    {
+      "name": "no_summary_only_substitute",
+      "status": "PASS",
+      "detail": "Seed/hash or aggregates alone do not preserve full evidence"
+    },
+    {
+      "name": "single_candidate",
+      "status": "PASS",
+      "detail": "Peak includes source/candidate and prior failed candidates"
+    },
+    {
+      "name": "durability_contract",
+      "status": "PASS",
+      "detail": "Pause request ACK is separated from durable paused state"
+    },
+    {
+      "name": "bounded_decode",
+      "status": "PASS",
+      "detail": "Bounded frames; large streams chunked"
+    },
+    {
+      "name": "scientific_pause_semantics",
+      "status": "PASS",
+      "detail": "Simulation pause is not terminal censoring"
+    },
+    {
+      "name": "pilot_honesty",
+      "status": "PASS",
+      "detail": "Pilot forecast is provisional; held-out chronology preserved"
+    },
+    {
+      "name": "document_completeness",
+      "status": "PASS",
+      "detail": "All 18 storage/resume subsections present"
+    },
+    {
+      "name": "planned_quickguide",
+      "status": "PASS",
+      "detail": "Quick guide discloses future CLI and unqualified capacity"
+    },
+    {
+      "name": "live_windows_not_paused",
+      "status": "PASS",
+      "detail": "Timed live/NFR attempts retain interruptions and do not gain false PASS"
+    },
+    {
+      "name": "exhaustion_preserves_all",
+      "status": "PASS",
+      "detail": "Finite storage exhaustion is an explicit preserved-data stop"
+    },
+    {
+      "name": "storage_migration_exception",
+      "status": "PASS",
+      "detail": "Pure storage migration separated from scientific runtime changes"
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "STO-REV-01",
+      "status": "RESOLVED",
+      "topic": "Native compact frame retained until exact byte comparison"
+    },
+    {
+      "id": "STO-REV-02",
+      "status": "RESOLVED",
+      "topic": "Every progress/status/report version journaled and cache classification pinned beforehand"
+    },
+    {
+      "id": "STO-REV-03",
+      "status": "RESOLVED",
+      "topic": "Portable decoder closure included in 150 GB; installed duplicate separately accounted in 50 GB"
+    },
+    {
+      "id": "STO-REV-04",
+      "status": "RESOLVED",
+      "topic": "Optional full research backup separated from required bounded installation recovery copy"
+    },
+    {
+      "id": "STO-REV-05",
+      "status": "RESOLVED",
+      "topic": "Storage-only migration retains original scientific pins and immutable receipts"
+    },
+    {
+      "id": "STO-REV-06",
+      "status": "RESOLVED",
+      "topic": "Single active candidate pack; failed candidates remain counted"
+    },
+    {
+      "id": "STO-REV-07",
+      "status": "RESOLVED",
+      "topic": "Diagnostic selection fixtures used before scientific training seal"
+    },
+    {
+      "id": "STO-REV-08",
+      "status": "RESOLVED",
+      "topic": "Required init identity and stage-specific reviewer input distinguished"
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "This report verifies only the specification and profile wording; it does not qualify implemented storage, lossless codec, checkpoint/resume, quotas, live stacks or full campaign.",
+    "90 GB retained quota and 150/50 GB total caps are design requirements, not measured feasibility. Pilot LS42 and complete actual LS43 remain mandatory.",
+    "Historical compression diagnostic demonstrates only two small raw-stream roundtrips; it is not full-campaign capacity evidence.",
+    "Full native power-loss durability and no-spill high-water measurements have not been executed in this document task."
+  ],
+  "runtimeQualification": {
+    "local150Gb": "NOT_RUN",
+    "midRunResume": "IMPLEMENTATION_REQUIRED",
+    "storageCodec": "IMPLEMENTATION_REQUIRED",
+    "fullCampaignFitProven": false
+  }
+}

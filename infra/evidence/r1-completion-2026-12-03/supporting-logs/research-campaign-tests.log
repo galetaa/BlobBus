@@ -1,0 +1,42 @@
+test_all_variants_are_explicit_and_diagnostic_is_separate (campaign_test.CampaignTests.test_all_variants_are_explicit_and_diagnostic_is_separate) ... (node:4) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok
+test_burst_at_horizon_is_not_an_arrival_interval (campaign_test.CampaignTests.test_burst_at_horizon_is_not_an_arrival_interval) ... ok
+test_full_and_slice_coverage_cannot_be_silently_reduced (campaign_test.CampaignTests.test_full_and_slice_coverage_cannot_be_silently_reduced) ... (node:53) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:60) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:67) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:81) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:88) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok
+test_immutable_evidence_and_missing_pair_are_fail_closed (campaign_test.CampaignTests.test_immutable_evidence_and_missing_pair_are_fail_closed) ... (node:95) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok
+test_interrupted_preseal_selection_is_recomputed_before_release (campaign_test.CampaignTests.test_interrupted_preseal_selection_is_recomputed_before_release) ... (node:102) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok
+test_exact_money_and_undefined_pairs_are_retained (network_comparison_test.NetworkPairTests.test_exact_money_and_undefined_pairs_are_retained) ... ok
+test_missing_or_one_seed_does_not_produce_an_interval (network_comparison_test.NetworkPairTests.test_missing_or_one_seed_does_not_produce_an_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.553s
+
+OK

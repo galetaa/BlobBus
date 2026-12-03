@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-02",
+  "status": "PASS",
+  "reviewedScope": "Final report, slides, full speech, and practical demo sequence",
+  "report": {
+    "pages": 87,
+    "figures": 42,
+    "tables": 15,
+    "noU2014": true,
+    "figureCaptionSpacingPt": {
+      "before": 6,
+      "after": 12
+    },
+    "figureCaptionLineSpacing": 1,
+    "allPagesVisuallyReviewed": true,
+    "tocAndMarginsVerified": true,
+    "publicHistoryNarrativeAbsent": true
+  },
+  "presentation": {
+    "slides": 11,
+    "nativeNotesContainFullSpeech": true,
+    "plannedTotalSeconds": 540,
+    "includedDemoSeconds": 140,
+    "spokenWords": 948,
+    "publicHistoryNarrativeAbsent": true,
+    "allPagesVisuallyReviewedTwice": true
+  },
+  "handouts": {
+    "speaker-script": {
+      "wordsAndNumbersPreserved": true,
+      "tokenCount": 1358
+    },
+    "demo-runbook": {
+      "wordsAndNumbersPreserved": true,
+      "tokenCount": 1726
+    }
+  },
+  "demo": {
+    "checkedAgainst": [
+      "apps/dashboard/web/ui/jobs.tsx",
+      "apps/dashboard/web/ui/job-delivery.tsx",
+      "Makefile"
+    ],
+    "fileInputShows": "Контрольная сумма готова",
+    "preparedDeliveryExplicitlyAnnounced": true,
+    "deliveryDoesNotMeanComputationCompleted": true,
+    "liveRehearsal": "NOT_RUN"
+  },
+  "runtimeCodeChanged": false,
+  "limits": [
+    "Timing is an estimate based on speech length, actions, and pauses.",
+    "Personal title-page fields require confirmed user details."
+  ]
+}

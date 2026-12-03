@@ -1,0 +1,29 @@
+TAP version 13
+# ✓ Running next.config.mjs took 13ms
+# Subtest: Production Next.js interface on desktop and mobile creates an account, authenticates, edits, reads, deletes and publishes SQLite drafts
+ok 1 - Production Next.js interface on desktop and mobile creates an account, authenticates, edits, reads, deletes and publishes SQLite drafts
+  ---
+  duration_ms: 59491.280862
+  type: 'test'
+  ...
+# JobDelivery suppresses finality message: unverified signature
+# JobDelivery suppresses finality message: invalid signature
+# JobDelivery suppresses finality message: conflicting verification
+# JobDelivery suppresses finality message: unauthorized producer
+# JobDelivery suppresses finality message: authorization not checked
+# JobDelivery suppresses finality message: reader halted
+# JobDelivery suppresses finality message: conflict blocks delivery
+# JobDelivery suppresses finality message: no observed inclusion
+# JobDelivery suppresses finality message: orphaned block
+# JobDelivery suppresses finality message: unknown data availability
+# JobDelivery suppresses finality message: unavailable data
+# JobDelivery suppresses finality message: corrupt data
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60592.503674

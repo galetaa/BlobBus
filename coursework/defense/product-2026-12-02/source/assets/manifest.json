@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "key": "jobs-list",
+      "path": "assets/jobs-list.png",
+      "originalPath": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-008-jobs.png",
+      "sha256": "0ce51bb488f88634f6dafbe29d9b7ebc134a0d8f0c549056afbe9cb7dc6ced6f",
+      "alt": "Интерфейс BlobBus: список заданий",
+      "pixelsModified": false,
+      "capture": "Actual application browser scenario; image is UI illustration, not proof of a new chain transaction"
+    },
+    {
+      "key": "draft-form",
+      "path": "assets/draft-form.png",
+      "originalPath": "infra/evidence/main-patch-review-2026-12-02/screenshots/jobs/sc-009-new-draft.png",
+      "sha256": "8337d7fb67b8b06b998ef665971dc2341afe2717947ea9089029d19f56aadc95",
+      "alt": "Интерфейс BlobBus: форма нового задания",
+      "pixelsModified": false,
+      "capture": "Actual application browser scenario; image is UI illustration, not proof of a new chain transaction"
+    }
+  ]
+}

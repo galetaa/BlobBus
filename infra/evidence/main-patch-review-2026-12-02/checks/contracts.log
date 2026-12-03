@@ -1,0 +1,23 @@
+
+> blobbus@ test:contracts /workspace/scratch/988189d51dc5/work/BlobBus
+> pnpm --filter @blobbus/contracts run test:contracts
+
+
+> @blobbus/contracts@ test:contracts /workspace/scratch/988189d51dc5/work/BlobBus/contracts
+> forge test && node scripts/check-reader-abi.mjs
+
+No files changed, compilation skipped
+
+Ran 2 tests for test/ReferenceVector.t.sol:ReferenceVectorTest
+[PASS] testAppendixCABI() (gas: 3106)
+[PASS] testAppendixCEventCheckpointAndLane() (gas: 20901)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.82ms (1.06ms CPU time)
+
+Ran 4 tests for test/Registry.t.sol:RegistryTest
+[PASS] testBlobLogAndCardinality() (gas: 22336)
+[PASS] testCheckpointReplayAndValidation() (gas: 69574)
+[PASS] testFuzzCalldataHash(bytes) (runs: 256, μ: 15510, ~: 15612)
+[PASS] testHeaderValidationOrder() (gas: 26867)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 6.39ms (8.63ms CPU time)
+
+Ran 2 test suites in 8.55ms (9.21ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)

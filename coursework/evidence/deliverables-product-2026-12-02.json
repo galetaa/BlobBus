@@ -1,0 +1,524 @@
+{
+  "format": "blobbus-coursework-deliverables-v1",
+  "date": "2026-12-02",
+  "runtimeCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "regressionTestCommit": "9876ce84375af2b8395cf9133e2bdffa6cfe8072",
+  "nextBuildId": "WWH_EnHCo66vskPpt8NPB",
+  "runtimeCodeChanged": false,
+  "artifacts": [
+    {
+      "path": "coursework/report/product-2026-12-02/BlobBus_Coursework_Report.docx",
+      "sha256": "85984cdf6aa3c4d4f2da888ceb4360896e2b7241f448bd498a9745cf2acc5b0b",
+      "bytes": 2880707
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/BlobBus_Coursework_Report.pdf",
+      "sha256": "c40bb1f2531fbd7d70d17837d0f38aecadf12e8042d518de7e7bf74a72923b84",
+      "bytes": 3876833
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/BlobBus_Presentation.pptx",
+      "sha256": "159808a127ca914275bc0e9c9a63648f27e1ef492a64d2544723fb0da763194d",
+      "bytes": 1974766
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/BlobBus_Presentation.pdf",
+      "sha256": "c4432285b189f77d08affc137b1753ef922bdf492b3195617e9dd24058ffa19d",
+      "bytes": 406297
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/BlobBus_Speech.docx",
+      "sha256": "f88f95e8c533414a5c6550c4f581d4f18c3358b211c405b1e698e6efe4861e79",
+      "bytes": 44024
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/BlobBus_Speech.pdf",
+      "sha256": "f5579b43a730746961eeb31204b6a3db19736cdbfb9a97922c8e4a0f833a2be4",
+      "bytes": 252258
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/speaker-script.md",
+      "sha256": "6cccaa4297c0530a740a198b367901dad2db642ac67d2ff3750d1e8f0cf3e8e7",
+      "bytes": 18491
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/BlobBus_Demo_Guide.docx",
+      "sha256": "deccab9fa1333c6a5fa29a00699a07f1ca7db89fe0caf623f28cbc7bfe94d409",
+      "bytes": 46044
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/BlobBus_Demo_Guide.pdf",
+      "sha256": "79f1c362cc7e5ff1b4f870f53551f3e4d3dd3a2617602f7dd5dc75556690e225",
+      "bytes": 333684
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/demo-runbook.md",
+      "sha256": "74b88f5c4d02f53ab6a73fcb863e45aebd474b39b0c52ad4c18784d40f69d873",
+      "bytes": 24069
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/demo-task.json",
+      "sha256": "c2b3c99774f7725b91c3219dcea930e3b43876865ab5c8aeb97602302cbd16d9",
+      "bytes": 130
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "coursework/report/product-2026-12-02/README.md",
+      "sha256": "33c628830b45f63d9dce4dd37ad73deacd33dbed15a5921df7091ef8fe54d9d0",
+      "bytes": 7793
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/benchmark_chart_evidence.json",
+      "sha256": "aafafa6f9f96e0b980926bff1df832f0a9ab9b007d9036efedcf9f7390fc505e",
+      "bytes": 2484
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/build_environment.json",
+      "sha256": "a439587458b7dd3a1bf98a700198bb8f41063847ab6bba728ac0dd1a73be0efa",
+      "bytes": 584
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/build_report.py",
+      "sha256": "b8527d829026085ef735befa03a13af49a1543829f6da9228c4bd90002736628",
+      "bytes": 26925
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/code_sources.json",
+      "sha256": "75d8415e3ccbda86ee22fef2e96de38fde453e3f1cbc6b7434c0daedcbb47c78",
+      "bytes": 1686
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/diagram_metadata.json",
+      "sha256": "a890c0f9c2e67e28a2245f5914ceffdc6b131c365ed5105dabb3f2372f20a0cf",
+      "bytes": 3837
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/document_checks.json",
+      "sha256": "6a96fe29c92433976b45ff132f1bfb952ca486cb678fc1a4f658f799504cc6a4",
+      "bytes": 44991
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/document_checks.py",
+      "sha256": "c148648b2de9a3fda3c56d318ccd3ecd4f61c303f50b342f12839fed59cfe471",
+      "bytes": 11511
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figure_index.json",
+      "sha256": "d13265331bed30252b6961d74d149a95fb5922b5b0d7dc6b42e30fac5eae3472",
+      "bytes": 44365
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/architecture.mmd",
+      "sha256": "9c0f461cf29dfc5393d8ae48d09da350b6f0fd11ecb986c0579c9fcbcc9d9339",
+      "bytes": 440
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/architecture.png",
+      "sha256": "62f9a060701b83019b23ebe011a5f2670045332726088ad85e5817d6a5317853",
+      "bytes": 92844
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/architecture.svg",
+      "sha256": "29f21c7aae2ccee41351971b9c1f78400409d8594dcb7934e673618fc009e8a7",
+      "bytes": 25362
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/benchmark_chart.png",
+      "sha256": "284b10bda72f053fe03d6593a03ccf56d5fd02ef3c1866672a621a61467b767e",
+      "bytes": 84961
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/benchmark_chart.svg",
+      "sha256": "326647f071242b0b16f17b1684a994181fb3c97538e717d075f08015f78ad229",
+      "bytes": 58930
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/cloud_classes.mmd",
+      "sha256": "3a38ef262265015613f2e85371c257beede07500dbdca5b7337c56aeafe35f54",
+      "bytes": 985
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/cloud_classes.png",
+      "sha256": "70368099a7f428300aa59d8ed5b3c2b94056f7e4fec68a88c727064f538b7915",
+      "bytes": 157458
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/cloud_classes.svg",
+      "sha256": "8a6573b1c5ff43a72d629957fc487ab68b19f9eec1a91ac4ced84489b947db5e",
+      "bytes": 41534
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/local_classes.mmd",
+      "sha256": "045a9dc2bfd5e1862fb145634b0b3e9ed0e06187ff58bc6d6acbb570de2f74a9",
+      "bytes": 686
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/local_classes.png",
+      "sha256": "b1bf4c5405fc5329107357ea4d1f095711ad3c17f92f22079cbf5992ff1e49d5",
+      "bytes": 106736
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/local_classes.svg",
+      "sha256": "6e2d82b7dcc72c6cc95a9a08a88826f49e9d3494bde2eba489ebf7cfea97329a",
+      "bytes": 32440
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/local_sequence.mmd",
+      "sha256": "fe93a00f2e37ae1dacf525796e91314fbc54916608cc745f8eeb5a63c4812ca5",
+      "bytes": 651
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/local_sequence.png",
+      "sha256": "e1a3f6c56e5983f4d843d523b9274b5cea0d2a0721659b7a454599868b841b04",
+      "bytes": 113895
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/figures/local_sequence.svg",
+      "sha256": "509341162aa10c6a5c08573fbaff9ff25e84719fd12170d6efc7b285390c1536",
+      "bytes": 32476
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/font_provenance.json",
+      "sha256": "83f064410b687e8b68882ed3a8b38b6ad34d00ee9ac54aceaba7feba5b48c6cc",
+      "bytes": 1826
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/format-spec.json",
+      "sha256": "55a08977538102e80f0753a01a360f9fe4c28df76faf7ef1d50cd5a1bb8b443b",
+      "bytes": 48572
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/formatting-audit.json",
+      "sha256": "62d74fd780219546b9a50cfa4f653f49d341c4f9a11f76c0e03c7816bde29e0f",
+      "bytes": 1716
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/formatting-research.json",
+      "sha256": "cac8277837e4fa7f40d8ed0a2fc35dee5198da68fa97108688ecc3597cadd300",
+      "bytes": 3638
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/heading_pages.json",
+      "sha256": "3d54d420073f7b8004876ef45afe0fe06bb6a4bb985107da60ac14a9d12778a9",
+      "bytes": 4216
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/headings.json",
+      "sha256": "0fa9272a395fdf9c48a3080b071401c5066f6599efb43e1fc2470956e5c1bd47",
+      "bytes": 11951
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/math-font-profile.xcu",
+      "sha256": "5634f4de3c9e540251217330ad62334dea3e2b97a8cba18e222cd39f7c4f6fc8",
+      "bytes": 2032
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/page-review.json",
+      "sha256": "6d7bf5717c932e1e8d58529423b0869a266d03669e49936dc644c3e1f0df1a83",
+      "bytes": 16605
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/plot_benchmark.py",
+      "sha256": "5ea953d5f4e6e458e02a3a0eb338b3b5046862e31154b4812d3bf25e3a933cd0",
+      "bytes": 4179
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/prepare_screenshots.py",
+      "sha256": "d243ad8e7a3e210828abb952d140b16f49edd031d88a2452c478baab5d8ae65e",
+      "bytes": 7639
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/qa/review-1-44.json",
+      "sha256": "29bf2f878c68e229b20b678d21aabed5c9794f531683a76c58d3d33c4fe7213a",
+      "bytes": 6061
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/qa/review-45-87.json",
+      "sha256": "6718c8900728d62cc5e863a75d43dacbd5b9d095a8e91b4baaa71d7d6894f86d",
+      "bytes": 21033
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/reference.docx",
+      "sha256": "188f31885437fa77cce021edc60b5ae6b93336893998d5f8becb06c0abd83abf",
+      "bytes": 27399
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/reference_map.json",
+      "sha256": "b1f09ee3dd2a738700b8666d8afe6c3eccfec7ee5f3326d3500ca806bce5008b",
+      "bytes": 4212
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/references.json",
+      "sha256": "a36ac18a8aa27873d7a5e0316251853cd9beab89354546130183705b0947dd42",
+      "bytes": 3597
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/release_metadata.json",
+      "sha256": "3cfaab6ff81c69f5948cbe435f49cf86c564ab96b440bff948716fa36dd5b665",
+      "bytes": 3026
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/render_diagrams.mjs",
+      "sha256": "f86dd871f03f65073831a4e8602cb0b4a3676e7489e90e7886588efafa386479",
+      "bytes": 3269
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/render_report.py",
+      "sha256": "e98b127cf48b4786228266e03adaa96b338aa3e809573093973509929a9c3806",
+      "bytes": 1886
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/report.md",
+      "sha256": "7f20634512058076738a52e184c11d73ec157cbad4024050d75d140426f9ddef",
+      "bytes": 193939
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/requirements-report.txt",
+      "sha256": "829b48bdfaf644fd10a1496ef89d59fed8e34d55980f2a9d3ef31de7d856eda7",
+      "bytes": 94
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/screenshots.json",
+      "sha256": "d48a7c1115328977635a834c52b5d40a3c2b3630f937fcd6825c9af9bb013411",
+      "bytes": 30022
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/source_checksums.json",
+      "sha256": "bfeb2114269eeda1beea3055aea184468dfd78ac473073621878f1e3aa142268",
+      "bytes": 8268
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/source_validation.json",
+      "sha256": "f2557e53455a1c691bd57347c9f05bd6d547b79865be9c8c8479dc5bdcafd9d2",
+      "bytes": 6375
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/toc_spacing_validation.json",
+      "sha256": "6b4d9e8870579be1f2275d3ba659668d081a523e1d76ef9b6859c14815a6d947",
+      "bytes": 528
+    },
+    {
+      "path": "coursework/report/product-2026-12-02/source/update_toc.py",
+      "sha256": "2e715739d788503f8430066004a40719512e7e2e9b49906858f359c8a3254573",
+      "bytes": 1075
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/README.md",
+      "sha256": "db3a6a47e69200b0e7d04a52c9ec2c5dd3f4ddcab68ad0ca90ffd2bd6362c1c0",
+      "bytes": 2995
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/handouts-review.json",
+      "sha256": "d34577eb99c647b597a0f1eeb243f0edab6ade022371e91a88d9297277dd4e19",
+      "bytes": 2523
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/presentation-contact.png",
+      "sha256": "03c54f2f6947ccb7afca669d400c447dd9a1b50fb7c8eee10d827b5969f17d26",
+      "bytes": 488201
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/presentation-content-fidelity.json",
+      "sha256": "bbb373275e1bf06771437b9ba3b1842c95cf280406da3f66fd2fdbb24d29ff72",
+      "bytes": 7072
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/presentation-cover-automatic-review.json",
+      "sha256": "939d3d2ae7ca277d92d26414033a5088e4547cbb37bc92e6dd471f6ae17e4988",
+      "bytes": 716
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/presentation-cover-visual-review.json",
+      "sha256": "3a45198a09fd9bdbdaebf91050dd5884f337c506299ab7981737c16cd13df5a1",
+      "bytes": 804
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/presentation-cover-xml-review.json",
+      "sha256": "751d065c82e1c2ac5d2291599a96b40010a28ac40b2ff1040cb5ace0c59ebf2e",
+      "bytes": 4024
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/presentation-render-manifest.json",
+      "sha256": "1604072239d1a5b89dd471196c9ca92553da8745dee134972702e3a00969aed4",
+      "bytes": 872
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/presentation-structural-validation.json",
+      "sha256": "665bac14945c609d67713f6404388a8842702705972dc9cf8621c511fe412b47",
+      "bytes": 5772
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/qa/presentation-visual-review.json",
+      "sha256": "83c3e803d1db8e610b42b29b6ce2adb44d05eda2d52c52a1d878844a8bf872df",
+      "bytes": 3121
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/README.md",
+      "sha256": "b9ebdf99d5744ebe08bf5af9937ca4712ad943a5a937d0510112210de87a90f5",
+      "bytes": 7619
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/assets/draft-form.png",
+      "sha256": "8337d7fb67b8b06b998ef665971dc2341afe2717947ea9089029d19f56aadc95",
+      "bytes": 86833
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/assets/jobs-list.png",
+      "sha256": "0ce51bb488f88634f6dafbe29d9b7ebc134a0d8f0c549056afbe9cb7dc6ced6f",
+      "bytes": 57662
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/assets/manifest.json",
+      "sha256": "df71c18bc33b08ed3eb5321f9a43524b89fa3e9a7e9d91d61e8fa28b0f0572b6",
+      "bytes": 1009
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/audit_cover.py",
+      "sha256": "ce2258d9133bea4a0afc5e2a22811649c4029c7abc02707c3e9c4cc84f502570",
+      "bytes": 4425
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/audit_presentation.py",
+      "sha256": "bfdf676e609263468436fc0d081f40551dc34f8d73ee93c2574d49bf0d123d97",
+      "bytes": 7454
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/build.mjs",
+      "sha256": "01943a7e95228e92829d4cb0cc011ef27deea80f26ddd3b3a8266b2ca00015b1",
+      "bytes": 15699
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/build_handouts.py",
+      "sha256": "b36457c333663d2cdfd8e4ae8c3f7e1a025155b0fa1a3b9dfbf94833c4ebb178",
+      "bytes": 8752
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/finalize.mjs",
+      "sha256": "9736e76f3f1e5170ae3151b32890bd456bba0faf2f5800320e2eb548222e8af7",
+      "bytes": 4851
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/fonts/Montserrat-Bold.ttf",
+      "sha256": "bc6e854971cea46b463be6f9eef4d9cd52f51cfc1fc0dd90c9d3e6483dc0ec61",
+      "bytes": 454864
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/fonts/Montserrat-ExtraBold.ttf",
+      "sha256": "d3ac6a843d3ba6d5cafd44cf39e437055c8aed7e261010f595f57d3c7b3e2c1b",
+      "bytes": 455468
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/fonts/Montserrat-Italic.ttf",
+      "sha256": "b8fa0ea7f433669d94d27e66ea81cc627deb71861ed9d20f53d7afa1f33ba86a",
+      "bytes": 449764
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/fonts/Montserrat-Light.ttf",
+      "sha256": "853de0dd715d6681f7038cf6cd53c1695b614657cbc57c8f542fe08d5b84e006",
+      "bytes": 444356
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/fonts/Montserrat-Regular.ttf",
+      "sha256": "3e8abe50c44c82e2242e97d1ec8c0d385c4890cdc50447bcdb8605c81a38cfb2",
+      "bytes": 445928
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/fonts/OFL.txt",
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "bytes": 4400
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/fonts/SOURCES.json",
+      "sha256": "50c763f99a650fa2ba3e63d445523ea873c67f76756f3177e75ea1d42cef5640",
+      "bytes": 1680
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/inspect_template.mjs",
+      "sha256": "bb4c7eca5e03fc93b8bfe588263b71620a70a3849647dfb04edc22922c796053",
+      "bytes": 1255
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/reference.pptx",
+      "sha256": "f510baaf03bf234a07acb1c87cd12dfd5486c4b8c7d6d0dded3d10ae4353b17a",
+      "bytes": 3504421
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/render_final.mjs",
+      "sha256": "c40420bdefa281c0d51a95e0c0635b8ae42bb1098979cbacaeaf16a18f03288f",
+      "bytes": 2459
+    },
+    {
+      "path": "coursework/defense/product-2026-12-02/source/speech.json",
+      "sha256": "cfe4cab684405e709d4fbcbddb92fdd8dc244aae830fd1e7c2c75b00021d4c9b",
+      "bytes": 21522
+    },
+    {
+      "path": "coursework/evidence/review-product-2026-12-02.md",
+      "sha256": "0f7277bbca4dd200b1826bb9f9b6dfc346a72bd56d851d80f2f6f3ef684e5fae",
+      "bytes": 6662
+    },
+    {
+      "path": "coursework/evidence/product-content-review-2026-12-02.json",
+      "sha256": "323666163dff71a57386b1e26b757601b527c4e5838f9bf4c0bf05a008deb83a",
+      "bytes": 1465
+    },
+    {
+      "path": "infra/evidence/main-patch-review-2026-12-02/verification.json",
+      "sha256": "280778de6f42f1881bb19a451967c01fea9baafb79458a3ffca4f73eff0b12ca",
+      "bytes": 10968
+    },
+    {
+      "path": "scripts/course/index_product_deliverables.py",
+      "sha256": "acda386d86d807e580f07404a99e2f71e23643d3d65881db4487a6c921d4752d",
+      "bytes": 5443
+    }
+  ],
+  "codeVerification": {
+    "path": "infra/evidence/main-patch-review-2026-12-02/verification.json",
+    "sha256": "280778de6f42f1881bb19a451967c01fea9baafb79458a3ffca4f73eff0b12ca",
+    "bytes": 10968
+  },
+  "report": {
+    "path": "coursework/report/product-2026-12-02/BlobBus_Coursework_Report.docx",
+    "pdf": "coursework/report/product-2026-12-02/BlobBus_Coursework_Report.pdf",
+    "pages": 87,
+    "figures": 42,
+    "numberedTables": 15,
+    "validation": "coursework/report/product-2026-12-02/source/document_checks.json",
+    "visualReview": "coursework/report/product-2026-12-02/source/page-review.json"
+  },
+  "presentation": {
+    "path": "coursework/defense/product-2026-12-02/BlobBus_Presentation.pptx",
+    "pdf": "coursework/defense/product-2026-12-02/BlobBus_Presentation.pdf",
+    "slides": 11,
+    "speakerNotes": 11,
+    "plannedDurationSeconds": 540,
+    "includedDemoSeconds": 140,
+    "spokenWords": 948,
+    "validation": "coursework/defense/product-2026-12-02/qa/presentation-structural-validation.json",
+    "visualReview": "coursework/defense/product-2026-12-02/qa/presentation-visual-review.json",
+    "nativePowerPointApplicationTested": false
+  },
+  "templates": {
+    "report": "ТП_Отчет_по_КР_fix3.docx",
+    "presentation": "prez.pptx",
+    "authority": "User-provided reference files; unknown names are not copied from the examples"
+  },
+  "readiness": {
+    "documentContentPrepared": true,
+    "personalizationRequired": [
+      "department",
+      "studentName",
+      "group",
+      "supervisor",
+      "approvedTopic"
+    ],
+    "rehearsal": "NOT_RUN",
+    "submission": "NOT_DONE",
+    "defense": "NOT_DONE",
+    "formalR1Qualification": "OPEN",
+    "courseCriteriaReview": "coursework/evidence/review-product-2026-12-02.md",
+    "scope": "Product materials prepared and visually reviewed. Timing is estimated; no performed live rehearsal or completed defense is asserted."
+  }
+}

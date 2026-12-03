@@ -6,6 +6,8 @@ export type Environment = (typeof environments)[number]
 type MetricType = 'counter' | 'gauge' | 'histogram'
 const durationBuckets = [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60] as const
 const delayBuckets = [0.1, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800] as const
+export const cloudOperationClasses = ['health', 'workspaces', 'profile_read', 'profile_write', 'views_read', 'views_write', 'notes_read', 'notes_write', 'membership_write', 'operation_read'] as const
+const cloudPoolRoles = ['runtime', 'provision'] as const
 export const alertCodes = ['FINALITY_CONFLICT', 'LANE_CONFLICT', 'UNKNOWN_NONCE', 'FEE_STALE', 'SCAN_STALLED', 'ARCHIVE_CORRUPT', 'ARCHIVE_UNAVAILABLE', 'GAP', 'BACKUP_OVERDUE', 'BACKUP_UNVERIFIED', 'BACKUP_FAILED', 'DEPENDENCY_UNAVAILABLE'] as const
 const outcomes = ['accepted', 'duplicate', 'rejected', 'success', 'failure', 'unknown', 'available', 'unavailable', 'corrupt', 'retry', 'created'] as const
 export const reasonCodes = ['ACCEPTED', 'DUPLICATE', 'INVALID', 'UNAUTHORIZED', 'DENIED', 'LIMITED', 'CONFLICT', 'UNAVAILABLE', 'OTHER', ...alertCodes] as const
@@ -16,6 +18,17 @@ const definitions = {
   admission_duration_seconds: { type: 'histogram', help: 'Event admission request to completed HTTP response, including local dependencies.', buckets: durationBuckets },
   http_requests_total: { type: 'counter', help: 'Completed application HTTP responses, excluding monitoring scrapes.', labels: { state: metricStates } },
   http_request_duration_seconds: { type: 'histogram', help: 'Application request to completed response, excluding monitoring scrapes.', buckets: durationBuckets },
+  cloud_requests_total: { type: 'counter', help: 'Completed cloud BFF HTTP responses by fixed operation class; retries are counted.', labels: { operation: cloudOperationClasses, state: ['2xx', '3xx', '4xx', '5xx'] } },
+  cloud_request_duration_seconds: { type: 'histogram', help: 'Cloud BFF request to completed response, including authorization and SQL wait.', labels: { operation: cloudOperationClasses }, buckets: durationBuckets },
+  cloud_errors_total: { type: 'counter', help: 'Cloud BFF HTTP errors by fixed operation and status class; no user or resource labels.', labels: { operation: cloudOperationClasses, state: ['4xx', '5xx'] } },
+  cloud_conflicts_total: { type: 'counter', help: 'Cloud BFF HTTP 409 responses, including revision, idempotency and quota conflicts.', labels: { operation: cloudOperationClasses } },
+  cloud_provisioning_failures_total: { type: 'counter', help: 'Failed calls to membership provisioning after BFF authorization and rate checks.', labels: { state: ['4xx', '5xx'] } },
+  cloud_pool_acquire_duration_seconds: { type: 'histogram', help: 'Time waiting for cloud pool acquisition, including connection establishment, for successes and failures.', labels: { pool_role: cloudPoolRoles }, buckets: durationBuckets },
+  cloud_pool_acquire_failures_total: { type: 'counter', help: 'Failed cloud pool acquisitions, excluding SQL errors after acquisition.', labels: { pool_role: cloudPoolRoles } },
+  cloud_pool_waiting: { type: 'gauge', help: 'Clients queued for a cloud connection at the latest transaction boundary observation.', labels: { pool_role: cloudPoolRoles } },
+  cloud_last_successful_commit_timestamp_seconds: { type: 'gauge', help: 'Last acknowledged cloud SQL COMMIT in this process, including read-only transactions; absent until observed.', labels: { pool_role: cloudPoolRoles } },
+  job_drafts: { type: 'gauge', help: 'Current producer database draft rows for its configured application, including published immutable snapshots.', labels: { state: ['DRAFT', 'PUBLISHED'] } },
+  job_draft_command_failures_total: { type: 'counter', help: 'Completed failed JobDraft HTTP commands in this process; repeated attempts remain counted.', labels: { operation: ['create', 'update', 'delete', 'publish'], reason_code: reasonCodes } },
   queue_events: { type: 'gauge', help: 'Durable outstanding event rows in this publisher context.', labels: { state: metricStates } },
   queue_bytes: { type: 'gauge', help: 'Encoded admission bytes of durable outstanding events; batch header excluded.', labels: { state: metricStates } },
   oldest_accepted_age_seconds: { type: 'gauge', help: 'Age of the oldest queued event in each service class.', labels: { service_class: ['1', '2', '3'] } },

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "method": "Generate again from the delivered Markdown, cached heading pages, actual source code and evidence; compare every uncompressed OOXML ZIP part. ZIP container timestamps are not semantic content.",
+  "partsCompared": 56,
+  "differingParts": [],
+  "originalDocxSha256": "2eecc6b5c02f36aee29b9be6bb0842579e1df53385682d6b1380445f7104a7a3",
+  "repeatDocxSha256": "4400aca10d4fa7d0dac338e37225348fbbc696972159f53201c96ff1a6fb47e5"
+}

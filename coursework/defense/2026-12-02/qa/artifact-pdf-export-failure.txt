@@ -1,0 +1,23 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+[artifact-tool] embedded_font_name_mismatch: EOT family "Montserrat ExtraBold" does not match decoded SFNT name "Montserrat".
+[artifact-tool] embedded_font_name_mismatch: EOT subfamily "Regular" does not match decoded SFNT name "ExtraBold".
+[artifact-tool] embedded_font_name_mismatch: EOT subfamily "Italic" does not match decoded SFNT name "ExtraBold Italic".
+[artifact-tool] embedded_font_face_mismatch: Decoded font reports weight 800 and italic=true, which does not match the authored italic face (expected weight 300-500 and italic=true).
+[artifact-tool] embedded_font_name_mismatch: EOT family "Montserrat Light" does not match decoded SFNT name "Montserrat".
+[artifact-tool] embedded_font_name_mismatch: EOT subfamily "Regular" does not match decoded SFNT name "Light".
+[artifact-tool] embedded_font_name_mismatch: EOT subfamily "Italic" does not match decoded SFNT name "Light Italic".
+file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:4
+
+ReferenceError: Worker is not defined
+    at Rr (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:4:12664)
+    at qr (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:4:22250)
+    at Yr (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:4:22647)
+    at Ra (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:4:23454)
+    at d2.decodePixels (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:4:303269)
+    at ta.splitAlphaChannel (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:102:9220)
+    at ta.embed (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:102:8797)
+    at me.image (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/pdfkit-runtime.browser-JXPXDOGH.mjs:102:10721)
+    at MFe (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/chunk-RG3FMHP5.mjs:7:13588)
+    at async file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/chunks/chunk-RG3FMHP5.mjs:7:12370
+
+Node.js v24.22.3

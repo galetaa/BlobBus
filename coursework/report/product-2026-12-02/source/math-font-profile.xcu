@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <item oor:path="/org.openoffice.Office.Math/FontFormatList">
+    <node oor:name="BBTimes" oor:op="replace">
+      <prop oor:name="Name" oor:op="fuse">
+        <value>Times New Roman</value>
+      </prop>
+      <prop oor:name="CharSet" oor:op="fuse">
+        <value>1</value>
+      </prop>
+      <prop oor:name="Family" oor:op="fuse">
+        <value>3</value>
+      </prop>
+      <prop oor:name="Pitch" oor:op="fuse">
+        <value>2</value>
+      </prop>
+      <prop oor:name="Weight" oor:op="fuse">
+        <value>5</value>
+      </prop>
+      <prop oor:name="Italic" oor:op="fuse">
+        <value>0</value>
+      </prop>
+    </node>
+  </item>
+  <item oor:path="/org.openoffice.Office.Math/FontFormatList">
+    <node oor:name="BBTimesItalic" oor:op="replace">
+      <prop oor:name="Name" oor:op="fuse">
+        <value>Times New Roman</value>
+      </prop>
+      <prop oor:name="CharSet" oor:op="fuse">
+        <value>1</value>
+      </prop>
+      <prop oor:name="Family" oor:op="fuse">
+        <value>3</value>
+      </prop>
+      <prop oor:name="Pitch" oor:op="fuse">
+        <value>2</value>
+      </prop>
+      <prop oor:name="Weight" oor:op="fuse">
+        <value>5</value>
+      </prop>
+      <prop oor:name="Italic" oor:op="fuse">
+        <value>2</value>
+      </prop>
+    </node>
+  </item>
+  <item oor:path="/org.openoffice.Office.Math/StandardFormat">
+    <prop oor:name="VariableFont" oor:op="fuse">
+      <value>BBTimesItalic</value>
+    </prop>
+    <prop oor:name="FunctionFont" oor:op="fuse">
+      <value>BBTimes</value>
+    </prop>
+    <prop oor:name="NumberFont" oor:op="fuse">
+      <value>BBTimes</value>
+    </prop>
+    <prop oor:name="TextFont" oor:op="fuse">
+      <value>BBTimes</value>
+    </prop>
+    <prop oor:name="SerifFont" oor:op="fuse">
+      <value>BBTimes</value>
+    </prop>
+  </item>
+</oor:items>

@@ -1,0 +1,109 @@
+{
+  "source": "LOCAL_POSTGRESQL_CHROMIUM_FIXED_RPC",
+  "initial": {
+    "reservedWei": "0",
+    "finalizedWei": "0",
+    "remainingWei": "1",
+    "overcommitted": false,
+    "payer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "limits": {
+      "totalBudgetWei": "1",
+      "maxFeePerGas": "10",
+      "maxPriorityFeePerGas": "1",
+      "maxFeePerBlobGas": "10",
+      "maxGasLimit": "30000000"
+    },
+    "ledgerRevision": "1",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "version": 2,
+    "deployment": {
+      "totalBudgetWei": "1",
+      "maxFeePerGas": "10",
+      "maxPriorityFeePerGas": "1",
+      "maxFeePerBlobGas": "10",
+      "maxGasLimit": "30000000"
+    }
+  },
+  "activated": {
+    "reservedWei": "0",
+    "finalizedWei": "0",
+    "remainingWei": "9007199254740993123456",
+    "overcommitted": false,
+    "payer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "limits": {
+      "totalBudgetWei": "9007199254740993123456",
+      "maxFeePerGas": "21",
+      "maxPriorityFeePerGas": "3",
+      "maxFeePerBlobGas": "10",
+      "maxGasLimit": "30000000"
+    },
+    "ledgerRevision": "2",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "version": 4,
+    "deployment": {
+      "totalBudgetWei": "1",
+      "maxFeePerGas": "10",
+      "maxPriorityFeePerGas": "1",
+      "maxFeePerBlobGas": "10",
+      "maxGasLimit": "30000000"
+    }
+  },
+  "afterLowering": {
+    "reservedWei": "1155000",
+    "finalizedWei": "0",
+    "remainingWei": "0",
+    "overcommitted": true,
+    "payer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "limits": {
+      "totalBudgetWei": "0",
+      "maxFeePerGas": "2",
+      "maxPriorityFeePerGas": "1",
+      "maxFeePerBlobGas": "10",
+      "maxGasLimit": "30000000"
+    },
+    "ledgerRevision": "4",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "version": 5,
+    "deployment": {
+      "totalBudgetWei": "1",
+      "maxFeePerGas": "10",
+      "maxPriorityFeePerGas": "1",
+      "maxFeePerBlobGas": "10",
+      "maxGasLimit": "30000000"
+    }
+  },
+  "afterFinality": {
+    "reservedWei": "0",
+    "finalizedWei": "63000",
+    "remainingWei": "0",
+    "overcommitted": true,
+    "payer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "limits": {
+      "totalBudgetWei": "0",
+      "maxFeePerGas": "2",
+      "maxPriorityFeePerGas": "1",
+      "maxFeePerBlobGas": "10",
+      "maxGasLimit": "30000000"
+    },
+    "ledgerRevision": "5",
+    "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+    "version": 5,
+    "deployment": {
+      "totalBudgetWei": "1",
+      "maxFeePerGas": "10",
+      "maxPriorityFeePerGas": "1",
+      "maxFeePerBlobGas": "10",
+      "maxGasLimit": "30000000"
+    }
+  },
+  "family": "453e5f6b-e9c6-4bb3-910e-f8d340d24637",
+  "txHash": "0x2dbcd7211ab72616ae61d5536ec274cf0f505125bd4e46eeef4353317a4517fa",
+  "signedBytesSha256": "cc8a8733235b813aaa426a84f57e270e2d8a51831891123d04957fb1a938443c",
+  "feeAtReservation": "21",
+  "tipAtReservation": "3",
+  "otherPayerBudgetWei": "100",
+  "replacementAboveCap": "FEE_CAP",
+  "nextEvent": "0xad28686541d392b9ddfe30fb21f17e6aa1d4d5b50c17b0332f98e1cb97d6bb80",
+  "nextReservationDenied": "BUDGET_EXHAUSTED",
+  "reprovisionPreserved": true
+}

@@ -1,0 +1,90 @@
+{
+  "checkedOn": "2026-12-02",
+  "scope": "Formatting reference research; implementation audit recorded separately after final render",
+  "primaryUniversityRules": "https://guap.ru/regdocs/docs/uch",
+  "references": [
+    {
+      "title": "ГОСТ7.32-2017",
+      "officialStatusUrl": "https://protect.gost.ru/gost/details/7d280e43-7036-4a69-8e6e-d15867028343",
+      "status": "Действует",
+      "textCopy": "https://www.almazovcentre.ru/wp-content/uploads/gost_7.32-2017.pdf",
+      "sections": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.5",
+        "6.6",
+        "6.8",
+        "6.16",
+        "6.17"
+      ]
+    },
+    {
+      "title": "ГОСТ Р2.105-2019",
+      "officialStatusUrl": "https://protect.gost.ru/gost/details/0dd3cdfa-c15a-47b3-9e3b-4a90a43005c8",
+      "status": "Действует; версия2026 принята, но не введена"
+    },
+    {
+      "title": "ГОСТ Р7.0.100-2018",
+      "officialStatusUrl": "https://protect.gost.ru/gost/details/389dfd5a-535a-458a-81c3-14b729b1cee1",
+      "status": "Действует"
+    },
+    {
+      "title": "Шаблон ГУАП2",
+      "url": "https://fs.guap.ru/regdocs/2026/uch/shablon_2.dotx",
+      "style": "Рисунок",
+      "beforeTwips": 120,
+      "afterTwips": 240,
+      "lineTwips": 240,
+      "lineRule": "auto",
+      "alignment": "center",
+      "firstLineTwips": 0
+    },
+    {
+      "title": "Инструкция к шаблонам ГУАП",
+      "url": "https://fs.guap.ru/regdocs/2025/shablon/instr_shab.docx",
+      "style": "Рисунок",
+      "beforeTwips": 120,
+      "afterTwips": 240
+    },
+    {
+      "title": "Пример курсовой ГУАП",
+      "url": "https://fs.guap.ru/regdocs/2023/uch/sample_kurs.docx"
+    },
+    {
+      "title": "Примеры оформления списка использованных источников ГУАП",
+      "url": "https://fs.guap.ru/docs/titul/primer_bibl.pdf",
+      "sections": [
+        "Примечание к разделу1:авторская запись и сведения об ответственности",
+        "13 Электронные ресурсы",
+        "18 Иностранный источник"
+      ]
+    }
+  ],
+  "captionDecision": {
+    "lineSpacing": 1.0,
+    "beforePt": 6,
+    "afterPt": 12,
+    "basis": "ГОСТ7.32-2017 §§6.5.7–6.5.8 задаёт центрирование, подпись без точки и одинарный интервал многострочного названия, но не фиксирует величину отбивки после. Конкретные 6/12пт следуют стилю «Рисунок» официального шаблона ГУАП.",
+    "noInventedBlankLineRule": true,
+    "requestedNoEmDash": "U+2014 removed from visible document; en dash U+2013 retained only as required label/bibliographic separator or numeric range where needed"
+  },
+  "downloadedFiles": [
+    {
+      "file": "instr_shab.docx",
+      "bytes": 43643,
+      "sha256": "bbead27c2356bf259e80243d4ec2ca647e3eaa297205c87def955d31d0a86313"
+    },
+    {
+      "file": "sample_kurs.docx",
+      "bytes": 3163219,
+      "sha256": "7f1bb8b04d1ce3252876115f6006e2b127b1c4cff47454b026ad2a08de8f52dd"
+    },
+    {
+      "file": "shablon_2.dotx",
+      "bytes": 34601,
+      "sha256": "218df252635be5d612756271f93f9b33724b7833482fca3d5604eef491bec34c"
+    }
+  ],
+  "bibliographyDecision": "Author headings and statements of responsibility follow the official GUAP examples; bibliographic areas are separated by U+2013; URLs, dates and source order retained."
+}

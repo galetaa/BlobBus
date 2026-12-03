@@ -1,0 +1,26 @@
+{
+  "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+  "platform": {
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "versions": {
+    "node": "v22.21.1",
+    "pnpm": "10.18.3",
+    "typescript": "Version 5.9.3",
+    "forge": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:50:55.527285345Z (1778226655)\nBuild Profile: dist",
+    "solc": "solc, the solidity compiler commandline interface\nVersion: 0.8.30+commit.73712a01.Linux.g++",
+    "postgres": "postgres (PostgreSQL) 17.12",
+    "psql": "psql (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)",
+    "pg_dump": "pg_dump (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)",
+    "pg_restore": "pg_restore (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)",
+    "chromeHeadlessShell": "Google Chrome for Testing 145.0.7632.6",
+    "sqlite": "3.50.4"
+  },
+  "postgresTransport": "loopback TCP; SCRAM; TLS verify-full in cloud scenarios",
+  "browserMode": "official Chrome for Testing headless shell; Playwright1.58.2",
+  "physicalExecutionHosts": 1,
+  "dockerAvailable": false,
+  "publicChainTransactionsSent": false,
+  "productSourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619"
+}

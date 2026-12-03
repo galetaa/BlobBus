@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant U as Клиент
+    participant B as BFF
+    participant P as Producer
+    participant D as SQLite
+    participant S as Signer
+    U->>B: Publish (rev, key)
+    B->>P: Проверка прав
+    P->>D: BEGIN + lookup
+    alt Повтор
+        D-->>P: Receipt
+    else Новый DRAFT
+        P->>D: Business + outbox
+        P->>D: Lane + receipt + audit
+    end
+    P->>D: COMMIT
+    P-->>B: 202, eventId
+    B-->>U: Принято локально
+    Note over P,S: Фоновый signer после commit
+    P->>S: Digest
+    S-->>P: ECDSA
+    P->>P: Проверка подписи
+    P->>D: CAS: READY

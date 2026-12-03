@@ -1,0 +1,21 @@
+{
+  "schema": "blobbus.presentation.validation.v1",
+  "finalPath": "/workspace/scratch/988189d51dc5/work/slides-main-20261202/output-v2/BlobBus_Coursework_Presentation.pptx",
+  "finalSha256": "c6d04aec6df25861993e547e8738f1ab7ad16ddd276d2d18dbd5be34a7bd5f49",
+  "structuralFinalizerReceipt": "final-v2.pptx.validation.json",
+  "templateCover": {
+    "automaticStatus": "manual_review",
+    "reason": "non-Latin script unsupported by packaged cover gate",
+    "manualXmlStatus": "PASS_XML",
+    "manualVisualStatus": "PASS_VISUAL",
+    "powerPointApplicationTested": false,
+    "automaticReport": "template-cover-automatic-review.json",
+    "candidateXmlReport": "cover-xml-review.json",
+    "finalXmlReport": "final-cover-xml-review.json",
+    "visualReport": "cover-visual-review.json"
+  },
+  "allFinalSlideVisualReview": "PASS — visual-review.json; independent-review.json is separate",
+  "deliveredPptx": "../BlobBus_Coursework_Presentation.pptx",
+  "deliveredPdf": "../BlobBus_Coursework_Presentation.pdf",
+  "pdfSha256": "803d9353556b2825d6b5bdd29a744b61522c8042289aa97fb64a090dae6d61ca"
+}

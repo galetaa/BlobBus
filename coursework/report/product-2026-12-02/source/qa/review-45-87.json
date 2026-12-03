@@ -1,0 +1,526 @@
+{
+  "reviewer": "/root/demo_product_script",
+  "scope": "Независимый визуальный просмотр страниц 45–87 итогового отчёта, каждая полноразмерная PNG отдельно.",
+  "review_date": "2026-12-02",
+  "pdf": {
+    "path": "/workspace/scratch/988189d51dc5/work/report-product-render/BlobBus_Coursework_Report.pdf",
+    "sha256": "c40bb1f2531fbd7d70d17837d0f38aecadf12e8042d518de7e7bf74a72923b84"
+  },
+  "status": "PASS",
+  "reviewed_page_count": 43,
+  "reviewed_pages": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87
+  ],
+  "checks": [
+    "читаемость текста и кода",
+    "отсутствие обрезания и наложений",
+    "совместное размещение изображений и подписей",
+    "визуальные интервалы после подписей",
+    "целостность таблиц 12–15",
+    "список источников 79–80",
+    "все разделы приложения A.1–A.12",
+    "номера страниц"
+  ],
+  "pages": [
+    {
+      "page": 45,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-45.png",
+      "sha256": "895c455c8b52452fd94284d964aa456cffdf59c091dbccc6e33cf08e8dbf59c5",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 16: подпись, отступ после подписи и следующий абзац читаемы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 46,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-46.png",
+      "sha256": "a88f273914c18b64db3a8568696b23d97166c93f7aa869ae8d4fb51ffd578ea9",
+      "status": "PASS",
+      "notes": [
+        "Рисунки 17–18: обе подписи остаются со своими изображениями."
+      ],
+      "defects": []
+    },
+    {
+      "page": 47,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-47.png",
+      "sha256": "af06dd3a6d6dcca44c454b8d8688bf06c6d135dfd6864489730bea4d0308bf0e",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 19 и таблица 12: все строки таблицы полностью видимы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 48,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-48.png",
+      "sha256": "fa27603152365ddb8ded936e42655ccedd56a92fabb270a113b144ba0e89fe23",
+      "status": "PASS",
+      "notes": [
+        "Заголовок 3.8 сопровождается абзацем; свободное место перед крупным рисунком на следующей странице."
+      ],
+      "defects": []
+    },
+    {
+      "page": 49,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-49.png",
+      "sha256": "78ed708c1fdba55d5aed17df6f9d7c74101f893b6319f4905914eefe06650b8a",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 20: высокий снимок и подпись целиком, текст после подписи отделён."
+      ],
+      "defects": []
+    },
+    {
+      "page": 50,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-50.png",
+      "sha256": "6194c034144ab44ab145bdf36f43d867904ac300ddeb2b6e3089a415e00fa51e",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 21: подпись и следующий текст не перекрываются."
+      ],
+      "defects": []
+    },
+    {
+      "page": 51,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-51.png",
+      "sha256": "40c874b1964fc7637090c59a2fa811b2515c64b7f87bbd1f3c86389b671defa9",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 22: снимок, подпись и текст укладываются в страницу."
+      ],
+      "defects": []
+    },
+    {
+      "page": 52,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-52.png",
+      "sha256": "445c9b904a091d34241646f50412df492c88ec9ee91e9e9ad22b60c62e6c3062",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 23 и заголовок 3.9 читаемы, подпись рядом с изображением."
+      ],
+      "defects": []
+    },
+    {
+      "page": 53,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-53.png",
+      "sha256": "93d45150e1f77381b3054e6bbc2552c5e7e72f7c2f36619cd5f26ef9691b40ff",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 24: подпись целиком и не пересекается с номером страницы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 54,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-54.png",
+      "sha256": "08c5ae6f586efb097a6c600fdb6ae6843dd384bc13060773927cf229e0a4a1ad",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 25: читаемый снимок, визуальный интервал до следующего абзаца."
+      ],
+      "defects": []
+    },
+    {
+      "page": 55,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-55.png",
+      "sha256": "5da0e2e06f743750fc3341822a753cf52a611f2a54a19b4d6f52e1cb62845ed4",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 26: снимок восстановления и текст после подписи читаемы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 56,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-56.png",
+      "sha256": "a83c9e03afd270479bde128c1b8bbab12ac15635fc28534f4693637d6a6363cb",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 27: квитанция и подпись целиком, абзац продолжается на следующей странице."
+      ],
+      "defects": []
+    },
+    {
+      "page": 57,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-57.png",
+      "sha256": "da7fb39d898c431c5d49c420e1a0e8e41cc32833ab3f62ea4ada2a3312e396e5",
+      "status": "PASS",
+      "notes": [
+        "Повторно просмотрена финальная версия: рисунок 28 с подписью читаем; ссылка на рисунок 29 теперь относится к сохранённому представлению и остаётся в пределах страницы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 58,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-58.png",
+      "sha256": "8a968c1df5123f34a2bf31fc8e984828569d52e20227d4c45ea27d919a37151b",
+      "status": "PASS",
+      "notes": [
+        "Повторно просмотрена финальная версия: рисунок 29 подписан «Сохранённое представление списка событий»; описание заметки отделено и расположено после изображения. Подпись, интервал после неё и основной текст читаемы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 59,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-59.png",
+      "sha256": "bfc23098525c06a06543d3992c73e81b2e7bf967ae79c2ee275ff04819e75345",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 30: сведения о конфликте и подпись читаемы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 60,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-60.png",
+      "sha256": "173e0a31daf504fe039e37e1c44dcad6f1672047b66723e3f6b623d21b5f2abd",
+      "status": "PASS",
+      "notes": [
+        "Рисунки 31–32 и заголовок 3.11 не оторваны от соответствующего содержимого."
+      ],
+      "defects": []
+    },
+    {
+      "page": 61,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-61.png",
+      "sha256": "91ac5a8fff4bca9ee82690e05a0e2e9b048031a3b649072742d2acda9d5b7a84",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 33: форма читаема и подпись отделена от последующего текста."
+      ],
+      "defects": []
+    },
+    {
+      "page": 62,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-62.png",
+      "sha256": "32e614adf8ef223be573062b0e6dc467e36c7c533228c475d387f3883730e47f",
+      "status": "PASS",
+      "notes": [
+        "Текст читаем, свободное место обусловлено крупным рисунком 34 на следующей странице."
+      ],
+      "defects": []
+    },
+    {
+      "page": 63,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-63.png",
+      "sha256": "ae35b549377e9aacbb972f11bc0c32ed319afa992d4fe6bc38e12d39f2980b70",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 34: данные предварительной проверки и подпись целиком."
+      ],
+      "defects": []
+    },
+    {
+      "page": 64,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-64.png",
+      "sha256": "0c1e84420920bdac3e7077a433a213b6767eef434047a47f81a38e6833acf4e8",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 35: прогресс и подпись целиком, следующий текст отделён."
+      ],
+      "defects": []
+    },
+    {
+      "page": 65,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-65.png",
+      "sha256": "2ffaab2cdf1419a0ffc1f096e746d33d2e4aeacf3f09813b0e702c3ba8b1e6ae",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 36: снимок модели обозначен явно; текст и подпись читаемы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 66,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-66.png",
+      "sha256": "8d2ec8063eb1b8e0184486e4e2fce43b01e4bf1a68184e39910146b4c79d273b",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 37: все строки B0–B7 и заголовки таблицы на снимке видимы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 67,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-67.png",
+      "sha256": "eb5030a3d88789b0534341897a36b24cfddb4f86b34ed5f88d8128ce360a91c6",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 38: экспорт, контрольные суммы и подпись читаемы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 68,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-68.png",
+      "sha256": "67d2cad2c753758a43374a0944c5cc61356296c202bfe325b0c0ed68d7617224",
+      "status": "PASS",
+      "notes": [
+        "Заголовок 3.12 сопровождается абзацем; свободное место перед высоким рисунком 39."
+      ],
+      "defects": []
+    },
+    {
+      "page": 69,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-69.png",
+      "sha256": "f19bc61e3b36601c018c27c795880cb3d53c738bbad466b7f0c7a8d102dfc2c9",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 39: мобильный интерфейс целиком и читаем, подпись отделена."
+      ],
+      "defects": []
+    },
+    {
+      "page": 70,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-70.png",
+      "sha256": "53f4ea5531000170e907135da4eb279b06ab7e97b61db97963184cddec9d6ab4",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 40: ошибка формы читаема; заголовок 3.13 не оторван от абзаца."
+      ],
+      "defects": []
+    },
+    {
+      "page": 71,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-71.png",
+      "sha256": "cfdfbec54fcfd60b6fde1c6061e5332c690b85063f57f5d08180da91173a5d8c",
+      "status": "PASS",
+      "notes": [
+        "Таблица 13: все строки и столбцы целиком, нет разрыва ячеек."
+      ],
+      "defects": []
+    },
+    {
+      "page": 72,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-72.png",
+      "sha256": "92030ee5d4405f6e33d3ea361f086fb96121f6be978db2a69c58b70e0122c16b",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 41 и таблица 14: вся таблица помещается в страницу."
+      ],
+      "defects": []
+    },
+    {
+      "page": 73,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-73.png",
+      "sha256": "caf2d954b2d66aa159dd4b6f40103a24339658ba2be117969cfe15abc3faeacf",
+      "status": "PASS",
+      "notes": [
+        "Заголовок 3.14 и текст читаемы, перенос на следующую страницу корректен."
+      ],
+      "defects": []
+    },
+    {
+      "page": 74,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-74.png",
+      "sha256": "bf89a03d057c8d70f0913b799907da2053ccf6f46bdfc0c3c1afa86bc722b529",
+      "status": "PASS",
+      "notes": [
+        "Таблица 15: все строки целиком, пояснение рисунка 42 следует после таблицы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 75,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-75.png",
+      "sha256": "e2bb1b01ad396290f63075705ad00da0e77d2ce10ea3cad85f428c2d7d0298f2",
+      "status": "PASS",
+      "notes": [
+        "Рисунок 42: подписи осей, легенда и двухстрочная подпись читаемы, есть интервал после подписи."
+      ],
+      "defects": []
+    },
+    {
+      "page": 76,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-76.png",
+      "sha256": "75d17a8d07245e025ec718657a997ba7a531888d1ddcdc99271b096fa7410c0d",
+      "status": "PASS",
+      "notes": [
+        "Заголовки 3.15–3.16 сопровождаются текстом, нет отрыва заголовков."
+      ],
+      "defects": []
+    },
+    {
+      "page": 77,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-77.png",
+      "sha256": "89798bbe6ddc4876466c446a92d5a49d1d35714a70705483ba06637411e81353",
+      "status": "PASS",
+      "notes": [
+        "Завершение раздела читаемо; свободное место соответствует завершению главы перед заключением."
+      ],
+      "defects": []
+    },
+    {
+      "page": 78,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-78.png",
+      "sha256": "0d0c3649396b58f1bde7612483244ebf590b3ff0e73c15bdd3f538dafd3186e5",
+      "status": "PASS",
+      "notes": [
+        "Заключение целиком, заголовок и текст укладываются в поля."
+      ],
+      "defects": []
+    },
+    {
+      "page": 79,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-79.png",
+      "sha256": "a2c114ed6f6788681531b2db5037c2f8e0eb128689358998989454966d5ec6cf",
+      "status": "PASS",
+      "notes": [
+        "Источники 1–12 читаемы, длинные URL не выходят за поля."
+      ],
+      "defects": []
+    },
+    {
+      "page": 80,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-80.png",
+      "sha256": "444e19eebafb540f4a01dabd4fa67d1dc8abc78184fa638c0ec28f798848fe76",
+      "status": "PASS",
+      "notes": [
+        "Источник 13 целиком; отдельная последняя страница списка обусловлена объёмом предыдущей."
+      ],
+      "defects": []
+    },
+    {
+      "page": 81,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-81.png",
+      "sha256": "e6ecb567b5f1f143e3e65284d894221d682bc9201bcd988a79c319b317c79d96",
+      "status": "PASS",
+      "notes": [
+        "Приложение А, раздел A.1 и начало A.2 читаемы; код Courier переносится в пределах полей."
+      ],
+      "defects": []
+    },
+    {
+      "page": 82,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-82.png",
+      "sha256": "54317c96c21c71e4e5ef1fe54d60619387e59574569cd0dab198b68a5704a113",
+      "status": "PASS",
+      "notes": [
+        "Продолжение A.2, раздел A.3 и начало A.4 читаемы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 83,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-83.png",
+      "sha256": "c62b3f8ef4e38f7b08a621e2a86f8f78cf4ac30c31e2e77f73faf922d7e90980",
+      "status": "PASS",
+      "notes": [
+        "Продолжение A.4, разделы A.5–A.6 читаемы, код не обрезан."
+      ],
+      "defects": []
+    },
+    {
+      "page": 84,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-84.png",
+      "sha256": "6fa572010c680b9a38f2cb13318de7dd373bac745155f48eff4541bc6f89373e",
+      "status": "PASS",
+      "notes": [
+        "Разделы A.7–A.8 читаемы, код и пути в пределах полей."
+      ],
+      "defects": []
+    },
+    {
+      "page": 85,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-85.png",
+      "sha256": "07fd3153f69fbda2b6e2e324f06e7fa5ad7f9a1ab941f0fddc5623f4af176c7e",
+      "status": "PASS",
+      "notes": [
+        "Раздел A.9: код читаем и продолжается на следующей странице без потери строк."
+      ],
+      "defects": []
+    },
+    {
+      "page": 86,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-86.png",
+      "sha256": "8e1275c6eef738481d2ced5188b483f6461aa229006f617ad9bc574662bebc60",
+      "status": "PASS",
+      "notes": [
+        "Продолжение A.9, раздел A.10 и заголовок с пояснением A.11 читаемы."
+      ],
+      "defects": []
+    },
+    {
+      "page": 87,
+      "png": "/workspace/scratch/988189d51dc5/work/report-product-render/page-87.png",
+      "sha256": "1d4049f780670adf02c652426e1753215f9f0b52f2f2b1ba5badf3e49955656e",
+      "status": "PASS",
+      "notes": [
+        "Продолжение A.11 и раздел A.12 целиком, последняя страница завершена корректно."
+      ],
+      "defects": []
+    }
+  ],
+  "source_files_modified": false,
+  "open_defects": [],
+  "resolved_defects": [
+    {
+      "id": "FIGURE_29_REFERENCE",
+      "pages": [
+        57,
+        58
+      ],
+      "description": "Ссылка на рисунок 29 относилась к абзацу про заметку, хотя изображено сохранённое представление.",
+      "resolution": "Автор перенёс ссылку к абзацу о сохранённом представлении на стр. 57, уточнил подпись рисунка 29 и поместил описание заметки после изображения.",
+      "verification": "Страницы 57–58 повторно просмотрены отдельно в полном размере после финального рендера; соответствие изображения, подписи и ссылки подтверждено."
+    }
+  ],
+  "final_rerender_verification": {
+    "previous_pdf_sha256": "c40bb1f2531fbd7d70d17837d0f38aecadf12e8042d518de7e7bf74a72923b84",
+    "changed_png_pages_reported_by_author": [
+      57,
+      58
+    ],
+    "reinspected_pages": [
+      57,
+      58
+    ],
+    "checksum_changes_since_initial_json": [],
+    "checksum_note": "Первичная запись SHA PNG сделана во время адресной пересборки. В финальном JSON записаны актуальные SHA всех 43 просмотренных PNG. Автор рендера подтвердил побайтовое совпадение остальных 85 страниц полного документа.",
+    "all_43_final_png_hashes_recorded": true
+  }
+}

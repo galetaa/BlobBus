@@ -1,0 +1,16 @@
+{
+  "coverage": {
+    "completeCoreCells": 1,
+    "coreCells": 1,
+    "expected": 25,
+    "fullCoreCells": 150,
+    "observed": {
+      "VERIFIED": 25
+    }
+  },
+  "g7": "NOT_CLOSED_BY_SIMULATION",
+  "report": "reports/1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5.md",
+  "reportSha256": "1e1b3757ca8a8e2938a1544bb8a1be67ed33da609c974d689a48bb3b22e51ea5",
+  "scope": "DECLARED_SLICE",
+  "status": "COMPLETE"
+}

@@ -1,0 +1,55 @@
+{
+  "source": "Microsoft corefonts redistribution from SourceForge; installers extracted as CAB and not executed",
+  "fontDirectory": "/home/agent/.local/share/fonts/blobbus-report",
+  "files": [
+    {
+      "filename": "Times.TTF",
+      "size": 330412,
+      "sha256": "4e98adeff8ccc8ef4e3ece8d4547e288ff85fdc9c7ca711a4599c234874bbe86",
+      "installer": "times32.exe"
+    },
+    {
+      "filename": "Timesbd.TTF",
+      "size": 333900,
+      "sha256": "4357b63cef20c01661a53c5dae70ffd20cb4765503aaed6d38b17a57c5a90bff",
+      "installer": "times32.exe"
+    },
+    {
+      "filename": "Timesbi.TTF",
+      "size": 238612,
+      "sha256": "192e1b0d18e90334e999a99f8c32808d6a2e74b3698b8cd90c943c2249a46549",
+      "installer": "times32.exe"
+    },
+    {
+      "filename": "Timesi.TTF",
+      "size": 247092,
+      "sha256": "c25ae529b4cecdbca148b6ccb862ee0abad770af8b1fd29c8dba619d1b8da78a",
+      "installer": "times32.exe"
+    },
+    {
+      "filename": "cour.ttf",
+      "size": 302688,
+      "sha256": "6715838c52f813f3821549d3f645db9a768bd6f3a43d8f85a89cb6875a546c61",
+      "installer": "courie32.exe"
+    },
+    {
+      "filename": "courbd.ttf",
+      "size": 311508,
+      "sha256": "edf8a7c5bfcac2e1fe507faab417137cbddc9071637ef4648238d0768c921e02",
+      "installer": "courie32.exe"
+    },
+    {
+      "filename": "courbi.ttf",
+      "size": 234788,
+      "sha256": "66dbfa20b534fba0e203da140fec7276a45a1069e424b1b9c35547538128bbe8",
+      "installer": "courie32.exe"
+    },
+    {
+      "filename": "couri.ttf",
+      "size": 244156,
+      "sha256": "f3f6b09855b6700977e214aab5eb9e5be6813976a24f894bd7766e92c732fbe1",
+      "installer": "courie32.exe"
+    }
+  ],
+  "math_renderer": "Temporary per-render LibreOffice Math profile; no change to system profile; all equation families explicitly use Times New Roman."
+}

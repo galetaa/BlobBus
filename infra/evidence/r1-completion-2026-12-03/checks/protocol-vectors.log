@@ -1,0 +1,82 @@
+(node:4396) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> blobbus@ protocol:vectors /workspace/scratch/988189d51dc5/work/BlobBus
+> pnpm --filter @blobbus/protocol run vectors && pnpm --filter @blobbus/contracts run vectors
+
+(node:4408) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @blobbus/protocol@1.0.0 vectors /workspace/scratch/988189d51dc5/work/BlobBus/packages/protocol
+> pnpm run build && node --test test/vectors.test.mjs
+
+(node:4420) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @blobbus/protocol@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/protocol
+> tsc -b tsconfig.json tsconfig.node.json
+
+(node:4444) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:4450) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Appendix C EIP-712 digests, lane and producer recovery
+ok 1 - Appendix C EIP-712 digests, lane and producer recovery
+  ---
+  duration_ms: 42.063857
+  type: 'test'
+  ...
+# Subtest: Appendix C exact record, ABI bytes and 31-byte frame
+ok 2 - Appendix C exact record, ABI bytes and 31-byte frame
+  ---
+  duration_ms: 4.568341
+  type: 'test'
+  ...
+# Subtest: ABI structural failures reject the entire batch; bounded semantic errors survive decode
+ok 3 - ABI structural failures reject the entire batch; bounded semantic errors survive decode
+  ---
+  duration_ms: 3.457512
+  type: 'test'
+  ...
+# Subtest: Physical byte cap is independent of record count and payload size
+ok 4 - Physical byte cap is independent of record count and payload size
+  ---
+  duration_ms: 13.926367
+  type: 'test'
+  ...
+# Subtest: BB-1 outbound bytes require a verified record in the same context
+ok 5 - BB-1 outbound bytes require a verified record in the same context
+  ---
+  duration_ms: 10.561372
+  type: 'test'
+  ...
+# Subtest: Decoder bounds the array and each dynamic offset/length at every high-byte position
+ok 6 - Decoder bounds the array and each dynamic offset/length at every high-byte position
+  ---
+  duration_ms: 2.027746
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 303.703564
+(node:4457) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> @blobbus/contracts@ vectors /workspace/scratch/988189d51dc5/work/BlobBus/contracts
+> forge test --match-contract ReferenceVectorTest
+
+No files changed, compilation skipped
+
+Ran 2 tests for test/ReferenceVector.t.sol:ReferenceVectorTest
+[PASS] testAppendixCABI() (gas: 3106)
+[PASS] testAppendixCEventCheckpointAndLane() (gas: 20901)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.16ms (775.91µs CPU time)
+
+Ran 1 test suite in 1.87ms (1.16ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

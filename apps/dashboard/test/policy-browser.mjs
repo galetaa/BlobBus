@@ -239,6 +239,54 @@ test('Migrated policy, live admissions, scoped current-policy API and mobile bro
     '/v1/control/policy-versions?appId=' + manifest.appId + '&limit=1'
   const reason = page.getByLabel('Причина изменения', { exact: true })
   const button = (name) => page.getByRole('button', { name, exact: true })
+  const session = await (await page.request.get(base + '/bff/v1/auth/session')).json()
+  const commandStorage = ['bb-policy-command', session.userId, session.authRevision, manifest.appId].join('/')
+  const createDraft = button('Создать черновик на основе версии 1')
+  const policyCommandCount = async () => (await db.query(
+    'SELECT count(*)::int AS n FROM publisher.policy_commands WHERE context_id=$1', [ctx],
+  )).rows[0].n
+  const beforeStorageRecovery = await policyCommandCount()
+  const readStored = () => page.evaluate((key) => globalThis.sessionStorage.getItem(key), commandStorage)
+  await page.evaluate((key) => globalThis.sessionStorage.setItem(key, '{corrupt-command'), commandStorage)
+  await page.reload()
+  const recovery = page.getByRole('region', { name: 'Восстановление команды политики' })
+  await recovery.getByRole('alert').waitFor()
+  assert.equal(await createDraft.isDisabled(), true)
+  assert.equal(await readStored(), '{corrupt-command')
+  page.once('dialog', (dialog) => dialog.dismiss())
+  await button('Сбросить повреждённую запись').click()
+  assert.equal(await readStored(), '{corrupt-command')
+  // An old reset confirmation must not delete bytes replaced meanwhile.
+  await page.evaluate((key) => globalThis.sessionStorage.setItem(key, '{newer-corrupt-command'), commandStorage)
+  page.once('dialog', (dialog) => dialog.accept())
+  await button('Сбросить повреждённую запись').click()
+  assert.equal(await readStored(), '{newer-corrupt-command')
+  assert.equal(await createDraft.isDisabled(), true)
+  page.once('dialog', (dialog) => dialog.accept())
+  await button('Сбросить повреждённую запись').click()
+  await recovery.waitFor({ state: 'detached' })
+  assert.equal(await readStored(), null)
+  assert.equal(await createDraft.isDisabled(), false)
+  await page.addInitScript(() => {
+    const original = globalThis.Storage.prototype.getItem
+    globalThis.Storage.prototype.getItem = function (key) {
+      if (globalThis.window.name === 'bb-policy-storage-denied' && key.startsWith('bb-policy-command/'))
+        throw new globalThis.DOMException('Storage is unavailable', 'SecurityError')
+      return original.call(this, key)
+    }
+  })
+  await page.evaluate(() => { globalThis.window.name = 'bb-policy-storage-denied' })
+  await page.reload()
+  await recovery.getByRole('alert').filter({ hasText: 'Нет доступа' }).waitFor()
+  assert.equal(await createDraft.isDisabled(), true)
+  assert.equal(await button('Сбросить повреждённую запись').count(), 0)
+  await button('Повторить чтение команды').click()
+  assert.equal(await createDraft.isDisabled(), true)
+  await page.evaluate(() => { globalThis.window.name = '' })
+  await button('Повторить чтение команды').click()
+  await recovery.waitFor({ state: 'detached' })
+  assert.equal(await createDraft.isDisabled(), false)
+  assert.equal(await policyCommandCount(), beforeStorageRecovery)
   await reason.fill('Подготовка изменения срока')
   await button('Создать черновик на основе версии 1').click()
   await page

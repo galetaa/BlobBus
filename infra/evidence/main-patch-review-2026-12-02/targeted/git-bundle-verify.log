@@ -1,0 +1,7 @@
+/workspace/scratch/988189d51dc5/work/patch-20261202/input/update.bundle is okay
+The bundle contains these 2 refs:
+a6581b67eb6f1d705b5776887f38e6674a893b09 refs/heads/coursework/operations-desk
+5b06fb32988fbd71d775a267f1e06cb251fd9619 refs/heads/main
+The bundle requires this ref:
+4f5266fbf47dc482988b6b5f3cfca4c20089f26e 
+The bundle uses this hash algorithm: sha1

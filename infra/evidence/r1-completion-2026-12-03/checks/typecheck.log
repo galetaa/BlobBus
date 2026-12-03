@@ -1,0 +1,41 @@
+(node:68) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> blobbus@ typecheck /workspace/scratch/988189d51dc5/work/BlobBus
+> pnpm -r --if-present run typecheck
+
+(node:80) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: 16 of 17 workspace projects
+contracts typecheck$ tsc --noEmit
+packages/protocol typecheck$ tsc -b tsconfig.json tsconfig.node.json
+packages/protocol typecheck: Done
+contracts typecheck: Done
+packages/scheduler typecheck$ tsc -b
+packages/config typecheck$ tsc -b
+packages/scheduler typecheck: Done
+packages/config typecheck: Done
+packages/chain typecheck$ tsc -b
+packages/db typecheck$ tsc -b
+packages/chain typecheck: Done
+packages/db typecheck: Done
+apps/benchmark-runner typecheck$ tsc -b
+packages/observability typecheck$ tsc -b
+apps/benchmark-runner typecheck: Done
+packages/observability typecheck: Done
+packages/archive typecheck$ tsc -b
+packages/sdk typecheck$ tsc -b
+packages/sdk typecheck: Done
+packages/archive typecheck: Done
+apps/dashboard typecheck$ tsc -b && tsc --noEmit -p web
+apps/demo-consumer typecheck$ tsc -b
+apps/publisher typecheck$ tsc -b
+apps/demo-producer typecheck$ tsc -b
+apps/demo-consumer typecheck: Done
+apps/reader typecheck$ tsc -b
+apps/publisher typecheck: Done
+packages/ops typecheck$ tsc --noEmit
+apps/demo-producer typecheck: Done
+apps/dashboard typecheck: Done
+apps/reader typecheck: Done
+packages/ops typecheck: Done

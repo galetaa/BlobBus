@@ -1,0 +1,3060 @@
+coursework/defense/2026-12-02/qa/pdf-conversion.log:2: new blank line at EOF.
+coursework/defense/2026-12-02/source/evidence/fresh-checks/build.log:18: trailing whitespace.
++contracts build:    │       
+coursework/defense/2026-12-02/source/evidence/fresh-checks/build.log:21: trailing whitespace.
++contracts build:    │       
+coursework/defense/2026-12-02/source/evidence/fresh-checks/build.log:22: trailing whitespace.
++contracts build:    │       
+coursework/defense/2026-12-02/source/evidence/fresh-checks/jobs-browser.log:13: trailing whitespace.
++    
+coursework/defense/2026-12-02/source/evidence/fresh-checks/jobs-browser.log:86: trailing whitespace.
++    
+coursework/defense/2026-12-02/source/evidence/fresh-checks/lint.log:4: new blank line at EOF.
+coursework/defense/2026-12-02/source/fonts/OFL.txt:21: trailing whitespace.
++fonts, including any derivative works, can be bundled, embedded, 
+coursework/defense/2026-12-02/speaker-notes.md:161: new blank line at EOF.
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:24: trailing whitespace.
++   <path d="M 0 306 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:25: trailing whitespace.
++L 453.6 306 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:26: trailing whitespace.
++L 453.6 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:27: trailing whitespace.
++L 0 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:33: trailing whitespace.
++    <path d="M 41.194302 272.017573 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:34: trailing whitespace.
++L 450.59976 272.017573 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:35: trailing whitespace.
++L 450.59976 50.631271 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:36: trailing whitespace.
++L 41.194302 50.631271 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:44: trailing whitespace.
++       <path id="mc3a2bee829" d="M 0 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:45: trailing whitespace.
++L 0 3.5 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:56: trailing whitespace.
++        <path id="TimesNewRomanPSMT-32" d="M 2934 816 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:57: trailing whitespace.
++L 2638 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:58: trailing whitespace.
++L 138 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:59: trailing whitespace.
++L 138 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:60: trailing whitespace.
++Q 1241 1122 1691 1759 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:61: trailing whitespace.
++Q 2141 2397 2141 2925 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:62: trailing whitespace.
++Q 2141 3328 1894 3587 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:63: trailing whitespace.
++Q 1647 3847 1303 3847 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:64: trailing whitespace.
++Q 991 3847 742 3664 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:65: trailing whitespace.
++Q 494 3481 375 3128 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:66: trailing whitespace.
++L 259 3128 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:67: trailing whitespace.
++Q 338 3706 661 4015 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:68: trailing whitespace.
++Q 984 4325 1469 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:69: trailing whitespace.
++Q 1984 4325 2329 3994 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:70: trailing whitespace.
++Q 2675 3663 2675 3213 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:71: trailing whitespace.
++Q 2675 2891 2525 2569 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:72: trailing whitespace.
++Q 2294 2063 1775 1497 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:73: trailing whitespace.
++Q 997 647 803 472 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:74: trailing whitespace.
++L 1909 472 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:75: trailing whitespace.
++Q 2247 472 2383 497 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:76: trailing whitespace.
++Q 2519 522 2628 598 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:77: trailing whitespace.
++Q 2738 675 2819 816 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:78: trailing whitespace.
++L 2934 816 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:81: trailing whitespace.
++        <path id="TimesNewRomanPSMT-30" d="M 231 2094 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:82: trailing whitespace.
++Q 231 2819 450 3342 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:83: trailing whitespace.
++Q 669 3866 1031 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:84: trailing whitespace.
++Q 1313 4325 1613 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:85: trailing whitespace.
++Q 2100 4325 2488 3828 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:86: trailing whitespace.
++Q 2972 3213 2972 2159 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:87: trailing whitespace.
++Q 2972 1422 2759 906 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:88: trailing whitespace.
++Q 2547 391 2217 158 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:89: trailing whitespace.
++Q 1888 -75 1581 -75 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:90: trailing whitespace.
++Q 975 -75 572 641 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:91: trailing whitespace.
++Q 231 1244 231 2094 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:93: trailing whitespace.
++M 844 2016 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:94: trailing whitespace.
++Q 844 1141 1059 588 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:95: trailing whitespace.
++Q 1238 122 1591 122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:96: trailing whitespace.
++Q 1759 122 1940 273 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:97: trailing whitespace.
++Q 2122 425 2216 781 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:98: trailing whitespace.
++Q 2359 1319 2359 2297 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:99: trailing whitespace.
++Q 2359 3022 2209 3506 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:100: trailing whitespace.
++Q 2097 3866 1919 4016 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:101: trailing whitespace.
++Q 1791 4119 1609 4119 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:102: trailing whitespace.
++Q 1397 4119 1231 3928 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:103: trailing whitespace.
++Q 1006 3669 925 3112 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:104: trailing whitespace.
++Q 844 2556 844 2016 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:107: trailing whitespace.
++        <path id="TimesNewRomanPSMT-31" d="M 750 3822 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:108: trailing whitespace.
++L 1781 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:109: trailing whitespace.
++L 1884 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:110: trailing whitespace.
++L 1884 747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:111: trailing whitespace.
++Q 1884 391 1914 303 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:112: trailing whitespace.
++Q 1944 216 2037 169 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:113: trailing whitespace.
++Q 2131 122 2419 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:114: trailing whitespace.
++L 2419 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:115: trailing whitespace.
++L 825 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:116: trailing whitespace.
++L 825 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:117: trailing whitespace.
++Q 1125 122 1212 167 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:118: trailing whitespace.
++Q 1300 213 1334 289 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:119: trailing whitespace.
++Q 1369 366 1369 747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:120: trailing whitespace.
++L 1369 3034 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:121: trailing whitespace.
++Q 1369 3497 1338 3628 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:122: trailing whitespace.
++Q 1316 3728 1258 3775 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:123: trailing whitespace.
++Q 1200 3822 1119 3822 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:124: trailing whitespace.
++Q 1003 3822 797 3725 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:125: trailing whitespace.
++L 750 3822 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:146: trailing whitespace.
++        <path id="TimesNewRomanPSMT-33" d="M 325 3431 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:147: trailing whitespace.
++Q 506 3859 782 4092 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:148: trailing whitespace.
++Q 1059 4325 1472 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:149: trailing whitespace.
++Q 1981 4325 2253 3994 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:150: trailing whitespace.
++Q 2459 3747 2459 3466 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:151: trailing whitespace.
++Q 2459 3003 1878 2509 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:152: trailing whitespace.
++Q 2269 2356 2469 2072 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:153: trailing whitespace.
++Q 2669 1788 2669 1403 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:154: trailing whitespace.
++Q 2669 853 2319 450 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:155: trailing whitespace.
++Q 1863 -75 997 -75 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:156: trailing whitespace.
++Q 569 -75 414 31 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:157: trailing whitespace.
++Q 259 138 259 259 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:158: trailing whitespace.
++Q 259 350 332 419 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:159: trailing whitespace.
++Q 406 488 509 488 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:160: trailing whitespace.
++Q 588 488 669 463 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:161: trailing whitespace.
++Q 722 447 909 348 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:162: trailing whitespace.
++Q 1097 250 1169 231 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:163: trailing whitespace.
++Q 1284 197 1416 197 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:164: trailing whitespace.
++Q 1734 197 1970 444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:165: trailing whitespace.
++Q 2206 691 2206 1028 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:166: trailing whitespace.
++Q 2206 1275 2097 1509 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:167: trailing whitespace.
++Q 2016 1684 1919 1775 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:168: trailing whitespace.
++Q 1784 1900 1550 2001 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:169: trailing whitespace.
++Q 1316 2103 1072 2103 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:170: trailing whitespace.
++L 972 2103 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:171: trailing whitespace.
++L 972 2197 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:172: trailing whitespace.
++Q 1219 2228 1467 2375 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:173: trailing whitespace.
++Q 1716 2522 1828 2728 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:174: trailing whitespace.
++Q 1941 2934 1941 3181 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:175: trailing whitespace.
++Q 1941 3503 1739 3701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:176: trailing whitespace.
++Q 1538 3900 1238 3900 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:177: trailing whitespace.
++Q 753 3900 428 3381 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:178: trailing whitespace.
++L 325 3431 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:199: trailing whitespace.
++        <path id="TimesNewRomanPSMT-35" d="M 2778 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:200: trailing whitespace.
++L 2534 3706 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:201: trailing whitespace.
++L 1259 3706 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:202: trailing whitespace.
++L 981 3138 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:203: trailing whitespace.
++Q 1809 3016 2294 2522 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:204: trailing whitespace.
++Q 2709 2097 2709 1522 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:205: trailing whitespace.
++Q 2709 1188 2573 903 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:206: trailing whitespace.
++Q 2438 619 2231 419 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:207: trailing whitespace.
++Q 2025 219 1772 97 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:208: trailing whitespace.
++Q 1413 -75 1034 -75 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:209: trailing whitespace.
++Q 653 -75 479 54 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:210: trailing whitespace.
++Q 306 184 306 341 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:211: trailing whitespace.
++Q 306 428 378 495 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:212: trailing whitespace.
++Q 450 563 559 563 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:213: trailing whitespace.
++Q 641 563 702 538 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:214: trailing whitespace.
++Q 763 513 909 409 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:215: trailing whitespace.
++Q 1144 247 1384 247 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:216: trailing whitespace.
++Q 1750 247 2026 523 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:217: trailing whitespace.
++Q 2303 800 2303 1197 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:218: trailing whitespace.
++Q 2303 1581 2056 1914 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:219: trailing whitespace.
++Q 1809 2247 1375 2428 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:220: trailing whitespace.
++Q 1034 2569 447 2591 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:221: trailing whitespace.
++L 1259 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:222: trailing whitespace.
++L 2778 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:243: trailing whitespace.
++        <path id="TimesNewRomanPSMT-37" d="M 644 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:244: trailing whitespace.
++L 2916 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:245: trailing whitespace.
++L 2916 4119 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:246: trailing whitespace.
++L 1503 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:247: trailing whitespace.
++L 1153 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:248: trailing whitespace.
++L 2419 3728 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:249: trailing whitespace.
++L 1253 3728 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:250: trailing whitespace.
++Q 900 3728 750 3644 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:251: trailing whitespace.
++Q 488 3500 328 3200 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:252: trailing whitespace.
++L 238 3234 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:253: trailing whitespace.
++L 644 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:274: trailing whitespace.
++        <path id="TimesNewRomanPSMT-39" d="M 338 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:275: trailing whitespace.
++L 338 28 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:276: trailing whitespace.
++Q 744 34 1094 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:277: trailing whitespace.
++Q 1444 400 1770 856 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:278: trailing whitespace.
++Q 2097 1313 2225 1859 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:279: trailing whitespace.
++Q 1734 1544 1338 1544 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:280: trailing whitespace.
++Q 891 1544 572 1889 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:281: trailing whitespace.
++Q 253 2234 253 2806 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:282: trailing whitespace.
++Q 253 3363 572 3797 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:283: trailing whitespace.
++Q 956 4325 1575 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:284: trailing whitespace.
++Q 2097 4325 2469 3894 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:285: trailing whitespace.
++Q 2925 3359 2925 2575 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:286: trailing whitespace.
++Q 2925 1869 2578 1258 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:287: trailing whitespace.
++Q 2231 647 1613 244 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:288: trailing whitespace.
++Q 1109 -88 516 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:289: trailing whitespace.
++L 338 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:291: trailing whitespace.
++M 2275 2091 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:292: trailing whitespace.
++Q 2331 2497 2331 2741 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:293: trailing whitespace.
++Q 2331 3044 2228 3395 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:294: trailing whitespace.
++Q 2125 3747 1936 3934 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:295: trailing whitespace.
++Q 1747 4122 1506 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:296: trailing whitespace.
++Q 1228 4122 1018 3872 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:297: trailing whitespace.
++Q 809 3622 809 3128 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:298: trailing whitespace.
++Q 809 2469 1088 2097 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:299: trailing whitespace.
++Q 1291 1828 1588 1828 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:300: trailing whitespace.
++Q 1731 1828 1928 1897 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:301: trailing whitespace.
++Q 2125 1966 2275 2091 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:396: trailing whitespace.
++       <path id="TimesNewRomanPSMT-48" d="M 1316 2272 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:397: trailing whitespace.
++L 3284 2272 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:398: trailing whitespace.
++L 3284 3484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:399: trailing whitespace.
++Q 3284 3809 3244 3913 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:400: trailing whitespace.
++Q 3213 3991 3113 4047 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:401: trailing whitespace.
++Q 2978 4122 2828 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:402: trailing whitespace.
++L 2678 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:403: trailing whitespace.
++L 2678 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:404: trailing whitespace.
++L 4491 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:405: trailing whitespace.
++L 4491 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:406: trailing whitespace.
++L 4341 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:407: trailing whitespace.
++Q 4191 4122 4056 4050 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:408: trailing whitespace.
++Q 3956 4000 3920 3898 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:409: trailing whitespace.
++Q 3884 3797 3884 3484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:410: trailing whitespace.
++L 3884 750 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:411: trailing whitespace.
++Q 3884 428 3925 325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:412: trailing whitespace.
++Q 3956 247 4053 191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:413: trailing whitespace.
++Q 4191 116 4341 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:414: trailing whitespace.
++L 4491 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:415: trailing whitespace.
++L 4491 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:416: trailing whitespace.
++L 2678 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:417: trailing whitespace.
++L 2678 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:418: trailing whitespace.
++L 2828 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:419: trailing whitespace.
++Q 3088 116 3206 269 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:420: trailing whitespace.
++Q 3284 369 3284 750 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:421: trailing whitespace.
++L 3284 2041 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:422: trailing whitespace.
++L 1316 2041 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:423: trailing whitespace.
++L 1316 750 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:424: trailing whitespace.
++Q 1316 428 1356 325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:425: trailing whitespace.
++Q 1388 247 1488 191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:426: trailing whitespace.
++Q 1622 116 1772 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:427: trailing whitespace.
++L 1925 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:428: trailing whitespace.
++L 1925 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:429: trailing whitespace.
++L 109 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:430: trailing whitespace.
++L 109 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:431: trailing whitespace.
++L 259 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:432: trailing whitespace.
++Q 522 116 641 269 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:433: trailing whitespace.
++Q 716 369 716 750 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:434: trailing whitespace.
++L 716 3484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:435: trailing whitespace.
++Q 716 3809 675 3913 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:436: trailing whitespace.
++Q 644 3991 547 4047 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:437: trailing whitespace.
++Q 409 4122 259 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:438: trailing whitespace.
++L 109 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:439: trailing whitespace.
++L 109 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:440: trailing whitespace.
++L 1925 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:441: trailing whitespace.
++L 1925 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:442: trailing whitespace.
++L 1772 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:443: trailing whitespace.
++Q 1622 4122 1488 4050 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:444: trailing whitespace.
++Q 1391 4000 1353 3898 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:445: trailing whitespace.
++Q 1316 3797 1316 3484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:446: trailing whitespace.
++L 1316 2272 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:449: trailing whitespace.
++       <path id="TimesNewRomanPSMT-65" d="M 681 1784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:450: trailing whitespace.
++Q 678 1147 991 784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:451: trailing whitespace.
++Q 1303 422 1725 422 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:452: trailing whitespace.
++Q 2006 422 2214 576 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:453: trailing whitespace.
++Q 2422 731 2563 1106 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:454: trailing whitespace.
++L 2659 1044 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:455: trailing whitespace.
++Q 2594 616 2278 264 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:456: trailing whitespace.
++Q 1963 -88 1488 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:457: trailing whitespace.
++Q 972 -88 605 314 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:458: trailing whitespace.
++Q 238 716 238 1394 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:459: trailing whitespace.
++Q 238 2128 614 2539 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:460: trailing whitespace.
++Q 991 2950 1559 2950 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:461: trailing whitespace.
++Q 2041 2950 2350 2633 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:462: trailing whitespace.
++Q 2659 2316 2659 1784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:463: trailing whitespace.
++L 681 1784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:465: trailing whitespace.
++M 681 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:466: trailing whitespace.
++L 2006 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:467: trailing whitespace.
++Q 1991 2241 1941 2353 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:468: trailing whitespace.
++Q 1863 2528 1708 2628 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:469: trailing whitespace.
++Q 1553 2728 1384 2728 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:470: trailing whitespace.
++Q 1125 2728 920 2526 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:471: trailing whitespace.
++Q 716 2325 681 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:474: trailing whitespace.
++       <path id="TimesNewRomanPSMT-6c" d="M 1184 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:475: trailing whitespace.
++L 1184 647 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:476: trailing whitespace.
++Q 1184 378 1223 290 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:477: trailing whitespace.
++Q 1263 203 1344 158 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:478: trailing whitespace.
++Q 1425 113 1647 113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:479: trailing whitespace.
++L 1647 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:480: trailing whitespace.
++L 244 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:481: trailing whitespace.
++L 244 113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:482: trailing whitespace.
++Q 441 113 512 153 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:483: trailing whitespace.
++Q 584 194 625 287 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:484: trailing whitespace.
++Q 666 381 666 647 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:485: trailing whitespace.
++L 666 3247 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:486: trailing whitespace.
++Q 666 3731 644 3842 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:487: trailing whitespace.
++Q 622 3953 573 3993 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:488: trailing whitespace.
++Q 525 4034 450 4034 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:489: trailing whitespace.
++Q 369 4034 244 3984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:490: trailing whitespace.
++L 191 4094 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:491: trailing whitespace.
++L 1044 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:492: trailing whitespace.
++L 1184 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:495: trailing whitespace.
++       <path id="TimesNewRomanPSMT-64" d="M 2222 322 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:496: trailing whitespace.
++Q 2013 103 1813 7 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:497: trailing whitespace.
++Q 1613 -88 1381 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:498: trailing whitespace.
++Q 913 -88 563 304 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:499: trailing whitespace.
++Q 213 697 213 1313 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:500: trailing whitespace.
++Q 213 1928 600 2439 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:501: trailing whitespace.
++Q 988 2950 1597 2950 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:502: trailing whitespace.
++Q 1975 2950 2222 2709 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:503: trailing whitespace.
++L 2222 3238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:504: trailing whitespace.
++Q 2222 3728 2198 3840 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:505: trailing whitespace.
++Q 2175 3953 2125 3993 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:506: trailing whitespace.
++Q 2075 4034 2000 4034 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:507: trailing whitespace.
++Q 1919 4034 1784 3984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:508: trailing whitespace.
++L 1744 4094 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:509: trailing whitespace.
++L 2597 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:510: trailing whitespace.
++L 2738 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:511: trailing whitespace.
++L 2738 1134 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:512: trailing whitespace.
++Q 2738 631 2761 520 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:513: trailing whitespace.
++Q 2784 409 2836 365 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:514: trailing whitespace.
++Q 2888 322 2956 322 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:515: trailing whitespace.
++Q 3041 322 3181 375 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:516: trailing whitespace.
++L 3216 266 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:517: trailing whitespace.
++L 2366 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:518: trailing whitespace.
++L 2222 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:519: trailing whitespace.
++L 2222 322 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:521: trailing whitespace.
++M 2222 541 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:522: trailing whitespace.
++L 2222 2016 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:523: trailing whitespace.
++Q 2203 2228 2109 2403 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:524: trailing whitespace.
++Q 2016 2578 1861 2667 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:525: trailing whitespace.
++Q 1706 2756 1559 2756 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:526: trailing whitespace.
++Q 1284 2756 1069 2509 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:527: trailing whitespace.
++Q 784 2184 784 1559 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:528: trailing whitespace.
++Q 784 928 1059 592 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:529: trailing whitespace.
++Q 1334 256 1672 256 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:530: trailing whitespace.
++Q 1956 256 2222 541 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:533: trailing whitespace.
++       <path id="TimesNewRomanPSMT-2d" d="M 259 1672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:534: trailing whitespace.
++L 1875 1672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:535: trailing whitespace.
++L 1875 1200 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:536: trailing whitespace.
++L 259 1200 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:537: trailing whitespace.
++L 259 1672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:540: trailing whitespace.
++       <path id="TimesNewRomanPSMT-6f" d="M 1600 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:541: trailing whitespace.
++Q 2250 2947 2644 2453 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:542: trailing whitespace.
++Q 2978 2031 2978 1484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:543: trailing whitespace.
++Q 2978 1100 2793 706 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:544: trailing whitespace.
++Q 2609 313 2286 112 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:545: trailing whitespace.
++Q 1963 -88 1566 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:546: trailing whitespace.
++Q 919 -88 538 428 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:547: trailing whitespace.
++Q 216 863 216 1403 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:548: trailing whitespace.
++Q 216 1797 411 2186 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:549: trailing whitespace.
++Q 606 2575 925 2761 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:550: trailing whitespace.
++Q 1244 2947 1600 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:552: trailing whitespace.
++M 1503 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:553: trailing whitespace.
++Q 1338 2744 1170 2645 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:554: trailing whitespace.
++Q 1003 2547 900 2300 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:555: trailing whitespace.
++Q 797 2053 797 1666 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:556: trailing whitespace.
++Q 797 1041 1045 587 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:557: trailing whitespace.
++Q 1294 134 1700 134 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:558: trailing whitespace.
++Q 2003 134 2200 384 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:559: trailing whitespace.
++Q 2397 634 2397 1244 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:560: trailing whitespace.
++Q 2397 2006 2069 2444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:561: trailing whitespace.
++Q 1847 2744 1503 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:564: trailing whitespace.
++       <path id="TimesNewRomanPSMT-75" d="M 2709 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:565: trailing whitespace.
++L 2709 1128 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:566: trailing whitespace.
++Q 2709 631 2732 520 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:567: trailing whitespace.
++Q 2756 409 2807 365 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:568: trailing whitespace.
++Q 2859 322 2928 322 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:569: trailing whitespace.
++Q 3025 322 3147 375 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:570: trailing whitespace.
++L 3191 266 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:571: trailing whitespace.
++L 2334 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:572: trailing whitespace.
++L 2194 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:573: trailing whitespace.
++L 2194 519 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:574: trailing whitespace.
++Q 1825 119 1631 15 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:575: trailing whitespace.
++Q 1438 -88 1222 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:576: trailing whitespace.
++Q 981 -88 804 51 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:577: trailing whitespace.
++Q 628 191 559 409 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:578: trailing whitespace.
++Q 491 628 491 1028 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:579: trailing whitespace.
++L 491 2306 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:580: trailing whitespace.
++Q 491 2509 447 2587 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:581: trailing whitespace.
++Q 403 2666 317 2708 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:582: trailing whitespace.
++Q 231 2750 6 2747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:583: trailing whitespace.
++L 6 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:584: trailing whitespace.
++L 1009 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:585: trailing whitespace.
++L 1009 947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:586: trailing whitespace.
++Q 1009 547 1148 422 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:587: trailing whitespace.
++Q 1288 297 1484 297 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:588: trailing whitespace.
++Q 1619 297 1789 381 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:589: trailing whitespace.
++Q 1959 466 2194 703 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:590: trailing whitespace.
++L 2194 2325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:591: trailing whitespace.
++Q 2194 2569 2105 2655 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:592: trailing whitespace.
++Q 2016 2741 1734 2747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:593: trailing whitespace.
++L 1734 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:594: trailing whitespace.
++L 2709 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:597: trailing whitespace.
++       <path id="TimesNewRomanPSMT-74" d="M 1031 3803 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:598: trailing whitespace.
++L 1031 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:599: trailing whitespace.
++L 1700 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:600: trailing whitespace.
++L 1700 2644 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:601: trailing whitespace.
++L 1031 2644 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:602: trailing whitespace.
++L 1031 788 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:603: trailing whitespace.
++Q 1031 509 1111 412 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:604: trailing whitespace.
++Q 1191 316 1316 316 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:605: trailing whitespace.
++Q 1419 316 1516 380 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:606: trailing whitespace.
++Q 1613 444 1666 569 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:607: trailing whitespace.
++L 1788 569 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:608: trailing whitespace.
++Q 1678 263 1478 108 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:609: trailing whitespace.
++Q 1278 -47 1066 -47 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:610: trailing whitespace.
++Q 922 -47 784 33 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:611: trailing whitespace.
++Q 647 113 581 261 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:612: trailing whitespace.
++Q 516 409 516 719 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:613: trailing whitespace.
++L 516 2644 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:614: trailing whitespace.
++L 63 2644 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:615: trailing whitespace.
++L 63 2747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:616: trailing whitespace.
++Q 234 2816 414 2980 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:617: trailing whitespace.
++Q 594 3144 734 3369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:618: trailing whitespace.
++Q 806 3488 934 3803 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:619: trailing whitespace.
++L 1031 3803 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:623: trailing whitespace.
++       <path id="TimesNewRomanPSMT-73" d="M 2050 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:624: trailing whitespace.
++L 2050 1972 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:625: trailing whitespace.
++L 1947 1972 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:626: trailing whitespace.
++Q 1828 2431 1642 2597 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:627: trailing whitespace.
++Q 1456 2763 1169 2763 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:628: trailing whitespace.
++Q 950 2763 815 2647 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:629: trailing whitespace.
++Q 681 2531 681 2391 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:630: trailing whitespace.
++Q 681 2216 781 2091 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:631: trailing whitespace.
++Q 878 1963 1175 1819 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:632: trailing whitespace.
++L 1631 1597 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:633: trailing whitespace.
++Q 2266 1288 2266 781 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:634: trailing whitespace.
++Q 2266 391 1970 151 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:635: trailing whitespace.
++Q 1675 -88 1309 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:636: trailing whitespace.
++Q 1047 -88 709 6 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:637: trailing whitespace.
++Q 606 38 541 38 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:638: trailing whitespace.
++Q 469 38 428 -44 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:639: trailing whitespace.
++L 325 -44 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:640: trailing whitespace.
++L 325 978 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:641: trailing whitespace.
++L 428 978 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:642: trailing whitespace.
++Q 516 541 762 319 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:643: trailing whitespace.
++Q 1009 97 1316 97 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:644: trailing whitespace.
++Q 1531 97 1667 223 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:645: trailing whitespace.
++Q 1803 350 1803 528 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:646: trailing whitespace.
++Q 1803 744 1651 891 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:647: trailing whitespace.
++Q 1500 1038 1047 1263 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:648: trailing whitespace.
++Q 594 1488 453 1669 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:649: trailing whitespace.
++Q 313 1847 313 2119 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:650: trailing whitespace.
++Q 313 2472 555 2709 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:651: trailing whitespace.
++Q 797 2947 1181 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:652: trailing whitespace.
++Q 1350 2947 1591 2875 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:653: trailing whitespace.
++Q 1750 2828 1803 2828 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:654: trailing whitespace.
++Q 1853 2828 1881 2850 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:655: trailing whitespace.
++Q 1909 2872 1947 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:656: trailing whitespace.
++L 2050 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:679: trailing whitespace.
++      <path d="M 41.194302 245.296393 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:680: trailing whitespace.
++L 450.59976 245.296393 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:685: trailing whitespace.
++       <path id="medc051eb6d" d="M 0 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:686: trailing whitespace.
++L -3.5 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:697: trailing whitespace.
++        <path id="TimesNewRomanPSMT-2212" d="M 3484 2000 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:698: trailing whitespace.
++L 116 2000 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:699: trailing whitespace.
++L 116 2256 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:700: trailing whitespace.
++L 3484 2256 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:701: trailing whitespace.
++L 3484 2000 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:704: trailing whitespace.
++        <path id="TimesNewRomanPSMT-34" d="M 2978 1563 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:705: trailing whitespace.
++L 2978 1119 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:706: trailing whitespace.
++L 2409 1119 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:707: trailing whitespace.
++L 2409 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:708: trailing whitespace.
++L 1894 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:709: trailing whitespace.
++L 1894 1119 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:710: trailing whitespace.
++L 100 1119 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:711: trailing whitespace.
++L 100 1519 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:712: trailing whitespace.
++L 2066 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:713: trailing whitespace.
++L 2409 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:714: trailing whitespace.
++L 2409 1563 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:715: trailing whitespace.
++L 2978 1563 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:717: trailing whitespace.
++M 1894 1563 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:718: trailing whitespace.
++L 1894 3666 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:719: trailing whitespace.
++L 406 1563 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:720: trailing whitespace.
++L 1894 1563 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:732: trailing whitespace.
++      <path d="M 41.194302 209.786521 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:733: trailing whitespace.
++L 450.59976 209.786521 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:752: trailing whitespace.
++      <path d="M 41.194302 174.276648 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:753: trailing whitespace.
++L 450.59976 174.276648 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:772: trailing whitespace.
++      <path d="M 41.194302 138.766775 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:773: trailing whitespace.
++L 450.59976 138.766775 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:785: trailing whitespace.
++        <path id="TimesNewRomanPSMT-38" d="M 1228 2134 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:786: trailing whitespace.
++Q 725 2547 579 2797 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:787: trailing whitespace.
++Q 434 3047 434 3316 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:788: trailing whitespace.
++Q 434 3728 753 4026 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:789: trailing whitespace.
++Q 1072 4325 1600 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:790: trailing whitespace.
++Q 2113 4325 2425 4047 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:791: trailing whitespace.
++Q 2738 3769 2738 3413 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:792: trailing whitespace.
++Q 2738 3175 2569 2928 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:793: trailing whitespace.
++Q 2400 2681 1866 2347 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:794: trailing whitespace.
++Q 2416 1922 2594 1678 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:795: trailing whitespace.
++Q 2831 1359 2831 1006 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:796: trailing whitespace.
++Q 2831 559 2490 242 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:797: trailing whitespace.
++Q 2150 -75 1597 -75 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:798: trailing whitespace.
++Q 994 -75 656 303 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:799: trailing whitespace.
++Q 388 606 388 966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:800: trailing whitespace.
++Q 388 1247 577 1523 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:801: trailing whitespace.
++Q 766 1800 1228 2134 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:803: trailing whitespace.
++M 1719 2469 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:804: trailing whitespace.
++Q 2094 2806 2194 3001 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:805: trailing whitespace.
++Q 2294 3197 2294 3444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:806: trailing whitespace.
++Q 2294 3772 2109 3958 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:807: trailing whitespace.
++Q 1925 4144 1606 4144 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:808: trailing whitespace.
++Q 1288 4144 1088 3959 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:809: trailing whitespace.
++Q 888 3775 888 3528 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:810: trailing whitespace.
++Q 888 3366 970 3203 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:811: trailing whitespace.
++Q 1053 3041 1206 2894 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:812: trailing whitespace.
++L 1719 2469 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:814: trailing whitespace.
++M 1375 2016 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:815: trailing whitespace.
++Q 1116 1797 991 1539 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:816: trailing whitespace.
++Q 866 1281 866 981 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:817: trailing whitespace.
++Q 866 578 1086 336 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:818: trailing whitespace.
++Q 1306 94 1647 94 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:819: trailing whitespace.
++Q 1984 94 2187 284 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:820: trailing whitespace.
++Q 2391 475 2391 747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:821: trailing whitespace.
++Q 2391 972 2272 1150 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:822: trailing whitespace.
++Q 2050 1481 1375 2016 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:834: trailing whitespace.
++      <path d="M 41.194302 103.256903 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:835: trailing whitespace.
++L 450.59976 103.256903 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:847: trailing whitespace.
++        <path id="TimesNewRomanPSMT-36" d="M 2869 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:848: trailing whitespace.
++L 2869 4209 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:849: trailing whitespace.
++Q 2456 4169 2195 4045 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:850: trailing whitespace.
++Q 1934 3922 1679 3669 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:851: trailing whitespace.
++Q 1425 3416 1258 3105 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:852: trailing whitespace.
++Q 1091 2794 978 2366 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:853: trailing whitespace.
++Q 1428 2675 1881 2675 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:854: trailing whitespace.
++Q 2316 2675 2634 2325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:855: trailing whitespace.
++Q 2953 1975 2953 1425 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:856: trailing whitespace.
++Q 2953 894 2631 456 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:857: trailing whitespace.
++Q 2244 -75 1606 -75 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:858: trailing whitespace.
++Q 1172 -75 869 213 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:859: trailing whitespace.
++Q 275 772 275 1663 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:860: trailing whitespace.
++Q 275 2231 503 2743 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:861: trailing whitespace.
++Q 731 3256 1154 3653 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:862: trailing whitespace.
++Q 1578 4050 1965 4187 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:863: trailing whitespace.
++Q 2353 4325 2688 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:864: trailing whitespace.
++L 2869 4325 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:866: trailing whitespace.
++M 925 2138 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:867: trailing whitespace.
++Q 869 1716 869 1456 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:868: trailing whitespace.
++Q 869 1156 980 804 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:869: trailing whitespace.
++Q 1091 453 1309 247 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:870: trailing whitespace.
++Q 1469 100 1697 100 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:871: trailing whitespace.
++Q 1969 100 2183 356 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:872: trailing whitespace.
++Q 2397 613 2397 1088 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:873: trailing whitespace.
++Q 2397 1622 2184 2012 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:874: trailing whitespace.
++Q 1972 2403 1581 2403 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:875: trailing whitespace.
++Q 1463 2403 1327 2353 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:876: trailing whitespace.
++Q 1191 2303 925 2138 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:888: trailing whitespace.
++      <path d="M 41.194302 67.74703 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:889: trailing whitespace.
++L 450.59976 67.74703 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:910: trailing whitespace.
++       <path id="TimesNewRomanPSMT-70" d="M -6 2578 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:911: trailing whitespace.
++L 875 2934 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:912: trailing whitespace.
++L 994 2934 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:913: trailing whitespace.
++L 994 2266 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:914: trailing whitespace.
++Q 1216 2644 1439 2795 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:915: trailing whitespace.
++Q 1663 2947 1909 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:916: trailing whitespace.
++Q 2341 2947 2628 2609 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:917: trailing whitespace.
++Q 2981 2197 2981 1534 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:918: trailing whitespace.
++Q 2981 794 2556 309 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:919: trailing whitespace.
++Q 2206 -88 1675 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:920: trailing whitespace.
++Q 1444 -88 1275 -22 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:921: trailing whitespace.
++Q 1150 25 994 166 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:922: trailing whitespace.
++L 994 -706 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:923: trailing whitespace.
++Q 994 -1000 1030 -1079 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:924: trailing whitespace.
++Q 1066 -1159 1155 -1206 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:925: trailing whitespace.
++Q 1244 -1253 1478 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:926: trailing whitespace.
++L 1478 -1369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:927: trailing whitespace.
++L -22 -1369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:928: trailing whitespace.
++L -22 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:929: trailing whitespace.
++L 56 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:930: trailing whitespace.
++Q 228 -1256 350 -1188 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:931: trailing whitespace.
++Q 409 -1153 442 -1076 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:932: trailing whitespace.
++Q 475 -1000 475 -688 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:933: trailing whitespace.
++L 475 2019 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:934: trailing whitespace.
++Q 475 2297 450 2372 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:935: trailing whitespace.
++Q 425 2447 370 2484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:936: trailing whitespace.
++Q 316 2522 222 2522 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:937: trailing whitespace.
++Q 147 2522 31 2478 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:938: trailing whitespace.
++L -6 2578 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:940: trailing whitespace.
++M 994 2081 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:941: trailing whitespace.
++L 994 1013 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:942: trailing whitespace.
++Q 994 666 1022 556 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:943: trailing whitespace.
++Q 1066 375 1236 237 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:944: trailing whitespace.
++Q 1406 100 1666 100 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:945: trailing whitespace.
++Q 1978 100 2172 344 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:946: trailing whitespace.
++Q 2425 663 2425 1241 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:947: trailing whitespace.
++Q 2425 1897 2138 2250 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:948: trailing whitespace.
++Q 1938 2494 1663 2494 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:949: trailing whitespace.
++Q 1513 2494 1366 2419 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:950: trailing whitespace.
++Q 1253 2363 994 2081 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:953: trailing whitespace.
++       <path id="TimesNewRomanPSMT-28" d="M 1988 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:954: trailing whitespace.
++L 1988 -1369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:955: trailing whitespace.
++Q 1516 -1131 1200 -813 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:956: trailing whitespace.
++Q 750 -359 506 256 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:957: trailing whitespace.
++Q 263 872 263 1534 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:958: trailing whitespace.
++Q 263 2503 741 3301 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:959: trailing whitespace.
++Q 1219 4100 1988 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:960: trailing whitespace.
++L 1988 4313 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:961: trailing whitespace.
++Q 1603 4100 1356 3731 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:962: trailing whitespace.
++Q 1109 3363 987 2797 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:963: trailing whitespace.
++Q 866 2231 866 1616 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:964: trailing whitespace.
++Q 866 947 969 400 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:965: trailing whitespace.
++Q 1050 -31 1165 -292 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:966: trailing whitespace.
++Q 1281 -553 1476 -793 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:967: trailing whitespace.
++Q 1672 -1034 1988 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:970: trailing whitespace.
++       <path id="TimesNewRomanPSMT-42" d="M 2956 2163 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:971: trailing whitespace.
++Q 3397 2069 3616 1863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:972: trailing whitespace.
++Q 3919 1575 3919 1159 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:973: trailing whitespace.
++Q 3919 844 3719 555 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:974: trailing whitespace.
++Q 3519 266 3170 133 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:975: trailing whitespace.
++Q 2822 0 2106 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:976: trailing whitespace.
++L 106 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:977: trailing whitespace.
++L 106 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:978: trailing whitespace.
++L 266 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:979: trailing whitespace.
++Q 531 116 647 284 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:980: trailing whitespace.
++Q 719 394 719 750 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:981: trailing whitespace.
++L 719 3488 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:982: trailing whitespace.
++Q 719 3881 628 3984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:983: trailing whitespace.
++Q 506 4122 266 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:984: trailing whitespace.
++L 106 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:985: trailing whitespace.
++L 106 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:986: trailing whitespace.
++L 1938 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:987: trailing whitespace.
++Q 2450 4238 2759 4163 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:988: trailing whitespace.
++Q 3228 4050 3475 3764 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:989: trailing whitespace.
++Q 3722 3478 3722 3106 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:990: trailing whitespace.
++Q 3722 2788 3528 2536 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:991: trailing whitespace.
++Q 3334 2284 2956 2163 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:993: trailing whitespace.
++M 1319 2331 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:994: trailing whitespace.
++Q 1434 2309 1582 2298 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:995: trailing whitespace.
++Q 1731 2288 1909 2288 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:996: trailing whitespace.
++Q 2366 2288 2595 2386 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:997: trailing whitespace.
++Q 2825 2484 2947 2687 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:998: trailing whitespace.
++Q 3069 2891 3069 3131 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:999: trailing whitespace.
++Q 3069 3503 2766 3765 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1000: trailing whitespace.
++Q 2463 4028 1881 4028 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1001: trailing whitespace.
++Q 1569 4028 1319 3959 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1002: trailing whitespace.
++L 1319 2331 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1004: trailing whitespace.
++M 1319 306 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1005: trailing whitespace.
++Q 1681 222 2034 222 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1006: trailing whitespace.
++Q 2600 222 2897 476 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1007: trailing whitespace.
++Q 3194 731 3194 1106 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1008: trailing whitespace.
++Q 3194 1353 3059 1581 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1009: trailing whitespace.
++Q 2925 1809 2622 1940 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1010: trailing whitespace.
++Q 2319 2072 1872 2072 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1011: trailing whitespace.
++Q 1678 2072 1540 2065 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1012: trailing whitespace.
++Q 1403 2059 1319 2044 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1013: trailing whitespace.
++L 1319 306 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1016: trailing whitespace.
++       <path id="TimesNewRomanPSMT-29" d="M 144 4313 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1017: trailing whitespace.
++L 144 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1018: trailing whitespace.
++Q 619 4209 934 3891 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1019: trailing whitespace.
++Q 1381 3434 1625 2820 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1020: trailing whitespace.
++Q 1869 2206 1869 1541 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1021: trailing whitespace.
++Q 1869 572 1392 -226 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1022: trailing whitespace.
++Q 916 -1025 144 -1369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1023: trailing whitespace.
++L 144 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1024: trailing whitespace.
++Q 528 -1038 776 -670 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1025: trailing whitespace.
++Q 1025 -303 1145 264 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1026: trailing whitespace.
++Q 1266 831 1266 1447 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1027: trailing whitespace.
++Q 1266 2113 1163 2663 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1028: trailing whitespace.
++Q 1084 3094 967 3353 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1029: trailing whitespace.
++Q 850 3613 656 3853 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1030: trailing whitespace.
++Q 463 4094 144 4313 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1033: trailing whitespace.
++       <path id="TimesNewRomanPSMT-2c" d="M 344 -1066 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1034: trailing whitespace.
++L 344 -928 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1035: trailing whitespace.
++Q 666 -822 842 -598 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1036: trailing whitespace.
++Q 1019 -375 1019 -125 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1037: trailing whitespace.
++Q 1019 -66 991 -25 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1038: trailing whitespace.
++Q 969 3 947 3 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1039: trailing whitespace.
++Q 913 3 797 -59 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1040: trailing whitespace.
++Q 741 -88 678 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1041: trailing whitespace.
++Q 525 -88 434 3 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1042: trailing whitespace.
++Q 344 94 344 253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1043: trailing whitespace.
++Q 344 406 461 515 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1044: trailing whitespace.
++Q 578 625 747 625 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1045: trailing whitespace.
++Q 953 625 1114 445 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1046: trailing whitespace.
++Q 1275 266 1275 -31 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1047: trailing whitespace.
++Q 1275 -353 1051 -629 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1048: trailing whitespace.
++Q 828 -906 344 -1066 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1051: trailing whitespace.
++       <path id="TimesNewRomanPSMT-441" d="M 2631 1088 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1052: trailing whitespace.
++Q 2516 522 2178 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1053: trailing whitespace.
++Q 1841 -88 1431 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1054: trailing whitespace.
++Q 944 -88 581 321 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1055: trailing whitespace.
++Q 219 731 219 1428 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1056: trailing whitespace.
++Q 219 2103 620 2525 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1057: trailing whitespace.
++Q 1022 2947 1584 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1058: trailing whitespace.
++Q 2006 2947 2278 2723 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1059: trailing whitespace.
++Q 2550 2500 2550 2259 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1060: trailing whitespace.
++Q 2550 2141 2473 2067 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1061: trailing whitespace.
++Q 2397 1994 2259 1994 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1062: trailing whitespace.
++Q 2075 1994 1981 2113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1063: trailing whitespace.
++Q 1928 2178 1911 2362 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1064: trailing whitespace.
++Q 1894 2547 1784 2644 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1065: trailing whitespace.
++Q 1675 2738 1481 2738 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1066: trailing whitespace.
++Q 1169 2738 978 2506 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1067: trailing whitespace.
++Q 725 2200 725 1697 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1068: trailing whitespace.
++Q 725 1184 976 792 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1069: trailing whitespace.
++Q 1228 400 1656 400 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1070: trailing whitespace.
++Q 1963 400 2206 609 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1071: trailing whitespace.
++Q 2378 753 2541 1131 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1072: trailing whitespace.
++L 2631 1088 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1100: trailing whitespace.
++    <path d="M 41.194302 214.864432 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1101: trailing whitespace.
++L 450.59976 214.864432 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1102: trailing whitespace.
++L 450.59976 169.198736 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1103: trailing whitespace.
++L 41.194302 169.198736 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1108: trailing whitespace.
++    <path d="M 41.194302 194.792477 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1109: trailing whitespace.
++L 450.59976 194.792477 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1113: trailing whitespace.
++    <path d="M 41.194302 272.017573 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1114: trailing whitespace.
++L 41.194302 50.631271 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1118: trailing whitespace.
++    <path d="M 41.194303 272.017573 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1119: trailing whitespace.
++L 450.59976 272.017573 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1124: trailing whitespace.
++     <path id="m6593962d05" d="M 0 2.645751 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1125: trailing whitespace.
++C 0.701661 2.645751 1.374679 2.366978 1.870829 1.870829 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1126: trailing whitespace.
++C 2.366978 1.374679 2.645751 0.701661 2.645751 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1127: trailing whitespace.
++C 2.645751 -0.701661 2.366978 -1.374679 1.870829 -1.870829 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1128: trailing whitespace.
++C 1.374679 -2.366978 0.701661 -2.645751 0 -2.645751 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1129: trailing whitespace.
++C -0.701661 -2.645751 -1.374679 -2.366978 -1.870829 -1.870829 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1130: trailing whitespace.
++C -2.366978 -1.374679 -2.645751 -0.701661 -2.645751 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1131: trailing whitespace.
++C -2.645751 0.701661 -2.366978 1.374679 -1.870829 1.870829 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1132: trailing whitespace.
++C -1.374679 2.366978 -0.701661 2.645751 0 2.645751 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1161: trailing whitespace.
++     <path d="M 45.194302 14.000221 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1162: trailing whitespace.
++L 67.194302 14.000221 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1163: trailing whitespace.
++L 67.194302 7.000221 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1164: trailing whitespace.
++L 45.194302 7.000221 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1172: trailing whitespace.
++       <path id="TimesNewRomanPSMT-25" d="M 4350 4334 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1173: trailing whitespace.
++L 1263 -175 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1174: trailing whitespace.
++L 984 -175 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1175: trailing whitespace.
++L 4072 4334 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1176: trailing whitespace.
++L 4350 4334 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1178: trailing whitespace.
++M 1138 4334 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1179: trailing whitespace.
++Q 1559 4334 1792 3984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1180: trailing whitespace.
++Q 2025 3634 2025 3181 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1181: trailing whitespace.
++Q 2025 2638 1762 2341 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1182: trailing whitespace.
++Q 1500 2044 1131 2044 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1183: trailing whitespace.
++Q 884 2044 678 2180 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1184: trailing whitespace.
++Q 472 2316 348 2584 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1185: trailing whitespace.
++Q 225 2853 225 3181 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1186: trailing whitespace.
++Q 225 3509 350 3786 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1187: trailing whitespace.
++Q 475 4063 692 4198 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1188: trailing whitespace.
++Q 909 4334 1138 4334 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1190: trailing whitespace.
++M 1128 4159 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1191: trailing whitespace.
++Q 969 4159 845 3971 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1192: trailing whitespace.
++Q 722 3784 722 3184 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1193: trailing whitespace.
++Q 722 2750 791 2522 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1194: trailing whitespace.
++Q 844 2350 956 2256 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1195: trailing whitespace.
++Q 1022 2200 1119 2200 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1196: trailing whitespace.
++Q 1269 2200 1375 2363 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1197: trailing whitespace.
++Q 1531 2603 1531 3166 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1198: trailing whitespace.
++Q 1531 3759 1378 4000 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1199: trailing whitespace.
++Q 1278 4159 1128 4159 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1201: trailing whitespace.
++M 4206 2103 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1202: trailing whitespace.
++Q 4428 2103 4648 1962 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1203: trailing whitespace.
++Q 4869 1822 4989 1553 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1204: trailing whitespace.
++Q 5109 1284 5109 963 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1205: trailing whitespace.
++Q 5109 409 4843 117 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1206: trailing whitespace.
++Q 4578 -175 4216 -175 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1207: trailing whitespace.
++Q 3988 -175 3773 -34 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1208: trailing whitespace.
++Q 3559 106 3436 367 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1209: trailing whitespace.
++Q 3313 628 3313 963 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1210: trailing whitespace.
++Q 3313 1291 3436 1562 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1211: trailing whitespace.
++Q 3559 1834 3773 1968 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1212: trailing whitespace.
++Q 3988 2103 4206 2103 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1214: trailing whitespace.
++M 4209 1938 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1215: trailing whitespace.
++Q 4059 1938 3950 1769 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1216: trailing whitespace.
++Q 3809 1550 3809 941 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1217: trailing whitespace.
++Q 3809 381 3953 159 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1218: trailing whitespace.
++Q 4059 0 4209 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1219: trailing whitespace.
++Q 4353 0 4466 172 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1220: trailing whitespace.
++Q 4616 400 4616 956 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1221: trailing whitespace.
++Q 4616 1544 4466 1778 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1222: trailing whitespace.
++Q 4363 1938 4209 1938 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1225: trailing whitespace.
++       <path id="TimesNewRomanPSMT-62" d="M 984 2369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1226: trailing whitespace.
++Q 1400 2947 1881 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1227: trailing whitespace.
++Q 2322 2947 2650 2570 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1228: trailing whitespace.
++Q 2978 2194 2978 1541 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1229: trailing whitespace.
++Q 2978 778 2472 313 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1230: trailing whitespace.
++Q 2038 -88 1503 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1231: trailing whitespace.
++Q 1253 -88 995 3 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1232: trailing whitespace.
++Q 738 94 469 275 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1233: trailing whitespace.
++L 469 3241 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1234: trailing whitespace.
++Q 469 3728 445 3840 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1235: trailing whitespace.
++Q 422 3953 372 3993 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1236: trailing whitespace.
++Q 322 4034 247 4034 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1237: trailing whitespace.
++Q 159 4034 28 3984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1238: trailing whitespace.
++L -16 4094 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1239: trailing whitespace.
++L 844 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1240: trailing whitespace.
++L 984 4444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1241: trailing whitespace.
++L 984 2369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1243: trailing whitespace.
++M 984 2169 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1244: trailing whitespace.
++L 984 456 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1245: trailing whitespace.
++Q 1144 300 1314 220 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1246: trailing whitespace.
++Q 1484 141 1663 141 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1247: trailing whitespace.
++Q 1947 141 2192 453 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1248: trailing whitespace.
++Q 2438 766 2438 1363 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1249: trailing whitespace.
++Q 2438 1913 2192 2208 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1250: trailing whitespace.
++Q 1947 2503 1634 2503 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1251: trailing whitespace.
++Q 1469 2503 1303 2419 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1252: trailing whitespace.
++Q 1178 2356 984 2169 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1255: trailing whitespace.
++       <path id="TimesNewRomanPSMT-72" d="M 1038 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1256: trailing whitespace.
++L 1038 2303 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1257: trailing whitespace.
++Q 1397 2947 1775 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1258: trailing whitespace.
++Q 1947 2947 2059 2842 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1259: trailing whitespace.
++Q 2172 2738 2172 2600 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1260: trailing whitespace.
++Q 2172 2478 2090 2393 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1261: trailing whitespace.
++Q 2009 2309 1897 2309 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1262: trailing whitespace.
++Q 1788 2309 1652 2417 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1263: trailing whitespace.
++Q 1516 2525 1450 2525 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1264: trailing whitespace.
++Q 1394 2525 1328 2463 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1265: trailing whitespace.
++Q 1188 2334 1038 2041 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1266: trailing whitespace.
++L 1038 669 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1267: trailing whitespace.
++Q 1038 431 1097 309 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1268: trailing whitespace.
++Q 1138 225 1241 169 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1269: trailing whitespace.
++Q 1344 113 1538 113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1270: trailing whitespace.
++L 1538 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1271: trailing whitespace.
++L 72 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1272: trailing whitespace.
++L 72 113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1273: trailing whitespace.
++Q 291 113 397 181 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1274: trailing whitespace.
++Q 475 231 506 341 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1275: trailing whitespace.
++Q 522 394 522 644 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1276: trailing whitespace.
++L 522 1753 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1277: trailing whitespace.
++Q 522 2253 501 2348 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1278: trailing whitespace.
++Q 481 2444 426 2487 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1279: trailing whitespace.
++Q 372 2531 291 2531 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1280: trailing whitespace.
++Q 194 2531 72 2484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1281: trailing whitespace.
++L 41 2597 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1282: trailing whitespace.
++L 906 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1283: trailing whitespace.
++L 1038 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1286: trailing whitespace.
++       <path id="TimesNewRomanPSMT-61" d="M 1822 413 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1287: trailing whitespace.
++Q 1381 72 1269 19 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1288: trailing whitespace.
++Q 1100 -59 909 -59 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1289: trailing whitespace.
++Q 613 -59 420 144 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1290: trailing whitespace.
++Q 228 347 228 678 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1291: trailing whitespace.
++Q 228 888 322 1041 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1292: trailing whitespace.
++Q 450 1253 767 1440 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1293: trailing whitespace.
++Q 1084 1628 1822 1897 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1294: trailing whitespace.
++L 1822 2009 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1295: trailing whitespace.
++Q 1822 2438 1686 2597 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1296: trailing whitespace.
++Q 1550 2756 1291 2756 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1297: trailing whitespace.
++Q 1094 2756 978 2650 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1298: trailing whitespace.
++Q 859 2544 859 2406 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1299: trailing whitespace.
++L 866 2225 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1300: trailing whitespace.
++Q 866 2081 792 2003 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1301: trailing whitespace.
++Q 719 1925 600 1925 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1302: trailing whitespace.
++Q 484 1925 411 2006 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1303: trailing whitespace.
++Q 338 2088 338 2228 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1304: trailing whitespace.
++Q 338 2497 613 2722 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1305: trailing whitespace.
++Q 888 2947 1384 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1306: trailing whitespace.
++Q 1766 2947 2009 2819 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1307: trailing whitespace.
++Q 2194 2722 2281 2516 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1308: trailing whitespace.
++Q 2338 2381 2338 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1309: trailing whitespace.
++L 2338 994 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1310: trailing whitespace.
++Q 2338 584 2353 492 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1311: trailing whitespace.
++Q 2369 400 2405 369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1312: trailing whitespace.
++Q 2441 338 2488 338 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1313: trailing whitespace.
++Q 2538 338 2575 359 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1314: trailing whitespace.
++Q 2641 400 2828 588 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1315: trailing whitespace.
++L 2828 413 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1316: trailing whitespace.
++Q 2478 -56 2159 -56 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1317: trailing whitespace.
++Q 2006 -56 1915 50 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1318: trailing whitespace.
++Q 1825 156 1822 413 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1320: trailing whitespace.
++M 1822 616 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1321: trailing whitespace.
++L 1822 1706 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1322: trailing whitespace.
++Q 1350 1519 1213 1441 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1323: trailing whitespace.
++Q 966 1303 859 1153 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1324: trailing whitespace.
++Q 753 1003 753 825 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1325: trailing whitespace.
++Q 753 600 887 451 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1326: trailing whitespace.
++Q 1022 303 1197 303 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1327: trailing whitespace.
++Q 1434 303 1822 616 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1330: trailing whitespace.
++       <path id="TimesNewRomanPSMT-438" d="M 1094 881 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1331: trailing whitespace.
++L 2331 2313 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1332: trailing whitespace.
++Q 2325 2553 2240 2647 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1333: trailing whitespace.
++Q 2156 2741 1950 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1334: trailing whitespace.
++L 1950 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1335: trailing whitespace.
++L 3281 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1336: trailing whitespace.
++L 3281 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1337: trailing whitespace.
++Q 3072 2744 3000 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1338: trailing whitespace.
++Q 2928 2659 2887 2596 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1339: trailing whitespace.
++Q 2847 2534 2847 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1340: trailing whitespace.
++L 2847 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1341: trailing whitespace.
++Q 2847 341 2881 277 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1342: trailing whitespace.
++Q 2916 213 2989 164 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1343: trailing whitespace.
++Q 3063 116 3281 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1344: trailing whitespace.
++L 3281 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1345: trailing whitespace.
++L 1897 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1346: trailing whitespace.
++L 1897 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1347: trailing whitespace.
++Q 2156 116 2243 211 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1348: trailing whitespace.
++Q 2331 306 2331 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1349: trailing whitespace.
++L 2331 2019 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1350: trailing whitespace.
++L 1094 584 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1351: trailing whitespace.
++Q 1100 319 1169 219 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1352: trailing whitespace.
++Q 1238 119 1466 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1353: trailing whitespace.
++L 1466 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1354: trailing whitespace.
++L 144 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1355: trailing whitespace.
++L 144 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1356: trailing whitespace.
++Q 422 116 500 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1357: trailing whitespace.
++Q 578 319 578 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1358: trailing whitespace.
++L 578 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1359: trailing whitespace.
++Q 578 2525 543 2586 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1360: trailing whitespace.
++Q 509 2647 437 2695 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1361: trailing whitespace.
++Q 366 2744 144 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1362: trailing whitespace.
++L 144 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1363: trailing whitespace.
++L 1528 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1364: trailing whitespace.
++L 1528 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1365: trailing whitespace.
++Q 1319 2744 1247 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1366: trailing whitespace.
++Q 1175 2659 1134 2596 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1367: trailing whitespace.
++Q 1094 2534 1094 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1368: trailing whitespace.
++L 1094 881 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1371: trailing whitespace.
++       <path id="TimesNewRomanPSMT-43d" d="M 1094 1584 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1372: trailing whitespace.
++L 2331 1584 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1373: trailing whitespace.
++L 2331 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1374: trailing whitespace.
++Q 2331 2463 2309 2545 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1375: trailing whitespace.
++Q 2288 2628 2202 2686 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1376: trailing whitespace.
++Q 2116 2744 1897 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1377: trailing whitespace.
++L 1897 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1378: trailing whitespace.
++L 3281 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1379: trailing whitespace.
++L 3281 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1380: trailing whitespace.
++Q 3088 2744 2998 2700 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1381: trailing whitespace.
++Q 2909 2656 2878 2573 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1382: trailing whitespace.
++Q 2847 2491 2847 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1383: trailing whitespace.
++L 2847 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1384: trailing whitespace.
++Q 2847 400 2870 312 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1385: trailing whitespace.
++Q 2894 225 2984 170 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1386: trailing whitespace.
++Q 3075 116 3281 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1387: trailing whitespace.
++L 3281 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1388: trailing whitespace.
++L 1897 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1389: trailing whitespace.
++L 1897 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1390: trailing whitespace.
++Q 2156 116 2243 211 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1391: trailing whitespace.
++Q 2331 306 2331 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1392: trailing whitespace.
++L 2331 1381 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1393: trailing whitespace.
++L 1094 1381 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1394: trailing whitespace.
++L 1094 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1395: trailing whitespace.
++Q 1094 400 1117 312 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1396: trailing whitespace.
++Q 1141 225 1231 170 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1397: trailing whitespace.
++Q 1322 116 1528 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1398: trailing whitespace.
++L 1528 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1399: trailing whitespace.
++L 144 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1400: trailing whitespace.
++L 144 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1401: trailing whitespace.
++Q 422 116 500 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1402: trailing whitespace.
++Q 578 319 578 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1403: trailing whitespace.
++L 578 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1404: trailing whitespace.
++Q 578 2463 554 2550 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1405: trailing whitespace.
++Q 531 2638 440 2691 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1406: trailing whitespace.
++Q 350 2744 144 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1407: trailing whitespace.
++L 144 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1408: trailing whitespace.
++L 1528 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1409: trailing whitespace.
++L 1528 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1410: trailing whitespace.
++Q 1334 2744 1245 2700 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1411: trailing whitespace.
++Q 1156 2656 1125 2573 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1412: trailing whitespace.
++Q 1094 2491 1094 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1413: trailing whitespace.
++L 1094 1584 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1416: trailing whitespace.
++       <path id="TimesNewRomanPSMT-442" d="M 156 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1417: trailing whitespace.
++L 2631 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1418: trailing whitespace.
++L 2756 2088 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1419: trailing whitespace.
++L 2616 2088 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1420: trailing whitespace.
++Q 2578 2322 2490 2450 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1421: trailing whitespace.
++Q 2403 2578 2290 2618 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1422: trailing whitespace.
++Q 2178 2659 1906 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1423: trailing whitespace.
++L 1656 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1424: trailing whitespace.
++L 1656 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1425: trailing whitespace.
++Q 1656 353 1695 267 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1426: trailing whitespace.
++Q 1734 181 1821 153 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1427: trailing whitespace.
++Q 1909 125 2222 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1428: trailing whitespace.
++L 2222 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1429: trailing whitespace.
++L 666 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1430: trailing whitespace.
++L 666 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1431: trailing whitespace.
++Q 966 122 1052 212 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1432: trailing whitespace.
++Q 1138 303 1138 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1433: trailing whitespace.
++L 1138 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1434: trailing whitespace.
++L 881 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1435: trailing whitespace.
++Q 613 2659 516 2626 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1436: trailing whitespace.
++Q 419 2594 330 2470 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1437: trailing whitespace.
++Q 241 2347 178 2088 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1438: trailing whitespace.
++L 38 2088 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1439: trailing whitespace.
++L 156 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1442: trailing whitespace.
++       <path id="TimesNewRomanPSMT-435" d="M 681 1784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1443: trailing whitespace.
++Q 678 1147 991 784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1444: trailing whitespace.
++Q 1303 422 1725 422 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1445: trailing whitespace.
++Q 2006 422 2214 576 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1446: trailing whitespace.
++Q 2422 731 2563 1106 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1447: trailing whitespace.
++L 2659 1044 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1448: trailing whitespace.
++Q 2594 616 2278 264 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1449: trailing whitespace.
++Q 1963 -88 1488 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1450: trailing whitespace.
++Q 972 -88 605 314 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1451: trailing whitespace.
++Q 238 716 238 1394 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1452: trailing whitespace.
++Q 238 2128 614 2539 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1453: trailing whitespace.
++Q 991 2950 1559 2950 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1454: trailing whitespace.
++Q 2041 2950 2350 2633 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1455: trailing whitespace.
++Q 2659 2316 2659 1784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1456: trailing whitespace.
++L 681 1784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1458: trailing whitespace.
++M 681 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1459: trailing whitespace.
++L 2006 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1460: trailing whitespace.
++Q 1991 2241 1941 2353 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1461: trailing whitespace.
++Q 1863 2528 1708 2628 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1462: trailing whitespace.
++Q 1553 2728 1384 2728 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1463: trailing whitespace.
++Q 1125 2728 920 2526 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1464: trailing whitespace.
++Q 716 2325 681 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1467: trailing whitespace.
++       <path id="TimesNewRomanPSMT-440" d="M -6 2578 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1468: trailing whitespace.
++L 875 2934 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1469: trailing whitespace.
++L 994 2934 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1470: trailing whitespace.
++L 994 2266 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1471: trailing whitespace.
++Q 1216 2644 1439 2795 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1472: trailing whitespace.
++Q 1663 2947 1909 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1473: trailing whitespace.
++Q 2341 2947 2628 2609 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1474: trailing whitespace.
++Q 2981 2197 2981 1534 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1475: trailing whitespace.
++Q 2981 794 2556 309 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1476: trailing whitespace.
++Q 2206 -88 1675 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1477: trailing whitespace.
++Q 1444 -88 1275 -22 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1478: trailing whitespace.
++Q 1150 25 994 166 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1479: trailing whitespace.
++L 994 -706 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1480: trailing whitespace.
++Q 994 -1000 1030 -1079 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1481: trailing whitespace.
++Q 1066 -1159 1155 -1206 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1482: trailing whitespace.
++Q 1244 -1253 1478 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1483: trailing whitespace.
++L 1478 -1369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1484: trailing whitespace.
++L -22 -1369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1485: trailing whitespace.
++L -22 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1486: trailing whitespace.
++L 56 -1253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1487: trailing whitespace.
++Q 228 -1256 350 -1188 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1488: trailing whitespace.
++Q 409 -1153 442 -1076 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1489: trailing whitespace.
++Q 475 -1000 475 -688 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1490: trailing whitespace.
++L 475 2019 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1491: trailing whitespace.
++Q 475 2297 450 2372 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1492: trailing whitespace.
++Q 425 2447 370 2484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1493: trailing whitespace.
++Q 316 2522 222 2522 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1494: trailing whitespace.
++Q 147 2522 31 2478 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1495: trailing whitespace.
++L -6 2578 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1497: trailing whitespace.
++M 994 2081 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1498: trailing whitespace.
++L 994 1013 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1499: trailing whitespace.
++Q 994 666 1022 556 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1500: trailing whitespace.
++Q 1066 375 1236 237 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1501: trailing whitespace.
++Q 1406 100 1666 100 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1502: trailing whitespace.
++Q 1978 100 2172 344 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1503: trailing whitespace.
++Q 2425 663 2425 1241 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1504: trailing whitespace.
++Q 2425 1897 2138 2250 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1505: trailing whitespace.
++Q 1938 2494 1663 2494 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1506: trailing whitespace.
++Q 1513 2494 1366 2419 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1507: trailing whitespace.
++Q 1253 2363 994 2081 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1510: trailing whitespace.
++       <path id="TimesNewRomanPSMT-432" d="M 2016 1513 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1511: trailing whitespace.
++Q 2800 1350 2800 778 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1512: trailing whitespace.
++Q 2800 388 2473 194 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1513: trailing whitespace.
++Q 2147 0 1563 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1514: trailing whitespace.
++L 150 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1515: trailing whitespace.
++L 150 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1516: trailing whitespace.
++Q 428 116 501 220 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1517: trailing whitespace.
++Q 575 325 575 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1518: trailing whitespace.
++L 575 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1519: trailing whitespace.
++Q 575 2528 542 2587 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1520: trailing whitespace.
++Q 509 2647 439 2695 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1521: trailing whitespace.
++Q 369 2744 150 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1522: trailing whitespace.
++L 150 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1523: trailing whitespace.
++L 1469 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1524: trailing whitespace.
++Q 1850 2863 2086 2803 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1525: trailing whitespace.
++Q 2322 2744 2473 2569 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1526: trailing whitespace.
++Q 2625 2394 2625 2144 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1527: trailing whitespace.
++Q 2625 1656 2016 1513 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1529: trailing whitespace.
++M 1094 1584 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1530: trailing whitespace.
++Q 1231 1581 1259 1581 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1531: trailing whitespace.
++Q 1688 1581 1878 1745 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1532: trailing whitespace.
++Q 2069 1909 2069 2144 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1533: trailing whitespace.
++Q 2069 2416 1875 2537 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1534: trailing whitespace.
++Q 1681 2659 1256 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1535: trailing whitespace.
++L 1094 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1536: trailing whitespace.
++L 1094 1584 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1538: trailing whitespace.
++M 1094 253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1539: trailing whitespace.
++Q 1250 203 1466 203 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1540: trailing whitespace.
++Q 1838 203 2019 365 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1541: trailing whitespace.
++Q 2200 528 2200 784 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1542: trailing whitespace.
++Q 2200 1072 1965 1225 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1543: trailing whitespace.
++Q 1731 1378 1316 1378 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1544: trailing whitespace.
++Q 1213 1378 1094 1372 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1545: trailing whitespace.
++L 1094 253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1548: trailing whitespace.
++       <path id="TimesNewRomanPSMT-430" d="M 1822 413 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1549: trailing whitespace.
++Q 1381 72 1269 19 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1550: trailing whitespace.
++Q 1100 -59 909 -59 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1551: trailing whitespace.
++Q 613 -59 420 144 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1552: trailing whitespace.
++Q 228 347 228 678 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1553: trailing whitespace.
++Q 228 888 322 1041 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1554: trailing whitespace.
++Q 450 1253 767 1440 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1555: trailing whitespace.
++Q 1084 1628 1822 1897 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1556: trailing whitespace.
++L 1822 2009 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1557: trailing whitespace.
++Q 1822 2438 1686 2597 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1558: trailing whitespace.
++Q 1550 2756 1291 2756 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1559: trailing whitespace.
++Q 1094 2756 978 2650 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1560: trailing whitespace.
++Q 859 2544 859 2406 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1561: trailing whitespace.
++L 866 2225 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1562: trailing whitespace.
++Q 866 2081 792 2003 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1563: trailing whitespace.
++Q 719 1925 600 1925 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1564: trailing whitespace.
++Q 484 1925 411 2006 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1565: trailing whitespace.
++Q 338 2088 338 2228 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1566: trailing whitespace.
++Q 338 2497 613 2722 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1567: trailing whitespace.
++Q 888 2947 1384 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1568: trailing whitespace.
++Q 1766 2947 2009 2819 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1569: trailing whitespace.
++Q 2194 2722 2281 2516 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1570: trailing whitespace.
++Q 2338 2381 2338 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1571: trailing whitespace.
++L 2338 994 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1572: trailing whitespace.
++Q 2338 584 2353 492 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1573: trailing whitespace.
++Q 2369 400 2405 369 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1574: trailing whitespace.
++Q 2441 338 2488 338 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1575: trailing whitespace.
++Q 2538 338 2575 359 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1576: trailing whitespace.
++Q 2641 400 2828 588 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1577: trailing whitespace.
++L 2828 413 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1578: trailing whitespace.
++Q 2478 -56 2159 -56 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1579: trailing whitespace.
++Q 2006 -56 1915 50 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1580: trailing whitespace.
++Q 1825 156 1822 413 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1582: trailing whitespace.
++M 1822 616 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1583: trailing whitespace.
++L 1822 1706 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1584: trailing whitespace.
++Q 1350 1519 1213 1441 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1585: trailing whitespace.
++Q 966 1303 859 1153 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1586: trailing whitespace.
++Q 753 1003 753 825 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1587: trailing whitespace.
++Q 753 600 887 451 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1588: trailing whitespace.
++Q 1022 303 1197 303 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1589: trailing whitespace.
++Q 1434 303 1822 616 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1592: trailing whitespace.
++       <path id="TimesNewRomanPSMT-43b" d="M 494 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1593: trailing whitespace.
++L 3053 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1594: trailing whitespace.
++L 3053 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1595: trailing whitespace.
++Q 2841 2744 2770 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1596: trailing whitespace.
++Q 2700 2659 2659 2596 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1597: trailing whitespace.
++Q 2619 2534 2619 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1598: trailing whitespace.
++L 2619 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1599: trailing whitespace.
++Q 2619 341 2653 277 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1600: trailing whitespace.
++Q 2688 213 2761 164 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1601: trailing whitespace.
++Q 2834 116 3053 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1602: trailing whitespace.
++L 3053 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1603: trailing whitespace.
++L 1572 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1604: trailing whitespace.
++L 1572 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1605: trailing whitespace.
++Q 1813 116 1905 141 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1606: trailing whitespace.
++Q 1997 166 2050 261 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1607: trailing whitespace.
++Q 2103 356 2103 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1608: trailing whitespace.
++L 2103 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1609: trailing whitespace.
++L 1150 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1610: trailing whitespace.
++L 1150 1453 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1611: trailing whitespace.
++Q 1150 769 1089 492 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1612: trailing whitespace.
++Q 1028 216 848 83 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1613: trailing whitespace.
++Q 669 -50 438 -50 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1614: trailing whitespace.
++Q 38 -50 38 281 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1615: trailing whitespace.
++Q 38 394 102 466 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1616: trailing whitespace.
++Q 166 538 269 538 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1617: trailing whitespace.
++Q 378 538 472 447 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1618: trailing whitespace.
++Q 594 328 656 328 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1619: trailing whitespace.
++Q 797 328 861 564 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1620: trailing whitespace.
++Q 925 800 925 1391 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1621: trailing whitespace.
++L 925 2022 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1622: trailing whitespace.
++Q 925 2509 854 2615 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1623: trailing whitespace.
++Q 784 2722 494 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1624: trailing whitespace.
++L 494 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1627: trailing whitespace.
++       <path id="TimesNewRomanPSMT-43c" d="M 2050 747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1628: trailing whitespace.
++L 2944 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1629: trailing whitespace.
++L 3909 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1630: trailing whitespace.
++L 3909 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1631: trailing whitespace.
++Q 3697 2744 3626 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1632: trailing whitespace.
++Q 3556 2659 3515 2596 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1633: trailing whitespace.
++Q 3475 2534 3475 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1634: trailing whitespace.
++L 3475 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1635: trailing whitespace.
++Q 3475 375 3504 289 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1636: trailing whitespace.
++Q 3534 203 3626 159 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1637: trailing whitespace.
++Q 3719 116 3909 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1638: trailing whitespace.
++L 3909 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1639: trailing whitespace.
++L 2525 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1640: trailing whitespace.
++L 2525 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1641: trailing whitespace.
++Q 2781 116 2868 211 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1642: trailing whitespace.
++Q 2956 306 2956 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1643: trailing whitespace.
++L 2956 2394 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1644: trailing whitespace.
++L 1944 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1645: trailing whitespace.
++L 1834 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1646: trailing whitespace.
++L 803 2394 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1647: trailing whitespace.
++L 803 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1648: trailing whitespace.
++Q 803 375 834 289 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1649: trailing whitespace.
++Q 866 203 956 159 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1650: trailing whitespace.
++Q 1047 116 1238 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1651: trailing whitespace.
++L 1238 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1652: trailing whitespace.
++L 144 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1653: trailing whitespace.
++L 144 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1654: trailing whitespace.
++Q 422 116 500 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1655: trailing whitespace.
++Q 578 319 578 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1656: trailing whitespace.
++L 578 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1657: trailing whitespace.
++Q 578 2525 543 2586 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1658: trailing whitespace.
++Q 509 2647 437 2695 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1659: trailing whitespace.
++Q 366 2744 144 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1660: trailing whitespace.
++L 144 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1661: trailing whitespace.
++L 1150 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1662: trailing whitespace.
++L 2050 747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1665: trailing whitespace.
++       <path id="TimesNewRomanPSMT-434" d="M 591 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1666: trailing whitespace.
++L 3116 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1667: trailing whitespace.
++L 3116 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1668: trailing whitespace.
++Q 2903 2744 2833 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1669: trailing whitespace.
++Q 2763 2659 2722 2596 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1670: trailing whitespace.
++Q 2681 2534 2681 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1671: trailing whitespace.
++L 2681 775 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1672: trailing whitespace.
++Q 2681 328 2757 226 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1673: trailing whitespace.
++Q 2834 125 3116 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1674: trailing whitespace.
++L 3116 -794 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1675: trailing whitespace.
++L 2997 -794 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1676: trailing whitespace.
++Q 2984 -538 2870 -347 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1677: trailing whitespace.
++Q 2756 -156 2553 -78 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1678: trailing whitespace.
++Q 2350 0 1953 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1679: trailing whitespace.
++L 1216 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1680: trailing whitespace.
++Q 872 0 678 -61 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1681: trailing whitespace.
++Q 484 -122 354 -315 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1682: trailing whitespace.
++Q 225 -509 197 -794 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1683: trailing whitespace.
++L 81 -794 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1684: trailing whitespace.
++L 81 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1685: trailing whitespace.
++Q 338 125 547 319 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1686: trailing whitespace.
++Q 756 513 915 1078 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1687: trailing whitespace.
++Q 1075 1644 1075 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1688: trailing whitespace.
++Q 1075 2728 591 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1689: trailing whitespace.
++L 591 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1691: trailing whitespace.
++M 1281 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1692: trailing whitespace.
++L 1281 2488 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1693: trailing whitespace.
++Q 1281 953 725 203 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1694: trailing whitespace.
++L 1788 203 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1695: trailing whitespace.
++Q 2075 203 2119 251 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1696: trailing whitespace.
++Q 2163 300 2163 609 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1697: trailing whitespace.
++L 2163 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1698: trailing whitespace.
++L 1281 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1701: trailing whitespace.
++       <path id="TimesNewRomanPSMT-44b" d="M 2716 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1702: trailing whitespace.
++L 2716 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1703: trailing whitespace.
++L 4156 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1704: trailing whitespace.
++L 4156 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1705: trailing whitespace.
++Q 3966 2744 3878 2703 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1706: trailing whitespace.
++Q 3791 2663 3758 2578 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1707: trailing whitespace.
++Q 3725 2494 3725 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1708: trailing whitespace.
++L 3725 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1709: trailing whitespace.
++Q 3725 378 3753 292 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1710: trailing whitespace.
++Q 3781 206 3873 161 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1711: trailing whitespace.
++Q 3966 116 4156 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1712: trailing whitespace.
++L 4156 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1713: trailing whitespace.
++L 2716 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1714: trailing whitespace.
++L 2716 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1715: trailing whitespace.
++Q 2959 125 3032 148 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1716: trailing whitespace.
++Q 3106 172 3156 269 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1717: trailing whitespace.
++Q 3206 366 3206 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1718: trailing whitespace.
++L 3206 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1719: trailing whitespace.
++Q 3206 2494 3172 2581 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1720: trailing whitespace.
++Q 3138 2669 3052 2705 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1721: trailing whitespace.
++Q 2966 2741 2716 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1723: trailing whitespace.
++M 1091 1588 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1724: trailing whitespace.
++L 1447 1594 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1725: trailing whitespace.
++Q 2722 1594 2722 806 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1726: trailing whitespace.
++Q 2722 441 2411 220 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1727: trailing whitespace.
++Q 2100 0 1516 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1728: trailing whitespace.
++L 141 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1729: trailing whitespace.
++L 141 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1730: trailing whitespace.
++Q 419 116 497 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1731: trailing whitespace.
++Q 575 319 575 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1732: trailing whitespace.
++L 575 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1733: trailing whitespace.
++Q 575 2525 540 2586 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1734: trailing whitespace.
++Q 506 2647 434 2695 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1735: trailing whitespace.
++Q 363 2744 141 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1736: trailing whitespace.
++L 141 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1737: trailing whitespace.
++L 1638 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1738: trailing whitespace.
++L 1638 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1739: trailing whitespace.
++Q 1328 2744 1256 2708 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1740: trailing whitespace.
++Q 1184 2672 1137 2614 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1741: trailing whitespace.
++Q 1091 2556 1091 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1742: trailing whitespace.
++L 1091 1588 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1744: trailing whitespace.
++M 1091 247 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1745: trailing whitespace.
++Q 1256 203 1422 203 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1746: trailing whitespace.
++Q 1734 203 1929 368 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1747: trailing whitespace.
++Q 2125 534 2125 788 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1748: trailing whitespace.
++Q 2125 1388 1291 1388 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1749: trailing whitespace.
++Q 1219 1388 1091 1384 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1750: trailing whitespace.
++L 1091 247 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1788: trailing whitespace.
++     <path d="M 45.194302 24.639283 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1789: trailing whitespace.
++L 56.194302 24.639283 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1790: trailing whitespace.
++L 67.194302 24.639283 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1797: trailing whitespace.
++       <path id="TimesNewRomanPSMT-41c" d="M 2619 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1798: trailing whitespace.
++L 981 3566 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1799: trailing whitespace.
++L 981 734 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1800: trailing whitespace.
++Q 981 344 1066 247 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1801: trailing whitespace.
++Q 1181 116 1431 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1802: trailing whitespace.
++L 1581 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1803: trailing whitespace.
++L 1581 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1804: trailing whitespace.
++L 106 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1805: trailing whitespace.
++L 106 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1806: trailing whitespace.
++L 256 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1807: trailing whitespace.
++Q 525 116 638 278 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1808: trailing whitespace.
++Q 706 378 706 734 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1809: trailing whitespace.
++L 706 3503 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1810: trailing whitespace.
++Q 706 3784 644 3909 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1811: trailing whitespace.
++Q 600 4000 483 4061 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1812: trailing whitespace.
++Q 366 4122 106 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1813: trailing whitespace.
++L 106 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1814: trailing whitespace.
++L 1306 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1815: trailing whitespace.
++L 2844 922 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1816: trailing whitespace.
++L 4356 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1817: trailing whitespace.
++L 5556 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1818: trailing whitespace.
++L 5556 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1819: trailing whitespace.
++L 5409 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1820: trailing whitespace.
++Q 5138 4122 5025 3959 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1821: trailing whitespace.
++Q 4956 3859 4956 3503 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1822: trailing whitespace.
++L 4956 734 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1823: trailing whitespace.
++Q 4956 344 5044 247 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1824: trailing whitespace.
++Q 5159 116 5409 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1825: trailing whitespace.
++L 5556 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1826: trailing whitespace.
++L 5556 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1827: trailing whitespace.
++L 3756 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1828: trailing whitespace.
++L 3756 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1829: trailing whitespace.
++L 3906 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1830: trailing whitespace.
++Q 4178 116 4288 278 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1831: trailing whitespace.
++Q 4356 378 4356 734 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1832: trailing whitespace.
++L 4356 3566 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1833: trailing whitespace.
++L 2722 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1834: trailing whitespace.
++L 2619 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1837: trailing whitespace.
++       <path id="TimesNewRomanPSMT-43f" d="M 2331 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1838: trailing whitespace.
++L 1094 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1839: trailing whitespace.
++L 1094 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1840: trailing whitespace.
++Q 1094 341 1128 277 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1841: trailing whitespace.
++Q 1163 213 1236 164 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1842: trailing whitespace.
++Q 1309 116 1528 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1843: trailing whitespace.
++L 1528 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1844: trailing whitespace.
++L 144 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1845: trailing whitespace.
++L 144 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1846: trailing whitespace.
++Q 422 116 500 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1847: trailing whitespace.
++Q 578 319 578 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1848: trailing whitespace.
++L 578 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1849: trailing whitespace.
++Q 578 2525 543 2586 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1850: trailing whitespace.
++Q 509 2647 437 2695 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1851: trailing whitespace.
++Q 366 2744 144 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1852: trailing whitespace.
++L 144 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1853: trailing whitespace.
++L 3281 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1854: trailing whitespace.
++L 3281 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1855: trailing whitespace.
++Q 3072 2744 3000 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1856: trailing whitespace.
++Q 2928 2659 2887 2596 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1857: trailing whitespace.
++Q 2847 2534 2847 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1858: trailing whitespace.
++L 2847 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1859: trailing whitespace.
++Q 2847 341 2881 277 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1860: trailing whitespace.
++Q 2916 213 2989 164 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1861: trailing whitespace.
++Q 3063 116 3281 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1862: trailing whitespace.
++L 3281 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1863: trailing whitespace.
++L 1897 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1864: trailing whitespace.
++L 1897 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1865: trailing whitespace.
++Q 2156 116 2243 211 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1866: trailing whitespace.
++Q 2331 306 2331 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1867: trailing whitespace.
++L 2331 2659 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1870: trailing whitespace.
++       <path id="TimesNewRomanPSMT-445" d="M 84 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1871: trailing whitespace.
++L 1431 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1872: trailing whitespace.
++L 1431 2747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1873: trailing whitespace.
++Q 1303 2747 1251 2703 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1874: trailing whitespace.
++Q 1200 2659 1200 2588 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1875: trailing whitespace.
++Q 1200 2513 1309 2356 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1876: trailing whitespace.
++Q 1344 2306 1413 2200 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1877: trailing whitespace.
++L 1616 1875 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1878: trailing whitespace.
++L 1850 2200 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1879: trailing whitespace.
++Q 2075 2509 2075 2591 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1880: trailing whitespace.
++Q 2075 2656 2022 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1881: trailing whitespace.
++Q 1969 2747 1850 2747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1882: trailing whitespace.
++L 1850 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1883: trailing whitespace.
++L 2819 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1884: trailing whitespace.
++L 2819 2747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1885: trailing whitespace.
++Q 2666 2738 2553 2663 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1886: trailing whitespace.
++Q 2400 2556 2134 2200 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1887: trailing whitespace.
++L 1744 1678 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1888: trailing whitespace.
++L 2456 653 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1889: trailing whitespace.
++Q 2719 275 2831 198 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1890: trailing whitespace.
++Q 2944 122 3122 113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1891: trailing whitespace.
++L 3122 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1892: trailing whitespace.
++L 1772 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1893: trailing whitespace.
++L 1772 113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1894: trailing whitespace.
++Q 1913 113 1991 175 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1895: trailing whitespace.
++Q 2050 219 2050 291 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1896: trailing whitespace.
++Q 2050 363 1850 653 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1897: trailing whitespace.
++L 1431 1266 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1898: trailing whitespace.
++L 972 653 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1899: trailing whitespace.
++Q 759 369 759 316 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1900: trailing whitespace.
++Q 759 241 829 180 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1901: trailing whitespace.
++Q 900 119 1041 113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1902: trailing whitespace.
++L 1041 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1903: trailing whitespace.
++L 106 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1904: trailing whitespace.
++L 106 113 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1905: trailing whitespace.
++Q 219 128 303 191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1906: trailing whitespace.
++Q 422 281 703 653 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1907: trailing whitespace.
++L 1303 1450 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1908: trailing whitespace.
++L 759 2238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1909: trailing whitespace.
++Q 528 2575 401 2661 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1910: trailing whitespace.
++Q 275 2747 84 2747 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1911: trailing whitespace.
++L 84 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1914: trailing whitespace.
++       <path id="TimesNewRomanPSMT-437" d="M 263 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1915: trailing whitespace.
++L 263 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1916: trailing whitespace.
++L 394 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1917: trailing whitespace.
++Q 450 2813 519 2813 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1918: trailing whitespace.
++Q 572 2813 750 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1919: trailing whitespace.
++Q 1047 2947 1234 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1920: trailing whitespace.
++Q 1647 2947 1923 2756 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1921: trailing whitespace.
++Q 2200 2566 2200 2250 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1922: trailing whitespace.
++Q 2200 1766 1466 1547 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1923: trailing whitespace.
++Q 2322 1369 2322 744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1924: trailing whitespace.
++Q 2322 416 2047 164 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1925: trailing whitespace.
++Q 1772 -88 1247 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1926: trailing whitespace.
++Q 903 -88 642 35 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1927: trailing whitespace.
++Q 381 159 75 453 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1928: trailing whitespace.
++L 156 534 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1929: trailing whitespace.
++Q 669 138 1128 138 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1930: trailing whitespace.
++Q 1391 138 1559 316 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1931: trailing whitespace.
++Q 1728 494 1728 778 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1932: trailing whitespace.
++Q 1728 1400 925 1438 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1933: trailing whitespace.
++L 925 1619 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1934: trailing whitespace.
++Q 1303 1619 1473 1820 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1935: trailing whitespace.
++Q 1644 2022 1644 2253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1936: trailing whitespace.
++Q 1644 2456 1498 2609 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1937: trailing whitespace.
++Q 1353 2763 1113 2763 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1938: trailing whitespace.
++Q 556 2763 375 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1939: trailing whitespace.
++L 263 1966 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1942: trailing whitespace.
++       <path id="TimesNewRomanPSMT-43e" d="M 1600 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1943: trailing whitespace.
++Q 2250 2947 2644 2453 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1944: trailing whitespace.
++Q 2978 2031 2978 1484 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1945: trailing whitespace.
++Q 2978 1100 2793 706 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1946: trailing whitespace.
++Q 2609 313 2286 112 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1947: trailing whitespace.
++Q 1963 -88 1566 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1948: trailing whitespace.
++Q 919 -88 538 428 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1949: trailing whitespace.
++Q 216 863 216 1403 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1950: trailing whitespace.
++Q 216 1797 411 2186 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1951: trailing whitespace.
++Q 606 2575 925 2761 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1952: trailing whitespace.
++Q 1244 2947 1600 2947 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1954: trailing whitespace.
++M 1503 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1955: trailing whitespace.
++Q 1338 2744 1170 2645 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1956: trailing whitespace.
++Q 1003 2547 900 2300 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1957: trailing whitespace.
++Q 797 2053 797 1666 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1958: trailing whitespace.
++Q 797 1041 1045 587 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1959: trailing whitespace.
++Q 1294 134 1700 134 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1960: trailing whitespace.
++Q 2003 134 2200 384 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1961: trailing whitespace.
++Q 2397 634 2397 1244 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1962: trailing whitespace.
++Q 2397 2006 2069 2444 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1963: trailing whitespace.
++Q 1847 2744 1503 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1966: trailing whitespace.
++       <path id="TimesNewRomanPSMT-439" d="M 688 4009 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1967: trailing whitespace.
++Q 688 4119 748 4186 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1968: trailing whitespace.
++Q 809 4253 903 4253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1969: trailing whitespace.
++Q 1109 4253 1269 3866 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1970: trailing whitespace.
++Q 1359 3647 1476 3592 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1971: trailing whitespace.
++Q 1594 3538 1706 3538 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1972: trailing whitespace.
++Q 1903 3538 2003 3622 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1973: trailing whitespace.
++Q 2103 3706 2191 3925 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1974: trailing whitespace.
++Q 2322 4250 2513 4250 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1975: trailing whitespace.
++Q 2606 4250 2672 4183 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1976: trailing whitespace.
++Q 2738 4116 2738 4016 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1977: trailing whitespace.
++Q 2738 3775 2422 3569 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1978: trailing whitespace.
++Q 2106 3363 1713 3363 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1979: trailing whitespace.
++Q 1197 3363 942 3550 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1980: trailing whitespace.
++Q 688 3738 688 4009 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1982: trailing whitespace.
++M 1094 881 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1983: trailing whitespace.
++L 2331 2313 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1984: trailing whitespace.
++Q 2325 2553 2240 2647 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1985: trailing whitespace.
++Q 2156 2741 1950 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1986: trailing whitespace.
++L 1950 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1987: trailing whitespace.
++L 3281 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1988: trailing whitespace.
++L 3281 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1989: trailing whitespace.
++Q 3072 2744 3000 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1990: trailing whitespace.
++Q 2928 2659 2887 2596 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1991: trailing whitespace.
++Q 2847 2534 2847 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1992: trailing whitespace.
++L 2847 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1993: trailing whitespace.
++Q 2847 341 2881 277 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1994: trailing whitespace.
++Q 2916 213 2989 164 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1995: trailing whitespace.
++Q 3063 116 3281 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1996: trailing whitespace.
++L 3281 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1997: trailing whitespace.
++L 1897 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1998: trailing whitespace.
++L 1897 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:1999: trailing whitespace.
++Q 2156 116 2243 211 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2000: trailing whitespace.
++Q 2331 306 2331 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2001: trailing whitespace.
++L 2331 2019 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2002: trailing whitespace.
++L 1094 584 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2003: trailing whitespace.
++Q 1100 319 1169 219 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2004: trailing whitespace.
++Q 1238 119 1466 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2005: trailing whitespace.
++L 1466 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2006: trailing whitespace.
++L 144 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2007: trailing whitespace.
++L 144 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2008: trailing whitespace.
++Q 422 116 500 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2009: trailing whitespace.
++Q 578 319 578 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2010: trailing whitespace.
++L 578 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2011: trailing whitespace.
++Q 578 2525 543 2586 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2012: trailing whitespace.
++Q 509 2647 437 2695 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2013: trailing whitespace.
++Q 366 2744 144 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2014: trailing whitespace.
++L 144 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2015: trailing whitespace.
++L 1528 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2016: trailing whitespace.
++L 1528 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2017: trailing whitespace.
++Q 1319 2744 1247 2701 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2018: trailing whitespace.
++Q 1175 2659 1134 2596 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2019: trailing whitespace.
++Q 1094 2534 1094 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2020: trailing whitespace.
++L 1094 881 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2023: trailing whitespace.
++       <path id="TimesNewRomanPSMT-3a" d="M 903 2950 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2024: trailing whitespace.
++Q 1047 2950 1148 2848 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2025: trailing whitespace.
++Q 1250 2747 1250 2603 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2026: trailing whitespace.
++Q 1250 2459 1148 2357 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2027: trailing whitespace.
++Q 1047 2256 903 2256 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2028: trailing whitespace.
++Q 759 2256 657 2357 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2029: trailing whitespace.
++Q 556 2459 556 2603 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2030: trailing whitespace.
++Q 556 2747 657 2848 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2031: trailing whitespace.
++Q 759 2950 903 2950 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2033: trailing whitespace.
++M 897 609 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2034: trailing whitespace.
++Q 1044 609 1145 506 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2035: trailing whitespace.
++Q 1247 403 1247 259 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2036: trailing whitespace.
++Q 1247 116 1144 14 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2037: trailing whitespace.
++Q 1041 -88 897 -88 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2038: trailing whitespace.
++Q 753 -88 651 14 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2039: trailing whitespace.
++Q 550 116 550 259 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2040: trailing whitespace.
++Q 550 403 651 506 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2041: trailing whitespace.
++Q 753 609 897 609 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2092: trailing whitespace.
++       <path id="TimesNewRomanPSMT-420" d="M 1313 1984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2093: trailing whitespace.
++L 1313 750 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2094: trailing whitespace.
++Q 1313 350 1400 253 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2095: trailing whitespace.
++Q 1519 116 1759 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2096: trailing whitespace.
++L 1922 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2097: trailing whitespace.
++L 1922 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2098: trailing whitespace.
++L 106 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2099: trailing whitespace.
++L 106 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2100: trailing whitespace.
++L 266 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2101: trailing whitespace.
++Q 534 116 650 291 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2102: trailing whitespace.
++Q 713 388 713 750 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2103: trailing whitespace.
++L 713 3488 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2104: trailing whitespace.
++Q 713 3888 628 3984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2105: trailing whitespace.
++Q 506 4122 266 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2106: trailing whitespace.
++L 106 4122 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2107: trailing whitespace.
++L 106 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2108: trailing whitespace.
++L 1659 4238 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2109: trailing whitespace.
++Q 2228 4238 2556 4120 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2110: trailing whitespace.
++Q 2884 4003 3109 3725 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2111: trailing whitespace.
++Q 3334 3447 3334 3066 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2112: trailing whitespace.
++Q 3334 2547 2992 2222 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2113: trailing whitespace.
++Q 2650 1897 2025 1897 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2114: trailing whitespace.
++Q 1872 1897 1694 1919 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2115: trailing whitespace.
++Q 1516 1941 1313 1984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2117: trailing whitespace.
++M 1313 2163 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2118: trailing whitespace.
++Q 1478 2131 1606 2115 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2119: trailing whitespace.
++Q 1734 2100 1825 2100 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2120: trailing whitespace.
++Q 2150 2100 2386 2351 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2121: trailing whitespace.
++Q 2622 2603 2622 3003 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2122: trailing whitespace.
++Q 2622 3278 2509 3514 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2123: trailing whitespace.
++Q 2397 3750 2190 3867 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2124: trailing whitespace.
++Q 1984 3984 1722 3984 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2125: trailing whitespace.
++Q 1563 3984 1313 3925 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2126: trailing whitespace.
++L 1313 2163 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2129: trailing whitespace.
++       <path id="TimesNewRomanPSMT-44c" d="M 1094 1588 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2130: trailing whitespace.
++L 1450 1594 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2131: trailing whitespace.
++Q 2725 1594 2725 806 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2132: trailing whitespace.
++Q 2725 441 2414 220 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2133: trailing whitespace.
++Q 2103 0 1519 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2134: trailing whitespace.
++L 144 0 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2135: trailing whitespace.
++L 144 116 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2136: trailing whitespace.
++Q 422 116 500 217 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2137: trailing whitespace.
++Q 578 319 578 672 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2138: trailing whitespace.
++L 578 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2139: trailing whitespace.
++Q 578 2525 543 2586 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2140: trailing whitespace.
++Q 509 2647 437 2695 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2141: trailing whitespace.
++Q 366 2744 144 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2142: trailing whitespace.
++L 144 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2143: trailing whitespace.
++L 1641 2863 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2144: trailing whitespace.
++L 1641 2744 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2145: trailing whitespace.
++Q 1331 2744 1259 2708 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2146: trailing whitespace.
++Q 1188 2672 1141 2614 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2147: trailing whitespace.
++Q 1094 2556 1094 2191 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2148: trailing whitespace.
++L 1094 1588 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2150: trailing whitespace.
++M 1094 247 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2151: trailing whitespace.
++Q 1259 203 1425 203 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2152: trailing whitespace.
++Q 1738 203 1933 368 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2153: trailing whitespace.
++Q 2128 534 2128 788 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2154: trailing whitespace.
++Q 2128 1388 1294 1388 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2155: trailing whitespace.
++Q 1222 1388 1094 1384 
+coursework/report/2026-12-02/source/figures/benchmark_chart.svg:2156: trailing whitespace.
++L 1094 247 
+infra/evidence/main-patch-review-2026-12-02/checks/build.log:18: trailing whitespace.
++contracts build:    │       
+infra/evidence/main-patch-review-2026-12-02/checks/build.log:21: trailing whitespace.
++contracts build:    │       
+infra/evidence/main-patch-review-2026-12-02/checks/build.log:22: trailing whitespace.
++contracts build:    │       
+infra/evidence/main-patch-review-2026-12-02/checks/jobs-browser.log:13: trailing whitespace.
++    
+infra/evidence/main-patch-review-2026-12-02/checks/jobs-browser.log:86: trailing whitespace.
++    
+infra/evidence/main-patch-review-2026-12-02/checks/lint.log:4: new blank line at EOF.
+infra/evidence/main-patch-review-2026-12-02/targeted/frozen-install.log:161: trailing whitespace.
++.../.pnpm/c-kzg@4.1.0/node_modules/c-kzg install: gyp info ok 
+infra/evidence/main-patch-review-2026-12-02/targeted/git-bundle-verify.log:6: trailing whitespace.
++4f5266fbf47dc482988b6b5f3cfca4c20089f26e 

@@ -2,10 +2,27 @@ import { isIP } from 'node:net'
 import { checkServerIdentity } from 'node:tls'
 import pg, { type Pool, type PoolClient } from 'pg'
 import { readBounded } from '@blobbus/config/files'
-import { inTransaction } from './transaction.js'
+import { inTransaction, type TransactionObserver } from './transaction.js'
 import { verifyStoreClient } from './migrations.js'
 
 type CloudRole = 'runtime' | 'provision' | 'migration'
+const transactionObservers = new WeakMap<Pool, { observer: TransactionObserver }[]>()
+
+/** Latest active registration observes transactions; any detach order is safe. */
+export function observeCloudTransactions(pool: Pool, observer: TransactionObserver) {
+  const registrations = transactionObservers.get(pool) ?? []
+  const registration = { observer }
+  registrations.push(registration)
+  transactionObservers.set(pool, registrations)
+  return () => {
+    const active = transactionObservers.get(pool)
+    if (!active) return
+    const index = active.indexOf(registration)
+    if (index < 0) return
+    active.splice(index, 1)
+    if (!active.length) transactionObservers.delete(pool)
+  }
+}
 const secretNames = {
   runtime: 'CLOUD_DATABASE_URL',
   provision: 'CLOUD_PROVISION_DATABASE_URL',
@@ -41,8 +58,13 @@ export function cloudPool(
     !/^\/[A-Za-z0-9_-]+$/.test(url.pathname)
   )
     throw new Error('INVALID_CLOUD_CONFIGURATION')
+  // WHATWG URLs retain brackets around IPv6 literals; sockets and certificate
+  // identity checks require the address itself. DNS names still use SNI.
+  const host = url.hostname.startsWith('[')
+    ? url.hostname.slice(1, -1)
+    : url.hostname
   const pool = new pg.Pool({
-    host: url.hostname,
+    host,
     port: url.port ? Number(url.port) : 5432,
     database: url.pathname.slice(1),
     user: decodeURIComponent(url.username),
@@ -50,9 +72,9 @@ export function cloudPool(
     ssl: {
       ca: readBounded(caFile, 1024 * 1024).toString('utf8'),
       rejectUnauthorized: true,
-      ...(isIP(url.hostname) ? {} : { servername: url.hostname }),
+      ...(isIP(host) ? {} : { servername: host }),
       checkServerIdentity: (_name, cert) =>
-        checkServerIdentity(url.hostname, cert),
+        checkServerIdentity(host, cert),
     },
     max: role === 'migration' ? 1 : 5,
     connectionTimeoutMillis: 5000,
@@ -146,5 +168,5 @@ export async function cloudTransaction<T>(
     )
       throw new Error('WORKSPACE_NOT_FOUND')
     return work(c)
-  })
+  }, transactionObservers.get(pool)?.at(-1)?.observer)
 }

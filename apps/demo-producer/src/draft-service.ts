@@ -7,6 +7,7 @@ import { DraftCatalog } from './drafts.js'
 import { DraftPages } from './draft-list.js'
 import { JobServiceAuth } from './draft-auth.js'
 import { draftServer } from './draft-api.js'
+import { collectDraftMetrics } from './draft-metrics.js'
 import type { ProducerStore } from './store.js'
 
 export async function serveDrafts(store: ProducerStore) {
@@ -33,7 +34,9 @@ export async function serveDrafts(store: ProducerStore) {
     new DraftCatalog(store),
     new DraftPages(store.db, Buffer.from(secret, 'hex')),
     new JobServiceAuth(pool, service, store.manifest.appId, scopes),
-    telemetryFromEnvironment('demo-producer'),
+    telemetryFromEnvironment('demo-producer', async (registry) => {
+      collectDraftMetrics(store, registry)
+    }),
   )
   try {
     await api.listen({

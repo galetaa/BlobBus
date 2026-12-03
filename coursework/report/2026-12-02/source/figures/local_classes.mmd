@@ -1,0 +1,27 @@
+classDiagram
+    direction TB
+    class JobDraft {
+        +UUID draftId
+        +string state
+        +int revision
+        +bytes32 publishedEventId
+    }
+    class OutboxEntry {
+        +bytes32 eventId
+        +uint64 sequence
+        +bytes payload
+        +string state
+    }
+    class ProducerLane {
+        +bytes32 laneId
+        +uint64 lastSequence
+        +bytes32 lastEventId
+    }
+    class JobCommandReceipt {
+        +UUID operationId
+        +UUID idempotencyKey
+        +string outcome
+    }
+    JobDraft "0..1" --> "0..1" OutboxEntry : publishedEventId
+    ProducerLane "1" --> "0..*" OutboxEntry : ordered entries
+    JobCommandReceipt ..> JobDraft : stable draftId

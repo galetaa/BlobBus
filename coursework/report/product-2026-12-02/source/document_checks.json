@@ -1,0 +1,1512 @@
+{
+  "docx_sha256": "85984cdf6aa3c4d4f2da888ceb4360896e2b7241f448bd498a9745cf2acc5b0b",
+  "pdf_sha256": "c40bb1f2531fbd7d70d17837d0f38aecadf12e8042d518de7e7bf74a72923b84",
+  "pages": 87,
+  "figures": 42,
+  "numbered_tables": 15,
+  "native_image_crops": 28,
+  "headings": 54,
+  "margins_twips": {
+    "top": 1134,
+    "right": 851,
+    "bottom": 1134,
+    "left": 1701,
+    "header": 284,
+    "footer": 284,
+    "gutter": 0
+  },
+  "page_size_twips": {
+    "w": 11909,
+    "h": 16834
+  },
+  "broken_internal_links": [],
+  "forbidden_fragments": [],
+  "out_of_page_text": [],
+  "toc_mismatch": {},
+  "footer_errors": [],
+  "pdf_fonts": [
+    "BAAAAA+TimesNewRomanPSMT",
+    "CAAAAA+TimesNewRomanPSMT",
+    "DAAAAA+TimesNewRomanPSMT",
+    "EAAAAA+TimesNewRomanPS-BoldMT",
+    "FAAAAA+TimesNewRomanPS-BoldMT",
+    "GAAAAA+TimesNewRomanPS-BoldMT",
+    "HAAAAA+TimesNewRomanPSMT",
+    "IAAAAA+TimesNewRomanPS-BoldMT",
+    "JAAAAA+TimesNewRomanPS-ItalicMT",
+    "KAAAAA+TimesNewRomanPSMT",
+    "LAAAAA+CourierNewPSMT"
+  ],
+  "source_images": [
+    {
+      "name": "architecture",
+      "sha256": "62f9a060701b83019b23ebe011a5f2670045332726088ad85e5817d6a5317853",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "local_classes",
+      "sha256": "b1bf4c5405fc5329107357ea4d1f095711ad3c17f92f22079cbf5992ff1e49d5",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "local_sequence",
+      "sha256": "e1a3f6c56e5983f4d843d523b9274b5cea0d2a0721659b7a454599868b841b04",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "cloud_classes",
+      "sha256": "70368099a7f428300aa59d8ed5b3c2b94056f7e4fec68a88c727064f538b7915",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "setup",
+      "sha256": "ce541d717edab5e96e4f7f30d74daf6a9dafd0cb7b37092e4e10251c8962bea2",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "login",
+      "sha256": "7d762dc9ddbe565730845a09d3753b95c9718bb70ed86881150832eacc61a662",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "users",
+      "sha256": "8f7bce1b0df25ed9655ee6da743edd3de80dcc8d8d1ec88d575c65c2753e9f50",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "user_create",
+      "sha256": "b9a56a9cd6ff6199ba24c8d10dd4d41936e0f4e86965e52de8e512c5282f9759",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "profile",
+      "sha256": "f1618baafc5c2b9ded4cd31d03c0897f7ff172aba48395de1da0fc5d11e9ca67",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "jobs_list",
+      "sha256": "0ce51bb488f88634f6dafbe29d9b7ebc134a0d8f0c549056afbe9cb7dc6ced6f",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_new",
+      "sha256": "8337d7fb67b8b06b998ef665971dc2341afe2717947ea9089029d19f56aadc95",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_saved",
+      "sha256": "3f59c897908ba8007b6c9536a89df0169571e06c530463b89627d5921a327c3c",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_edit",
+      "sha256": "4c6b2f82e6d4bddfbcdf3b30c3400aec8731305579e01bc3afe23a29e503d928",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_delete",
+      "sha256": "a0041a9ca26656c81775212ceaf394bfd3256344a60fc82d8744dacf8826a6c1",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_deleted",
+      "sha256": "e6e0d3e0cd5798fb54a4045875ecd5e2ead8224a189d98ce5d8f12165f6b2c13",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_publish",
+      "sha256": "4711be69134720035f128e5e17899483753cebb5f65955aeb443d547f4b4a2f8",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_published",
+      "sha256": "570cbe5b2ed2ac4fabf113c370cb61e7bca920601104f0a678192286150f8ad8",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_delivery",
+      "sha256": "36609a42124206ad1b5195fca46e946cb54a338a81f13f79c5c73a3c4dd8b5be",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "job_finality",
+      "sha256": "fa37646315b4a551b0f352ca616d71ff63974c2ebad1229a70655b35053fa480",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "streams",
+      "sha256": "38d8b5bb2f16a5a726ae2912786135f310968c4157cfff0783356c952f38171a",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "policy",
+      "sha256": "b450167c5afb791af76cff1759024ab2127389690f3740d7d86c3259e42bb0f1",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "runtime",
+      "sha256": "d9fb6821985cc565cf7aec975eb97100b1b1de44cb510dc9d8ff06150935f53f",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "events",
+      "sha256": "fd2312ac8c8587569cc86f3dee61ff92a31eaff49fcdbcc3bc6e3453d6de24fe",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "event_detail",
+      "sha256": "819bb5e820e367923a76042e81c3a51bae0add2bd2ac1fc6e7f367f0df59ad9c",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "event_problem",
+      "sha256": "0b37ecbc2952fe221337fe3a7444087a13e745804c95bc45328fe85ab8468505",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "recovery",
+      "sha256": "4ead8d1f1c6873029b178fa7892cd40182b9bfec196714594990935ed4b24760",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "delivery_retry",
+      "sha256": "fde04c6b14932d9b22b288b5e5bf790a3f858631b70a7ca357f88917497f7699",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "workspace",
+      "sha256": "951b6ef57bd0189342cc90c6f065dbe28b17d8b801d8cde25ec1a44fe2c6eb45",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "workspace_edit",
+      "sha256": "888dee713a499d07bb6dd7094cc70815f89e3d981d81ebb5e3717cd811353941",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "workspace_conflict",
+      "sha256": "39f9bc63dadfab969365dfc39a4cce9b333639aa1aaebe1779ccfb0f1206a6bc",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "workspace_outage",
+      "sha256": "d8051960430ea8dc2beca3cfed926aa25f4455a9717cec61120d96556be61534",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "benchmark_lab",
+      "sha256": "5362a969cb3a3553f86c7ae475be364558338ae511c8d07c5a110619f17ca75b",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "research_design",
+      "sha256": "318ae6563e15b0e22bba7c5b2787964f1c7a4b4bee3a944eb802c1cb6f3259e6",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "benchmark_preflight",
+      "sha256": "9e1f35f60dc2bb58561e89e69593fe3c7070cd4842dcfbfc1c1c86e3cd93c8d5",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "benchmark_progress",
+      "sha256": "0393f249b98b991673109f10ef4f04044891424dbae7b95d4ede18ac58ca48d1",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "benchmark_result",
+      "sha256": "166a1e7df91f48c6c13d4cbc2c0ece062544f9449ef23cbfc5a18f151241df94",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "benchmark_compare",
+      "sha256": "26b640ce5e6414cfe4de9ae30b6549066fcfd2e92b379fc21e7313729fe0139b",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "benchmark_export",
+      "sha256": "ea9b57174fcb5fb0920d4d3bd1ba0e29d275dd2bb1a9ea377f38d004cfb80a7f",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "mobile",
+      "sha256": "38c6c71f17fdcea079bae5bea672cf02ab7c938adcb17d6a6bbfad46996b476d",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "validation",
+      "sha256": "bd1ac12fb01cc6427ba8eabcf7ce18ddbf87bcadc56c49334fab54b21c3d0fcd",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "live_receipt",
+      "sha256": "7c6ae9b7471c221d1dd31db765ab4dd29ffc73f3f69069ad7fdfd8b3d0dca365",
+      "unchanged_original_embedded": true
+    },
+    {
+      "name": "benchmark_chart",
+      "sha256": "284b10bda72f053fe03d6593a03ccf56d5fd02ef3c1866672a621a61467b767e",
+      "unchanged_original_embedded": true
+    }
+  ],
+  "page_images": [
+    {
+      "page": 1,
+      "sha256": "dfb2c5e92fab35d7c1587f0ffe0d47e1ffe2c0c3e0a81f03f0a468154a3e57dc",
+      "text_chars": 610
+    },
+    {
+      "page": 2,
+      "sha256": "ed3335a35db2f86af0835ffea5fb94bb9610baa89a8f78c1841f30729562c40a",
+      "text_chars": 2010
+    },
+    {
+      "page": 3,
+      "sha256": "8d36ff0bc7594d2db2a948d3b08b4f1f54c83ef4a39a8eaab53798f16386445b",
+      "text_chars": 3327
+    },
+    {
+      "page": 4,
+      "sha256": "0856e5c2c517890bca78e7483ee2a97161120e64b32a5e07e0a1a68a67af3c55",
+      "text_chars": 2989
+    },
+    {
+      "page": 5,
+      "sha256": "34ad27b58e21d8ef9a1213f3a791cbb0bf38d9e54898f8bd560b2865e9d73bf6",
+      "text_chars": 2282
+    },
+    {
+      "page": 6,
+      "sha256": "da2ba0ce835deadc953ffb8f455cf2e3afe791daeba2464c50b12066428a5944",
+      "text_chars": 1444
+    },
+    {
+      "page": 7,
+      "sha256": "d36f64ec801260b2dbe157b115e6d7943f9bf65966967d29692a13c3f482703c",
+      "text_chars": 2410
+    },
+    {
+      "page": 8,
+      "sha256": "31727e0a9b8b01b0a0fcbff6d5a7bcee968378033518b6e569a17051fac457fd",
+      "text_chars": 1692
+    },
+    {
+      "page": 9,
+      "sha256": "2afaf6f3c52187196169c003ed9f2f4f879d434a21341eca1bcdc5f26c585d42",
+      "text_chars": 2641
+    },
+    {
+      "page": 10,
+      "sha256": "55a5575ea05701f47beabd6f6ef2a1ebd6fedab1623da05dd36bc115a369d826",
+      "text_chars": 2685
+    },
+    {
+      "page": 11,
+      "sha256": "b747905419ece98fba8f2c4e36c6283ae3b50d5069ba55ee3b05f6b0775254e1",
+      "text_chars": 2798
+    },
+    {
+      "page": 12,
+      "sha256": "e4967ab5210fc9ec487dc29f6d701a95ff694729ccc34b07241b8bfdde8fb829",
+      "text_chars": 2692
+    },
+    {
+      "page": 13,
+      "sha256": "fd5c9be78626522602870696c2a9fb3f510f645416ff99973700f5ca28f68e0a",
+      "text_chars": 2656
+    },
+    {
+      "page": 14,
+      "sha256": "7f527cacb1675edb6e00d1de1c7bfb7575fa60f13ef93c5235a7d4fe1ce5d992",
+      "text_chars": 865
+    },
+    {
+      "page": 15,
+      "sha256": "6c90e3d6996f26d9f2e73af392c6bf7544db1b0d70c14d2ca0773560277c2468",
+      "text_chars": 2644
+    },
+    {
+      "page": 16,
+      "sha256": "2687662983856821a7abdb6445a6d5b1ec1f19c4870b29bb3bd595f8690b14c7",
+      "text_chars": 1829
+    },
+    {
+      "page": 17,
+      "sha256": "f97b3467852f910093e3acabf769f9a985f11f2f88146a5daa6d209c731e52ec",
+      "text_chars": 833
+    },
+    {
+      "page": 18,
+      "sha256": "3c118653bfe00b53b659d95da555601f96dc7565109245019198493208209ca8",
+      "text_chars": 883
+    },
+    {
+      "page": 19,
+      "sha256": "bb242d3cfb4dae9aa101bbfbe895fcc31d3dfee8cd0e85901ecb04c20dbacf9c",
+      "text_chars": 1385
+    },
+    {
+      "page": 20,
+      "sha256": "e1c2a32b2022317f6cd64a83170ae1460288e302570264fdf97e4fc0298cad40",
+      "text_chars": 598
+    },
+    {
+      "page": 21,
+      "sha256": "fc7fcc30cbffc5c44d0459138e9ba6391a2c52df7fbf239894db77c74d5d826c",
+      "text_chars": 2521
+    },
+    {
+      "page": 22,
+      "sha256": "c6a68d3ad01f3653298fe23d80b5211772c934044437b3d7ab560b351cbbfc93",
+      "text_chars": 2018
+    },
+    {
+      "page": 23,
+      "sha256": "4bda6d837ec4111d3ab85b0f48f1529a67a4d5c86ea75947373da51c85c4c894",
+      "text_chars": 2844
+    },
+    {
+      "page": 24,
+      "sha256": "11ca745164de4a9bf80dbab40ea09369f6d30f5ad3a0f86e4f7275c99a1f38c0",
+      "text_chars": 2595
+    },
+    {
+      "page": 25,
+      "sha256": "6471042ed327e5f6539eb86f750ccef18470495c9e433de4d3dcbde8de2a4ca5",
+      "text_chars": 1753
+    },
+    {
+      "page": 26,
+      "sha256": "3285cee1b0707d78ae98676ba69872817eed334cc646f70ca72f2b4daa52c020",
+      "text_chars": 588
+    },
+    {
+      "page": 27,
+      "sha256": "4a8f0e94e26815998efdd36fbb8b66bc9b0301a08c6b66edf4d75034389ae14c",
+      "text_chars": 2621
+    },
+    {
+      "page": 28,
+      "sha256": "2635dd5e8521d23baa8497392461754d2f623e85265de1395780d0b13fe2f233",
+      "text_chars": 2597
+    },
+    {
+      "page": 29,
+      "sha256": "6a089a5b1d9a90e9cd3d0f57fa22a4c53cdffbc4f32b4c3204cea91b6597ba70",
+      "text_chars": 2085
+    },
+    {
+      "page": 30,
+      "sha256": "79dc558a264d2f1ba3a3dda4c9ca6e0d96df72f0c362180c8805812992f663b7",
+      "text_chars": 2301
+    },
+    {
+      "page": 31,
+      "sha256": "656ac83bd54669bb1bb36af7c91f0f35c228910da7f2c554bd8c977b73472123",
+      "text_chars": 2595
+    },
+    {
+      "page": 32,
+      "sha256": "1e3e7d43066c87942a1f917f76286ba740ef84b8f0581748217ff4025538d5cf",
+      "text_chars": 2042
+    },
+    {
+      "page": 33,
+      "sha256": "958eeb1083d6f3c2ca548a34236d557b56f8ecda6f96e818bf07b8fdf02178c7",
+      "text_chars": 1985
+    },
+    {
+      "page": 34,
+      "sha256": "e9057a12f8d1ab098daaf304975a9bcadba66f9b0138d0b99c789f99b8690763",
+      "text_chars": 2497
+    },
+    {
+      "page": 35,
+      "sha256": "f8527032c712bc0a4b6069a2525e00a72a59d2b1f2ff370aa35d499983f29f09",
+      "text_chars": 443
+    },
+    {
+      "page": 36,
+      "sha256": "ee8fc940a0d7603b2381a4b94b5791f8eaaf7bc95f8e725913e5f584841c9638",
+      "text_chars": 1520
+    },
+    {
+      "page": 37,
+      "sha256": "efe28ef2acf5ae7797541ff52e9ebfde54358f91298092e8bbbad79ecd27d70f",
+      "text_chars": 830
+    },
+    {
+      "page": 38,
+      "sha256": "a8201c67570a8f22909e021f1b34b0e57aaf5e5bf43e5fd885ce492268e737b9",
+      "text_chars": 518
+    },
+    {
+      "page": 39,
+      "sha256": "374e6bc89cc9721a803424e31ee9025a35c0201a104453b7c27f520339d55b8b",
+      "text_chars": 1014
+    },
+    {
+      "page": 40,
+      "sha256": "b0f13a8bdd566ae8661dda5207f7145ae33b0d49ba8df8e1616eefbb0f86430d",
+      "text_chars": 1361
+    },
+    {
+      "page": 41,
+      "sha256": "311ea53bfbb076899c65ee664926ea3ad210a323b0b69104b18651b10bc0afa9",
+      "text_chars": 482
+    },
+    {
+      "page": 42,
+      "sha256": "e4a112e3d13a6e7e20c8ed515140c6a1ff680c32ba020521ef4583220df00c86",
+      "text_chars": 1544
+    },
+    {
+      "page": 43,
+      "sha256": "cf7cbbcdefbbf651980edf548ce684859d408f9ac0a08d4a15ec7805f9778d13",
+      "text_chars": 1066
+    },
+    {
+      "page": 44,
+      "sha256": "722cb6298a855f16d612048ee5bfea6983c08a253cd1a34998889b4f32bf7757",
+      "text_chars": 781
+    },
+    {
+      "page": 45,
+      "sha256": "895c455c8b52452fd94284d964aa456cffdf59c091dbccc6e33cf08e8dbf59c5",
+      "text_chars": 600
+    },
+    {
+      "page": 46,
+      "sha256": "a88f273914c18b64db3a8568696b23d97166c93f7aa869ae8d4fb51ffd578ea9",
+      "text_chars": 902
+    },
+    {
+      "page": 47,
+      "sha256": "af06dd3a6d6dcca44c454b8d8688bf06c6d135dfd6864489730bea4d0308bf0e",
+      "text_chars": 2004
+    },
+    {
+      "page": 48,
+      "sha256": "fa27603152365ddb8ded936e42655ccedd56a92fabb270a113b144ba0e89fe23",
+      "text_chars": 812
+    },
+    {
+      "page": 49,
+      "sha256": "78ed708c1fdba55d5aed17df6f9d7c74101f893b6319f4905914eefe06650b8a",
+      "text_chars": 495
+    },
+    {
+      "page": 50,
+      "sha256": "6194c034144ab44ab145bdf36f43d867904ac300ddeb2b6e3089a415e00fa51e",
+      "text_chars": 808
+    },
+    {
+      "page": 51,
+      "sha256": "40c874b1964fc7637090c59a2fa811b2515c64b7f87bbd1f3c86389b671defa9",
+      "text_chars": 415
+    },
+    {
+      "page": 52,
+      "sha256": "445c9b904a091d34241646f50412df492c88ec9ee91e9e9ad22b60c62e6c3062",
+      "text_chars": 494
+    },
+    {
+      "page": 53,
+      "sha256": "93d45150e1f77381b3054e6bbc2552c5e7e72f7c2f36619cd5f26ef9691b40ff",
+      "text_chars": 610
+    },
+    {
+      "page": 54,
+      "sha256": "08c5ae6f586efb097a6c600fdb6ae6843dd384bc13060773927cf229e0a4a1ad",
+      "text_chars": 873
+    },
+    {
+      "page": 55,
+      "sha256": "5da0e2e06f743750fc3341822a753cf52a611f2a54a19b4d6f52e1cb62845ed4",
+      "text_chars": 532
+    },
+    {
+      "page": 56,
+      "sha256": "a83c9e03afd270479bde128c1b8bbab12ac15635fc28534f4693637d6a6363cb",
+      "text_chars": 573
+    },
+    {
+      "page": 57,
+      "sha256": "da7fb39d898c431c5d49c420e1a0e8e41cc32833ab3f62ea4ada2a3312e396e5",
+      "text_chars": 1018
+    },
+    {
+      "page": 58,
+      "sha256": "8a968c1df5123f34a2bf31fc8e984828569d52e20227d4c45ea27d919a37151b",
+      "text_chars": 1054
+    },
+    {
+      "page": 59,
+      "sha256": "bfc23098525c06a06543d3992c73e81b2e7bf967ae79c2ee275ff04819e75345",
+      "text_chars": 495
+    },
+    {
+      "page": 60,
+      "sha256": "173e0a31daf504fe039e37e1c44dcad6f1672047b66723e3f6b623d21b5f2abd",
+      "text_chars": 595
+    },
+    {
+      "page": 61,
+      "sha256": "91ac5a8fff4bca9ee82690e05a0e2e9b048031a3b649072742d2acda9d5b7a84",
+      "text_chars": 1021
+    },
+    {
+      "page": 62,
+      "sha256": "32e614adf8ef223be573062b0e6dc467e36c7c533228c475d387f3883730e47f",
+      "text_chars": 1017
+    },
+    {
+      "page": 63,
+      "sha256": "ae35b549377e9aacbb972f11bc0c32ed319afa992d4fe6bc38e12d39f2980b70",
+      "text_chars": 449
+    },
+    {
+      "page": 64,
+      "sha256": "0c1e84420920bdac3e7077a433a213b6767eef434047a47f81a38e6833acf4e8",
+      "text_chars": 759
+    },
+    {
+      "page": 65,
+      "sha256": "2ffaab2cdf1419a0ffc1f096e746d33d2e4aeacf3f09813b0e702c3ba8b1e6ae",
+      "text_chars": 939
+    },
+    {
+      "page": 66,
+      "sha256": "8d2ec8063eb1b8e0184486e4e2fce43b01e4bf1a68184e39910146b4c79d273b",
+      "text_chars": 559
+    },
+    {
+      "page": 67,
+      "sha256": "eb5030a3d88789b0534341897a36b24cfddb4f86b34ed5f88d8128ce360a91c6",
+      "text_chars": 621
+    },
+    {
+      "page": 68,
+      "sha256": "67d2cad2c753758a43374a0944c5cc61356296c202bfe325b0c0ed68d7617224",
+      "text_chars": 609
+    },
+    {
+      "page": 69,
+      "sha256": "f19bc61e3b36601c018c27c795880cb3d53c738bbad466b7f0c7a8d102dfc2c9",
+      "text_chars": 447
+    },
+    {
+      "page": 70,
+      "sha256": "53f4ea5531000170e907135da4eb279b06ab7e97b61db97963184cddec9d6ab4",
+      "text_chars": 1599
+    },
+    {
+      "page": 71,
+      "sha256": "cfdfbec54fcfd60b6fde1c6061e5332c690b85063f57f5d08180da91173a5d8c",
+      "text_chars": 2034
+    },
+    {
+      "page": 72,
+      "sha256": "92030ee5d4405f6e33d3ea361f086fb96121f6be978db2a69c58b70e0122c16b",
+      "text_chars": 1212
+    },
+    {
+      "page": 73,
+      "sha256": "caf2d954b2d66aa159dd4b6f40103a24339658ba2be117969cfe15abc3faeacf",
+      "text_chars": 2565
+    },
+    {
+      "page": 74,
+      "sha256": "bf89a03d057c8d70f0913b799907da2053ccf6f46bdfc0c3c1afa86bc722b529",
+      "text_chars": 2382
+    },
+    {
+      "page": 75,
+      "sha256": "e2bb1b01ad396290f63075705ad00da0e77d2ce10ea3cad85f428c2d7d0298f2",
+      "text_chars": 1401
+    },
+    {
+      "page": 76,
+      "sha256": "75d17a8d07245e025ec718657a997ba7a531888d1ddcdc99271b096fa7410c0d",
+      "text_chars": 2525
+    },
+    {
+      "page": 77,
+      "sha256": "89798bbe6ddc4876466c446a92d5a49d1d35714a70705483ba06637411e81353",
+      "text_chars": 555
+    },
+    {
+      "page": 78,
+      "sha256": "0d0c3649396b58f1bde7612483244ebf590b3ff0e73c15bdd3f538dafd3186e5",
+      "text_chars": 2205
+    },
+    {
+      "page": 79,
+      "sha256": "a2c114ed6f6788681531b2db5037c2f8e0eb128689358998989454966d5ec6cf",
+      "text_chars": 2617
+    },
+    {
+      "page": 80,
+      "sha256": "444e19eebafb540f4a01dabd4fa67d1dc8abc78184fa638c0ec28f798848fe76",
+      "text_chars": 231
+    },
+    {
+      "page": 81,
+      "sha256": "e6ecb567b5f1f143e3e65284d894221d682bc9201bcd988a79c319b317c79d96",
+      "text_chars": 1740
+    },
+    {
+      "page": 82,
+      "sha256": "54317c96c21c71e4e5ef1fe54d60619387e59574569cd0dab198b68a5704a113",
+      "text_chars": 1759
+    },
+    {
+      "page": 83,
+      "sha256": "c62b3f8ef4e38f7b08a621e2a86f8f78cf4ac30c31e2e77f73faf922d7e90980",
+      "text_chars": 1842
+    },
+    {
+      "page": 84,
+      "sha256": "6fa572010c680b9a38f2cb13318de7dd373bac745155f48eff4541bc6f89373e",
+      "text_chars": 1795
+    },
+    {
+      "page": 85,
+      "sha256": "07fd3153f69fbda2b6e2e324f06e7fa5ad7f9a1ab941f0fddc5623f4af176c7e",
+      "text_chars": 1828
+    },
+    {
+      "page": 86,
+      "sha256": "8e1275c6eef738481d2ced5188b483f6461aa229006f617ad9bc574662bebc60",
+      "text_chars": 1852
+    },
+    {
+      "page": 87,
+      "sha256": "1d4049f780670adf02c652426e1753215f9f0b52f2f2b1ba5badf3e49955656e",
+      "text_chars": 1757
+    }
+  ],
+  "core_metadata": {
+    "title": "BlobBus. Пояснительная записка к курсовой работе",
+    "subject": "Проектирование информационных систем",
+    "creator": null,
+    "keywords": "BlobBus; BB-1; курсовая работа",
+    "description": null,
+    "lastModifiedBy": null,
+    "revision": "1",
+    "created": "2026-12-02T00:00:00Z",
+    "modified": "2026-12-02T00:00:00Z",
+    "category": "Учебный отчёт"
+  },
+  "figure_caption_format": [
+    {
+      "text": "Рисунок 1 – Логическая архитектура BlobBus и владельцы данных",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 2 – UML-диаграмма классов локального каталога и outbox",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 3 – UML-диаграмма последовательности публикации и фонового подписания",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 4 – UML-модель данных совместного рабочего пространства",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 5 – Первый запуск: создание учётной записи администратора",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 6 – Обычная форма входа после первоначальной настройки",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 7 – Управление учётными записями",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 8 – Форма создания пользователя и назначения прав",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 9 – Профиль пользователя и изменение пароля",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 10 – Основной рабочий экран со списком заданий",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 11 – Форма подготовки задания с последовательными блоками",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 12 – Сохранённая карточка черновика в локальном каталоге",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 13 – Обновлённый черновик и подтверждённая версия записи",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 14 – Подтверждение удаления непубликованного черновика",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 15 – Список после подтверждённого удаления черновика",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 16 – Предварительная проверка и подтверждение публикации",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 17 – Локально зафиксированная публикация и ссылка на событие",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 18 – Журнал передачи при ожидании подписи и недоступном reader",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 19 – Ожидание финальности: воспроизведение сохранённого состояния",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 20 – Позиции потока и состояние обработки",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 21 – Редактор политики и проверка конфигурации",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 22 – Контекст подтверждения возобновления отправки",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 23 – Найденное событие и причины ожидания доставки",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 24 – Карточка события и результаты независимой проверки",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 25 – Свидетельство конфликта двух подписанных событий",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 26 – Повторное получение данных и наблюдение операции восстановления",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 27 – Квитанция разрешённого повтора доставки из DLQ",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 28 – Рабочее пространство с серверным хранением",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 29 – Сохранённое представление списка событий",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 30 – Конфликт версий при совместном редактировании",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 31 – Состояние недоступности общей базы без ложного успеха",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 32 – Раздел «Исследования» и переход к подготовке эксперимента",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 33 – Выбор сценария и одного изменяемого механизма BlobBus",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 34 – Предварительная проверка параметров эксперимента",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 35 – Фазы исполнения исследовательского запуска",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 36 – Результат модельного исследования и независимое воспроизведение",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 37 – Сопоставление стратегий на одинаковых входных данных",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 38 – Экспорт проверяемых материалов эксперимента",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 39 – Рабочий сценарий на узком экране",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 40 – Валидация формы и доступная обратная связь",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 41 – Квитанция публикации задания в сети Ethereum",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    },
+    {
+      "text": "Рисунок 42 – Парные разности условного p95 стратегий B7 и B5 в сценарии W1-01/medium",
+      "before_pt": 6,
+      "after_pt": 12,
+      "line_spacing": 1,
+      "centered": true,
+      "image_kept_with_caption": true
+    }
+  ],
+  "table_pagination": [
+    {
+      "page": 11,
+      "numbered_captions": [
+        1
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        5
+      ]
+    },
+    {
+      "page": 13,
+      "numbered_captions": [
+        2
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        8
+      ]
+    },
+    {
+      "page": 15,
+      "numbered_captions": [
+        3
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        5
+      ]
+    },
+    {
+      "page": 21,
+      "numbered_captions": [
+        4
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        11
+      ]
+    },
+    {
+      "page": 23,
+      "numbered_captions": [
+        5,
+        6
+      ],
+      "physical_tables": 2,
+      "row_counts": [
+        14,
+        7
+      ]
+    },
+    {
+      "page": 24,
+      "numbered_captions": [
+        7
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        6
+      ]
+    },
+    {
+      "page": 25,
+      "numbered_captions": [
+        8
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        7
+      ]
+    },
+    {
+      "page": 27,
+      "numbered_captions": [
+        9
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        9
+      ]
+    },
+    {
+      "page": 30,
+      "numbered_captions": [
+        10
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        9
+      ]
+    },
+    {
+      "page": 34,
+      "numbered_captions": [
+        11
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        9
+      ]
+    },
+    {
+      "page": 47,
+      "numbered_captions": [
+        12
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        8
+      ]
+    },
+    {
+      "page": 71,
+      "numbered_captions": [
+        13
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        9
+      ]
+    },
+    {
+      "page": 72,
+      "numbered_captions": [
+        14
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        8
+      ]
+    },
+    {
+      "page": 74,
+      "numbered_captions": [
+        15
+      ],
+      "physical_tables": 1,
+      "row_counts": [
+        6
+      ]
+    }
+  ],
+  "visible_em_dash_count": 0,
+  "native_math_objects": 12,
+  "heading_format": [
+    {
+      "heading": "ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ",
+      "alignment": "center",
+      "first_line_twips": 0,
+      "page_break_before": true
+    },
+    {
+      "heading": "ВВЕДЕНИЕ",
+      "alignment": "center",
+      "first_line_twips": 0,
+      "page_break_before": true
+    },
+    {
+      "heading": "1 Анализ предметной области",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": true
+    },
+    {
+      "heading": "1.1 Задача доставки проверяемых событий",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "1.2 Экономика пакетирования и ограничения задержки",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "1.3 Анализ программных аналогов",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "1.4 Формулировка новизны и преимуществ метода",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "1.5 Функциональные требования",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "1.6 Нефункциональные требования и границы работы",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2 Проектирование системы",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": true
+    },
+    {
+      "heading": "2.1 Пользователи, роли и основные сценарии",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.2 Архитектура и границы доверия",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.3 Структурная UML-модель",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.4 Поведенческая UML-модель публикации",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.5 Выбор технологий и организация исходного кода",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.6 Локальная модель данных producer",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.7 Серверные данные и локальная модель consumer",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.8 Общая база рабочего пространства",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.9 Идентичность события и проверка протокола",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.10 Алгоритм формирования пакета и выбора отправки",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.11 Проектирование интерфейса и состояний",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "2.12 Безопасность, эксплуатация и методика проверки",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3 Реализация системы",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": true
+    },
+    {
+      "heading": "3.1 Подготовка, сборка и запуск",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.2 Первый запуск и создание администратора",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.3 Учётные записи, профиль и завершение сессии",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.4 Рабочий экран и навигация",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.5 Создание и повторное чтение черновика",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.6 Изменение и удаление черновика",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.7 Публикация задания и журнал передачи",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.8 Потоки, политики и управление отправкой",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.9 Исследование события, ошибки и восстановление",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.10 Рабочее пространство и совместные данные",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.11 Лаборатория экспериментов",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.12 Адаптивность, валидация и ошибки доступа",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.13 Проверка реализации и сетевой путь задания",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.14 Исследовательская методика и результаты",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.15 Производительность и эксплуатация",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "3.16 Ограничения и дальнейшее развитие",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "ЗАКЛЮЧЕНИЕ",
+      "alignment": "center",
+      "first_line_twips": 0,
+      "page_break_before": true
+    },
+    {
+      "heading": "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ",
+      "alignment": "center",
+      "first_line_twips": 0,
+      "page_break_before": true
+    },
+    {
+      "heading": "ПРИЛОЖЕНИЕ А Фрагменты исходного кода",
+      "alignment": "center",
+      "first_line_twips": 0,
+      "page_break_before": true
+    },
+    {
+      "heading": "А.1 Идентичность и подпись события",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.2 Постоянный результат повторной команды",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.3 Выбор допустимого транспорта",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.4 Ограниченное решение ожидать",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.5 Защита опубликованной записи в SQLite",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.6 Транзакционный контекст общей базы",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.7 Единственный первый администратор",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.8 Настройка локальной базы consumer",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.9 Атомарное применение и повторная доставка",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.10 Остановка после восстановления устаревшего sender",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.11 Ограниченная индексная выборка голов lane",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    },
+    {
+      "heading": "А.12 Условие объяснения ожидания финальности",
+      "alignment": "left",
+      "first_line_twips": 709,
+      "page_break_before": false
+    }
+  ],
+  "body_margin_errors": []
+}

@@ -1,0 +1,202 @@
+(node:3) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:9) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId
+ok 1 - SIGKILL after a job insert rolls back; after COMMIT inbox/ACK intent survive and redelivery reuses commitId
+  ---
+  duration_ms: 1067.36556
+  type: 'test'
+  ...
+# Subtest: T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery
+ok 2 - T-REL-016: SQLITE_FULL during ACK intent rolls back the whole delivery and permits redelivery
+  ---
+  duration_ms: 54.042232
+  type: 'test'
+  ...
+# Subtest: Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs
+ok 3 - Pinned 60 envelopes produce exactly six continuous local cursors and independently expected GPU jobs
+  ---
+  duration_ms: 311.086973
+  type: 'test'
+  ...
+# Subtest: Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor
+ok 4 - Eligibility, gaps, competing signed positions and invalid business transitions preserve the local cursor
+  ---
+  duration_ms: 47.769901
+  type: 'test'
+  ...
+# Subtest: Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts
+ok 5 - Consumer runner rejects invalid deliveries, waits for commit before ACK and fences stale receipts
+  ---
+  duration_ms: 38.51333
+  type: 'test'
+  ...
+# Subtest: A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor
+ok 6 - A correctly signed invalid job transition rolls back the inbox insert; JobFailed projects on the original executor
+  ---
+  duration_ms: 30.422379
+  type: 'test'
+  ...
+# Subtest: consumer receipts expose committed job metadata and independently acknowledge delivery
+ok 7 - consumer receipts expose committed job metadata and independently acknowledge delivery
+  ---
+  duration_ms: 139.333372
+  type: 'test'
+  ...
+# (node:10) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-REL-011 lost HTTP response after a downstream commit, with and without a durable idempotency key
+ok 8 - T-REL-011 lost HTTP response after a downstream commit, with and without a durable idempotency key
+  ---
+  duration_ms: 288.308943
+  type: 'test'
+  ...
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-REL-008 application handler suspends after business DML, rolls back, retries and commits once across fresh leases
+ok 9 - T-REL-008 application handler suspends after business DML, rolls back, retries and commits once across fresh leases
+  ---
+  duration_ms: 129.539168
+  type: 'test'
+  ...
+# Subtest: schema v1 with installed job trigger upgrades an existing UNKNOWN command and retains its downstream identity
+ok 10 - schema v1 with installed job trigger upgrades an existing UNKNOWN command and retains its downstream identity
+  ---
+  duration_ms: 17.809826
+  type: 'test'
+  ...
+# Subtest: overlapping SQLite writers preserve a previously committed ACK settlement when another lane rolls back
+ok 11 - overlapping SQLite writers preserve a previously committed ACK settlement when another lane rolls back
+  ---
+  duration_ms: 43.237843
+  type: 'test'
+  ...
+# (node:17) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-REL-001 crash before commit, after commit, and between signature and CAS
+ok 12 - T-REL-001 crash before commit, after commit, and between signature and CAS
+  ---
+  duration_ms: 1395.158711
+  type: 'test'
+  ...
+# Subtest: Independent concurrent writers allocate contiguous positions and preserve command outcomes
+ok 13 - Independent concurrent writers allocate contiguous positions and preserve command outcomes
+  ---
+  duration_ms: 588.816864
+  type: 'test'
+  ...
+# Subtest: Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+ok 14 - Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+  ---
+  duration_ms: 27.025487
+  type: 'test'
+  ...
+# Subtest: SQLite backup restores committed outbox, lane and command outcome
+ok 15 - SQLite backup restores committed outbox, lane and command outcome
+  ---
+  duration_ms: 13.382728
+  type: 'test'
+  ...
+# Subtest: Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+ok 16 - Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+  ---
+  duration_ms: 27.241713
+  type: 'test'
+  ...
+# (node:23) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: One verified batch binds both Registry calls, KZG material, typed tx hash and recovered payer
+ok 17 - One verified batch binds both Registry calls, KZG material, typed tx hash and recovered payer
+  ---
+  duration_ms: 2507.351187
+  type: 'test'
+  ...
+# Subtest: Integer estimates compare the identical plan, ties use calldata and both caps constrain upper costs
+ok 18 - Integer estimates compare the identical plan, ties use calldata and both caps constrain upper costs
+  ---
+  duration_ms: 0.469686
+  type: 'test'
+  ...
+# Subtest: Quote freshness checks canonical hash even at the same height
+ok 19 - Quote freshness checks canonical hash even at the same height
+  ---
+  duration_ms: 0.29296
+  type: 'test'
+  ...
+# (node:26) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: publisher recovery and viem agree on BB-1 signatures and EOA addresses
+ok 20 - publisher recovery and viem agree on BB-1 signatures and EOA addresses
+  ---
+  duration_ms: 1044.791577
+  type: 'test'
+  ...
+# (node:30) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: T-API-005 preserves full integer widths in decimal JSON
+ok 21 - T-API-005 preserves full integer widths in decimal JSON
+  ---
+  duration_ms: 1.369267
+  type: 'test'
+  ...
+# Subtest: IDs use exact typed bytes
+ok 22 - IDs use exact typed bytes
+  ---
+  duration_ms: 2.606434
+  type: 'test'
+  ...
+# (node:32) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Appendix C EIP-712 digests, lane and producer recovery
+ok 23 - Appendix C EIP-712 digests, lane and producer recovery
+  ---
+  duration_ms: 78.949414
+  type: 'test'
+  ...
+# Subtest: Appendix C exact record, ABI bytes and 31-byte frame
+ok 24 - Appendix C exact record, ABI bytes and 31-byte frame
+  ---
+  duration_ms: 5.49352
+  type: 'test'
+  ...
+# Subtest: ABI structural failures reject the entire batch; bounded semantic errors survive decode
+ok 25 - ABI structural failures reject the entire batch; bounded semantic errors survive decode
+  ---
+  duration_ms: 4.800199
+  type: 'test'
+  ...
+# Subtest: Physical byte cap is independent of record count and payload size
+ok 26 - Physical byte cap is independent of record count and payload size
+  ---
+  duration_ms: 17.225579
+  type: 'test'
+  ...
+# Subtest: BB-1 outbound bytes require a verified record in the same context
+ok 27 - BB-1 outbound bytes require a verified record in the same context
+  ---
+  duration_ms: 29.674975
+  type: 'test'
+  ...
+# Subtest: Decoder bounds the array and each dynamic offset/length at every high-byte position
+ok 28 - Decoder bounds the array and each dynamic offset/length at every high-byte position
+  ---
+  duration_ms: 3.021898
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3176.20298

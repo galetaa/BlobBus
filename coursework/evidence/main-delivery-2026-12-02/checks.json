@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "date": "2026-12-02",
+  "scope": "Document integrity, generated specification and preserved research protocol; not submission readiness",
+  "testedProductCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "gitParentDuringVerification": "9876ce84375af2b8395cf9133e2bdffa6cfe8072",
+  "documentManifest": "coursework/evidence/deliverables-2026-12-02.json",
+  "documentManifestSha256": "771896c7c098eeab40cc2f2899bda1c10f03db381571ff79d499704e078e43f7",
+  "runs": [
+    {
+      "name": "docs-build",
+      "command": [
+        "pnpm",
+        "docs:build"
+      ],
+      "startedAt": "2026-12-02T02:58:33.579014+00:00",
+      "finishedAt": "2026-12-02T02:58:34.248051+00:00",
+      "elapsedSeconds": 0.669,
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "docs-build.log",
+      "logSha256": "163d42d151859c012eee4f0956a8dc8bcafe3d6eb93c080ec22ba550a887affa"
+    },
+    {
+      "name": "docs-check",
+      "command": [
+        "pnpm",
+        "docs:check"
+      ],
+      "startedAt": "2026-12-02T02:58:34.248391+00:00",
+      "finishedAt": "2026-12-02T02:58:34.757156+00:00",
+      "elapsedSeconds": 0.509,
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "docs-check.log",
+      "logSha256": "a29b58edd258638f708ea6c34e554af390975cd368da636452d06bb4e342df45"
+    },
+    {
+      "name": "course-integrity",
+      "command": [
+        "pnpm",
+        "course:check",
+        "--integrity-only",
+        "--json"
+      ],
+      "startedAt": "2026-12-02T02:58:34.757590+00:00",
+      "finishedAt": "2026-12-02T02:58:35.301808+00:00",
+      "elapsedSeconds": 0.544,
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "course-integrity.log",
+      "logSha256": "a3f4967515a5e6f9360126cbd562cecfab433e23fdcd66ea2194f798205c8784"
+    },
+    {
+      "name": "frozen-protocol",
+      "command": [
+        "sha256sum",
+        "--check",
+        "apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "startedAt": "2026-12-02T02:58:35.302342+00:00",
+      "finishedAt": "2026-12-02T02:58:35.305862+00:00",
+      "elapsedSeconds": 0.004,
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "frozen-protocol.log",
+      "logSha256": "5e3609d69cb2db21ed981a1d697ee0cc4d756307ae862b062fb8f818c8d2a728"
+    },
+    {
+      "name": "diff-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "startedAt": "2026-12-02T02:58:35.306190+00:00",
+      "finishedAt": "2026-12-02T02:58:35.329154+00:00",
+      "elapsedSeconds": 0.023,
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "diff-whitespace.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

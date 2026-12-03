@@ -1,0 +1,99 @@
+TAP version 13
+# ✓ Running next.config.mjs took 12ms
+# Subtest: Production Next.js interface on desktop and mobile creates an account, authenticates, edits, reads, deletes and publishes SQLite drafts
+not ok 1 - Production Next.js interface on desktop and mobile creates an account, authenticates, edits, reads, deletes and publishes SQLite drafts
+  ---
+  duration_ms: 1883.898735
+  type: 'test'
+  location: '/workspace/scratch/988189d51dc5/work/BlobBus/apps/dashboard/test/browser.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+    
+    <launching> /workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-MubVPi --remote-debugging-pipe --no-startup-window
+    <launched> pid=86
+    [pid=86][err] [86:86:1202/050905.960505:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)
+    [pid=86][err] [1202/050905.960665:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)
+    [pid=86][err] Received signal 6
+    [pid=86][err] #0 0x5575e235d1ea (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x47001e9)
+    [pid=86][err] #1 0x5575e82653a4 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0xa6083a3)
+    [pid=86][err] #2 0x7fb42b2c5d70 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x3fd6f)
+    [pid=86][err] #3 0x5575e821d6fd (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0xa5c06fc)
+    [pid=86][err] #4 0x5575e821d65d (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0xa5c065c)
+    [pid=86][err] #5 0x5575e3b10c8e (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x5eb3c8d)
+    [pid=86][err] #6 0x5575e0eaad79 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x324dd78)
+    [pid=86][err] #7 0x5575e821d870 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0xa5c086f)
+    [pid=86][err] #8 0x5575e372b059 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x5ace058)
+    [pid=86][err] #9 0x5575e3f93269 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6336268)
+    [pid=86][err] #10 0x5575e3f94427 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6337426)
+    [pid=86][err] #11 0x5575e3f94192 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6337191)
+    [pid=86][err] #12 0x5575e3f94154 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6337153)
+    [pid=86][err] #13 0x5575e3f94117 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6337116)
+    [pid=86][err] #14 0x5575e1c78406 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x401b405)
+    [pid=86][err] #15 0x5575e4014e94 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x63b7e93)
+    [pid=86][err] #16 0x5575e1c7919f (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x401c19e)
+    [pid=86][err] #17 0x5575e306dace (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x5410acd)
+    [pid=86][err] #18 0x5575e306e56f (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x541156e)
+    [pid=86][err] #19 0x7fb42b2afca8 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29ca7)
+    [pid=86][err]   r8: 00001e70000706bb  r9: 0000000000000001 r10: 00001e70000706bb r11: 0000000000000246
+    [pid=86][err]  r12: 00007ffeb6d3dde8 r13: 0000000000000006 r14: 000000000000008b r15: 00001e70000b0780
+    [pid=86][err]   di: 0000000000000056  si: 0000000000000056  bp: 00007ffeb6d3dd80  bx: 0000000000000056
+    [pid=86][err]   dx: 0000000000000006  ax: 0000000000000000  cx: 00007fb42b31a69c  sp: 00007ffeb6d3dc70
+    [pid=86][err]   ip: 00007fb42b31a69c efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
+    [pid=86][err]  trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
+    [pid=86][err] [end of stack trace]
+    Call log:
+    [2m  - <launching> /workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-MubVPi --remote-debugging-pipe --no-startup-window[22m
+    [2m  - <launched> pid=86[22m
+    [2m  - [pid=86][err] [86:86:1202/050905.960505:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)[22m
+    [2m  - [pid=86][err] [1202/050905.960665:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)[22m
+    [2m  - [pid=86][err] Received signal 6[22m
+    [2m  - [pid=86][err] #0 0x5575e235d1ea (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x47001e9)[22m
+    [2m  - [pid=86][err] #1 0x5575e82653a4 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0xa6083a3)[22m
+    [2m  - [pid=86][err] #2 0x7fb42b2c5d70 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x3fd6f)[22m
+    [2m  - [pid=86][err] #3 0x5575e821d6fd (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0xa5c06fc)[22m
+    [2m  - [pid=86][err] #4 0x5575e821d65d (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0xa5c065c)[22m
+    [2m  - [pid=86][err] #5 0x5575e3b10c8e (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x5eb3c8d)[22m
+    [2m  - [pid=86][err] #6 0x5575e0eaad79 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x324dd78)[22m
+    [2m  - [pid=86][err] #7 0x5575e821d870 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0xa5c086f)[22m
+    [2m  - [pid=86][err] #8 0x5575e372b059 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x5ace058)[22m
+    [2m  - [pid=86][err] #9 0x5575e3f93269 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6336268)[22m
+    [2m  - [pid=86][err] #10 0x5575e3f94427 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6337426)[22m
+    [2m  - [pid=86][err] #11 0x5575e3f94192 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6337191)[22m
+    [2m  - [pid=86][err] #12 0x5575e3f94154 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6337153)[22m
+    [2m  - [pid=86][err] #13 0x5575e3f94117 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x6337116)[22m
+    [2m  - [pid=86][err] #14 0x5575e1c78406 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x401b405)[22m
+    [2m  - [pid=86][err] #15 0x5575e4014e94 (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x63b7e93)[22m
+    [2m  - [pid=86][err] #16 0x5575e1c7919f (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x401c19e)[22m
+    [2m  - [pid=86][err] #17 0x5575e306dace (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x5410acd)[22m
+    [2m  - [pid=86][err] #18 0x5575e306e56f (/workspace/scratch/988189d51dc5/work/tools/chrome-linux64/chrome+0x541156e)[22m
+    [2m  - [pid=86][err] #19 0x7fb42b2afca8 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29ca7)[22m
+    [2m  - [pid=86][err]   r8: 00001e70000706bb  r9: 0000000000000001 r10: 00001e70000706bb r11: 0000000000000246[22m
+    [2m  - [pid=86][err]  r12: 00007ffeb6d3dde8 r13: 0000000000000006 r14: 000000000000008b r15: 00001e70000b0780[22m
+    [2m  - [pid=86][err]   di: 0000000000000056  si: 0000000000000056  bp: 00007ffeb6d3dd80  bx: 0000000000000056[22m
+    [2m  - [pid=86][err]   dx: 0000000000000006  ax: 0000000000000000  cx: 00007fb42b31a69c  sp: 00007ffeb6d3dc70[22m
+    [2m  - [pid=86][err]   ip: 00007fb42b31a69c efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000[22m
+    [2m  - [pid=86][err]  trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000[22m
+    [2m  - [pid=86][err] [end of stack trace][22m
+    [2m  - [pid=86] <gracefully close start>[22m
+    [2m  - [pid=86] <kill>[22m
+    [2m  - [pid=86] <will force kill>[22m
+    [2m  - [pid=86] <process did exit: exitCode=null, signal=SIGABRT>[22m
+    [2m  - [pid=86] starting temporary directories cleanup[22m
+    [2m  - [pid=86] finished temporary directories cleanup[22m
+    [2m  - [pid=86] <gracefully close end>[22m
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/988189d51dc5/work/BlobBus/apps/dashboard/test/browser.test.mjs:132:36)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3058.746723

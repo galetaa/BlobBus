@@ -1,0 +1,150 @@
+{
+  "format": "blobbus-stand-storage-doc-review-v1",
+  "scope": "DOCUMENT_REVIEW_ONLY",
+  "baseCommit": "f2eb0c2a807867663786fe0bf9620cea45bf8176",
+  "date": "2026-12-03",
+  "status": "PASS",
+  "commands": [
+    {
+      "label": "docs-build",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/spec/build.py"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "infra/evidence/stand-storage-spec-2026-12-03/checks/docs-build.log",
+      "sha256": "3f3d39d024f1782345c48abf2cbc639ed268224a96fa720b271af5712d5ef39b"
+    },
+    {
+      "label": "docs-check",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/spec/build.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "infra/evidence/stand-storage-spec-2026-12-03/checks/docs-check.log",
+      "sha256": "3f3d39d024f1782345c48abf2cbc639ed268224a96fa720b271af5712d5ef39b"
+    },
+    {
+      "label": "frozen-inputs",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "apps/benchmark-runner/protocol/SHA256SUMS"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "infra/evidence/stand-storage-spec-2026-12-03/checks/frozen-inputs.log",
+      "sha256": "5e3609d69cb2db21ed981a1d697ee0cc4d756307ae862b062fb8f818c8d2a728"
+    },
+    {
+      "label": "git-whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "infra/evidence/stand-storage-spec-2026-12-03/checks/git-whitespace.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "taskCount": 43,
+  "taskStatuses": {
+    "NOT_RUN": 43
+  },
+  "taskGraphAcyclic": true,
+  "preFinalAuditAncestorCount": 41,
+  "finalSignatureAfterAudit": true,
+  "normativeRequirementCount": 314,
+  "normativeTestCount": 137,
+  "backlogItemCountIncludingP2": 97,
+  "faultScenarioCount": 26,
+  "topLevelStandSections": 24,
+  "researchMaximumBytes": 150000000000,
+  "environmentMaximumBytes": 50000000000,
+  "reservesIncluded": true,
+  "runtimeSourceFilesVerified": 823,
+  "changedRuntimeSourceFiles": [],
+  "frozenInputCount": 11,
+  "independentReviews": [
+    {
+      "file": "infra/evidence/stand-storage-spec-2026-12-03/checks/storage-final-review.json",
+      "sha256": "310e62e66630956a8fc7086a077d021be3b3a96c59d8ae1063d0a860687a7b98",
+      "decision": "PASS",
+      "scope": "DOCUMENT_REVIEW_ONLY",
+      "currentInputsMatch": true
+    },
+    {
+      "file": "infra/evidence/stand-storage-spec-2026-12-03/checks/resume-final-review.json",
+      "sha256": "eabd5572db224aea0dd2473744047d1db48d730d2470622121a8d549f61d10f2",
+      "decision": "PASS",
+      "scope": "DOCUMENT_REVIEW_ONLY",
+      "currentInputsMatch": true
+    },
+    {
+      "file": "infra/evidence/stand-storage-spec-2026-12-03/checks/stand-budget-final-review.json",
+      "sha256": "66106de7ca02c43573e9cc0a3124ab96511551fd4882f6167bad854c1e3d15e8",
+      "decision": "PASS",
+      "scope": "FINAL_DOCUMENT_CROSS_REVIEW_ONLY",
+      "currentInputsMatch": true
+    }
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 86590,
+      "sha256": "ac5a21c8db4ba5f0bd720623270f9a3bee1dfa7494b54d38ff699584cc952060"
+    },
+    {
+      "path": "docs/LOCAL_STAND_COMPLETION_TZ.md",
+      "bytes": 246510,
+      "sha256": "d00707d6b2c6d571b31c036b79b1b8ada79ce7e67766f50bc26e9987b83bfc27"
+    },
+    {
+      "path": "docs/LOCAL_STAND_CHECKLIST.json",
+      "bytes": 147472,
+      "sha256": "ff516a811fcccdd45ee5dd5fd6af8632c77be7963e668c3438005ad329b89e5f"
+    },
+    {
+      "path": "docs/LOCAL_STAND_PROFILE_150GB.json",
+      "bytes": 6304,
+      "sha256": "632b14c56bc90779807f4ed09814187a621795a93c24fdf18b34f65a252b24c1"
+    },
+    {
+      "path": "docs/LOCAL_STAND_START_150GB.md",
+      "bytes": 10503,
+      "sha256": "089d17ea9086393e31c94bd2992455a5d5a0758a0622b4121e548b4f472052ab"
+    },
+    {
+      "path": "docs/decisions/ADR-2026-12-03-LOCAL-150GB.md",
+      "bytes": 6876,
+      "sha256": "4d0b619147a2e640dbd89b1e82230911451671dd1436bbe5cb9505884f705eed"
+    },
+    {
+      "path": "BlobBus_TZ_FULL.md",
+      "bytes": 1542843,
+      "sha256": "a0b7c63d71f34281454aa95532d376f0665025b5043fb3b455fa4569c1454c3b"
+    },
+    {
+      "path": "MANIFEST.md",
+      "bytes": 5502,
+      "sha256": "c3ed9a389228725dedea5e4c4fbef5a39ddb4c47b330b36c99a116985d163afb"
+    }
+  ],
+  "runtimeCapabilityStatus": "IMPLEMENTATION_REQUIRED",
+  "runtimeQualificationStatus": "NOT_RUN",
+  "fullCapacityMeasured": false,
+  "newRuntimeTestsExecuted": false,
+  "notes": [
+    "Existing source tests were not repeated because production runtime is unchanged.",
+    "Storage diagnostics use two small historical corpora and do not qualify full capacity.",
+    "All 5024 groups and required baseline/seed/method semantics remain in the specification."
+  ]
+}

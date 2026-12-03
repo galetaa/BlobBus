@@ -1,0 +1,20 @@
+{
+  "name": "docs",
+  "sourceCommit": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "branch": "main",
+  "origin": "OBSERVED_IN_CURRENT_WORKSPACE",
+  "command": [
+    "pnpm",
+    "docs:check"
+  ],
+  "startedAt": "2026-12-02T02:07:26.713006+00:00",
+  "environment": {
+    "NODE_NO_WARNINGS": "1"
+  },
+  "status": "PASS",
+  "finishedAt": "2026-12-02T02:07:27.328331+00:00",
+  "elapsedSeconds": 0.615,
+  "exitCode": 0,
+  "sourceCommitAfter": "5b06fb32988fbd71d775a267f1e06cb251fd9619",
+  "log": "checks/docs.log"
+}

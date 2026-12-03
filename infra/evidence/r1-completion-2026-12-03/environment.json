@@ -1,0 +1,71 @@
+{
+  "format": "blobbus-local-verification-environment-v1",
+  "date": "2026-12-03",
+  "os": "Linux",
+  "machine": "x86_64",
+  "versions": {
+    "node": {
+      "exitCode": 0,
+      "version": "v22.21.1"
+    },
+    "pnpm": {
+      "exitCode": 0,
+      "version": "10.18.3"
+    },
+    "postgres": {
+      "exitCode": 0,
+      "version": "postgres (PostgreSQL) 17.12"
+    },
+    "psql": {
+      "exitCode": 0,
+      "version": "psql (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)"
+    },
+    "python": {
+      "exitCode": 0,
+      "version": "Python 3.12.16"
+    },
+    "chromium": {
+      "exitCode": 0,
+      "version": "Google Chrome for Testing 145.0.7632.6"
+    }
+  },
+  "postgresTransport": "tcp-loopback-scram",
+  "cloudTls": "private test CA; positive and negative verification; actual PostgreSQL",
+  "browser": "headless Chrome for Testing, isolated desktop/mobile contexts",
+  "dockerAvailable": false,
+  "kurtosisAvailable": false,
+  "normativeReferenceHostQualified": false,
+  "qualificationLimitations": [
+    "No current Docker/Kurtosis or live EL/CL deployment",
+    "No user-operated deployment, external HTTPS origin or physical client requalification",
+    "No full G6 or G7 campaign",
+    "No current full image security scan or independent signed acceptance"
+  ],
+  "nodePnpmSource": {
+    "node": {
+      "version": "22.21.1",
+      "source": "https://nodejs.org/dist/v22.21.1/node-v22.21.1-linux-x64.tar.xz",
+      "sha256": "680d3f30b24a7ff24b98db5e96f294c0070f8f9078df658da1bce1b9c9873c88"
+    },
+    "pnpm": {
+      "version": "10.18.3",
+      "source": "https://registry.npmjs.org/pnpm/-/pnpm-10.18.3.tgz",
+      "integrity": "sha512-u9FubXKG/X4B9rPAs8kyzaKWXAapCDKPdGY/EKmupR8RKe6mFRNL+ZKDGwCeq+Fn7LcAi1l/QP+bx1lGqt+wjQ=="
+    }
+  },
+  "browserSource": {
+    "source": "https://storage.googleapis.com/chrome-for-testing-public/145.0.7632.6/linux64/chrome-headless-shell-linux64.zip",
+    "sha256": "2536e97d8f410df0394b3e7c4252e88ce9f239f04f3af4e247a26caf45baf49e",
+    "expectedVersion": "145.0.7632.6",
+    "executable": "/workspace/scratch/988189d51dc5/work/tools/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "postgresSource": {
+    "version": "17.12",
+    "serverPackage": "@embedded-postgres/linux-x64@17.12.0-beta.19",
+    "serverPackageSha256": "f9d4f8a45653a6cbebc1f988fcb0f07861723ce76908121bb5ad619ec7269ec9",
+    "clientPackage": "postgresql-client-17_17.12-0+deb13u1_amd64.deb",
+    "clientSha256": "53466b127f3f6e95c7a30352db7fcdd7b83d2143a03efbdcd005032b5047aa83",
+    "libpqPackage": "libpq5_17.12-0+deb13u1_amd64.deb",
+    "libpqSha256": "b93ae6e06672919c28eb018e7e13af34f1a94fc357f21e28488d339faf53ec98"
+  }
+}

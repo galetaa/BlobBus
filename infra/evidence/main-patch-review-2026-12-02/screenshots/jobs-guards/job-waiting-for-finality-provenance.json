@@ -1,0 +1,76 @@
+{
+  "evidenceScope": "RECORDED_READER_OBSERVATION_REPLAY",
+  "liveNetworkObservation": false,
+  "capturedAt": "2026-12-02T02:17:42.912Z",
+  "sourceEvidence": "infra/evidence/job-ui-electra.json",
+  "sourceEvidenceSha256": "39c42ea26cf8f98d7bb3aadf7c1881154367b7cf1fe4e04f3c101b7feaa9d939",
+  "sourceComponent": "apps/dashboard/web/ui/job-delivery.tsx",
+  "sourceComponentSha256": "f9c5216275b3405709736ad615c3699429547521a4ac40f75d6617ced2ee7447",
+  "readerObservation": {
+    "eventId": "0x006ebae73cc5d6d1a66774e1a20bdd46789590a3319d1758dae8365a1f6390bd",
+    "laneId": "0x6bd72661de0d4b4d09e5a1b56a98d90792b2018ceba5fcef749def80b9287a02",
+    "metadata": {
+      "protocolVersion": 1,
+      "chainId": "4311928",
+      "registry": "0x26aa9d637afde40a6e61c31f4ce0e7e0bea18e8d",
+      "appId": "0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63",
+      "streamId": "0x8a736aae6748143d70c38bfc7ffeb4ec49abdc691f7f72e284614d2aaaa2e6d3",
+      "producer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+      "producerEpoch": "0",
+      "sequence": "1",
+      "previousEventId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "schemaId": "0xd07a1778aa7d68cb8276bcf8f9c32be40c16407969be66cf09548d93ec16be8d",
+      "eventType": 1,
+      "createdAtMs": "1795849792279",
+      "serviceClass": 2
+    },
+    "payloadHash": "0x46382ca7261930f664dd764fe68498fac46219819b258cbaac9deabb5f950287",
+    "verification": "VALID",
+    "validationRevision": "1",
+    "verifierVersion": "BB-1",
+    "manifestVersion": 1,
+    "reasonCodes": [],
+    "occurrences": [
+      {
+        "publicationId": "d9339d21-c2ca-4ef9-a4d3-7f606141e077",
+        "recordIndex": 0,
+        "transport": "BLOB",
+        "transactionHash": "0x083ab3e2fd36f4c5923064e60f3265861a4e7a0a49ff1c0feafad198df7bb92c",
+        "blockHash": "0x923b9826df4bf9b611d6f0f3223e1c5e217ff53e8d37a25768bd859202a41ac1",
+        "blockNumber": "14",
+        "logIndex": 0,
+        "chainState": "INCLUDED",
+        "availability": "AVAILABLE",
+        "publisher": "0x0612230e05ecb86f9cc0aefe55d8c97c0e3f4715",
+        "observedAt": "2026-11-28T07:15:32.569Z"
+      }
+    ],
+    "occurrencesTruncated": false,
+    "contentAvailable": true,
+    "authorizationResult": "AUTHORIZED",
+    "signatureEvidence": [
+      {
+        "signatureHash": "0xe43b1cc589d28e6665c72099415eb7e25e6a9e7de750976eb09266396fdb2ca8",
+        "cryptoResult": "VALID"
+      }
+    ],
+    "signatureEvidenceCount": "1",
+    "signatureEvidenceTruncated": false,
+    "readyForDelivery": false,
+    "blockingReasons": [
+      "NOT_FINALIZED",
+      "NO_VERIFIED_OCCURRENCE",
+      "PREFIX_PENDING"
+    ],
+    "firstSeenAt": "2026-11-28T07:15:35.335Z",
+    "updatedAt": "2026-11-28T07:15:35.337Z",
+    "requestId": "50bf6588-85bc-477f-98ac-099588e32a53"
+  },
+  "consumerObservation": {
+    "state": "WAITING"
+  },
+  "files": [
+    "job-waiting-for-finality.png",
+    "job-waiting-for-finality-panel.png"
+  ]
+}

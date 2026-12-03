@@ -1,0 +1,69 @@
+{
+  "scope": "FINAL_DOCUMENT_CROSS_REVIEW_ONLY",
+  "state": "PASS",
+  "reviewedSections": [
+    "16",
+    "17",
+    "24.1-24.18",
+    "entire profile template",
+    "entire operator start guide",
+    "AGENTS section19",
+    "entire checklist dependency/parameter contract"
+  ],
+  "sourceHashes": {
+    "docs/LOCAL_STAND_CHECKLIST.json": "ff516a811fcccdd45ee5dd5fd6af8632c77be7963e668c3438005ad329b89e5f",
+    "AGENTS.md": "ac5a21c8db4ba5f0bd720623270f9a3bee1dfa7494b54d38ff699584cc952060",
+    "docs/LOCAL_STAND_COMPLETION_TZ.md": "d00707d6b2c6d571b31c036b79b1b8ada79ce7e67766f50bc26e9987b83bfc27",
+    "docs/LOCAL_STAND_PROFILE_150GB.json": "632b14c56bc90779807f4ed09814187a621795a93c24fdf18b34f65a252b24c1",
+    "docs/LOCAL_STAND_START_150GB.md": "089d17ea9086393e31c94bd2992455a5d5a0758a0622b4121e548b4f472052ab"
+  },
+  "checks": {
+    "taskIdsUnique43": true,
+    "allTasksNotRun": true,
+    "dependencyAcyclic": true,
+    "LS43ClosureCoversAll41PriorTasks": true,
+    "LS43DoesNotRequireLS36": true,
+    "LS36FollowsLS43": true,
+    "heavyInstallAfterStorageMap": true,
+    "fullPlanAfterCapacityPilot": true,
+    "capacityPilotIndependentOfFullPlan": true,
+    "calibrationBeforeFullSimulation": true,
+    "preSignatureAuditExplicit": true,
+    "researchExactBudget": true,
+    "environmentExactBudget": true,
+    "researchEnvelopeProfileMatches": true,
+    "environmentEnvelopeProfileMatches": true,
+    "combinedBudgetExact": true,
+    "profileInputNameAligned": true,
+    "reviewerPendingScoped": true,
+    "defaultPauseCheckpoint": true,
+    "legacyRetryNotCheckpointResume": true,
+    "reserveCountedOnce": true,
+    "currentRuntimeCapabilityNotClaimed": true,
+    "newCommandsMarkedPlanned": true,
+    "noMandatoryExternalArchive": true,
+    "matrixUnchanged": true,
+    "allOriginalEvidenceRequired": true,
+    "portableDecoderLocallyCounted": true,
+    "storageOnlyRepackDistinct": true,
+    "markdownLinksAndFencesValid": true
+  },
+  "resolvedComments": [
+    "SB-01 ancillary category mapping",
+    "SB-02 emergency preallocation count",
+    "SB-03 calibration before full simulation",
+    "SB-04 pre-signature audit before final signing",
+    "SB-05 LS43 covers all preceding tasks",
+    "SB-06 default checkpoint versus explicit after-unit",
+    "SB-07 deferred reviewer identity",
+    "SB-08 checkpoint resume versus legacy retry"
+  ],
+  "openBlockingFindings": [],
+  "reviewNotes": [
+    "Controller stand-state SQLite/WAL/backup belongs to research retained budget. Specific backup target is already subject to mandatory storage-map and quota accounting; no new external store or extra capacity requirement was introduced.",
+    "Runtime and capacity qualifications were not executed by this document review. Current runtime remains IMPLEMENTATION_REQUIRED for LOCAL_150GB."
+  ],
+  "runtimeTestsRun": false,
+  "runtimeCapabilityStatus": "IMPLEMENTATION_REQUIRED",
+  "taskExecutionStatus": "ALL_43_NOT_RUN"
+}

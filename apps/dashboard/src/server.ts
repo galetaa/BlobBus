@@ -1,4 +1,5 @@
 import { instrumentHttp, type ServiceTelemetry } from '@blobbus/observability/telemetry'
+import { instrumentCloudMetrics } from './cloud-telemetry.js'
 import {
   runtimeRequest,
   flushRequest,
@@ -126,6 +127,9 @@ export function dashboardServer(
     genReqId: () => randomUUID(),
   })
   if (telemetry) instrumentHttp(api, telemetry)
+  const cloudMetrics = telemetry
+    ? instrumentCloudMetrics(api, telemetry.registry, cloud?.db, members?.remote)
+    : undefined
   function token(r: FastifyRequest) {
     const parts = (r.headers.cookie ?? '')
       .split(';')
@@ -698,14 +702,15 @@ export function dashboardServer(
     workspaceStore()
     if (!members) throw new AuthError(403, 'SCOPE_DENIED')
     await auth.allowCloudWrite(actor.userId, workspace(r))
-    return {
-      ...(await members.add(
-        actor,
-        workspace(r),
-        key(r),
-        newMember.parse(r.body),
-      )),
-      requestId: r.id,
+    const commandKey = key(r), command = newMember.parse(r.body)
+    try {
+      return {
+        ...(await members.add(actor, workspace(r), commandKey, command)),
+        requestId: r.id,
+      }
+    } catch (error) {
+      cloudMetrics?.provisioningFailed(error instanceof AuthError ? error.status : 503)
+      throw error
     }
   })
   api.get('/bff/v1/cloud-operations/:id', async (r) => {

@@ -1,0 +1,105 @@
+(node:27) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:33) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:33) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: draft inventory metrics use committed application rows across owners and reset absent states to zero
+ok 1 - draft inventory metrics use committed application rows across owners and reset absent states to zero
+  ---
+  duration_ms: 19.899775
+  type: 'test'
+  ...
+# Subtest: draft HTTP failure metrics keep bounded operation classes and leave command outcomes and monitoring auth intact
+ok 2 - draft HTTP failure metrics keep bounded operation classes and leave command outcomes and monitoring auth intact
+  ---
+  duration_ms: 61.818329
+  type: 'test'
+  ...
+# (node:34) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:34) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: Version 1 upgrades existing GPU jobs and signed identities; a conflicting reservation rolls back the entire migration
+ok 3 - Version 1 upgrades existing GPU jobs and signed identities; a conflicting reservation rolls back the entire migration
+  ---
+  duration_ms: 16.582774
+  type: 'test'
+  ...
+# Subtest: Publish rollback, restart replay and competing publish/delete serialize business, reservation, lane, outbox and draft receipt
+ok 4 - Publish rollback, restart replay and competing publish/delete serialize business, reservation, lane, outbox and draft receipt
+  ---
+  duration_ms: 5293.204925
+  type: 'test'
+  ...
+# Subtest: Snapshot caps, invalid filters, revision bounds and publication replay retain independent current state
+ok 5 - Snapshot caps, invalid filters, revision bounds and publication replay retain independent current state
+  ---
+  duration_ms: 26.736623
+  type: 'test'
+  ...
+# Subtest: The all-state snapshot limit includes published rows; the active cap counts only drafts and a failed snapshot leaves no rows
+ok 6 - The all-state snapshot limit includes published rows; the active cap counts only drafts and a failed snapshot leaves no rows
+  ---
+  duration_ms: 375.750614
+  type: 'test'
+  ...
+# Subtest: SQLite online backup restores mutable drafts, a deleted receipt, a frozen publication and their reservations together
+ok 7 - SQLite online backup restores mutable drafts, a deleted receipt, a frozen publication and their reservations together
+  ---
+  duration_ms: 9.191274
+  type: 'test'
+  ...
+# Subtest: Competing processes with the same revision serialize update/update, update/delete and update/publish
+ok 8 - Competing processes with the same revision serialize update/update, update/delete and update/publish
+  ---
+  duration_ms: 1245.060802
+  type: 'test'
+  ...
+# Subtest: draft detail projects the admission receipt only for the matching published event
+ok 9 - draft detail projects the admission receipt only for the matching published event
+  ---
+  duration_ms: 23.892676
+  type: 'test'
+  ...
+# (node:35) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:35) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: T-REL-001 crash before commit, after commit, and between signature and CAS
+ok 10 - T-REL-001 crash before commit, after commit, and between signature and CAS
+  ---
+  duration_ms: 1450.893418
+  type: 'test'
+  ...
+# Subtest: Independent concurrent writers allocate contiguous positions and preserve command outcomes
+ok 11 - Independent concurrent writers allocate contiguous positions and preserve command outcomes
+  ---
+  duration_ms: 863.462
+  type: 'test'
+  ...
+# Subtest: Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+ok 12 - Business transition, reservation conflict, quota and caller rollback keep lane and outbox consistent
+  ---
+  duration_ms: 45.443256
+  type: 'test'
+  ...
+# Subtest: SQLite backup restores committed outbox, lane and command outcome
+ok 13 - SQLite backup restores committed outbox, lane and command outcome
+  ---
+  duration_ms: 19.053294
+  type: 'test'
+  ...
+# Subtest: Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+ok 14 - Checkpoint signing and replay pin the original SQLite outbox prefix across restart
+  ---
+  duration_ms: 44.447256
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7575.661872

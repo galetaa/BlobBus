@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-12-02T02:05:38.153160+00:00",
+  "scope": "Isolated PostgreSQL toolchain only; not BlobBus qualification",
+  "prefix": "/workspace/scratch/988189d51dc5/work/tools/postgres",
+  "checks": {
+    "initdb": true
+  },
+  "version": "postgres (PostgreSQL) 17.12",
+  "state": "FAIL",
+  "errorType": "CalledProcessError",
+  "stderr": "pg_ctl: could not start server\nExamine the log output.\n",
+  "serverLog": "2026-12-02 05:05:38.748 MSK [23] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit\n2026-12-02 05:05:38.748 MSK [23] LOG:  listening on IPv4 address \"127.0.0.1\", port 47677\n2026-12-02 05:05:38.749 MSK [23] LOG:  could not create Unix socket for address \"/tmp/bb-pg-tools-c39h8zvv/.s.PGSQL.47677\": Operation not permitted\n2026-12-02 05:05:38.749 MSK [23] WARNING:  could not create Unix-domain socket in directory \"/tmp/bb-pg-tools-c39h8zvv\"\n2026-12-02 05:05:38.749 MSK [23] FATAL:  could not create any Unix-domain sockets\n2026-12-02 05:05:38.749 MSK [23] LOG:  database system is shut down\n",
+  "finishedAt": "2026-12-02T02:05:38.837618+00:00"
+}

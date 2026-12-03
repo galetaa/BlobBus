@@ -1,0 +1,445 @@
+
+> blobbus@ test:integration /workspace/scratch/988189d51dc5/work/BlobBus
+> pnpm -r --if-present run test:integration
+
+Scope: 16 of 17 workspace projects
+packages/db test:integration$ pnpm run build && bash test/postgres.sh
+packages/db test:integration: > @blobbus/db@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/db
+packages/db test:integration: > tsc -b
+packages/db test:integration: TAP version 13
+packages/db test:integration: # Subtest: Independent schema upgrades, advisory lock, real runtime login grants and forensic records
+packages/db test:integration: ok 1 - Independent schema upgrades, advisory lock, real runtime login grants and forensic records
+packages/db test:integration:   ---
+packages/db test:integration:   duration_ms: 412.841418
+packages/db test:integration:   type: 'test'
+packages/db test:integration:   ...
+packages/db test:integration: 1..1
+packages/db test:integration: # tests 1
+packages/db test:integration: # suites 0
+packages/db test:integration: # pass 1
+packages/db test:integration: # fail 0
+packages/db test:integration: # cancelled 0
+packages/db test:integration: # skipped 0
+packages/db test:integration: # todo 0
+packages/db test:integration: # duration_ms 492.391478
+packages/db test:integration: Done
+packages/observability test:integration$ pnpm build && bash ../db/test/postgres.sh ../observability/test/collectors.integration.mjs
+packages/observability test:integration: > @blobbus/observability@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/packages/observability
+packages/observability test:integration: > tsc -b
+packages/observability test:integration: TAP version 13
+packages/observability test:integration: # Subtest: real runtime-role snapshots isolate contexts and count first accepted dispatch once
+packages/observability test:integration: ok 1 - real runtime-role snapshots isolate contexts and count first accepted dispatch once
+packages/observability test:integration:   ---
+packages/observability test:integration:   duration_ms: 456.461752
+packages/observability test:integration:   type: 'test'
+packages/observability test:integration:   ...
+packages/observability test:integration: 1..1
+packages/observability test:integration: # tests 1
+packages/observability test:integration: # suites 0
+packages/observability test:integration: # pass 1
+packages/observability test:integration: # fail 0
+packages/observability test:integration: # cancelled 0
+packages/observability test:integration: # skipped 0
+packages/observability test:integration: # todo 0
+packages/observability test:integration: # duration_ms 542.246903
+packages/observability test:integration: Done
+apps/dashboard test:integration$ tsc -b && pnpm --filter @blobbus/demo-producer build && bash ../../packages/db/test/postgres.sh ../../apps/dashboard/test/auth.test.mjs
+apps/demo-producer test:integration$ pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/demo-producer/test/integration/*.test.mjs
+apps/publisher test:integration$ pnpm --filter @blobbus/demo-producer build && pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/publisher/test/*.test.mjs
+apps/reader test:integration$ pnpm run build && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/*.test.mjs && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/retrieval-precondition.mjs && bash ../../packages/db/test/postgres.sh ../../apps/reader/test/recovery-operations.mjs
+apps/reader test:integration: > @blobbus/reader@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/reader
+apps/reader test:integration: > tsc -b
+apps/publisher test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/demo-producer
+apps/publisher test:integration: > tsc -b
+apps/demo-producer test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/demo-producer
+apps/demo-producer test:integration: > tsc -b
+apps/dashboard test:integration: > @blobbus/demo-producer@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/demo-producer
+apps/dashboard test:integration: > tsc -b
+apps/publisher test:integration: > @blobbus/publisher@1.0.0 build /workspace/scratch/988189d51dc5/work/BlobBus/apps/publisher
+apps/publisher test:integration: > tsc -b
+apps/demo-producer test:integration: TAP version 13
+apps/reader test:integration: TAP version 13
+apps/dashboard test:integration: TAP version 13
+apps/publisher test:integration: TAP version 13
+apps/demo-producer test:integration: # Subtest: Private HTTP CRUD checks live session, scope and job grants; CAS, snapshots, receipts and actor revocation persist
+apps/demo-producer test:integration: ok 1 - Private HTTP CRUD checks live session, scope and job grants; CAS, snapshots, receipts and actor revocation persist
+apps/demo-producer test:integration:   ---
+apps/demo-producer test:integration:   duration_ms: 783.112372
+apps/demo-producer test:integration:   type: 'test'
+apps/demo-producer test:integration:   ...
+apps/demo-producer test:integration: 1..1
+apps/demo-producer test:integration: # tests 1
+apps/demo-producer test:integration: # suites 0
+apps/demo-producer test:integration: # pass 1
+apps/demo-producer test:integration: # fail 0
+apps/demo-producer test:integration: # cancelled 0
+apps/demo-producer test:integration: # skipped 0
+apps/demo-producer test:integration: # todo 0
+apps/demo-producer test:integration: # duration_ms 1608.332132
+apps/demo-producer test:integration: Done
+packages/ops test:integration$ pnpm --silent --filter @blobbus/db run build && BB_TEST_CLOUD_TLS=1 bash ../db/test/postgres.sh ../ops/test/migrate.integration.mjs
+apps/publisher test:integration: # Subtest: Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+apps/publisher test:integration: ok 1 - Concurrent duplicate and retry after lost response keep exactly one receipt, deadline, slot and token debit
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 719.016765
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration: # Subtest: Registry checkpoints use the deployed topic layout, bounded historical recovery, authorized signed prefixes and preserved contradictions
+apps/reader test:integration: ok 1 - Registry checkpoints use the deployed topic layout, bounded historical recovery, authorized signed prefixes and preserved contradictions
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 1081.453782
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/publisher test:integration: # Subtest: Authentic invalid version commits conflict evidence and blocks only its lane
+apps/publisher test:integration: ok 2 - Authentic invalid version commits conflict evidence and blocks only its lane
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 181.509268
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration: # Subtest: Late 3/1/2 positions, competing occurrences, finality, orphan and alternate canonical copy
+apps/reader test:integration:     # Subtest: Scoped subscription, concurrent claims, fenced expiry, idempotent ACK, ten failures and replay
+apps/reader test:integration:     ok 1 - Scoped subscription, concurrent claims, fenced expiry, idempotent ACK, ten failures and replay
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 560.067257
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/reader test:integration:     # Subtest: HTTP poll and ACK require both current grants for this subscription
+apps/reader test:integration:     ok 2 - HTTP poll and ACK require both current grants for this subscription
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 348.340122
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/publisher test:integration: # Subtest: Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+apps/publisher test:integration: ok 3 - Forensic gap and schema error alone never produce duplicate receipts; late predecessor reveals disagreement
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 167.680518
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+apps/publisher test:integration: ok 4 - Matching delayed predecessor unlocks replay; byte tokens and slot quotas apply once
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 169.610306
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration:     # Subtest: DLQ metadata snapshots stay bound to the subscription and remain stable across replay
+apps/reader test:integration:     ok 3 - DLQ metadata snapshots stay bound to the subscription and remain stable across replay
+apps/reader test:integration:       ---
+apps/reader test:integration:       duration_ms: 619.282789
+apps/reader test:integration:       type: 'test'
+apps/reader test:integration:       ...
+apps/reader test:integration:     1..3
+apps/reader test:integration: ok 2 - Late 3/1/2 positions, competing occurrences, finality, orphan and alternate canonical copy
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 2041.895038
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/publisher test:integration: # Subtest: T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+apps/publisher test:integration: ok 5 - T-REL-016: unavailable publisher database yields retryable 503, then the same event is admitted once
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 395.892831
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration: # Subtest: Range retry commits logs with cursor, preserves orphaned evidence, retains mixed record verdicts and halts on finalized contradiction
+apps/reader test:integration: ok 3 - Range retry commits logs with cursor, preserves orphaned evidence, retains mixed record verdicts and halts on finalized contradiction
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 810.782042
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+packages/ops test:integration: TAP version 13
+apps/reader test:integration: # Subtest: Missing and damaged sources preserve distinct observations through successful KZG recovery
+apps/reader test:integration: ok 4 - Missing and damaged sources preserve distinct observations through successful KZG recovery
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 2907.388036
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: 1..4
+apps/reader test:integration: # tests 7
+apps/reader test:integration: # suites 0
+apps/reader test:integration: # pass 7
+apps/reader test:integration: # fail 0
+apps/reader test:integration: # cancelled 0
+apps/reader test:integration: # skipped 0
+apps/reader test:integration: # todo 0
+apps/reader test:integration: # duration_ms 3507.738805
+apps/reader test:integration: TAP version 13
+apps/reader test:integration: # Subtest: Archive retry binds the inspected generation under a real row lock and preserves its idempotent receipt
+apps/reader test:integration: ok 1 - Archive retry binds the inspected generation under a real row lock and preserves its idempotent receipt
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 233.593197
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: 1..1
+apps/reader test:integration: # tests 1
+apps/reader test:integration: # suites 0
+apps/reader test:integration: # pass 1
+apps/reader test:integration: # fail 0
+apps/reader test:integration: # cancelled 0
+apps/reader test:integration: # skipped 0
+apps/reader test:integration: # todo 0
+apps/reader test:integration: # duration_ms 702.196658
+apps/reader test:integration: TAP version 13
+apps/publisher test:integration: # {"time":"2026-12-02T02:10:42.083Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"91e52eac-57be-4444-885f-9181ca09d41a","trace_id":"d37b25e34340d1aab1b78d9d431f3cd7","span_id":"98500eecfde68c54","status_code":200,"duration_seconds":0.018642697}
+apps/publisher test:integration: # {"time":"2026-12-02T02:10:42.083Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"91e52eac-57be-4444-885f-9181ca09d41a","trace_id":"d37b25e34340d1aab1b78d9d431f3cd7","span_id":"98500eecfde68c54","operation":"http.server","status_code":200,"duration_seconds":0.019040249000000016,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-12-02T02:10:42.093Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"34bbdbdc-d57c-4b6a-9ca3-8540f5dcff77","trace_id":"e0ea2695725f31b1cb3e351c1caf0ff4","span_id":"c2846c3e5ba21c93","status_code":200,"duration_seconds":0.005575629999999933}
+apps/publisher test:integration: # {"time":"2026-12-02T02:10:42.093Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"34bbdbdc-d57c-4b6a-9ca3-8540f5dcff77","trace_id":"e0ea2695725f31b1cb3e351c1caf0ff4","span_id":"c2846c3e5ba21c93","operation":"http.server","status_code":200,"duration_seconds":0.005616082000000006,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-12-02T02:10:42.149Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","trace_id":"ba3a84f1c0cb7464d09be51a71d6b0ef","event_id":"0xaf97c99ad07e3a6ab937e08b7d10bae54296d101a9d53604a584ab68055ae6e2","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"27f28e37514adbcd","parent_span_id":"eeadab6ea8c962d9","operation":"admission","duration_seconds":0.05041216099999997,"state":"SUCCEEDED"}
+apps/publisher test:integration: # {"time":"2026-12-02T02:10:42.150Z","level":"info","service":"publisher","environment":"unconfigured","event":"http_response","request_id":"d27094bc-4875-49e5-8a1d-85697b6a423b","trace_id":"ba3a84f1c0cb7464d09be51a71d6b0ef","span_id":"eeadab6ea8c962d9","status_code":200,"duration_seconds":0.05510990400000003}
+apps/publisher test:integration: # {"time":"2026-12-02T02:10:42.150Z","level":"info","service":"publisher","environment":"unconfigured","event":"span","request_id":"d27094bc-4875-49e5-8a1d-85697b6a423b","trace_id":"ba3a84f1c0cb7464d09be51a71d6b0ef","event_id":"0xaf97c99ad07e3a6ab937e08b7d10bae54296d101a9d53604a584ab68055ae6e2","app_id":"0x27cafb6d927c959b12a4ab9637ba7c13b601e9a23287ec8ce11d500de9b8af63","span_id":"eeadab6ea8c962d9","operation":"http.server","status_code":200,"duration_seconds":0.05539589699999999,"state":"SUCCEEDED"}
+apps/publisher test:integration: # Subtest: Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+apps/publisher test:integration:     # Subtest: T-REL-002 kill publisher before commit and after commit before reply
+apps/publisher test:integration:     ok 1 - T-REL-002 kill publisher before commit and after commit before reply
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 1924.850155
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     1..1
+apps/publisher test:integration: ok 6 - Real HTTP, durable admission, lost 202, identical redelivery, prefix ordering and immediate revocation
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 3553.323521
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/reader test:integration: # Subtest: bounded recovery discovers an omitted finalized batch, verifies GAP and retains scan/ACK history across stale workers
+apps/reader test:integration: ok 1 - bounded recovery discovers an omitted finalized batch, verifies GAP and retains scan/ACK history across stale workers
+apps/reader test:integration:   ---
+apps/reader test:integration:   duration_ms: 371.735371
+apps/reader test:integration:   type: 'test'
+apps/reader test:integration:   ...
+apps/reader test:integration: 1..1
+apps/reader test:integration: # tests 1
+apps/reader test:integration: # suites 0
+apps/reader test:integration: # pass 1
+apps/reader test:integration: # fail 0
+apps/reader test:integration: # cancelled 0
+apps/reader test:integration: # skipped 0
+apps/reader test:integration: # todo 0
+apps/reader test:integration: # duration_ms 925.66994
+apps/reader test:integration: Done
+apps/publisher test:integration: # Subtest: Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+apps/publisher test:integration: ok 7 - Dispatch reservation, lease takeover, lost send, nonfinal revert, reorg and finalized costs
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 3086.086965
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+apps/publisher test:integration: ok 8 - A bounded DRR tick commits only earned progress and competing retries cannot credit the round twice
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 93.903084
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+apps/publisher test:integration: ok 9 - PostgreSQL commit notifications train complete monotonic bins and durable adaptive WAIT discards tentative service debits
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 206.909948
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+apps/publisher test:integration: ok 10 - An idle sender detects a mined nonce outside the restored ledger and preserves its halt on a later poll
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 89.827232
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+apps/publisher test:integration: ok 11 - Investigation distinguishes a missing generation at a reserved nonce, rejects changed evidence and keeps observations through a reorg
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 218.234064
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+apps/publisher test:integration: ok 12 - Finalized audit pins every page, counts failed and unknown payments and never assigns unknown costs to the selected app
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 87.686235
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+apps/publisher test:integration: ok 13 - Safe flush binds one decision to its receipt and preserves runtime pauses, the nonce and budget ledger
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 262.552619
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+apps/publisher test:integration: ok 14 - Runtime commands preserve the intake transaction, actor scope, revision and sender HALT
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 228.526636
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+packages/ops test:integration: # Subtest: root migration command checks the owner and reconciles per-schema commits after a failed run
+packages/ops test:integration: ok 1 - root migration command checks the owner and reconciles per-schema commits after a failed run
+packages/ops test:integration:   ---
+packages/ops test:integration:   duration_ms: 11735.880892
+packages/ops test:integration:   type: 'test'
+packages/ops test:integration:   ...
+packages/ops test:integration: 1..1
+packages/ops test:integration: # tests 1
+packages/ops test:integration: # suites 0
+packages/ops test:integration: # pass 1
+packages/ops test:integration: # fail 0
+packages/ops test:integration: # cancelled 0
+packages/ops test:integration: # skipped 0
+packages/ops test:integration: # todo 0
+packages/ops test:integration: # duration_ms 11814.829404
+packages/ops test:integration: Done
+apps/publisher test:integration: # Subtest: T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+apps/publisher test:integration: ok 15 - T-NFR-003 sender waits for takeover and reconciles signed submission before announcing readiness
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 21554.648122
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"readyMs":15362.191289999999,"continuedMs":15469.850648,"queueState":"SETTLED"}
+apps/publisher test:integration: # Subtest: 512 singleton streams cannot change producer service, credits or deprive a third producer
+apps/publisher test:integration: ok 16 - 512 singleton streams cannot change producer service, credits or deprive a third producer
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 1232.325676
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"weights":{},"baselineScans":479,"splitScans":376,"splitHeads":160,"splitCandidates":163}
+apps/publisher test:integration: # {"weights":{"0x0000000000000000000000000000000000000001":7,"0x0000000000000000000000000000000000000002":2},"baselineScans":479,"splitScans":255,"splitHeads":160,"splitCandidates":160}
+apps/publisher test:integration: # Subtest: deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+apps/publisher test:integration: ok 17 - deep saturated lanes preserve the same split-invariant service with bounded actual SQL scans
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 2254.552335
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"baselineScans":479,"splitScans":535,"queuedPerProducer":5000}
+apps/publisher test:integration: # Subtest: bounded discovery rotates past 128 producers without stream-dependent starvation
+apps/publisher test:integration: ok 18 - bounded discovery rotates past 128 producers without stream-dependent starvation
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 5259.309139
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: 4096 singleton streams cannot turn producer discovery into an unbounded scan
+apps/publisher test:integration: ok 19 - 4096 singleton streams cannot turn producer discovery into an unbounded scan
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 1263.011192
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"rowsRead":424,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":104},"queue_items":{"heapSequential":0,"indexEntries":208},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":111}},"probeMs":1.0571970000000874,"startedAt":10780.680774,"committedAt":10866.000305}
+apps/publisher test:integration: # {"resumedRowsRead":376}
+apps/publisher test:integration: # Subtest: 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+apps/publisher test:integration: ok 20 - 4096 delayed heads cannot hide eligible producers or exhaust the metadata scan budget
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 3880.493427
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"scenario":{"delayed":true},"rowsRead":505,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":33}},"probeMs":1.071219999997993,"startedAt":12067.804509,"committedAt":12118.689531,"explainedScans":476}
+apps/publisher test:integration: # {"scenario":{"delayed":true,"urgentDelayed":true},"rowsRead":505,"byTable":{"event_contents":{"heapSequential":0,"indexEntries":157},"queue_items":{"heapSequential":0,"indexEntries":314},"scheduler_state":{"heapSequential":0,"indexEntries":1},"lane_queue_heads":{"heapSequential":0,"indexEntries":33}},"probeMs":1.1816770000004908,"startedAt":13531.825343,"committedAt":13580.641902,"explainedScans":476}
+apps/publisher test:integration: # {"scenario":{"delayed":"all"},"rowsRead":1,"byTable":{"scheduler_state":{"heapSequential":0,"indexEntries":1}},"probeMs":0.8854790000004868,"startedAt":14803.324159,"committedAt":14810.158572,"explainedScans":1}
+apps/publisher test:integration: # Subtest: concurrent empty progress has one CAS winner and survives a new worker process
+apps/publisher test:integration: ok 21 - concurrent empty progress has one CAS winner and survives a new worker process
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 506.479425
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: weighted service across a producer-page boundary matches the full snapshot with carried credits
+apps/publisher test:integration: ok 22 - weighted service across a producer-page boundary matches the full snapshot with carried credits
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 7005.688471
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # {"profile":{"heavy":true,"payload":256,"depth":200,"ticks":12},"selected":1896,"boundedProgress":0}
+apps/publisher test:integration: # {"profile":{"heavy":false,"payload":256,"depth":4,"ticks":12},"selected":1644,"boundedProgress":9}
+apps/publisher test:integration: # {"profile":{"heavy":false,"payload":8192,"depth":4,"ticks":24},"selected":112,"boundedProgress":16}
+apps/publisher test:integration: # Subtest: optional discovery metrics match actual transaction reads and cannot change a decision
+apps/publisher test:integration: ok 23 - optional discovery metrics match actual transaction reads and cannot change a decision
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 228.887185
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: discovery counts filtered sequential tuples and heap-free index entries only on its own backend
+apps/publisher test:integration: ok 24 - discovery counts filtered sequential tuples and heap-free index entries only on its own backend
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 168.212563
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: ordinary worker needs no optional research environment variables
+apps/publisher test:integration: ok 25 - ordinary worker needs no optional research environment variables
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 5.856835
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: all eight isolated policies use durable admission, common budget/nonce, real signing and valid KZG
+apps/publisher test:integration:     # Subtest: calldata_immediate_v1
+apps/publisher test:integration:     ok 1 - calldata_immediate_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 240.270337
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: calldata_batched_v1
+apps/publisher test:integration:     ok 2 - calldata_batched_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 3040.020615
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: blob_full_timeout_v1
+apps/publisher test:integration:     ok 3 - blob_full_timeout_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 268.063184
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: bam_like_v1
+apps/publisher test:integration:     ok 4 - bam_like_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 225.128979
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: auto_current_v1
+apps/publisher test:integration:     ok 5 - auto_current_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 149.062679
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: edf_drr_auto_v1
+apps/publisher test:integration:     ok 6 - edf_drr_auto_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 230.624784
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: amfs_adapt_v1
+apps/publisher test:integration:     ok 7 - amfs_adapt_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 255.82108
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     # Subtest: blobbus_v1
+apps/publisher test:integration:     ok 8 - blobbus_v1
+apps/publisher test:integration:       ---
+apps/publisher test:integration:       duration_ms: 154.319888
+apps/publisher test:integration:       type: 'test'
+apps/publisher test:integration:       ...
+apps/publisher test:integration:     1..8
+apps/publisher test:integration: ok 26 - all eight isolated policies use durable admission, common budget/nonce, real signing and valid KZG
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 7078.767436
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: # Subtest: durable urgent byte buckets limit distinct floods, preserve duplicate tokens and refill across a new process
+apps/publisher test:integration: ok 27 - durable urgent byte buckets limit distinct floods, preserve duplicate tokens and refill across a new process
+apps/publisher test:integration:   ---
+apps/publisher test:integration:   duration_ms: 3166.135737
+apps/publisher test:integration:   type: 'test'
+apps/publisher test:integration:   ...
+apps/publisher test:integration: 1..27
+apps/publisher test:integration: # tests 36
+apps/publisher test:integration: # suites 0
+apps/publisher test:integration: # pass 36
+apps/publisher test:integration: # fail 0
+apps/publisher test:integration: # cancelled 0
+apps/publisher test:integration: # skipped 0
+apps/publisher test:integration: # todo 0
+apps/publisher test:integration: # duration_ms 31709.959643
+apps/publisher test:integration: Done
+apps/dashboard test:integration: # Subtest: Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer
+apps/dashboard test:integration: ok 1 - Bootstrap, cookie login, persistent expiry, mutation CSRF, roles, logout and password rotation through the BFF and real producer
+apps/dashboard test:integration:   ---
+apps/dashboard test:integration:   duration_ms: 32373.865535
+apps/dashboard test:integration:   type: 'test'
+apps/dashboard test:integration:   ...
+apps/dashboard test:integration: 1..1
+apps/dashboard test:integration: # tests 1
+apps/dashboard test:integration: # suites 0
+apps/dashboard test:integration: # pass 1
+apps/dashboard test:integration: # fail 0
+apps/dashboard test:integration: # cancelled 0
+apps/dashboard test:integration: # skipped 0
+apps/dashboard test:integration: # todo 0
+apps/dashboard test:integration: # duration_ms 33885.464688
+apps/dashboard test:integration: Done

@@ -1,0 +1,691 @@
+{
+  "method": "Exact RGB pixels, all page pixels above y=height-120; the excluded bottom strip contains only the page-number footer. Old pages were individually visually reviewed.",
+  "oldDirectory": "/workspace/scratch/988189d51dc5/work/report-main-20261202/render-pass-3",
+  "finalDirectory": "/workspace/scratch/988189d51dc5/work/report-main-20261202/final_render_v4",
+  "pages": [
+    {
+      "old": 35,
+      "new": 34,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "2c5d6d1feb20abc14af26c9bfa6ac2fe99dc71a02fd350bc9aebbe12e8acfcdf"
+    },
+    {
+      "old": 36,
+      "new": 35,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "125869560214042ef8f7e3a983328e26cc2e7c38fbc8fb81738dd0c83c4f4f2f"
+    },
+    {
+      "old": 37,
+      "new": 36,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "1d7b1d020e91e81ed07081c25b9988410a36f2b245ac85f35749ce9c588a2006"
+    },
+    {
+      "old": 38,
+      "new": 37,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "a39aff30ab76e4b136b677dda80700d240645109c93c88d1c4cbb1387a82f2bb"
+    },
+    {
+      "old": 39,
+      "new": 38,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "55cdaf930fcf9bdcc1783303d295b1643223e73c57dbc4fecfdb0cc8c74da096"
+    },
+    {
+      "old": 40,
+      "new": 39,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        743,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "66ee6b86464fb0c4e1113cfa7085a05926141e45a407b7d7481df611aea1a7b5"
+    },
+    {
+      "old": 41,
+      "new": 40,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "b4220e0911dd014f541877d84726ddd397a601ad4f3f649a4402407f74371d30"
+    },
+    {
+      "old": 42,
+      "new": 41,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "newPngSha256": "92f283dc99fafb1d0f975d651c194a74cf0674dc57dc2a997f79dda101b071ae"
+    },
+    {
+      "old": 43,
+      "new": 42,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "91bafba9a00682735c13e886d3ece0a5949012129bad3856fba7eeed77b329a2"
+    },
+    {
+      "old": 44,
+      "new": 43,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "ec2f22414fba4c471fd393cd1183a1b84afe3fdc820b88d325ecdb4472d0e479"
+    },
+    {
+      "old": 45,
+      "new": 44,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "be4c5d9f801e3f12c51df8cfd98561852144095beec92c4345728f2897ba5363"
+    },
+    {
+      "old": 46,
+      "new": 45,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "1c69120118fe94266ca3402029d1a5839e870ba60945abe36d2fdfb8a51f8f61"
+    },
+    {
+      "old": 47,
+      "new": 46,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "f84e95269393316e9b702fd9079fbd4c95a20f02ec5d7ba13bf2ebf8acf053b7"
+    },
+    {
+      "old": 48,
+      "new": 47,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "79ff4e7f9a6b221b1d373248d0bd74ece52a65f10241be79afedf4a0a2c2596c"
+    },
+    {
+      "old": 49,
+      "new": 48,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "9ff39e6e9fc2059900f438782654464a31ba2dd32f7a896d3d11f7fad2a1b0b7"
+    },
+    {
+      "old": 50,
+      "new": 49,
+      "sameBody": false,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        215,
+        1202,
+        771,
+        1927
+      ],
+      "newPngSha256": "523a91f5e6fa55a585d4b56b1df00b8d7fe8e7ea1e2aca2a4bd0caee7b9ec354"
+    },
+    {
+      "old": 51,
+      "new": 50,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "d618e485edaf2ebad43d68aa9ed1e73a70bae93c2c0876f17287797dc8339db2"
+    },
+    {
+      "old": 52,
+      "new": 51,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "newPngSha256": "920a753f73bb0adcc05656c6dc501dd9e72aec8817c93e400d91b1b4ef5ecfb2"
+    },
+    {
+      "old": 53,
+      "new": 52,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "885c8ea22f8a01260758aa55b2d1031762920022a76c790bb2f349392478ac5f"
+    },
+    {
+      "old": 54,
+      "new": 53,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "130be1f85962bd5bd6dc4f387668e09ffc71971f64effc495655d8fdf640f38c"
+    },
+    {
+      "old": 55,
+      "new": 54,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "f847db27eed8831412ab359e623b429acb9fbb95ed876c65f2c3b1ebacc1e4d1"
+    },
+    {
+      "old": 56,
+      "new": 55,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "6f3e3062703b5afb0f45e4a5e37d052b05931dba546ffff388a8abe07dfa0012"
+    },
+    {
+      "old": 57,
+      "new": 56,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "639888dcc3fb050610ba53d53592aae7d0ea046c69ad46f681fd837188512443"
+    },
+    {
+      "old": 58,
+      "new": 57,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "61b61fc610fd228dfbdef136df9ffb532614ac72630fb981fc2d77529b0cbf87"
+    },
+    {
+      "old": 59,
+      "new": 58,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "455fdcc8f27c32e98030a21d808f388279e5adc5e4573bb4b36d39db65b57cb3"
+    },
+    {
+      "old": 60,
+      "new": 59,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        744,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "650926706a480b8d99b9e7c09c719d4a4debc9c4df3e336b81a2bcfb67010b49"
+    },
+    {
+      "old": 61,
+      "new": 60,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "3269182cb52c41e07910d403c0f31411ee1bf29eb0acf5805c7203e62875b491"
+    },
+    {
+      "old": 62,
+      "new": 61,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "newPngSha256": "3dfe7c3d21009eebbfa8eafac1c38f18a2a0e1b8387ecf0cc4bf397c68e2b087"
+    },
+    {
+      "old": 63,
+      "new": 62,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "d092137671e7446f76d0063d06cd30642a9c07da3fa3cbc4a1937ce79c102c62"
+    },
+    {
+      "old": 64,
+      "new": 63,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "9bedcf7ebf0a56d3c2ec96ca4aa4f5d77516cf6644f86f430a27bd2c8e9baf24"
+    },
+    {
+      "old": 65,
+      "new": 64,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        757,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "8169c14d5105618c88a6dbe24f6eee7c044f358327776aa232ca499f3d83d8d3"
+    },
+    {
+      "old": 66,
+      "new": 65,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "79b9c5263958c3e59328728e75e85ab5fbef9ad278298c02d096282f2e952984"
+    },
+    {
+      "old": 67,
+      "new": 66,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "1fa5de29d877efb49d299a5bbf48b137bcf0562e7455c47b64a2fcf2d2e81e3c"
+    },
+    {
+      "old": 68,
+      "new": 67,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "c184d498b77bd375530f1b98f8eda5e2be7d93648597b19eb0054616e88c659e"
+    },
+    {
+      "old": 69,
+      "new": 68,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "1abf65e544e6ac59e3d5cab4a06d656be100365f757b39033421b902e3829f04"
+    },
+    {
+      "old": 70,
+      "new": 69,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        744,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "ae46fea8cb4f63d480a477351af9f8597398cb20645efa123048ca112ef49d97"
+    },
+    {
+      "old": 71,
+      "new": 70,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1927
+      ],
+      "newPngSha256": "e9f9ba725b674fa68ad1ffc258ae4dcb5b9c44397b28cd88d96bba2a7190c31a"
+    },
+    {
+      "old": 72,
+      "new": 71,
+      "sameBody": true,
+      "bodyRect": [
+        0,
+        0,
+        1414,
+        1880
+      ],
+      "fullDifferenceBounds": [
+        758,
+        1906,
+        771,
+        1926
+      ],
+      "newPngSha256": "85e0f1e70ca4da4b786f210195e0486b9264a06c131e2748d37c0f391fb11c4a"
+    }
+  ]
+}

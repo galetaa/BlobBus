@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-02",
+  "method": "Primary pages opened and read; local claims checked against source and saved evidence. External summaries are not used as new BlobBus measurements.",
+  "sources": [
+    {
+      "key": "eip4844",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://eips.ethereum.org/EIPS/eip-4844"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "Buterin V., Feist D., Loerakker D. et al. EIP-4844: Shard Blob Transactions // Ethereum Improvement Proposals. URL: https://eips.ethereum.org/EIPS/eip-4844 (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "blobbus",
+      "type": "SUPPLIED_PROJECT_SOURCE",
+      "urls": [],
+      "checkedDate": "2026-12-02",
+      "entry": "BlobBus : исходный код, техническое задание BB-1 и материалы проверки. Ветка main, редакция 5b06fb32988f; состояние 02.12.2026. Состав: apps, packages, docs, appendices, infra/evidence/main-integration-2026-12-02, infra/evidence/main-research-2026-11-30, infra/evidence/main-scheduler-2026-11-30. Электронный ресурс в составе поставки проекта."
+    },
+    {
+      "key": "rollup_econ",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://arxiv.org/abs/2310.01155"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "Crapis D., Felten E. W., Mamageishvili A. EIP-4844 Economics and Rollup Strategies. 2023. DOI: 10.48550/arXiv.2310.01155. URL: https://arxiv.org/abs/2310.01155 (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "batch_strategy",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://arxiv.org/abs/2212.10337"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "Mamageishvili A., Felten E. W. Efficient Rollup Batch Posting Strategy on Base Layer. Версия 2. 2023. DOI: 10.48550/arXiv.2212.10337. URL: https://arxiv.org/abs/2212.10337 (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "bam",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://github.com/defi-wonderland/bam"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "Wonderland. BAM — Blob Authenticated Messaging : официальный репозиторий. URL: https://github.com/defi-wonderland/bam (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "blobscan",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://github.com/Blobscan/blobscan"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "Blobscan. Blobscan : официальный репозиторий обозревателя blob-транзакций. URL: https://github.com/Blobscan/blobscan (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "op_batcher",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://docs.optimism.io/chain-operators/guides/configuration/batcher"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "Optimism. Batcher configuration // Optimism Documentation. URL: https://docs.optimism.io/chain-operators/guides/configuration/batcher (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "drr",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://repository.library.washu.edu/cse_research/339/"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "Varghese G., Shreedhar M. Efficient Fair Queueing Using Deficit Round Robin. Technical Report WUCS-94-17. Washington University in St. Louis, 1994. DOI: 10.7936/K7513WG9. URL: https://repository.library.washu.edu/cse_research/339/ (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "eip712",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://eips.ethereum.org/EIPS/eip-712"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "Bloemen R., Logvinov L., Evans J. EIP-712: Typed Structured Data Hashing and Signing // Ethereum Improvement Proposals. URL: https://eips.ethereum.org/EIPS/eip-712 (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "sqlite_wal",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://www.sqlite.org/wal.html"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "SQLite. Write-Ahead Logging : официальная документация. URL: https://www.sqlite.org/wal.html (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "postgres_rls",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://www.postgresql.org/docs/17/ddl-rowsecurity.html"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "PostgreSQL Global Development Group. Row Security Policies // PostgreSQL 17 Documentation. URL: https://www.postgresql.org/docs/17/ddl-rowsecurity.html (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "owasp_session",
+      "type": "PRIMARY_PUBLIC_SOURCE",
+      "urls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      ],
+      "checkedDate": "2026-12-02",
+      "entry": "OWASP Foundation. Session Management Cheat Sheet // OWASP Cheat Sheet Series. URL: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html (дата обращения: 02.12.2026). Текст : электронный."
+    },
+    {
+      "key": "course",
+      "type": "SUPPLIED_PROJECT_SOURCE",
+      "urls": [],
+      "checkedDate": "2026-12-02",
+      "entry": "Проектирование информационных систем : требования к курсовой работе, предоставленные в составе материалов проекта. 2026. Внутренний идентификатор COURSE-2026; сопоставление требований: BlobBus, docs/22_COURSEWORK_ALIGNMENT.md и docs/23_REPORT_AND_DEFENSE.md. Текст : электронный."
+    }
+  ]
+}

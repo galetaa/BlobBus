@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import process from 'node:process'
 import { randomBytes } from 'node:crypto'
 import Fastify from 'fastify'
-import { MetricsRegistry, metricDefinitions } from '../dist/metrics.js'
+import { MetricsRegistry, metricDefinitions, cloudOperationClasses } from '../dist/metrics.js'
 import { AlertEngine } from '../dist/alerts.js'
 import { safeLog } from '../dist/logging.js'
 import { ServiceTelemetry, instrumentHttp, telemetryFromEnvironment } from '../dist/telemetry.js'
@@ -42,6 +42,32 @@ test('closed metric labels and actual output series budget reject high cardinali
   assert.throws(() => registry.increment('http_requests_total', { state: '4xx' }), /METRIC_SERIES_BUDGET/)
   assert.equal(registry.seriesCount, 3)
   assert.doesNotMatch(registry.render(), /secret|user-controlled|event_id/)
+})
+
+test('cloud and draft metrics have a bounded vocabulary and never accept resource or user labels', () => {
+  const registry = new MetricsRegistry('dashboard', 'ci')
+  assert.doesNotMatch(registry.render(), /last_successful_commit/)
+  for (const operation of cloudOperationClasses) {
+    for (const state of ['2xx', '3xx', '4xx', '5xx']) registry.increment('cloud_requests_total', { operation, state })
+    for (const state of ['4xx', '5xx']) registry.increment('cloud_errors_total', { operation, state })
+    registry.increment('cloud_conflicts_total', { operation })
+    registry.observe('cloud_request_duration_seconds', 0.1, { operation })
+  }
+  for (const pool_role of ['runtime', 'provision']) {
+    registry.observe('cloud_pool_acquire_duration_seconds', 0.02, { pool_role })
+    registry.increment('cloud_pool_acquire_failures_total', { pool_role })
+    registry.set('cloud_pool_waiting', 0, { pool_role })
+    registry.set('cloud_last_successful_commit_timestamp_seconds', 1, { pool_role })
+  }
+  for (const state of ['4xx', '5xx']) registry.increment('cloud_provisioning_failures_total', { state })
+  for (const state of ['DRAFT', 'PUBLISHED']) registry.set('job_drafts', 0, { state })
+  for (const operation of ['create', 'update', 'delete', 'publish'])
+    registry.increment('job_draft_command_failures_total', { operation, reason_code: 'UNAVAILABLE' })
+  assert(registry.seriesCount < 512)
+  for (const extra of ['actor_id', 'workspace_id', 'event_id', 'payload', 'dsn'])
+    assert.throws(() => registry.increment('cloud_requests_total', { operation: 'profile_read', state: '2xx', [extra]: 'PRIVATE_CANARY' }), /INVALID_METRIC_LABEL/)
+  assert.throws(() => registry.increment('cloud_requests_total', { operation: 'PRIVATE_CANARY', state: '2xx' }), /INVALID_METRIC_LABEL/)
+  assert.doesNotMatch(registry.render(), /PRIVATE_CANARY|actor_id|workspace_id|event_id|payload=|dsn=/)
 })
 
 test('alerts need observed new heads, preserve critical facts through failed probes, and link real runbooks', () => {

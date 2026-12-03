@@ -9,6 +9,7 @@ import { DraftError, revision, reason, type JobActor } from './draft-types.js'
 import type { DraftCatalog } from './drafts.js'
 import type { DraftPages } from './draft-list.js'
 import type { JobServiceAuth } from './draft-auth.js'
+import { observeDraftCommandFailure } from './draft-metrics.js'
 
 export function draftServer(
   catalog: DraftCatalog,
@@ -27,7 +28,17 @@ export function draftServer(
         : randomUUID()
     },
   })
-  if (telemetry) instrumentHttp(api, telemetry)
+  if (telemetry) {
+    instrumentHttp(api, telemetry)
+    api.addHook('onResponse', async (request, reply) => {
+      observeDraftCommandFailure(
+        telemetry.registry,
+        request.method,
+        request.routeOptions.url,
+        reply.statusCode,
+      )
+    })
+  }
   healthRoutes(
     api,
     'demo-producer',

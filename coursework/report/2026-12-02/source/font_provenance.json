@@ -1,0 +1,138 @@
+{
+  "scope": "Rendering dependency only; redistributable packages and raw fonts are not included in report sources or Git.",
+  "sourceProject": "https://corefonts.sourceforge.net/",
+  "packages": [
+    {
+      "url": "https://downloads.sourceforge.net/corefonts/times32.exe",
+      "sha256": "db56595ec6ef5d3de5c24994f001f03b2a13e37cee27bc25c58f6f43e8f807ab"
+    },
+    {
+      "url": "https://downloads.sourceforge.net/corefonts/courie32.exe",
+      "sha256": "bb511d861655dde879ae552eb86b134d6fae67cb58502e6ff73ec5d9151f3384"
+    }
+  ],
+  "method": "Downloaded original redistributables; safely extracted embedded CAB with libarchive without executing installers. Original packages and license metadata retained privately for provenance.",
+  "fonts": [
+    {
+      "file": "Times.TTF",
+      "sha256": "4e98adeff8ccc8ef4e3ece8d4547e288ff85fdc9c7ca711a4599c234874bbe86",
+      "nameMetadata": {
+        "0": "Typeface © The Monotype Corporation plc. Data © The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved",
+        "1": "Times New Roman",
+        "2": "Regular",
+        "5": "Version 2.82",
+        "7": "Times New Roman® Trademark of The Monotype Corporation plc registered in the US Pat & TM Off. and elsewhere.",
+        "8": "Monotype Typography",
+        "9": "Monotype Type Drawing Office - Stanley Morison, Victor Lardent 1932",
+        "13": "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com",
+        "14": "http://www.monotype.com/html/type/license.html"
+      }
+    },
+    {
+      "file": "Timesbd.TTF",
+      "sha256": "4357b63cef20c01661a53c5dae70ffd20cb4765503aaed6d38b17a57c5a90bff",
+      "nameMetadata": {
+        "0": "Typeface © The Monotype Corporation plc. Data © The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved",
+        "1": "Times New Roman",
+        "2": "Bold",
+        "5": "Version 2.82",
+        "7": "Times New Roman® Trademark of The Monotype Corporation plc registered in the US Pat & TM Off. and elsewhere.",
+        "8": "Monotype Typography",
+        "9": "Monotype Type Drawing Office - Stanley Morison, Victor Lardent 1932",
+        "13": "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com",
+        "14": "http://www.monotype.com/html/type/license.html"
+      }
+    },
+    {
+      "file": "Timesbi.TTF",
+      "sha256": "192e1b0d18e90334e999a99f8c32808d6a2e74b3698b8cd90c943c2249a46549",
+      "nameMetadata": {
+        "0": "Typeface © The Monotype Corporation plc. Data © The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved",
+        "1": "Times New Roman",
+        "2": "Bold Italic",
+        "5": "Version 2.82",
+        "7": "Times New Roman® Trademark of the Monotype Corporation plc registered in the US Pat & TM Off. and elsewhere.",
+        "8": "Monotype Typography",
+        "9": "Monotype Type Drawing Office - Stanley Morison, Victor Lardent 1932",
+        "13": "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com",
+        "14": "http://www.monotype.com/html/type/license.html"
+      }
+    },
+    {
+      "file": "Timesi.TTF",
+      "sha256": "c25ae529b4cecdbca148b6ccb862ee0abad770af8b1fd29c8dba619d1b8da78a",
+      "nameMetadata": {
+        "0": "Typeface © The Monotype Corporation plc. Data © The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved",
+        "1": "Times New Roman",
+        "2": "Italic",
+        "5": "Version 2.82",
+        "7": "Times New Roman® Trademark of The Monotype Corporation plc registered in the US Pat & TM Off. and elsewhere.",
+        "8": "Monotype Typography",
+        "9": "Monotype Type Drawing Office - Stanley Morison, Victor Lardent 1932",
+        "13": "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com",
+        "14": "http://www.monotype.com/html/type/license.html"
+      }
+    },
+    {
+      "file": "cour.ttf",
+      "sha256": "6715838c52f813f3821549d3f645db9a768bd6f3a43d8f85a89cb6875a546c61",
+      "nameMetadata": {
+        "0": "Typeface © The Monotype Corporation plc. Data © The Monotype Corporation plc/Type Solutions Inc. 1990-1994. All Rights Reserved",
+        "1": "Courier New",
+        "2": "Regular",
+        "5": "Version 2.82",
+        "7": "Courier™ Trademark of The Monotype Corporation plc registered in certain countries.",
+        "8": "Monotype Typography",
+        "9": "Howard Kettler",
+        "13": "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com",
+        "14": "http://www.monotype.com/html/type/license.html"
+      }
+    },
+    {
+      "file": "courbd.ttf",
+      "sha256": "edf8a7c5bfcac2e1fe507faab417137cbddc9071637ef4648238d0768c921e02",
+      "nameMetadata": {
+        "0": "Typeface © The Monotype Corporation plc. Data © The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved",
+        "1": "Courier New",
+        "2": "Bold",
+        "5": "Version 2.82",
+        "7": "Courier™ Trademark of The Monotype Corporation plc registered in certain countries.",
+        "8": "Monotype Typography",
+        "9": "Howard Kettler",
+        "13": "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com",
+        "14": "http://www.monotype.com/html/type/license.html"
+      }
+    },
+    {
+      "file": "courbi.ttf",
+      "sha256": "66dbfa20b534fba0e203da140fec7276a45a1069e424b1b9c35547538128bbe8",
+      "nameMetadata": {
+        "0": "Typeface © The Monotype Corporation plc. Data © The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved",
+        "1": "Courier New",
+        "2": "Bold Italic",
+        "5": "Version 2.82",
+        "7": "Courier™ Trademark of The Monotype Corporation plc registered in certain countries.",
+        "8": "Monotype Typography",
+        "9": "Howard Kettler",
+        "13": "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com",
+        "14": "http://www.monotype.com/html/type/license.html"
+      }
+    },
+    {
+      "file": "couri.ttf",
+      "sha256": "f3f6b09855b6700977e214aab5eb9e5be6813976a24f894bd7766e92c732fbe1",
+      "nameMetadata": {
+        "0": "Typeface © The Monotype Corporation plc. Data © The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved",
+        "1": "Courier New",
+        "2": "Italic",
+        "5": "Version 2.82",
+        "7": "Courier™ Trademark of The Monotype Corporation plc registered in certain countries.",
+        "8": "Monotype Typography",
+        "9": "Howard Kettler",
+        "13": "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com",
+        "14": "http://www.monotype.com/html/type/license.html"
+      }
+    }
+  ],
+  "substitution": false
+}

@@ -39,12 +39,20 @@ def sync_directory(directory):
         os.close(fd)
 
 
+def durable_directory(directory):
+    if directory.is_dir():
+        return
+    durable_directory(directory.parent)
+    directory.mkdir(exist_ok=True, mode=0o700)
+    sync_directory(directory.parent)
+
+
 def write_once(path, value):
     write_bytes_once(path, encoded(value))
 
 
 def write_bytes_once(path, body):
-    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    durable_directory(path.parent)
     if path.exists():
         require(path.read_bytes() == body, f"immutable evidence differs: {path}")
         return
@@ -199,7 +207,7 @@ class Execution:
     def execute(self, argv, log_name, run_directory=None):
         self.check()
         logs = self.root / "logs"
-        logs.mkdir(exist_ok=True, mode=0o700)
+        durable_directory(logs)
         stem = log_name.replace("/", "_") + "-" + uuid.uuid4().hex
         started = time.monotonic()
         stdout_path, stderr_path = logs / (stem + ".stdout"), logs / (stem + ".stderr")
@@ -343,13 +351,13 @@ class Execution:
                       and (directory / "checkpoint.json").is_file()):
                 require(self.rolling or self.args.retry_incomplete, f"incomplete task retained; use --retry-incomplete: {task['id']}")
                 archived = self.root / "attempts" / task["id"] / uuid.uuid4().hex
-                archived.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                durable_directory(archived.parent)
                 directory.rename(archived)
                 sync_directory(archived.parent)
                 sync_directory(directory.parent)
         if run_needed:
             self.set_phase("RUN")
-            directory.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            durable_directory(directory.parent)
             argv = ["node", str(RUNNER), "run", "core", task["scenario"], str(task["seed"]), task["content"], task["fee"], task["preset"], str(directory)]
             if task["kind"] == "research":
                 argv += ["--experiment", task["experiment"]]
@@ -357,8 +365,8 @@ class Execution:
                 release = self.training_release()
                 settings = release["cells"][task["cell"]]
                 argv += ["--selection-file", str(self.root / settings["file"]), "--selection-sha256", settings["selectionSha256"]]
-            _, invocation = self.execute(argv, "run_" + task["id"], directory)
-            if self.rolling:
+            outcome, invocation = self.execute(argv, "run_" + task["id"], directory)
+            if self.rolling and outcome.get("status") == "COMPLETED":
                 write_once(invocation_path, invocation)
         elif self.rolling and invocation_path.exists():
             invocation = read_json(invocation_path)
@@ -462,7 +470,7 @@ def main(argv=None):
             for task in plan["tasks"]:
                 if task["id"] in execution.accepted:
                     continue
-                execution.current = task["id"]
+                execution.current, execution.phase = task["id"], "ADMISSION"
                 if args.max_runs is not None and execution.executed >= args.max_runs:
                     raise Paused("RUN_COUNT_LIMIT")
                 if args.rolling:

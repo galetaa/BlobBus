@@ -136,7 +136,6 @@ async function launch(loaded: Loaded) {
       if (!isTailscaleIPv4(ip)) throw new Error('INVALID_TAILSCALE_IP')
       dashboardHost = ip
       // Only accept the node's own Tailscale address or verified MagicDNS names.
-      let magicDns = false
       try {
         const status = JSON.parse((await exec('tailscale', ['status', '--json'], {
           timeout: 5000, maxBuffer: 8 * 1024 * 1024,
@@ -146,11 +145,10 @@ async function launch(loaded: Loaded) {
           const name = self.DNSName.toLowerCase().replace(/\.$/, '')
           if (/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.ts\.net$/.test(name)) dnsName = name
         }
-        magicDns = status.CurrentTailnet?.MagicDNSEnabled === true
       } catch { /* IP-only access remains available. */ }
       const shortName = dnsName?.split('.')[0]
       const requested = process.env.BB_TAILSCALE_HOST?.trim().toLowerCase().replace(/\.$/, '')
-      const address = requested || (magicDns ? shortName : undefined) || ip
+      const address = requested || ip
       if (![ip, dnsName, shortName].includes(address)) throw new Error('INVALID_TAILSCALE_HOST')
       tailscaleOrigin = 'http://' + address + ':' + config.gatewayPort
       if (process.env.BB_PUBLIC_ORIGIN && process.env.BB_PUBLIC_ORIGIN !== tailscaleOrigin)

@@ -21,17 +21,25 @@ def safe_file(directory, relative):
     return path
 
 
-def artifact_hashes(directory):
+def artifact_hashes(directory, with_history=False):
     result = read_json(directory / "result.json")
     names = ["manifest.json", "result.json", *[row["file"] for row in result["files"]]]
     for optional in ["training-selection.json", "stop.json", "control.json", "progress.json"]:
         if (directory / optional).exists():
             names.append(optional)
     require(len(names) == len(set(names)), "duplicate evidence file")
-    return {name: sha256_file(safe_file(directory, name)) for name in sorted(names)}
+    if with_history:
+        # Capture the completed group's operational history in addition to the
+        # replayed protocol files. A temporary dedup hardlink can survive a
+        # power loss after the receipt was already published.
+        for path in directory.rglob("*"):
+            require(not path.is_symlink(), "unexpected symlink in group evidence")
+            if path.is_file() and not (path.parent == directory and path.name.startswith(".link-")):
+                names.append(path.relative_to(directory).as_posix())
+    return {name: sha256_file(safe_file(directory, name)) for name in sorted(set(names))}
 
 
-def checked_run(root, task, plan, plan_sha):
+def checked_run(root, task, plan, plan_sha, release=None):
     directory = root / "runs" / task["id"]
     receipt = read_json(safe_file(root, f"receipts/{task['id']}.json"))
     require(receipt["task"] == task and receipt["planSha256"] == plan_sha,
@@ -39,7 +47,7 @@ def checked_run(root, task, plan, plan_sha):
     require(receipt["runtime"] == plan["runtime"] and receipt["analysis"] == plan["analysis"],
             "receipt build/analysis mismatch")
     require(receipt["verification"]["verified"] is True, "receipt lacks independent replay")
-    hashes = artifact_hashes(directory)
+    hashes = artifact_hashes(directory, with_history=receipt.get("artifactCoverage") == "GROUP_HISTORY")
     require(hashes == receipt["artifacts"], f"receipt checksum mismatch: {task['id']}")
     require(receipt["verification"].get("resultSha256") == hashes["result.json"],
             f"replay result checksum mismatch: {task['id']}")
@@ -58,7 +66,7 @@ def checked_run(root, task, plan, plan_sha):
         require(manifest["mode"] == ("training-grid" if task["split"] == "training" else "held-out-selected"),
                 "training/held-out mode mismatch")
         if task["split"] == "held-out":
-            release = checked_training_release(root, plan, plan_sha)
+            release = release or checked_training_release(root, plan, plan_sha)
             require(manifest["selectionSha256"] == release["cells"][task["cell"]]["selectionSha256"],
                     "held-out settings differ from sealed training release")
     else:
@@ -136,16 +144,21 @@ def outcome_summary(policy):
     ) if key in policy}}
 
 
-def analyze(root, plan, plan_sha):
+def analyze(root, plan, plan_sha, check=None):
     design = read_json(PROTOCOL / "design.json")
     settings = design["analysis"]["bootstrap"]
     statuses, completed, failures = [], {}, []
+    release = None
     for task in plan["tasks"]:
+        if check:
+            check()
         receipt = root / "receipts" / (task["id"] + ".json")
         directory = root / "runs" / task["id"]
         if receipt.exists():
             try:
-                completed[task["id"]] = checked_run(root, task, plan, plan_sha)
+                if release is None and task["kind"] == "core" and task["split"] == "held-out":
+                    release = checked_training_release(root, plan, plan_sha)
+                completed[task["id"]] = checked_run(root, task, plan, plan_sha, release=release)
                 status = "VERIFIED"
             except (OSError, KeyError, ValueError, TypeError) as exc:
                 status = "CORRUPTED"
@@ -155,6 +168,8 @@ def analyze(root, plan, plan_sha):
         statuses.append({"task": task["id"], "status": status})
     core = []
     for cell in plan["cells"]:
+        if check:
+            check()
         expected = plan["coverageTarget"]["heldOutSeeds"]
         tasks = [t for t in plan["tasks"] if t.get("cell") == cell["key"] and t["split"] == "held-out"]
         valid = {t["seed"]: completed[t["id"]] for t in tasks if t["id"] in completed}
@@ -180,6 +195,8 @@ def analyze(root, plan, plan_sha):
             groups[key].append(task)
     research = []
     for key, tasks in sorted(groups.items()):
+        if check:
+            check()
         split, scenario, content, fee, pair, series = key
         valid = {t["id"]: completed[t["id"]] for t in tasks if t["id"] in completed}
         item = {"split": split, "scenario": scenario, "content": content, "fee": fee, "pair": pair,

@@ -180,14 +180,22 @@ class Campaign:
             state = "READY"
         view = {"state":state, "verified":len(done), "total":len(plan["tasks"]), "workerActive":busy,
                 "directory":str(self.study), "planSha256":read(self.installation)["planSha256"]}
+        if runner.get("phase") and runner.get("task") == active:
+            view["phase"] = runner["phase"]
         if active:
             view["nextUnverifiedGroup"] = active
             directory = self.study/"runs"/active
             progress = optional(directory/"progress.json")
             if progress:
                 view["progress"] = {k:progress[k] for k in ("phase","offered","modelTimeMs") if k in progress}
-            if (directory/"checkpoint.json").is_file():
-                view["checkpoint"] = str(directory/"checkpoint.json")
+            checkpoint = directory/"checkpoint.json"
+            try:
+                saved = read(checkpoint)
+            except FileNotFoundError:
+                pass
+            else:
+                view["checkpoint"] = str(checkpoint)
+                view["saved"] = {k:saved[k] for k in ("offered","phase") if k in saved}
         if not busy and runner.get("reason") is not None:
             view["reason"] = runner["reason"]
         if not busy and runner.get("reasons"):

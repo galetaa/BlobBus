@@ -24,3 +24,20 @@ python3 -B scripts/stand/engineering.py verify --workspace "$ws" --run-label eng
 ```
 
 The engineering preflight creates private study and environment directories on demand. It records the candidate commit, each command, exit code, output, timestamps and digest in `study/<label>/engineering.sqlite`. A repeat run skips successful checks and keeps previous failures and interrupted attempts. The checks cover frozen inputs, specification consistency, workspace storage and the pinned research plan. `PREFLIGHT_CHECKED` describes these four local checks. The scientific simulation, live-network acceptance and storage capacity pilots have separate requirements in the stand specification.
+
+## Full simulation
+
+From the repository root, use `make run` to start the full 5024-group simulation in the background. The first launch builds and captures the runtime and records the plan SHA-256. Subsequent launches use that same capture. Closing the terminal leaves the worker running.
+
+| Command | Effect |
+| --- | --- |
+| `make run` | Start or resume the campaign. Repeating the command while it runs shows its status. |
+| `make run-status` | Show verified groups, the next unverified group, its progress and whether a worker is active. |
+| `make stop` | Request a checkpoint and wait for the worker to release its lock. If the command reports `PAUSING`, use `make run-status` to check when the pause finishes. |
+| `make demo-stop` | Stop the dashboard and demo services independently of the campaign. |
+
+A verified group has a receipt after independent replay. Within an unfinished group the runner saves its simulation position and output journals. A pause during verification may require repeating that verification. Repeating `make run` keeps existing results and resumes the same plan.
+
+The default location is `.blobbus-stand` next to the repository's shared Git directory. On this machine it is in the BlobBus working directory. Plans, runs, receipts and the worker log are under `study/full-r1`; the captured code and fixtures are under `environment/full-r1-runtime`. The capture uses the installed Node dependencies on this machine. Keep those dependencies and both storage directories across pauses. A custom root can be selected with `STAND_WORKSPACE=/absolute/path` on all three campaign commands.
+
+Disk space is allocated as results arrive. The worker checks space for the next group and its replay, and monitors free space during execution with a 2 GiB floor. If storage stops the campaign, free space on the workspace filesystem before resuming. Counts and durations refer to the local simulation.

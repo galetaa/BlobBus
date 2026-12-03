@@ -1,3 +1,5 @@
+import type { ApplicationManifest } from '@blobbus/config'
+import { checkpointReplay, restoreReplay, type ReplayMaterial } from './replay-checkpoint.js'
 import { registryBatch, type RegistryBatch } from '@blobbus/chain'
 import { address, bytes32, type VerifiedRecord } from '@blobbus/protocol'
 import {
@@ -112,6 +114,13 @@ export class CoreReplay {
         lastLane: null,
       })),
     }
+  }
+  checkpoint(material?: ReplayMaterial): Buffer {
+    return checkpointReplay('core', this, this.calendar, material)
+  }
+  async restore(snapshot: Uint8Array, application: ApplicationManifest, material?: ReplayMaterial) {
+    if (this.tick !== 0 || this.previousOffer !== -1) throw Error('REPLAY_RESTORE_REQUIRES_FRESH_ENGINE')
+    await restoreReplay('core', this, this.calendar, snapshot, application, material)
   }
   offer(record: VerifiedRecord, at: number) {
     if (this.stopped) throw Error('OFFER_AFTER_STOP')

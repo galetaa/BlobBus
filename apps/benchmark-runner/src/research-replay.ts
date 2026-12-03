@@ -1,3 +1,5 @@
+import type { ApplicationManifest } from '@blobbus/config'
+import { checkpointReplay, restoreReplay, type ReplayMaterial } from './replay-checkpoint.js'
 import { registryBatch, type RegistryBatch } from '@blobbus/chain'
 import { address, bytes32, decodeCanonicalBatch, type RecordResult } from '@blobbus/protocol'
 import { coldPredictor, observeBin, observeHead, type FairState } from '@blobbus/scheduler'
@@ -56,6 +58,7 @@ export class ResearchReplay {
   private readonly calendar = new Calendar()
   private readonly clock: ReturnType<typeof failureClock>
   private readonly faults: ReturnType<typeof failureTimeline>
+  private faultClockAt = -1
   private faultIndex = 0
   private tick = 0
   private head = 0
@@ -113,6 +116,14 @@ export class ResearchReplay {
       },
     })
   }
+  checkpoint(material?: ReplayMaterial): Buffer {
+    return checkpointReplay('research', this, this.calendar, material)
+  }
+  async restore(snapshot: Uint8Array, application: ApplicationManifest, material?: ReplayMaterial) {
+    if (this.tick !== 0 || this.previousOffer !== -1) throw Error('REPLAY_RESTORE_REQUIRES_FRESH_ENGINE')
+    await restoreReplay('research', this, this.calendar, snapshot, application, material)
+    if (this.faultClockAt >= 0) this.clock(this.faultClockAt)
+  }
   request(checked: RecordResult, at: number, requestedId?: string) {
     if (this.stopped || at < this.previousOffer || at >= this.plan.timeline.warmup + this.plan.timeline.steady)
       throw Error('INVALID_RESEARCH_OFFER_TIME')
@@ -155,6 +166,7 @@ export class ResearchReplay {
         this.faults[this.faultIndex]?.observedAtMs ?? Infinity)
       if (at > end) break
       const faults = this.clock(at)
+      this.faultClockAt = at
       while (this.faults[this.faultIndex]?.observedAtMs === at)
         this.write('FAULT', this.faults[this.faultIndex++]!)
       for (const depth of faults.reorgDepths) {

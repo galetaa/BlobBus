@@ -33,3 +33,33 @@ python3 scripts/stand/evidence_codec.py decode attempt.frames recovered.jsonl.gz
 The JSON result contains `original_length`, `original_sha256`, `frame_count` and `compared_with_source`. The latter is true for encoding and for verification with an explicit original. A plain verify checks the internal hashes. Cross-object completeness, authenticity and physical encoded-file identity require the outer authenticated manifest and its encoded SHA-256. A successful codec check is a component observation for BB-063 / LS-38. The enclosing controller supplies origin metadata, closure and decoder pins, durable reservations, no-clobber index commits, recovery, offline export and qualification.
 
 The Python API accepts blocking binary streams. `decode(source, None, max_original_bytes=N, compare_with=original)` verifies without writing an extracted file. With an output stream, verified frames are written before the trailer arrives. A caller must keep these bytes in an unpublished candidate until the entire stream and expected external identity pass verification. [Reference implementation](../../scripts/stand/evidence_codec.py) · [Compatibility and failure cases](../../scripts/stand/test_evidence_codec.py)
+
+## Local artifact store
+
+The engineering store ingests immutable files from outside its private root. Ingestion requires a logical relative path and identifiers for the study, task, attempt, policy, artifact and kind. It pins the source bytes and encoding intent, publishes an encoded object by SHA-256, reads back that actual object, verifies it against the open source file and creates a content-addressed artifact manifest. A durable reference binds the caller's artifact ID to the first successful manifest. The same bytes can share one encoded object across several attempts while each attempt retains its own reference. [Store implementation](../../scripts/stand/evidence_store.py)
+
+```bash
+python3 scripts/stand/evidence_store.py ingest ./private-store ./attempt.jsonl.gz \
+  --artifact-id trace-001 --logical-path runs/001/attempt.jsonl.gz --kind journal \
+  --study-id engineering-01 --task-id LS-38 --attempt-id attempt-001 \
+  --policy-id private-original --max-original-bytes 1000000
+python3 scripts/stand/evidence_store.py verify ./private-store --artifact-id trace-001 \
+  --expected-manifest-sha256 "$MANIFEST_SHA256" --max-original-bytes 1000000
+python3 scripts/stand/evidence_store.py extract ./private-store ./recovered.jsonl.gz \
+  --artifact-id trace-001 --expected-manifest-sha256 "$MANIFEST_SHA256" --max-original-bytes 1000000
+```
+
+Save the ingestion result field `manifest_sha256` in the trusted run index and supply it as `MANIFEST_SHA256` for independent verification. References, manifests, decoder sources and framed objects are verified by the reader. A caller that accepts an unpinned reference trusts the local store owner for the initial binding. The destination for extraction must be a new path outside the store.
+
+| Directory | Contents |
+|---|---|
+| `intents/`, `verification-times/` | Durable operation parameters and the timestamp of the first published comparison receipt |
+| `staging/` | At most one active compressed candidate. Retry the identified operation with the same raw file and frame size. |
+| `objects/` | Immutable encoded files under their lowercase hexadecimal SHA-256 |
+| `decoders/` | Exact Python source of the codec under its own SHA-256 |
+| `manifests/` | Canonical JSON receipt indexed by SHA-256, including original length/hash, physical object length/hash, frame size, decoder pin, scope, comparison method and timestamp |
+| `refs/` | One ASCII manifest digest and a newline per artifact ID |
+
+Only one cooperating writer holds the operating-system lock. After interruption within a frame, a retry verifies the surviving prefix against the encoder output and appends the remaining bytes. A prefix mismatch, a changed source or an altered immutable object blocks publication. If the original and the staging candidate match the committed reference after a lost response, retry returns the original digest. Verified artifact references can be read offline while the writer is busy.
+
+The store requires private, operator-owned directories and a local filesystem supporting hard links, file and directory fsync, and flock. It creates private files with mode 0600. The verification command checks the archived decoder against the trusted local reference implementation. The archived decoder can also decode its pinned object directly on a compatible Python 3 installation with stdlib zlib. Packaging that platform runtime, recursively verifying every artifact in a study, mapping schema-specific rows to chunks and enforcing allocation quotas belong to the full stand implementation. [Store verification cases](../../scripts/stand/test_evidence_store.py)

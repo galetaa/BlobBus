@@ -8,53 +8,55 @@ from pathlib import Path
 from unittest.mock import patch
 
 from acceptance import check_capabilities, check_coverage
-from bundle import ROOT, RECOVERY_INPUTS, MAIN_EVIDENCE_INPUTS, git, members, sha, source_files, source_paths
+from bundle import ROOT, RECOVERY_INPUTS, MAIN_EVIDENCE_INPUTS, git, members, source_files, source_paths
 from verify import check_migrations
 from prepare import publish
 
 
 class ReleaseReviewTests(unittest.TestCase):
+    def check_optional_inputs(self, manifest, target, invalid):
+        # Both revisions belong to this temporary repository, including on a
+        # shallow CI checkout. Selection uses real Git objects and file modes.
+        with tempfile.TemporaryDirectory() as folder, patch("bundle.ROOT", Path(folder)):
+            root = Path(folder)
+            git("init", "--quiet")
+            member = root / target
+            member.parent.mkdir(parents=True)
+            member.write_bytes(b"synthetic release input")
+            (member.parent / "link").symlink_to(member.name)
+            def snapshot():
+                git("add", "--all")
+                git("-c", "user.name=Release Test", "-c", "user.email=release@example.invalid",
+                    "-c", "commit.gpgSign=false", "commit", "-qm", "Synthetic input revision")
+                return git("rev-parse", "HEAD").decode().strip()
+            old = snapshot()
+            self.assertNotIn(target, source_files(old))
+            listing = root / manifest
+            listing.parent.mkdir(parents=True)
+            listing.write_text(target + "\n")
+            current = snapshot()
+            self.assertIn(target, source_files(current))
+            self.assertNotIn(target, source_files(old))
+            for mutation in ["", target + "\n" + target + "\n", *invalid]:
+                with self.subTest(manifest=manifest, contents=mutation):
+                    listing.write_text(mutation)
+                    with self.assertRaises(ValueError):
+                        source_paths(snapshot())
+
     def test_main_evidence_is_explicit_regular_and_does_not_expand_old_releases(self):
-        commit = git("rev-parse", "HEAD").decode().strip()
-        name = "infra/evidence/main-continuation-2026-11-30/branch-origin.json"
-        self.assertNotIn(name, source_paths("78ee25a045712d1d5334f5e93a2c5436db013a1f"))
-        contents = (name + "\n").encode()
-        def with_list(*args):
-            if args == ("ls-tree", commit, "--", MAIN_EVIDENCE_INPUTS):
-                return b"present"
-            if args == ("show", commit + ":" + MAIN_EVIDENCE_INPUTS):
-                return contents
-            return git(*args)
-        with patch("bundle.git", side_effect=with_list):
-            self.assertIn(name, source_files(commit))
-            for mutation in [b"", (name + "\n" + name + "\n").encode(),
-                             b"infra/evidence/main-invalid/../credentials.json\n",
-                             b"infra/evidence/main-continuation-2026-11-30/missing.json\n",
-                             b"infra/evidence/main-continuation-2026-11-30/\n"]:
-                contents = mutation
-                with self.assertRaises(ValueError):
-                    source_paths(commit)
+        target = "infra/evidence/main-fixture/qualification.json"
+        self.check_optional_inputs(MAIN_EVIDENCE_INPUTS, target, [
+            "infra/evidence/main-invalid/../credentials.json",
+            "infra/evidence/main-fixture/missing.json", "infra/evidence/main-fixture/",
+            "infra/evidence/main-fixture/link",
+        ])
 
     def test_transition_rehearsal_input_is_packaged_without_expanding_old_candidates(self):
-        commit = git("rev-parse", "HEAD").decode().strip()
-        archive = "infra/evidence/release-electra-78ee25a/candidate.tar.gz"
-        self.assertEqual(sha(ROOT / archive), "2280dbd5525cf7c5a587f8f6545fd25d6e8dddce534f1b30753fbd2803e765e2")
-        self.assertNotIn(archive, source_paths("78ee25a045712d1d5334f5e93a2c5436db013a1f"))
-        # Model the next commit's new list while checking real Git blob selection.
-        contents = (ROOT / RECOVERY_INPUTS).read_bytes()
-        def with_list(*args):
-            if args == ("ls-tree", commit, "--", RECOVERY_INPUTS):
-                return b"present"
-            if args == ("show", commit + ":" + RECOVERY_INPUTS):
-                return contents
-            return git(*args)
-        with patch("bundle.git", side_effect=with_list):
-            self.assertIn(archive, source_files(commit))
-            for mutation in [b"", (archive + "\n" + archive + "\n").encode(), b"infra/evidence/../credentials/candidate.tar.gz\n",
-                             b"infra/evidence/release-missing/candidate.tar.gz\n"]:
-                contents = mutation
-                with self.assertRaises(ValueError):
-                    source_paths(commit)
+        target = "infra/evidence/release-fixture/candidate.tar.gz"
+        self.check_optional_inputs(RECOVERY_INPUTS, target, [
+            "infra/evidence/../credentials/candidate.tar.gz",
+            "infra/evidence/release-missing/candidate.tar.gz",
+        ])
 
     def test_release_preserves_the_documented_make_entrypoint(self):
         commit = git("rev-parse", "HEAD").decode().strip()

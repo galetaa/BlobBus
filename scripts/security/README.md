@@ -25,7 +25,9 @@ pnpm security:scan -- --trivy /private/tools/trivy \
 
 Для `--scope images|all` scanner подготавливает Java artifact index до начала offline-проверок, записывает SHA-256 и metadata обеих баз в `result.json` и сверяет байты после завершения. Для Java index применяется его опубликованный срок `NextUpdate`. Уязвимости определяются по vulnerability DB с прежним лимитом возраста 48 часов. Свежий cache без Java index ранее останавливал разбор JAR в genesis-generator. С полным index на закреплённом образе обнаружены 341 HIGH и 13 CRITICAL.
 
-Проверенный кандидат PostgreSQL 17.12 Alpine 3.24 с digest `sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73` содержит 39 HIGH и 1 CRITICAL. Проверенный последний образ Legacy MinIO 2025.7.23-debian-12-r5 совпадает с текущим digest и содержит 425 блокирующих находок. Квалификация образов остаётся открытой. [Результаты исходного GitHub Actions запуска](https://github.com/galetaa/BlobBus/actions/runs/47380280474)
+В исходном запуске кандидат PostgreSQL 17.12 Alpine 3.24 с digest `sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73` содержал 39 HIGH и 1 CRITICAL. Образ Legacy MinIO 2025.7.23-debian-12-r5 содержал 425 блокирующих находок. [Результаты исходного запуска](https://github.com/galetaa/BlobBus/actions/runs/47380280474).
+
+В повторном запуске с образами BlobBus из GHCR прошли все восемь проверок Trivy. Они охватили исходное дерево, три образа для Electra на amd64 и два образа хранилищ на amd64 и arm64. Для SILO отчёт каждой архитектуры сохраняет одну исходную HIGH и решение по исправлению, привязанное к точному digest. [Результаты проверок и публикаций](../../R1_STATUS.md), [проверка исправления SILO](silo-review.md).
 
 ## Установленные ограничения на 30 ноября 2026 года
 

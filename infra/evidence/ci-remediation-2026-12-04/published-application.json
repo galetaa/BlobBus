@@ -1,0 +1,125 @@
+{
+  "format": "blobbus-application-qualification-v1",
+  "outcome": "PASSED",
+  "observedAt": "2026-12-04T19:03:15.290Z",
+  "sourceCommit": "320bf7d504cd73663dda9e2db06b898666ff680a",
+  "sourceSha256": {
+    "infra/m0/devnet.yaml": "443d35ec2ae0a16327d76b114a07114c62c77203d95967e9ee931eea321c2437",
+    "infra/m0/electra-current.json": "3bc66d93737186a70b407e01fbc9c2b0513ed6ead0696c9b9b9a9a619350f056",
+    "infra/m0/run.sh": "c82e3fda8ad63c73cd40df060c23d1c59670f1f43c04c6ea4592dce22d80f6c3",
+    "contracts/scripts/deploy.mts": "496aaf7401841f0cae0057c750397396d4cd83ca7d21a734e4d04dc3027d2408",
+    "packages/ops/src/doctor.ts": "355010ea7ad7175c4f892a754c25ff0c0f6b7d11003c8ed664f8684382549da9",
+    "packages/ops/test/dev.integration.mjs": "1f3ebac4af8940d222c50cbae6b380af6b480a43148e1bcfac913d6e92f5cf0a",
+    "packages/ops/test/consumer-qualification.mjs": "d31ad6fd1c6a7c30d1d99feb5c33664bd42cc491599a8a77069b458c7807aa65",
+    "infra/compose/compose.yaml": "6343e420fafae9c7b4264babfa4a06fbf6fcf0c4c579f569976e0df9f89b2685"
+  },
+  "qualificationProfile": "local-full",
+  "executionClient": "Geth/v1.16.9-stable-95665d57/linux-amd64/go1.27.4",
+  "consensusClient": "Lighthouse/v8.1.3-176cce5/x86_64-linux",
+  "applicationProfile": "local-demo",
+  "chainMode": "local-electra",
+  "activeFork": "electra",
+  "chainId": "4311928",
+  "genesisHash": "0x31c2f5c439a6843bcfb9a997d9c0df920fc3db60074abb352a5a8f5388c5191f",
+  "registry": "0xdeed708ec7d1d8eb7c34c99aef8613394878c709",
+  "deploymentTx": "0x1a880db8d9362173fb34a9fe56f4ae052632564fb464127b486c82f9ca1b020f",
+  "registryContractSourceCommit": "4598a0b69bb5e607e04cf00ca8395d173d5f420a",
+  "imagePlatform": "linux/amd64",
+  "images": {
+    "geth": {
+      "image": "ghcr.io/galetaa/blobbus-geth@sha256:5fae02ff2205567f610c0c9c02cf2d740c83a03756e64691d0fd045de8538722",
+      "configDigest": "sha256:338b12ab9d778b7a6a885fd902e9f3ce244926c15b62ad9871ee55c624a313af",
+      "status": "running"
+    },
+    "lighthouse": {
+      "image": "ghcr.io/galetaa/blobbus-lighthouse@sha256:52c541f4edd3a8009070d08e313f3351dccd5c7010ac116dc1f30b8bb8ba07b8",
+      "configDigest": "sha256:95cf1933d43f7e5b663920cfc1c6b198bf84d445796738fbbd7c0447150246a7",
+      "status": "running"
+    },
+    "genesis": {
+      "image": "ghcr.io/galetaa/blobbus-genesis@sha256:64fbb01a96a17b73ffeae1c1baae59b37619e5172273584addb8473dd562d8e0",
+      "configDigest": "sha256:ce458128a207ddd1861011c249c69ce5e4f677ea6d03744c8c7d440c8d6b7dd7",
+      "status": "exited"
+    },
+    "postgres": {
+      "image": "ghcr.io/galetaa/blobbus-postgres@sha256:96844ddf3a651d4ea1398557b0d335026eaac1df4e367e7843ef37ce2c740027",
+      "configDigest": "sha256:dd6bcf5a782d3590704cfe452ff660e36f1d83e73b7f6b81823752f9bb4e3afd",
+      "status": "running"
+    },
+    "minio": {
+      "image": "ghcr.io/galetaa/blobbus-minio@sha256:f30da29e8a7f5982b39b43d3fc00a941e47314ba8ebe7965be7d4acec75f0212",
+      "configDigest": "sha256:25b73d3780587ae1cae9ba71d70eb3a66f85e61813c21527c4fd0a7aa6b8c398",
+      "status": "running"
+    }
+  },
+  "publishedLighthouse": {
+    "workflowRun": "47400066829",
+    "sourceCommit": "a90b964bdc77822d3dbdb8745c10da5d936da4ed",
+    "image": "ghcr.io/galetaa/blobbus-lighthouse@sha256:52c541f4edd3a8009070d08e313f3351dccd5c7010ac116dc1f30b8bb8ba07b8",
+    "configDigest": "sha256:95cf1933d43f7e5b663920cfc1c6b198bf84d445796738fbbd7c0447150246a7"
+  },
+  "eventId": "0x1d503b3dac1056a63b23e2c8f96f4167ab393c69e19817e6092c3eeea12462a6",
+  "browserReceiptObserved": true,
+  "admission": {
+    "state": "QUEUED",
+    "crypto_result": "VALID",
+    "signature_bytes": 65
+  },
+  "occurrence": {
+    "blockNumber": "13",
+    "blockHash": "0xcb0c9463794dd927011bed879913c04b0b30129ac50bc651712adacf0e4f88ab",
+    "transactionHash": "0xf761f2da9e00cc0827e35968582fe64293d60040acf53cfde7c6f58571e7ba6e",
+    "transport": "BLOB",
+    "chainState": "FINALIZED",
+    "availability": "AVAILABLE",
+    "observedAt": "2026-12-04T18:51:45.955Z",
+    "finalizedAt": "2026-12-04T19:03:15.290Z"
+  },
+  "blob": {
+    "slot": "13",
+    "index": "0",
+    "blobBytes": 131072,
+    "batchBytes": 960,
+    "verifiedVersionedHash": "0x010ee6e9560b216d9994c5eabafe755151711a5a52635a8857565cff8ab3a34b"
+  },
+  "reader": {
+    "batchStatus": "VALID",
+    "recordValidity": "VALID",
+    "authenticAuthorized": true,
+    "retrievalState": "DONE",
+    "archiveCopyStateWhenRead": "PENDING",
+    "verifiedVersionedHash": "0x010ee6e9560b216d9994c5eabafe755151711a5a52635a8857565cff8ab3a34b"
+  },
+  "settlement": {
+    "state": "SETTLED",
+    "resolution": "FINAL_SUCCESS",
+    "executionWei": "20308976887572",
+    "blobWei": "131072",
+    "finalizedWei": "20308977018644"
+  },
+  "consumer": {
+    "jobState": "CREATED",
+    "ackState": "ACKNOWLEDGED",
+    "localCursor": "1",
+    "remoteCursor": "1"
+  },
+  "afterRestart": {
+    "draftPreserved": true,
+    "ownerSessionPreserved": true,
+    "contextIdsPreserved": true,
+    "receiptFinalized": true
+  },
+  "evidenceSha256": {
+    "application.json": "1a4ddeddce0180c3994c42124b86d35177f8a3aa373d489ebe2d6dc28adc7752",
+    "application.tap": "55d5dda21d43ffb9333f3259cabb2817589b4adf8f05cd8428956a6f34fe24c1",
+    "result.json": "a45f9d7e7cfacd0f5f9d0bff4f8780526d658b66f0604168e32a375aee2de678",
+    "deployment.json": "607e0fca14ebe24b0e5b5968b49a24388318f2a55490ad7a8226f7a1a86f1973",
+    "registry-observation.json": "358dd25c3dc070c663aa8cb6414a2bf13791505bc94c8a0d5549318d518870dd",
+    "admission-receipt.png": "b1cfcc2fa650f9e0272afb09699b1032351ee77fb7eafb0eb0e976547b084451"
+  },
+  "applicationTest": {
+    "passed": 1,
+    "failed": 0,
+    "durationMs": 767758.119726
+  }
+}

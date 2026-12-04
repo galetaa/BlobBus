@@ -78,26 +78,24 @@ try {
   for (;;) {
     if (service.exitCode !== null || Date.now() > deadline)
       throw new Error('MINIO_NOT_READY')
-    try {
-      if (
-        (
-          await globalThis.fetch(endpoint + '/minio/health/ready', {
-            signal: globalThis.AbortSignal.timeout(1000),
-          })
-        ).ok
-      )
+    const ready = await globalThis.fetch(endpoint + '/minio/health/ready', {
+      signal: globalThis.AbortSignal.timeout(1000),
+    }).then(response => response.ok, () => false)
+    if (ready) {
+      try {
+        await s3.send(new CreateBucketCommand({
+          Bucket: bucket,
+          ObjectLockEnabledForBucket: true,
+        }))
         break
-    } catch {
-      /* not listening yet */
+      } catch (error) {
+        // MinIO can serve the health endpoint before the S3 object layer opens.
+        if (error?.$metadata?.httpStatusCode !== 503 || error.name !== 'XMinioServerNotInitialized')
+          throw error
+      }
     }
     await delay(150)
   }
-  await s3.send(
-    new CreateBucketCommand({
-      Bucket: bucket,
-      ObjectLockEnabledForBucket: true,
-    }),
-  )
   await s3.send(
     new PutObjectLockConfigurationCommand({
       Bucket: bucket,

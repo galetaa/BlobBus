@@ -57,12 +57,15 @@ jobs:
       - run: pnpm test:campaign
       - run: pnpm test:backup:cloud
       - run: pnpm test:cloud
-      - name: Qualify S3 conditional writes, recovery and retention on local MinIO
+      - name: Qualify S3 conditional writes, recovery and retention on the pinned archive server
         env:
           BB_MINIO_BIN: ${{ runner.temp }}/archive-bin/minio
         run: |
           mkdir -p "$(dirname "$BB_MINIO_BIN")"
-          GOBIN="$(dirname "$BB_MINIO_BIN")" go install github.com/minio/minio@v0.0.0-20251015172955-9e49d5e7a648
+          image=$(node --input-type=module -e "import fs from 'node:fs'; import yaml from 'js-yaml'; console.log(yaml.load(fs.readFileSync('infra/compose/compose.yaml', 'utf8')).services.minio.image)")
+          container=$(docker create --network none "$image")
+          trap 'docker rm -v "$container" >/dev/null' EXIT
+          docker cp -L "$container:/opt/bitnami/minio/bin/minio" "$BB_MINIO_BIN"
           pnpm test:archive
           pnpm test:backup:archive
       - name: Install Chromium for dashboard tests

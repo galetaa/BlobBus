@@ -55,6 +55,7 @@
         "archiveSha256": "a4e467abc4fedda6df0652e7129d725824021284525467d8f0c4be43aade8588",
         "retentionSha256": "08b5fa4729d1ea21b48515e5ff4f81dc8b54f419ed25e2ecace0488321eb6708"
       }
-    }
+    },
+    "indexDigest": "sha256:f30da29e8a7f5982b39b43d3fc00a941e47314ba8ebe7965be7d4acec75f0212"
   }
 }

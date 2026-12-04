@@ -18,6 +18,8 @@ import time
 import threading
 import uuid
 
+from campaign_eta import duration, estimate_remaining
+
 ROOT = Path(__file__).resolve().parents[2]
 ANALYSIS = Path("apps/benchmark-runner/analysis")
 GROUPS = 5024
@@ -276,7 +278,12 @@ class Campaign:
         if not self.installation.exists():
             return {"state": "NOT_STARTED", "verified": 0, "total": GROUPS, "overallPercent": 0.0}
         plan = read(self.study / "plan.json")
-        runner = optional(self.study / "status.json")
+        try:
+            with (self.study / "status.json").open() as stream:
+                runner = json.load(stream)
+                phase_started = os.fstat(stream.fileno()).st_mtime
+        except FileNotFoundError:
+            runner, phase_started = {}, 0
         service = optional(self.control / "service.json")
         receipts = self.study / "receipts"
         done = {
@@ -326,6 +333,7 @@ class Campaign:
             }
         if runner.get("phase") and runner.get("task") == active:
             view["phase"] = runner["phase"]
+        completed_fraction = 0
         if active:
             view["nextUnverifiedGroup"] = active
             directory = self.study / "runs" / active
@@ -360,9 +368,25 @@ class Campaign:
                     sample = saved
             if sample:
                 design = read(self.runtime / "apps/benchmark-runner/protocol/design.json")
+                if phase == "RUN":
+                    completed_fraction = min(
+                        1, sample["modelTimeMs"] / design["analysis"]["censorAtMs"]
+                    )
                 measured = model_phase_progress(sample, design)
                 if measured:
                     view["phaseProgress"] = {"operation": phase, **measured}
+        phase = view.get("phase")
+        elapsed = 0
+        if (
+            phase in ("RUN", "VERIFY")
+            and runner.get("status") == "RUNNING"
+            and state == "RUNNING"
+            and phase_started >= service.get("startedAt", 0)
+        ):
+            elapsed = max(0, now - phase_started)
+        view["eta"] = estimate_remaining(tasks, done, receipts, phase, elapsed, completed_fraction)
+        if not active and state != "COMPLETE":
+            view["eta"]["campaignSeconds"] = None
         if not busy and runner.get("reason") is not None:
             view["reason"] = runner["reason"]
         if not busy and runner.get("reasons"):
@@ -521,6 +545,24 @@ def format_status(view):
         if label == "RUN" and view.get("progress"):
             label += " / " + view["progress"]["phase"]
         rows.append(("Group phase", label))
+    if eta := view.get("eta"):
+        if view.get("nextUnverifiedGroup"):
+            group_time = duration(eta["groupSeconds"])
+            if eta.get("phaseOverEstimate"):
+                group_time = (
+                    "Verification taking longer than estimated"
+                    if view.get("phase") == "VERIFY"
+                    else group_time + " for verification + remaining run time"
+                )
+            rows.append(("Group time left (est.)", group_time))
+        total_time = duration(eta["campaignSeconds"])
+        if not view.get("nextUnverifiedGroup") and view["state"] != "COMPLETE":
+            total_time = "All groups verified, final report pending"
+        elif eta.get("phaseOverEstimate") and eta["campaignSeconds"] is None:
+            total_time = "Final group taking longer than estimated"
+        if eta.get("extrapolatedGroups"):
+            total_time += f"  ({eta['extrapolatedGroups']:,} groups extrapolated)"
+        rows.append(("Campaign left (est.)", total_time))
     if speed := view.get("speed"):
         rate = speed.get("offeredEventsPerSecond")
         rows.append(

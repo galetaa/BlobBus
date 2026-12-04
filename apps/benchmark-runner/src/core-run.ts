@@ -13,7 +13,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { coreProfile, json } from './core-profile.js'
+import { coreProfile } from './core-profile.js'
 import { coreOptions, previewCore } from './core-preview.js'
 export { json } from './core-profile.js'
 import { cohort } from './cohort.js'

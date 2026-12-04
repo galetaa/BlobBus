@@ -180,29 +180,28 @@ test('Workspace BFF with separate control/application databases checks current s
     await (
       await import('../dist/web.js')
     ).mountWeb(api, 'local-demo', 'Локальная проверка workspace', true)
-    await api.listen({ host: '127.0.0.1', port })
   }
+  await api.listen({ host: '127.0.0.1', port })
   t.after(() => api.close())
-  async function client(login, password) {
-    const r = await api.inject({
-      method: 'POST',
-      url: '/bff/v1/auth/login',
-      headers: { origin },
-      payload: { login, password },
+  // The local HTTP policy checks the actual receiving interface as well as Origin and Host.
+  async function request(method, path, headers, payload) {
+    const response = await globalThis.fetch(origin + '/bff/v1/' + path, {
+      method,
+      headers: { origin, ...headers, ...(payload === undefined ? {} : { 'content-type': 'application/json' }) },
+      body: payload === undefined ? undefined : JSON.stringify(payload),
     })
+    const body = await response.text()
+    return { statusCode: response.status, headers: response.headers, body, json: () => JSON.parse(body) }
+  }
+  async function client(login, password) {
+    const r = await request('POST', 'auth/login', {}, { login, password })
     assert.equal(r.statusCode, 200, r.body)
     const headers = {
-      origin,
-      cookie: r.headers['set-cookie'].split(';')[0],
+      cookie: r.headers.get('set-cookie').split(';')[0],
       'x-csrf-token': r.json().csrfToken,
     }
     return (method, path, body, idempotencyKey = randomUUID(), extra = {}) =>
-      api.inject({
-        method,
-        url: '/bff/v1/' + path,
-        headers: { ...headers, 'idempotency-key': idempotencyKey, ...extra },
-        ...(body ? { payload: body } : {}),
-      })
+      request(method, path, { ...headers, 'idempotency-key': idempotencyKey, ...extra }, body)
   }
   const owner = await client('owner.ws', pass),
     a = await client('viewer.ws', viewerPass),

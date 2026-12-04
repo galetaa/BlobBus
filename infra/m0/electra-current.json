@@ -9,9 +9,9 @@
     "eth_getBlockByHash"
   ],
   "ticket": "BB-001",
-  "observedAt": "2026-12-04T18:05:22.135Z",
+  "observedAt": "2026-12-04T18:50:45.381Z",
   "inputsSha256": {
-    "devnet.yaml": "929e26e86fe86b5a5c4600192fb7570543d05f7a8ec402f167c5bd9149e1d439",
+    "devnet.yaml": "443d35ec2ae0a16327d76b114a07114c62c77203d95967e9ee931eea321c2437",
     "pnpm-lock.yaml": "8151a6acde11c90f8fc7f506140c0e0c0999c44aa1a59fe166c5d9933b2b4cba",
     "qualify.mts": "f0815f5962f409608b83c7a3194c9ac10ab3942fae13f4d8c77814d827119141",
     "probe.mts": "4f1ee45ed228ce974c6940c31d61cd86a9cd85db3f410d06d8e46d515f3cdd33",
@@ -19,9 +19,9 @@
     "run.sh": "c82e3fda8ad63c73cd40df060c23d1c59670f1f43c04c6ea4592dce22d80f6c3"
   },
   "chainId": "4311928",
-  "genesisHash": "0x6fd0599830443b3ef1da804c705b1fc82e1e86747dd11a5e2747f2f91c006e55",
+  "genesisHash": "0x66c4fb65c89d33d4991f5e41137f5b9b890f88207d098b61dbb7fa69b96cc136",
   "consensusGenesis": {
-    "genesis_time": "1796407504",
+    "genesis_time": "1796410227",
     "genesis_validators_root": "0xd61ea484febacfae5298d52a2b581f3e305a51f3112a9241b968dccf019f7b11"
   },
   "activeFork": "electra",
@@ -31,10 +31,11 @@
     "CAPELLA_FORK_EPOCH": "0",
     "DENEB_FORK_EPOCH": "0",
     "ELECTRA_FORK_EPOCH": "0",
-    "FULU_FORK_EPOCH": "18446744073709551615"
+    "FULU_FORK_EPOCH": "18446744073709551615",
+    "GLOAS_FORK_EPOCH": "18446744073709551615"
   },
   "executionClient": "Geth/v1.16.9-stable-95665d57/linux-amd64/go1.27.4",
-  "consensusClient": "Lighthouse/v7.1.0-cfb1f73/x86_64-linux",
+  "consensusClient": "Lighthouse/v8.1.3-176cce5/x86_64-linux",
   "node": "v22.21.1",
   "architecture": "x64",
   "viem": "2.58.8",
@@ -44,9 +45,9 @@
   "retrievalPath": "/eth/v1/beacon/blob_sidecars/{slot}",
   "transactions": [
     {
-      "hash": "0x34a52c6e4d4798ee906e437ddb2965a9459eef1002575c2960cd42ade259ccc4",
+      "hash": "0xaacedae582a07856eab6b15c8f82c6ca41a3b25f607f723366d464f280793ed0",
       "type": "eip1559",
-      "blockHash": "0xb1ae9d130206d176dc5644c2f1004685898782f5f003e20146e58456e75b3e91",
+      "blockHash": "0x25e1ecb0b20c939586600fb575606e97c0e9afca70486628e016295305b1a881",
       "blockNumber": "2",
       "receiptStatus": "success",
       "input": "0x426c6f624275732042422d303031207472616e73706f72742070726f6265207631",
@@ -54,9 +55,9 @@
       "effectiveGasPrice": "766625000"
     },
     {
-      "hash": "0x589b54611717418ccc958f229b37c438e25d9c9f25428dbb1688688545e5e0c1",
+      "hash": "0x1f437ce9e5a0f9fbaeeaff67f548d1539419e3ff0d1c8d4552c59a61c6bb277e",
       "type": "eip4844",
-      "blockHash": "0x30d4e711710a6b267df639907139d9872b08bb8760354a5a2d526de245d60117",
+      "blockHash": "0xf902404c650bdf1e9b21cfd88f1ae91cb2a3b9f00a49ba0a0491393beddf0553",
       "blockNumber": "3",
       "receiptStatus": "success",
       "input": "0x42422d303031",

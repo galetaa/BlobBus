@@ -86,6 +86,9 @@ export async function freezeEventSearch(
   if (occurrences.length)
     conditions.push(`EXISTS(SELECT 1 FROM reader.event_occurrence_states o
     WHERE o.context_id=e.context_id AND o.event_id=e.event_id AND ${occurrences.join(' AND ')})`)
+  // Fresh catalogue statistics can trigger LLVM compilation even for a handful of events.
+  // This interactive query shares a three-second snapshot deadline.
+  await c.query('SET LOCAL jit = off')
   const result = await c.query(
     `WITH permitted AS MATERIALIZED (
        SELECT decode(g.producer,'hex') producer,g.epoch,g.class FROM jsonb_to_recordset($3::jsonb) AS g(producer text,epoch numeric,class smallint)

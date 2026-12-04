@@ -55,6 +55,37 @@ class SecurityGateTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "JAVA_DATABASE_STALE"):
                     scan.prepare_database(*args)
 
+    def test_candidate_requires_exact_local_image_and_nonempty_inventory(self):
+        image = "sha256:" + "a" * 64
+        for reported, packages, expected in [(image, [], "EMPTY_PACKAGE_INVENTORY"),
+                                              ("wrong", [{"Name": "example"}], "IMAGE_ID_MISMATCH"),
+                                              (image, [{"Name": "example"}], None)]:
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for name in ["db/trivy.db", "java-db/trivy-java.db"]:
+                    path = root / name
+                    path.parent.mkdir()
+                    path.write_bytes(b"fixture")
+                def execute(command, log, timeout):
+                    out = Path(command[command.index("--output") + 1])
+                    if "convert" in command:
+                        out.write_text(json.dumps({"components": [{"name": "example"}]}))
+                    else:
+                        self.assertEqual(command[command.index("--image-src") + 1], "docker")
+                        self.assertEqual(command[-1], image)
+                        out.write_text(json.dumps({"Metadata": {"ImageID": reported},
+                                                   "Results": [{"Packages": packages}]}))
+                    return 0
+                with patch.object(scan, "digest", return_value=scan.LOCK["binarySha256"]), \
+                     patch.object(scan, "source_pins", return_value=[]), \
+                     patch.object(scan, "prepare_database", return_value={"sha256": scan.LOCK["binarySha256"]}), \
+                     patch.object(scan, "execute", side_effect=execute):
+                    status = scan.scan(root / "trivy", root, root / "out", "candidate", False, image)
+                check = json.loads((root / "out/result.json").read_text())["checks"][0]
+                self.assertEqual(check.get("reason"), expected)
+                self.assertEqual(status, 2 if expected else 0)
+                self.assertEqual((root / "out/sbom.cdx.json").is_file(), expected is None)
+
     def test_all_runtime_images_are_digest_pinned(self):
         images = scan.image_inventory()
         self.assertGreaterEqual(len(images), 5)

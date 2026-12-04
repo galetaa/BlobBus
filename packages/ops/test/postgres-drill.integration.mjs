@@ -10,7 +10,7 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import pg from 'pg'
-import { migrateStore } from '@blobbus/db/migrations'
+import { migrateStore, verifyStore } from '@blobbus/db/migrations'
 
 const exec = promisify(execFile)
 const script = fileURLToPath(new URL('../src/recovery-cli.ts', import.meta.url))
@@ -244,11 +244,11 @@ test('A migrated publisher, reader and control snapshot restores to a separate c
     const data = await readFile(join(retained.path, member))
     assert.equal(data.includes('SYNTHETIC-DIGEST'), false)
   }
-  assert.deepEqual(await migrateStore(pool, 'publisher'), {
-    previousVersion: 11,
-    version: 18,
-    applied: 7,
-  })
+  const upgraded = await migrateStore(pool, 'publisher')
+  assert.equal(upgraded.previousVersion, 11)
+  assert.ok(upgraded.version >= 20)
+  assert.equal(upgraded.applied, upgraded.version - upgraded.previousVersion)
+  await verifyStore(pool, 'publisher')
   await pool.query(
     "UPDATE publisher.signer_accounts SET paused_reason='RECONCILE_REQUIRED'",
   )

@@ -157,7 +157,7 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
                         check.update(state="BLOCKED", reason="IMAGE_ID_MISMATCH")
                     if scope == "candidate" and check["state"] == "PASSED":
                         sbom = private / "sbom.cdx.json"
-                        code = execute(common + ["convert", "--format", "cyclonedx", "--output",
+                        code = execute([str(trivy), "convert", "--format", "cyclonedx", "--output",
                                                  str(sbom), str(report)], logfile, 120)
                         if code or not json.loads(sbom.read_text()).get("components"):
                             check.update(state="BLOCKED", reason="SBOM_UNAVAILABLE")

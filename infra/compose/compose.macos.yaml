@@ -14,7 +14,7 @@ x-container: &container
   profiles: [local-demo]
 x-pg: &pg
   <<: *container
-  image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+  image: ghcr.io/galetaa/blobbus-postgres@sha256:96844ddf3a651d4ea1398557b0d335026eaac1df4e367e7843ef37ce2c740027
   user: "999:999"
 x-minio: &minio
   <<: *container

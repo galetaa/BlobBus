@@ -6,7 +6,7 @@ SHA-256 точных UTF-8 bytes. MANIFEST.md исключён из собств
 |---|---:|---|
 | [BlobBus_TZ_FULL.md](BlobBus_TZ_FULL.md) | 1455777 | `51385e498f5c119c4058bb13bb57a601e8dd0aa9c3a550a5d9321b20943d5429` |
 | [CHANGELOG.md](CHANGELOG.md) | 37358 | `8e43e2417119becc197d4177bbc1ca16f4505b391178a5f48aef3dc1167ec0cf` |
-| [README.md](README.md) | 33704 | `c4def2bd452c25d80371e426bf09f22b34e2fa3fe8d9cfa984fcc9ec92368d6c` |
+| [README.md](README.md) | 34194 | `f29f9633ca2c7652fdec99a5fdb5eae8fde64431e9b7da05ca43e20a96987e20` |
 | [SPEC_BASELINE.md](SPEC_BASELINE.md) | 28317 | `c02ddbbe18b4c46cad91a7fbdc4695ac57b2e886e3c8a9be58c0f695e4f4da8c` |
 | [appendices/A_GLOSSARY.md](appendices/A_GLOSSARY.md) | 5591 | `ca9722a04b6187408b2171c8b6c769f0bc2413fda52aeadf3643135759fe87e9` |
 | [appendices/B_CONFIGURATION.md](appendices/B_CONFIGURATION.md) | 8988 | `b5066aa80572fa0c455b3090dab273bc3e2c38daffbecf10f4c02ee518e34f7c` |

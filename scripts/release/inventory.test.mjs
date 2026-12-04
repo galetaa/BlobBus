@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { load } from 'js-yaml'
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -58,14 +59,14 @@ test('release inventory describes the installed package versions, scoped depende
       assert.match(hash.content, /^[a-f0-9]+$/)
     }
   }
-  assert.ok(
-    bom.components.some(
-      (c) =>
-        c.type === 'container' &&
-        c.name.startsWith('postgres:') &&
-        c.hashes[0].alg === 'SHA-256',
-    ),
+  const compose = load(await readFile(join(root, 'infra/compose/compose.yaml'), 'utf8'))
+  const postgres = bom.components.find(
+    (component) => component['bom-ref'] === 'oci:' + compose.services.postgres.image,
   )
+  assert.equal(postgres?.type, 'container')
+  assert.deepEqual(postgres.hashes, [
+    { alg: 'SHA-256', content: compose.services.postgres.image.split('@sha256:')[1] },
+  ])
   assert.ok(
     bom.dependencies.some(
       (d) =>

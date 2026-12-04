@@ -1,0 +1,21 @@
+{
+  "scenario": "BB-001 isolated Electra calldata and blob probe",
+  "enclave": "blobbus-m0-ar7lne",
+  "fork": "electra",
+  "inputs": {
+    "el_image": "blobbus-ci-geth:1.16.9",
+    "cl_image": "blobbus-ci-lighthouse:8.3.3",
+    "image": "blobbus-genesis:ci-local"
+  },
+  "configIDs": {
+    "el": "sha256:47a89f3156bc1560a00c6253638c2f150f6dea1845dde935833ad773706f2454",
+    "cl": "sha256:da47e9342029302e3a046a18cfe1c612f52fd7c6660a71185b6d307001f293dc"
+  },
+  "submitted": {
+    "eip1559": "0x7f109df4d936fb04acc4d8908b0a630198af2fbb0a61199ce48817b901deef7e",
+    "eip4844": "0x8dccc4d4b518056bb45a4fe90217c27edfb5888fdba6e27af3750faa3ec50b31"
+  },
+  "firstConsensusError": "Dec 04 17:59:58.082 ERROR Invalid data column - not publishing data columns  error: InvalidCellProofLength { expected: 128, actual: 1 }, slot: 3, validation_level: Gossip",
+  "outcome": "FAIL",
+  "observed": "Calldata included, blob admitted to EL, validator could not publish the Electra block containing a blob."
+}

@@ -2,6 +2,10 @@
 
 Рабочая ветка: `main`. Исторический курсовой выпуск `4f5266f` сохранён; итоговый пользовательский bundle содержит отдельно курсовую ветку `a6581b6`. Исходная main `0bfb5b5` восстановлена из refs оригинального пользовательского архива и fast-forward интегрирована с проверенными улучшениями. [Происхождение веток 30 ноября](infra/evidence/main-continuation-2026-11-30/branch-origin.json).
 
+## Проверка образов EL/CL для CI, 4 декабря 2026 года
+
+На linux/amd64 Trivy 0.76.2 обнаружил 13 HIGH и 2 CRITICAL в официальном Geth v1.17.11, а также 2 HIGH в Lighthouse v8.3.3. Оба кандидата проверены по digest одной базой уязвимостей от 4 декабря. Для смены закреплённых образов остаются открыты security gate и повторная проверка совместимости Electra. [Результаты сканирования кандидатов](infra/evidence/ci-remediation-2026-12-04/el-cl-candidates.json).
+
 ## Уточнение стендового ТЗ: 150 GB + 50 GB, 3 декабря 2026 года
 
 По прямому указанию владельца прежний план выделить многотерабайтное рабочее хранилище заменён hard limits **150000000000 bytes** на research/evidence и **50000000000 bytes** на окружение, включая временные файлы и резервы. [Полное ТЗ версии 1.1](docs/LOCAL_STAND_COMPLETION_TZ.md) содержит 24 раздела; новый §24 определяет compact lossless storage, bounded execution/replay/export, quotas, durable checkpoints и полный цикл с нуля с pause/reboot/resume. [Чек-лист](docs/LOCAL_STAND_CHECKLIST.json) содержит 43 задачи; [профиль](docs/LOCAL_STAND_PROFILE_150GB.json) и [порядок запуска](docs/LOCAL_STAND_START_150GB.md) явно обозначают будущие команды, требующие реализации.

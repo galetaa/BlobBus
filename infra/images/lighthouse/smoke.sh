@@ -2,9 +2,9 @@
 set -eu
 image=${1:?expected an image reference}
 docker run --rm --network none "$image" sh -ec '
-    lighthouse --version | grep -Fx "Lighthouse v8.3.3-57c2abc"
+    lighthouse --version | grep -Fx "Lighthouse v8.1.3-176cce5"
     lighthouse bn --help >/dev/null
     lighthouse vc --help >/dev/null
     test -s /etc/ssl/certs/ca-certificates.crt
-    echo "f7cd7e46d9a9aeb574068015e522d017aa5f4c28cda206f0a589de361ed78d60  /usr/share/lighthouse/Cargo.lock" | sha256sum -c -
+    echo "d3cf0a155c6062d81eaec72d827de108f5997d505f9e8c1aa58748b22cbf0c30  /usr/share/lighthouse/Cargo.lock" | sha256sum -c -
 '

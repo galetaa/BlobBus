@@ -72,7 +72,7 @@ await run('doctor', async ({ config }) => {
     .parse(await json('package.json'))
   const m0 = z
     .object({ architecture: z.string(), viem: z.string(), kzg: z.string() })
-    .parse(await json('infra/m0/electra-clean-repeat.json'))
+    .parse(await json('infra/m0/electra-current.json'))
   const version = z.object({ version: z.string() })
   const forge = '@foundry-rs/forge-linux-amd64'
   const contracts = z

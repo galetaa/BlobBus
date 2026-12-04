@@ -125,14 +125,12 @@ async function run() {
   )
   const qualification = JSON.parse(
     readFileSync(
-      new URL('../../infra/m0/electra-clean-repeat.json', import.meta.url),
+      new URL('../../infra/m0/electra-current.json', import.meta.url),
       'utf8',
     ),
   )
-  assert.equal(
-    await client.request({ method: 'web3_clientVersion' }),
-    qualification.executionClient,
-  )
+  if (await client.request({ method: 'web3_clientVersion' }) !== qualification.executionClient)
+    throw new Error('UNQUALIFIED_EXECUTION_CLIENT')
   const versionResponse = await fetch(cl + '/eth/v1/node/version', {
     signal: AbortSignal.timeout(15000),
     redirect: 'error',
@@ -141,7 +139,8 @@ async function run() {
   const clVersion = z
     .object({ data: z.object({ version: z.string() }) })
     .parse(await versionResponse.json())
-  assert.equal(clVersion.data.version, qualification.consensusClient)
+  if (clVersion.data.version !== qualification.consensusClient)
+    throw new Error('UNQUALIFIED_CONSENSUS_CLIENT')
   assert(process.argv.length === 2 || process.argv.length === 3)
   const artifactBytes = readFileSync(
     process.argv[2] ?? new URL('../out/BlobBusRegistry.sol/BlobBusRegistry.json', import.meta.url),
@@ -358,9 +357,9 @@ async function run() {
 run()
   .then((result) => console.log(JSON.stringify(result, null, 2)))
   .catch((error: unknown) => {
-    console.error(
-      'Registry deployment failed',
-      error instanceof Error ? error.name : 'UnknownError',
-    )
+    let reason = error instanceof Error ? error.name : 'UnknownError'
+    if (error instanceof Error && /^UNQUALIFIED_(EXECUTION|CONSENSUS)_CLIENT$/.test(error.message))
+      reason = error.message
+    console.error('Registry deployment failed', reason)
     process.exitCode = 1
   })

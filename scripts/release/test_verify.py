@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from acceptance import check_capabilities, check_coverage
-from bundle import ROOT, RECOVERY_INPUTS, MAIN_EVIDENCE_INPUTS, git, members, source_files, source_paths
+from bundle import ROOT, RECOVERY_INPUTS, MAIN_EVIDENCE_INPUTS, git, members, sha, source_files, source_paths
 from verify import check_migrations
 from prepare import publish
 
@@ -99,7 +99,9 @@ class ReleaseReviewTests(unittest.TestCase):
                 members(root)
 
     def test_roundtrip_must_belong_to_deployment_and_include_retrieval(self):
-        matrix = json.loads((ROOT / "infra/m0/electra-clean-repeat.json").read_bytes())
+        matrix = json.loads((ROOT / "infra/m0/electra-current.json").read_bytes())
+        for name in ("devnet.yaml", "pnpm-lock.yaml"):
+            self.assertEqual(matrix["inputsSha256"][name], sha(ROOT / "infra/m0" / name), name)
         deploy = {k: matrix[k] for k in ["genesisHash", "chainId", "activeFork", "setupSha256", "wrapper"]}
         deploy["kzgBinding"] = matrix["kzg"]
         check_capabilities(matrix, deploy, matrix["node"][1:])
@@ -110,7 +112,7 @@ class ReleaseReviewTests(unittest.TestCase):
             check_capabilities(matrix, deploy, matrix["node"][1:])
 
     def test_offline_m0_proof_and_payload(self):
-        matrix = json.loads((ROOT / "infra/m0/electra-clean-repeat.json").read_bytes())
+        matrix = json.loads((ROOT / "infra/m0/electra-current.json").read_bytes())
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "matrix.json"
             def run(data):

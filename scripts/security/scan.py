@@ -97,12 +97,17 @@ def prepare_database(common, path, version, download_flag, refresh, private, err
     return {"metadata": metadata, "sha256": digest(path)}
 
 
-def scan(trivy, cache, output, scope, refresh):
+def scan(trivy, cache, output, scope, refresh, candidate=None):
     output.mkdir(parents=True, exist_ok=False, mode=0o700)
     now = datetime.now(timezone.utc)
     result = {"format": "blobbus-security-scan-v1", "startedAt": now.isoformat(), "scope": scope,
               "state": "BLOCKED", "scanner": LOCK, "checks": []}
     try:
+        if scope == "candidate":
+            if not re.fullmatch(r"sha256:[0-9a-f]{64}", candidate or ""):
+                raise ValueError("LOCAL_IMAGE_ID_REQUIRED")
+        elif candidate is not None or scope not in ("source", "images", "all"):
+            raise ValueError("INVALID_SCAN_SCOPE")
         if digest(trivy) != LOCK["binarySha256"]:
             raise ValueError("SCANNER_BINARY_CHECKSUM_MISMATCH")
         with tempfile.TemporaryDirectory(prefix="bb-security-") as temporary:
@@ -111,7 +116,7 @@ def scan(trivy, cache, output, scope, refresh):
             database_files = {"database": cache / "db/trivy.db"}
             result["database"] = prepare_database(common, database_files["database"], 2,
                 "--download-db-only", refresh, private, "VULNERABILITY_DATABASE")
-            if scope in ("images", "all"):
+            if scope in ("images", "all", "candidate"):
                 database_files["javaDatabase"] = cache / "java-db/trivy-java.db"
                 result["javaDatabase"] = prepare_database(common, database_files["javaDatabase"], 1,
                     "--download-java-db-only", refresh, private, "JAVA_DATABASE")
@@ -121,6 +126,8 @@ def scan(trivy, cache, output, scope, refresh):
             specs = [("source", "fs", ".")] if scope in ("source", "all") else []
             if scope in ("images", "all"):
                 specs += [("image-" + str(i + 1), "image", item) for i, item in enumerate(image_inventory())]
+            if scope == "candidate":
+                specs.append(("candidate", "image", candidate))
             for name, mode, target in specs:
                 report, logfile = private / (name + ".json"), private / (name + ".log")
                 command = common + [mode, "--skip-db-update", "--skip-java-db-update", "--offline-scan", "--scanners", "vuln,secret",
@@ -130,11 +137,13 @@ def scan(trivy, cache, output, scope, refresh):
                     for directory in SKIP:
                         command += ["--skip-dirs", directory]
                 else:
-                    command += ["--image-src", "remote", "--platform", "linux/amd64"]
+                    command += ["--image-src", "docker" if scope == "candidate" else "remote",
+                                "--list-all-pkgs", "--platform", "linux/amd64"]
                 code = execute(command + [target], logfile, 600)
                 check = {"name": name, "target": target, "state": "BLOCKED", "exitCode": code}
                 if code == 0 and report.is_file():
-                    safe = sanitize(json.loads(report.read_text()))
+                    raw = json.loads(report.read_text())
+                    safe = sanitize(raw)
                     blocking = [row for row in safe["vulnerabilities"] if row["Severity"] in LOCK["blockingSeverities"]]
                     check.update(state="FAILED" if blocking or safe["secrets"] else "PASSED",
                                  blockingVulnerabilities=len(blocking), secretFindings=len(safe["secrets"]), packages=safe["packages"],
@@ -142,6 +151,19 @@ def scan(trivy, cache, output, scope, refresh):
                     published = output / (name + ".json")
                     published.write_text(json.dumps(safe, indent=2) + "\n")
                     check.update(report=published.name, sha256=digest(published))
+                    if mode == "image" and not safe["packages"]:
+                        check.update(state="BLOCKED", reason="EMPTY_PACKAGE_INVENTORY")
+                    if scope == "candidate" and raw.get("Metadata", {}).get("ImageID") != candidate:
+                        check.update(state="BLOCKED", reason="IMAGE_ID_MISMATCH")
+                    if scope == "candidate" and check["state"] == "PASSED":
+                        sbom = private / "sbom.cdx.json"
+                        code = execute(common + ["convert", "--format", "cyclonedx", "--output",
+                                                 str(sbom), str(report)], logfile, 120)
+                        if code or not json.loads(sbom.read_text()).get("components"):
+                            check.update(state="BLOCKED", reason="SBOM_UNAVAILABLE")
+                        else:
+                            (output / sbom.name).write_bytes(sbom.read_bytes())
+                            check["sbomSha256"] = digest(sbom)
                 else:
                     check["reason"] = "SCAN_TARGET_UNAVAILABLE" if code else "SCANNER_REPORT_MISSING"
                 result["checks"].append(check)
@@ -171,13 +193,15 @@ def main():
     parser.add_argument("--trivy", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--scope", choices=("source", "images", "all"), default="all")
+    parser.add_argument("--scope", choices=("source", "images", "all", "candidate"), default="all")
+    parser.add_argument("--local-image-id", help="Immutable Docker config digest for a candidate scan")
     parser.add_argument("--refresh-database", action="store_true")
     args = parser.parse_args()
     # Keep private/intermediate reports outside the source tree being scanned.
     if args.output.resolve().is_relative_to(ROOT):
         raise ValueError("SCAN_OUTPUT_MUST_BE_OUTSIDE_CHECKOUT")
-    return scan(args.trivy.resolve(), args.cache.resolve(), args.output.resolve(), args.scope, args.refresh_database)
+    return scan(args.trivy.resolve(), args.cache.resolve(), args.output.resolve(), args.scope, args.refresh_database,
+                args.local_image_id)
 
 
 if __name__ == "__main__":

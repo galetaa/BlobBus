@@ -54,3 +54,7 @@ PostgreSQL finding указывает на встроенный `ssl-cert-snakeo
 5. После квалификации обновить конфигурации и release manifest вместе с новыми evidence. До этого полный security/release gate остаётся открытым.
 
 Первичные источники для решений: [Trivy v0.76.2](https://github.com/aquasecurity/trivy/releases/tag/v0.76.2), [Fastify releases](https://github.com/fastify/fastify/releases), [AJV releases](https://github.com/ajv-validator/ajv/releases), [minimatch advisory](https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249), [Geth releases](https://github.com/ethereum/go-ethereum/releases), [Lighthouse releases](https://github.com/sigp/lighthouse/releases), [MinIO releases](https://github.com/minio/minio/releases), [официальные PostgreSQL images](https://hub.docker.com/_/postgres).
+
+## Сборка образа для стенда
+
+В GitHub Actions запустите `Publish qualified runtime image` на ветке `main` и выберите компонент. Workflow собирает образ для Linux amd64, проверяет его собственным `smoke.sh` и сканирует по локальному Docker image ID. Пустая опись пакетов, несовпадение ID, секрет или блокирующая уязвимость останавливают публикацию. В артефакте успешного запуска находятся CycloneDX SBOM, версии и контрольные суммы баз, результаты сканирования и `publication.json` с адресом образа по digest. Workflow проверяет этот digest скачиванием из GHCR. Для смены конфигурации стенда дополнительно проверьте совместимость сервисов и доступность образа из среды установки.

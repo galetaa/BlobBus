@@ -21,8 +21,12 @@ def run(cwd, env, args, *, capture=False):
 def publish(stage, dest):
     # The staging directory and destination share a filesystem. GNU mv uses
     # no-replace rename on the supported Linux target, including for empty dirs.
-    subprocess.run(["mv", "--no-clobber", "--no-target-directory", "--", stage, dest], check=True)
-    require(not stage.exists(), "output already exists")
+    moved = subprocess.run(["mv", "--no-clobber", "--no-target-directory", "--", stage, dest])
+    # GNU coreutils versions differ on the exit status of a skipped move.
+    if stage.exists() and os.path.lexists(dest):
+        raise ValueError("output already exists")
+    moved.check_returncode()
+    require(not stage.exists(), "staging directory was not published")
 
 
 def build(dest, commit, config, offline):

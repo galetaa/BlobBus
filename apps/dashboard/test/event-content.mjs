@@ -293,7 +293,7 @@ test('explicit evidence read, binary download, signed identity and intersected g
   const upstream = await reader.listen({ host: '127.0.0.1', port: 0 })
   const authHeader = { authorization: 'Bearer ' + formatApiKey(keyId, secret) }
   const firstPage = await globalThis.fetch(upstream + '/v1/events?limit=1&appId=' + manifest.appId, { headers: authHeader })
-  assert.equal(firstPage.status, 200)
+  assert.equal(firstPage.status, 200, firstPage.ok ? undefined : (await firstPage.json()).error.code)
   const beforeUpgrade = await firstPage.json()
   assert.equal(beforeUpgrade.totalMatched, '3')
   assert.equal(beforeUpgrade.items[0].eventId, known.id)

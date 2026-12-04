@@ -28,6 +28,33 @@ class SecurityGateTests(unittest.TestCase):
             self.assertEqual(result["state"], "BLOCKED")
             self.assertEqual(result["checks"], [])
 
+    def test_clean_image_scan_downloads_and_fingerprints_java_index(self):
+        from datetime import datetime, timedelta, timezone
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "java-db/trivy-java.db"
+            now = datetime.now(timezone.utc)
+            metadata = {"Version": 1, "UpdatedAt": (now - timedelta(hours=50)).isoformat(),
+                        "NextUpdate": (now + timedelta(hours=20)).isoformat()}
+
+            def download(command, log, timeout):
+                self.assertEqual(command[-2:], ["image", "--download-java-db-only"])
+                path.parent.mkdir()
+                path.write_bytes(b"synthetic java artifact index")
+                (path.parent / "metadata.json").write_text(json.dumps(metadata))
+                return 0
+
+            with patch.object(scan, "execute", side_effect=download) as fetch:
+                args = (["trivy"], path, 1, "--download-java-db-only", False, root, "JAVA_DATABASE")
+                identity = scan.prepare_database(*args)
+                self.assertEqual(identity, {"metadata": metadata, "sha256": scan.digest(path)})
+                self.assertEqual(scan.prepare_database(*args), identity)
+                fetch.assert_called_once()
+                metadata["NextUpdate"] = (now - timedelta(hours=1)).isoformat()
+                (path.parent / "metadata.json").write_text(json.dumps(metadata))
+                with self.assertRaisesRegex(ValueError, "JAVA_DATABASE_STALE"):
+                    scan.prepare_database(*args)
+
     def test_all_runtime_images_are_digest_pinned(self):
         images = scan.image_inventory()
         self.assertGreaterEqual(len(images), 5)

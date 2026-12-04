@@ -19,6 +19,14 @@ pnpm security:scan -- --trivy /private/tools/trivy \
 
 Изменившиеся файлы требуют нового запуска. Старые неуспешные результаты сохраняются; редактировать их в успешные запрещено. Отчёт с пустыми findings и `PASSED` означает именно результат выбранного scanner/database/time/scope, а не бессрочную гарантию безопасности.
 
+## Повторная проверка от 4 декабря 2026 года
+
+В опубликованном CI пять блокирующих находок относились к `ws`, `cross-spawn` и `minimatch`. Для этого выпуска в корневом lockfile закреплены `ws@8.23.0`, `cross-spawn@7.1.0` и `minimatch@11.0.8`; отдельный M0 lockfile также закрепляет `ws@8.23.0`. Повторный локальный Trivy source scan публичного дерева с обновлёнными lockfiles проверил 305 packages и вернул ноль находок.
+
+Для `--scope images|all` scanner подготавливает Java artifact index до начала offline-проверок, записывает SHA-256 и metadata обеих баз в `result.json` и сверяет байты после завершения. Для Java index применяется его опубликованный срок `NextUpdate`. Уязвимости определяются по vulnerability DB с прежним лимитом возраста 48 часов. Свежий cache без Java index ранее останавливал разбор JAR в genesis-generator. С полным index на закреплённом образе обнаружены 341 HIGH и 13 CRITICAL.
+
+Проверенный кандидат PostgreSQL 17.12 Alpine 3.24 с digest `sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73` содержит 39 HIGH и 1 CRITICAL. Проверенный последний образ Legacy MinIO 2025.7.23-debian-12-r5 совпадает с текущим digest и содержит 425 блокирующих находок. Квалификация образов остаётся открытой. [Результаты исходного GitHub Actions запуска](https://github.com/galetaa/BlobBus/actions/runs/47380280474)
+
 ## Установленные ограничения на 30 ноября 2026 года
 
 Обновлены Fastify до `5.12.8`, AJV runtime до `8.18.0`; lockfile overrides закрывают старые вложенные AJV и minimatch. Проверенный source scan после этих исправлений: 305 packages, ноль обнаруженных vulnerabilities и secret findings. Последующие изменения должны пройти новый scan с собственным source inventory.

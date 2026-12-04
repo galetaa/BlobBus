@@ -80,6 +80,23 @@ def execute(command, log, timeout):
             return 124
 
 
+def prepare_database(common, path, version, download_flag, refresh, private, error_prefix):
+    metadata_file = path.parent / "metadata.json"
+    if refresh or not (metadata_file.is_file() and path.is_file()):
+        if execute(common + ["image", download_flag], private / (path.name + ".log"), 600):
+            raise ValueError(error_prefix + "_UNAVAILABLE")
+    metadata = json.loads(metadata_file.read_text())
+    updated = datetime.fromisoformat(metadata["UpdatedAt"].replace("Z", "+00:00"))
+    now = datetime.now(timezone.utc)
+    age = (now - updated).total_seconds()
+    # The Java artifact index has its own update cadence (including weekends).
+    expired = (now >= datetime.fromisoformat(metadata["NextUpdate"].replace("Z", "+00:00"))
+               if version == 1 else age > LOCK["databaseMaximumAgeHours"] * 3600)
+    if metadata.get("Version") != version or age < -60 or expired:
+        raise ValueError(error_prefix + "_STALE")
+    return {"metadata": metadata, "sha256": digest(path)}
+
+
 def scan(trivy, cache, output, scope, refresh):
     output.mkdir(parents=True, exist_ok=False, mode=0o700)
     now = datetime.now(timezone.utc)
@@ -91,17 +108,13 @@ def scan(trivy, cache, output, scope, refresh):
         with tempfile.TemporaryDirectory(prefix="bb-security-") as temporary:
             private = Path(temporary)
             common = [str(trivy), "--cache-dir", str(cache), "--disable-telemetry", "--no-progress", "--config", ""]
-            if refresh or not (cache / "db/metadata.json").is_file():
-                code = execute(common + ["fs", "--download-db-only"], private / "database.log", 180)
-                if code:
-                    raise ValueError("VULNERABILITY_DATABASE_UNAVAILABLE")
-            metadata = json.loads((cache / "db/metadata.json").read_text())
-            updated = datetime.fromisoformat(metadata["UpdatedAt"].replace("Z", "+00:00"))
-            age = (now - updated).total_seconds()
-            if metadata.get("Version") != 2 or age < -60 or age > LOCK["databaseMaximumAgeHours"] * 3600:
-                raise ValueError("VULNERABILITY_DATABASE_STALE")
-            database = {"metadata": metadata, "sha256": digest(cache / "db/trivy.db")}
-            result["database"] = database
+            database_files = {"database": cache / "db/trivy.db"}
+            result["database"] = prepare_database(common, database_files["database"], 2,
+                "--download-db-only", refresh, private, "VULNERABILITY_DATABASE")
+            if scope in ("images", "all"):
+                database_files["javaDatabase"] = cache / "java-db/trivy-java.db"
+                result["javaDatabase"] = prepare_database(common, database_files["javaDatabase"], 1,
+                    "--download-java-db-only", refresh, private, "JAVA_DATABASE")
             pins = source_pins()
             (output / "source-pins.json").write_text(json.dumps(pins, indent=2) + "\n")
             result["sourcePinsSha256"] = digest(output / "source-pins.json")
@@ -133,7 +146,8 @@ def scan(trivy, cache, output, scope, refresh):
                     check["reason"] = "SCAN_TARGET_UNAVAILABLE" if code else "SCANNER_REPORT_MISSING"
                 result["checks"].append(check)
                 print(name + ": " + check["state"], flush=True)
-            unchanged = source_pins() == pins and digest(cache / "db/trivy.db") == database["sha256"]
+            unchanged = source_pins() == pins and all(
+                digest(path) == result[key]["sha256"] for key, path in database_files.items())
             result["sourcesAndDatabaseUnchanged"] = unchanged
             if not unchanged:
                 result["reason"] = "SCAN_INPUT_CHANGED"

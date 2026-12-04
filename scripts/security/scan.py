@@ -14,8 +14,9 @@ import re
 import subprocess
 import tempfile
 
+from scanner_lock import LOCK, native_scanner
+
 ROOT = Path(__file__).resolve().parents[2]
-LOCK = json.loads(Path(__file__).with_name("trivy.lock.json").read_text())
 SKIP = ["**/node_modules", "**/.git", "**/dist", "**/.next", "**/__pycache__"]
 
 
@@ -34,7 +35,11 @@ def image_inventory():
         for image in re.findall(r"^\s*(?:image|el_image|cl_image):\s*([^\s#]+)", file.read_text(), re.M):
             if not re.fullmatch(r"[A-Za-z0-9_./:-]+@sha256:[a-f0-9]{64}", image):
                 raise ValueError("UNPINNED_CONTAINER_IMAGE")
-            result.add(image)
+            result.add((image, "linux/amd64"))
+            # The newly qualified GHCR Compose indexes cover the native Apple Silicon
+            # installation as well. Historical image qualification and M0 run on amd64.
+            if file.parent.name == "compose" and image.startswith("ghcr.io/"):
+                result.add((image, "linux/arm64"))
     if not result:
         raise ValueError("EMPTY_CONTAINER_INVENTORY")
     return sorted(result)
@@ -101,14 +106,16 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
     output.mkdir(parents=True, exist_ok=False, mode=0o700)
     now = datetime.now(timezone.utc)
     result = {"format": "blobbus-security-scan-v1", "startedAt": now.isoformat(), "scope": scope,
-              "state": "BLOCKED", "scanner": LOCK, "checks": []}
+              "state": "BLOCKED", "checks": []}
     try:
+        scanner = native_scanner()
+        result["scanner"] = scanner
         if scope == "candidate":
             if not re.fullmatch(r"sha256:[0-9a-f]{64}", candidate or ""):
                 raise ValueError("LOCAL_IMAGE_ID_REQUIRED")
         elif candidate is not None or scope not in ("source", "images", "all"):
             raise ValueError("INVALID_SCAN_SCOPE")
-        if digest(trivy) != LOCK["binarySha256"]:
+        if digest(trivy) != scanner["binarySha256"]:
             raise ValueError("SCANNER_BINARY_CHECKSUM_MISMATCH")
         with tempfile.TemporaryDirectory(prefix="bb-security-") as temporary:
             private = Path(temporary)
@@ -123,12 +130,12 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
             pins = source_pins()
             (output / "source-pins.json").write_text(json.dumps(pins, indent=2) + "\n")
             result["sourcePinsSha256"] = digest(output / "source-pins.json")
-            specs = [("source", "fs", ".")] if scope in ("source", "all") else []
+            specs = [("source", "fs", ".", None)] if scope in ("source", "all") else []
             if scope in ("images", "all"):
-                specs += [("image-" + str(i + 1), "image", item) for i, item in enumerate(image_inventory())]
+                specs += [("image-" + str(i + 1), "image", image, platform) for i, (image, platform) in enumerate(image_inventory())]
             if scope == "candidate":
-                specs.append(("candidate", "image", candidate))
-            for name, mode, target in specs:
+                specs.append(("candidate", "image", candidate, scanner["scannerPlatform"]))
+            for name, mode, target, platform in specs:
                 report, logfile = private / (name + ".json"), private / (name + ".log")
                 command = common + [mode, "--skip-db-update", "--skip-java-db-update", "--offline-scan", "--scanners", "vuln,secret",
                     "--ignorefile", "", "--secret-config", "", "--format", "json", "--output", str(report)]
@@ -138,9 +145,11 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
                         command += ["--skip-dirs", directory]
                 else:
                     command += ["--image-src", "docker" if scope == "candidate" else "remote",
-                                "--list-all-pkgs", "--platform", "linux/amd64"]
+                                "--list-all-pkgs", "--platform", platform]
                 code = execute(command + [target], logfile, 600)
                 check = {"name": name, "target": target, "state": "BLOCKED", "exitCode": code}
+                if platform:
+                    check["platform"] = platform
                 if code == 0 and report.is_file():
                     raw = json.loads(report.read_text())
                     safe = sanitize(raw)
@@ -153,6 +162,16 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
                     check.update(report=published.name, sha256=digest(published))
                     if mode == "image" and not safe["packages"]:
                         check.update(state="BLOCKED", reason="EMPTY_PACKAGE_INVENTORY")
+                    if mode == "image":
+                        metadata = raw.get("Metadata", {})
+                        config_digest = metadata.get("ImageID", "")
+                        if re.fullmatch(r"sha256:[0-9a-f]{64}", config_digest):
+                            check["imageConfigDigest"] = config_digest
+                        else:
+                            check.update(state="BLOCKED", reason="IMAGE_CONFIG_DIGEST_MISSING")
+                        config = metadata.get("ImageConfig", {})
+                        if (config.get("os"), config.get("architecture")) != tuple(platform.split("/")):
+                            check.update(state="BLOCKED", reason="IMAGE_PLATFORM_MISMATCH")
                     if scope == "candidate" and raw.get("Metadata", {}).get("ImageID") != candidate:
                         check.update(state="BLOCKED", reason="IMAGE_ID_MISMATCH")
                     if scope == "candidate" and check["state"] == "PASSED":

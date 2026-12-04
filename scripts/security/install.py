@@ -1,22 +1,21 @@
-"""Install one pinned Linux/amd64 scanner without executing a remote install script."""
+"""Install the pinned native Linux scanner without executing a remote install script."""
 import argparse
 import hashlib
 import io
 import json
 import os
-import platform
 import tarfile
 import urllib.request
 from pathlib import Path
+
+from scanner_lock import native_scanner
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    lock = json.loads(Path(__file__).with_name("trivy.lock.json").read_text())
-    if platform.system() != "Linux" or platform.machine() not in ("x86_64", "amd64"):
-        raise ValueError("PINNED_SCANNER_PLATFORM_UNAVAILABLE")
+    lock = native_scanner()
     with urllib.request.urlopen(lock["url"], timeout=30) as response:
         archive = response.read(100_000_001)
     if len(archive) > 100_000_000 or hashlib.sha256(archive).hexdigest() != lock["archiveSha256"]:

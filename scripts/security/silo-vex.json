@@ -1,0 +1,60 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:sha256:979689d35d937ff584f7071b83a13317598e307f6a56ad0d3526889eee04d8ad",
+  "version": 1,
+  "author": "Codex independent technical review and integration review",
+  "timestamp": "2026-12-04T18:15:43Z",
+  "statements": [
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-39414",
+        "name": "CVE-2026-39414"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/blobbus-minio@sha256:7c362c8be5c0ffcaf1c5b4578ab04a0747936bdc82379ef472b32b3c776919b5?repository_url=ghcr.io%2Fgaletaa%2Fblobbus-minio",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/github.com/minio/minio@v0.0.0-20261112032852-44e848fedf8c"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/blobbus-minio@sha256:4a18e60a5ee1145dedc9653ba87282ad93d8ed2f0dad1241846fe175685281ad?repository_url=ghcr.io%2Fgaletaa%2Fblobbus-minio",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/github.com/minio/minio@v0.0.0-20261112032852-44e848fedf8c"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "status_notes": "The reviewed vendor release includes the bounded S3 Select readers from the two fix commits. Both native image binaries matched their signed release packages."
+    }
+  ],
+  "x-blobbus-review": {
+    "repository": "ghcr.io/galetaa/blobbus-minio",
+    "vendorCommit": "44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b",
+    "fixCommits": [
+      "3252d5b7f349e0ea41987761e4487972ea977e15",
+      "fd69c89d05d3205fb237c9603c638668f83c857a"
+    ],
+    "runId": "47395701006",
+    "sourceCommit": "fa1fc537a77ba2434de016813b8307b271e248b2",
+    "evidenceSha256": "979689d35d937ff584f7071b83a13317598e307f6a56ad0d3526889eee04d8ad",
+    "platforms": {
+      "linux/amd64": {
+        "configDigest": "sha256:25b73d3780587ae1cae9ba71d70eb3a66f85e61813c21527c4fd0a7aa6b8c398",
+        "manifestDigest": "sha256:7c362c8be5c0ffcaf1c5b4578ab04a0747936bdc82379ef472b32b3c776919b5",
+        "archiveSha256": "fda1df7da194f424cbd9b42f6f7228da9da9a6d2a5af6ba571e6173932dd2577",
+        "retentionSha256": "f48da08d9cc18f0a3b9425a534f654adf55e237e8c823279a6ff151c6a0c62bd"
+      },
+      "linux/arm64": {
+        "configDigest": "sha256:8429effaee2a04bcf3d8e631a647e6e67a2cff5204d647d75d18f4d883c7d6bc",
+        "manifestDigest": "sha256:4a18e60a5ee1145dedc9653ba87282ad93d8ed2f0dad1241846fe175685281ad",
+        "archiveSha256": "a4e467abc4fedda6df0652e7129d725824021284525467d8f0c4be43aade8588",
+        "retentionSha256": "08b5fa4729d1ea21b48515e5ff4f81dc8b54f419ed25e2ecace0488321eb6708"
+      }
+    }
+  }
+}

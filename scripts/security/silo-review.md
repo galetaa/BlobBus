@@ -1,0 +1,14 @@
+# SILO image review for CVE-2026-39414
+
+On 4 December 2026 the repository owner authorized a finding-specific VEX conditional on fix verification, compatibility testing and separate review. A Codex reviewer independent of the recipe and scanner authors inspected both retained native images. The integrating reviewer independently matched the server binaries to the signed release. Both reviews approved the two artifacts below for this finding.
+
+The advisory concerns bounded CSV record parsing in S3 Select. In the exact released source, CSV reads are chunked and the accumulated record length is checked before appending. The release also routes JSON Lines through the bounded reader. Both fixes are ancestors of the released commit `44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b`. [GitHub advisory](https://github.com/advisories/GHSA-h749-fxx7-pwpg) · [CSV fix](https://github.com/pgsty/silo/commit/3252d5b7f349e0ea41987761e4487972ea977e15) · [follow-up](https://github.com/pgsty/silo/commit/fd69c89d05d3205fb237c9603c638668f83c857a)
+
+Sigstore verified the package checksum list with issuer `https://token.actions.githubusercontent.com` and signer `https://github.com/pgsty/silo/.github/workflows/finalize-release.yml@refs/tags/RELEASE.2026-11-12T00-00-00Z`. The two included server executables match their signed Debian packages byte for byte. Go build metadata reports the release revision, the matching architecture and a clean source tree on each. [Upstream release](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-11-12T00-00-00Z)
+
+The independent reviewer checked archive and report hashes, compressed OCI layers, unpacked layer hashes in the config, config and child manifest identities, entry point, runtime UID and both upstream executables. Each raw Trivy scan covered 401 packages, with one HIGH for the Go module `github.com/minio/minio@v0.0.0-20261112032852-44e848fedf8c` in `usr/local/bin/silo`, and zero secret findings. Native compatibility checks covered reopening legacy archive data, version-specific reads, retention, conditional writes, signed URLs and restart. [Preparation runs and retained artifacts](https://github.com/galetaa/BlobBus/actions/runs/47395701006)
+
+| Platform | Child manifest | Image config | Retained archive SHA-256 | Server executable SHA-256 |
+| --- | --- | --- | --- | --- |
+| `linux/amd64` | `sha256:7c362c8be5c0ffcaf1c5b4578ab04a0747936bdc82379ef472b32b3c776919b5` | `sha256:25b73d3780587ae1cae9ba71d70eb3a66f85e61813c21527c4fd0a7aa6b8c398` | `fda1df7da194f424cbd9b42f6f7228da9da9a6d2a5af6ba571e6173932dd2577` | `6d1a049d7d0ba547d9ab9901718e3d3adb6013268a03b39337a70b03e99d9714` |
+| `linux/arm64` | `sha256:4a18e60a5ee1145dedc9653ba87282ad93d8ed2f0dad1241846fe175685281ad` | `sha256:8429effaee2a04bcf3d8e631a647e6e67a2cff5204d647d75d18f4d883c7d6bc` | `a4e467abc4fedda6df0652e7129d725824021284525467d8f0c4be43aade8588` | `534655df857ac016d75ee234c72f55101b2bba2705f342302abbd004874d2dbc` |

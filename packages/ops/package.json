@@ -13,6 +13,7 @@
     "@blobbus/db": "workspace:*",
     "@blobbus/observability": "workspace:*",
     "@blobbus/protocol": "workspace:*",
+    "@blobbus/reader": "workspace:*",
     "@blobbus/sdk": "workspace:*",
     "zod": "4.1.13",
     "@blobbus/archive": "workspace:*",

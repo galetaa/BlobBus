@@ -386,6 +386,9 @@ importers:
       '@blobbus/protocol':
         specifier: workspace:*
         version: link:../protocol
+      '@blobbus/reader':
+        specifier: workspace:*
+        version: link:../../apps/reader
       '@blobbus/sdk':
         specifier: workspace:*
         version: link:../sdk

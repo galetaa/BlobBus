@@ -69,6 +69,11 @@ def record(args):
 
 def publish_index(args):
     children = {}
+    if args.component == "minio":
+        import silo_review
+        review = silo_review.approved()
+        if (args.repo, args.commit) != (silo_review.REPO, review["sourceCommit"]):
+            raise ValueError("SILO_PUBLICATION_REVISION_MISMATCH")
     for platform in PLATFORMS:
         arch = platform.split("/")[1]
         directory = args.directory / (args.component + "-linux-" + arch + "-qualification")
@@ -82,6 +87,10 @@ def publish_index(args):
         sbom_hash = validate_evidence(directory, platform, config)
         if publication["sbomSha256"] != sbom_hash or manifest(ref)[1]["config"]["digest"] != config:
             raise ValueError("QUALIFIED_PLATFORM_DIGEST_MISMATCH")
+        if args.component == "minio":
+            approved_child = review["platforms"][platform]
+            if config != approved_child["configDigest"] or ref != args.repo + "@" + approved_child["manifestDigest"]:
+                raise ValueError("SILO_PUBLICATION_CHILD_MISMATCH")
         children[platform] = publication
     docker("buildx", "imagetools", "create", "--tag", args.tag, *(child["image"] for child in children.values()))
     digest, index = manifest(args.tag)

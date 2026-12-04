@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 120
     permissions:
       contents: read
+      actions: read
       packages: write
     env:
       COMPONENT: ${{ inputs.image }}
@@ -30,15 +31,44 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Require independent review of the retained SILO images
+      - name: Read the committed SILO decision
         if: inputs.image == 'minio'
+        id: approved
+        run: python3 -B scripts/security/silo_review.py approved --platform "linux/$ARCH" >> "$GITHUB_OUTPUT"
+      - name: Verify the preparation workflow identity
+        if: inputs.image == 'minio'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREPARATION: ${{ steps.approved.outputs.runId }}
+          REVISION: ${{ steps.approved.outputs.sourceCommit }}
         run: |
-          echo "Run Prepare SILO review candidates and record the independent review before publishing." >&2
-          exit 1
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREPARATION" |
+            jq -e --arg rev "$REVISION" --arg repo "$GITHUB_REPOSITORY" '
+              .path == ".github/workflows/prepare-silo.yml" and .head_branch == "main" and
+              .head_repository.full_name == $repo and .head_sha == $rev and .event == "workflow_dispatch" and
+              .status == "completed" and .conclusion == "success"' >/dev/null
+      - name: Retrieve the retained native SILO image
+        if: inputs.image == 'minio'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.approved.outputs.runId }}
+          name: silo-${{ matrix.arch }}-review
+          path: ${{ runner.temp }}/retained
+      - name: Verify and restore the reviewed native image
+        if: inputs.image == 'minio'
+        env:
+          CONFIG_DIGEST: ${{ steps.approved.outputs.configDigest }}
+        run: |
+          test "$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')" = "linux/$ARCH"
+          python3 -B scripts/security/silo_review.py restore --platform "linux/$ARCH" --directory "$RUNNER_TEMP/retained"
+          docker image load -i "$RUNNER_TEMP/retained/image.tar"
+          test "$(docker image inspect "$CONFIG_DIGEST" --format '{{.Id}}')" = "$CONFIG_DIGEST"
+          printf '%s\n' "$CONFIG_DIGEST" > "$RUNNER_TEMP/image.id"
       - name: Build from component recipe
+        if: inputs.image != 'minio'
         run: |
           case "$COMPONENT" in postgres|minio|geth|lighthouse|genesis) ;; *) exit 2 ;; esac
-          mkdir -m 700 "$DOCKER_CONFIG"
           test "$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')" = "linux/$ARCH"
           docker build --platform "linux/$ARCH" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
@@ -50,24 +80,39 @@ jobs:
         run: python3 -B scripts/security/install.py --output "$RUNNER_TEMP/tools/trivy"
       - name: Scan the exact local image and generate its SBOM
         run: |
-          python3 -B scripts/security/scan.py --scope candidate --local-image-id "$(cat "$RUNNER_TEMP/image.id")" \
+          options=()
+          if [[ "$COMPONENT" == minio ]]; then options+=(--reviewed-silo-candidate); fi
+          python3 -B scripts/security/scan.py "${options[@]}" --scope candidate --local-image-id "$(cat "$RUNNER_TEMP/image.id")" \
             --trivy "$RUNNER_TEMP/tools/trivy" --cache "$RUNNER_TEMP/trivy-cache" \
             --refresh-database --output "$RUNNER_TEMP/image-report"
       - name: Publish and pull back by digest
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVIEWED_REVISION: ${{ steps.approved.outputs.sourceCommit }}
+          REVIEWED_MANIFEST: ${{ steps.approved.outputs.manifestDigest }}
         run: |
+          mkdir -m 700 "$DOCKER_CONFIG"
           repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/blobbus-$COMPONENT"
           id=$(cat "$RUNNER_TEMP/image.id")
           tag="git-${GITHUB_SHA:0:12}-${id:7:16}-$ARCH"
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io >/dev/null' EXIT
           unset GHCR_TOKEN
-          docker tag "$id" "$repo:$tag"
-          docker push "$repo:$tag"
+          if [[ "$COMPONENT" == minio ]]; then
+            if ! command -v skopeo >/dev/null; then sudo apt-get update && sudo apt-get install -y skopeo; fi
+            skopeo copy --preserve-digests --dest-authfile "$DOCKER_CONFIG/config.json" \
+              "oci-archive:$RUNNER_TEMP/retained/image.tar" "docker://$repo:$tag"
+          else
+            docker tag "$id" "$repo:$tag"
+            docker push "$repo:$tag"
+          fi
           ref=$(python3 -B scripts/security/publication.py record --repo "$repo" --tag "$repo:$tag" \
-            --commit "$GITHUB_SHA" --platform "linux/$ARCH" --config "$id" --directory "$RUNNER_TEMP/image-report" \
+            --commit "${REVIEWED_REVISION:-$GITHUB_SHA}" --platform "linux/$ARCH" --config "$id" --directory "$RUNNER_TEMP/image-report" \
             --output "$RUNNER_TEMP/image-report/publication.json")
+          if [[ "$COMPONENT" == minio ]]; then
+            test "$ref" = "$repo@$REVIEWED_MANIFEST"
+            cp scripts/security/silo-vex.json scripts/security/silo-review.md "$RUNNER_TEMP/retained/retention.json" "$RUNNER_TEMP/image-report/"
+          fi
           printf 'Published and verified `%s` for `linux/%s`\n' "$ref" "$ARCH" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve qualification evidence
         if: always()
@@ -106,8 +151,10 @@ jobs:
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io >/dev/null' EXIT
           unset GHCR_TOKEN
+          revision=$GITHUB_SHA
+          if [[ "$COMPONENT" == minio ]]; then revision=$(jq -er '."x-blobbus-review".sourceCommit' scripts/security/silo-vex.json); fi
           ref=$(python3 -B scripts/security/publication.py index --repo "$repo" --tag "$repo:$tag" \
-            --commit "$GITHUB_SHA" --component "$COMPONENT" --directory "$RUNNER_TEMP/qualifications" \
+            --commit "$revision" --component "$COMPONENT" --directory "$RUNNER_TEMP/qualifications" \
             --output "$RUNNER_TEMP/publication.json")
           printf 'Published and verified both platforms at `%s`\n' "$ref" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve verified index

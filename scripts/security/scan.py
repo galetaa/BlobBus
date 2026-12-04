@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 
 from scanner_lock import LOCK, native_scanner
+import silo_review
 
 ROOT = Path(__file__).resolve().parents[2]
 SKIP = ["**/node_modules", "**/.git", "**/dist", "**/.next", "**/__pycache__"]
@@ -103,7 +104,7 @@ def prepare_database(common, path, version, download_flag, refresh, private, err
     return {"metadata": metadata, "sha256": digest(path)}
 
 
-def scan(trivy, cache, output, scope, refresh, candidate=None):
+def scan(trivy, cache, output, scope, refresh, candidate=None, reviewed_silo=False):
     output.mkdir(parents=True, exist_ok=False, mode=0o700)
     now = datetime.now(timezone.utc)
     result = {"format": "blobbus-security-scan-v1", "startedAt": now.isoformat(), "scope": scope,
@@ -111,9 +112,13 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
     try:
         scanner = native_scanner()
         result["scanner"] = scanner
+        if reviewed_silo and scope != "candidate":
+            raise ValueError("INVALID_REVIEWED_CANDIDATE_SCOPE")
         if scope == "candidate":
             if not re.fullmatch(r"sha256:[0-9a-f]{64}", candidate or ""):
                 raise ValueError("LOCAL_IMAGE_ID_REQUIRED")
+            if reviewed_silo and candidate != silo_review.approved()["platforms"][scanner["scannerPlatform"]]["configDigest"]:
+                raise ValueError("REVIEWED_CANDIDATE_ID_MISMATCH")
         elif candidate is not None or scope not in ("source", "images", "all"):
             raise ValueError("INVALID_SCAN_SCOPE")
         if digest(trivy) != scanner["binarySha256"]:
@@ -176,6 +181,12 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
                             check.update(state="BLOCKED", reason="IMAGE_PLATFORM_MISMATCH")
                     if scope == "candidate" and raw.get("Metadata", {}).get("ImageID") != candidate:
                         check.update(state="BLOCKED", reason="IMAGE_ID_MISMATCH")
+                    remote_silo = mode == "image" and scope in ("all", "images") and target.startswith(silo_review.REPO + "@")
+                    if check["state"] == "FAILED" and len(blocking) == 1 and not safe["secrets"] and (reviewed_silo or remote_silo):
+                        decision = silo_review.reviewed_finding(safe, config_digest, platform, target, reviewed_silo)
+                        if decision:
+                            check.update(state="PASSED", justifiedVulnerabilities=1, blockingVulnerabilities=0,
+                                         reviewedDecision=decision)
                     # A validated scan with only vulnerability findings can be retained
                     # for review. Generating its SBOM does not clear the failed gate.
                     if scope == "candidate" and check["state"] in ("PASSED", "FAILED") and not safe["secrets"]:
@@ -219,12 +230,13 @@ def main():
     parser.add_argument("--scope", choices=("source", "images", "all", "candidate"), default="all")
     parser.add_argument("--local-image-id", help="Immutable Docker config digest for a candidate scan")
     parser.add_argument("--refresh-database", action="store_true")
+    parser.add_argument("--reviewed-silo-candidate", action="store_true", help="Apply the committed exact SILO decision to its retained candidate")
     args = parser.parse_args()
     # Keep private/intermediate reports outside the source tree being scanned.
     if args.output.resolve().is_relative_to(ROOT):
         raise ValueError("SCAN_OUTPUT_MUST_BE_OUTSIDE_CHECKOUT")
     return scan(args.trivy.resolve(), args.cache.resolve(), args.output.resolve(), args.scope, args.refresh_database,
-                args.local_image_id)
+                args.local_image_id, args.reviewed_silo_candidate)
 
 
 if __name__ == "__main__":

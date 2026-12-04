@@ -26,7 +26,6 @@ jobs:
     env:
       COMPONENT: ${{ inputs.image }}
       ARCH: ${{ matrix.arch }}
-      DOCKER_CONFIG: /tmp/blobbus-registry
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -91,7 +90,8 @@ jobs:
           REVIEWED_REVISION: ${{ steps.approved.outputs.sourceCommit }}
           REVIEWED_MANIFEST: ${{ steps.approved.outputs.manifestDigest }}
         run: |
-          mkdir -m 700 "$DOCKER_CONFIG"
+          DOCKER_CONFIG=$(mktemp -d "$RUNNER_TEMP/registry.XXXXXXXX")
+          export DOCKER_CONFIG
           repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/blobbus-$COMPONENT"
           id=$(cat "$RUNNER_TEMP/image.id")
           tag="git-${GITHUB_SHA:0:12}-${id:7:16}-$ARCH"
@@ -132,7 +132,6 @@ jobs:
       packages: write
     env:
       COMPONENT: ${{ inputs.image }}
-      DOCKER_CONFIG: /tmp/blobbus-registry
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -147,7 +146,8 @@ jobs:
         run: |
           repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/blobbus-$COMPONENT"
           tag="git-${GITHUB_SHA:0:12}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          mkdir -m 700 "$DOCKER_CONFIG"
+          DOCKER_CONFIG=$(mktemp -d "$RUNNER_TEMP/registry.XXXXXXXX")
+          export DOCKER_CONFIG
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io >/dev/null' EXIT
           unset GHCR_TOKEN

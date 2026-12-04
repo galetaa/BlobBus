@@ -51,7 +51,8 @@ def sanitize(report):
         target = str(result.get("Target", ""))[:1024]
         packages += len(result.get("Packages", []))
         for issue in result.get("Vulnerabilities", []):
-            rows.append({"target": target, **{key: issue.get(key) for key in (
+            rows.append({"target": target, "type": result.get("Type"), "purl": issue.get("PkgIdentifier", {}).get("PURL"),
+                         **{key: issue.get(key) for key in (
                 "VulnerabilityID", "PkgName", "InstalledVersion", "FixedVersion", "Severity", "PrimaryURL", "Status")}})
         for issue in result.get("Secrets", []):
             # No Match, Code, Content, title or line text is copied. The byte hash
@@ -155,6 +156,7 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
                     safe = sanitize(raw)
                     blocking = [row for row in safe["vulnerabilities"] if row["Severity"] in LOCK["blockingSeverities"]]
                     check.update(state="FAILED" if blocking or safe["secrets"] else "PASSED",
+                                 rawBlockingVulnerabilities=len(blocking), justifiedVulnerabilities=0,
                                  blockingVulnerabilities=len(blocking), secretFindings=len(safe["secrets"]), packages=safe["packages"],
                                  severities=dict(Counter(row["Severity"] for row in safe["vulnerabilities"])))
                     published = output / (name + ".json")
@@ -174,7 +176,9 @@ def scan(trivy, cache, output, scope, refresh, candidate=None):
                             check.update(state="BLOCKED", reason="IMAGE_PLATFORM_MISMATCH")
                     if scope == "candidate" and raw.get("Metadata", {}).get("ImageID") != candidate:
                         check.update(state="BLOCKED", reason="IMAGE_ID_MISMATCH")
-                    if scope == "candidate" and check["state"] == "PASSED":
+                    # A validated scan with only vulnerability findings can be retained
+                    # for review. Generating its SBOM does not clear the failed gate.
+                    if scope == "candidate" and check["state"] in ("PASSED", "FAILED") and not safe["secrets"]:
                         sbom = private / "sbom.cdx.json"
                         code = execute([str(trivy), "convert", "--format", "cyclonedx", "--output",
                                                  str(sbom), str(report)], logfile, 120)

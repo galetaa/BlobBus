@@ -1,0 +1,55 @@
+name: Prepare SILO review candidates
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 90
+    env:
+      PLATFORM: linux/${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and exercise the native storage image
+        run: |
+          test "$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')" = "$PLATFORM"
+          docker build --platform "$PLATFORM" --tag blobbus-local/silo:review \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" --iidfile "$RUNNER_TEMP/image.id" infra/images/minio
+          bash infra/images/minio/smoke.sh "$(cat "$RUNNER_TEMP/image.id")"
+      - name: Record the unmodified security scan
+        run: |
+          python3 -B scripts/security/install.py --output "$RUNNER_TEMP/tools/trivy"
+          code=0
+          python3 -B scripts/security/scan.py --scope candidate --local-image-id "$(cat "$RUNNER_TEMP/image.id")" \
+            --trivy "$RUNNER_TEMP/tools/trivy" --cache "$RUNNER_TEMP/trivy-cache" \
+            --refresh-database --output "$RUNNER_TEMP/image-review" || code=$?
+          test "$code" -eq 1
+      - name: Retain the exact independently reviewable candidate
+        run: |
+          docker image save blobbus-local/silo:review -o "$RUNNER_TEMP/image-review/image.tar"
+          python3 -B scripts/security/silo_review.py --directory "$RUNNER_TEMP/image-review" \
+            --platform "$PLATFORM" --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: silo-${{ matrix.arch }}-review
+          path: ${{ runner.temp }}/image-review/
+          compression-level: 6
+          if-no-files-found: error
+      - name: Preserve redacted diagnostics for an unsuccessful preparation
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: silo-${{ matrix.arch }}-preparation-diagnostics
+          path: |
+            ${{ runner.temp }}/image-review/result.json
+            ${{ runner.temp }}/image-review/candidate.json
+            ${{ runner.temp }}/image-review/sbom.cdx.json
+          if-no-files-found: warn

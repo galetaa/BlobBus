@@ -11,6 +11,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { URL, fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import pg from 'pg'
+import { load } from 'js-yaml'
 import {
   bytesToHex,
   createPublicClient,
@@ -37,9 +38,10 @@ test(
   async (t) => {
     const dir = await mkdtemp(join(tmpdir(), 'bb-relay-'))
     const config = await readFile(new URL('infra/m0/devnet.yaml', root), 'utf8')
-    const image = config.match(
-      /^\s*el_image: (ethereum\/client-go@sha256:[0-9a-f]{64})$/m,
-    )[1]
+    const participant = load(config).participants.find((node) => node.el_type === 'geth')
+    assert.ok(participant, 'M0 must configure a Geth participant')
+    const image = participant.el_image
+    assert.match(image, /^[a-z0-9][a-z0-9./_:-]*@sha256:[0-9a-f]{64}$/)
     let container, socket
     t.after(async () => {
       try {

@@ -1,6 +1,6 @@
 participants:
   - el_type: geth
-    el_image: ethereum/client-go@sha256:cfa9726d35e21435429933bdebf9aa92b9fe5bb9cc7074320f4f9d6a096a237a
+    el_image: ghcr.io/galetaa/blobbus-geth@sha256:5fae02ff2205567f610c0c9c02cf2d740c83a03756e64691d0fd045de8538722
     cl_type: lighthouse
     cl_image: sigp/lighthouse@sha256:870934e38931d1a0f6cf47ff976e246a08a4b5509b84ff585aa2233e76744aa8
 network_params:
@@ -11,4 +11,4 @@ network_params:
   num_validator_keys_per_node: 64
 additional_services: []
 ethereum_genesis_generator_params:
-  image: ethpandaops/ethereum-genesis-generator@sha256:ed2db86935eadd9727e56b2bf3849a01791e13271758955c69254709989bb98b
+  image: ghcr.io/galetaa/blobbus-genesis@sha256:64fbb01a96a17b73ffeae1c1baae59b37619e5172273584addb8473dd562d8e0
